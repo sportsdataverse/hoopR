@@ -75,6 +75,53 @@ test_that("nba_game_story and mbb_game_story match sdv-py on every frame, row an
   }
 })
 
+# every warning `expr` raises, muffled, beside its value
+gs_warnings <- function(expr) {
+  w <- character()
+  value <- withCallingHandlers(expr, warning = function(cnd) {
+    w <<- c(w, conditionMessage(cnd))
+    invokeRestart("muffleWarning")
+  })
+  list(value = value, warnings = w)
+}
+
+test_that("a blank, whitespace-only, non-numeric or NaN game_id counts as missing, with one warning", {
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("bit64")
+  inputs <- list(
+    pbp = gs_read("game_story_pbp.parquet"),
+    team_box = gs_read("game_story_team_box.parquet"),
+    player_box = gs_read("game_story_player_box.parquet")
+  )
+  pick <- lapply(inputs, function(x) {
+    x <- x[x$case == "null_game_id" & x$league == "nba", , drop = FALSE]
+    x[, !names(x) %in% c("case", "league"), drop = FALSE]
+  })
+  f <- get("nba_game_story")
+  ref <- suppressWarnings(f(pick$pbp, pick$team_box, pick$player_box))
+  na_pbp <- which(is.na(pick$pbp$game_id))
+  na_player <- which(is.na(pick$player_box$game_id))
+  expect_length(na_pbp, 3L)
+  expect_length(na_player, 1L)
+  # character ids: blank and whitespace-only strings (and a non-numeric one) in place of NA
+  chr <- pick
+  chr$pbp$game_id[na_pbp] <- c("", "  ", "n/a")
+  chr$player_box$game_id[na_player] <- " "
+  got <- gs_warnings(f(chr$pbp, chr$team_box, chr$player_box))
+  expect_length(got$warnings, 1L)
+  expect_match(got$warnings, "dropped rows without a.*3 pbp, 1 player_box")
+  for (fr in gs_frames) gs_expect_frame(got$value[[fr]], ref[[fr]], paste("character", fr))
+  # double ids (a frame built from pandas keeps NaN): NaN in place of NA
+  dbl <- pick
+  for (k in names(dbl)) dbl[[k]]$game_id <- as.double(dbl[[k]]$game_id)
+  dbl$pbp$game_id[na_pbp] <- NaN
+  dbl$player_box$game_id[na_player] <- NaN
+  got <- gs_warnings(f(dbl$pbp, dbl$team_box, dbl$player_box))
+  expect_length(got$warnings, 1L)
+  expect_match(got$warnings, "dropped rows without a.*3 pbp, 1 player_box")
+  for (fr in gs_frames) gs_expect_frame(got$value[[fr]], ref[[fr]], paste("double", fr))
+})
+
 test_that("the frames have their documented columns and types", {
   skip_if_not_installed("arrow")
   skip_if_not_installed("bit64")
