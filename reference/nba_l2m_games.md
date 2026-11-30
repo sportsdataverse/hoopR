@@ -77,7 +77,7 @@ Saiem Gilani
     head(games)
   })
 #> ── NBA L2M games listing (official.nba.com) ───────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 08:45:52 UTC
+#> ℹ Data updated: 2026-11-30 09:49:51 UTC
 #> # A tibble: 6 × 4
 #>   game_id    season season_type label                         
 #>   <chr>       <int> <chr>       <chr>                         

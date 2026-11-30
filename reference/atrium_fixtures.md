@@ -164,7 +164,7 @@ Other Atrium Functions:
 # \donttest{
   try(atrium_fixtures(website_id = 14))
 #> ── Atrium fixtures from embed-api.eui.connect.sportradar.com ──── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 08:40:11 UTC
+#> ℹ Data updated: 2026-11-30 09:43:56 UTC
 #> # A tibble: 20 × 40
 #>    website_id season_id          competition_id competition_name season_end_year
 #>         <int> <chr>              <chr>          <chr>                      <int>

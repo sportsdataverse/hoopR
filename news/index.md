@@ -398,6 +398,12 @@ in full in the sections below.
   a parity test replays its output on five real games and four edited
   copies of them.
 
+- A row whose `game_id` is NA, NaN, or a blank, whitespace-only or
+  non-numeric string belongs to no game: the game story drops it, with
+  one warning that counts the dropped rows per input, as
+  sportsdataverse-py does. A blank or non-numeric string id used to slip
+  past the drop and its count.
+
 #### **ESPN**
 
 - Every ESPN play-by-play result carries `play_id`, a character copy of

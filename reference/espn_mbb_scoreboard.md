@@ -116,17 +116,17 @@ lists every function in this family.
 # Get schedule from date 2022-11-17
 # \donttest{
 try(espn_mbb_scoreboard(season = "20221117"))
-#> ✖ 2026-11-30 08:42:00.599789: Invalid arguments or no scoreboard data for 20221117 available!
+#> ✖ 2026-11-30 09:45:48.171735: Invalid arguments or no scoreboard data for 20221117 available!
 #> ✖ Args: group = "56", season_dates = "20221117"
 #> ✖ Error: Can't select columns that don't exist. ✖ Column `competitions` doesn't exist.
-#> ✖ 2026-11-30 08:42:00.752314: Invalid arguments or no scoreboard data for 20221117 available!
+#> ✖ 2026-11-30 09:45:48.325005: Invalid arguments or no scoreboard data for 20221117 available!
 #> ✖ Args: group = "55", season_dates = "20221117"
 #> ✖ Error: Can't select columns that don't exist. ✖ Column `competitions` doesn't exist.
-#> ✖ 2026-11-30 08:42:00.986974: Invalid arguments or no scoreboard data for 20221117 available!
+#> ✖ 2026-11-30 09:45:48.603365: Invalid arguments or no scoreboard data for 20221117 available!
 #> ✖ Args: group = "100", season_dates = "20221117"
 #> ✖ Error: Can't select columns that don't exist. ✖ Column `competitions` doesn't exist.
 #> ── ESPN MBB Scoreboard Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 08:42:00 UTC
+#> ℹ Data updated: 2026-11-30 09:45:48 UTC
 #> # A tibble: 50 × 36
 #>    matchup         matchup_short season season_type season_slug game_id game_uid
 #>    <chr>           <chr>          <int>       <int> <chr>         <int> <chr>   
@@ -153,7 +153,7 @@ try(espn_mbb_scoreboard(season = "20221117"))
 # \donttest{
 try(espn_nba_scoreboard(season = 20230423))
 #> ── ESPN NBA Scoreboard Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 08:42:01 UTC
+#> ℹ Data updated: 2026-11-30 09:45:48 UTC
 #> # A tibble: 4 × 37
 #>   matchup          matchup_short season season_type season_slug game_id game_uid
 #>   <chr>            <chr>          <int>       <int> <chr>         <int> <chr>   

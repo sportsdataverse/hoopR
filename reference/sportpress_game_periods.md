@@ -47,7 +47,7 @@ lists every function in this family.
 # \donttest{
   try(sportpress_game_periods(game_id = 11295))
 #> ── BNXT League Game Periods from Sportpress ───────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 08:47:08 UTC
+#> ℹ Data updated: 2026-11-30 09:51:08 UTC
 #> # A tibble: 12 × 5
 #>    game_id team_side competition_team_id period score
 #>      <int> <chr>                   <int>  <int> <int>
