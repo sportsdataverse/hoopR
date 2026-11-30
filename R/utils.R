@@ -333,13 +333,23 @@ pbp_from_url <- function(url, type) {
   out
 }
 
-# A pbp table written before `play_id` existed gets the column, filled from
-# `id`, so appending a season to it does not fail on the unknown column.
+# A pbp table written before `play_id` existed gets the column, so appending a
+# season to it does not fail on the unknown column. Its rows are filled from
+# `id` when `id` is text. A table from hoopR 3.1.0 or earlier stores `id` as a
+# double, rounded past 2^53; copying that would give "4.017e+17"-style ids that
+# join nothing, so those rows keep a NULL `play_id` and the user is told to rebuild.
 .db_add_play_id <- function(con, tbl) {
   if (!DBI::dbExistsTable(con, tbl) || "play_id" %in% DBI::dbListFields(con, tbl)) return(invisible())
   q <- DBI::dbQuoteIdentifier(con, tbl)
   DBI::dbExecute(con, paste("ALTER TABLE", q, "ADD COLUMN play_id TEXT"))
-  DBI::dbExecute(con, paste("UPDATE", q, "SET play_id = id"))
+  if (is.character(DBI::dbGetQuery(con, paste("SELECT id FROM", q, "LIMIT 1"))[["id"]])) {
+    DBI::dbExecute(con, paste("UPDATE", q, "SET play_id = id"))
+  } else {
+    cli::cli_warn(c(
+      "Table {.val {tbl}} stores the play {.field id} as a number, so its existing rows get no {.field play_id}.",
+      "i" = "Rebuild it with {.code force_rebuild = TRUE} for exact ids."
+    ))
+  }
   invisible()
 }
 

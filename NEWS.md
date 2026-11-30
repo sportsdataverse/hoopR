@@ -305,7 +305,8 @@ the sections below.
   The parsers made it only when ESPN listed the play's participants, and the release
   assets publish only `id`. Game story and win probability frames use the same name.
   An `update_mbb_db()` / `update_nba_db()` table built before gets the column, filled
-  from `id`, the next time a season is appended.
+  from `id`, the next time a season is appended. A table from 3.1.0 or earlier stores
+  `id` as a rounded number; it warns instead, and needs the rebuild noted above.
 * ESPN wrappers no longer return an empty frame when parsing raises a harmless
   warning. Their `tryCatch(warning =)` handlers unwound the whole parse, so a
   `data.frame()` "row names were found from a short variable" warning made

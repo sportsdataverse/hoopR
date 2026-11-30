@@ -124,6 +124,18 @@ test_that("appending a season to a pbp table written before play_id adds the col
   # a table that already has play_id is left as it is
   expect_null(load_mbb_pbp(seasons = 2025, dbConnection = con, tablename = "pbp"))
   expect_identical(nrow(DBI::dbReadTable(con, "pbp")), 3L * nrow(fx))
+
+  # hoopR 3.1.0 wrote id as a double: its rows get no play_id (never "4.017e+17"), with a warning
+  old$id <- as.numeric(old$id)
+  DBI::dbWriteTable(con, "pbp_old", old)
+  expect_warning(
+    load_mbb_pbp(seasons = 2025, dbConnection = con, tablename = "pbp_old"),
+    "force_rebuild"
+  )
+  db <- DBI::dbReadTable(con, "pbp_old")
+  expect_true(all(is.na(db$play_id[seq_len(nrow(fx))])))
+  expect_identical(db$play_id[-seq_len(nrow(fx))], paste0("4017001741018280", sprintf("%02d", 1:4)))
+  expect_false(any(grepl("e[+]|[.]0$", db$play_id)))
 })
 
 test_that("without arrow the .rds fallback returns character ids and warns about rounding", {

@@ -39,7 +39,8 @@ NULL
 #' The release publishes only `id`; the loader adds `play_id`, the same value, after
 #' it, as in [espn_mbb_pbp()]. A database table written before
 #' `play_id` existed gets the column, filled from `id`, the next time a season is
-#' appended.
+#' appended; a table that stores `id` as a number (hoopR 3.1.0 and earlier) warns
+#' and should be rebuilt.
 #'
 #' ESPN join ids are integer in every loader, as they are in the box scores and
 #' schedules: `load_mbb_game_rosters()` casts `game_id`, and `load_mbb_rosters()`

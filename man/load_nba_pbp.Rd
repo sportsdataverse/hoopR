@@ -572,7 +572,9 @@ The play \code{id} is returned as character, matching \code{\link[=espn_nba_pbp]
 \pkg{arrow} package is installed and the \code{.rds} asset otherwise. The release
 publishes only \code{id}; the loader adds \code{play_id}, the same value, after it, as in
 \code{\link[=espn_nba_pbp]{espn_nba_pbp()}}. A database table written before \code{play_id}
-existed gets the column, filled from \code{id}, the next time a season is appended.
+existed gets the column, filled from \code{id}, the next time a season is appended;
+a table that stores \code{id} as a number (hoopR 3.1.0 and earlier) warns and should
+be rebuilt.
 
 ESPN join ids are integer in every loader, as they are in the box scores and
 schedules: \code{load_nba_game_rosters()} casts \code{game_id}, and \code{load_nba_rosters()}
