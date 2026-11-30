@@ -14,10 +14,11 @@ full list of changes is in NEWS.md. The main additions:
   and new CollegeBasketballData endpoints. After the data releases'
   2026-11 backfill the MBB and NBA loaders accept the newly published
   seasons (MBB player season stats from 2003, NBA game rosters and
-  officials and team season stats from 1994), each published as `.rds`, so no loader needs arrow
-  for an older season. New loaders read the static stats.ncaa.org to ESPN
-  team crosswalk tables (`load_mbb_ncaa_espn_*()`), and the MBB schedule and
-  player crosswalks carry stats.ncaa.org ids (player crosswalk from 2004).
+  officials and team season stats from 1994), each published as `.rds`,
+  so no loader needs arrow for an older season. New loaders read the
+  static stats.ncaa.org to ESPN team crosswalk tables
+  (`load_mbb_ncaa_espn_*()`), and the MBB schedule and player crosswalks
+  carry stats.ncaa.org ids (player crosswalk from 2004).
 * Sixteen new NBA release loaders (Synergy play types, hustle, player
   matchups, injury reports, draft combine, metric curves, rolling windows,
   ESPN depth charts, current impact), one for each data release that had no
@@ -79,9 +80,8 @@ full list of changes is in NEWS.md. The main additions:
 The local and R-hub checks below ran on d83f8e30 (2026-11-24), the head of
 the 3.2.0 preparation branch; its merge to main (#275) differs from it only
 in this file. Nine commits have landed on main since (#276 to #283 and a CI
-matrix change);
-they change R code, NAMESPACE (two new exports), `data/`, help pages and
-tests. GitHub Actions has checked the current head. Local
+matrix change); they change R code, NAMESPACE (two new exports), `data/`,
+help pages and tests. GitHub Actions has checked the current head. Local
 `R CMD check --as-cran` (R 4.6.0) and R-hub will be run again on the final
 commit at submission, and the results below replaced with that run's.
 
@@ -103,9 +103,9 @@ commit at submission, and the results below replaced with that run's.
   own it took 0.54 s. Same test counts.
 * R-hub v2 (linux, macos, macos-arm64 and windows, all R-devel), on
   d83f8e30 (run 45468934877): linux, macos and windows passed. macos-arm64
-  stopped before the check, in the dependency install step; in run
-  45438561596 that step failed because the Suggested package arrow did
-  not compile from source on that R-devel image (`arrow/api.h` not found).
+  stopped before the check, in the dependency install step: the Suggested
+  package arrow did not compile from source on that R-devel image
+  (`arrow/api.h` not found; the same in the earlier run 45438561596).
   hoopR itself was not checked there.
 * win-builder: not used (unreachable since 2026-11-24).
 
@@ -119,9 +119,10 @@ submission-time run on the final commit will replace them.
 Tests: 0 failures (230 s in the check: 16,367 passes, 1,330 skips; the
 skipped tests need the network, credentials, or files that are not in the
 tarball). The PDF and HTML manuals build, and the CRAN incoming
-feasibility check (with the remote URL checks) is OK. No example took 5 s
-(the slowest, `load_nba_pbp`, took 4.68 s elapsed and 1.2 s of CPU); the
-examples are networked, so their elapsed times vary from run to run.
+feasibility check (with the remote URL checks) is OK. In the R 4.6.1 run
+no example took 5 s (the slowest, `load_nba_pbp`, took 4.68 s elapsed and
+1.2 s of CPU); the examples are networked, so their elapsed times vary
+from run to run.
 
 * checking for non-standard things in the check directory ... NOTE
 

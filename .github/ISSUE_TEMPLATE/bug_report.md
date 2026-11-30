@@ -37,6 +37,6 @@ Paste the output of `sessionInfo()`:
 ```
 
 **Additional context**
-- hoopR version: (e.g., 3.0.0)
+- hoopR version: (e.g., 3.2.0)
 - R version: (e.g., 4.3.1)
 - OS: (e.g., Windows 11, macOS 14)
