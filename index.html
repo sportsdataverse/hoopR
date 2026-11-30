@@ -350,7 +350,10 @@
 <code><a href="reference/load_mbb_pbp.html">load_mbb_pbp()</a></code> / <code><a href="reference/load_nba_pbp.html">load_nba_pbp()</a></code> return the play <code>id</code> as exact character.</li>
 <li>ESPN <code>game_id</code> / <code>athlete_id</code> in the roster and crosswalk loaders, and the NBA Stats ids in <code>load_nba_*_crosswalk()</code>, are integer.</li>
 <li>
+<code><a href="reference/nba_alltimeleadersgrids.html">nba_defensehub()</a></code>, <code><a href="reference/nba_boxscoretraditionalv2.html">nba_boxscoresimilarityscore()</a></code> and <code><a href="reference/nba_boxscoretraditionalv2.html">nba_glalumboxscoresimilarityscore()</a></code> are defunct and error when called; their stats.nba.com endpoints answer HTTP 500 or 400 for every parameter set tried.</li>
+<li>
 <code><a href="reference/nba_schedule.html">nba_schedule()</a></code> reads each league’s own CDN (<code>league_id</code> <code>"00"</code>, <code>"10"</code> or <code>"20"</code>); any other <code>league_id</code> is an argument error.</li>
+<li>Parse warnings are real R warnings: 229 call sites that were silent and 174 that printed a <code>cli</code> message now raise a classed <code>hoopR_warning</code> naming the function. <code><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressMessages()</a></code> no longer hides them; use <code>suppressWarnings(&lt;call&gt;, classes = "hoopR_warning")</code>.</li>
 </ul>
 <p><a href="https://hoopR.sportsdataverse.org/news/index.html"><strong>Full News on Releases</strong></a></p>
 </div>

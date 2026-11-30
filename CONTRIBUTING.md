@@ -158,6 +158,17 @@ Every exported function needs:
   make every block `error =` handler report its cause
   (`conditionMessage(e)`, `.report_api_error(e, ...)`, or `parent = e`).
   `tests/testthat/test-handler_causes.R` enforces both.
+- Check the HTTP status before parsing.
+  [`.retry_request()`](https://hoopR.sportsdataverse.org/reference/dot-retry_request.md)
+  never errors on a status, so a wrapper that makes its own request
+  calls `.stop_for_http_status(res)` (or `check_status(res)`) right
+  after it, or branches on `httr2::resp_status(res)` itself before any
+  parse, unless a shared helper already checks
+  ([`request_with_proxy()`](https://hoopR.sportsdataverse.org/reference/request_with_proxy.md),
+  [`.torvik_text()`](https://hoopR.sportsdataverse.org/reference/dot-torvik_text.md),
+  [`.bref_text()`](https://hoopR.sportsdataverse.org/reference/dot-bref_text.md),
+  [`.ext_html()`](https://hoopR.sportsdataverse.org/reference/dot-ext_html.md),
+  the CBBD helper). An error body must never reach the parser.
 
 ## Documentation Maintenance
 
