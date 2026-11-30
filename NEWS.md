@@ -285,6 +285,18 @@ the sections below.
   file missing inside a published season (no playoffs file yet) is skipped
   quietly; a season with no file at all warns.
 
+### **Game story**
+
+* `nba_game_story()` and `mbb_game_story()` turn the play-by-play and box
+  scores of one or many games into six tibbles that explain the result: the
+  winner's edges in points (the four factors, which add up to the margin
+  exactly, and the box's point splits), the play with the largest
+  win-probability swing (`wp_delta` where the plays carry it, else the
+  winner's score that put it ahead for good), the score by period, each
+  side's longest unanswered run and each side's leading scorer. Same columns
+  as sportsdataverse-py's `nba_game_story()`; a parity test replays its
+  output on five real games and four edited copies of them.
+
 ### **ESPN**
 
 * ESPN wrappers no longer return an empty frame when parsing raises a harmless

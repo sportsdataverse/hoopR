@@ -18,6 +18,8 @@ full list of changes is in NEWS.md. The main additions:
   for an older season. New loaders read the static stats.ncaa.org to ESPN
   team crosswalk tables (`load_mbb_ncaa_espn_*()`), and the MBB schedule and
   player crosswalks carry stats.ncaa.org ids (player crosswalk from 2004).
+* `nba_game_story()` and `mbb_game_story()`: how the winner won a game, as
+  six tibbles from the play-by-play and box scores (no network calls).
 * Sixteen new NBA release loaders (Synergy play types, hustle, player
   matchups, injury reports, draft combine, metric curves, rolling windows,
   ESPN depth charts, current impact), one for each data release that had no

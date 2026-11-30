@@ -412,6 +412,13 @@ reference:
       - '`nba_per_possessions`'
       - '`nba_add_advanced_metrics`'
       - '`espn_basketball_player_core`'
+  - subtitle: Game Story
+    desc: >
+      How the winner won it: the edges in points, the deciding play, the
+      score by period, runs and top performers (no network calls).
+    contents:
+      - '`nba_game_story`'
+      - '`mbb_game_story`'
   - subtitle: NBA Dictionaries & Media
     desc: Player / team dictionaries and CDN headshot / logo URL helpers.
     contents:
