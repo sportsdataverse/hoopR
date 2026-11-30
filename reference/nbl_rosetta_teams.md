@@ -52,8 +52,8 @@ lists every function in this family.
 # \donttest{
   try(nbl_rosetta_teams(org = "nbl"))
 #> ── NBL Rosetta teams from prod.rosetta.nbl.com.au ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-26 22:42:50 UTC
-#> # A tibble: 86 × 22
+#> ℹ Data updated: 2026-11-30 02:32:34 UTC
+#> # A tibble: 86 × 24
 #>    org   team_id          rosetta_team_id name  team_code established head_coach
 #>    <chr> <chr>            <chr>           <chr> <chr>     <chr>       <chr>     
 #>  1 nbl   bf0e988e-410c-1… 8d26bbf0-a2cf-… Adel… NA        NA          NA        
@@ -67,11 +67,11 @@ lists every function in this family.
 #>  9 nbl   bfb698fa-410c-1… 9a4c1a5d-8eea-… Nago… NDD       NA          NA        
 #> 10 nbl   c00b6850-410c-1… 9807b93f-8b98-… Next… NA        NA          NA        
 #> # ℹ 76 more rows
-#> # ℹ 15 more variables: championships <chr>, website <chr>,
+#> # ℹ 17 more variables: championships <chr>, website <chr>,
 #> #   external_media_competitor_id <chr>, conference <chr>, division <chr>,
 #> #   venue_name <chr>, venue_address <chr>, venue_state <chr>,
 #> #   venue_country <chr>, venue_timezone <chr>, venue_latitude <dbl>,
 #> #   venue_longitude <dbl>, venue_capacity <int>, conference_name <chr>,
-#> #   division_name <chr>
+#> #   division_name <chr>, status <lgl>, schedule_url <chr>
 # }
 ```

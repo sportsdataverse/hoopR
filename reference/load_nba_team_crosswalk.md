@@ -205,8 +205,8 @@ load_nba_team_crosswalk(seasons = most_recent_nba_season())
 # \donttest{
 load_nba_schedule_crosswalk(seasons = most_recent_nba_season())
 #> ── NBA schedule crosswalk (ESPN / NBA Stats) ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-26 16:31:08 UTC
-#> # A tibble: 1,207 × 16
+#> ℹ Data updated: 2026-11-29 16:31:32 UTC
+#> # A tibble: 1,230 × 16
 #>    season season_type game_date  home_espn_team_id away_espn_team_id
 #>     <int> <chr>       <date>                 <int>             <int>
 #>  1   2027 NA          2027-04-11                 6                29
@@ -219,7 +219,7 @@ load_nba_schedule_crosswalk(seasons = most_recent_nba_season())
 #>  8   2027 NA          2027-04-11                 2                15
 #>  9   2027 NA          2027-04-11                17                28
 #> 10   2027 NA          2027-04-11                 5                 1
-#> # ℹ 1,197 more rows
+#> # ℹ 1,220 more rows
 #> # ℹ 11 more variables: espn_game_id <int>, nba_game_id <chr>,
 #> #   nba_game_code <chr>, nba_home_team_id <int>, nba_away_team_id <int>,
 #> #   fox_game_id <chr>, fox_home_team_id <chr>, fox_away_team_id <chr>,
@@ -228,8 +228,8 @@ load_nba_schedule_crosswalk(seasons = most_recent_nba_season())
 # \donttest{
 load_nba_player_crosswalk(seasons = most_recent_nba_season())
 #> ── NBA player crosswalk (ESPN / NBA Stats / Fox) ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-26 18:02:17 UTC
-#> # A tibble: 509 × 21
+#> ℹ Data updated: 2026-11-29 16:31:50 UTC
+#> # A tibble: 511 × 21
 #>    season espn_team_id team_abbreviation player_name         espn_athlete_id
 #>     <int>        <int> <chr>             <chr>                         <int>
 #>  1   2027            1 ATL               aaron wiggins               4397183
@@ -242,7 +242,7 @@ load_nba_player_crosswalk(seasons = most_recent_nba_season())
 #>  8   2027            1 ATL               jalen wilson                4431714
 #>  9   2027            1 ATL               jock landale                3146557
 #> 10   2027            1 ATL               kingston flemings           5149077
-#> # ℹ 499 more rows
+#> # ℹ 501 more rows
 #> # ℹ 16 more variables: espn_full_name <chr>, espn_jersey <chr>,
 #> #   espn_position <chr>, nba_player_id <int>, nba_player_name <chr>,
 #> #   nba_jersey_num <chr>, nba_position <chr>, fox_athlete_id <chr>,
@@ -278,7 +278,7 @@ load_mbb_team_crosswalk(seasons = most_recent_mbb_season())
 # \donttest{
 load_mbb_schedule_crosswalk(seasons = most_recent_mbb_season())
 #> ── MBB schedule crosswalk (ESPN / Torvik) ─────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-26 16:32:11 UTC
+#> ℹ Data updated: 2026-11-29 16:30:14 UTC
 #> # A tibble: 6,125 × 15
 #>    season game_date  home_espn_team_id away_espn_team_id espn_game_id bart_muid 
 #>     <int> <date>                 <int>             <int>        <int> <chr>     
@@ -300,7 +300,7 @@ load_mbb_schedule_crosswalk(seasons = most_recent_mbb_season())
 # \donttest{
 load_mbb_player_crosswalk(seasons = most_recent_mbb_season())
 #> ── MBB player crosswalk (ESPN / Fox) ──────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-26 18:00:06 UTC
+#> ℹ Data updated: 2026-11-29 18:07:42 UTC
 #> # A tibble: 5,558 × 19
 #>    season espn_team_id team_abbreviation player_name        espn_athlete_id
 #>     <int>        <int> <chr>             <chr>                        <int>

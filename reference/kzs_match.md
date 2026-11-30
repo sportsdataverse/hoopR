@@ -44,12 +44,12 @@ lists every function in this family.
 # \donttest{
   try(kzs_match(match_id = 101839))
 #> ── KZS Match Header from api.kzs.si ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-26 22:39:58 UTC
-#> # A tibble: 1 × 98
+#> ℹ Data updated: 2026-11-30 02:30:05 UTC
+#> # A tibble: 1 × 99
 #>   match_id competition_id competition_name competition_type competition_phase_id
 #>      <int>          <int> <chr>            <chr>                           <int>
 #> 1   101839            579 Liga OTP banka   LEAGUE                           5811
-#> # ℹ 93 more variables: competition_phase_name <chr>, transferred <lgl>,
+#> # ℹ 94 more variables: competition_phase_name <chr>, transferred <lgl>,
 #> #   season_id <int>, season <int>, genius_match_id <int>,
 #> #   organiser_team_id <int>, round <int>, fiba_live_stats_url <chr>,
 #> #   game_index <int>, date_time <chr>, attendance <int>, first_team_id <int>,

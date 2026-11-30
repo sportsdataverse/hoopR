@@ -1800,6 +1800,17 @@ league-agnostic).
 
   **Project an ESPN core-v2 athlete record into a `player_core` row**
 
+### Game Story
+
+How the winner won it: the edges in points, the deciding play, the score
+by period, runs and top performers (no network calls).
+
+- [`nba_game_story()`](https://hoopR.sportsdataverse.org/reference/nba_game_story.md)
+  [`mbb_game_story()`](https://hoopR.sportsdataverse.org/reference/nba_game_story.md)
+  :
+
+  **How the winner won it: a basketball game story in points**
+
 ### NBA Dictionaries & Media
 
 Player / team dictionaries and CDN headshot / logo URL helpers.
@@ -2001,6 +2012,12 @@ Functions exported by hoopR to access the NBA Stats API
   :
 
   **Game Score**
+
+- [`nba_game_story()`](https://hoopR.sportsdataverse.org/reference/nba_game_story.md)
+  [`mbb_game_story()`](https://hoopR.sportsdataverse.org/reference/nba_game_story.md)
+  :
+
+  **How the winner won it: a basketball game story in points**
 
 - [`nba_playerindex()`](https://hoopR.sportsdataverse.org/reference/nba_infographicfanduelplayer.md)
   [`nba_playerheadshot()`](https://hoopR.sportsdataverse.org/reference/nba_infographicfanduelplayer.md)

@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-26 22:37:59 UTC
+#> ℹ Data updated: 2026-11-30 02:28:08 UTC
 #> # A tibble: 5 × 8
 #>         id type  headline       description published premium link_web league_id
 #>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50606630 Recap Johnson score… — Isaiah J… 2026-11-… FALSE   http://… 41       
-#> 2 50606233 Recap Money William… — Money Wi… 2026-11-… FALSE   http://… 41       
-#> 3 50606208 Recap Bieliauskas' … — Aleksas … 2026-11-… FALSE   http://… 41       
-#> 4 50606023 Recap Simmons' 15 p… — Tae Simm… 2026-11-… FALSE   http://… 41       
-#> 5 50606015 Media San Diego Sta… San Diego … 2026-11-… FALSE   https:/… 41       
+#> 1 50640430 Recap Quel'Ron Hous… — Quel’Ron… 2026-11-… FALSE   http://… 41       
+#> 2 50639902 Media Lipscomb Biso… Lipscomb B… 2026-11-… FALSE   https:/… 41       
+#> 3 50639799 Recap Amare Bynum h… — Amare By… 2026-11-… FALSE   http://… 41       
+#> 4 50639725 Recap Konieczny sco… — Chase Ko… 2026-11-… FALSE   http://… 41       
+#> 5 50639610 Recap Wilson’s 23 p… — Sonny Wi… 2026-11-… FALSE   http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-26 22:38:00 UTC
+#> ℹ Data updated: 2026-11-30 02:28:09 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.06e7 Head… Jaylen … The 76ers'… 2026-11-… FALSE   Kris … https:/… 46       
-#> 2  5.06e7 Story Friday … A Seton Ha… 2026-11-… FALSE   Brian… https:/… 28       
-#> 3  5.06e7 Prev… Clipper… New Orlean… 2026-11-… FALSE   NA     http://… 46       
-#> 4  5.06e7 Prev… Nuggets… Denver Nug… 2026-11-… FALSE   NA     http://… 46       
-#> 5  5.06e7 Prev… 76ers v… Philadelph… 2026-11-… FALSE   NA     http://… 46       
+#> 1  5.06e7 Head… Warrior… Warriors s… 2026-11-… FALSE   Antho… https:/… 46       
+#> 2  5.06e7 Head… Ja Mora… Ja Morant … 2026-11-… FALSE   NA     https:/… 46       
+#> 3  5.06e7 Recap Morant … — Ja Moran… 2026-11-… FALSE   NA     http://… 46       
+#> 4  5.06e7 Media New Orl… New Orlean… 2026-11-… FALSE   NA     https:/… 46       
+#> 5  5.06e7 Recap Franz W… — Franz Wa… 2026-11-… FALSE   NA     http://… 46       
 # }
 ```

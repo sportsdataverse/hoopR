@@ -57,8 +57,8 @@ lists every function in this family.
     date_to = "2025-10-31T23:59:59.000Z"
   ))
 #> ── KZS Matches from api.kzs.si ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-26 22:39:59 UTC
-#> # A tibble: 21 × 69
+#> ℹ Data updated: 2026-11-30 02:30:07 UTC
+#> # A tibble: 21 × 70
 #>    match_id competition_id competition_name competition_type
 #>       <int>          <int> <chr>            <chr>           
 #>  1   101846            579 Liga OTP banka   LEAGUE          
@@ -72,7 +72,7 @@ lists every function in this family.
 #>  9   101851            579 Liga OTP banka   LEAGUE          
 #> 10   101850            579 Liga OTP banka   LEAGUE          
 #> # ℹ 11 more rows
-#> # ℹ 65 more variables: competition_phase_id <int>,
+#> # ℹ 66 more variables: competition_phase_id <int>,
 #> #   competition_phase_name <chr>, transferred <lgl>, season_id <int>,
 #> #   season <int>, genius_match_id <int>, organiser_team_id <int>, round <int>,
 #> #   fiba_live_stats_url <chr>, game_index <int>, date_time <chr>,

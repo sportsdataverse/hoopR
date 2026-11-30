@@ -88,27 +88,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_news(team_id = "150", limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team News (team_id=150) from ESPN.com ──────────
-#> ℹ Data updated: 2026-11-26 22:38:26 UTC
+#> ℹ Data updated: 2026-11-30 02:28:34 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.06e7 Media Scheyer… "Scheyer r… 2026-11-… FALSE   NA     https:/… 41       
-#> 2  5.06e7 Head… Dan Hur… "Dan Hurle… 2026-11-… FALSE   Myron… https:/… 41       
-#> 3  5.06e7 Head… No. 16 … "Jon Schey… 2026-11-… FALSE   Myron… https:/… 41       
-#> 4  5.06e7 Recap No. 16 … "— John Bl… 2026-11-… FALSE   NA     http://… 41       
-#> 5  5.06e7 Prev… No. 10 … "Duke Blue… 2026-11-… FALSE   NA     http://… 41       
+#> 1  5.02e7 Story Beckham… "No. 1 Bec… 2026-11-… FALSE   Paul … https:/… 41       
+#> 2  5.00e7 Story How top… "How these… 2026-11-… FALSE   Jeff … https:/… 41       
+#> 3  5.06e7 Media Scheyer… "Scheyer r… 2026-11-… FALSE   NA     https:/… 41       
+#> 4  5.06e7 Head… Dan Hur… "Dan Hurle… 2026-11-… FALSE   Myron… https:/… 41       
+#> 5  5.06e7 Head… No. 16 … "Jon Schey… 2026-11-… FALSE   Myron… https:/… 41       
 # }
 # \donttest{
   espn_nba_team_news(team_id = "13", limit = 5)
 #> ── ESPN NBA Team News (team_id=13) from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-26 22:38:27 UTC
+#> ℹ Data updated: 2026-11-30 02:28:34 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.06e7 Prev… Lakers … Los Angele… 2026-11-… FALSE   NA     http://… 46       
-#> 2  4.96e7 Story 2026 NB… Here's eve… 2026-11-… FALSE   ESPN   https:/… 46       
-#> 3  4.16e7 Story Which N… In 2024, B… 2026-11-… FALSE   Keith… https:/… NA       
-#> 4  5.06e7 Head… Austin … Austin Rea… 2026-11-… FALSE   Dave … https:/… 46       
-#> 5  5.06e7 Story NBA Pow… Here's whe… 2026-11-… FALSE   NBA I… https:/… 46       
+#> 1  5.06e7 Recap Doncic … — Luka Don… 2026-11-… FALSE   NA     http://… 46       
+#> 2  5.06e7 Media Los Ang… Los Angele… 2026-11-… FALSE   NA     https:/… 46       
+#> 3  5.06e7 Story Wemby t… Victor Wem… 2026-11-… FALSE   Ben G… https:/… 46       
+#> 4  5.06e7 Head… Lakers'… Lakers sta… 2026-11-… FALSE   Micha… https:/… 46       
+#> 5  5.06e7 Prev… Memphis… Los Angele… 2026-11-… FALSE   NA     http://… 46       
 # }
 ```

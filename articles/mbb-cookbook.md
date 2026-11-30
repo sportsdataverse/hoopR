@@ -488,16 +488,16 @@ espn_mbb_standings(year = season)
 #> # A tibble: 365 × 87
 #>    team_id team             conference avgpointsagainst avgpointsfor gamesbehind
 #>      <int> <chr>            <chr>                 <dbl>        <dbl>       <dbl>
-#>  1    2349 UMass Lowell Ri… America E…             63.3         75.2         0  
-#>  2    2066 Binghamton Bear… America E…             68.2         70           0  
-#>  3     160 New Hampshire W… America E…             63.2         66.8         1  
-#>  4     399 UAlbany Great D… America E…             72.9         68.7         1.5
-#>  5    2378 UMBC Retrievers  America E…             75.4         69.6         1.5
-#>  6     261 Vermont Catamou… America E…             72.3         80           1.5
-#>  7    2803 Bryant Bulldogs  America E…             69.6         64.5         2  
-#>  8     311 Maine Black Bea… America E…             71.9         62           2.5
-#>  9    2885 NJIT Highlanders America E…             78           58.8         4.5
-#> 10    2724 Wichita State S… American …             69.7         87           0  
+#>  1    2349 UMass Lowell Ri… America E…             63.4         72.8         0  
+#>  2    2066 Binghamton Bear… America E…             68.2         70           0.5
+#>  3     160 New Hampshire W… America E…             63.3         67.1         1  
+#>  4    2803 Bryant Bulldogs  America E…             69.9         66.6         2  
+#>  5     399 UAlbany Great D… America E…             72.9         68.7         2  
+#>  6     311 Maine Black Bea… America E…             75.1         68.6         2.5
+#>  7    2378 UMBC Retrievers  America E…             77           67.7         2.5
+#>  8     261 Vermont Catamou… America E…             72.6         73.9         3.5
+#>  9    2885 NJIT Highlanders America E…             81           63.2         5.5
+#> 10    2724 Wichita State S… American …             69.9         85.2         0  
 #> # ℹ 355 more rows
 #> # ℹ 81 more variables: leaguewinpercent <dbl>, losses <dbl>, playoffseed <dbl>,
 #> #   pointdifferential <chr>, pointsagainst <dbl>, pointsfor <dbl>,

@@ -53,20 +53,20 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_league_leaders("scoring"))
 #> ── Fox Sports NBA league_leaders ──────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-26 22:39:18 UTC
+#> ℹ Data updated: 2026-11-30 02:29:27 UTC
 #> # A tibble: 75 × 6
 #>    players v2               gp    entity_id min   mpg  
 #>    <chr>   <chr>            <chr> <chr>     <chr> <chr>
-#>  1 1       K. Durant        19    1467      NA    NA   
-#>  2 2       K. Caldwell-Pope 19    1838      NA    NA   
-#>  3 3       B. Bogdanovic    19    1928      NA    NA   
-#>  4 4       M. Hezonja       19    2056      NA    NA   
-#>  5 5       T. Lyles         19    2061      NA    NA   
-#>  6 6       I. Hartenstein   19    2386      NA    NA   
-#>  7 7       L. Kornet        19    2431      NA    NA   
-#>  8 8       T. Young         19    2490      NA    NA   
-#>  9 9       D. Ayton         19    2492      NA    NA   
-#> 10 10      A. Simons        19    2516      NA    NA   
+#>  1 1       K. Caldwell-Pope 21    1838      NA    NA   
+#>  2 2       L. Kornet        21    2431      NA    NA   
+#>  3 3       A. Simons        21    2516      NA    NA   
+#>  4 4       K. Johnson       21    3282      NA    NA   
+#>  5 5       J. Champagnie    21    3767      NA    NA   
+#>  6 6       B. Sensabaugh    21    3852      NA    NA   
+#>  7 7       K. Ware          21    3982      NA    NA   
+#>  8 8       S. Castle        21    3993      NA    NA   
+#>  9 9       C. Spencer       21    4043      NA    NA   
+#> 10 10      J. Wells         21    4044      NA    NA   
 #> # ℹ 65 more rows
 # }
 ```

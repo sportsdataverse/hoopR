@@ -255,7 +255,7 @@ season  <- most_recent_nba_season()
 profile <- espn_nba_team_season_profile(team_id = team_id, season = season)
 
 espn_nba_team_schedule(team_id = team_id, season = season)
-#> # A tibble: 80 × 21
+#> # A tibble: 82 × 21
 #>    event_id  season season_type  week date          name  short_name opponent_id
 #>    <chr>      <int>       <int> <int> <chr>         <chr> <chr>      <chr>      
 #>  1 401909092   2027          NA    NA 2026-10-22T0… Gold… GS @ LAL   NA         
@@ -268,7 +268,7 @@ espn_nba_team_schedule(team_id = team_id, season = season)
 #>  8 401909921   2027          NA    NA 2026-11-03T0… Miam… MIA @ LAL  NA         
 #>  9 401909934   2027          NA    NA 2026-11-05T0… Los … LAL @ SAC  NA         
 #> 10 401909294   2027          NA    NA 2026-11-07T0… Port… POR @ LAL  NA         
-#> # ℹ 70 more rows
+#> # ℹ 72 more rows
 #> # ℹ 13 more variables: opponent_abbrev <chr>, home_away <chr>,
 #> #   neutral_site <lgl>, conference_competition <lgl>, venue_id <chr>,
 #> #   venue_name <chr>, venue_city <chr>, venue_state <chr>, broadcast <chr>,
@@ -380,9 +380,9 @@ espn_nba_leaders(season = most_recent_nba_season())
 #>  5   2027           2 pointsPerGame PTS          3032977    NA           14     
 #>  6   2027           2 pointsPerGame PTS          3975       NA           9      
 #>  7   2027           2 pointsPerGame PTS          4065648    NA           2      
-#>  8   2027           2 pointsPerGame PTS          3934672    NA           18     
-#>  9   2027           2 pointsPerGame PTS          4431678    NA           20     
-#> 10   2027           2 pointsPerGame PTS          3936299    NA           7      
+#>  8   2027           2 pointsPerGame PTS          3936299    NA           7      
+#>  9   2027           2 pointsPerGame PTS          3934672    NA           18     
+#> 10   2027           2 pointsPerGame PTS          6583       NA           27     
 #> # ℹ 390 more rows
 #> # ℹ 4 more variables: team_abbrev <chr>, value <dbl>, rank <int>,
 #> #   display_value <chr>
