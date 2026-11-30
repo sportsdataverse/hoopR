@@ -22,7 +22,7 @@ are read in \code{game_play_number} order.}
 }
 \value{
 \code{pbp} as a tibble, rows in their input order, plus these columns.
-They are \code{NA} on a play before its game's first play that names an
+They are \code{NA} on a play before its period's first play that names an
 offense, on every play of a game without one, and on a play without a
 \code{game_id} (such a play belongs to no game; a warning counts them), where
 \code{sc_play_pts} is 0. Columns of these names already in \code{pbp} are replaced.\tabular{lll}{
@@ -45,8 +45,10 @@ columns, value for value, as sportsdataverse-py's \code{second_chance_plays()}
 function's output on real games.
 
 \strong{Possessions and offensive rebounds.} A field-goal attempt, a free throw
-(not a technical), a turnover or a rebound names the offense; a possession
-runs until such a play is the other team's or the period ends. An
+(read by the play type; not a technical), a turnover or a rebound names the
+offense; a possession runs until such a play is the other team's or the
+period ends (a play before its period's first play that names an offense
+belongs to no possession). An
 \strong{offensive rebound} is a rebound by the team on offense, team rebounds
 included, but not the dead-ball one between two free throws of a trip, one
 after a technical free throw, or one with no time left (period clock 0).
@@ -63,8 +65,8 @@ A college technical free throw carries no marker in ESPN's feed, so it is a
 normal free throw there (its rebound can open a window).
 
 \strong{Where hoopR and sportsdataverse-py differ} (inputs the releases never
-carry): a play without a \code{game_id} belongs to no game here, with a warning
-(sdv-py counts such plays as one game of their own); a game whose first play
+carry): a play without a \code{game_id} belongs to no game here, kept untagged
+with a warning (sdv-py drops it, with a warning); a game whose first play
 lacks \code{home_team_id} or \code{away_team_id} takes them from its first play that
 has them (sdv-py stops); and a \code{NaN} in a number column (clock, score,
 coordinate) reads as missing (polars orders \code{NaN} above every number).

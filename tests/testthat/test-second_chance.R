@@ -167,13 +167,14 @@ test_that("the second-chance plays, team box and player box match sdv-py on ever
       # the oracle stacks every case: keep this case's input columns, then the six tags
       o <- o[, c(setdiff(names(pbp), sc_tags), sc_tags), drop = FALSE]
       if (case == "null_game_id") {
-        # a play without a game_id belongs to no game here (sdv-py makes a game of them): no tags
-        none <- is.na(o$game_id)
+        # a play without a game_id belongs to no game here, kept with no tags
+        # (sdv-py drops it, with a warning)
+        none <- is.na(pbp$game_id)
         expect_equal(sum(none), 3L, info = info)
+        expect_false(anyNA(o$game_id), info = info)
         expect_true(all(is.na(plays$possession_number[none])), info = info)
         expect_true(all(plays$sc_play_pts[none] == 0L), info = info)
         plays <- plays[!none, , drop = FALSE]
-        o <- o[!none, , drop = FALSE]
       }
       sc_expect_frame(plays, o, paste(info, "plays"), typed = sc_tags)
       keep <- function(x) x[!is.na(x$game_id), , drop = FALSE]
@@ -323,6 +324,64 @@ test_that("the fixtures cover every edge case, each ruled as the spec says", {
     grepl("free ?throw", mbb$type_text, ignore.case = TRUE) & mbb$sc_play_pts == 1L
   expect_true(any(ft))
   expect_false(any(mbb$shooting_play[ft] %in% TRUE))
+})
+
+test_that("a free throw names the offense by its play type, and a possession ends with its period", {
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("bit64")
+  # MBB 401700233 marks every free throw shooting_play false: the dead-ball team
+  # rebound between two free throws (play 119) opens no window, so 2348's free
+  # throws at 126 and 232 do not count; those after a real offensive rebound
+  # (360, 361) do
+  pbp <- sc_inputs("mbb")$pbp
+  g <- pbp[as.integer(as.character(pbp$game_id)) == 401700233L, , drop = FALSE]
+  plays <- mbb_second_chance_plays(g)
+  gpn <- as.integer(plays$game_play_number)
+  pts <- plays$sc_play_pts[match(c(126L, 232L, 360L, 361L), gpn)]
+  expect_identical(pts, c(0L, 0L, 1L, 1L))
+  expect_identical(plays$chance_number[gpn %in% 120:126], rep(1L, 7L))
+  team <- as.data.frame(mbb_team_second_chance_box(g))
+  expect_identical(team$sc_ftm[team$team_id == 2348L], 2L)
+  # no possession spans two periods (the plays before a period's first play that
+  # names an offense used to carry the last period's possession)
+  for (league in sc_leagues) {
+    p <- as.data.frame(sc_fn(league, "second_chance_plays")(sc_inputs(league)$pbp))
+    p <- p[!is.na(p$possession_number) & !is.na(p$period_number), , drop = FALSE]
+    periods <- tapply(p$period_number, paste(p$game_id, p$possession_number), function(x) length(unique(x)))
+    expect_true(all(periods == 1L), info = league)
+  }
+})
+
+test_that("a supplied player box with no rows is an empty roster, and a fractional season key stops", {
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("bit64")
+  inputs <- sc_inputs("nba")
+  ids <- unique(as.integer(as.character(inputs$pbp$game_id)))
+  one <- inputs$pbp[as.integer(as.character(inputs$pbp$game_id)) == ids[1], , drop = FALSE]
+  other_box <- inputs$player_box[as.integer(as.character(inputs$player_box$game_id)) != ids[1], , drop = FALSE]
+  expect_identical(nrow(nba_player_second_chance_box(one, inputs$player_box[0, , drop = FALSE])), 0L)
+  expect_identical(nrow(nba_player_second_chance_box(one, other_box)), 0L)
+  expect_gt(nrow(nba_player_second_chance_box(one)), 0L)
+  team <- nba_team_second_chance_box(inputs$pbp)
+  games <- cbind(team, season = 2025, season_type = 2)
+  expect_identical(nrow(nba_team_second_chance_season(games)), nrow(nba_team_second_chance_season(
+    cbind(team, season = 2025L, season_type = 2L)
+  )))
+  games$season_type[1] <- 2.5
+  expect_error(nba_team_second_chance_season(games), "season_type.*whole number")
+  games$season_type <- "2.5"
+  expect_error(nba_team_second_chance_season(games), "season_type.*whole number")
+  games$season_type <- NaN
+  expect_error(nba_team_second_chance_season(games), "season_type.*whole number")
+  games$season_type <- "2.0"
+  expect_identical(nrow(nba_team_second_chance_season(games)), nrow(nba_team_second_chance_season(
+    cbind(team, season = 2025L, season_type = 2L)
+  )))
+  players <- nba_player_second_chance_box(inputs$pbp, inputs$player_box)
+  expect_error(
+    nba_player_second_chance_season(cbind(players, season = 2024.5, season_type = 2L)),
+    "season.*whole number"
+  )
 })
 
 test_that("many games in any row order give each game's own counts and tags, rows back in input order", {

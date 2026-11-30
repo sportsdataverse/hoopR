@@ -17,8 +17,8 @@ mbb_player_second_chance_box(pbp, player_box = NULL)
 returned by \code{\link[=load_nba_player_box]{load_nba_player_box()}} or \code{\link[=load_mbb_player_box]{load_mbb_player_box()}} (needs
 \code{game_id}, \code{team_id} and \code{athlete_id}). When given, every boxed player of
 a counted game gets a row (zeros without a second-chance play) and a play
-crediting a player to the other team is left out; without one, every
-player on a counted play gets a row.}
+crediting a player to the other team is left out (a box with no rows
+gives no rows); without one, every player on a counted play gets a row.}
 }
 \value{
 A tibble, one row per game, player and team, sorted by \code{game_id},

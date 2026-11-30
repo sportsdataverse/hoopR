@@ -8,7 +8,11 @@ replays them without sdv-py or a network:
   overtime game by ``game_id`` (401703371) and the first 2024-25 game by ``game_id`` with a technical free throw the
   offense shot inside a second-chance window;
 * men's college 401721104 (2024-25), the first 2024-25 overtime game by ``game_id`` (401700195) and 401700233 (a
-  feed that marks every free throw ``shooting_play`` false: the count reads a free throw by its play type).
+  feed that marks every free throw ``shooting_play`` false: a free throw is read by its play type);
+* NBA 401810108 (2025-26: a technical free throw before the third quarter's first play that names an offense,
+  after a second quarter that ends on an offensive rebound: it belongs to no possession) and men's college
+  401824858 and 401829458 (2025-26: a stretch the feed wrote with the sides' scores swapped) and 401827664
+  (2025-26: a rescinded free throw), for sdv-py #1430's possession rules and #1431's running score.
 
 These are sdv-py's own fixture games (``tests/fixtures/second_chance``) plus the technical free-throw game; the four
 spec games' reference counts (``hand_counts.yaml``, written before sdv-py's module ran on them) are copied to
@@ -160,9 +164,15 @@ inputs = {
         [
             _games("nba", 2024, [401616465], False, False),
             _games("nba", 2025, [], True, True),
+            _games("nba", 2026, [401810108], False, False),
         ]
     ),
-    "mbb": _frames([_games("mbb", 2025, [401721104, 401700233], True, False)]),
+    "mbb": _frames(
+        [
+            _games("mbb", 2025, [401721104, 401700233], True, False),
+            _games("mbb", 2026, [401824858, 401829458, 401827664], False, False),
+        ]
+    ),
 }
 
 

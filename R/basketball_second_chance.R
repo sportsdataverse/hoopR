@@ -10,8 +10,10 @@
 #' function's output on real games.
 #'
 #' **Possessions and offensive rebounds.** A field-goal attempt, a free throw
-#' (not a technical), a turnover or a rebound names the offense; a possession
-#' runs until such a play is the other team's or the period ends. An
+#' (read by the play type; not a technical), a turnover or a rebound names the
+#' offense; a possession runs until such a play is the other team's or the
+#' period ends (a play before its period's first play that names an offense
+#' belongs to no possession). An
 #' **offensive rebound** is a rebound by the team on offense, team rebounds
 #' included, but not the dead-ball one between two free throws of a trip, one
 #' after a technical free throw, or one with no time left (period clock 0).
@@ -28,8 +30,8 @@
 #' normal free throw there (its rebound can open a window).
 #'
 #' **Where hoopR and sportsdataverse-py differ** (inputs the releases never
-#' carry): a play without a `game_id` belongs to no game here, with a warning
-#' (sdv-py counts such plays as one game of their own); a game whose first play
+#' carry): a play without a `game_id` belongs to no game here, kept untagged
+#' with a warning (sdv-py drops it, with a warning); a game whose first play
 #' lacks `home_team_id` or `away_team_id` takes them from its first play that
 #' has them (sdv-py stops); and a `NaN` in a number column (clock, score,
 #' coordinate) reads as missing (polars orders `NaN` above every number).
@@ -45,7 +47,7 @@
 #'   are read in `game_play_number` order.
 #'
 #' @return `pbp` as a tibble, rows in their input order, plus these columns.
-#'   They are `NA` on a play before its game's first play that names an
+#'   They are `NA` on a play before its period's first play that names an
 #'   offense, on every play of a game without one, and on a play without a
 #'   `game_id` (such a play belongs to no game; a warning counts them), where
 #'   `sc_play_pts` is 0. Columns of these names already in `pbp` are replaced.
@@ -180,8 +182,8 @@ mbb_team_second_chance_box <- function(pbp) {
 #'   returned by [load_nba_player_box()] or [load_mbb_player_box()] (needs
 #'   `game_id`, `team_id` and `athlete_id`). When given, every boxed player of
 #'   a counted game gets a row (zeros without a second-chance play) and a play
-#'   crediting a player to the other team is left out; without one, every
-#'   player on a counted play gets a row.
+#'   crediting a player to the other team is left out (a box with no rows
+#'   gives no rows); without one, every player on a counted play gets a row.
 #'
 #' @return A tibble, one row per game, player and team, sorted by `game_id`,
 #'   `team_id` and `athlete_id` (or zero rows with these columns). Plays
@@ -240,8 +242,8 @@ mbb_player_second_chance_box <- function(pbp, player_box = NULL) {
 #'
 #' @param team_box [nba_team_second_chance_box()]'s rows with `season` and
 #'   `season_type` (ESPN's: 2 regular season, 3 postseason; any other kept as
-#'   its own rows) joined on, and `points` (the team's points) when
-#'   `sc_pts_share` is wanted.
+#'   its own rows; a fraction stops) joined on, and `points` (the team's
+#'   points) when `sc_pts_share` is wanted.
 #'
 #' @return A tibble, one row per `season`, `season_type` and `team_id`, in
 #'   that order (or zero rows with these columns). Counts are summed with
@@ -318,7 +320,7 @@ mbb_team_second_chance_season <- function(team_box) {
 #' sportsdataverse-py's `player_second_chance_season()`.
 #'
 #' @param player_box [nba_player_second_chance_box()]'s rows with `season` and
-#'   `season_type` joined on.
+#'   `season_type` joined on (whole numbers; a fraction stops).
 #'
 #' @return A tibble, one row per `season`, `season_type`, `athlete_id` and
 #'   `team_id`, in that order (or zero rows with these columns). Counts are
@@ -480,7 +482,9 @@ mbb_player_second_chance_season <- function(player_box) {
   txt <- .sc_chr(col("text"))
   shoot <- .sc_lgl(col("shooting_play"))
   made <- .sc_lgl(col("scoring_play"))
-  is_ft <- shoot & .sc_has(tt, "free ?throw")
+  # a free throw by its play type: some college feeds leave shooting_play
+  # false on every free throw
+  is_ft <- .sc_has(tt, "free ?throw")
   fga <- shoot & !is_ft
   clocks <- intersect(.SC_CLOCKS, names(pbp))
   clk <- .sc_num(pbp[[clocks[1]]][ord])
@@ -513,7 +517,7 @@ mbb_player_second_chance_season <- function(player_box) {
     made = made,
     tov = .sc_has(tt, "turnover") | tt == "Traveling",
     reb = .sc_has(tt, "rebound"),
-    ftc = .sc_has(tt, "free ?throw"),
+    ftc = is_ft,
     athlete_1 = if ("athlete_id_1" %in% names(pbp)) .sc_int(col("athlete_id_1")),
     athlete_2 = if ("athlete_id_2" %in% names(pbp)) .sc_int(col("athlete_id_2"))
   )
@@ -576,7 +580,17 @@ mbb_player_second_chance_season <- function(player_box) {
   oreb_e[is.na(oreb_e)] <- FALSE
   poss <- rep(NA_real_, n)
   poss[e] <- .sc_group_cumsum(as.integer(new_e), ge)
-  p$poss <- .gs_ffill(poss, g)
+  # a play belongs to the last possession of its own period: one before its
+  # period's first play that names an offense belongs to none
+  # (the last such play's period as it is, NA included, as sdv-py's join_asof)
+  last_e <- rep(NA_integer_, n)
+  last_e[e] <- e
+  last_e <- .gs_ffill(last_e, g)
+  poss <- poss[last_e]
+  poss_per <- p$period[last_e]
+  # (a play that names the offense is its own possession's, whatever its period)
+  poss[!off & (is.na(poss_per) | is.na(p$period) | poss_per != p$period)] <- NA_real_
+  p$poss <- poss
   p$new <- p$oreb <- rep(FALSE, n)
   p$new[e] <- new_e
   p$oreb[e] <- oreb_e
@@ -587,18 +601,14 @@ mbb_player_second_chance_season <- function(player_box) {
 
 #' The second-chance tags of every play: the possession's offense, its chance
 #' number, the possession and window flags, a counted play by the offense
-#' (`cnt`), its event points (`pts`) and the rise of the offense's highest score
-#' so far in the game (`own_rise`)
+#' (`cnt`), its event points (`pts`) and the rise of the offense's kept score
+#' (`own_rise`: [.sc_score_rise()] of the [.sc_unswapped()] running score, as
+#' sdv-py's `_dh` / `_da`)
 #' @keywords internal
 #' @noRd
 .sc_window <- function(p) {
   g <- p$game
-  rise <- function(s) {
-    hi <- .sc_group_cummax(s, g)
-    prev <- .gs_lag(hi, g)
-    prev[is.na(prev)] <- 0
-    hi - prev
-  }
+  kept <- .sc_unswapped(p$hs, p$as, p$made, p$team, p$home_team, p$away_team, g)
   in_poss <- !is.na(p$poss)
   # a possession's rows are contiguous: its key is the running count of starts
   pkey <- ifelse(in_poss, cumsum(p$new), NA_integer_)
@@ -616,7 +626,7 @@ mbb_player_second_chance_season <- function(player_box) {
   p$scp <- scp
   p$pkey <- pkey
   home_offense <- .gs_same(p$offense, p$home)
-  p$own_rise <- ifelse(home_offense, rise(p$hs), rise(p$as))
+  p$own_rise <- ifelse(home_offense, .sc_score_rise(kept$hs, g), .sc_score_rise(kept$as, g))
   p$win <- p$chance >= 2L
   cnt <- p$win & p$team == p$offense
   p$cnt <- !is.na(cnt) & cnt
@@ -779,7 +789,8 @@ mbb_player_second_chance_season <- function(player_box) {
     )
     counted <- merge(shooter, passer, by = c("game_id", "team_id", "athlete_id"), all = TRUE, sort = FALSE)
   }
-  if (!is.null(player_box) && nrow(player_box) > 0L) {
+  # a supplied box with no rows is an empty roster, not a missing box
+  if (!is.null(player_box)) {
     boxed <- data.frame(
       game_id = .sc_int(player_box$game_id),
       team_id = .sc_int(player_box$team_id),
@@ -874,7 +885,8 @@ mbb_player_second_chance_season <- function(player_box) {
 }
 
 #' A season key column as integer: a string that is not a number stops (as
-#' sdv-py's cast raises); a fraction is truncated, as both packages do
+#' sdv-py's cast raises), and so does a fraction (sdv-py's `_season_keys`
+#' raises rather than truncating 2.5 into season type 2)
 #' @keywords internal
 #' @noRd
 .sc_key_int <- function(x, name) {
@@ -882,11 +894,62 @@ mbb_player_second_chance_season <- function(player_box) {
   v <- .sc_int(x)
   bad <- is.na(v) & !is.na(x)
   if (is.character(x)) bad <- bad & nzchar(trimws(x))
+  num <- .sc_num(x)
+  bad <- bad | is.nan(num) | (!is.na(num) & is.finite(num) & num != trunc(num))
   if (any(bad)) {
     example <- as.character(x[bad][1])
     cli::cli_abort("{.field {name}} must be a whole number; got {.val {example}}.")
   }
   v
+}
+
+# ---- the running score (sdv-py's nba_game_splits._unswapped / _score_rise) ----
+
+#' Each side's running score with every stretch the feed wrote with the sides
+#' swapped put back, per game (`g`, contiguous): a row whose two scores are the
+#' previous row's exchanged, 4 or more apart, is a switch; the last stretch is
+#' right, and a stretch with an odd number of switches after it is swapped back
+#' only when more of its scoring plays raise the other team's column than the
+#' scorer's
+#' @keywords internal
+#' @noRd
+.sc_unswapped <- function(hs, as, made, team, home, away, g) {
+  if (!length(g)) return(list(hs = hs, as = as))
+  ph <- .gs_lag(hs, g)
+  pa <- .gs_lag(as, g)
+  sw <- as.integer(!is.na(ph) & hs == pa & as == ph & abs(hs - as) >= 4)
+  # the switches after each row, within its game (constant on a stretch)
+  after <- rev(.sc_group_cumsum(rev(sw), rev(g))) - sw
+  up_h <- !is.na(ph) & hs > ph
+  up_a <- !is.na(pa) & as > pa
+  by_home <- made & .gs_same(team, home)
+  by_away <- made & .gs_same(team, away)
+  wrong <- (by_home & up_a & !up_h) | (by_away & up_h & !up_a)
+  right <- (by_home & up_h & !up_a) | (by_away & up_a & !up_h)
+  # a stretch is one block of rows (after never rises within a game)
+  n <- length(g)
+  k <- cumsum(c(TRUE, g[-1L] != g[-n] | after[-1L] != after[-n]))
+  n_wrong <- rowsum(as.integer(wrong), k, reorder = FALSE)[k, 1L]
+  n_right <- rowsum(as.integer(right), k, reorder = FALSE)[k, 1L]
+  flip <- after %% 2L == 1L & n_wrong > n_right
+  list(hs = ifelse(flip, as, hs), as = ifelse(flip, hs, as))
+}
+
+#' A side's points on each play, per game (`g`, contiguous): the rise of the
+#' score it keeps (its highest so far, capped at the highest on a later row,
+#' then never falling), so a stale dip it recovers from adds nothing and a
+#' score it never gets back to is taken off where it was scored
+#' @keywords internal
+#' @noRd
+.sc_score_rise <- function(s, g) {
+  if (!length(s)) return(s)
+  later <- .sc_lead(rev(.sc_group_cummax(rev(s), rev(g))), g)
+  later[is.na(later)] <- s[is.na(later)]
+  m <- pmin(.sc_group_cummax(s, g), later)
+  level <- -rev(.sc_group_cummax(rev(-m), rev(g)))
+  prev <- .gs_lag(level, g)
+  prev[is.na(prev)] <- 0
+  level - prev
 }
 
 # ---- small helpers ----
