@@ -32,12 +32,13 @@ sc_tags <- c(
 )
 sc_cases <- c(
   "scored", "no_points_attempted", "no_assist_passer", "null_game_id", "midgame",
-  "nulls", "coordinates"
+  "nulls", "coordinates", "two_clocks", "heave"
 )
 # the generator's NULL_COLS, in its order
 sc_null_cols <- c(
   "period_number", "home_score", "away_score", "type_text", "text", "shooting_play",
-  "scoring_play", "team_id", "start_quarter_seconds_remaining", "start_period_seconds_remaining"
+  "scoring_play", "team_id", "start_quarter_seconds_remaining", "start_period_seconds_remaining",
+  "athlete_id_1", "athlete_id_2", "points_attempted", "game_play_number"
 )
 
 sc_inputs <- function(league) {
@@ -69,7 +70,8 @@ sc_case <- function(case, pbp) {
       i <- seq_len(nrow(pbp)) - 1L
       for (j in seq_along(sc_null_cols)) {
         col <- sc_null_cols[j]
-        if (col %in% names(pbp)) pbp[[col]][(i + 7L * (j - 1L)) %% 23L == 0L] <- NA
+        hit <- (i + 7L * (j - 1L)) %% 23L == 0L | i %% 41L == 40L
+        if (col %in% names(pbp)) pbp[[col]][hit] <- NA
       }
       pbp
     },
@@ -78,6 +80,32 @@ sc_case <- function(case, pbp) {
       pbp <- pbp[, setdiff(names(pbp), "points_attempted"), drop = FALSE]
       pbp$x_legacy <- ifelse(i %% 11L == 0L, NA, ifelse(i %% 5L == 0L, 230, ifelse(i %% 7L == 0L, 150, 0)))
       pbp$y_legacy <- ifelse(i %% 7L == 0L, 200, 10)
+      pbp
+    },
+    two_clocks = {
+      i <- seq_len(nrow(pbp)) - 1L
+      sq <- "start_quarter_seconds_remaining"
+      sp <- "start_period_seconds_remaining"
+      have <- if (sq %in% names(pbp)) sq else sp
+      pbp[[have]] <- as.double(pbp[[have]])
+      pbp[[setdiff(c(sq, sp), have)]] <- pbp[[have]] + 1
+      pbp[[sq]][i %% 3L == 0L] <- NA
+      pbp[[sp]][i %% 5L == 0L] <- NA
+      pbp
+    },
+    heave = {
+      i <- seq_len(nrow(pbp)) - 1L
+      shot <- pbp$shooting_play %in% TRUE & !grepl("free ?throw", pbp$type_text, ignore.case = TRUE)
+      missed <- shot & pbp$scoring_play %in% FALSE
+      txt <- ifelse(is.na(pbp$text), "", pbp$text)
+      add <- ifelse(missed & i %% 4L == 0L, " heave",
+        ifelse(missed & i %% 4L == 1L, " Heaven",
+          ifelse(missed & i %% 4L == 2L, " \u00c9heave",
+            ifelse(shot & pbp$scoring_play %in% TRUE & i %% 4L == 3L, " heave", NA)
+          )
+        )
+      )
+      pbp$text <- ifelse(is.na(add), pbp$text, paste0(txt, add))
       pbp
     }
   )
@@ -91,8 +119,13 @@ sc_pick <- function(o, case, league) {
   o
 }
 
-sc_expect_frame <- function(r, o, info) {
+# `typed`: the columns the function makes, whose R type must be the oracle's
+# (Int32 / Int64 integer, Float64 double, Boolean logical)
+sc_expect_frame <- function(r, o, info, typed = names(o)) {
   r <- as.data.frame(r)
+  for (col in intersect(typed, names(r))) {
+    expect_identical(typeof(r[[col]]), typeof(o[[col]]), info = paste(info, col, "type"))
+  }
   expect_identical(names(r), names(o), info = info)
   expect_equal(nrow(r), nrow(o), info = info)
   if (nrow(r) != nrow(o) || !identical(names(r), names(o))) return(invisible())
@@ -109,7 +142,7 @@ sc_expect_frame <- function(r, o, info) {
 # run `expr`, expecting the missing-game_id warning only for the null_game_id case
 sc_run <- function(case, expr) {
   if (case == "null_game_id") {
-    expect_warning(value <- expr, "3 pbp rows without a game_id belong to no game")
+    expect_warning(value <- expr, "left out 3 plays without a numeric game_id")
   } else {
     expect_no_warning(value <- expr)
   }
@@ -142,7 +175,7 @@ test_that("the second-chance plays, team box and player box match sdv-py on ever
         plays <- plays[!none, , drop = FALSE]
         o <- o[!none, , drop = FALSE]
       }
-      sc_expect_frame(plays, o, paste(info, "plays"))
+      sc_expect_frame(plays, o, paste(info, "plays"), typed = sc_tags)
       keep <- function(x) x[!is.na(x$game_id), , drop = FALSE]
       team <- sc_run(case, sc_fn(league, "team_second_chance_box")(pbp))
       sc_expect_frame(team, keep(sc_pick(oracle$team_box, case, league)), paste(info, "team_box"))
@@ -325,7 +358,7 @@ test_that("many games in any row order give each game's own counts and tags, row
   expect_identical(nba_player_second_chance_box(wide), nba_player_second_chance_box(pbp))
 })
 
-test_that("before tip-off and on bad input: the empty schema, or a clear error", {
+test_that("with no play that names an offense, and on bad input: the empty schema, or a clear error", {
   skip_if_not_installed("arrow")
   skip_if_not_installed("bit64")
   inputs <- sc_inputs("nba")
@@ -337,9 +370,9 @@ test_that("before tip-off and on bad input: the empty schema, or a clear error",
     expect_identical(nrow(x), 0L)
     expect_identical(types(x), types(like))
   }
-  # no rows; rows but no play that names an offense yet (tip-off, a foul, a substitution)
+  # no rows; rows but no play that names an offense (fouls, substitutions, timeouts)
   pregame <- pbp[!grepl("(?i)shot|layup|dunk|jump|throw|turnover|rebound|tip|hook|bank|alley|traveling",
-    pbp$type_text, perl = TRUE) & !pbp$shooting_play, , drop = FALSE]
+    pbp$type_text, perl = TRUE) & !(pbp$shooting_play %in% TRUE), , drop = FALSE]
   expect_gt(nrow(pregame), 0L)
   for (none in list(pbp[0, , drop = FALSE], pregame)) {
     expect_empty_like(nba_team_second_chance_box(none), full_team)
@@ -353,7 +386,10 @@ test_that("before tip-off and on bad input: the empty schema, or a clear error",
   # every game_id missing: no game, one warning
   blank <- pbp
   blank$game_id <- NA
-  expect_warning(team <- nba_team_second_chance_box(blank), "without a game_id")
+  expect_warning(team <- nba_team_second_chance_box(blank), "without a numeric game_id")
+  expect_warning(blank_plays <- nba_second_chance_plays(blank), "without a numeric game_id")
+  expect_identical(nrow(blank_plays), nrow(blank))
+  expect_true(all(is.na(blank_plays$possession_number)))
   expect_empty_like(team, full_team)
   # the season sums of nothing
   season <- nba_team_second_chance_season(cbind(full_team[0, ], season = integer(), season_type = integer()))
@@ -372,4 +408,39 @@ test_that("before tip-off and on bad input: the empty schema, or a clear error",
   bad <- cbind(full_team, season = 2025L, season_type = "regular")
   expect_error(nba_team_second_chance_season(bad), "season_type")
   expect_error(nba_second_chance_plays(list(a = 1)), "data frame")
+})
+
+# the documented divergences from sdv-py (inputs the releases never carry):
+# no oracle, so each is checked against the unedited input
+test_that("a game whose first play lacks its team ids takes them from a later play", {
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("bit64")
+  inputs <- sc_inputs("nba")
+  pbp <- inputs$pbp
+  first <- !duplicated(as.character(pbp$game_id))
+  edited <- pbp
+  edited$home_team_id[first] <- NA
+  edited$away_team_id[first] <- NA
+  expect_identical(nba_team_second_chance_box(edited), nba_team_second_chance_box(pbp))
+  expect_identical(
+    nba_player_second_chance_box(edited, inputs$player_box),
+    nba_player_second_chance_box(pbp, inputs$player_box)
+  )
+})
+
+test_that("a NaN number reads as missing", {
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("bit64")
+  pbp <- sc_inputs("nba")$pbp
+  rows <- seq(3L, nrow(pbp), by = 17L)
+  with_na <- with_nan <- pbp
+  for (col in c("start_quarter_seconds_remaining", "home_score", "away_score")) {
+    with_na[[col]] <- as.double(with_na[[col]])
+    with_nan[[col]] <- as.double(with_nan[[col]])
+    with_na[[col]][rows] <- NA_real_
+    with_nan[[col]][rows] <- NaN
+  }
+  expect_identical(nba_team_second_chance_box(with_nan), nba_team_second_chance_box(with_na))
+  sc <- c("possession_number", "chance_number", "is_second_chance_play", "sc_play_pts")
+  expect_identical(nba_second_chance_plays(with_nan)[sc], nba_second_chance_plays(with_na)[sc])
 })

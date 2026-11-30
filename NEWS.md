@@ -320,7 +320,7 @@ the sections below.
   in progress and need no network. Same columns and values as
   sportsdataverse-py's `nba_second_chance` module; a parity test replays its
   output on six real games (NBA and men's college, overtime, a technical free
-  throw in a window, a feed that marks no free throw a shooting play) in seven
+  throw in a window, a feed that marks no free throw a shooting play) in nine
   cases, and the four reference-counted games match their counts. Where the
   two differ (inputs the releases never carry): a play without a `game_id`
   belongs to no game here, with a warning; a game whose first play lacks its

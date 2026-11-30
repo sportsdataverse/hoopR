@@ -214,7 +214,7 @@ mbb_team_second_chance_box <- function(pbp) {
 #' sc <- nba_player_second_chance_box(pbp[pbp$game_id == gid, ], pb[pb$game_id == gid, ])
 #' sc[order(-sc$sc_pts), ]
 nba_player_second_chance_box <- function(pbp, player_box = NULL) {
-  .sc_player_box(.sc_tagged(pbp, c("athlete_id_1", "athlete_id_2")), player_box)
+  .sc_player_box_checked(pbp, player_box)
 }
 
 #' @rdname nba_player_second_chance_box
@@ -225,7 +225,7 @@ nba_player_second_chance_box <- function(pbp, player_box = NULL) {
 #' pb <- load_mbb_player_box(2025)
 #' mbb_player_second_chance_box(pbp[pbp$game_id == gid, ], pb[pb$game_id == gid, ])
 mbb_player_second_chance_box <- function(pbp, player_box = NULL) {
-  .sc_player_box(.sc_tagged(pbp, c("athlete_id_1", "athlete_id_2")), player_box)
+  .sc_player_box_checked(pbp, player_box)
 }
 
 #' **Second-chance team season: the team box summed per season and season type**
@@ -435,7 +435,7 @@ mbb_player_second_chance_season <- function(player_box) {
   miss <- is.na(gid)
   if (any(miss)) {
     n <- sum(miss)
-    cli::cli_warn("second_chance: {n} pbp row{?s} without a {.field game_id} belong{?s/} to no game")
+    cli::cli_warn("second-chance count: left out {n} play{?s} without a numeric {.field game_id}.")
   }
   pn <- .sc_num(pbp$game_play_number)
   # play order within each game; a missing play number sorts first, as in sdv-py
@@ -460,8 +460,9 @@ mbb_player_second_chance_season <- function(player_box) {
     cli::cli_abort("The second-chance count needs {.field {missing}}.")
   }
   if (!any(.SC_CLOCKS %in% names(pbp))) {
-    clocks <- .SC_CLOCKS
-    cli::cli_abort("The second-chance count needs a period clock: {.or {.field {clocks}}}.")
+    quarter <- .SC_CLOCKS[1]
+    period <- .SC_CLOCKS[2]
+    cli::cli_abort("The second-chance count needs a period clock: {.field {quarter}} or {.field {period}}.")
   }
   invisible(pbp)
 }
@@ -746,6 +747,14 @@ mbb_player_second_chance_season <- function(player_box) {
   x
 }
 
+#' The player box of `pbp`, `player_box` checked before the plays are tagged
+#' @keywords internal
+#' @noRd
+.sc_player_box_checked <- function(pbp, player_box) {
+  if (!is.null(player_box)) .sc_need(player_box, c("game_id", "team_id", "athlete_id"), "player_box")
+  .sc_player_box(.sc_tagged(pbp, c("athlete_id_1", "athlete_id_2")), player_box)
+}
+
 .sc_player_box <- function(p, player_box) {
   cnt_cols <- c("sc_fga", "sc_fgm", "sc_fg3a", "sc_fg3m", "sc_fta", "sc_ftm", "sc_ast")
   counted <- data.frame(game_id = integer(), team_id = integer(), athlete_id = integer())
@@ -768,7 +777,6 @@ mbb_player_second_chance_season <- function(player_box) {
     )
     counted <- merge(shooter, passer, by = c("game_id", "team_id", "athlete_id"), all = TRUE, sort = FALSE)
   }
-  if (!is.null(player_box)) .sc_need(player_box, c("game_id", "team_id", "athlete_id"), "player_box")
   if (!is.null(player_box) && nrow(player_box) > 0L) {
     boxed <- data.frame(
       game_id = .sc_int(player_box$game_id),
@@ -863,11 +871,12 @@ mbb_player_second_chance_season <- function(player_box) {
   list(out = out, group = group)
 }
 
-#' A season key column as integer; a value that is not a whole number stops
-#' (sdv-py's cast to Int64 raises too)
+#' A season key column as integer: a string that is not a number stops (as
+#' sdv-py's cast raises); a fraction is truncated, as both packages do
 #' @keywords internal
 #' @noRd
 .sc_key_int <- function(x, name) {
+  if (is.factor(x)) x <- as.character(x)
   v <- .sc_int(x)
   bad <- is.na(v) & !is.na(x)
   if (is.character(x)) bad <- bad & nzchar(trimws(x))

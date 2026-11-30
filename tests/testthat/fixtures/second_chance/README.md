@@ -19,10 +19,12 @@ Cases (the R test makes the same edit to the one input per league): `scored` (as
 `no_points_attempted` (the column dropped: a three from the text and location), `no_assist_passer` (`athlete_id_2`
 dropped: the team box's assist test needs no passer; the player box needs the column), `null_game_id` (plays 5, 6
 and 7 of each league's first game without a `game_id`), `midgame` (each game's plays up to its middle play
-number: a game in progress), `nulls` (period, scores, type, text, the shot and score flags, team and clocks missing
-on a fixed pattern of rows: the null rules) and `coordinates` (no `points_attempted`; `x_legacy` / `y_legacy` on a
-fixed pattern of rows: a three by location). The last two are edits the releases never carry; they pin rules the
-real games do not reach. Season oracles (`team_season`, `team_season_no_points`, `player_season`) are for `scored`.
+number: a game in progress), `nulls` (the generator's `NULL_COLS` missing on a fixed pattern of rows, some rows
+several at once: the null rules), `coordinates` (no `points_attempted`; `x_legacy` / `y_legacy` on a fixed pattern
+of rows: a three by location), `two_clocks` (both period clocks, a second apart, each missing on its own rows: the
+clock fallback) and `heave` (shot texts that name a heave or only look like one, "Heaven" and an accented
+"Éheave": the heave rule and its word boundary). The last four are edits the releases never carry; they pin rules
+the real games do not reach. The documented divergences below are checked against the unedited input instead. Season oracles (`team_season`, `team_season_no_points`, `player_season`) are for `scored`.
 
 Documented divergences (none occurs in a release):
 

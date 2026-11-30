@@ -19,10 +19,12 @@ Cases (the ``case`` column of every oracle; the R test applies the same edit to 
 ``scored`` (as released), ``no_points_attempted`` (the column dropped: a three from the text and location),
 ``no_assist_passer`` (``athlete_id_2`` dropped: the team box's assist needs no passer then), ``null_game_id``
 (the plays numbered 5, 6 and 7 of each league's first game without a ``game_id``), ``midgame`` (each game's plays
-up to its middle ``game_play_number``: a game in progress), ``nulls`` (period, scores, type, text, the shot and
-score flags, team and clocks missing on a fixed pattern of rows: the null rules) and ``coordinates`` (no
-``points_attempted``; ``x_legacy`` / ``y_legacy`` on a fixed pattern of rows: a three by location). The releases
-carry none of the last two edits; they pin the rules the real games never reach.
+up to its middle ``game_play_number``: a game in progress), ``nulls`` (``NULL_COLS`` missing on a fixed pattern of
+rows, some rows several at once: the null rules), ``coordinates`` (no ``points_attempted``; ``x_legacy`` /
+``y_legacy`` on a fixed pattern of rows: a three by location), ``two_clocks`` (both period clocks, a second apart,
+each missing on its own rows: the clock fallback) and ``heave`` (shot texts that name a heave or only look like one:
+the heave rule and its word boundary). The releases carry none of the last four edits; they pin the rules the real
+games never reach.
 
 Oracles, one parquet per frame, ``case`` and ``league`` in front: ``plays`` (``second_chance_plays``),
 ``team_box``, ``player_box`` (with the player box), ``player_box_nobox`` (without one), and for the ``scored``
@@ -182,7 +184,8 @@ def _null_game_id(pbp: pl.DataFrame) -> pl.DataFrame:
     )
 
 
-#: the columns the ``nulls`` case blanks: the j-th on the rows i (0-based) with (i + 7 * j) % 23 == 0
+#: the columns the ``nulls`` case blanks: the j-th on the rows i (0-based) with (i + 7 * j) % 23 == 0, and every
+#: one of them on the rows with i % 41 == 40 (so some rows lose several at once)
 NULL_COLS = [
     "period_number",
     "home_score",
@@ -194,6 +197,10 @@ NULL_COLS = [
     "team_id",
     "start_quarter_seconds_remaining",
     "start_period_seconds_remaining",
+    "athlete_id_1",
+    "athlete_id_2",
+    "points_attempted",
+    "game_play_number",
 ]
 
 
@@ -201,9 +208,49 @@ def _nulls(pbp: pl.DataFrame) -> pl.DataFrame:
     """Missing values in every column the count reads with a null rule (a fixed pattern of rows per column)."""
     i = pl.int_range(pl.len())
     return pbp.with_columns(
-        pl.when((i + 7 * j) % 23 == 0).then(None).otherwise(pl.col(c)).alias(c)
+        pl.when(((i + 7 * j) % 23 == 0) | (i % 41 == 40))
+        .then(None)
+        .otherwise(pl.col(c))
+        .alias(c)
         for j, c in enumerate(NULL_COLS)
         if c in pbp.columns
+    )
+
+
+def _two_clocks(pbp: pl.DataFrame) -> pl.DataFrame:
+    """Both period clocks: the missing one is the present one plus a second; each missing on its own rows."""
+    i = pl.int_range(pl.len())
+    sq, sp = "start_quarter_seconds_remaining", "start_period_seconds_remaining"
+    have, other = (sq, sp) if sq in pbp.columns else (sp, sq)
+    return (
+        pbp.with_columns(pl.col(have).cast(pl.Float64))
+        .with_columns((pl.col(have) + 1.0).alias(other))
+        .with_columns(
+            pl.when(i % 3 == 0).then(None).otherwise(pl.col(sq)).alias(sq),
+            pl.when(i % 5 == 0).then(None).otherwise(pl.col(sp)).alias(sp),
+        )
+    )
+
+
+def _heave(pbp: pl.DataFrame) -> pl.DataFrame:
+    """Shot texts that name a heave, or only look like one ("Heaven", "Éheave"), on a fixed pattern of rows."""
+    i = pl.int_range(pl.len())
+    shot = (pl.col("shooting_play") == True) & ~pl.col("type_text").fill_null(
+        ""
+    ).str.contains("(?i)free ?throw")
+    missed = shot & (pl.col("scoring_play") == False)
+    txt = pl.col("text").fill_null("")
+    return pbp.with_columns(
+        pl.when(missed & (i % 4 == 0))
+        .then(txt + " heave")
+        .when(missed & (i % 4 == 1))
+        .then(txt + " Heaven")
+        .when(missed & (i % 4 == 2))
+        .then(txt + " Éheave")
+        .when(shot & (pl.col("scoring_play") == True) & (i % 4 == 3))
+        .then(txt + " heave")
+        .otherwise(pl.col("text"))
+        .alias("text")
     )
 
 
@@ -236,6 +283,8 @@ CASES = {
     "midgame": _midgame,
     "nulls": _nulls,
     "coordinates": _coordinates,
+    "two_clocks": _two_clocks,
+    "heave": _heave,
 }
 
 frames: dict[str, list[pl.DataFrame]] = {}
