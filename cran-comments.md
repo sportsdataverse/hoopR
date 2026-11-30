@@ -54,36 +54,41 @@ full list of changes is in NEWS.md. The main additions:
   parse warnings are now real R warnings: 229 call sites that were silent
   and 174 that printed a `cli` message now raise a classed `hoopR_warning`
   that names the function, so `suppressMessages()` no longer hides them
-  (use `suppressWarnings(classes = "hoopR_warning")`); a CollegeBasketballData
-  401 (key below the endpoint's tier) or 429 (monthly allowance used up)
-  now raises `hoopR_http_error` instead of returning a one-row tibble that
-  holds the error message.
+  (use `suppressWarnings(classes = "hoopR_warning")`). Also visible, though
+  a fix rather than a breaking change: a CollegeBasketballData 401 (key
+  below the endpoint's tier) or 429 (monthly allowance used up) is now
+  reported as an HTTP error naming the status, and the function returns an
+  empty data frame, instead of a one-row tibble that holds the error
+  message.
 * Dependencies: Rcpp and RcppParallel (unused; the package has no compiled
   code), magrittr and lubridate are no longer imported; glmnet, Matrix and
   stringdist moved to Suggests; withr and xml2 are now imported; ggplot2
   (used by no function, example or test) left Suggests.
 * The package now ships its `inst/CITATION` file, and three datasets:
   `parameter_descriptions` (10 KB), `mbb_team_names` (6 KB) and
-  `return_columns` (245 KB, xz): the returned columns of 981 functions.
+  `return_columns` (249 KB, xz): the returned columns of 983 functions.
   The NBA and men's college basketball help pages keep their column
-  tables; the other 647 pages point to `return_columns` instead.
+  tables; the other 649 (647 whose tables moved there, and the two new
+  CollegeBasketballData wrappers) point to `return_columns` instead.
 * `ByteCompile: false`: the package is no longer byte-compiled at install
   (the byte code was 2.5 MB of the installed size); R's JIT compiles each
   function on first use.
 
 ## Test environments
 
-The local and R-hub checks below ran on d83f8e30 (2026-11-24). Nine
-commits have landed on main since (#276 to #283 and a CI matrix change);
+The local and R-hub checks below ran on d83f8e30 (2026-11-24), the head of
+the 3.2.0 preparation branch; its merge to main (#275) differs from it only
+in this file. Nine commits have landed on main since (#276 to #283 and a CI
+matrix change);
 they change R code, NAMESPACE (two new exports), `data/`, help pages and
 tests. GitHub Actions has checked the current head. Local
 `R CMD check --as-cran` (R 4.6.0) and R-hub will be run again on the final
 commit at submission, and the results below replaced with that run's.
 
-* GitHub Actions, `--as-cran`, on head 1cf240e0c (2026-11-26):
-  - Weekly run 46070610442 (2026-11-27): R release on Ubuntu, macOS and
-    Windows, and R-devel on Ubuntu (which fails on a NOTE): all four
-    `Status: OK`.
+* GitHub Actions, `--as-cran --no-manual`, on head 1cf240e0c (2026-11-26):
+  - Weekly run 46070610442 (2026-11-27): R release (4.6.2) on Ubuntu,
+    macOS and Windows, and R-devel on Ubuntu (which fails on a NOTE): all
+    four `Status: OK`.
   - Push run 45904994747 (2026-11-26): R release on Ubuntu and macOS: both
     `Status: OK`.
 * Local Windows 10 x64 (build 19045), R 4.6.1 (ucrt),

@@ -134,6 +134,7 @@ hoopR 3.2.0 changes what some 3.1.0 code gets back:
 - ESPN `game_id` / `athlete_id` in the roster and crosswalk loaders, and the NBA Stats ids in `load_nba_*_crosswalk()`, are integer.
 - `nba_defensehub()`, `nba_boxscoresimilarityscore()` and `nba_glalumboxscoresimilarityscore()` are defunct and error when called; their stats.nba.com endpoints answer HTTP 500 or 400 for every parameter set tried.
 - `nba_schedule()` reads each league's own CDN (`league_id` `"00"`, `"10"` or `"20"`); any other `league_id` is an argument error.
+- Parse warnings are real R warnings: 229 call sites that were silent and 174 that printed a `cli` message now raise a classed `hoopR_warning` naming the function. `suppressMessages()` no longer hides them; use `suppressWarnings(classes = "hoopR_warning")`.
 
 [**Full News on Releases**](https://hoopR.sportsdataverse.org/news/index.html)
 

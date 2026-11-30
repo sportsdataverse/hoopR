@@ -703,11 +703,11 @@ empty result, mirroring sportsdataverse-py's `NoDataError`/`AssetFetchError` voc
   each query parameter the `nba_*()` stats.nba.com wrappers send, with its API name,
   description, accepted values, default and the functions that take it (#248).
 * New dataset `return_columns` and article "Return Columns": one row per column of every
-  data frame 981 hoopR functions return (function, list element, column name, type and
+  data frame 983 hoopR functions return (function, list element, column name, type and
   description), searchable on the site; `subset(return_columns, fn == "nba_pbp")` gives
   one function's columns in R. The NBA and men's college basketball functions (`load_nba_*`,
   `load_mbb_*`, `espn_nba_*`, `espn_mbb_*`, `nba_*`) keep their column tables in the help
-  page; the other 647 functions (the international families, `cbbd_*`, `fox_*`, `kp_*`,
+  page; the other 649 functions (the international families, `cbbd_*`, `fox_*`, `kp_*`,
   `torvik_*`, `realgm_*`, `ncaa_mbb_*`, `nbagl_*`, `bref_*`, `euroleague_*`) now say what
   one row is and point to the dataset and the article. Together with `ByteCompile: false`
   this brings the installed size to about 6.5 MB (R 1.7 MB, help 3.9 MB). An install
