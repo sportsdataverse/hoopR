@@ -22,7 +22,8 @@ mbb_player_second_chance_season(player_box)
 - player_box:
 
   [`nba_player_second_chance_box()`](https://hoopR.sportsdataverse.org/reference/nba_player_second_chance_box.md)'s
-  rows with `season` and `season_type` joined on.
+  rows with `season` and `season_type` joined on (whole numbers; a
+  fraction stops).
 
 ## Value
 

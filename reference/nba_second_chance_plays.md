@@ -10,12 +10,13 @@ value, as sportsdataverse-py's `second_chance_plays()`
 that function's output on real games.
 
 **Possessions and offensive rebounds.** A field-goal attempt, a free
-throw (not a technical), a turnover or a rebound names the offense; a
-possession runs until such a play is the other team's or the period
-ends. An **offensive rebound** is a rebound by the team on offense, team
-rebounds included, but not the dead-ball one between two free throws of
-a trip, one after a technical free throw, or one with no time left
-(period clock 0).
+throw (read by the play type; not a technical), a turnover or a rebound
+names the offense; a possession runs until such a play is the other
+team's or the period ends (a play before its period's first play that
+names an offense belongs to no possession). An **offensive rebound** is
+a rebound by the team on offense, team rebounds included, but not the
+dead-ball one between two free throws of a trip, one after a technical
+free throw, or one with no time left (period clock 0).
 
 **Second-chance window.** Every play of a possession strictly after its
 first offensive rebound, to the end of the possession (the rebound row
@@ -30,12 +31,12 @@ A college technical free throw carries no marker in ESPN's feed, so it
 is a normal free throw there (its rebound can open a window).
 
 **Where hoopR and sportsdataverse-py differ** (inputs the releases never
-carry): a play without a `game_id` belongs to no game here, with a
-warning (sdv-py counts such plays as one game of their own); a game
-whose first play lacks `home_team_id` or `away_team_id` takes them from
-its first play that has them (sdv-py stops); and a `NaN` in a number
-column (clock, score, coordinate) reads as missing (polars orders `NaN`
-above every number).
+carry): a play without a `game_id` belongs to no game here, kept
+untagged with a warning (sdv-py drops it, with a warning); a game whose
+first play lacks `home_team_id` or `away_team_id` takes them from its
+first play that has them (sdv-py stops); and a `NaN` in a number column
+(clock, score, coordinate) reads as missing (polars orders `NaN` above
+every number).
 
 ## Usage
 
@@ -66,7 +67,7 @@ mbb_second_chance_plays(pbp)
 ## Value
 
 `pbp` as a tibble, rows in their input order, plus these columns. They
-are `NA` on a play before its game's first play that names an offense,
+are `NA` on a play before its period's first play that names an offense,
 on every play of a game without one, and on a play without a `game_id`
 (such a play belongs to no game; a warning counts them), where
 `sc_play_pts` is 0. Columns of these names already in `pbp` are
@@ -102,7 +103,7 @@ Other second-chance stats:
 pbp <- load_nba_pbp(2025)
 sc <- nba_second_chance_plays(pbp[pbp$game_id == 401705034, ])
 sc[sc$is_second_chance_play %in% TRUE, c("text", "chance_number", "sc_play_pts")]
-#> # A tibble: 60 × 3
+#> # A tibble: 56 × 3
 #>    text                                                chance_number sc_play_pts
 #>    <chr>                                                       <int>       <int>
 #>  1 Deni Avdija misses 14-foot jumper                               2           0
@@ -115,7 +116,7 @@ sc[sc$is_second_chance_play %in% TRUE, c("text", "chance_number", "sc_play_pts")
 #>  8 Rui Hachimura loose ball foul                                   2           0
 #>  9 Dalton Knecht enters the game for Rui Hachimura                 2           0
 #> 10 Shaedon Sharpe makes driving layup (Scoot Henderso…             2           2
-#> # ℹ 50 more rows
+#> # ℹ 46 more rows
 pbp <- load_mbb_pbp(2025)
 mbb_second_chance_plays(pbp[pbp$game_id == 401721104, ])
 #> # A tibble: 447 × 71

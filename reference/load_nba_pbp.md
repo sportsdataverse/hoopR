@@ -626,7 +626,7 @@ Other hoopR Loader Functions:
 # \donttest{
 load_nba_pbp(seasons = most_recent_nba_season())
 #> ── ESPN NBA pbp from hoopR data repository ────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 146,814 × 69
+#> # A tibble: 146,814 × 75
 #>    game_play_number id          play_id  sequence_number type_id type_text text 
 #>               <int> <chr>       <chr>              <int>   <int> <chr>     <chr>
 #>  1                1 4019100544  4019100…               4     615 Jumpball  Bam …
@@ -640,7 +640,7 @@ load_nba_pbp(seasons = most_recent_nba_season())
 #>  9                9 40191005416 4019100…              16     141 Cutting … Jarr…
 #> 10               10 40191005418 4019100…              18     121 Fade Awa… Bam …
 #> # ℹ 146,804 more rows
-#> # ℹ 62 more variables: away_score <int>, home_score <int>, period_number <int>,
+#> # ℹ 68 more variables: away_score <int>, home_score <int>, period_number <int>,
 #> #   period_display_value <chr>, clock_display_value <chr>, scoring_play <lgl>,
 #> #   score_value <int>, team_id <int>, athlete_id_1 <int>, athlete_id_2 <int>,
 #> #   athlete_id_3 <int>, wallclock <chr>, shooting_play <lgl>,
@@ -650,8 +650,8 @@ load_nba_pbp(seasons = most_recent_nba_season())
 # \donttest{
 load_nba_team_box(seasons = most_recent_nba_season())
 #> ── ESPN NBA team_box from hoopR data repository ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 12:22:05 UTC
-#> # A tibble: 592 × 59
+#> ℹ Data updated: 2026-11-30 20:10:20 UTC
+#> # A tibble: 592 × 88
 #>      game_id season season_type game_date  game_date_time      team_id team_uid 
 #>        <int>  <int>       <int> <date>     <dttm>                <int> <chr>    
 #>  1 401910054   2027           2 2026-11-29 2026-11-29 15:30:00      14 s:40~l:4…
@@ -665,7 +665,7 @@ load_nba_team_box(seasons = most_recent_nba_season())
 #>  9 401910055   2027           2 2026-11-29 2026-11-29 18:00:00      19 s:40~l:4…
 #> 10 401910055   2027           2 2026-11-29 2026-11-29 18:00:00       8 s:40~l:4…
 #> # ℹ 582 more rows
-#> # ℹ 52 more variables: team_slug <chr>, team_location <chr>, team_name <chr>,
+#> # ℹ 81 more variables: team_slug <chr>, team_location <chr>, team_name <chr>,
 #> #   team_abbreviation <chr>, team_display_name <chr>,
 #> #   team_short_display_name <chr>, team_color <chr>,
 #> #   team_alternate_color <chr>, team_logo <chr>, team_home_away <chr>,
@@ -675,8 +675,8 @@ load_nba_team_box(seasons = most_recent_nba_season())
 # \donttest{
 load_nba_player_box(seasons = most_recent_nba_season())
 #> ── ESPN NBA player_box from hoopR data repository ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 12:22:24 UTC
-#> # A tibble: 7,822 × 57
+#> ℹ Data updated: 2026-11-30 20:10:41 UTC
+#> # A tibble: 7,822 × 68
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
 #>  1 401910054   2027           2 2026-11-29 2026-11-29 15:30:00    3064482
@@ -690,7 +690,7 @@ load_nba_player_box(seasons = most_recent_nba_season())
 #>  9 401910054   2027           2 2026-11-29 2026-11-29 15:30:00    2528210
 #> 10 401910054   2027           2 2026-11-29 2026-11-29 15:30:00    5107157
 #> # ℹ 7,812 more rows
-#> # ℹ 51 more variables: athlete_display_name <chr>, team_id <int>,
+#> # ℹ 62 more variables: athlete_display_name <chr>, team_id <int>,
 #> #   team_name <chr>, team_location <chr>, team_short_display_name <chr>,
 #> #   minutes <dbl>, field_goals_made <int>, field_goals_attempted <int>,
 #> #   three_point_field_goals_made <int>,

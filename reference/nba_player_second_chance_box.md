@@ -35,8 +35,9 @@ mbb_player_second_chance_box(pbp, player_box = NULL)
   [`load_mbb_player_box()`](https://hoopR.sportsdataverse.org/reference/load_mbb_pbp.md)
   (needs `game_id`, `team_id` and `athlete_id`). When given, every boxed
   player of a counted game gets a row (zeros without a second-chance
-  play) and a play crediting a player to the other team is left out;
-  without one, every player on a counted play gets a row.
+  play) and a play crediting a player to the other team is left out (a
+  box with no rows gives no rows); without one, every player on a
+  counted play gets a row.
 
 ## Value
 

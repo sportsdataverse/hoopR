@@ -423,7 +423,7 @@ in full in the sections below.
   [`nba_player_second_chance_season()`](https://hoopR.sportsdataverse.org/reference/nba_player_second_chance_season.md)
   sum them per season. They work on a game in progress and need no
   network. Same columns and values as sportsdataverse-py’s
-  `nba_second_chance` module; a parity test replays its output on six
+  `nba_second_chance` module; a parity test replays its output on ten
   real games (NBA and men’s college, overtime, a technical free throw in
   a window, a feed that marks no free throw a shooting play) in nine
   cases, and the four reference-counted games match their counts. Where
@@ -431,6 +431,22 @@ in full in the sections below.
   `game_id` belongs to no game here, with a warning; a game whose first
   play lacks its team ids takes them from a later play; and a `NaN`
   number reads as missing.
+- Second-chance fixes from sportsdataverse-py
+  [\#1430](https://github.com/sportsdataverse/hoopR/issues/1430) and
+  [\#1431](https://github.com/sportsdataverse/hoopR/issues/1431), which
+  settle hoopR#290’s review: a possession ends with its period, so a
+  play before a period’s first play that names an offense (a technical
+  free throw) belongs to none; a free throw names the offense by its
+  play type, so the college feeds that mark every free throw
+  `shooting_play` false (332 men’s 2024-25 games) change the offense on
+  a trip and open no window on the dead-ball rebound between free
+  throws; a team’s `sc_pts` reads the score the offense keeps (a stale
+  dip it recovers from adds nothing, a rescinded score counts nowhere, a
+  stretch written with the sides’ scores swapped is put back); a
+  supplied player box with no rows gives no rows; and a `season` /
+  `season_type` that is not a whole number (2.5, `NaN`) stops. The
+  parity test adds NBA 401810108 and men’s college 401824858, 401829458
+  and 401827664 (2025-26).
 
 #### **ESPN**
 
@@ -677,6 +693,19 @@ in full in the sections below.
   v1.6.0. Use
   [`nba_leagueleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
   for the league leaders by stat.
+
+- [`nba_playerprofilev2()`](https://hoopR.sportsdataverse.org/reference/nba_infographicfanduelplayer.md)
+  sends `LeagueID=00` by default, as its help says. It sent an empty
+  `LeagueID`, for which stats.nba.com answers with no season or career
+  totals and placeholder `SeasonHighs` and `CareerHighs` rows.
+
+- The `SeasonHighs` and `CareerHighs` sets of
+  [`nba_playerprofilev2()`](https://hoopR.sportsdataverse.org/reference/nba_infographicfanduelplayer.md)
+  and
+  [`nba_playercareerstats()`](https://hoopR.sportsdataverse.org/reference/nba_infographicfanduelplayer.md)
+  always name the value column `STAT_VALUE`. The API sends `STATS_VALUE`
+  (and no `GAME_ID`) in an older layout it still uses for some players,
+  such as `SeasonHighs` for a player with no current-season games.
 
 - A stats.nba.com result set with headers and no rows now keeps its
   columns: a 0-row tibble with the header names instead of a 0x0 tibble.

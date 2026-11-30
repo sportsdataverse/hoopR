@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 16:22:46 UTC
+#> ℹ Data updated: 2026-11-30 20:59:56 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.06e7 Head… LSU hir… LSU presid… 2026-11-… FALSE   Alex … https:/… 23       
-#> 2  5.06e7 Story 14 can'… December i… 2026-11-… FALSE   Joe L… https:/… 41       
-#> 3  5.06e7 Story Could L… The long-s… 2026-11-… FALSE   ESPN   https:/… 23       
-#> 4  5.06e7 Prev… Columbi… Columbia L… 2026-11-… FALSE   NA     http://… 41       
-#> 5  5.06e7 Prev… Georgia… Boston Col… 2026-11-… FALSE   NA     http://… 41       
+#> 1  5.06e7 Media SW Adve… SW Adventi… 2026-11-… FALSE   NA     https:/… 41       
+#> 2  5.06e7 Story Breakin… Houston st… 2026-11-… FALSE   ESPN   https:/… 41       
+#> 3  5.06e7 Head… Louisvi… Louisville… 2026-11-… FALSE   NA     https:/… 41       
+#> 4  5.06e7 Head… LSU hir… LSU presid… 2026-11-… FALSE   Alex … https:/… 23       
+#> 5  5.06e7 Story 14 can'… December i… 2026-11-… FALSE   Joe L… https:/… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 16:22:46 UTC
+#> ℹ Data updated: 2026-11-30 20:59:57 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.00e7 Story NBA buz… The NBA is… 2026-11-… FALSE   ESPN … https:/… 46       
-#> 2  5.06e7 Story The sev… The Grizzl… 2026-11-… FALSE   Zach … https:/… 46       
-#> 3  5.06e7 Prev… Suns fa… Los Angele… 2026-11-… FALSE   NA     http://… 46       
-#> 4  5.06e7 Prev… Thompso… Denver Nug… 2026-11-… FALSE   NA     http://… 46       
-#> 5  5.06e7 Prev… Cavalie… Indiana Pa… 2026-11-… FALSE   NA     http://… 46       
+#> 1  5.06e7 Head… Bucks c… Milwaukee … 2026-11-… FALSE   Jamal… https:/… 46       
+#> 2  5.06e7 Head… Cavs' E… Cavs forwa… 2026-11-… FALSE   Jamal… https:/… 46       
+#> 3  5.06e7 Head… Pacers'… Pacers sta… 2026-11-… FALSE   Jamal… https:/… 46       
+#> 4  5.06e7 Head… Defendi… The NBA ch… 2026-11-… FALSE   Vince… https:/… 46       
+#> 5  5.06e7 Media Can you… Can you hi… 2026-11-… FALSE   NA     https:/… 46       
 # }
 ```

@@ -644,8 +644,8 @@ load_mbb_pbp(seasons = most_recent_mbb_season())
 # \donttest{
 load_mbb_team_box(seasons = most_recent_mbb_season())
 #> ── ESPN MBB team_box from hoopR data repository ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 11:14:17 UTC
-#> # A tibble: 3,260 × 59
+#> ℹ Data updated: 2026-11-30 20:27:10 UTC
+#> # A tibble: 3,260 × 88
 #>      game_id season season_type game_date  game_date_time      team_id team_uid 
 #>        <int>  <int>       <int> <date>     <dttm>                <int> <chr>    
 #>  1 401922232   2027           2 2026-11-29 2026-11-29 16:00:00    2511 s:40~l:4…
@@ -659,7 +659,7 @@ load_mbb_team_box(seasons = most_recent_mbb_season())
 #>  9 401929036   2027           2 2026-11-29 2026-11-29 13:00:00  108838 s:40~l:4…
 #> 10 401929036   2027           2 2026-11-29 2026-11-29 13:00:00    2441 s:40~l:4…
 #> # ℹ 3,250 more rows
-#> # ℹ 52 more variables: team_slug <chr>, team_location <chr>, team_name <chr>,
+#> # ℹ 81 more variables: team_slug <chr>, team_location <chr>, team_name <chr>,
 #> #   team_abbreviation <chr>, team_display_name <chr>,
 #> #   team_short_display_name <chr>, team_color <chr>,
 #> #   team_alternate_color <chr>, team_logo <chr>, team_home_away <chr>,
@@ -670,8 +670,8 @@ load_mbb_team_box(seasons = most_recent_mbb_season())
 # One season is a ~7 MB download.
 load_mbb_player_box(seasons = most_recent_mbb_season())
 #> ── ESPN MBB player_box from hoopR data repository ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 11:14:59 UTC
-#> # A tibble: 51,237 × 55
+#> ℹ Data updated: 2026-11-30 20:28:07 UTC
+#> # A tibble: 51,237 × 66
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
 #>  1 401922232   2027           2 2026-11-29 2026-11-29 16:00:00    5459813
@@ -685,7 +685,7 @@ load_mbb_player_box(seasons = most_recent_mbb_season())
 #>  9 401922232   2027           2 2026-11-29 2026-11-29 16:00:00    5112181
 #> 10 401922232   2027           2 2026-11-29 2026-11-29 16:00:00    5314496
 #> # ℹ 51,227 more rows
-#> # ℹ 49 more variables: athlete_display_name <chr>, team_id <int>,
+#> # ℹ 60 more variables: athlete_display_name <chr>, team_id <int>,
 #> #   team_name <chr>, team_location <chr>, team_short_display_name <chr>,
 #> #   minutes <dbl>, field_goals_made <int>, field_goals_attempted <int>,
 #> #   three_point_field_goals_made <int>,

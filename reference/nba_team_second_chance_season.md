@@ -23,8 +23,8 @@ mbb_team_second_chance_season(team_box)
 
   [`nba_team_second_chance_box()`](https://hoopR.sportsdataverse.org/reference/nba_team_second_chance_box.md)'s
   rows with `season` and `season_type` (ESPN's: 2 regular season, 3
-  postseason; any other kept as its own rows) joined on, and `points`
-  (the team's points) when `sc_pts_share` is wanted.
+  postseason; any other kept as its own rows; a fraction stops) joined
+  on, and `points` (the team's points) when `sc_pts_share` is wanted.
 
 ## Value
 
@@ -98,11 +98,11 @@ nba_team_second_chance_season(games)
 #>  2   2025           2       2    82     979    939    442     423     156    171
 #>  3   2025           2       3    82    1046    970    487     268     108    267
 #>  4   2025           2       4    82     880    852    410     311     120    166
-#>  5   2025           2       5    82     973    903    444     342     117    194
+#>  5   2025           2       5    82     973    903    444     342     117    193
 #>  6   2025           2       6    82     920    818    446     282     116    178
 #>  7   2025           2       7    82     965    904    473     178      63    237
 #>  8   2025           2       8    82    1013    967    485     289     108    186
-#>  9   2025           2       9    82    1077   1018    470     378     151    248
+#>  9   2025           2       9    82    1077   1018    470     378     151    247
 #> 10   2025           2      10    82    1279   1212    585     333     113    295
 #> # ℹ 48 more rows
 #> # ℹ 25 more variables: sc_ftm <int>, sc_fg_pts <int>, sc_ft_pts <int>,

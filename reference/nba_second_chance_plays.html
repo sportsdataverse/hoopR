@@ -7,8 +7,10 @@ columns, value for value, as sportsdataverse-py's second_chance_plays()
 (sportsdataverse.nba.nba_second_chance), and a parity test replays that
 function's output on real games.
 Possessions and offensive rebounds. A field-goal attempt, a free throw
-(not a technical), a turnover or a rebound names the offense; a possession
-runs until such a play is the other team's or the period ends. An
+(read by the play type; not a technical), a turnover or a rebound names the
+offense; a possession runs until such a play is the other team's or the
+period ends (a play before its period's first play that names an offense
+belongs to no possession). An
 offensive rebound is a rebound by the team on offense, team rebounds
 included, but not the dead-ball one between two free throws of a trip, one
 after a technical free throw, or one with no time left (period clock 0).
@@ -22,8 +24,8 @@ free throw a shooting play) and the assists on its made field goals.
 A college technical free throw carries no marker in ESPN's feed, so it is a
 normal free throw there (its rebound can open a window).
 Where hoopR and sportsdataverse-py differ (inputs the releases never
-carry): a play without a game_id belongs to no game here, with a warning
-(sdv-py counts such plays as one game of their own); a game whose first play
+carry): a play without a game_id belongs to no game here, kept untagged
+with a warning (sdv-py drops it, with a warning); a game whose first play
 lacks home_team_id or away_team_id takes them from its first play that
 has them (sdv-py stops); and a NaN in a number column (clock, score,
 coordinate) reads as missing (polars orders NaN above every number)."><meta property="og:description" content="Tags every play of one or many games with its possession, the possession's
@@ -34,8 +36,10 @@ columns, value for value, as sportsdataverse-py's second_chance_plays()
 (sportsdataverse.nba.nba_second_chance), and a parity test replays that
 function's output on real games.
 Possessions and offensive rebounds. A field-goal attempt, a free throw
-(not a technical), a turnover or a rebound names the offense; a possession
-runs until such a play is the other team's or the period ends. An
+(read by the play type; not a technical), a turnover or a rebound names the
+offense; a possession runs until such a play is the other team's or the
+period ends (a play before its period's first play that names an offense
+belongs to no possession). An
 offensive rebound is a rebound by the team on offense, team rebounds
 included, but not the dead-ball one between two free throws of a trip, one
 after a technical free throw, or one with no time left (period clock 0).
@@ -49,8 +53,8 @@ free throw a shooting play) and the assists on its made field goals.
 A college technical free throw carries no marker in ESPN's feed, so it is a
 normal free throw there (its rebound can open a window).
 Where hoopR and sportsdataverse-py differ (inputs the releases never
-carry): a play without a game_id belongs to no game here, with a warning
-(sdv-py counts such plays as one game of their own); a game whose first play
+carry): a play without a game_id belongs to no game here, kept untagged
+with a warning (sdv-py drops it, with a warning); a game whose first play
 lacks home_team_id or away_team_id takes them from its first play that
 has them (sdv-py stops); and a NaN in a number column (clock, score,
 coordinate) reads as missing (polars orders NaN above every number)."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/themes/hoopR_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-rWaW68xCPlDZZOQfwjPGF.js"></script><script>
@@ -180,8 +184,10 @@ columns, value for value, as sportsdataverse-py's <code>second_chance_plays()</c
 (<code>sportsdataverse.nba.nba_second_chance</code>), and a parity test replays that
 function's output on real games.</p>
 <p><strong>Possessions and offensive rebounds.</strong> A field-goal attempt, a free throw
-(not a technical), a turnover or a rebound names the offense; a possession
-runs until such a play is the other team's or the period ends. An
+(read by the play type; not a technical), a turnover or a rebound names the
+offense; a possession runs until such a play is the other team's or the
+period ends (a play before its period's first play that names an offense
+belongs to no possession). An
 <strong>offensive rebound</strong> is a rebound by the team on offense, team rebounds
 included, but not the dead-ball one between two free throws of a trip, one
 after a technical free throw, or one with no time left (period clock 0).</p>
@@ -195,8 +201,8 @@ free throw a shooting play) and the assists on its made field goals.</p>
 <p>A college technical free throw carries no marker in ESPN's feed, so it is a
 normal free throw there (its rebound can open a window).</p>
 <p><strong>Where hoopR and sportsdataverse-py differ</strong> (inputs the releases never
-carry): a play without a <code>game_id</code> belongs to no game here, with a warning
-(sdv-py counts such plays as one game of their own); a game whose first play
+carry): a play without a <code>game_id</code> belongs to no game here, kept untagged
+with a warning (sdv-py drops it, with a warning); a game whose first play
 lacks <code>home_team_id</code> or <code>away_team_id</code> takes them from its first play that
 has them (sdv-py stops); and a <code>NaN</code> in a number column (clock, score,
 coordinate) reads as missing (polars orders <code>NaN</code> above every number).</p>
@@ -228,7 +234,7 @@ are read in <code>game_play_number</code> order.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p><code>pbp</code> as a tibble, rows in their input order, plus these columns.
-They are <code>NA</code> on a play before its game's first play that names an
+They are <code>NA</code> on a play before its period's first play that names an
 offense, on every play of a game without one, and on a play without a
 <code>game_id</code> (such a play belongs to no game; a warning counts them), where
 <code>sc_play_pts</code> is 0. Columns of these names already in <code>pbp</code> are replaced.</p><table class="table table"><tr><td>col_name</td><td>type</td><td>description</td></tr><tr><td>possession_number</td><td>integer</td><td>The play's possession, 1-based within the game.</td></tr><tr><td>offense_team_id</td><td>integer</td><td>The possession's offense (ESPN team id).</td></tr><tr><td>chance_number</td><td>integer</td><td>1 + the possession's offensive rebounds before this play.</td></tr><tr><td>is_second_chance_possession</td><td>logical</td><td>The possession has an offensive rebound.</td></tr><tr><td>is_second_chance_play</td><td>logical</td><td>The play is after the possession's first offensive rebound (<code>chance_number &gt;= 2</code>).</td></tr><tr><td>sc_play_pts</td><td>integer</td><td>The offense's points on a counted second-chance make (2, 3 or 1), else 0.</td></tr></table></div>
@@ -249,7 +255,7 @@ for the per-game counts.</p>
 <span class="r-in"><span><span class="va">pbp</span> <span class="op">&lt;-</span> <span class="fu"><a href="load_nba_pbp.html">load_nba_pbp</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu">nba_second_chance_plays</span><span class="op">(</span><span class="va">pbp</span><span class="op">[</span><span class="va">pbp</span><span class="op">$</span><span class="va">game_id</span> <span class="op">==</span> <span class="fl">401705034</span>, <span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">sc</span><span class="op">[</span><span class="va">sc</span><span class="op">$</span><span class="va">is_second_chance_play</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="cn">TRUE</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"text"</span>, <span class="st">"chance_number"</span>, <span class="st">"sc_play_pts"</span><span class="op">)</span><span class="op">]</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 60 × 3</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 56 × 3</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    text                                                chance_number sc_play_pts</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> Deni Avdija misses 14-foot jumper                               2           0</span>
@@ -262,7 +268,7 @@ for the per-game counts.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> Rui Hachimura loose ball foul                                   2           0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> Dalton Knecht enters the game for Rui Hachimura                 2           0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> Shaedon Sharpe makes driving layup (Scoot Henderso…             2           2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 50 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 46 more rows</span></span>
 <span class="r-in"><span><span class="va">pbp</span> <span class="op">&lt;-</span> <span class="fu"><a href="load_mbb_pbp.html">load_mbb_pbp</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">mbb_second_chance_plays</span><span class="op">(</span><span class="va">pbp</span><span class="op">[</span><span class="va">pbp</span><span class="op">$</span><span class="va">game_id</span> <span class="op">==</span> <span class="fl">401721104</span>, <span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 447 × 71</span></span>
