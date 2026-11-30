@@ -110,7 +110,11 @@ below replaced with that run's.
   own it took 0.54 s. Same test counts.
 * R-hub v2 on ca2c83daf (run 46365251976, 2026-11-30): linux, macos and
   windows, all R-devel, all `Status: OK`, with testthat
-  `[ FAIL 0 | WARN 0 | SKIP 1423 | PASS 17478 ]` on each.
+  `[ FAIL 0 | WARN 0 | SKIP 1423 | PASS 17478 ]` on each. macos-arm64
+  (R-devel) stopped before the check, in the dependency install step: that
+  image has no package binaries, and the Suggested package arrow did not
+  compile from source (`arrow/api.h` not found, as in runs 45468934877 and
+  45438561596). hoopR itself was not checked there.
 * win-builder: not used (unreachable since 2026-11-24).
 
 ## R CMD check results
