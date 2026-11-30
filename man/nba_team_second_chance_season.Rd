@@ -73,7 +73,8 @@ tb <- data.frame(
   game_id = tb$game_id, team_id = tb$team_id, season = tb$season,
   season_type = tb$season_type, points = tb$team_score
 )
-games <- merge(nba_team_second_chance_box(load_nba_pbp(2025)), tb, by = c("game_id", "team_id"))
+sc <- nba_team_second_chance_box(load_nba_pbp(2025))
+games <- merge(sc, tb, by = c("game_id", "team_id"))
 nba_team_second_chance_season(games)
 \dontshow{\}) # examplesIf}
 }

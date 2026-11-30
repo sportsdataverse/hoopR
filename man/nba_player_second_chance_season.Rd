@@ -55,7 +55,8 @@ ids <- unique(data.frame(
   game_id = pb$game_id, athlete_id = pb$athlete_id, team_id = pb$team_id,
   season = pb$season, season_type = pb$season_type
 ))
-season <- nba_player_second_chance_season(merge(sc, ids, by = c("game_id", "athlete_id", "team_id")))
+games <- merge(sc, ids, by = c("game_id", "athlete_id", "team_id"))
+season <- nba_player_second_chance_season(games)
 head(season[order(-season$sc_pts), ])
 \dontshow{\}) # examplesIf}
 }
