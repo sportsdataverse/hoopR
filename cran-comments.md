@@ -21,6 +21,11 @@ full list of changes is in NEWS.md. The main additions:
   carry stats.ncaa.org ids (player crosswalk from 2004).
 * `nba_game_story()` and `mbb_game_story()`: how the winner won a game, as
   six tibbles from the play-by-play and box scores (no network calls).
+* Second-chance stats (`nba_second_chance_plays()`,
+  `nba_team_second_chance_box()`, `nba_player_second_chance_box()`, their
+  season sums and the `mbb_` twins): the plays after an offensive rebound
+  and their field goals, free throws, points and assists, from the
+  play-by-play (no network calls).
 * Sixteen new NBA release loaders (Synergy play types, hustle, player
   matchups, injury reports, draft combine, metric curves, rolling windows,
   ESPN depth charts, current impact), one for each data release that had no
@@ -89,7 +94,9 @@ DESCRIPTION (bit64 in Suggests), `data/`, help pages and tests. The GitHub
 Actions runs below checked 1cf240e0c, the head before #284 and #287. The
 R-hub run checked ca2c83daf, which includes all of them. After it, #289
 changed the game-story code (a NaN or blank `game_id` counts as missing) and
-its tests, and the game-story tests now call `skip_on_cran()`. Local
+its tests, and the game-story tests now call `skip_on_cran()`. Then the
+second-chance functions landed (R code, ten new exports, five help pages and
+their tests, which also call `skip_on_cran()`). Local
 `R CMD check --as-cran` (R 4.6.0) and R-hub will be run again on the final
 commit at submission, and the results below replaced with those runs'.
 

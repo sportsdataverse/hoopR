@@ -419,6 +419,21 @@ reference:
     contents:
       - '`nba_game_story`'
       - '`mbb_game_story`'
+  - subtitle: Second-Chance Stats
+    desc: >
+      Plays after an offensive rebound: the play flag, the team and player
+      boxes and their season sums (no network calls).
+    contents:
+      - '`nba_second_chance_plays`'
+      - '`mbb_second_chance_plays`'
+      - '`nba_team_second_chance_box`'
+      - '`mbb_team_second_chance_box`'
+      - '`nba_player_second_chance_box`'
+      - '`mbb_player_second_chance_box`'
+      - '`nba_team_second_chance_season`'
+      - '`mbb_team_second_chance_season`'
+      - '`nba_player_second_chance_season`'
+      - '`mbb_player_second_chance_season`'
   - subtitle: NBA Dictionaries & Media
     desc: Player / team dictionaries and CDN headshot / logo URL helpers.
     contents:
