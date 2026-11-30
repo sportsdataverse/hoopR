@@ -68,7 +68,7 @@ the sections below.
 * Parse warnings are real R warnings: 229 call sites that were silent and 174 that
   printed a `cli` message now raise a classed `hoopR_warning` naming the function.
   `suppressMessages()` no longer hides them; use
-  `suppressWarnings(classes = "hoopR_warning")`.
+  `suppressWarnings(<call>, classes = "hoopR_warning")`.
 
 ### **International basketball**
 
@@ -126,7 +126,7 @@ the sections below.
   `.report_api_warning()` are removed.
 * What you see changes: 229 call sites that were silent and 174 that printed a
   `cli` message now raise a real R warning. Code that hid them with
-  `suppressMessages()` needs `suppressWarnings(classes = "hoopR_warning")`.
+  `suppressMessages()` needs `suppressWarnings(<call>, classes = "hoopR_warning")`.
 * Eight error handlers in the international families that re-raised a parse
   failure without its cause now keep it (`parent = e`, or the parser's
   message appended).

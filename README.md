@@ -222,7 +222,8 @@ hoopR 3.2.0 changes what some 3.1.0 code gets back:
   - Parse warnings are real R warnings: 229 call sites that were silent
     and 174 that printed a `cli` message now raise a classed
     `hoopR_warning` naming the function. `suppressMessages()` no longer
-    hides them; use `suppressWarnings(classes = "hoopR_warning")`.
+    hides them; use
+    `suppressWarnings(<call>, classes = "hoopR_warning")`.
 
 [**Full News on
 Releases**](https://hoopR.sportsdataverse.org/news/index.html)

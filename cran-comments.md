@@ -55,8 +55,8 @@ full list of changes is in NEWS.md. The main additions:
   parse warnings are now real R warnings: 229 call sites that were silent
   and 174 that printed a `cli` message now raise a classed `hoopR_warning`
   that names the function, so `suppressMessages()` no longer hides them
-  (use `suppressWarnings(classes = "hoopR_warning")`). Also visible, though
-  a fix rather than a breaking change: a CollegeBasketballData 401 (key
+  (use `suppressWarnings(<call>, classes = "hoopR_warning")`). Also
+  visible, though a fix rather than a breaking change: a CollegeBasketballData 401 (key
   below the endpoint's tier) or 429 (monthly allowance used up) is now
   reported as an HTTP error naming the status, and the function returns an
   empty data frame, instead of a one-row tibble that holds the error
