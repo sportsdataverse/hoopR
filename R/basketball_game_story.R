@@ -66,8 +66,8 @@
 #'   count, 2 or 4, for every game.
 #'
 #' @return A named list of six tibbles, each sorted by `game_id`. A game
-#'   without exactly one home and one away team row is dropped; a game without plays has no `periods`,
-#'   `runs` or `moment` rows. Rows of any input without a `game_id` are dropped
+#'   without exactly one home and one away team row is dropped; a game
+#'   without plays has no `periods`, `runs` or `moment` rows. Rows of any input without a `game_id` are dropped
 #'   with a warning. Ids are R integers except the play id, which is character
 #'   (college play ids pass 2^53), as in [load_mbb_pbp()].
 #'

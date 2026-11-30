@@ -37,8 +37,8 @@ count, 2 or 4, for every game.}
 }
 \value{
 A named list of six tibbles, each sorted by \code{game_id}. A game
-without exactly one home and one away team row is dropped; a game without plays has no \code{periods},
-\code{runs} or \code{moment} rows. Rows of any input without a \code{game_id} are dropped
+without exactly one home and one away team row is dropped; a game
+without plays has no \code{periods}, \code{runs} or \code{moment} rows. Rows of any input without a \code{game_id} are dropped
 with a warning. Ids are R integers except the play id, which is character
 (college play ids pass 2^53), as in \code{\link[=load_mbb_pbp]{load_mbb_pbp()}}.
 

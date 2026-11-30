@@ -157,3 +157,8 @@ test_that("regulation_periods overrides the league rule and is checked", {
   one <- mbb_game_story(pick$pbp, pick$team_box[1, ], pick$player_box)
   expect_identical(nrow(one$summary), 0L)
 })
+
+test_that("the league rule: quarters in the NBA, halves in men's college basketball", {
+  expect_identical(hoopR:::.bb_regulation("nba", c(1990L, NA)), c(4L, 4L))
+  expect_identical(hoopR:::.bb_regulation("mbb", c(2015L, NA)), c(2L, 2L))
+})

@@ -287,7 +287,7 @@
   n <- vapply(frames, function(f) if ("game_id" %in% names(f)) sum(is.na(f$game_id)) else 0L, integer(1))
   if (any(n > 0L)) {
     dropped <- paste(n[n > 0L], names(n)[n > 0L], collapse = ", ")
-    cli::cli_warn("game story: dropped rows without a {.field game_id} ({dropped}).")
+    cli::cli_warn("game_story: dropped rows without a {.field game_id} ({dropped})")
   }
   lapply(names(frames), function(k) {
     f <- frames[[k]]
