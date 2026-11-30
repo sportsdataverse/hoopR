@@ -65,6 +65,10 @@ the sections below.
   stats.nba.com endpoints answer HTTP 500 or 400 for every parameter set tried.
 * `nba_schedule()` reads each league's own CDN: `league_id` `"00"` (NBA, the default),
   `"10"` (WNBA) and `"20"` (G League). Any other `league_id` is an argument error.
+* Parse warnings are real R warnings: 229 call sites that were silent and 174 that
+  printed a `cli` message now raise a classed `hoopR_warning` naming the function.
+  `suppressMessages()` no longer hides them; use
+  `suppressWarnings(classes = "hoopR_warning")`.
 
 ### **International basketball**
 

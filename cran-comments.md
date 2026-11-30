@@ -50,7 +50,14 @@ full list of changes is in NEWS.md. The main additions:
   pbp loaders return the play `id` as exact character; the roster and
   crosswalk loaders return integer join ids; `nba_schedule()` accepts only
   `league_id` `"00"`, `"10"` and `"20"`, each read from its own CDN;
-  `nba_defensehub()` and the two box score similarity wrappers are defunct.
+  `nba_defensehub()` and the two box score similarity wrappers are defunct;
+  parse warnings are now real R warnings: 229 call sites that were silent
+  and 174 that printed a `cli` message now raise a classed `hoopR_warning`
+  that names the function, so `suppressMessages()` no longer hides them
+  (use `suppressWarnings(classes = "hoopR_warning")`); a CollegeBasketballData
+  401 (key below the endpoint's tier) or 429 (monthly allowance used up)
+  now raises `hoopR_http_error` instead of returning a one-row tibble that
+  holds the error message.
 * Dependencies: Rcpp and RcppParallel (unused; the package has no compiled
   code), magrittr and lubridate are no longer imported; glmnet, Matrix and
   stringdist moved to Suggests; withr and xml2 are now imported; ggplot2
@@ -66,31 +73,43 @@ full list of changes is in NEWS.md. The main additions:
 
 ## Test environments
 
+The local and R-hub checks below ran on d83f8e30 (2026-11-24). Nine
+commits have landed on main since (#276 to #283 and a CI matrix change);
+they change R code, NAMESPACE (two new exports), `data/`, help pages and
+tests. GitHub Actions has checked the current head. Local
+`R CMD check --as-cran` (R 4.6.0) and R-hub will be run again on the final
+commit at submission, and the results below replaced with that run's.
+
+* GitHub Actions, `--as-cran`, on head 1cf240e0c (2026-11-26):
+  - Weekly run 46070610442 (2026-11-27): R release on Ubuntu, macOS and
+    Windows, and R-devel on Ubuntu (which fails on a NOTE): all four
+    `Status: OK`.
+  - Push run 45904994747 (2026-11-26): R release on Ubuntu and macOS: both
+    `Status: OK`.
 * Local Windows 10 x64 (build 19045), R 4.6.1 (ucrt),
   `R CMD check --as-cran --timings --run-donttest` with the PDF manual, on
-  the tarball built from `git archive` of d83f8e30 (2026-11-24), with
+  the tarball built from `git archive` of d83f8e30, with
   `_R_CHECK_CRAN_INCOMING_REMOTE_=true` and an empty user `.Renviron` (no
-  API keys; NOT_CRAN and every live-test variable unset). The commits after
-  d83f8e30 change only this file, which is not in the tarball.
+  API keys; NOT_CRAN and every live-test variable unset).
 * The same tarball with R 4.6.0 (ucrt) on the same machine and settings:
   0 errors, 0 warnings, 1 NOTE, and no `'NULL'` directory. The NOTE is one
   example over 5 s elapsed: `espn_mbb_coaches` (0.07 s CPU, 8.88 s
   elapsed), a network wait in a `\donttest{}` example; run again on its
   own it took 0.54 s. Same test counts.
-* GitHub Actions: R release on Ubuntu, macOS and Windows, R-devel and
-  R oldrel-1 on Ubuntu, `--as-cran`: all five passed on d83f8e30 (run 45468935425).
 * R-hub v2 (linux, macos, macos-arm64 and windows, all R-devel), on
   d83f8e30 (run 45468934877): linux, macos and windows passed. macos-arm64
   stopped before the check, in the dependency install step; in run
   45438561596 that step failed because the Suggested package arrow did
   not compile from source on that R-devel image (`arrow/api.h` not found).
   hoopR itself was not checked there.
-* win-builder (devel and release): not yet run (win-builder unreachable
-  2026-11-24); to be run before submission.
+* win-builder: not used (unreachable since 2026-11-24).
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note (the R 4.6.1 run)
+0 errors | 0 warnings | 1 note (the R 4.6.1 run on d83f8e30)
+
+The numbers in this section are from the local runs on d83f8e30; the
+submission-time run on the final commit will replace them.
 
 Tests: 0 failures (230 s in the check: 16,367 passes, 1,330 skips; the
 skipped tests need the network, credentials, or files that are not in the
@@ -121,7 +140,7 @@ examples are networked, so their elapsed times vary from run to run.
     help   4.0Mb
   ```
 
-  hoopR now documents 1,340 exported functions (621 in 3.1.0), most of the
+  hoopR now documents 1,342 exported functions (621 in 3.1.0), most of the
   new ones the international league families. A plain `R CMD INSTALL` of
   the tarballs built from the v3.1.0 tag and from d83f8e30 is 4.4 MB for
   3.1.0 (help 2.4 MB) and 6.5 MB for 3.2.0 (help 3.9 MB). To keep the
@@ -139,11 +158,14 @@ examples are networked, so their elapsed times vary from run to run.
     called.
 
   An install that keeps source references (`R_KEEP_PKG_SOURCE=yes`, as on
-  GitHub Actions) is 8.4 MB, because `R/` then holds them as well (3.6 MB).
+  GitHub Actions) is larger, because `R/` then holds them as well. On head
+  1cf240e0c GitHub Actions reports 8.3 to 8.4 MB on Ubuntu and Windows
+  (R 3.6 MB, help 3.9 MB) and 9.6 to 9.9 MB on macOS (R 4.3 MB, help 4.5 to
+  4.7 MB).
 
-  The tarball is 3.81 MB (3,812,859 bytes; 3.1.0 was 0.88 MB), most of the
-  growth being test fixtures. Five test-fixture folders whose tests skip
-  when the folder is absent are left out of it.
+  The tarball built from d83f8e30 is 3.81 MB (3,812,859 bytes; 3.1.0 was
+  0.88 MB), most of the growth being test fixtures. Five test-fixture
+  folders whose tests skip when the folder is absent are left out of it.
 
 ## Examples
 
@@ -224,5 +246,5 @@ site answers automated requests (such as the incoming URL check) with HTTP
 ## Reverse dependencies
 
 There are no reverse dependencies on CRAN
-(`tools::package_dependencies("hoopR", reverse = TRUE, which = "all")`,
-2026-11-24).
+(`tools::package_dependencies("hoopR", reverse = TRUE, which = "most")`,
+and `which = "all"`, against the CRAN cloud mirror, 2026-11-29).
