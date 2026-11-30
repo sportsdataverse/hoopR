@@ -341,10 +341,15 @@ pbp_from_url <- function(url, type) {
 .db_add_play_id <- function(con, tbl) {
   if (!DBI::dbExistsTable(con, tbl) || "play_id" %in% DBI::dbListFields(con, tbl)) return(invisible())
   q <- DBI::dbQuoteIdentifier(con, tbl)
-  DBI::dbExecute(con, paste("ALTER TABLE", q, "ADD COLUMN play_id TEXT"))
-  if (is.character(DBI::dbGetQuery(con, paste("SELECT id FROM", q, "LIMIT 1"))[["id"]])) {
-    DBI::dbExecute(con, paste("UPDATE", q, "SET play_id = id"))
-  } else {
+  # One transaction: an interrupted backfill must not leave the column behind,
+  # or the next call would skip the table with its rows still NULL.
+  text_id <- DBI::dbWithTransaction(con, {
+    DBI::dbExecute(con, paste("ALTER TABLE", q, "ADD COLUMN play_id TEXT"))
+    text_id <- is.character(DBI::dbGetQuery(con, paste("SELECT id FROM", q, "LIMIT 1"))[["id"]])
+    if (text_id) DBI::dbExecute(con, paste("UPDATE", q, "SET play_id = id"))
+    text_id
+  })
+  if (!text_id) {
     cli::cli_warn(c(
       "Table {.val {tbl}} stores the play {.field id} as a number, so its existing rows get no {.field play_id}.",
       "i" = "Rebuild it with {.code force_rebuild = TRUE} for exact ids."
