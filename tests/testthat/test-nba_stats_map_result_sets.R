@@ -77,3 +77,31 @@ test_that("wrappers keep the columns of a headers-only result set", {
   expect_identical(nba_gamerotation(game_id = "0022200021"), want)
   expect_identical(nba_leaguedashplayerptshot(season = "2024-25"), want)
 })
+
+# SeasonHighs / CareerHighs ship STATS_VALUE (and no GAME_ID) in their older
+# layout and STAT_VALUE otherwise; the mapper gives STAT_VALUE either way.
+test_that("STATS_VALUE is renamed to STAT_VALUE unless the set sends both", {
+  x <- nba_stats_map_result_sets(jsonlite::fromJSON(paste0(
+    '{"resultSets":[',
+    '{"name":"A","headers":["STAT","STATS_VALUE"],"rowSet":[["PTS",30]]},',
+    '{"name":"B","headers":["STAT","STAT_VALUE","STATS_VALUE"],"rowSet":[["PTS",30,31]]},',
+    '{"name":"C","headers":["STATS_VALUE"],"rowSet":[]}]}'
+  )))
+  expect_identical(x$A, dplyr::tibble(STAT = "PTS", STAT_VALUE = "30"))
+  expect_named(x$B, c("STAT", "STAT_VALUE", "STATS_VALUE"))
+  expect_identical(x$B$STATS_VALUE, "31")
+  expect_identical(x$C, dplyr::tibble(STAT_VALUE = character()))
+})
+
+test_that("nba_playerprofilev2() asks for LeagueID 00 by default", {
+  skip_on_cran()
+  requested <- character()
+  httr2::local_mocked_responses(function(req) {
+    requested <<- c(requested, req$url)
+    httr2::response(status_code = 200L, url = req$url,
+                    headers = list(`Content-Type` = "application/json"),
+                    body = charToRaw('{"resultSets":[]}'))
+  })
+  nba_playerprofilev2(player_id = "2544")
+  expect_match(requested, "LeagueID=00", fixed = TRUE)
+})

@@ -315,7 +315,7 @@ test_that("NBA Player Profile V2", {
     "VS_TEAM_NAME",
     "VS_TEAM_ABBREVIATION",
     "STAT",
-    "STATS_VALUE",
+    "STAT_VALUE",
     "STAT_ORDER",
     "DATE_EST"
   )
@@ -328,7 +328,7 @@ test_that("NBA Player Profile V2", {
     "VS_TEAM_NAME",
     "VS_TEAM_ABBREVIATION",
     "STAT",
-    "STATS_VALUE",
+    "STAT_VALUE",
     "STAT_ORDER",
     "DATE_EST"
   )
