@@ -65,6 +65,10 @@ the sections below.
   stats.nba.com endpoints answer HTTP 500 or 400 for every parameter set tried.
 * `nba_schedule()` reads each league's own CDN: `league_id` `"00"` (NBA, the default),
   `"10"` (WNBA) and `"20"` (G League). Any other `league_id` is an argument error.
+* Parse warnings are real R warnings: 229 call sites that were silent and 174 that
+  printed a `cli` message now raise a classed `hoopR_warning` naming the function.
+  `suppressMessages()` no longer hides them; use
+  `suppressWarnings(<call>, classes = "hoopR_warning")`.
 
 ### **International basketball**
 
@@ -122,7 +126,7 @@ the sections below.
   `.report_api_warning()` are removed.
 * What you see changes: 229 call sites that were silent and 174 that printed a
   `cli` message now raise a real R warning. Code that hid them with
-  `suppressMessages()` needs `suppressWarnings(classes = "hoopR_warning")`.
+  `suppressMessages()` needs `suppressWarnings(<call>, classes = "hoopR_warning")`.
 * Eight error handlers in the international families that re-raised a parse
   failure without its cause now keep it (`parent = e`, or the parser's
   message appended).
@@ -719,11 +723,11 @@ empty result, mirroring sportsdataverse-py's `NoDataError`/`AssetFetchError` voc
   each query parameter the `nba_*()` stats.nba.com wrappers send, with its API name,
   description, accepted values, default and the functions that take it (#248).
 * New dataset `return_columns` and article "Return Columns": one row per column of every
-  data frame 981 hoopR functions return (function, list element, column name, type and
+  data frame 983 hoopR functions return (function, list element, column name, type and
   description), searchable on the site; `subset(return_columns, fn == "nba_pbp")` gives
   one function's columns in R. The NBA and men's college basketball functions (`load_nba_*`,
   `load_mbb_*`, `espn_nba_*`, `espn_mbb_*`, `nba_*`) keep their column tables in the help
-  page; the other 647 functions (the international families, `cbbd_*`, `fox_*`, `kp_*`,
+  page; the other 649 functions (the international families, `cbbd_*`, `fox_*`, `kp_*`,
   `torvik_*`, `realgm_*`, `ncaa_mbb_*`, `nbagl_*`, `bref_*`, `euroleague_*`) now say what
   one row is and point to the dataset and the article. Together with `ByteCompile: false`
   this brings the installed size to about 6.5 MB (R 1.7 MB, help 3.9 MB). An install
