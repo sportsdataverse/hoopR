@@ -60,7 +60,7 @@ Other CBD Ratings Functions:
 ``` r
 # \donttest{
   try(cbbd_ratings_history(season = 2025, team = "Duke"))
-#> ✖ 2026-11-30 04:10:45.202636: Invalid arguments or no rating history available!
+#> ✖ 2026-11-30 08:40:55.733558: Invalid arguments or no rating history available!
 #> ✖ Args: season = 2025, date = NULL, team = "Duke", conference = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows

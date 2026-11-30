@@ -46,18 +46,18 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_standings("1"))
 #> ── Fox Sports NBA standings ───────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 04:13:15 UTC
+#> ℹ Data updated: 2026-11-30 08:43:11 UTC
 #> # A tibble: 90 × 23
 #>    team_id section  eastern_conference v2    w_l   pct   gb    pf    pa    home 
 #>    <chr>   <chr>    <chr>              <chr> <chr> <chr> <chr> <chr> <chr> <chr>
 #>  1 1       CONFERE… 1                  76ers 16-5  .762  -     113.8 112.6 8-3  
 #>  2 1       CONFERE… 2                  Hawks 13-6  .684  2.0   115.9 111.8 5-3  
 #>  3 1       CONFERE… 3                  Pist… 12-7  .632  3.0   112.2 106.8 4-4  
-#>  4 1       CONFERE… 4                  Celt… 12-8  .600  3.5   110.7 103.2 6-2  
-#>  5 1       CONFERE… 5                  Knic… 12-8  .600  3.5   109.3 104.8 7-5  
-#>  6 1       CONFERE… 6                  Heat  12-7  .632  3.0   119.3 118.2 6-3  
-#>  7 1       CONFERE… 7                  Cava… 9-11  .450  6.5   117.4 117.3 7-4  
-#>  8 1       CONFERE… 8                  Magic 9-10  .474  6.0   107.9 110.6 1-6  
+#>  4 1       CONFERE… 4                  Heat  12-7  .632  3.0   119.3 118.2 6-3  
+#>  5 1       CONFERE… 5                  Celt… 12-8  .600  3.5   110.7 103.2 6-2  
+#>  6 1       CONFERE… 6                  Knic… 12-8  .600  3.5   109.3 104.8 7-5  
+#>  7 1       CONFERE… 7                  Magic 9-10  .474  6.0   107.9 110.6 1-6  
+#>  8 1       CONFERE… 8                  Cava… 9-11  .450  6.5   117.4 117.3 7-4  
 #>  9 1       CONFERE… 9                  Rapt… 8-11  .421  7.0   112.5 110.7 4-7  
 #> 10 1       CONFERE… 10                 Bulls 7-12  .368  8.0   115.9 121.7 3-6  
 #> # ℹ 80 more rows

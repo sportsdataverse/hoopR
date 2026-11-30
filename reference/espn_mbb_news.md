@@ -83,7 +83,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 04:11:45 UTC
+#> ℹ Data updated: 2026-11-30 08:41:50 UTC
 #> # A tibble: 5 × 8
 #>         id type  headline       description published premium link_web league_id
 #>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
@@ -96,14 +96,14 @@ Saiem Gilani
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 04:11:45 UTC
-#> # A tibble: 5 × 9
-#>        id type  headline description published premium byline link_web league_id
-#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.06e7 Recap Gui San… — Gui Sant… 2026-11-… FALSE   NA     http://… 46       
-#> 2  5.06e7 Head… Spurs' … Victor Wem… 2026-11-… FALSE   Micha… https:/… 46       
-#> 3  5.06e7 Story Luka Do… The Los An… 2026-11-… FALSE   Antho… https:/… 46       
-#> 4  5.06e7 Head… Warrior… Warriors s… 2026-11-… FALSE   Antho… https:/… 46       
-#> 5  5.06e7 Head… Ja Mora… Ja Morant … 2026-11-… FALSE   NA     https:/… 46       
+#> ℹ Data updated: 2026-11-30 08:41:51 UTC
+#> # A tibble: 5 × 8
+#>         id type    headline     description published premium link_web league_id
+#>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50642489 Preview Suns face t… Los Angele… 2026-11-… FALSE   http://… 46       
+#> 2 50642488 Preview Thompson an… Denver Nug… 2026-11-… FALSE   http://… 46       
+#> 3 50642487 Preview Cavaliers f… Indiana Pa… 2026-11-… FALSE   http://… 46       
+#> 4 50642486 Preview Hawks face … Atlanta Ha… 2026-11-… FALSE   http://… 46       
+#> 5 50642485 Preview San Antonio… San Antoni… 2026-11-… FALSE   http://… 46       
 # }
 ```

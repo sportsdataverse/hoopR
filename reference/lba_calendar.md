@@ -50,8 +50,25 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(lba_calendar(championship_id = 602, round = 1))
-#> Error in lba_calendar(championship_id = 602, round = 1) : 
-#>   www.legabasket.it/api/championships/get-championships-calendar-by-id
-#> answered HTTP 500: Internal Server Error
+#> ── LBA Calendar from legabasket.it ────────────────────────────── hoopR 3.2.0 ──
+#> ℹ Data updated: 2026-11-30 08:44:02 UTC
+#> # A tibble: 8 × 38
+#>   season game_id game_status championship_id championships_day_id  year number
+#>    <int>   <int> <chr>                 <int>                <int> <int>  <int>
+#> 1   2027   25602 2                       602                 4486  2026      1
+#> 2   2027   25603 2                       602                 4486  2026      1
+#> 3   2027   25605 2                       602                 4486  2026      1
+#> 4   2027   25600 2                       602                 4486  2026      1
+#> 5   2027   25601 2                       602                 4486  2026      1
+#> 6   2027   25607 2                       602                 4486  2026      1
+#> 7   2027   25604 2                       602                 4486  2026      1
+#> 8   2027   25606 2                       602                 4486  2026      1
+#> # ℹ 31 more variables: match_datetime <chr>, match_hh <int>, match_mm <int>,
+#> #   home_final_score <int>, visitor_final_score <int>, target_score <chr>,
+#> #   additional_time <int>, plant_id <int>, websocket_match_id <int>,
+#> #   ticketing_url <chr>, has_streaming <int>, updated_at <chr>,
+#> #   h_team_id <int>, h_team_name <chr>, h_club_code <chr>,
+#> #   h_team_enabled <lgl>, home_logo_key <chr>, v_team_id <int>,
+#> #   v_team_name <chr>, v_club_code <chr>, v_team_enabled <lgl>, …
 # }
 ```

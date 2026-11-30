@@ -69,7 +69,7 @@ lists every function in this family.
 # \donttest{
   try(bleague_pbp(schedule_key = 504734))
 #> ── B.LEAGUE pbp from b-league.s3.amazonaws.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 04:10:18 UTC
+#> ℹ Data updated: 2026-11-30 08:40:29 UTC
 #> # A tibble: 809 × 37
 #>    schedule_key season feed  period event_no action_code action  qualifier_code2
 #>           <int>  <int> <chr>  <int>    <int>       <int> <chr>             <int>

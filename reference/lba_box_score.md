@@ -46,8 +46,27 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(lba_box_score(game_id = 25602))
-#> Error in lba_box_score(game_id = 25602) : 
-#> www.legabasket.it/api/championships/get-championships-matches-scores-by-id
-#> answered HTTP 500: Internal Server Error
+#> ── LBA Box Score from legabasket.it ───────────────────────────── hoopR 3.2.0 ──
+#> ℹ Data updated: 2026-11-30 08:44:01 UTC
+#> # A tibble: 24 × 39
+#>    game_id season side  team_id player_id player_num player_surname player_name
+#>      <int>  <int> <chr>   <int>     <int>      <int> <chr>          <chr>      
+#>  1   25602   2027 home     1764       969          0 CAPPELLETTI    Alessandro 
+#>  2   25602   2027 home     1764      9331          2 CARTER         Chico      
+#>  3   25602   2027 home     1764      9041          3 CHAPMAN        Brekkott   
+#>  4   25602   2027 home     1764      4879          4 RUSSELL        DeWayne    
+#>  5   25602   2027 home     1764      7566          8 MANFREDOTTI    Alessandro 
+#>  6   25602   2027 home     1764      3714         11 MIASCHI        Federico   
+#>  7   25602   2027 home     1764      9042         13 ANIGBOGU       Ike        
+#>  8   25602   2027 home     1764      9332         19 ALLINEI        Gregorio   
+#>  9   25602   2027 home     1764      7607         24 IAQUINTA       Antonio    
+#> 10   25602   2027 home     1764      1189         26 CHILLO         Matteo     
+#> # ℹ 14 more rows
+#> # ℹ 31 more variables: player_code <chr>, player_p_key <chr>, pun <int>,
+#> #   min <int>, sec <int>, sf <chr>, falli_c <int>, falli_sf <int>,
+#> #   falli_tc1 <int>, falli_fla <int>, t2_r <int>, t2_t <int>, t2_perc <dbl>,
+#> #   sc <int>, t3_r <int>, t3_t <int>, t3_perc <dbl>, tl_r <int>, tl_t <int>,
+#> #   tl_perc <dbl>, rimbalzi_o <int>, rimbalzi_d <int>, rimbalzi_t <int>,
+#> #   stoppate_dat <int>, stoppate_sub <int>, palle_p <int>, palle_r <int>, …
 # }
 ```
