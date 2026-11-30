@@ -88,7 +88,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_news(team_id = "150", limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team News (team_id=150) from ESPN.com ──────────
-#> ℹ Data updated: 2026-11-30 02:28:34 UTC
+#> ℹ Data updated: 2026-11-30 03:34:08 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
@@ -101,14 +101,14 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_news(team_id = "13", limit = 5)
 #> ── ESPN NBA Team News (team_id=13) from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:28:34 UTC
+#> ℹ Data updated: 2026-11-30 03:34:08 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.06e7 Recap Doncic … — Luka Don… 2026-11-… FALSE   NA     http://… 46       
-#> 2  5.06e7 Media Los Ang… Los Angele… 2026-11-… FALSE   NA     https:/… 46       
-#> 3  5.06e7 Story Wemby t… Victor Wem… 2026-11-… FALSE   Ben G… https:/… 46       
-#> 4  5.06e7 Head… Lakers'… Lakers sta… 2026-11-… FALSE   Micha… https:/… 46       
-#> 5  5.06e7 Prev… Memphis… Los Angele… 2026-11-… FALSE   NA     http://… 46       
+#> 1  5.06e7 Story Luka Do… The Los An… 2026-11-… FALSE   Antho… https:/… 46       
+#> 2  5.06e7 Recap Doncic … — Luka Don… 2026-11-… FALSE   NA     http://… 46       
+#> 3  5.06e7 Media Los Ang… Los Angele… 2026-11-… FALSE   NA     https:/… 46       
+#> 4  5.06e7 Story Wemby t… Victor Wem… 2026-11-… FALSE   Ben G… https:/… 46       
+#> 5  5.06e7 Head… Lakers'… Lakers sta… 2026-11-… FALSE   Micha… https:/… 46       
 # }
 ```

@@ -265,6 +265,7 @@ A `hoopR_data` tibble with one row per play-by-play event.
 | col_name | types | description |
 | game_play_number | integer | Sequential play number within the game. |
 | id | character | ESPN play id, exact (see Details). |
+| play_id | character | ESPN play id, the same value as `id`. The game story and win probability frames carry the play under this name. |
 | sequence_number | integer | Sequence number representing a shot-possession (V3 PBP). |
 | type_id | integer | Type identifier (numeric). |
 | type_text | character | Display text for the type field. |
@@ -593,7 +594,13 @@ have 18 digits, more than a double can hold exactly, and the `.rds`
 release asset stores them as doubles (about 41% of the 2025 ids collide
 there). `load_mbb_pbp()` therefore reads the `.parquet` asset, which
 keeps the exact 64-bit ids, when the arrow package is installed, and
-warns when it has to fall back to the `.rds`.
+warns when it has to fall back to the `.rds`. The release publishes only
+`id`; the loader adds `play_id`, the same value, after it, as in
+[`espn_mbb_pbp()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md).
+A database table written before `play_id` existed gets the column,
+filled from `id`, the next time a season is appended; a table that
+stores `id` as a number (hoopR 3.1.0 and earlier) warns and should be
+rebuilt.
 
 ESPN join ids are integer in every loader, as they are in the box scores
 and schedules: `load_mbb_game_rosters()` casts `game_id`, and
@@ -613,21 +620,21 @@ Other hoopR Loader Functions:
 # One season is a ~80 MB download.
 load_mbb_pbp(seasons = most_recent_mbb_season())
 #> ── ESPN MBB pbp from hoopR data repository ────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 768,199 × 63
-#>    game_play_number id        sequence_number type_id type_text text  away_score
-#>               <int> <chr>               <int>   <int> <chr>     <chr>      <int>
-#>  1                1 40190227…       120473789     615 Jumpball  "Sta…          0
-#>  2                2 40190227…       120473793     615 Jumpball  "Jum…          0
-#>  3                3 40190227…       120473795     615 Jumpball  "Jum…          0
-#>  4                4 40190227…       120474005     558 JumpShot  "Sha…          0
-#>  5                5 40190227…       120474009     618 Block Sh… "Dra…          0
-#>  6                6 40190227…       120474012     587 Defensiv… "Edu…          0
-#>  7                7 40190227…       120474014     558 JumpShot  "Edu…          0
-#>  8                8 40190227…       120474195     587 Defensiv… "Jas…          0
-#>  9                9 40190227…       120474436     598 Lost Bal… "Coo…          0
-#> 10               10 40190227…       120474439     607 Steal     "Jal…          0
+#> # A tibble: 768,199 × 64
+#>    game_play_number id           play_id sequence_number type_id type_text text 
+#>               <int> <chr>        <chr>             <int>   <int> <chr>     <chr>
+#>  1                1 40190227512… 401902…       120473789     615 Jumpball  "Sta…
+#>  2                2 40190227512… 401902…       120473793     615 Jumpball  "Jum…
+#>  3                3 40190227512… 401902…       120473795     615 Jumpball  "Jum…
+#>  4                4 40190227512… 401902…       120474005     558 JumpShot  "Sha…
+#>  5                5 40190227512… 401902…       120474009     618 Block Sh… "Dra…
+#>  6                6 40190227512… 401902…       120474012     587 Defensiv… "Edu…
+#>  7                7 40190227512… 401902…       120474014     558 JumpShot  "Edu…
+#>  8                8 40190227512… 401902…       120474195     587 Defensiv… "Jas…
+#>  9                9 40190227512… 401902…       120474436     598 Lost Bal… "Coo…
+#> 10               10 40190227512… 401902…       120474439     607 Steal     "Jal…
 #> # ℹ 768,189 more rows
-#> # ℹ 56 more variables: home_score <int>, period_number <int>,
+#> # ℹ 57 more variables: away_score <int>, home_score <int>, period_number <int>,
 #> #   period_display_value <chr>, clock_display_value <chr>, scoring_play <lgl>,
 #> #   score_value <int>, wallclock <chr>, shooting_play <lgl>,
 #> #   coordinate_x_raw <dbl>, coordinate_y_raw <dbl>, points_attempted <int>,

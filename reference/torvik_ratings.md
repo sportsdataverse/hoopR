@@ -44,7 +44,7 @@ Other Torvik Functions:
 ``` r
 # \donttest{
   try(torvik_ratings(year = 2024))
-#> ✖ 2026-11-30 02:33:54.6253: Invalid arguments or no T-Rank ratings available for 2024!
+#> ✖ 2026-11-30 03:39:48.962926: Invalid arguments or no T-Rank ratings available for 2024!
 #> ✖ Args: year = 2024
 #> ✖ Error: HTTP 403 Forbidden from https://barttorvik.com/2024_team_results.csv
 #> data frame with 0 columns and 0 rows

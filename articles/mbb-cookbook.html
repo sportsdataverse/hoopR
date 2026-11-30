@@ -465,25 +465,25 @@ league-agnostic:</p>
 <span><span class="fu"><a href="../reference/espn_mbb_game_all.html">espn_mbb_game_all</a></span><span class="op">(</span>game_id <span class="op">=</span> <span class="va">game_id</span><span class="op">)</span>      <span class="co"># everything, as a named list</span></span>
 <span><span class="co">#&gt; $Plays</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 353 × 64</span></span></span>
-<span><span class="co">#&gt;    id       sequence_number text  away_score home_score scoring_play score_value</span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 4012567… 101805901       M.J.…          0          0 FALSE                  3</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 4012567… 101806301       RaiQ…          0          0 FALSE                  0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 4012567… 101806302       RaiQ…          0          2 TRUE                   2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 4012567… 101808801       Scot…          0          2 FALSE                  2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 4012567… 101809001       Bals…          0          2 FALSE                  0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 4012567… 101814501       Bals…          0          2 FALSE                  2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 4012567… 101814502       Flor…          0          2 FALSE                  0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 4012567… 101817001       Tre …          3          2 TRUE                   3</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 4012567… 101818201       RaiQ…          3          2 FALSE                  0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 4012567… 101818202       Tre …          3          2 FALSE                  0</span></span>
+<span><span class="co">#&gt;    id           play_id sequence_number text  away_score home_score scoring_play</span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 40125676010… 401256… 101805901       M.J.…          0          0 FALSE       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 40125676010… 401256… 101806301       RaiQ…          0          0 FALSE       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 40125676010… 401256… 101806302       RaiQ…          0          2 TRUE        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 40125676010… 401256… 101808801       Scot…          0          2 FALSE       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 40125676010… 401256… 101809001       Bals…          0          2 FALSE       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 40125676010… 401256… 101814501       Bals…          0          2 FALSE       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 40125676010… 401256… 101814502       Flor…          0          2 FALSE       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 40125676010… 401256… 101817001       Tre …          3          2 TRUE        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 40125676010… 401256… 101818201       RaiQ…          3          2 FALSE       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 40125676010… 401256… 101818202       Tre …          3          2 FALSE       </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 343 more rows</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 57 more variables: shooting_play &lt;lgl&gt;, points_attempted &lt;int&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   short_description &lt;chr&gt;, type_id &lt;int&gt;, type_text &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   period_number &lt;int&gt;, period_display_value &lt;chr&gt;, clock_display_value &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   team_id &lt;int&gt;, play_id &lt;chr&gt;, athlete_id_1 &lt;int&gt;, athlete_id_2 &lt;int&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   home_team_id &lt;int&gt;, home_team_mascot &lt;chr&gt;, home_team_name &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   home_team_abbrev &lt;chr&gt;, home_team_logo &lt;chr&gt;, home_team_logo_dark &lt;chr&gt;, …</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 57 more variables: score_value &lt;int&gt;, shooting_play &lt;lgl&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   points_attempted &lt;int&gt;, short_description &lt;chr&gt;, type_id &lt;int&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   type_text &lt;chr&gt;, period_number &lt;int&gt;, period_display_value &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   clock_display_value &lt;chr&gt;, team_id &lt;int&gt;, athlete_id_1 &lt;int&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   athlete_id_2 &lt;int&gt;, home_team_id &lt;int&gt;, home_team_mascot &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   home_team_name &lt;chr&gt;, home_team_abbrev &lt;chr&gt;, home_team_logo &lt;chr&gt;, …</span></span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $Team</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 57</span></span></span>
@@ -556,25 +556,25 @@ league-agnostic:</p>
 <span><span class="co">#&gt; <span style="color: #949494;">#   free_throws_attempted &lt;int&gt;, offensive_rebounds &lt;int&gt;, …</span></span></span>
 <span><span class="fu"><a href="../reference/espn_mbb_game_all.html">espn_mbb_pbp</a></span><span class="op">(</span>game_id <span class="op">=</span> <span class="va">game_id</span><span class="op">)</span>           <span class="co"># play-by-play</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 353 × 64</span></span></span>
-<span><span class="co">#&gt;    id       sequence_number text  away_score home_score scoring_play score_value</span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 4012567… 101805901       M.J.…          0          0 FALSE                  3</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 4012567… 101806301       RaiQ…          0          0 FALSE                  0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 4012567… 101806302       RaiQ…          0          2 TRUE                   2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 4012567… 101808801       Scot…          0          2 FALSE                  2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 4012567… 101809001       Bals…          0          2 FALSE                  0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 4012567… 101814501       Bals…          0          2 FALSE                  2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 4012567… 101814502       Flor…          0          2 FALSE                  0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 4012567… 101817001       Tre …          3          2 TRUE                   3</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 4012567… 101818201       RaiQ…          3          2 FALSE                  0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 4012567… 101818202       Tre …          3          2 FALSE                  0</span></span>
+<span><span class="co">#&gt;    id           play_id sequence_number text  away_score home_score scoring_play</span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 40125676010… 401256… 101805901       M.J.…          0          0 FALSE       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 40125676010… 401256… 101806301       RaiQ…          0          0 FALSE       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 40125676010… 401256… 101806302       RaiQ…          0          2 TRUE        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 40125676010… 401256… 101808801       Scot…          0          2 FALSE       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 40125676010… 401256… 101809001       Bals…          0          2 FALSE       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 40125676010… 401256… 101814501       Bals…          0          2 FALSE       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 40125676010… 401256… 101814502       Flor…          0          2 FALSE       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 40125676010… 401256… 101817001       Tre …          3          2 TRUE        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 40125676010… 401256… 101818201       RaiQ…          3          2 FALSE       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 40125676010… 401256… 101818202       Tre …          3          2 FALSE       </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 343 more rows</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 57 more variables: shooting_play &lt;lgl&gt;, points_attempted &lt;int&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   short_description &lt;chr&gt;, type_id &lt;int&gt;, type_text &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   period_number &lt;int&gt;, period_display_value &lt;chr&gt;, clock_display_value &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   team_id &lt;int&gt;, play_id &lt;chr&gt;, athlete_id_1 &lt;int&gt;, athlete_id_2 &lt;int&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   home_team_id &lt;int&gt;, home_team_mascot &lt;chr&gt;, home_team_name &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   home_team_abbrev &lt;chr&gt;, home_team_logo &lt;chr&gt;, home_team_logo_dark &lt;chr&gt;, …</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 57 more variables: score_value &lt;int&gt;, shooting_play &lt;lgl&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   points_attempted &lt;int&gt;, short_description &lt;chr&gt;, type_id &lt;int&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   type_text &lt;chr&gt;, period_number &lt;int&gt;, period_display_value &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   clock_display_value &lt;chr&gt;, team_id &lt;int&gt;, athlete_id_1 &lt;int&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   athlete_id_2 &lt;int&gt;, home_team_id &lt;int&gt;, home_team_mascot &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   home_team_name &lt;chr&gt;, home_team_abbrev &lt;chr&gt;, home_team_logo &lt;chr&gt;, …</span></span></span>
 <span></span>
 <span><span class="co"># ESPN's win-probability-per-play for the same game.</span></span>
 <span><span class="fu"><a href="../reference/espn_mbb_game_probabilities.html">espn_mbb_game_probabilities</a></span><span class="op">(</span>event_id <span class="op">=</span> <span class="va">game_id</span><span class="op">)</span></span>

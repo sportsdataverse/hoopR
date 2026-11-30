@@ -298,25 +298,25 @@ game_id <- 401256760
 espn_mbb_game_all(game_id = game_id)      # everything, as a named list
 #> $Plays
 #> # A tibble: 353 × 64
-#>    id       sequence_number text  away_score home_score scoring_play score_value
-#>    <chr>    <chr>           <chr>      <int>      <int> <lgl>              <int>
-#>  1 4012567… 101805901       M.J.…          0          0 FALSE                  3
-#>  2 4012567… 101806301       RaiQ…          0          0 FALSE                  0
-#>  3 4012567… 101806302       RaiQ…          0          2 TRUE                   2
-#>  4 4012567… 101808801       Scot…          0          2 FALSE                  2
-#>  5 4012567… 101809001       Bals…          0          2 FALSE                  0
-#>  6 4012567… 101814501       Bals…          0          2 FALSE                  2
-#>  7 4012567… 101814502       Flor…          0          2 FALSE                  0
-#>  8 4012567… 101817001       Tre …          3          2 TRUE                   3
-#>  9 4012567… 101818201       RaiQ…          3          2 FALSE                  0
-#> 10 4012567… 101818202       Tre …          3          2 FALSE                  0
+#>    id           play_id sequence_number text  away_score home_score scoring_play
+#>    <chr>        <chr>   <chr>           <chr>      <int>      <int> <lgl>       
+#>  1 40125676010… 401256… 101805901       M.J.…          0          0 FALSE       
+#>  2 40125676010… 401256… 101806301       RaiQ…          0          0 FALSE       
+#>  3 40125676010… 401256… 101806302       RaiQ…          0          2 TRUE        
+#>  4 40125676010… 401256… 101808801       Scot…          0          2 FALSE       
+#>  5 40125676010… 401256… 101809001       Bals…          0          2 FALSE       
+#>  6 40125676010… 401256… 101814501       Bals…          0          2 FALSE       
+#>  7 40125676010… 401256… 101814502       Flor…          0          2 FALSE       
+#>  8 40125676010… 401256… 101817001       Tre …          3          2 TRUE        
+#>  9 40125676010… 401256… 101818201       RaiQ…          3          2 FALSE       
+#> 10 40125676010… 401256… 101818202       Tre …          3          2 FALSE       
 #> # ℹ 343 more rows
-#> # ℹ 57 more variables: shooting_play <lgl>, points_attempted <int>,
-#> #   short_description <chr>, type_id <int>, type_text <chr>,
-#> #   period_number <int>, period_display_value <chr>, clock_display_value <chr>,
-#> #   team_id <int>, play_id <chr>, athlete_id_1 <int>, athlete_id_2 <int>,
-#> #   home_team_id <int>, home_team_mascot <chr>, home_team_name <chr>,
-#> #   home_team_abbrev <chr>, home_team_logo <chr>, home_team_logo_dark <chr>, …
+#> # ℹ 57 more variables: score_value <int>, shooting_play <lgl>,
+#> #   points_attempted <int>, short_description <chr>, type_id <int>,
+#> #   type_text <chr>, period_number <int>, period_display_value <chr>,
+#> #   clock_display_value <chr>, team_id <int>, athlete_id_1 <int>,
+#> #   athlete_id_2 <int>, home_team_id <int>, home_team_mascot <chr>,
+#> #   home_team_name <chr>, home_team_abbrev <chr>, home_team_logo <chr>, …
 #> 
 #> $Team
 #> # A tibble: 2 × 57
@@ -389,25 +389,25 @@ espn_mbb_player_box(game_id = game_id)    # player box
 #> #   free_throws_attempted <int>, offensive_rebounds <int>, …
 espn_mbb_pbp(game_id = game_id)           # play-by-play
 #> # A tibble: 353 × 64
-#>    id       sequence_number text  away_score home_score scoring_play score_value
-#>    <chr>    <chr>           <chr>      <int>      <int> <lgl>              <int>
-#>  1 4012567… 101805901       M.J.…          0          0 FALSE                  3
-#>  2 4012567… 101806301       RaiQ…          0          0 FALSE                  0
-#>  3 4012567… 101806302       RaiQ…          0          2 TRUE                   2
-#>  4 4012567… 101808801       Scot…          0          2 FALSE                  2
-#>  5 4012567… 101809001       Bals…          0          2 FALSE                  0
-#>  6 4012567… 101814501       Bals…          0          2 FALSE                  2
-#>  7 4012567… 101814502       Flor…          0          2 FALSE                  0
-#>  8 4012567… 101817001       Tre …          3          2 TRUE                   3
-#>  9 4012567… 101818201       RaiQ…          3          2 FALSE                  0
-#> 10 4012567… 101818202       Tre …          3          2 FALSE                  0
+#>    id           play_id sequence_number text  away_score home_score scoring_play
+#>    <chr>        <chr>   <chr>           <chr>      <int>      <int> <lgl>       
+#>  1 40125676010… 401256… 101805901       M.J.…          0          0 FALSE       
+#>  2 40125676010… 401256… 101806301       RaiQ…          0          0 FALSE       
+#>  3 40125676010… 401256… 101806302       RaiQ…          0          2 TRUE        
+#>  4 40125676010… 401256… 101808801       Scot…          0          2 FALSE       
+#>  5 40125676010… 401256… 101809001       Bals…          0          2 FALSE       
+#>  6 40125676010… 401256… 101814501       Bals…          0          2 FALSE       
+#>  7 40125676010… 401256… 101814502       Flor…          0          2 FALSE       
+#>  8 40125676010… 401256… 101817001       Tre …          3          2 TRUE        
+#>  9 40125676010… 401256… 101818201       RaiQ…          3          2 FALSE       
+#> 10 40125676010… 401256… 101818202       Tre …          3          2 FALSE       
 #> # ℹ 343 more rows
-#> # ℹ 57 more variables: shooting_play <lgl>, points_attempted <int>,
-#> #   short_description <chr>, type_id <int>, type_text <chr>,
-#> #   period_number <int>, period_display_value <chr>, clock_display_value <chr>,
-#> #   team_id <int>, play_id <chr>, athlete_id_1 <int>, athlete_id_2 <int>,
-#> #   home_team_id <int>, home_team_mascot <chr>, home_team_name <chr>,
-#> #   home_team_abbrev <chr>, home_team_logo <chr>, home_team_logo_dark <chr>, …
+#> # ℹ 57 more variables: score_value <int>, shooting_play <lgl>,
+#> #   points_attempted <int>, short_description <chr>, type_id <int>,
+#> #   type_text <chr>, period_number <int>, period_display_value <chr>,
+#> #   clock_display_value <chr>, team_id <int>, athlete_id_1 <int>,
+#> #   athlete_id_2 <int>, home_team_id <int>, home_team_mascot <chr>,
+#> #   home_team_name <chr>, home_team_abbrev <chr>, home_team_logo <chr>, …
 
 # ESPN's win-probability-per-play for the same game.
 espn_mbb_game_probabilities(event_id = game_id)

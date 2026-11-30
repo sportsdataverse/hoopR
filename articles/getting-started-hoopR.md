@@ -322,7 +322,7 @@ nba_pbp <- load_nba_pbp(seasons = season)
 dim(nba_pbp)
 ```
 
-    ## [1] 642472     68
+    ## [1] 642472     69
 
 ``` r
 

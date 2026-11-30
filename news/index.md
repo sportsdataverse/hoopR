@@ -395,6 +395,28 @@ in full in the sections below.
 
 #### **ESPN**
 
+- Every ESPN play-by-play result carries `play_id`, a character copy of
+  the play `id`, right after it:
+  [`espn_mbb_pbp()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md),
+  [`espn_nba_pbp()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md),
+  the `Plays` frame of
+  [`espn_mbb_game_all()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md)
+  /
+  [`espn_nba_game_all()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md),
+  and
+  [`load_mbb_pbp()`](https://hoopR.sportsdataverse.org/reference/load_mbb_pbp.md)
+  /
+  [`load_nba_pbp()`](https://hoopR.sportsdataverse.org/reference/load_nba_pbp.md).
+  The parsers made it only when ESPN listed the play’s participants, and
+  the release assets publish only `id`. Game story and win probability
+  frames use the same name. An
+  [`update_mbb_db()`](https://hoopR.sportsdataverse.org/reference/update_mbb_db.md)
+  /
+  [`update_nba_db()`](https://hoopR.sportsdataverse.org/reference/update_nba_db.md)
+  table built before gets the column, filled from `id`, the next time a
+  season is appended. A table from 3.1.0 or earlier stores `id` as a
+  rounded number; it warns instead, and needs the rebuild noted above.
+
 - ESPN wrappers no longer return an empty frame when parsing raises a
   harmless warning. Their `tryCatch(warning =)` handlers unwound the
   whole parse, so a

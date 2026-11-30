@@ -68,6 +68,7 @@ A named list of `hoopR_data` tibbles: `Plays`, `Team`, `Player`.
 |----|----|----|
 | col_name | types | description |
 | id | character | ESPN play id. Character so the 18-digit MBB ids stay exact (a double cannot hold them). |
+| play_id | character | ESPN play id, the same value as `id`. The game story and win probability frames carry the play under this name. |
 | sequence_number | character | Sequence number representing a shot-possession (V3 PBP). |
 | text | character | Text description of the play / record. |
 | away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
@@ -86,7 +87,6 @@ A named list of `hoopR_data` tibbles: `Plays`, `Team`, `Player`.
 | coordinate_y_raw | numeric | Y coordinate as returned by the API before any adjustment. |
 | coordinate_x | numeric | X coordinate on the court (half-court layout). |
 | coordinate_y | numeric | Y coordinate on the court (half-court layout). |
-| play_id | character | Unique play identifier within a game. |
 | athlete_id_1 | integer | Primary athlete identifier (e.g. shooter). |
 | athlete_id_2 | integer | Secondary athlete identifier (e.g. assister / fouler). |
 | home_team_id | integer | Unique identifier for the home team. |
@@ -264,6 +264,7 @@ A named list of `hoopR_data` tibbles: `Plays`.
 |----|----|----|
 | col_name | types | description |
 | id | character | ESPN play id. Character so the 18-digit MBB ids stay exact (a double cannot hold them). |
+| play_id | character | ESPN play id, the same value as `id`. The game story and win probability frames carry the play under this name. |
 | sequence_number | character | Sequence number representing a shot-possession (V3 PBP). |
 | text | character | Text description of the play / record. |
 | away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
@@ -282,7 +283,6 @@ A named list of `hoopR_data` tibbles: `Plays`.
 | coordinate_y_raw | numeric | Y coordinate as returned by the API before any adjustment. |
 | coordinate_x | numeric | X coordinate on the court (half-court layout). |
 | coordinate_y | numeric | Y coordinate on the court (half-court layout). |
-| play_id | character | Unique play identifier within a game. |
 | athlete_id_1 | integer | Primary athlete identifier (e.g. shooter). |
 | athlete_id_2 | integer | Secondary athlete identifier (e.g. assister / fouler). |
 | home_team_id | integer | Unique identifier for the home team. |
@@ -609,6 +609,7 @@ A named list of `hoopR_data` tibbles: `Plays`, `Team`, `Player`.
 |----|----|----|
 | col_name | types | description |
 | id | character | ESPN play id. Character so the 18-digit MBB ids stay exact (a double cannot hold them). |
+| play_id | character | ESPN play id, the same value as `id`. The game story and win probability frames carry the play under this name. |
 | sequence_number | character | Sequence number representing a shot-possession (V3 PBP). |
 | text | character | Text description of the play / record. |
 | away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
@@ -627,7 +628,6 @@ A named list of `hoopR_data` tibbles: `Plays`, `Team`, `Player`.
 | coordinate_y_raw | numeric | Y coordinate as returned by the API before any adjustment. |
 | coordinate_x | numeric | X coordinate on the court (half-court layout). |
 | coordinate_y | numeric | Y coordinate on the court (half-court layout). |
-| play_id | character | Unique play identifier within a game. |
 | athlete_id_1 | integer | Primary athlete identifier (e.g. shooter). |
 | athlete_id_2 | integer | Secondary athlete identifier (e.g. assister / fouler). |
 | athlete_id_3 | integer | Athlete id 3. |
@@ -816,6 +816,7 @@ A named list of `hoopR_data` tibbles: `Plays`.
 |----|----|----|
 | col_name | types | description |
 | id | character | ESPN play id. Character so the 18-digit MBB ids stay exact (a double cannot hold them). |
+| play_id | character | ESPN play id, the same value as `id`. The game story and win probability frames carry the play under this name. |
 | sequence_number | character | Sequence number representing a shot-possession (V3 PBP). |
 | text | character | Text description of the play / record. |
 | away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
@@ -834,7 +835,6 @@ A named list of `hoopR_data` tibbles: `Plays`.
 | coordinate_y_raw | numeric | Y coordinate as returned by the API before any adjustment. |
 | coordinate_x | numeric | X coordinate on the court (half-court layout). |
 | coordinate_y | numeric | Y coordinate on the court (half-court layout). |
-| play_id | character | Unique play identifier within a game. |
 | athlete_id_1 | integer | Primary athlete identifier (e.g. shooter). |
 | athlete_id_2 | integer | Secondary athlete identifier (e.g. assister / fouler). |
 | athlete_id_3 | integer | Athlete id 3. |
@@ -1203,31 +1203,31 @@ Saiem Gilani
 try(espn_mbb_game_all(game_id = 401479672))
 #> $Plays
 #> ── ESPN MBB Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:27:52 UTC
+#> ℹ Data updated: 2026-11-30 03:33:27 UTC
 #> # A tibble: 360 × 69
-#>    id       sequence_number text  away_score home_score scoring_play score_value
-#>    <chr>    <chr>           <chr>      <int>      <int> <lgl>              <int>
-#>  1 4014796… 101799901       Jump…          0          0 FALSE                  0
-#>  2 4014796… 101805501       Jess…          0          0 FALSE                  2
-#>  3 4014796… 101805502       RJ M…          0          0 FALSE                  0
-#>  4 4014796… 101805503       Skyy…          0          0 FALSE                  0
-#>  5 4014796… 101808101       Terr…          0          0 FALSE                  3
-#>  6 4014796… 101808102       RJ M…          0          0 FALSE                  0
-#>  7 4014796… 101809301       RJ M…          0          0 FALSE                  2
-#>  8 4014796… 101809302       Benn…          0          0 FALSE                  0
-#>  9 4014796… 101809501       Foul…          0          0 FALSE                  0
-#> 10 4014796… 101814601       Juda…          0          0 FALSE                  2
+#>    id           play_id sequence_number text  away_score home_score scoring_play
+#>    <chr>        <chr>   <chr>           <chr>      <int>      <int> <lgl>       
+#>  1 40147967210… 401479… 101799901       Jump…          0          0 FALSE       
+#>  2 40147967210… 401479… 101805501       Jess…          0          0 FALSE       
+#>  3 40147967210… 401479… 101805502       RJ M…          0          0 FALSE       
+#>  4 40147967210… 401479… 101805503       Skyy…          0          0 FALSE       
+#>  5 40147967210… 401479… 101808101       Terr…          0          0 FALSE       
+#>  6 40147967210… 401479… 101808102       RJ M…          0          0 FALSE       
+#>  7 40147967210… 401479… 101809301       RJ M…          0          0 FALSE       
+#>  8 40147967210… 401479… 101809302       Benn…          0          0 FALSE       
+#>  9 40147967210… 401479… 101809501       Foul…          0          0 FALSE       
+#> 10 40147967210… 401479… 101814601       Juda…          0          0 FALSE       
 #> # ℹ 350 more rows
-#> # ℹ 62 more variables: wallclock <chr>, shooting_play <lgl>,
+#> # ℹ 62 more variables: score_value <int>, wallclock <chr>, shooting_play <lgl>,
 #> #   points_attempted <int>, short_description <chr>, type_id <int>,
 #> #   type_text <chr>, period_number <int>, period_display_value <chr>,
 #> #   clock_display_value <chr>, team_id <int>, coordinate_x_raw <dbl>,
 #> #   coordinate_y_raw <dbl>, coordinate_x <dbl>, coordinate_y <dbl>,
-#> #   play_id <chr>, athlete_id_1 <int>, athlete_id_2 <int>, …
+#> #   athlete_id_1 <int>, athlete_id_2 <int>, home_team_id <int>, …
 #> 
 #> $Team
 #> ── ESPN MBB Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:27:52 UTC
+#> ℹ Data updated: 2026-11-30 03:33:27 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1243,7 +1243,7 @@ try(espn_mbb_game_all(game_id = 401479672))
 #> 
 #> $Player
 #> ── ESPN MBB Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:27:52 UTC
+#> ℹ Data updated: 2026-11-30 03:33:27 UTC
 #> # A tibble: 30 × 54
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1270,33 +1270,33 @@ try(espn_mbb_game_all(game_id = 401479672))
 # Same summary request as espn_mbb_game_all() above.
 try(espn_mbb_pbp(game_id = 401479672))
 #> ── ESPN MBB Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:27:53 UTC
+#> ℹ Data updated: 2026-11-30 03:33:28 UTC
 #> # A tibble: 360 × 69
-#>    id       sequence_number text  away_score home_score scoring_play score_value
-#>    <chr>    <chr>           <chr>      <int>      <int> <lgl>              <int>
-#>  1 4014796… 101799901       Jump…          0          0 FALSE                  0
-#>  2 4014796… 101805501       Jess…          0          0 FALSE                  2
-#>  3 4014796… 101805502       RJ M…          0          0 FALSE                  0
-#>  4 4014796… 101805503       Skyy…          0          0 FALSE                  0
-#>  5 4014796… 101808101       Terr…          0          0 FALSE                  3
-#>  6 4014796… 101808102       RJ M…          0          0 FALSE                  0
-#>  7 4014796… 101809301       RJ M…          0          0 FALSE                  2
-#>  8 4014796… 101809302       Benn…          0          0 FALSE                  0
-#>  9 4014796… 101809501       Foul…          0          0 FALSE                  0
-#> 10 4014796… 101814601       Juda…          0          0 FALSE                  2
+#>    id           play_id sequence_number text  away_score home_score scoring_play
+#>    <chr>        <chr>   <chr>           <chr>      <int>      <int> <lgl>       
+#>  1 40147967210… 401479… 101799901       Jump…          0          0 FALSE       
+#>  2 40147967210… 401479… 101805501       Jess…          0          0 FALSE       
+#>  3 40147967210… 401479… 101805502       RJ M…          0          0 FALSE       
+#>  4 40147967210… 401479… 101805503       Skyy…          0          0 FALSE       
+#>  5 40147967210… 401479… 101808101       Terr…          0          0 FALSE       
+#>  6 40147967210… 401479… 101808102       RJ M…          0          0 FALSE       
+#>  7 40147967210… 401479… 101809301       RJ M…          0          0 FALSE       
+#>  8 40147967210… 401479… 101809302       Benn…          0          0 FALSE       
+#>  9 40147967210… 401479… 101809501       Foul…          0          0 FALSE       
+#> 10 40147967210… 401479… 101814601       Juda…          0          0 FALSE       
 #> # ℹ 350 more rows
-#> # ℹ 62 more variables: wallclock <chr>, shooting_play <lgl>,
+#> # ℹ 62 more variables: score_value <int>, wallclock <chr>, shooting_play <lgl>,
 #> #   points_attempted <int>, short_description <chr>, type_id <int>,
 #> #   type_text <chr>, period_number <int>, period_display_value <chr>,
 #> #   clock_display_value <chr>, team_id <int>, coordinate_x_raw <dbl>,
 #> #   coordinate_y_raw <dbl>, coordinate_x <dbl>, coordinate_y <dbl>,
-#> #   play_id <chr>, athlete_id_1 <int>, athlete_id_2 <int>, …
+#> #   athlete_id_1 <int>, athlete_id_2 <int>, home_team_id <int>, …
 # }
 # \donttest{
 # Same summary request as espn_mbb_game_all() above.
 try(espn_mbb_team_box(game_id = 401479672))
 #> ── ESPN MBB Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:27:53 UTC
+#> ℹ Data updated: 2026-11-30 03:33:28 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1314,7 +1314,7 @@ try(espn_mbb_team_box(game_id = 401479672))
 # Same summary request as espn_mbb_game_all() above.
 try(espn_mbb_player_box(game_id = 401479672))
 #> ── ESPN MBB Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:27:54 UTC
+#> ℹ Data updated: 2026-11-30 03:33:29 UTC
 #> # A tibble: 30 × 54
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1340,7 +1340,7 @@ try(espn_mbb_player_box(game_id = 401479672))
 # One request per athlete on both rosters.
 try(espn_mbb_game_rosters(game_id = 401256760))
 #> ── ESPN MBB Game Roster Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:27:56 UTC
+#> ℹ Data updated: 2026-11-30 03:33:30 UTC
 #> # A tibble: 34 × 151
 #>    athlete_id athlete_uid  athlete_guid athlete_type    sdr first_name last_name
 #>         <int> <chr>        <chr>        <chr>         <int> <chr>      <chr>    
@@ -1366,7 +1366,7 @@ try(espn_mbb_game_rosters(game_id = 401256760))
 try(espn_mbb_betting(game_id = 401256760))
 #> $pickcenter
 #> ── ESPN MBB Pickcenter Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:27:57 UTC
+#> ℹ Data updated: 2026-11-30 03:33:30 UTC
 #> # A tibble: 3 × 66
 #>   details  over_under spread over_odds under_odds provider_id provider_name
 #> * <chr>         <dbl>  <dbl>     <dbl>      <dbl>       <int> <chr>        
@@ -1383,7 +1383,7 @@ try(espn_mbb_betting(game_id = 401256760))
 #> 
 #> $againstTheSpread
 #> ── ESPN MBB Against the Spread Information from ESPN.com ──────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:27:57 UTC
+#> ℹ Data updated: 2026-11-30 03:33:30 UTC
 #> # A tibble: 2 × 9
 #>      id uid        display_name abbreviation logo  logos records game_id team_id
 #> * <int> <chr>      <chr>        <chr>        <chr> <lis> <list>    <int>   <int>
@@ -1398,31 +1398,31 @@ try(espn_mbb_betting(game_id = 401256760))
 try(espn_nba_game_all(game_id = 401283399))
 #> $Plays
 #> ── ESPN NBA Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:27:58 UTC
+#> ℹ Data updated: 2026-11-30 03:33:31 UTC
 #> # A tibble: 472 × 75
-#>    id       sequence_number text  away_score home_score scoring_play score_value
-#>    <chr>    <chr>           <chr>      <int>      <int> <lgl>              <int>
-#>  1 4012833… 4               Isai…          0          0 FALSE                  0
-#>  2 4012833… 7               Jona…          0          0 FALSE                  0
-#>  3 4012833… 8               Dari…          0          0 FALSE                  0
-#>  4 4012833… 9               Dill…          0          0 FALSE                  0
-#>  5 4012833… 11              Dari…          0          0 FALSE                  0
-#>  6 4012833… 12              Ja M…          0          0 FALSE                  0
-#>  7 4012833… 13              Gray…          0          0 FALSE                  0
-#>  8 4012833… 14              Isai…          0          0 FALSE                  0
-#>  9 4012833… 15              Shai…          3          0 TRUE                   3
-#> 10 4012833… 16              Theo…          3          0 FALSE                  0
+#>    id          play_id  sequence_number text  away_score home_score scoring_play
+#>    <chr>       <chr>    <chr>           <chr>      <int>      <int> <lgl>       
+#>  1 4012833994  4012833… 4               Isai…          0          0 FALSE       
+#>  2 4012833997  4012833… 7               Jona…          0          0 FALSE       
+#>  3 4012833998  4012833… 8               Dari…          0          0 FALSE       
+#>  4 4012833999  4012833… 9               Dill…          0          0 FALSE       
+#>  5 40128339911 4012833… 11              Dari…          0          0 FALSE       
+#>  6 40128339912 4012833… 12              Ja M…          0          0 FALSE       
+#>  7 40128339913 4012833… 13              Gray…          0          0 FALSE       
+#>  8 40128339914 4012833… 14              Isai…          0          0 FALSE       
+#>  9 40128339915 4012833… 15              Shai…          3          0 TRUE        
+#> 10 40128339916 4012833… 16              Theo…          3          0 FALSE       
 #> # ℹ 462 more rows
-#> # ℹ 68 more variables: wallclock <chr>, shooting_play <lgl>,
+#> # ℹ 68 more variables: score_value <int>, wallclock <chr>, shooting_play <lgl>,
 #> #   points_attempted <int>, short_description <chr>, type_id <int>,
 #> #   type_text <chr>, period_number <int>, period_display_value <chr>,
 #> #   clock_display_value <chr>, team_id <int>, coordinate_x_raw <dbl>,
 #> #   coordinate_y_raw <dbl>, coordinate_x <dbl>, coordinate_y <dbl>,
-#> #   play_id <chr>, athlete_id_1 <int>, athlete_id_2 <int>, …
+#> #   athlete_id_1 <int>, athlete_id_2 <int>, athlete_id_3 <int>, …
 #> 
 #> $Team
 #> ── ESPN NBA Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:27:58 UTC
+#> ℹ Data updated: 2026-11-30 03:33:32 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1438,7 +1438,7 @@ try(espn_nba_game_all(game_id = 401283399))
 #> 
 #> $Player
 #> ── ESPN NBA Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:27:58 UTC
+#> ℹ Data updated: 2026-11-30 03:33:32 UTC
 #> # A tibble: 24 × 57
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1466,33 +1466,33 @@ try(espn_nba_game_all(game_id = 401283399))
 # The same summary request espn_nba_game_all() makes.
 try(espn_nba_pbp(game_id = 401071880))
 #> ── ESPN NBA Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:27:59 UTC
+#> ℹ Data updated: 2026-11-30 03:33:33 UTC
 #> # A tibble: 475 × 75
-#>    id       sequence_number text  away_score home_score scoring_play score_value
-#>    <chr>    <chr>           <chr>      <int>      <int> <lgl>              <int>
-#>  1 4010718… 4               Jahl…          0          0 FALSE                  0
-#>  2 4010718… 7               Nema…          0          3 TRUE                   3
-#>  3 4010718… 9               Elfr…          2          3 TRUE                   2
-#>  4 4010718… 10              Ian …          2          3 FALSE                  0
-#>  5 4010718… 12              Kenr…          2          3 FALSE                  0
-#>  6 4010718… 13              Jahl…          4          3 TRUE                   2
-#>  7 4010718… 15              Harr…          4          5 TRUE                   2
-#>  8 4010718… 16              King…          4          5 FALSE                  0
-#>  9 4010718… 17              Ian …          7          5 TRUE                   3
-#> 10 4010718… 19              Chri…          7          5 FALSE                  0
+#>    id          play_id  sequence_number text  away_score home_score scoring_play
+#>    <chr>       <chr>    <chr>           <chr>      <int>      <int> <lgl>       
+#>  1 4010718804  4010718… 4               Jahl…          0          0 FALSE       
+#>  2 4010718807  4010718… 7               Nema…          0          3 TRUE        
+#>  3 4010718809  4010718… 9               Elfr…          2          3 TRUE        
+#>  4 40107188010 4010718… 10              Ian …          2          3 FALSE       
+#>  5 40107188012 4010718… 12              Kenr…          2          3 FALSE       
+#>  6 40107188013 4010718… 13              Jahl…          4          3 TRUE        
+#>  7 40107188015 4010718… 15              Harr…          4          5 TRUE        
+#>  8 40107188016 4010718… 16              King…          4          5 FALSE       
+#>  9 40107188017 4010718… 17              Ian …          7          5 TRUE        
+#> 10 40107188019 4010718… 19              Chri…          7          5 FALSE       
 #> # ℹ 465 more rows
-#> # ℹ 68 more variables: wallclock <chr>, shooting_play <lgl>,
+#> # ℹ 68 more variables: score_value <int>, wallclock <chr>, shooting_play <lgl>,
 #> #   points_attempted <int>, short_description <chr>, type_id <int>,
 #> #   type_text <chr>, period_number <int>, period_display_value <chr>,
 #> #   clock_display_value <chr>, team_id <int>, coordinate_x_raw <dbl>,
 #> #   coordinate_y_raw <dbl>, coordinate_x <dbl>, coordinate_y <dbl>,
-#> #   play_id <chr>, athlete_id_1 <int>, athlete_id_2 <int>, …
+#> #   athlete_id_1 <int>, athlete_id_2 <int>, athlete_id_3 <int>, …
 # }
 # \donttest{
 # The same summary request espn_nba_game_all() makes.
 try(espn_nba_team_box(game_id = 401071880))
 #> ── ESPN NBA Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:28:00 UTC
+#> ℹ Data updated: 2026-11-30 03:33:34 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1510,7 +1510,7 @@ try(espn_nba_team_box(game_id = 401071880))
 # The same summary request espn_nba_game_all() makes.
 try(espn_nba_player_box(game_id = 401071880))
 #> ── ESPN NBA Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:28:00 UTC
+#> ℹ Data updated: 2026-11-30 03:33:34 UTC
 #> # A tibble: 26 × 57
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1536,7 +1536,7 @@ try(espn_nba_player_box(game_id = 401071880))
 # One request per athlete on both rosters.
 try(espn_nba_game_rosters(game_id = 401283399))
 #> ── ESPN NBA Game Roster Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:28:02 UTC
+#> ℹ Data updated: 2026-11-30 03:33:35 UTC
 #> # A tibble: 24 × 175
 #>    athlete_id athlete_uid  athlete_guid athlete_type    sdr first_name last_name
 #>         <int> <chr>        <chr>        <chr>         <int> <chr>      <chr>    
@@ -1562,7 +1562,7 @@ try(espn_nba_game_rosters(game_id = 401283399))
 try(espn_nba_betting(game_id = 401283399))
 #> $pickcenter
 #> ── ESPN NBA Pickcenter Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:28:02 UTC
+#> ℹ Data updated: 2026-11-30 03:33:35 UTC
 #> # A tibble: 3 × 66
 #>   details over_under spread over_odds under_odds provider_id provider_name
 #> * <chr>        <int>  <int>     <dbl>      <dbl>       <int> <chr>        
@@ -1579,7 +1579,7 @@ try(espn_nba_betting(game_id = 401283399))
 #> 
 #> $againstTheSpread
 #> ── ESPN NBA Against the Spread Information from ESPN.com ──────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 02:28:02 UTC
+#> ℹ Data updated: 2026-11-30 03:33:35 UTC
 #> # A tibble: 2 × 9
 #>      id uid        display_name abbreviation logo  logos records game_id team_id
 #> * <int> <chr>      <chr>        <chr>        <chr> <lis> <list>    <int>   <int>

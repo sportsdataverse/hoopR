@@ -273,6 +273,7 @@ A `hoopR_data` tibble with one row per play-by-play event.
 | col_name | types | description |
 | game_play_number | integer | Sequential play number within the game. |
 | id | character | ESPN play id (see Details). |
+| play_id | character | ESPN play id, the same value as `id`. The game story and win probability frames carry the play under this name. |
 | sequence_number | integer | Sequence number representing a shot-possession (V3 PBP). |
 | type_id | integer | Type identifier (numeric). |
 | type_text | character | Display text for the type field. |
@@ -599,7 +600,14 @@ A `hoopR_data` tibble with one row per shot attempt.
 The play `id` is returned as character, matching
 [`espn_nba_pbp()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md).
 `load_nba_pbp()` reads the `.parquet` release asset (exact 64-bit ids)
-when the arrow package is installed and the `.rds` asset otherwise.
+when the arrow package is installed and the `.rds` asset otherwise. The
+release publishes only `id`; the loader adds `play_id`, the same value,
+after it, as in
+[`espn_nba_pbp()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md).
+A database table written before `play_id` existed gets the column,
+filled from `id`, the next time a season is appended; a table that
+stores `id` as a number (hoopR 3.1.0 and earlier) warns and should be
+rebuilt.
 
 ESPN join ids are integer in every loader, as they are in the box scores
 and schedules: `load_nba_game_rosters()` casts `game_id`, and
@@ -618,21 +626,21 @@ Other hoopR Loader Functions:
 # \donttest{
 load_nba_pbp(seasons = most_recent_nba_season())
 #> ── ESPN NBA pbp from hoopR data repository ────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 141,961 × 68
-#>    game_play_number id        sequence_number type_id type_text text  away_score
-#>               <int> <chr>               <int>   <int> <chr>     <chr>      <int>
-#>  1                1 40191004…               4     615 Jumpball  Wend…          0
-#>  2                2 40191004…               7     131 Pullup J… Kysh…          0
-#>  3                3 40191004…               8     155 Defensiv… Goga…          0
-#>  4                4 40191004…               9     131 Pullup J… Jale…          0
-#>  5                5 40191004…              10     155 Defensiv… Bila…          0
-#>  6                6 40191004…              11     151 Cutting … Alex…          0
-#>  7                7 40191004…              12     155 Defensiv… Desm…          0
-#>  8                8 40191004…              14      87 Out of B… Wend…          0
-#>  9                9 40191004…              15      92 Jump Shot Alex…          0
-#> 10               10 40191004…              16     155 Defensiv… Goga…          0
+#> # A tibble: 141,961 × 69
+#>    game_play_number id          play_id  sequence_number type_id type_text text 
+#>               <int> <chr>       <chr>              <int>   <int> <chr>     <chr>
+#>  1                1 4019100464  4019100…               4     615 Jumpball  Wend…
+#>  2                2 4019100467  4019100…               7     131 Pullup J… Kysh…
+#>  3                3 4019100468  4019100…               8     155 Defensiv… Goga…
+#>  4                4 4019100469  4019100…               9     131 Pullup J… Jale…
+#>  5                5 40191004610 4019100…              10     155 Defensiv… Bila…
+#>  6                6 40191004611 4019100…              11     151 Cutting … Alex…
+#>  7                7 40191004612 4019100…              12     155 Defensiv… Desm…
+#>  8                8 40191004614 4019100…              14      87 Out of B… Wend…
+#>  9                9 40191004615 4019100…              15      92 Jump Shot Alex…
+#> 10               10 40191004616 4019100…              16     155 Defensiv… Goga…
 #> # ℹ 141,951 more rows
-#> # ℹ 61 more variables: home_score <int>, period_number <int>,
+#> # ℹ 62 more variables: away_score <int>, home_score <int>, period_number <int>,
 #> #   period_display_value <chr>, clock_display_value <chr>, scoring_play <lgl>,
 #> #   score_value <int>, team_id <int>, athlete_id_1 <int>, athlete_id_2 <int>,
 #> #   athlete_id_3 <int>, wallclock <chr>, shooting_play <lgl>,

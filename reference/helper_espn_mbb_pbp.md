@@ -30,6 +30,7 @@ A `hoopR_data` tibble with one row per play-by-play event.
 |----|----|----|
 | col_name | types | description |
 | id | character | ESPN play id. Character so the 18-digit MBB ids stay exact (a double cannot hold them). |
+| play_id | character | ESPN play id, the same value as `id`. The game story and win probability frames carry the play under this name. |
 | sequence_number | character | Sequence number representing a shot-possession (V3 PBP). |
 | text | character | Text description of the play / record. |
 | away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
@@ -48,7 +49,6 @@ A `hoopR_data` tibble with one row per play-by-play event.
 | coordinate_y_raw | numeric | Y coordinate as returned by the API before any adjustment. |
 | coordinate_x | numeric | X coordinate on the court (half-court layout). |
 | coordinate_y | numeric | Y coordinate on the court (half-court layout). |
-| play_id | character | Unique play identifier within a game. |
 | athlete_id_1 | integer | Primary athlete identifier (e.g. shooter). |
 | athlete_id_2 | integer | Secondary athlete identifier (e.g. assister / fouler). |
 | home_team_id | integer | Unique identifier for the home team. |
