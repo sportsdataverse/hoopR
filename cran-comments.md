@@ -83,10 +83,10 @@ full list of changes is in NEWS.md. The main additions:
 
 The local and R-hub checks below ran on d83f8e30 (2026-11-24), the head of
 the 3.2.0 preparation branch; its merge to main (#275) differs from it only
-in this file. Ten commits have landed on main since (#276 to #284 and a CI
-matrix change); they change R code, NAMESPACE (four new exports),
+in this file. Eleven commits have landed on main since (#276 to #284, #287
+and a CI matrix change); they change R code, NAMESPACE (four new exports),
 DESCRIPTION (bit64 in Suggests), `data/`, help pages and tests. The GitHub
-Actions runs below checked 1cf240e0c, the head before #284. Local
+Actions runs below checked 1cf240e0c, the head before #284 and #287. Local
 `R CMD check --as-cran` (R 4.6.0) and R-hub will be run again on the final
 commit at submission, and the results below replaced with that run's.
 

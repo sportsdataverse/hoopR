@@ -21,6 +21,7 @@ A \code{hoopR_data} tibble with one row per play-by-play event.
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   id \tab character \tab ESPN play id. Character so the 18-digit MBB ids stay exact (a double cannot hold them). \cr
+  play_id \tab character \tab ESPN play id, the same value as \code{id}. The game story and win probability frames carry the play under this name. \cr
   sequence_number \tab character \tab Sequence number representing a shot-possession (V3 PBP). \cr
   text \tab character \tab Text description of the play / record. \cr
   away_score \tab integer \tab Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). \cr
@@ -39,7 +40,6 @@ A \code{hoopR_data} tibble with one row per play-by-play event.
   coordinate_y_raw \tab numeric \tab Y coordinate as returned by the API before any adjustment. \cr
   coordinate_x \tab numeric \tab X coordinate on the court (half-court layout). \cr
   coordinate_y \tab numeric \tab Y coordinate on the court (half-court layout). \cr
-  play_id \tab character \tab Unique play identifier within a game. \cr
   athlete_id_1 \tab integer \tab Primary athlete identifier (e.g. shooter). \cr
   athlete_id_2 \tab integer \tab Secondary athlete identifier (e.g. assister / fouler). \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr

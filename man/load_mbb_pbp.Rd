@@ -162,6 +162,7 @@ A \code{hoopR_data} tibble with one row per play-by-play event.
   col_name \tab types \tab description \cr
   game_play_number \tab integer \tab Sequential play number within the game. \cr
   id \tab character \tab ESPN play id, exact (see Details). \cr
+  play_id \tab character \tab ESPN play id, the same value as \code{id}. The game story and win probability frames carry the play under this name. \cr
   sequence_number \tab integer \tab Sequence number representing a shot-possession (V3 PBP). \cr
   type_id \tab integer \tab Type identifier (numeric). \cr
   type_text \tab character \tab Display text for the type field. \cr
@@ -559,6 +560,11 @@ digits, more than a double can hold exactly, and the \code{.rds} release asset s
 them as doubles (about 41\% of the 2025 ids collide there). \code{load_mbb_pbp()}
 therefore reads the \code{.parquet} asset, which keeps the exact 64-bit ids, when the
 \pkg{arrow} package is installed, and warns when it has to fall back to the \code{.rds}.
+The release publishes only \code{id}; the loader adds \code{play_id}, the same value, after
+it, as in \code{\link[=espn_mbb_pbp]{espn_mbb_pbp()}}. A database table written before
+\code{play_id} existed gets the column, filled from \code{id}, the next time a season is
+appended; a table that stores \code{id} as a number (hoopR 3.1.0 and earlier) warns
+and should be rebuilt.
 
 ESPN join ids are integer in every loader, as they are in the box scores and
 schedules: \code{load_mbb_game_rosters()} casts \code{game_id}, and \code{load_mbb_rosters()}
