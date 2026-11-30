@@ -1167,7 +1167,7 @@ NULL
 #'  nba_playerprofilev2(player_id = '2544')
 #' ```
 nba_playerprofilev2 <- function(
-    league_id = "",
+    league_id = "00",
     per_mode = "Totals",
     player_id = "2544",
     ...) {

@@ -331,16 +331,28 @@ nba_stats_map_result_sets <- function(resp) {
   df_list
 }
 
+# Headers the API spells two ways for the same column, mapped to the spelling
+# the returns tables document. The `SeasonHighs` / `CareerHighs` sets of
+# `playerprofilev2` and `playercareerstats` carry `GAME_ID` + `STAT_VALUE` for a
+# player with games that season, and an older layout with no `GAME_ID` and
+# `STATS_VALUE` otherwise (e.g. `SeasonHighs` for a retired player).
+.nba_header_aliases <- c(STATS_VALUE = "STAT_VALUE")
+
 #' One result set as a tibble
 #'
 #' A set with headers but no rows keeps its columns: a 0-row tibble of
 #' character columns (the type a filled set parses to) named by `headers`.
+#' Alternate header spellings in `.nba_header_aliases` are renamed to the
+#' documented ones, unless the set already sends the documented spelling.
 #' @param rows The set's `rowSet`.
 #' @param headers The set's column names.
 #' @keywords internal
 #' @noRd
 .nba_result_set_tibble <- function(rows, headers) {
   headers <- as.character(unlist(headers))
+  alias <- headers %in% names(.nba_header_aliases) &
+    !(.nba_header_aliases[headers] %in% headers)
+  headers[alias] <- unname(.nba_header_aliases[headers[alias]])
   if (length(rows) == 0L) {
     data <- rep(list(character()), length(headers))
     names(data) <- headers

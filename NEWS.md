@@ -479,6 +479,13 @@ the sections below.
   which rejects every `Person1Season` / `Person2Season` value, a year or a season
   string. nba_api lists the first two as not working and dropped the third in
   v1.6.0. Use `nba_leagueleaders()` for the league leaders by stat.
+* `nba_playerprofilev2()` sends `LeagueID=00` by default, as its help says. It
+  sent an empty `LeagueID`, for which stats.nba.com answers with no season or
+  career totals and placeholder `SeasonHighs` and `CareerHighs` rows.
+* The `SeasonHighs` and `CareerHighs` sets of `nba_playerprofilev2()` and
+  `nba_playercareerstats()` always name the value column `STAT_VALUE`. The API
+  sends `STATS_VALUE` (and no `GAME_ID`) in an older layout it still uses for some
+  players, such as `SeasonHighs` for a player with no current-season games.
 * A stats.nba.com result set with headers and no rows now keeps its columns: a
   0-row tibble with the header names instead of a 0x0 tibble.
   `nba_stats_map_result_sets()` also maps a `resultSet` object (one set) instead
