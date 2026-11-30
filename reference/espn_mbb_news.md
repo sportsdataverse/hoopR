@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 10:52:51 UTC
-#> # A tibble: 5 × 8
-#>         id type    headline     description published premium link_web league_id
-#>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50643171 Preview Columbia vi… Columbia L… 2026-11-… FALSE   http://… 41       
-#> 2 50643170 Preview Georgia pla… Boston Col… 2026-11-… FALSE   http://… 41       
-#> 3 50643169 Preview No. 23 Indi… Rutgers Sc… 2026-11-… FALSE   http://… 41       
-#> 4 50643168 Preview Colorado St… UT Arlingt… 2026-11-… FALSE   http://… 41       
-#> 5 50643167 Preview Mercer visi… Mercer Bea… 2026-11-… FALSE   http://… 41       
+#> ℹ Data updated: 2026-11-30 16:22:46 UTC
+#> # A tibble: 5 × 9
+#>        id type  headline description published premium byline link_web league_id
+#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
+#> 1  5.06e7 Head… LSU hir… LSU presid… 2026-11-… FALSE   Alex … https:/… 23       
+#> 2  5.06e7 Story 14 can'… December i… 2026-11-… FALSE   Joe L… https:/… 41       
+#> 3  5.06e7 Story Could L… The long-s… 2026-11-… FALSE   ESPN   https:/… 23       
+#> 4  5.06e7 Prev… Columbi… Columbia L… 2026-11-… FALSE   NA     http://… 41       
+#> 5  5.06e7 Prev… Georgia… Boston Col… 2026-11-… FALSE   NA     http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 10:52:52 UTC
-#> # A tibble: 5 × 8
-#>         id type    headline     description published premium link_web league_id
-#>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50642489 Preview Suns face t… Los Angele… 2026-11-… FALSE   http://… 46       
-#> 2 50642488 Preview Thompson an… Denver Nug… 2026-11-… FALSE   http://… 46       
-#> 3 50642487 Preview Cavaliers f… Indiana Pa… 2026-11-… FALSE   http://… 46       
-#> 4 50642486 Preview Hawks face … Atlanta Ha… 2026-11-… FALSE   http://… 46       
-#> 5 50642485 Preview San Antonio… San Antoni… 2026-11-… FALSE   http://… 46       
+#> ℹ Data updated: 2026-11-30 16:22:46 UTC
+#> # A tibble: 5 × 9
+#>        id type  headline description published premium byline link_web league_id
+#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
+#> 1  5.00e7 Story NBA buz… The NBA is… 2026-11-… FALSE   ESPN … https:/… 46       
+#> 2  5.06e7 Story The sev… The Grizzl… 2026-11-… FALSE   Zach … https:/… 46       
+#> 3  5.06e7 Prev… Suns fa… Los Angele… 2026-11-… FALSE   NA     http://… 46       
+#> 4  5.06e7 Prev… Thompso… Denver Nug… 2026-11-… FALSE   NA     http://… 46       
+#> 5  5.06e7 Prev… Cavalie… Indiana Pa… 2026-11-… FALSE   NA     http://… 46       
 # }
 ```

@@ -1822,6 +1822,45 @@ by period, runs and top performers (no network calls).
 
   **How the winner won it: a basketball game story in points**
 
+### Second-Chance Stats
+
+Plays after an offensive rebound: the play flag, the team and player
+boxes and their season sums (no network calls).
+
+- [`nba_second_chance_plays()`](https://hoopR.sportsdataverse.org/reference/nba_second_chance_plays.md)
+  [`mbb_second_chance_plays()`](https://hoopR.sportsdataverse.org/reference/nba_second_chance_plays.md)
+  :
+
+  **Second-chance plays: the play flag after an offensive rebound**
+
+- [`nba_team_second_chance_box()`](https://hoopR.sportsdataverse.org/reference/nba_team_second_chance_box.md)
+  [`mbb_team_second_chance_box()`](https://hoopR.sportsdataverse.org/reference/nba_team_second_chance_box.md)
+  :
+
+  **Second-chance team box: field goals, free throws, points and assists
+  after an offensive rebound**
+
+- [`nba_player_second_chance_box()`](https://hoopR.sportsdataverse.org/reference/nba_player_second_chance_box.md)
+  [`mbb_player_second_chance_box()`](https://hoopR.sportsdataverse.org/reference/nba_player_second_chance_box.md)
+  :
+
+  **Second-chance player box: each shooter's field goals and free
+  throws, each passer's assists**
+
+- [`nba_team_second_chance_season()`](https://hoopR.sportsdataverse.org/reference/nba_team_second_chance_season.md)
+  [`mbb_team_second_chance_season()`](https://hoopR.sportsdataverse.org/reference/nba_team_second_chance_season.md)
+  :
+
+  **Second-chance team season: the team box summed per season and season
+  type**
+
+- [`nba_player_second_chance_season()`](https://hoopR.sportsdataverse.org/reference/nba_player_second_chance_season.md)
+  [`mbb_player_second_chance_season()`](https://hoopR.sportsdataverse.org/reference/nba_player_second_chance_season.md)
+  :
+
+  **Second-chance player season: the player box summed per season and
+  season type**
+
 ### NBA Dictionaries & Media
 
 Player / team dictionaries and CDN headshot / logo URL helpers.
@@ -2148,6 +2187,20 @@ Functions exported by hoopR to access the NBA Stats API
 
   **NBA Player Headshot URL**
 
+- [`nba_player_second_chance_box()`](https://hoopR.sportsdataverse.org/reference/nba_player_second_chance_box.md)
+  [`mbb_player_second_chance_box()`](https://hoopR.sportsdataverse.org/reference/nba_player_second_chance_box.md)
+  :
+
+  **Second-chance player box: each shooter's field goals and free
+  throws, each passer's assists**
+
+- [`nba_player_second_chance_season()`](https://hoopR.sportsdataverse.org/reference/nba_player_second_chance_season.md)
+  [`mbb_player_second_chance_season()`](https://hoopR.sportsdataverse.org/reference/nba_player_second_chance_season.md)
+  :
+
+  **Second-chance player season: the player box summed per season and
+  season type**
+
 - [`nba_playerdashboardbyclutch()`](https://hoopR.sportsdataverse.org/reference/nba_playerdashboard.md)
   [`nba_playerdashboardbygamesplits()`](https://hoopR.sportsdataverse.org/reference/nba_playerdashboard.md)
   [`nba_playerdashboardbygeneralsplits()`](https://hoopR.sportsdataverse.org/reference/nba_playerdashboard.md)
@@ -2199,6 +2252,12 @@ Functions exported by hoopR to access the NBA Stats API
 
   **Get the NBA cross-source schedule crosswalk**
 
+- [`nba_second_chance_plays()`](https://hoopR.sportsdataverse.org/reference/nba_second_chance_plays.md)
+  [`mbb_second_chance_plays()`](https://hoopR.sportsdataverse.org/reference/nba_second_chance_plays.md)
+  :
+
+  **Second-chance plays: the play flag after an offensive rebound**
+
 - [`nba_shot_zones()`](https://hoopR.sportsdataverse.org/reference/nba_shot_zones.md)
   :
 
@@ -2232,6 +2291,20 @@ Functions exported by hoopR to access the NBA Stats API
   :
 
   **NBA Team Logo URL**
+
+- [`nba_team_second_chance_box()`](https://hoopR.sportsdataverse.org/reference/nba_team_second_chance_box.md)
+  [`mbb_team_second_chance_box()`](https://hoopR.sportsdataverse.org/reference/nba_team_second_chance_box.md)
+  :
+
+  **Second-chance team box: field goals, free throws, points and assists
+  after an offensive rebound**
+
+- [`nba_team_second_chance_season()`](https://hoopR.sportsdataverse.org/reference/nba_team_second_chance_season.md)
+  [`mbb_team_second_chance_season()`](https://hoopR.sportsdataverse.org/reference/nba_team_second_chance_season.md)
+  :
+
+  **Second-chance team season: the team box summed per season and season
+  type**
 
 - [`nba_teamdashboardbyclutch()`](https://hoopR.sportsdataverse.org/reference/nba_teamdashboard.md)
   [`nba_teamdashboardbygamesplits()`](https://hoopR.sportsdataverse.org/reference/nba_teamdashboard.md)

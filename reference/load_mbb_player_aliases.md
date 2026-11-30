@@ -86,7 +86,7 @@ Saiem Gilani
 # \donttest{
   try(load_mbb_player_aliases())
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 227,986 × 12
+#> # A tibble: 228,176 × 12
 #>    league athlete_id athlete_id_source source source_player_id team_id
 #>    <chr>  <chr>      <chr>             <chr>  <chr>            <chr>  
 #>  1 mbb    1015       espn              torvik 49958            338    
@@ -99,14 +99,14 @@ Saiem Gilani
 #>  8 mbb    11202      espn              torvik 3595             2440   
 #>  9 mbb    11671      espn              torvik 1884             198    
 #> 10 mbb    11770      espn              torvik 1316             2066   
-#> # ℹ 227,976 more rows
+#> # ℹ 228,166 more rows
 #> # ℹ 6 more variables: source_team_id <chr>, valid_from <int>, valid_to <int>,
 #> #   match_method <chr>, match_confidence <dbl>, evidence <chr>
 # }
 # \donttest{
   try(load_nba_player_aliases())
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 20,001 × 12
+#> # A tibble: 20,007 × 12
 #>    league athlete_id athlete_id_source source    source_player_id team_id
 #>    <chr>  <chr>      <chr>             <chr>     <chr>            <chr>  
 #>  1 nba    10         espn              fox       1010             14     
@@ -119,7 +119,7 @@ Saiem Gilani
 #>  8 nba    10         espn              fox       1010             19     
 #>  9 nba    10         espn              nba_stats 2124             14     
 #> 10 nba    10         espn              nba_stats 2124             30     
-#> # ℹ 19,991 more rows
+#> # ℹ 19,997 more rows
 #> # ℹ 6 more variables: source_team_id <chr>, valid_from <int>, valid_to <int>,
 #> #   match_method <chr>, match_confidence <dbl>, evidence <chr>
 # }

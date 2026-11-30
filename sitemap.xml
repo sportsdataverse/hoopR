@@ -627,6 +627,8 @@
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_player_crosswalk.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_player_dict.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_player_headshot_url.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/nba_player_second_chance_box.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/nba_player_second_chance_season.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_playerdashboard.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_possession_lineups.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_possessions.html</loc></url>
@@ -634,12 +636,15 @@
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_referee_assignments.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_schedule.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_schedule_crosswalk.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/nba_second_chance_plays.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_shot_zones.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_shotchartdetail.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_stats.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_team_crosswalk.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_team_dict.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_team_logo_url.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/nba_team_second_chance_box.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/nba_team_second_chance_season.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_teamdashboard.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_teamplayeronoffdetails.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_tidy_boxscore.html</loc></url>

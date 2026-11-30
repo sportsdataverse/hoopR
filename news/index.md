@@ -404,6 +404,34 @@ in full in the sections below.
   sportsdataverse-py does. A blank or non-numeric string id used to slip
   past the drop and its count.
 
+#### **Second-chance stats**
+
+- [`nba_second_chance_plays()`](https://hoopR.sportsdataverse.org/reference/nba_second_chance_plays.md)
+  /
+  [`mbb_second_chance_plays()`](https://hoopR.sportsdataverse.org/reference/nba_second_chance_plays.md)
+  tag every play with its possession, offense, chance number and the
+  second-chance flags (`is_second_chance_play`: after the possession’s
+  first offensive rebound, team rebounds included).
+  [`nba_team_second_chance_box()`](https://hoopR.sportsdataverse.org/reference/nba_team_second_chance_box.md)
+  and
+  [`nba_player_second_chance_box()`](https://hoopR.sportsdataverse.org/reference/nba_player_second_chance_box.md)
+  (and their `mbb_` twins) count the offense’s second-chance field
+  goals, threes, free throws (technical free throws included), points
+  and assists per team (with the opponent’s) and per shooter / passer;
+  [`nba_team_second_chance_season()`](https://hoopR.sportsdataverse.org/reference/nba_team_second_chance_season.md)
+  and
+  [`nba_player_second_chance_season()`](https://hoopR.sportsdataverse.org/reference/nba_player_second_chance_season.md)
+  sum them per season. They work on a game in progress and need no
+  network. Same columns and values as sportsdataverse-py’s
+  `nba_second_chance` module; a parity test replays its output on six
+  real games (NBA and men’s college, overtime, a technical free throw in
+  a window, a feed that marks no free throw a shooting play) in nine
+  cases, and the four reference-counted games match their counts. Where
+  the two differ (inputs the releases never carry): a play without a
+  `game_id` belongs to no game here, with a warning; a game whose first
+  play lacks its team ids takes them from a later play; and a `NaN`
+  number reads as missing.
+
 #### **ESPN**
 
 - Every ESPN play-by-play result carries `play_id`, a character copy of

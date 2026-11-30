@@ -47,7 +47,7 @@ lists every function in this family.
 # \donttest{
   try(sportpress_game_leaders(game_id = 11295))
 #> ── BNXT League Game Leaders from Sportpress ───────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 10:58:47 UTC
+#> ℹ Data updated: 2026-11-30 16:29:41 UTC
 #> # A tibble: 56 × 12
 #>    game_id team_side competition_team_id team    team_short_name stat  player_id
 #>      <int> <chr>                   <int> <chr>   <chr>           <chr>     <int>

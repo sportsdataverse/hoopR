@@ -171,14 +171,14 @@ library(hoopR)
 mbb_news <- espn_mbb_news(limit = 10)
 head(mbb_news[, c("headline", "published")])
 #> # A tibble: 6 × 2
-#>   headline                                                           published  
-#>   <chr>                                                              <chr>      
-#> 1 Columbia visits No. 13 St. John's after Yessoufou's 23-point game  2026-11-30…
-#> 2 Georgia plays Boston College following Catchings' 21-point showing 2026-11-30…
-#> 3 No. 23 Indiana hosts Rutgers after Davis' 21-point showing         2026-11-30…
-#> 4 Colorado State hosts Shelby and UT Arlington                       2026-11-30…
-#> 5 Mercer visits Georgia State following Jackson's 33-point outing    2026-11-30…
-#> 6 Villanova visits Temple following White's 27-point performance     2026-11-30…
+#>   headline                                                             published
+#>   <chr>                                                                <chr>    
+#> 1 LSU hires legal counsel to defend SEC membership                     2026-11-…
+#> 2 14 can't-miss December men's games that could impact the March Madn… 2026-11-…
+#> 3 Could LSU really get kicked out of the SEC? Everything you need to … 2026-11-…
+#> 4 Columbia visits No. 13 St. John's after Yessoufou's 23-point game    2026-11-…
+#> 5 Georgia plays Boston College following Catchings' 21-point showing   2026-11-…
+#> 6 No. 23 Indiana hosts Rutgers after Davis' 21-point showing           2026-11-…
 
 # 2025 MBB season calendar
 mbb_cal <- espn_mbb_calendar(season = 2025)
@@ -881,11 +881,11 @@ espn_mbb_coach_record(coach_id = 32116, record_type = 2)
 #> # A tibble: 5 × 12
 #>   league          coach_id record_type_id record_name record_type record_summary
 #>   <chr>           <chr>             <int> <chr>       <chr>       <chr>         
-#> 1 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
-#> 2 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
-#> 3 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
-#> 4 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
-#> 5 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
+#> 1 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
+#> 2 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
+#> 3 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
+#> 4 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
+#> 5 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
 #> # ℹ 6 more variables: record_display <chr>, stat_name <chr>, stat_abbrev <chr>,
 #> #   stat_display <chr>, value <dbl>, stat_display_value <chr>
 ```

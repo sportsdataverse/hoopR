@@ -89,7 +89,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_franchise(franchise_id = 150)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Franchise from ESPN.com ───────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 10:52:28 UTC
+#> ℹ Data updated: 2026-11-30 16:22:24 UTC
 #> # A tibble: 1 × 16
 #>   id    uid             slug   location name  nickname abbreviation display_name
 #>   <chr> <chr>           <chr>  <chr>    <chr> <chr>    <chr>        <chr>       
@@ -100,7 +100,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_franchise(franchise_id = 13)
 #> ── ESPN NBA Franchise from ESPN.com ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 10:52:29 UTC
+#> ℹ Data updated: 2026-11-30 16:22:24 UTC
 #> # A tibble: 1 × 16
 #>   id    uid            slug    location name  nickname abbreviation display_name
 #>   <chr> <chr>          <chr>   <chr>    <chr> <lgl>    <chr>        <chr>       
