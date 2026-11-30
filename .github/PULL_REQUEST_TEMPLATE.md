@@ -69,6 +69,7 @@ Example format:
 - [ ] New/changed functions have roxygen docs with `@export` and `@family` (or `@concept` in the `R/families.R` families). Data-returning functions use `@eval .returns_rd()` backed by `data-raw/return_columns.csv` rows; functions that return something else (for example `login()`) keep a hand-written `@return`
 - [ ] Tests added/updated in `tests/testthat/`
 - [ ] No `tryCatch(warning =)` handlers: wrapper bodies run in `.hoopR_with_warnings()`, and every `error =` handler reports `conditionMessage(e)`
+- [ ] A wrapper that makes its own request checks the HTTP status before parsing (`.stop_for_http_status(res)` or `check_status(res)`), unless a shared helper such as `request_with_proxy()` already does
 - [ ] `devtools::check()` passes with no errors or warnings
 - [ ] NEWS.md updated (if user-facing change)
 - [ ] Commit messages use conventional commit format (`type: description`)
