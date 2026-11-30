@@ -492,8 +492,8 @@ NULL
 #' [espn_mbb_pbp()] output by exposing the canonical core-v2 play record.
 #'
 #' @param event_id ESPN event identifier.
-#' @param play_id ESPN play identifier (visible in [espn_mbb_pbp()] (MBB) or [espn_nba_pbp()] (NBA) output as
-#'   `play_id` or extractable from `plays[].$ref`).
+#' @param play_id ESPN play identifier: the `play_id` (or `id`) column of
+#'   [espn_mbb_pbp()] (MBB) or [espn_nba_pbp()] (NBA).
 #' @param ... Additional arguments; currently unused.
 #' @return A single-row tibble.
 #' @export

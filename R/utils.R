@@ -309,7 +309,8 @@ parquet_from_url <- function(url) {
 # the 64-bit play `id` exact. The .rds assets store `id` as a double, which
 # cannot hold ESPN's 18-digit MBB play ids (above 2^53): ~41% of the 2025 MBB
 # ids collide there. The sibling .parquet asset stores int64, so it is read
-# when arrow is installed. `id` comes back as character either way.
+# when arrow is installed. `id` comes back as character either way, followed
+# by `play_id`, a copy of it.
 pbp_from_url <- function(url, type) {
   if (is_installed("arrow")) {
     out <- parquet_from_url(paste0(url, ".parquet"))
@@ -323,8 +324,38 @@ pbp_from_url <- function(url, type) {
       ))
     }
   }
-  if ("id" %in% names(out)) data.table::set(out, j = "id", value = .play_id_chr(out[["id"]]))
+  if ("id" %in% names(out)) {
+    data.table::set(out, j = "id", value = .play_id_chr(out[["id"]]))
+    # The release has no `play_id`; it is `id` under the name espn_*_pbp() use.
+    data.table::set(out, j = "play_id", value = out[["id"]])
+    data.table::setcolorder(out, "play_id", after = "id")
+  }
   out
+}
+
+# A pbp table written before `play_id` existed gets the column, so appending a
+# season to it does not fail on the unknown column. Its rows are filled from
+# `id` when `id` is text. A table from hoopR 3.1.0 or earlier stores `id` as a
+# double, rounded past 2^53; copying that would give "4.017e+17"-style ids that
+# join nothing, so those rows keep a NULL `play_id` and the user is told to rebuild.
+.db_add_play_id <- function(con, tbl) {
+  if (!DBI::dbExistsTable(con, tbl) || "play_id" %in% DBI::dbListFields(con, tbl)) return(invisible())
+  q <- DBI::dbQuoteIdentifier(con, tbl)
+  # One transaction: an interrupted backfill must not leave the column behind,
+  # or the next call would skip the table with its rows still NULL.
+  text_id <- DBI::dbWithTransaction(con, {
+    DBI::dbExecute(con, paste("ALTER TABLE", q, "ADD COLUMN play_id TEXT"))
+    text_id <- is.character(DBI::dbGetQuery(con, paste("SELECT id FROM", q, "LIMIT 1"))[["id"]])
+    if (text_id) DBI::dbExecute(con, paste("UPDATE", q, "SET play_id = id"))
+    text_id
+  })
+  if (!text_id) {
+    cli::cli_warn(c(
+      "Table {.val {tbl}} stores the play {.field id} as a number, so its existing rows get no {.field play_id}.",
+      "i" = "Rebuild it with {.code force_rebuild = TRUE} for exact ids."
+    ))
+  }
+  invisible()
 }
 
 # Play ids as character, without scientific notation or float artefacts.

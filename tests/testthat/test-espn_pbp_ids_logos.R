@@ -21,6 +21,44 @@ test_that("play id is an exact character string on raw and processed payloads", 
   }
 })
 
+# The same real summary without ESPN's `participants` field, as some games send it.
+.no_participants <- function(path) {
+  j <- jsonlite::read_json(path, simplifyVector = FALSE)
+  j$plays <- lapply(j$plays, function(p) p[names(p) != "participants"])
+  jsonlite::toJSON(j, auto_unbox = TRUE, null = "null", digits = NA)
+}
+
+test_that("every pbp result carries play_id, a character copy of id, after it", {
+  for (case in list(
+    list(fn = helper_espn_mbb_pbp, game = "mbb_401830342"),
+    list(fn = helper_espn_nba_pbp, game = "nba_401766458")
+  )) {
+    raw <- case$fn(.raw(case$game))
+    for (x in list(raw, case$fn(.final(case$game)), case$fn(.no_participants(.raw(case$game))))) {
+      expect_type(x$play_id, "character")
+      expect_identical(x$play_id, x$id, info = case$game)
+      expect_identical(match("play_id", names(x)), match("id", names(x)) + 1L, info = case$game)
+    }
+    # the stripped payload really has no participants: its athlete columns are gone
+    expect_true("athlete_id_1" %in% names(raw), info = case$game)
+    expect_false("athlete_id_1" %in% names(case$fn(.no_participants(.raw(case$game)))), info = case$game)
+  }
+})
+
+test_that("espn_*_pbp() return play_id on recorded responses", {
+  skip_on_cran()
+  local_http_fixtures()
+  for (x in list(
+    suppressMessages(espn_mbb_pbp(game_id = 401479672)),
+    suppressMessages(espn_nba_pbp(game_id = 401071880))
+  )) {
+    expect_gt(nrow(x), 0)
+    expect_type(x$play_id, "character")
+    expect_identical(x$play_id, x$id)
+    expect_false(anyNA(x$play_id))
+  }
+})
+
 # The same real summary with its two competitors listed away-first.
 .away_first <- function(path) {
   j <- jsonlite::read_json(path, simplifyVector = FALSE)

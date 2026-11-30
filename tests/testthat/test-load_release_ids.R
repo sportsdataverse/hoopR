@@ -96,6 +96,46 @@ test_that("pbp play ids are exact character strings when arrow is installed", {
   # four plays whose ids all round to 401700174101828032 in the .rds asset
   expect_identical(pbp$id, paste0("4017001741018280", sprintf("%02d", 1:4)))
   expect_identical(attr(pbp, "hoopR_type"), "ESPN MBB pbp from hoopR data repository")
+  # the release has no play_id; it is added as a copy of id, right after it
+  expect_identical(pbp$play_id, pbp$id)
+  expect_identical(match("play_id", names(pbp)), match("id", names(pbp)) + 1L)
+})
+
+test_that("appending a season to a pbp table written before play_id adds the column", {
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("DBI")
+  skip_if_not_installed("RSQLite")
+  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  withr::defer(DBI::dbDisconnect(con))
+  fx <- data.table::setDT(arrow::read_parquet(.fx("play_by_play_2025.parquet")))
+  # a table as an older hoopR wrote it: character id, no play_id
+  old <- as.data.frame(fx)
+  old$id <- .play_id_chr(old$id)
+  DBI::dbWriteTable(con, "pbp", old)
+  local_mocked_bindings(.release_asset_exists = function(url) TRUE)
+  local_mocked_bindings(parquet_from_url = function(url) data.table::copy(fx))
+
+  expect_null(load_mbb_pbp(seasons = 2025, dbConnection = con, tablename = "pbp"))
+  db <- DBI::dbReadTable(con, "pbp")
+  expect_true("play_id" %in% names(db))
+  expect_identical(nrow(db), 2L * nrow(fx))
+  expect_false(anyNA(db$play_id))
+  expect_identical(db$play_id, db$id)
+  # a table that already has play_id is left as it is
+  expect_null(load_mbb_pbp(seasons = 2025, dbConnection = con, tablename = "pbp"))
+  expect_identical(nrow(DBI::dbReadTable(con, "pbp")), 3L * nrow(fx))
+
+  # hoopR 3.1.0 wrote id as a double: its rows get no play_id (never "4.017e+17"), with a warning
+  old$id <- as.numeric(old$id)
+  DBI::dbWriteTable(con, "pbp_old", old)
+  expect_warning(
+    load_mbb_pbp(seasons = 2025, dbConnection = con, tablename = "pbp_old"),
+    "force_rebuild"
+  )
+  db <- DBI::dbReadTable(con, "pbp_old")
+  expect_true(all(is.na(db$play_id[seq_len(nrow(fx))])))
+  expect_identical(db$play_id[-seq_len(nrow(fx))], paste0("4017001741018280", sprintf("%02d", 1:4)))
+  expect_false(any(grepl("e[+]|[.]0$", db$play_id)))
 })
 
 test_that("without arrow the .rds fallback returns character ids and warns about rounding", {
@@ -106,6 +146,7 @@ test_that("without arrow the .rds fallback returns character ids and warns about
   expect_type(pbp$id, "character")
   expect_identical(unique(pbp$id), "401700174101828032")
   expect_false(any(grepl("e[+]", pbp$id)))
+  expect_identical(pbp$play_id, pbp$id)
 })
 
 test_that("ESPN join ids come back integer from every loader", {
