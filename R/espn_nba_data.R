@@ -2388,6 +2388,11 @@ helper_espn_nba_pbp <- function(resp) {
     )
 
     plays$id <- .play_id_chr(plays$id)
+    # Every result carries `play_id`, the play key the game story and win
+    # probability frames use; the participants branch above only made it
+    # when ESPN listed participants.
+    plays$play_id <- plays$id
+    plays <- dplyr::relocate(plays, "play_id", .after = "id")
 
     plays <- .repair_running_score(plays, homeTeamId, awayTeamId, homeTeamScore, awayTeamScore)
 

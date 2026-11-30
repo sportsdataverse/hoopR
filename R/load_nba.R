@@ -29,7 +29,10 @@ NULL
 #' @details
 #' The play `id` is returned as character, matching [espn_nba_pbp()].
 #' `load_nba_pbp()` reads the `.parquet` release asset (exact 64-bit ids) when the
-#' \pkg{arrow} package is installed and the `.rds` asset otherwise.
+#' \pkg{arrow} package is installed and the `.rds` asset otherwise. The release
+#' publishes only `id`; the loader adds `play_id`, the same value, after it, as in
+#' [espn_nba_pbp()]. A database table written before `play_id`
+#' existed gets the column, filled from `id`, the next time a season is appended.
 #'
 #' ESPN join ids are integer in every loader, as they are in the box scores and
 #' schedules: `load_nba_game_rosters()` casts `game_id`, and `load_nba_rosters()`
@@ -62,6 +65,7 @@ load_nba_pbp <- function(seasons = most_recent_nba_season(), ...,
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
+    .db_add_play_id(dbConnection, tablename)
     DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {

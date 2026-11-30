@@ -299,6 +299,13 @@ the sections below.
 
 ### **ESPN**
 
+* Every ESPN play-by-play result carries `play_id`, a character copy of the play `id`,
+  right after it: `espn_mbb_pbp()`, `espn_nba_pbp()`, the `Plays` frame of
+  `espn_mbb_game_all()` / `espn_nba_game_all()`, and `load_mbb_pbp()` / `load_nba_pbp()`.
+  The parsers made it only when ESPN listed the play's participants, and the release
+  assets publish only `id`. Game story and win probability frames use the same name.
+  An `update_mbb_db()` / `update_nba_db()` table built before gets the column, filled
+  from `id`, the next time a season is appended.
 * ESPN wrappers no longer return an empty frame when parsing raises a harmless
   warning. Their `tryCatch(warning =)` handlers unwound the whole parse, so a
   `data.frame()` "row names were found from a short variable" warning made

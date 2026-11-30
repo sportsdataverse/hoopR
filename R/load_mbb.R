@@ -36,6 +36,10 @@ NULL
 #' them as doubles (about 41% of the 2025 ids collide there). `load_mbb_pbp()`
 #' therefore reads the `.parquet` asset, which keeps the exact 64-bit ids, when the
 #' \pkg{arrow} package is installed, and warns when it has to fall back to the `.rds`.
+#' The release publishes only `id`; the loader adds `play_id`, the same value, after
+#' it, as in [espn_mbb_pbp()]. A database table written before
+#' `play_id` existed gets the column, filled from `id`, the next time a season is
+#' appended.
 #'
 #' ESPN join ids are integer in every loader, as they are in the box scores and
 #' schedules: `load_mbb_game_rosters()` casts `game_id`, and `load_mbb_rosters()`
@@ -80,6 +84,7 @@ load_mbb_pbp <- function(
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
+    .db_add_play_id(dbConnection, tablename)
     DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {

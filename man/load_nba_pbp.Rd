@@ -168,6 +168,7 @@ A \code{hoopR_data} tibble with one row per play-by-play event.
   col_name \tab types \tab description \cr
   game_play_number \tab integer \tab Sequential play number within the game. \cr
   id \tab character \tab ESPN play id (see Details). \cr
+  play_id \tab character \tab ESPN play id, the same value as \code{id}. The game story and win probability frames carry the play under this name. \cr
   sequence_number \tab integer \tab Sequence number representing a shot-possession (V3 PBP). \cr
   type_id \tab integer \tab Type identifier (numeric). \cr
   type_text \tab character \tab Display text for the type field. \cr
@@ -568,7 +569,10 @@ parquet/rds artifacts to the \code{espn_nba_shots} release tag.
 \details{
 The play \code{id} is returned as character, matching \code{\link[=espn_nba_pbp]{espn_nba_pbp()}}.
 \code{load_nba_pbp()} reads the \code{.parquet} release asset (exact 64-bit ids) when the
-\pkg{arrow} package is installed and the \code{.rds} asset otherwise.
+\pkg{arrow} package is installed and the \code{.rds} asset otherwise. The release
+publishes only \code{id}; the loader adds \code{play_id}, the same value, after it, as in
+\code{\link[=espn_nba_pbp]{espn_nba_pbp()}}. A database table written before \code{play_id}
+existed gets the column, filled from \code{id}, the next time a season is appended.
 
 ESPN join ids are integer in every loader, as they are in the box scores and
 schedules: \code{load_nba_game_rosters()} casts \code{game_id}, and \code{load_nba_rosters()}
