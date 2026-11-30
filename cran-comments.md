@@ -19,6 +19,8 @@ full list of changes is in NEWS.md. The main additions:
   static stats.ncaa.org to ESPN team crosswalk tables
   (`load_mbb_ncaa_espn_*()`), and the MBB schedule and player crosswalks
   carry stats.ncaa.org ids (player crosswalk from 2004).
+* `nba_game_story()` and `mbb_game_story()`: how the winner won a game, as
+  six tibbles from the play-by-play and box scores (no network calls).
 * Sixteen new NBA release loaders (Synergy play types, hustle, player
   matchups, injury reports, draft combine, metric curves, rolling windows,
   ESPN depth charts, current impact), one for each data release that had no
@@ -64,7 +66,9 @@ full list of changes is in NEWS.md. The main additions:
 * Dependencies: Rcpp and RcppParallel (unused; the package has no compiled
   code), magrittr and lubridate are no longer imported; glmnet, Matrix and
   stringdist moved to Suggests; withr and xml2 are now imported; ggplot2
-  (used by no function, example or test) left Suggests.
+  (used by no function, example or test) left Suggests; bit64 joined
+  Suggests (the game-story functions use it, via
+  `rlang::check_installed()`, to read 64-bit integer columns).
 * The package now ships its `inst/CITATION` file, and three datasets:
   `parameter_descriptions` (10 KB), `mbb_team_names` (6 KB) and
   `return_columns` (249 KB, xz): the returned columns of 983 functions.
@@ -79,13 +83,14 @@ full list of changes is in NEWS.md. The main additions:
 
 The local and R-hub checks below ran on d83f8e30 (2026-11-24), the head of
 the 3.2.0 preparation branch; its merge to main (#275) differs from it only
-in this file. Nine commits have landed on main since (#276 to #283 and a CI
-matrix change); they change R code, NAMESPACE (two new exports), `data/`,
-help pages and tests. GitHub Actions has checked the current head. Local
+in this file. Ten commits have landed on main since (#276 to #284 and a CI
+matrix change); they change R code, NAMESPACE (four new exports),
+DESCRIPTION (bit64 in Suggests), `data/`, help pages and tests. The GitHub
+Actions runs below checked 1cf240e0c, the head before #284. Local
 `R CMD check --as-cran` (R 4.6.0) and R-hub will be run again on the final
 commit at submission, and the results below replaced with that run's.
 
-* GitHub Actions, `--as-cran --no-manual`, on head 1cf240e0c (2026-11-26):
+* GitHub Actions, `--as-cran --no-manual`, on 1cf240e0c (2026-11-26):
   - Weekly run 46070610442 (2026-11-27): R release (4.6.2) on Ubuntu,
     macOS and Windows, and R-devel on Ubuntu (which fails on a NOTE): all
     four `Status: OK`.
@@ -146,7 +151,7 @@ from run to run.
     help   4.0Mb
   ```
 
-  hoopR now documents 1,342 exported functions (621 in 3.1.0), most of the
+  hoopR now documents 1,344 exported functions (621 in 3.1.0), most of the
   new ones the international league families. A plain `R CMD INSTALL` of
   the tarballs built from the v3.1.0 tag and from d83f8e30 is 4.4 MB for
   3.1.0 (help 2.4 MB) and 6.5 MB for 3.2.0 (help 3.9 MB). To keep the
@@ -164,7 +169,7 @@ from run to run.
     called.
 
   An install that keeps source references (`R_KEEP_PKG_SOURCE=yes`, as on
-  GitHub Actions) is larger, because `R/` then holds them as well. On head
+  GitHub Actions) is larger, because `R/` then holds them as well. On
   1cf240e0c GitHub Actions reports 8.3 to 8.4 MB on Ubuntu and Windows
   (R 3.6 MB, help 3.9 MB) and 9.6 to 9.9 MB on macOS (R 4.3 MB, help 4.5 to
   4.7 MB).
