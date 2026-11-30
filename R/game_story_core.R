@@ -284,15 +284,26 @@
 #' @keywords internal
 #' @noRd
 .gs_drop_na_ids <- function(frames) {
-  n <- vapply(frames, function(f) if ("game_id" %in% names(f)) sum(is.na(f$game_id)) else 0L, integer(1))
+  miss <- lapply(frames, function(f) if ("game_id" %in% names(f)) .gs_missing_id(f$game_id) else logical(nrow(f)))
+  n <- vapply(miss, sum, integer(1))
   if (any(n > 0L)) {
     dropped <- paste(n[n > 0L], names(n)[n > 0L], collapse = ", ")
     cli::cli_warn("game_story: dropped rows without a {.field game_id} ({dropped})")
   }
   lapply(names(frames), function(k) {
     f <- frames[[k]]
-    if (n[[k]] > 0L) f[!is.na(f$game_id), , drop = FALSE] else f
+    if (n[[k]] > 0L) f[!miss[[k]], , drop = FALSE] else f
   }) |> stats::setNames(names(frames))
+}
+
+#' Which ids are missing: NA, NaN, or (a character or factor id) a blank,
+#' whitespace-only or non-numeric string, which `.gs_int()` would turn to NA
+#' @keywords internal
+#' @noRd
+.gs_missing_id <- function(x) {
+  if (is.factor(x)) x <- as.character(x)
+  if (is.character(x)) return(is.na(suppressWarnings(as.integer(x))))
+  is.na(x)
 }
 
 #' An id column as R integer (an `integer64` converts exactly or to NA)
