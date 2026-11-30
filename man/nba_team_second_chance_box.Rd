@@ -16,7 +16,8 @@ mbb_team_second_chance_box(pbp)
 \value{
 A tibble, two rows per game with a play that names an offense
 (sorted by \code{game_id}, the home team first), or zero rows with these
-columns. Rates are \code{NA} when the denominator is 0.\tabular{lll}{
+columns. Rates are \code{NA} when the denominator is 0. Plays without a
+\code{game_id} are left out, with a warning.\tabular{lll}{
    col_name \tab type \tab description \cr
    game_id \tab integer \tab ESPN game id. \cr
    team_id \tab integer \tab ESPN team id. \cr

@@ -22,7 +22,8 @@ player on a counted play gets a row.}
 }
 \value{
 A tibble, one row per game, player and team, sorted by \code{game_id},
-\code{team_id} and \code{athlete_id} (or zero rows with these columns).\tabular{lll}{
+\code{team_id} and \code{athlete_id} (or zero rows with these columns). Plays
+without a \code{game_id} are left out, with a warning.\tabular{lll}{
    col_name \tab type \tab description \cr
    game_id \tab integer \tab ESPN game id. \cr
    athlete_id \tab integer \tab ESPN athlete id. \cr

@@ -27,6 +27,13 @@
 #' A college technical free throw carries no marker in ESPN's feed, so it is a
 #' normal free throw there (its rebound can open a window).
 #'
+#' **Where hoopR and sportsdataverse-py differ** (inputs the releases never
+#' carry): a play without a `game_id` belongs to no game here, with a warning
+#' (sdv-py counts such plays as one game of their own); a game whose first play
+#' lacks `home_team_id` or `away_team_id` takes them from its first play that
+#' has them (sdv-py stops); and a `NaN` in a number column (clock, score,
+#' coordinate) reads as missing (polars orders `NaN` above every number).
+#'
 #' @param pbp The plays of one or many games, as returned by [load_nba_pbp()]
 #'   or [load_mbb_pbp()] (a `data.frame`, tibble or `data.table`). Needs
 #'   `game_id`, `game_play_number`, `period_number`, a period clock
@@ -96,7 +103,8 @@ mbb_second_chance_plays <- function(pbp) {
 #'
 #' @return A tibble, two rows per game with a play that names an offense
 #'   (sorted by `game_id`, the home team first), or zero rows with these
-#'   columns. Rates are `NA` when the denominator is 0.
+#'   columns. Rates are `NA` when the denominator is 0. Plays without a
+#'   `game_id` are left out, with a warning.
 #'
 #'    |col_name            |type    |description |
 #'    |:-------------------|:-------|:-----------|
@@ -176,7 +184,8 @@ mbb_team_second_chance_box <- function(pbp) {
 #'   player on a counted play gets a row.
 #'
 #' @return A tibble, one row per game, player and team, sorted by `game_id`,
-#'   `team_id` and `athlete_id` (or zero rows with these columns).
+#'   `team_id` and `athlete_id` (or zero rows with these columns). Plays
+#'   without a `game_id` are left out, with a warning.
 #'
 #'    |col_name   |type    |description |
 #'    |:----------|:-------|:-----------|
@@ -447,11 +456,12 @@ mbb_player_second_chance_season <- function(player_box) {
     cli::cli_abort("{.arg pbp} must be a data frame.")
   }
   missing <- setdiff(c(.SC_REQUIRED, extra), names(pbp))
-  if (!any(.SC_CLOCKS %in% names(pbp))) {
-    missing <- c(missing, paste(.SC_CLOCKS, collapse = " or "))
-  }
   if (length(missing)) {
     cli::cli_abort("The second-chance count needs {.field {missing}}.")
+  }
+  if (!any(.SC_CLOCKS %in% names(pbp))) {
+    clocks <- .SC_CLOCKS
+    cli::cli_abort("The second-chance count needs a period clock: {.or {.field {clocks}}}.")
   }
   invisible(pbp)
 }
@@ -475,7 +485,8 @@ mbb_player_second_chance_season <- function(player_box) {
     fill <- is.na(clk)
     clk[fill] <- .sc_num(pbp[[k]][ord])[fill]
   }
-  heave <- "\\bheave\\b"
+  # (*UCP): a Unicode word boundary, as Rust's regex (an accented letter is a word character)
+  heave <- "(*UCP)\\bheave\\b"
   score <- function(name) {
     s <- .gs_ffill(.sc_num(col(name)), game)
     s[is.na(s)] <- 0
@@ -523,7 +534,7 @@ mbb_player_second_chance_season <- function(player_box) {
   y <- coord("y_legacy")
   beyond <- abs(x) >= 220 | sqrt(x^2 + y^2) >= 237.5
   beyond[is.na(beyond)] <- FALSE
-  feet <- grepl("\\b(2[4-9]|[3-9]\\d)-foot", txt, perl = TRUE)
+  feet <- grepl("(*UCP)\\b(2[4-9]|[3-9]\\d)-foot", txt, perl = TRUE)
   named | ((feet | beyond) & !.sc_has(txt, "two point"))
 }
 
@@ -534,12 +545,12 @@ mbb_player_second_chance_season <- function(player_box) {
 .sc_split_events <- function(p) {
   g <- p$game
   n <- length(g)
-  first <- !duplicated(g)
-  # each game's sides: its first play's, else its first play that names them
+  # each game's sides: its first play's (sdv-py's rule; it stops when that is
+  # missing), else its first play that names them
   side <- function(x) {
-    first_known <- .sc_bfill(x, g)
-    v <- ifelse(is.na(x[first]), first_known[first], x[first])
-    v[match(g, g[first])]
+    known <- which(!is.na(x))
+    known <- known[!duplicated(g[known])]
+    x[known][match(g, g[known])]
   }
   home <- side(p$home_team)
   away <- side(p$away_team)
@@ -725,9 +736,9 @@ mbb_player_second_chance_season <- function(player_box) {
 #' @keywords internal
 #' @noRd
 .sc_team_rates <- function(x, prefix = "") {
-  c <- function(name) x[[paste0(prefix, name)]]
-  x[[paste0(prefix, "sc_fg_pct")]] <- .sc_ratio(c("sc_fgm"), c("sc_fga"))
-  x[[paste0(prefix, "sc_ppp")]] <- .sc_ratio(c("sc_pts"), c("sc_poss"))
+  get_col <- function(name) x[[paste0(prefix, name)]]
+  x[[paste0(prefix, "sc_fg_pct")]] <- .sc_ratio(get_col("sc_fgm"), get_col("sc_fga"))
+  x[[paste0(prefix, "sc_ppp")]] <- .sc_ratio(get_col("sc_pts"), get_col("sc_poss"))
   if (!nzchar(prefix)) {
     x$sc_fg3_pct <- .sc_ratio(x$sc_fg3m, x$sc_fg3a)
     x$sc_ft_pct <- .sc_ratio(x$sc_ftm, x$sc_fta)
@@ -757,6 +768,7 @@ mbb_player_second_chance_season <- function(player_box) {
     )
     counted <- merge(shooter, passer, by = c("game_id", "team_id", "athlete_id"), all = TRUE, sort = FALSE)
   }
+  if (!is.null(player_box)) .sc_need(player_box, c("game_id", "team_id", "athlete_id"), "player_box")
   if (!is.null(player_box) && nrow(player_box) > 0L) {
     boxed <- data.frame(
       game_id = .sc_int(player_box$game_id),
@@ -791,8 +803,8 @@ mbb_player_second_chance_season <- function(player_box) {
 .sc_team_season <- function(team_box) {
   .sc_need(team_box, c("game_id", "team_id", "season", "season_type", .SC_TEAM_COUNTS, .SC_OPP_COUNTS), "team_box")
   x <- data.frame(
-    season = .sc_int(team_box$season),
-    season_type = .sc_int(team_box$season_type),
+    season = .sc_key_int(team_box$season, "season"),
+    season_type = .sc_key_int(team_box$season_type, "season_type"),
     team_id = .sc_int(team_box$team_id)
   )
   agg <- .sc_season_sums(x, team_box, c(.SC_TEAM_COUNTS, .SC_OPP_COUNTS))
@@ -800,7 +812,7 @@ mbb_player_second_chance_season <- function(player_box) {
   out <- agg$out
   points <- if ("points" %in% names(team_box)) .sc_num(team_box$points) else rep(NA_real_, nrow(team_box))
   # a game without its points leaves the share NA rather than over the games that have them
-  tot <- vapply(agg$groups, function(r) sum(points[r]), numeric(1))
+  tot <- rowsum(points, agg$group, reorder = TRUE)[, 1L]
   out <- .sc_team_rates(out)
   out <- .sc_team_rates(out, "opp_")
   out$sc_pts_per_game <- .sc_ratio(out$sc_pts, out$games)
@@ -811,8 +823,8 @@ mbb_player_second_chance_season <- function(player_box) {
 .sc_player_season <- function(player_box) {
   .sc_need(player_box, c("game_id", "athlete_id", "team_id", "season", "season_type", .SC_COUNTS), "player_box")
   x <- data.frame(
-    season = .sc_int(player_box$season),
-    season_type = .sc_int(player_box$season_type),
+    season = .sc_key_int(player_box$season, "season"),
+    season_type = .sc_key_int(player_box$season_type, "season_type"),
     athlete_id = .sc_int(player_box$athlete_id),
     team_id = .sc_int(player_box$team_id)
   )
@@ -830,21 +842,40 @@ mbb_player_second_chance_season <- function(player_box) {
 #' @keywords internal
 #' @noRd
 .sc_season_sums <- function(x, frame, counts) {
-  if (!nrow(x)) return(list(out = x[0, , drop = FALSE], groups = list()))
+  if (!nrow(x)) return(list(out = x[0, , drop = FALSE], group = integer()))
   k <- do.call(paste, c(unname(as.list(x)), sep = "\r"))
   o <- do.call(order, c(unname(as.list(x)), list(method = "radix", na.last = FALSE)))
   k_sorted <- unique(k[o])
-  groups <- split(seq_along(k), factor(k, levels = k_sorted))
+  # each row's group, numbered in output order (so rowsum's sorted groups line up)
+  group <- match(k, k_sorted)
   out <- x[match(k_sorted, k), , drop = FALSE]
   gid <- frame$game_id
   if (inherits(gid, "integer64")) gid <- as.character(gid)
-  out$games <- vapply(groups, function(r) length(unique(gid[r])), integer(1))
-  for (col in counts) {
-    v <- .sc_num(frame[[col]])
-    out[[col]] <- vapply(groups, function(r) sum(v[r], na.rm = TRUE), numeric(1))
-  }
+  pair <- !duplicated(data.frame(group, gid))
+  out$games <- tabulate(group[pair], nbins = length(k_sorted))
+  values <- matrix(
+    unlist(lapply(counts, function(col) .sc_num(frame[[col]])), use.names = FALSE),
+    nrow = nrow(x), dimnames = list(NULL, counts)
+  )
+  sums <- rowsum(values, group, reorder = TRUE, na.rm = TRUE)
+  for (col in counts) out[[col]] <- sums[, col]
   rownames(out) <- NULL
-  list(out = out, groups = unname(groups))
+  list(out = out, group = group)
+}
+
+#' A season key column as integer; a value that is not a whole number stops
+#' (sdv-py's cast to Int64 raises too)
+#' @keywords internal
+#' @noRd
+.sc_key_int <- function(x, name) {
+  v <- .sc_int(x)
+  bad <- is.na(v) & !is.na(x)
+  if (is.character(x)) bad <- bad & nzchar(trimws(x))
+  if (any(bad)) {
+    example <- as.character(x[bad][1])
+    cli::cli_abort("{.field {name}} must be a whole number; got {.val {example}}.")
+  }
+  v
 }
 
 # ---- small helpers ----

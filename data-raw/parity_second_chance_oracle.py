@@ -18,8 +18,11 @@ spec games' reference counts (``hand_counts.yaml``, written before sdv-py's modu
 Cases (the ``case`` column of every oracle; the R test applies the same edit to the one input per league):
 ``scored`` (as released), ``no_points_attempted`` (the column dropped: a three from the text and location),
 ``no_assist_passer`` (``athlete_id_2`` dropped: the team box's assist needs no passer then), ``null_game_id``
-(the plays numbered 5, 6 and 7 of each league's first game without a ``game_id``) and ``midgame`` (each game's plays
-up to its middle ``game_play_number``: a game in progress).
+(the plays numbered 5, 6 and 7 of each league's first game without a ``game_id``), ``midgame`` (each game's plays
+up to its middle ``game_play_number``: a game in progress), ``nulls`` (period, scores, type, text, the shot and
+score flags, team and clocks missing on a fixed pattern of rows: the null rules) and ``coordinates`` (no
+``points_attempted``; ``x_legacy`` / ``y_legacy`` on a fixed pattern of rows: a three by location). The releases
+carry none of the last two edits; they pin the rules the real games never reach.
 
 Oracles, one parquet per frame, ``case`` and ``league`` in front: ``plays`` (``second_chance_plays``),
 ``team_box``, ``player_box`` (with the player box), ``player_box_nobox`` (without one), and for the ``scored``
@@ -179,12 +182,60 @@ def _null_game_id(pbp: pl.DataFrame) -> pl.DataFrame:
     )
 
 
+#: the columns the ``nulls`` case blanks: the j-th on the rows i (0-based) with (i + 7 * j) % 23 == 0
+NULL_COLS = [
+    "period_number",
+    "home_score",
+    "away_score",
+    "type_text",
+    "text",
+    "shooting_play",
+    "scoring_play",
+    "team_id",
+    "start_quarter_seconds_remaining",
+    "start_period_seconds_remaining",
+]
+
+
+def _nulls(pbp: pl.DataFrame) -> pl.DataFrame:
+    """Missing values in every column the count reads with a null rule (a fixed pattern of rows per column)."""
+    i = pl.int_range(pl.len())
+    return pbp.with_columns(
+        pl.when((i + 7 * j) % 23 == 0).then(None).otherwise(pl.col(c)).alias(c)
+        for j, c in enumerate(NULL_COLS)
+        if c in pbp.columns
+    )
+
+
+def _coordinates(pbp: pl.DataFrame) -> pl.DataFrame:
+    """No ``points_attempted``; ``x_legacy`` / ``y_legacy`` on a fixed pattern of rows (some missing)."""
+    i = pl.int_range(pl.len())
+    return pbp.drop("points_attempted").with_columns(
+        pl.when(i % 11 == 0)
+        .then(None)
+        .when(i % 5 == 0)
+        .then(230.0)
+        .when(i % 7 == 0)
+        .then(150.0)
+        .otherwise(0.0)
+        .cast(pl.Float64)
+        .alias("x_legacy"),
+        pl.when(i % 7 == 0)
+        .then(200.0)
+        .otherwise(10.0)
+        .cast(pl.Float64)
+        .alias("y_legacy"),
+    )
+
+
 CASES = {
     "scored": lambda p: p,
     "no_points_attempted": lambda p: p.drop("points_attempted"),
     "no_assist_passer": lambda p: p.drop("athlete_id_2"),
     "null_game_id": _null_game_id,
     "midgame": _midgame,
+    "nulls": _nulls,
+    "coordinates": _coordinates,
 }
 
 frames: dict[str, list[pl.DataFrame]] = {}

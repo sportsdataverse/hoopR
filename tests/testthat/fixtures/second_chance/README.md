@@ -18,13 +18,26 @@ hoopR data releases), projected to the columns the second-chance count reads, on
 Cases (the R test makes the same edit to the one input per league): `scored` (as released),
 `no_points_attempted` (the column dropped: a three from the text and location), `no_assist_passer` (`athlete_id_2`
 dropped: the team box's assist test needs no passer; the player box needs the column), `null_game_id` (plays 5, 6
-and 7 of each league's first game without a `game_id`) and `midgame` (each game's plays up to its middle play
-number: a game in progress). Season oracles (`team_season`, `team_season_no_points`, `player_season`) are for
-`scored`.
+and 7 of each league's first game without a `game_id`), `midgame` (each game's plays up to its middle play
+number: a game in progress), `nulls` (period, scores, type, text, the shot and score flags, team and clocks missing
+on a fixed pattern of rows: the null rules) and `coordinates` (no `points_attempted`; `x_legacy` / `y_legacy` on a
+fixed pattern of rows: a three by location). The last two are edits the releases never carry; they pin rules the
+real games do not reach. Season oracles (`team_season`, `team_season_no_points`, `player_season`) are for `scored`.
 
-One documented divergence: sportsdataverse-py groups the plays without a `game_id` into a game of their own; hoopR
-leaves them out of every game, with a warning (the id rule of the game story). The test compares every row with a
-`game_id` and checks those three plays carry no tags.
+Documented divergences (none occurs in a release):
+
+- sportsdataverse-py groups the plays without a `game_id` into a game of their own; hoopR leaves them out of every
+  game, with a warning (the id rule of the game story). The test compares every row with a `game_id` and checks
+  those three plays carry no tags.
+- A game whose first play lacks `home_team_id` / `away_team_id`: sportsdataverse-py stops (`int(None)`); hoopR takes
+  the first play that has them.
+- A `NaN` in a number column: polars orders `NaN` above every number (so `NaN > 0` is true and `backward_fill`
+  keeps it); hoopR reads it as missing.
+
+Beyond the fixtures, on 2026-11-30 (sportsdataverse-py 0de6c0de662, hoopR 384186068) the whole 2024-25 NBA season
+(624,997 plays; 2,648 team rows; 35,250 player rows) and the whole 2024-25 men's college season (2,190,101 plays;
+12,272 team rows; 202,177 player rows) gave identical plays tags, team boxes and player boxes in both packages. That
+run is not committed (the inputs are 23 MB).
 
 `second_chance_hand_counts.parquet` and `second_chance_coverage.parquet` copy the NBA and men's college games of
 sportsdataverse-py's `tests/fixtures/second_chance/hand_counts.yaml`: reference counts written by a row-by-row walk

@@ -61,6 +61,13 @@ free throw a shooting play) and the assists on its made field goals.
 
 A college technical free throw carries no marker in ESPN's feed, so it is a
 normal free throw there (its rebound can open a window).
+
+\strong{Where hoopR and sportsdataverse-py differ} (inputs the releases never
+carry): a play without a \code{game_id} belongs to no game here, with a warning
+(sdv-py counts such plays as one game of their own); a game whose first play
+lacks \code{home_team_id} or \code{away_team_id} takes them from its first play that
+has them (sdv-py stops); and a \code{NaN} in a number column (clock, score,
+coordinate) reads as missing (polars orders \code{NaN} above every number).
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}

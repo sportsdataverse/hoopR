@@ -12,7 +12,8 @@ skip_on_cran()
 
 sc_path <- function(...) testthat::test_path("fixtures", "second_chance", ...)
 
-# an input as arrow hands it over (64-bit ids stay integer64)
+# an input as arrow hands it over (the fixtures' ids are 32-bit; an integer64
+# input is checked against these below)
 sc_read <- function(file) as.data.frame(arrow::read_parquet(sc_path(file)))
 
 # an oracle with its 64-bit integers as R integers (every count and id fits)
@@ -29,7 +30,15 @@ sc_tags <- c(
   "possession_number", "offense_team_id", "chance_number",
   "is_second_chance_possession", "is_second_chance_play", "sc_play_pts"
 )
-sc_cases <- c("scored", "no_points_attempted", "no_assist_passer", "null_game_id", "midgame")
+sc_cases <- c(
+  "scored", "no_points_attempted", "no_assist_passer", "null_game_id", "midgame",
+  "nulls", "coordinates"
+)
+# the generator's NULL_COLS, in its order
+sc_null_cols <- c(
+  "period_number", "home_score", "away_score", "type_text", "text", "shooting_play",
+  "scoring_play", "team_id", "start_quarter_seconds_remaining", "start_period_seconds_remaining"
+)
 
 sc_inputs <- function(league) {
   list(
@@ -55,6 +64,21 @@ sc_case <- function(case, pbp) {
     midgame = {
       mid <- (stats::ave(gpn, gid, FUN = min) + stats::ave(gpn, gid, FUN = max)) %/% 2
       pbp[gpn <= mid, , drop = FALSE]
+    },
+    nulls = {
+      i <- seq_len(nrow(pbp)) - 1L
+      for (j in seq_along(sc_null_cols)) {
+        col <- sc_null_cols[j]
+        if (col %in% names(pbp)) pbp[[col]][(i + 7L * (j - 1L)) %% 23L == 0L] <- NA
+      }
+      pbp
+    },
+    coordinates = {
+      i <- seq_len(nrow(pbp)) - 1L
+      pbp <- pbp[, setdiff(names(pbp), "points_attempted"), drop = FALSE]
+      pbp$x_legacy <- ifelse(i %% 11L == 0L, NA, ifelse(i %% 5L == 0L, 230, ifelse(i %% 7L == 0L, 150, 0)))
+      pbp$y_legacy <- ifelse(i %% 7L == 0L, 200, 10)
+      pbp
     }
   )
 }
@@ -268,20 +292,24 @@ test_that("the fixtures cover every edge case, each ruled as the spec says", {
   expect_false(any(mbb$shooting_play[ft] %in% TRUE))
 })
 
-test_that("many games in any row order give each game's own counts, rows back in input order", {
+test_that("many games in any row order give each game's own counts and tags, rows back in input order", {
   skip_if_not_installed("arrow")
   skip_if_not_installed("bit64")
   inputs <- sc_inputs("nba")
   pbp <- inputs$pbp
-  set.seed(20261130)
-  shuffled <- pbp[sample(nrow(pbp)), , drop = FALSE]
-  all <- nba_team_second_chance_box(shuffled)
+  shuffled <- withr::with_seed(20261130, pbp[sample(nrow(pbp)), , drop = FALSE])
+  every <- as.data.frame(nba_team_second_chance_box(shuffled))
   one <- do.call(rbind, lapply(split(pbp, as.character(pbp$game_id)), nba_team_second_chance_box))
-  expect_identical(as.data.frame(all), as.data.frame(one[order(one$game_id), ]) |> `rownames<-`(NULL))
+  one <- as.data.frame(one[order(one$game_id), ])
+  rownames(one) <- NULL
+  expect_identical(every, one)
+  # each shuffled row keeps the tags of the same row in play order
+  sorted <- nba_second_chance_plays(pbp)
   flagged <- nba_second_chance_plays(shuffled)
   expect_identical(flagged$text, shuffled$text)
-  # a data.table and character ids give the same answer
-  skip_if_not_installed("data.table")
+  back <- match(seq_len(nrow(pbp)), as.integer(rownames(shuffled)))
+  expect_identical(as.data.frame(flagged[back, sc_tags]), as.data.frame(sorted[, sc_tags]))
+  # a data.table, character ids or integer64 ids give the same answer
   dt <- data.table::as.data.table(pbp)
   for (col in c("game_id", "team_id", "home_team_id", "away_team_id")) dt[[col]] <- as.character(dt[[col]])
   expect_identical(nba_team_second_chance_box(dt), nba_team_second_chance_box(pbp))
@@ -289,31 +317,59 @@ test_that("many games in any row order give each game's own counts, rows back in
     nba_player_second_chance_box(dt, inputs$player_box),
     nba_player_second_chance_box(pbp, inputs$player_box)
   )
+  wide <- pbp
+  for (col in c("game_id", "team_id", "home_team_id", "away_team_id", "athlete_id_1", "athlete_id_2")) {
+    wide[[col]] <- bit64::as.integer64(wide[[col]])
+  }
+  expect_identical(nba_team_second_chance_box(wide), nba_team_second_chance_box(pbp))
+  expect_identical(nba_player_second_chance_box(wide), nba_player_second_chance_box(pbp))
 })
 
 test_that("before tip-off and on bad input: the empty schema, or a clear error", {
   skip_if_not_installed("arrow")
   skip_if_not_installed("bit64")
-  pbp <- sc_inputs("nba")$pbp
-  none <- pbp[0, , drop = FALSE]
-  team <- nba_team_second_chance_box(none)
-  expect_identical(nrow(team), 0L)
-  expect_identical(names(team)[1:4], c("game_id", "team_id", "opp_team_id", "sc_poss"))
-  expect_identical(vapply(team, typeof, ""), vapply(nba_team_second_chance_box(pbp), typeof, ""))
-  player <- nba_player_second_chance_box(none, sc_inputs("nba")$player_box)
-  expect_identical(nrow(player), 0L)
-  expect_identical(names(player), names(nba_player_second_chance_box(pbp)))
-  plays <- nba_second_chance_plays(none)
-  expect_identical(nrow(plays), 0L)
-  expect_true(all(c("possession_number", "is_second_chance_play", "sc_play_pts") %in% names(plays)))
-  season <- nba_team_second_chance_season(cbind(team, season = integer(), season_type = integer()))
+  inputs <- sc_inputs("nba")
+  pbp <- inputs$pbp
+  full_team <- nba_team_second_chance_box(pbp)
+  full_player <- nba_player_second_chance_box(pbp, inputs$player_box)
+  types <- function(x) vapply(x, typeof, "")
+  expect_empty_like <- function(x, like) {
+    expect_identical(nrow(x), 0L)
+    expect_identical(types(x), types(like))
+  }
+  # no rows; rows but no play that names an offense yet (tip-off, a foul, a substitution)
+  pregame <- pbp[!grepl("(?i)shot|layup|dunk|jump|throw|turnover|rebound|tip|hook|bank|alley|traveling",
+    pbp$type_text, perl = TRUE) & !pbp$shooting_play, , drop = FALSE]
+  expect_gt(nrow(pregame), 0L)
+  for (none in list(pbp[0, , drop = FALSE], pregame)) {
+    expect_empty_like(nba_team_second_chance_box(none), full_team)
+    expect_empty_like(nba_player_second_chance_box(none, inputs$player_box), full_player)
+    expect_empty_like(nba_player_second_chance_box(none), full_player)
+    plays <- nba_second_chance_plays(none)
+    expect_identical(nrow(plays), nrow(none))
+    expect_true(all(is.na(plays$possession_number)))
+    expect_true(all(plays$sc_play_pts == 0L))
+  }
+  # every game_id missing: no game, one warning
+  blank <- pbp
+  blank$game_id <- NA
+  expect_warning(team <- nba_team_second_chance_box(blank), "without a game_id")
+  expect_empty_like(team, full_team)
+  # the season sums of nothing
+  season <- nba_team_second_chance_season(cbind(full_team[0, ], season = integer(), season_type = integer()))
   expect_identical(nrow(season), 0L)
   expect_identical(names(season)[1:4], c("season", "season_type", "team_id", "games"))
+  pseason <- nba_player_second_chance_season(cbind(full_player[0, ], season = integer(), season_type = integer()))
+  expect_identical(nrow(pseason), 0L)
+  expect_identical(names(pseason)[1:5], c("season", "season_type", "athlete_id", "team_id", "games"))
+  # missing columns and bad values
   expect_error(nba_team_second_chance_box(pbp[, setdiff(names(pbp), "type_text")]), "type_text")
-  expect_error(
-    nba_team_second_chance_box(pbp[, setdiff(names(pbp), c("start_quarter_seconds_remaining", "start_period_seconds_remaining"))]),
-    "start_quarter_seconds_remaining or start_period_seconds_remaining"
-  )
-  expect_error(nba_team_second_chance_season(team[, c("game_id", "team_id")]), "season")
+  no_clock <- pbp[, setdiff(names(pbp), c("start_quarter_seconds_remaining", "start_period_seconds_remaining"))]
+  expect_error(nba_team_second_chance_box(no_clock), "period clock")
+  expect_error(nba_player_second_chance_box(pbp, inputs$player_box[, c("game_id", "team_id")]), "athlete_id")
+  expect_error(nba_player_second_chance_box(pbp, list(game_id = 1)), "data frame")
+  expect_error(nba_team_second_chance_season(full_team[, c("game_id", "team_id")]), "season")
+  bad <- cbind(full_team, season = 2025L, season_type = "regular")
+  expect_error(nba_team_second_chance_season(bad), "season_type")
   expect_error(nba_second_chance_plays(list(a = 1)), "data frame")
 })
