@@ -87,10 +87,11 @@ file. Eleven commits have landed on main since (#276 to #284, #287 and a CI
 matrix change); they change R code, NAMESPACE (four new exports),
 DESCRIPTION (bit64 in Suggests), `data/`, help pages and tests. The GitHub
 Actions runs below checked 1cf240e0c, the head before #284 and #287. The
-R-hub run checked ca2c83daf, which includes all of them and differs from the
-submitted commit only in this file. Local `R CMD check --as-cran` (R 4.6.0)
-will be run again on the final commit at submission, and the local results
-below replaced with that run's.
+R-hub run checked ca2c83daf, which includes all of them. After it, #289
+changed the game-story code (a NaN or blank `game_id` counts as missing) and
+its tests, and the game-story tests now call `skip_on_cran()`. Local
+`R CMD check --as-cran` (R 4.6.0) and R-hub will be run again on the final
+commit at submission, and the results below replaced with those runs'.
 
 * GitHub Actions, `--as-cran --no-manual`, on 1cf240e0c (2026-11-26):
   - Weekly run 46070610442 (2026-11-27): R release (4.6.2) on Ubuntu,
