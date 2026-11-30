@@ -81,14 +81,16 @@ full list of changes is in NEWS.md. The main additions:
 
 ## Test environments
 
-The local and R-hub checks below ran on d83f8e30 (2026-11-24), the head of
-the 3.2.0 preparation branch; its merge to main (#275) differs from it only
-in this file. Eleven commits have landed on main since (#276 to #284, #287
-and a CI matrix change); they change R code, NAMESPACE (four new exports),
+The local checks below ran on d83f8e30 (2026-11-24), the head of the 3.2.0
+preparation branch; its merge to main (#275) differs from it only in this
+file. Eleven commits have landed on main since (#276 to #284, #287 and a CI
+matrix change); they change R code, NAMESPACE (four new exports),
 DESCRIPTION (bit64 in Suggests), `data/`, help pages and tests. The GitHub
-Actions runs below checked 1cf240e0c, the head before #284 and #287. Local
-`R CMD check --as-cran` (R 4.6.0) and R-hub will be run again on the final
-commit at submission, and the results below replaced with that run's.
+Actions runs below checked 1cf240e0c, the head before #284 and #287. The
+R-hub run checked ca2c83daf, which includes all of them and differs from the
+submitted commit only in this file. Local `R CMD check --as-cran` (R 4.6.0)
+will be run again on the final commit at submission, and the local results
+below replaced with that run's.
 
 * GitHub Actions, `--as-cran --no-manual`, on 1cf240e0c (2026-11-26):
   - Weekly run 46070610442 (2026-11-27): R release (4.6.2) on Ubuntu,
@@ -106,12 +108,9 @@ commit at submission, and the results below replaced with that run's.
   example over 5 s elapsed: `espn_mbb_coaches` (0.07 s CPU, 8.88 s
   elapsed), a network wait in a `\donttest{}` example; run again on its
   own it took 0.54 s. Same test counts.
-* R-hub v2 (linux, macos, macos-arm64 and windows, all R-devel), on
-  d83f8e30 (run 45468934877): linux, macos and windows passed. macos-arm64
-  stopped before the check, in the dependency install step: the Suggested
-  package arrow did not compile from source on that R-devel image
-  (`arrow/api.h` not found; the same in the earlier run 45438561596).
-  hoopR itself was not checked there.
+* R-hub v2 on ca2c83daf (run 46365251976, 2026-11-30): linux, macos and
+  windows, all R-devel, all `Status: OK`, with testthat
+  `[ FAIL 0 | WARN 0 | SKIP 1423 | PASS 17478 ]` on each.
 * win-builder: not used (unreachable since 2026-11-24).
 
 ## R CMD check results
