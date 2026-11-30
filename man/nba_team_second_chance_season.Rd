@@ -12,8 +12,8 @@ mbb_team_second_chance_season(team_box)
 \arguments{
 \item{team_box}{\code{\link[=nba_team_second_chance_box]{nba_team_second_chance_box()}}'s rows with \code{season} and
 \code{season_type} (ESPN's: 2 regular season, 3 postseason; any other kept as
-its own rows) joined on, and \code{points} (the team's points) when
-\code{sc_pts_share} is wanted.}
+its own rows; a fraction stops) joined on, and \code{points} (the team's
+points) when \code{sc_pts_share} is wanted.}
 }
 \value{
 A tibble, one row per \code{season}, \code{season_type} and \code{team_id}, in

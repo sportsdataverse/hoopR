@@ -11,7 +11,7 @@ mbb_player_second_chance_season(player_box)
 }
 \arguments{
 \item{player_box}{\code{\link[=nba_player_second_chance_box]{nba_player_second_chance_box()}}'s rows with \code{season} and
-\code{season_type} joined on.}
+\code{season_type} joined on (whole numbers; a fraction stops).}
 }
 \value{
 A tibble, one row per \code{season}, \code{season_type}, \code{athlete_id} and
