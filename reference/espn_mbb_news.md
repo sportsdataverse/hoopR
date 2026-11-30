@@ -83,20 +83,20 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 09:45:37 UTC
+#> ℹ Data updated: 2026-11-30 10:52:51 UTC
 #> # A tibble: 5 × 8
-#>         id type  headline       description published premium link_web league_id
-#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50640922 Recap Casmir Chavis… — Casmir C… 2026-11-… FALSE   http://… 41       
-#> 2 50640916 Media Norfolk State… Norfolk St… 2026-11-… FALSE   https:/… 41       
-#> 3 50640904 Recap LeJuan Watts,… — LeJuan W… 2026-11-… FALSE   http://… 41       
-#> 4 50640736 Recap Fresno State … — Bradey H… 2026-11-… FALSE   http://… 41       
-#> 5 50640430 Recap Quel'Ron Hous… — Quel’Ron… 2026-11-… FALSE   http://… 41       
+#>         id type    headline     description published premium link_web league_id
+#>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50643171 Preview Columbia vi… Columbia L… 2026-11-… FALSE   http://… 41       
+#> 2 50643170 Preview Georgia pla… Boston Col… 2026-11-… FALSE   http://… 41       
+#> 3 50643169 Preview No. 23 Indi… Rutgers Sc… 2026-11-… FALSE   http://… 41       
+#> 4 50643168 Preview Colorado St… UT Arlingt… 2026-11-… FALSE   http://… 41       
+#> 5 50643167 Preview Mercer visi… Mercer Bea… 2026-11-… FALSE   http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 09:45:37 UTC
+#> ℹ Data updated: 2026-11-30 10:52:52 UTC
 #> # A tibble: 5 × 8
 #>         id type    headline     description published premium link_web league_id
 #>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
