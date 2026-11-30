@@ -55,24 +55,25 @@
 #'   counts (`field_goals_made`, `field_goals_attempted`,
 #'   `three_point_field_goals_made`, `free_throws_attempted`,
 #'   `offensive_rebounds`, `defensive_rebounds`, `total_turnovers` or
-#'   `turnovers`) and the splits (`turnover_points`, `fast_break_points`,
-#'   `points_in_paint`) are used where present.
+#'   `turnovers`), the splits (`turnover_points`, `fast_break_points`,
+#'   `points_in_paint`) and `season` are used where present.
 #' @param player_box The games' player box scores, as returned by
 #'   [load_nba_player_box()] or [load_mbb_player_box()]. Needs `game_id`,
 #'   `team_id`, `athlete_id`, `athlete_display_name`, `points`, `assists` and
 #'   `rebounds`; players with `did_not_play` `TRUE` are left out.
-#' @param regulation_periods The games' regulation periods; default 4 quarters
-#'   in the NBA and 2 halves in men's college basketball.
+#' @param regulation_periods `NULL` (the default) for the league's rule, 4
+#'   quarters in the NBA and 2 halves in men's college basketball; or one
+#'   count, 2 or 4, for every game.
 #'
 #' @return A named list of six tibbles, each sorted by `game_id`. A game
-#'   without both team rows is dropped; a game without plays has no `periods`,
+#'   without exactly one home and one away team row is dropped; a game without plays has no `periods`,
 #'   `runs` or `moment` rows. Rows of any input without a `game_id` are dropped
 #'   with a warning. Ids are R integers except the play id, which is character
 #'   (college play ids pass 2^53), as in [load_mbb_pbp()].
 #'
 #'   `summary`: one row per game.
 #'
-#'    |col_name       |types     |description |
+#'    |col_name       |type      |description |
 #'    |:--------------|:---------|:-----------|
 #'    |game_id        |integer   |The game's ESPN game id. |
 #'    |home_team_id   |integer   |Home team's ESPN team id. |
@@ -89,7 +90,7 @@
 #'
 #'   `edges`: one row per game and edge, ranked.
 #'
-#'    |col_name       |types     |description |
+#'    |col_name       |type      |description |
 #'    |:--------------|:---------|:-----------|
 #'    |game_id        |integer   |The game's ESPN game id. |
 #'    |winner_team_id |integer   |Winning team's id (`NA` on a tie). |
@@ -104,7 +105,7 @@
 #'
 #'   `moment`: the play that swung each game.
 #'
-#'    |col_name   |types     |description |
+#'    |col_name   |type      |description |
 #'    |:----------|:---------|:-----------|
 #'    |game_id    |integer   |The game's ESPN game id. |
 #'    |play_id    |character |ESPN play id. |
@@ -121,7 +122,7 @@
 #'
 #'   `periods`: one row per game and period.
 #'
-#'    |col_name     |types     |description |
+#'    |col_name     |type      |description |
 #'    |:------------|:---------|:-----------|
 #'    |game_id      |integer   |The game's ESPN game id. |
 #'    |period       |integer   |Period number, from 1; overtimes follow regulation. |
@@ -134,7 +135,7 @@
 #'
 #'   `runs`: each side's largest unanswered run (home first).
 #'
-#'    |col_name         |types   |description |
+#'    |col_name         |type    |description |
 #'    |:----------------|:-------|:-----------|
 #'    |game_id          |integer |The game's ESPN game id. |
 #'    |team_id          |integer |Team that made the run. |
@@ -148,7 +149,7 @@
 #'
 #'   `performers`: each side's leading scorer.
 #'
-#'    |col_name    |types     |description |
+#'    |col_name    |type      |description |
 #'    |:-----------|:---------|:-----------|
 #'    |game_id     |integer   |The game's ESPN game id. |
 #'    |team_id     |integer   |Team of the top performer. |
@@ -198,9 +199,7 @@ mbb_game_story <- function(pbp, team_box, player_box, regulation_periods = NULL)
   "game_id", "team_id", "athlete_id", "athlete_display_name", "points", "assists", "rebounds"
 )
 .BB_ACCOUNTING <- c(shooting = "efg", turnovers = "tov", rebounding = "orb", free_throws = "ft")
-#' split edge -> the team-box column its points come from (three_pt_points: 3 x 3PM)
-#' @keywords internal
-#' @noRd
+# split edge -> the team-box column its points come from (three_pt_points: 3 x 3PM)
 .BB_SPLITS <- c(
   three_pt_points = "three_point_field_goals_made",
   points_off_turnovers = "turnover_points",
@@ -209,7 +208,7 @@ mbb_game_story <- function(pbp, team_box, player_box, regulation_periods = NULL)
 )
 .BB_BOX <- c(
   "field_goals_made", "field_goals_attempted", "three_point_field_goals_made",
-  "free_throws_made", "free_throws_attempted", "offensive_rebounds",
+  "free_throws_attempted", "offensive_rebounds",
   "defensive_rebounds", "team_score"
 )
 
@@ -228,13 +227,18 @@ mbb_game_story <- function(pbp, team_box, player_box, regulation_periods = NULL)
       cli::cli_abort("{.arg {k}} is missing {length(absent)} column{?s}: {.field {absent}}.")
     }
   }
+  if (!is.null(regulation_periods) &&
+    !(length(regulation_periods) == 1L && regulation_periods %in% c(2, 4))) {
+    cli::cli_abort("{.arg regulation_periods} must be {.code NULL}, 2 or 4.")
+  }
   inputs <- .gs_drop_na_ids(inputs)
   rows <- .bb_team_rows(inputs$team_box, league)
   games <- .bb_games(rows, inputs$pbp, league, regulation_periods)
   .gs_core(games, .bb_edges(rows), .bb_plays(inputs$pbp, games), .bb_players(inputs$player_box))
 }
 
-#' The league's regulation periods for each season: 2 (halves) or 4 (quarters)
+#' The league's regulation periods for each season: 2 (halves) or 4 (quarters).
+#' The `wnba` / `wbb` rules serve wehoop's copy of this adapter.
 #' @keywords internal
 #' @noRd
 .bb_regulation <- function(league, season) {
@@ -383,7 +387,7 @@ mbb_game_story <- function(pbp, team_box, player_box, regulation_periods = NULL)
   p <- pbp[gid %in% games$game_id, , drop = FALSE]
   data.frame(
     game_id = .gs_int(p$game_id),
-    play_id = .gs_id_chr(p$id),
+    play_id = .play_id_chr(p$id),
     order = .gs_int(p$game_play_number),
     period = .gs_int(p$period_number),
     clock = as.character(p$clock_display_value),

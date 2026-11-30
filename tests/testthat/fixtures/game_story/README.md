@@ -15,5 +15,7 @@ inputs, one parquet per frame.
 
 Cases: `scored` (as released, `wp_delta` from sportsdataverse-py's win-probability model), `no_wp` (`wp_delta`
 null), `null_game_id` (three plays and one player row without a `game_id`), `one_side_count` (one side's
-`offensive_rebounds` null in 401616465) and `no_splits` (the box's split columns dropped).
+`offensive_rebounds` null in 401616465), `no_splits` (the box's split columns dropped), `tie` (401616465's
+finals both 100) and `loser_only_split` (the 401616465 winner's `fast_break_points` null).
 
+Captured 2026-11-29 from sportsdataverse-py bc1cd7a7ca4 (the generator prints the commit and the date).

@@ -23,26 +23,27 @@ or \code{\link[=load_mbb_pbp]{load_mbb_pbp()}} (a \code{data.frame}, tibble or \
 counts (\code{field_goals_made}, \code{field_goals_attempted},
 \code{three_point_field_goals_made}, \code{free_throws_attempted},
 \code{offensive_rebounds}, \code{defensive_rebounds}, \code{total_turnovers} or
-\code{turnovers}) and the splits (\code{turnover_points}, \code{fast_break_points},
-\code{points_in_paint}) are used where present.}
+\code{turnovers}), the splits (\code{turnover_points}, \code{fast_break_points},
+\code{points_in_paint}) and \code{season} are used where present.}
 
 \item{player_box}{The games' player box scores, as returned by
 \code{\link[=load_nba_player_box]{load_nba_player_box()}} or \code{\link[=load_mbb_player_box]{load_mbb_player_box()}}. Needs \code{game_id},
 \code{team_id}, \code{athlete_id}, \code{athlete_display_name}, \code{points}, \code{assists} and
 \code{rebounds}; players with \code{did_not_play} \code{TRUE} are left out.}
 
-\item{regulation_periods}{The games' regulation periods; default 4 quarters
-in the NBA and 2 halves in men's college basketball.}
+\item{regulation_periods}{\code{NULL} (the default) for the league's rule, 4
+quarters in the NBA and 2 halves in men's college basketball; or one
+count, 2 or 4, for every game.}
 }
 \value{
 A named list of six tibbles, each sorted by \code{game_id}. A game
-without both team rows is dropped; a game without plays has no \code{periods},
+without exactly one home and one away team row is dropped; a game without plays has no \code{periods},
 \code{runs} or \code{moment} rows. Rows of any input without a \code{game_id} are dropped
 with a warning. Ids are R integers except the play id, which is character
 (college play ids pass 2^53), as in \code{\link[=load_mbb_pbp]{load_mbb_pbp()}}.
 
 \code{summary}: one row per game.\tabular{lll}{
-   col_name \tab types \tab description \cr
+   col_name \tab type \tab description \cr
    game_id \tab integer \tab The game's ESPN game id. \cr
    home_team_id \tab integer \tab Home team's ESPN team id. \cr
    away_team_id \tab integer \tab Away team's ESPN team id. \cr
@@ -59,7 +60,7 @@ with a warning. Ids are R integers except the play id, which is character
 
 
 \code{edges}: one row per game and edge, ranked.\tabular{lll}{
-   col_name \tab types \tab description \cr
+   col_name \tab type \tab description \cr
    game_id \tab integer \tab The game's ESPN game id. \cr
    winner_team_id \tab integer \tab Winning team's id (\code{NA} on a tie). \cr
    loser_team_id \tab integer \tab Losing team's id (\code{NA} on a tie). \cr
@@ -74,7 +75,7 @@ with a warning. Ids are R integers except the play id, which is character
 
 
 \code{moment}: the play that swung each game.\tabular{lll}{
-   col_name \tab types \tab description \cr
+   col_name \tab type \tab description \cr
    game_id \tab integer \tab The game's ESPN game id. \cr
    play_id \tab character \tab ESPN play id. \cr
    order \tab integer \tab The play's \code{game_play_number}. \cr
@@ -91,7 +92,7 @@ with a warning. Ids are R integers except the play id, which is character
 
 
 \code{periods}: one row per game and period.\tabular{lll}{
-   col_name \tab types \tab description \cr
+   col_name \tab type \tab description \cr
    game_id \tab integer \tab The game's ESPN game id. \cr
    period \tab integer \tab Period number, from 1; overtimes follow regulation. \cr
    period_label \tab character \tab \code{Q1}-\code{Q4} (NBA) or \code{H1}-\code{H2} (college), then \code{OT}, \code{OT2}, ... \cr
@@ -104,7 +105,7 @@ with a warning. Ids are R integers except the play id, which is character
 
 
 \code{runs}: each side's largest unanswered run (home first).\tabular{lll}{
-   col_name \tab types \tab description \cr
+   col_name \tab type \tab description \cr
    game_id \tab integer \tab The game's ESPN game id. \cr
    team_id \tab integer \tab Team that made the run. \cr
    points \tab integer \tab Points the side scored in a row with no score by the other side (a score correction stays in the run and counts against its side; both sides scoring on one play ends any run). Earliest on ties. \cr
@@ -118,7 +119,7 @@ with a warning. Ids are R integers except the play id, which is character
 
 
 \code{performers}: each side's leading scorer.\tabular{lll}{
-   col_name \tab types \tab description \cr
+   col_name \tab type \tab description \cr
    game_id \tab integer \tab The game's ESPN game id. \cr
    team_id \tab integer \tab Team of the top performer. \cr
    player_id \tab integer \tab ESPN athlete id. \cr

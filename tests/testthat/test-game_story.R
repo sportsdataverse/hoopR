@@ -56,14 +56,15 @@ test_that("nba_game_story and mbb_game_story match sdv-py on every frame, row an
     gs_read(paste0("game_story_", f, "_oracle.parquet"))
   })
   cases <- unique(inputs$pbp$case)
-  expect_setequal(cases, c("scored", "no_wp", "null_game_id", "one_side_count", "no_splits"))
+  expect_setequal(cases, c("scored", "no_wp", "null_game_id", "one_side_count", "no_splits", "tie", "loser_only_split"))
   for (case in cases) {
     for (league in c("nba", "mbb")) {
       # the edited rows are NBA rows: three plays of 401810169 and one player row
-      story <- if (case == "null_game_id" && league == "nba") {
-        expect_warning(gs_story(case, league, inputs), "dropped rows without a.*3 pbp, 1 player_box")
+      story <- NULL
+      if (case == "null_game_id" && league == "nba") {
+        expect_warning(story <- gs_story(case, league, inputs), "dropped rows without a.*3 pbp, 1 player_box")
       } else {
-        expect_no_warning(gs_story(case, league, inputs))
+        expect_no_warning(story <- gs_story(case, league, inputs))
       }
       for (f in gs_frames) {
         o <- oracle[[f]]
@@ -132,4 +133,27 @@ test_that("missing columns abort and empty inputs give empty frames", {
   story <- mbb_game_story(pbp, tb, pb)
   expect_identical(names(story), gs_frames)
   expect_true(all(vapply(story, nrow, 0L) == 0L))
+})
+
+test_that("regulation_periods overrides the league rule and is checked", {
+  skip_if_not_installed("arrow")
+  skip_if_not_installed("bit64")
+  inputs <- list(
+    pbp = gs_read("game_story_pbp.parquet"),
+    team_box = gs_read("game_story_team_box.parquet"),
+    player_box = gs_read("game_story_player_box.parquet")
+  )
+  pick <- lapply(inputs, function(x) {
+    x <- x[x$case == "scored" & x$game_id == 401700176, , drop = FALSE]
+    x[, !names(x) %in% c("case", "league"), drop = FALSE]
+  })
+  per <- mbb_game_story(pick$pbp, pick$team_box, pick$player_box)$periods
+  expect_identical(per$period_label, c("H1", "H2"))
+  per4 <- mbb_game_story(pick$pbp, pick$team_box, pick$player_box, regulation_periods = 4)$periods
+  expect_identical(per4$period_label, c("Q1", "Q2"))
+  expect_error(mbb_game_story(pick$pbp, pick$team_box, pick$player_box, regulation_periods = 3), "2 or 4")
+  expect_error(mbb_game_story(pick$pbp, pick$team_box, pick$player_box, regulation_periods = c(2, 4)), "2 or 4")
+  # a game with only one team row has no winner to explain: dropped
+  one <- mbb_game_story(pick$pbp, pick$team_box[1, ], pick$player_box)
+  expect_identical(nrow(one$summary), 0L)
 })

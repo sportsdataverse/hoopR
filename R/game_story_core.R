@@ -267,13 +267,13 @@
   runs[order(runs$game_id, runs$side != "home"), , drop = FALSE]
 }
 
-#' Each side's top player by EPA, then touchdowns, then the smaller id
+#' Each side's top player by the metric, then the tiebreak, then the smaller id
 #' @keywords internal
 #' @noRd
 .gs_performers <- function(players) {
   x <- players[!is.na(players$value) & !is.na(players$team_id), , drop = FALSE]
   tb <- ifelse(is.na(x$tiebreak), -Inf, x$tiebreak)
-  x <- x[order(x$game_id, x$team_id, -x$value, -tb, x$player_id), , drop = FALSE]
+  x <- x[order(x$game_id, x$team_id, -x$value, -tb, x$player_id, na.last = FALSE), , drop = FALSE]
   x[!duplicated(paste(x$game_id, x$team_id)), , drop = FALSE]
 }
 
@@ -295,11 +295,6 @@
   }) |> stats::setNames(names(frames))
 }
 
-#' `x %in% TRUE` after `as.logical()`: NA and FALSE are both FALSE
-#' @keywords internal
-#' @noRd
-.gs_true <- function(x) as.logical(x) %in% TRUE
-
 #' An id column as R integer (an `integer64` converts exactly or to NA)
 #' @keywords internal
 #' @noRd
@@ -309,23 +304,6 @@
     return(bit64::as.integer.integer64(x))
   }
   as.integer(x)
-}
-
-#' A play id as character, never through scientific notation
-#' @keywords internal
-#' @noRd
-.gs_id_chr <- function(x) {
-  if (inherits(x, "integer64")) {
-    rlang::check_installed("bit64")
-    return(bit64::as.character.integer64(x))
-  }
-  if (is.double(x)) {
-    if (any(abs(x) > 2^53, na.rm = TRUE)) {
-      cli::cli_warn("{.field id} arrived as a double; ids above 2^53 may already be rounded.")
-    }
-    return(ifelse(is.na(x), NA_character_, sprintf("%.0f", x)))
-  }
-  as.character(x)
 }
 
 #' Both non-NA and equal
@@ -345,15 +323,6 @@
 .gs_agg <- function(x, gi, f, empty) {
   if (!length(gi)) return(empty[0])
   unname(vapply(split(x, gi), f, empty))
-}
-
-#' Sum of `x` per `(game, team, edge)`, named by the `\r`-joined key
-#' @keywords internal
-#' @noRd
-.gs_sum_by <- function(x, game_id, team_id, edge) {
-  if (!length(x)) return(double())
-  k <- paste(game_id, team_id, edge, sep = "\r")
-  vapply(split(x, factor(k, levels = unique(k))), sum, double(1))
 }
 
 #' 1, 2, ... within each run of equal `g`

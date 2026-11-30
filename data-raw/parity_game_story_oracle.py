@@ -13,12 +13,14 @@ replays them without sdv-py or a network:
 Cases (the ``case`` column of every frame): ``scored`` (the games as above), ``no_wp`` (``wp_delta`` null: the
 deciding-score moment), ``null_game_id`` (three plays and one player row without a ``game_id``: dropped, with a
 warning), ``one_side_count`` (the 401616465 loser's ``offensive_rebounds`` null: no accounting edges for that game)
-and ``no_splits`` (the box's split columns dropped). One parquet per frame, ``game_story_<frame>_oracle.parquet``,
+``no_splits`` (the box's split columns dropped), ``tie`` (401616465's finals both 100) and ``loser_only_split``
+(the 401616465 winner's ``fast_break_points`` null). One parquet per frame, ``game_story_<frame>_oracle.parquet``,
 each sdv-py's ``nba_game_story`` frame with ``case`` in front; inputs ``game_story_{pbp,team_box,player_box}.parquet``.
 
 Run: ``export SDV_PY_ROOT=<sdv-py checkout>; uv run --project "$SDV_PY_ROOT" python data-raw/parity_game_story_oracle.py``
 """
 
+import datetime
 import os
 import pathlib
 import subprocess
@@ -199,6 +201,25 @@ def _cases() -> dict[str, tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]]:
             pb,
         ),
         "no_splits": (pbp, tb.drop(SPLITS), pb),
+        # 401616465 with both finals 100: no winner, the home side's view, null winner ids
+        "tie": (
+            pbp,
+            tb.with_columns(
+                pl.when(pl.col("game_id") == 401616465).then(100).otherwise(pl.col("team_score")).alias("team_score")
+            ),
+            pb,
+        ),
+        # the 401616465 winner's fast_break_points null: an edge only the loser has, unpriced, ranked last
+        "loser_only_split": (
+            pbp,
+            tb.with_columns(
+                pl.when((pl.col("game_id") == 401616465) & (pl.col("team_id") != loser))
+                .then(None)
+                .otherwise(pl.col("fast_break_points"))
+                .alias("fast_break_points")
+            ),
+            pb,
+        ),
     }
 
 
@@ -237,9 +258,6 @@ for k, parts in frames.items():
     out.write_parquet(OUT / f"game_story_{k}_oracle.parquet")
     print(k, out.height)
 print("games", pbp["game_id"].unique().sort().to_list())
-print(
-    "sdv-py",
-    subprocess.check_output(
-        ["git", "-C", SDV_PY, "rev-parse", "--short", "HEAD"], text=True
-    ).strip(),
-)
+rev = subprocess.check_output(["git", "-C", SDV_PY, "rev-parse", "--short", "HEAD"], text=True).strip()
+# the README records the capture: the sdv-py commit and the date
+print("sdv-py", rev, "captured", datetime.date.today().isoformat())
