@@ -15,8 +15,8 @@ full list of changes is in NEWS.md. The main additions:
   2026-11 backfill the MBB and NBA loaders accept the newly published
   seasons (MBB player season stats from 2003, NBA game rosters and
   officials and team season stats from 1994), each published as `.rds`,
-  so no loader needs arrow for an older season. New loaders read the
-  static stats.ncaa.org to ESPN team crosswalk tables
+  so these backfilled loaders do not need arrow for an older season. New
+  loaders read the static stats.ncaa.org to ESPN team crosswalk tables
   (`load_mbb_ncaa_espn_*()`), and the MBB schedule and player crosswalks
   carry stats.ncaa.org ids (player crosswalk from 2004).
 * `nba_game_story()` and `mbb_game_story()`: how the winner won a game, as
