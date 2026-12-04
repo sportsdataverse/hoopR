@@ -71,7 +71,7 @@ tibble(
 #> # A tibble: 1 × 6
 #>     plays share_with_wp evaluated_plays games home_win_rate mean_home_win_prob
 #>     <int>         <dbl>           <int> <int>         <dbl>              <dbl>
-#> 1 2915731             1         2915210  6274         0.667              0.668
+#> 1 2915731             1         2915210  6274         0.667              0.665
 ```
 
 The mean predicted probability close to the realized home-win rate is
@@ -108,9 +108,9 @@ metrics <- tibble(
 
 metrics |> mutate(across(everything(), \(x) round(x, 4))) |> as.data.frame()
 #>   brier_in_game brier_baseline calibration_mae_20bin brier_pregame
-#> 1        0.1212          0.221                0.0089        0.1872
+#> 1        0.1194          0.221                0.0088        0.1872
 #>   skill_vs_baseline
-#> 1            0.4517
+#> 1              0.46
 ```
 
 ``` r
@@ -148,11 +148,11 @@ wp |>
 #> # A tibble: 5 × 3
 #>   period_number   plays  brier
 #>           <int>   <int>  <dbl>
-#> 1             1 1394943 0.154 
-#> 2             2 1496074 0.0901
-#> 3             3   20509 0.148 
-#> 4             4    3119 0.136 
-#> 5             5     565 0.157
+#> 1             1 1394943 0.152 
+#> 2             2 1496074 0.0886
+#> 3             3   20509 0.146 
+#> 4             4    3119 0.130 
+#> 5             5     565 0.124
 ```
 
 Period 3 and beyond are overtimes, which start from a tie and are
@@ -198,11 +198,11 @@ if (nrow(old_wp) > 0) {
   message("The 2012 asset does not carry the WP columns.")
 }
 #>                           era   plays  brier skill_vs_baseline
-#> 1               2026 (in era) 2915210 0.1212            0.4517
-#> 2 2012 (35-second shot clock) 1118161 0.1186            0.4491
+#> 1               2026 (in era) 2915210 0.1194            0.4600
+#> 2 2012 (35-second shot clock) 1118161 0.1182            0.4507
 #>   calibration_mae_20bin
-#> 1                0.0089
-#> 2                0.0310
+#> 1                0.0088
+#> 2                0.0315
 ```
 
 As reported in the model card (computed on its own render), 2012 scored
@@ -225,9 +225,9 @@ comeback <- wp |>
   slice_head(n = 1)
 comeback
 #> # A tibble: 1 × 4
-#>     game_id home_team_abbrev away_team_abbrev  min_wp
-#>       <int> <chr>            <chr>              <dbl>
-#> 1 401824361 UNH              BU               0.00126
+#>     game_id home_team_abbrev away_team_abbrev   min_wp
+#>       <int> <chr>            <chr>               <dbl>
+#> 1 401824361 UNH              BU               0.000498
 ```
 
 ``` r

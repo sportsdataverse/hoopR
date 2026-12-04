@@ -846,7 +846,7 @@ Other NBA Stats loader functions:
   # Interactive only: this help page holds 18 loaders, each a download.
   try(load_nba_stats_game_lineups(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 152,059 × 14
+#> # A tibble: 165,655 × 14
 #>    game_id    action_number period home_player_1 home_player_2 home_player_3
 #>    <chr>              <int>  <int>         <int>         <int>         <int>
 #>  1 0022600001             2      1       1628381       1629130       1630595
@@ -859,7 +859,7 @@ Other NBA Stats loader functions:
 #>  8 0022600001            13      1       1628381       1629130       1630595
 #>  9 0022600001            14      1       1628381       1629130       1630595
 #> 10 0022600001            15      1       1628381       1629130       1630595
-#> # ℹ 152,049 more rows
+#> # ℹ 165,645 more rows
 #> # ℹ 8 more variables: home_player_4 <int>, home_player_5 <int>,
 #> #   away_player_1 <int>, away_player_2 <int>, away_player_3 <int>,
 #> #   away_player_4 <int>, away_player_5 <int>, season <int>
@@ -868,7 +868,7 @@ Other NBA Stats loader functions:
   # Interactive only: this help page holds 18 loaders, each a download.
   try(load_nba_stats_game_rosters(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 2,493 × 11
+#> # A tibble: 2,636 × 11
 #>    player_id first_name last_name jersey_num    team_id team_city    team_name
 #>        <int> <chr>      <chr>     <chr>           <int> <chr>        <chr>    
 #>  1   1641759 Dillon     Mitchell  "20  "     1610612738 Boston       Celtics  
@@ -881,7 +881,7 @@ Other NBA Stats loader functions:
 #>  8   1629605 Tacko      Fall      "99  "     1610612755 Philadelphia 76ers    
 #>  9   1629731 Dean       Wade      "45  "     1610612755 Philadelphia 76ers    
 #> 10   1630574 Ariel      Hukporti  "55  "     1610612755 Philadelphia 76ers    
-#> # ℹ 2,483 more rows
+#> # ℹ 2,626 more rows
 #> # ℹ 4 more variables: team_abbreviation <chr>, season <int>, game_id <chr>,
 #> #   season_type_id <chr>
 # }
@@ -893,15 +893,15 @@ Other NBA Stats loader functions:
 #>    group_set group_id     group_name team_id team_abbreviation    gp     w     l
 #>    <chr>     <chr>        <chr>        <int> <chr>             <int> <int> <int>
 #>  1 Lineups   -203932-203… A. Gordon…  1.61e9 DEN                  15     9     6
-#>  2 Lineups   -201142-162… K. Durant…  1.61e9 HOU                  14    11     3
+#>  2 Lineups   -201142-162… K. Durant…  1.61e9 HOU                  15    12     3
 #>  3 Lineups   -203497-163… R. Gobert…  1.61e9 MIN                  16    12     4
-#>  4 Lineups   -1626164-16… D. Booker…  1.61e9 PHX                  15     8     7
-#>  5 Lineups   -203076-162… A. Davis …  1.61e9 WAS                  12     4     8
+#>  4 Lineups   -203076-162… A. Davis …  1.61e9 WAS                  13     4     9
+#>  5 Lineups   -1626164-16… D. Booker…  1.61e9 PHX                  16     8     8
 #>  6 Lineups   -1626167-16… M. Turner…  1.61e9 MIL                  13     2    11
 #>  7 Lineups   -203468-162… C. McColl…  1.61e9 ATL                  11     5     6
 #>  8 Lineups   -1626157-16… K. Towns …  1.61e9 NYK                  12     6     6
-#>  9 Lineups   -203897-162… Z. LaVine…  1.61e9 SAC                   8     1     7
-#> 10 Lineups   -1628368-16… D. Fox - …  1.61e9 SAS                  14    11     3
+#>  9 Lineups   -202691-203… K. Thomps…  1.61e9 MIA                  11     7     4
+#> 10 Lineups   -203897-162… Z. LaVine…  1.61e9 SAC                   8     1     7
 #> # ℹ 31,990 more rows
 #> # ℹ 184 more variables: w_pct <dbl>, min <dbl>, e_off_rating <dbl>,
 #> #   off_rating <dbl>, e_def_rating <dbl>, def_rating <dbl>, e_net_rating <dbl>,
@@ -914,7 +914,7 @@ Other NBA Stats loader functions:
   # Interactive only: this help page holds 18 loaders, each a download.
   try(load_nba_stats_officials(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 889 × 7
+#> # A tibble: 934 × 7
 #>    official_id first_name last_name jersey_num season game_id    season_type_id
 #>          <int> <chr>      <chr>     <chr>       <int> <chr>      <chr>         
 #>  1        2530 Ed         Malloy    "7   "       2027 0022600001 2             
@@ -927,13 +927,13 @@ Other NBA Stats loader functions:
 #>  8      202037 J.T.       Orr       "72  "       2027 0022600003 2             
 #>  9      202049 Ben        Taylor    "46  "       2027 0022600003 2             
 #> 10      202007 Nick       Buchert   "3   "       2027 0022600004 2             
-#> # ℹ 879 more rows
+#> # ℹ 924 more rows
 # }
 # \donttest{
   # One season is a ~19 MB download.
   try(load_nba_stats_pbp(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 152,059 × 49
+#> # A tibble: 165,655 × 49
 #>    order_index action_number clock       period   team_id team_tricode person_id
 #>          <int>         <int> <chr>        <int>     <int> <chr>            <int>
 #>  1           0             2 PT12M00.00S      1    0      ""                   0
@@ -946,7 +946,7 @@ Other NBA Stats loader functions:
 #>  8           7            13 PT11M12.00S      1    1.61e9 "DET"          1629130
 #>  9           8            14 PT11M12.00S      1    1.61e9 "DET"          1628381
 #> 10           9            15 PT11M09.00S      1    1.61e9 "DET"          1628381
-#> # ℹ 152,049 more rows
+#> # ℹ 165,645 more rows
 #> # ℹ 42 more variables: player_name <chr>, player_name_i <chr>, x_legacy <int>,
 #> #   y_legacy <int>, shot_distance <int>, shot_result <chr>,
 #> #   is_field_goal <int>, score_home <chr>, score_away <chr>,
@@ -958,7 +958,7 @@ Other NBA Stats loader functions:
   # Interactive only: this help page holds 18 loaders, each a download.
   try(load_nba_stats_player_boxscores(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 8,183 × 37
+#> # A tibble: 8,566 × 37
 #>    team_id team_city team_name team_tricode team_slug side  person_id first_name
 #>      <int> <chr>     <chr>     <chr>        <chr>     <chr>     <int> <chr>     
 #>  1  1.61e9 Detroit   Pistons   DET          pistons   home    1641709 Ausar     
@@ -971,7 +971,7 @@ Other NBA Stats loader functions:
 #>  8  1.61e9 Detroit   Pistons   DET          pistons   home    1641842 Ronald    
 #>  9  1.61e9 Detroit   Pistons   DET          pistons   home    1642450 Daniss    
 #> 10  1.61e9 Detroit   Pistons   DET          pistons   home    1628989 Kevin     
-#> # ℹ 8,173 more rows
+#> # ℹ 8,556 more rows
 #> # ℹ 29 more variables: family_name <chr>, name_i <chr>, player_slug <chr>,
 #> #   position <chr>, comment <chr>, jersey_num <chr>, minutes <chr>,
 #> #   field_goals_made <int>, field_goals_attempted <int>,
@@ -983,20 +983,20 @@ Other NBA Stats loader functions:
   # Interactive only: this help page holds 18 loaders, each a download.
   try(load_nba_stats_player_game_logs(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 6,581 × 34
+#> # A tibble: 6,888 × 34
 #>    season_id player_id player_name   team_id team_abbreviation team_name game_id
 #>    <chr>         <int> <chr>           <int> <chr>             <chr>     <chr>  
-#>  1 22026       1642450 Daniss Jenki…  1.61e9 DET               Detroit … 002260…
-#>  2 22026        202331 Paul George    1.61e9 BOS               Boston C… 002260…
-#>  3 22026       1629674 Neemias Queta  1.61e9 BOS               Boston C… 002260…
-#>  4 22026       1630568 Luka Garza     1.61e9 BOS               Boston C… 002260…
-#>  5 22026       1630573 Sam Hauser     1.61e9 BOS               Boston C… 002260…
-#>  6 22026       1641775 Jordan Walsh   1.61e9 BOS               Boston C… 002260…
-#>  7 22026       1642864 Hugo González  1.61e9 BOS               Boston C… 002260…
-#>  8 22026       1628381 John Collins   1.61e9 DET               Detroit … 002260…
-#>  9 22026       1629130 Duncan Robin…  1.61e9 DET               Detroit … 002260…
-#> 10 22026       1630198 Isaiah Joe     1.61e9 DET               Detroit … 002260…
-#> # ℹ 6,571 more rows
+#>  1 22026       1642845 VJ Edgecombe   1.61e9 PHI               Philadel… 002260…
+#>  2 22026       1631119 Jaylin Willi…  1.61e9 OKC               Oklahoma… 002260…
+#>  3 22026       1628973 Jalen Brunson  1.61e9 NYK               New York… 002260…
+#>  4 22026       1628983 Shai Gilgeou…  1.61e9 OKC               Oklahoma… 002260…
+#>  5 22026        203484 Kentavious C…  1.61e9 PHI               Philadel… 002260…
+#>  6 22026       1629026 Kenrich Will…  1.61e9 OKC               Oklahoma… 002260…
+#>  7 22026       1627759 Jaylen Brown   1.61e9 PHI               Philadel… 002260…
+#>  8 22026       1629640 Keldon Johns…  1.61e9 SAS               San Anto… 002260…
+#>  9 22026       1630178 Tyrese Maxey   1.61e9 PHI               Philadel… 002260…
+#> 10 22026       1630170 Devin Vassell  1.61e9 SAS               San Anto… 002260…
+#> # ℹ 6,878 more rows
 #> # ℹ 27 more variables: game_date <chr>, matchup <chr>, wl <chr>, min <int>,
 #> #   fgm <int>, fga <int>, fg_pct <dbl>, fg3m <int>, fg3a <int>, fg3_pct <dbl>,
 #> #   ftm <int>, fta <int>, ft_pct <dbl>, oreb <int>, dreb <int>, reb <int>,
@@ -1008,7 +1008,7 @@ Other NBA Stats loader functions:
   # Interactive only: this help page holds 18 loaders, each a download.
   try(load_nba_stats_team_game_logs(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 592 × 31
+#> # A tibble: 622 × 31
 #>    season_id team_id team_abbreviation team_name game_id game_date matchup wl   
 #>    <chr>       <int> <chr>             <chr>     <chr>   <chr>     <chr>   <chr>
 #>  1 22026      1.61e9 BOS               Boston C… 002260… 2026-10-… BOS @ … L    
@@ -1017,11 +1017,11 @@ Other NBA Stats loader functions:
 #>  4 22026      1.61e9 NYK               New York… 002260… 2026-10-… NYK vs… L    
 #>  5 22026      1.61e9 SAS               San Anto… 002260… 2026-10-… SAS vs… L    
 #>  6 22026      1.61e9 OKC               Oklahoma… 002260… 2026-10-… OKC @ … W    
-#>  7 22026      1.61e9 UTA               Utah Jazz 002260… 2026-10-… UTA @ … L    
-#>  8 22026      1.61e9 CHI               Chicago … 002260… 2026-10-… CHI @ … L    
-#>  9 22026      1.61e9 PHX               Phoenix … 002260… 2026-10-… PHX @ … L    
-#> 10 22026      1.61e9 NOP               New Orle… 002260… 2026-10-… NOP vs… L    
-#> # ℹ 582 more rows
+#>  7 22026      1.61e9 LAC               LA Clipp… 002260… 2026-10-… LAC vs… W    
+#>  8 22026      1.61e9 SAC               Sacramen… 002260… 2026-10-… SAC @ … L    
+#>  9 22026      1.61e9 UTA               Utah Jazz 002260… 2026-10-… UTA @ … L    
+#> 10 22026      1.61e9 CHI               Chicago … 002260… 2026-10-… CHI @ … L    
+#> # ℹ 612 more rows
 #> # ℹ 23 more variables: min <int>, fgm <int>, fga <int>, fg_pct <dbl>,
 #> #   fg3m <int>, fg3a <int>, fg3_pct <dbl>, ftm <int>, fta <int>, ft_pct <dbl>,
 #> #   oreb <int>, dreb <int>, reb <int>, ast <int>, stl <int>, blk <int>,
@@ -1032,20 +1032,20 @@ Other NBA Stats loader functions:
   # Interactive only: this help page holds 18 loaders, each a download.
   try(load_nba_stats_player_season_stats(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 5,808 × 212
+#> # A tibble: 5,820 × 212
 #>    player_id player_name   nickname  team_id team_abbreviation   age    gp     w
 #>        <int> <chr>         <chr>       <int> <chr>             <dbl> <int> <int>
-#>  1   1643407 AJ Dybantsa   AJ         1.61e9 WAS                  19    16     5
-#>  2   1631260 AJ Green      AJ         1.61e9 MIL                  27    20     3
-#>  3   1642358 AJ Johnson    AJ         1.61e9 NOP                  21     7     2
+#>  1   1643407 AJ Dybantsa   AJ         1.61e9 WAS                  19    17     5
+#>  2   1631260 AJ Green      AJ         1.61e9 MIL                  27    21     4
+#>  3   1642358 AJ Johnson    AJ         1.61e9 NOP                  22     7     2
 #>  4    203932 Aaron Gordon  Aaron      1.61e9 DEN                  31    18    11
-#>  5   1630174 Aaron Nesmith Aaron      1.61e9 IND                  27    17     4
-#>  6   1630598 Aaron Wiggins Aaron      1.61e9 ATL                  27    19    13
-#>  7   1642846 Ace Bailey    Ace        1.61e9 UTA                  20    21     4
+#>  5   1630174 Aaron Nesmith Aaron      1.61e9 IND                  27    18     5
+#>  6   1630598 Aaron Wiggins Aaron      1.61e9 ATL                  27    20    13
+#>  7   1642846 Ace Bailey    Ace        1.61e9 UTA                  20    22     5
 #>  8   1643530 Aday Mara     Aday       1.61e9 OKC                  21    16    10
-#>  9   1641737 Adem Bona     Adem       1.61e9 PHI                  23    13    10
+#>  9   1641737 Adem Bona     Adem       1.61e9 PHI                  23    14    11
 #> 10   1642876 Adou Thiero   Adou       1.61e9 LAL                  22     6     5
-#> # ℹ 5,798 more rows
+#> # ℹ 5,810 more rows
 #> # ℹ 204 more variables: l <int>, w_pct <dbl>, min <dbl>, e_off_rating <dbl>,
 #> #   off_rating <dbl>, sp_work_off_rating <dbl>, e_def_rating <dbl>,
 #> #   def_rating <dbl>, sp_work_def_rating <dbl>, e_net_rating <dbl>,
@@ -1057,7 +1057,7 @@ Other NBA Stats loader functions:
   # Interactive only: this help page holds 18 loaders, each a download.
   try(load_nba_stats_possessions(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 58,275 × 38
+#> # A tibble: 63,525 × 46
 #>    game_id    period possession_number offense_team_id defense_team_id
 #>    <chr>       <int>             <int>           <int>           <int>
 #>  1 0022600001      1                 1      1610612738      1610612765
@@ -1070,8 +1070,8 @@ Other NBA Stats loader functions:
 #>  8 0022600001      1                 8      1610612765      1610612738
 #>  9 0022600001      1                 9      1610612738      1610612765
 #> 10 0022600001      1                10      1610612765      1610612738
-#> # ℹ 58,265 more rows
-#> # ℹ 33 more variables: start_order_index <int>, end_order_index <int>,
+#> # ℹ 63,515 more rows
+#> # ℹ 41 more variables: start_order_index <int>, end_order_index <int>,
 #> #   start_seconds_remaining <dbl>, end_seconds_remaining <dbl>, points <int>,
 #> #   is_second_chance <lgl>, number_in_period <int>,
 #> #   possession_start_type <chr>, count_as_possession <lgl>, fg2a <int>,
@@ -1127,7 +1127,7 @@ Other NBA Stats loader functions:
   # Interactive only: this help page holds 18 loaders, each a download.
   try(load_nba_stats_shots(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 51,820 × 19
+#> # A tibble: 54,572 × 19
 #>    game_id    season season_type_id period clock  team_id team_tricode person_id
 #>    <chr>       <int> <chr>           <int> <chr>    <int> <chr>            <int>
 #>  1 0022600001   2027 2                   1 PT11M…  1.61e9 DET            1628381
@@ -1140,7 +1140,7 @@ Other NBA Stats loader functions:
 #>  8 0022600001   2027 2                   1 PT09M…  1.61e9 BOS             202331
 #>  9 0022600001   2027 2                   1 PT09M…  1.61e9 DET            1629130
 #> 10 0022600001   2027 2                   1 PT08M…  1.61e9 DET            1631105
-#> # ℹ 51,810 more rows
+#> # ℹ 54,562 more rows
 #> # ℹ 11 more variables: player_name <chr>, action_type <chr>, sub_type <chr>,
 #> #   shot_result <chr>, shot_value <int>, shot_distance <int>, x_legacy <int>,
 #> #   y_legacy <int>, description <chr>, score_home <chr>, score_away <chr>
@@ -1152,14 +1152,14 @@ Other NBA Stats loader functions:
 #> # A tibble: 30 × 94
 #>    league_id season_id    team_id team_city    team_name    team_slug conference
 #>    <chr>     <chr>          <int> <chr>        <chr>        <chr>     <chr>     
-#>  1 00        22026     1610612755 Philadelphia 76ers        sixers    East      
-#>  2 00        22026     1610612759 San Antonio  Spurs        spurs     West      
-#>  3 00        22026     1610612747 Los Angeles  Lakers       lakers    West      
-#>  4 00        22026     1610612737 Atlanta      Hawks        hawks     East      
-#>  5 00        22026     1610612745 Houston      Rockets      rockets   West      
+#>  1 00        22026     1610612745 Houston      Rockets      rockets   West      
+#>  2 00        22026     1610612755 Philadelphia 76ers        sixers    East      
+#>  3 00        22026     1610612759 San Antonio  Spurs        spurs     West      
+#>  4 00        22026     1610612748 Miami        Heat         heat      East      
+#>  5 00        22026     1610612747 Los Angeles  Lakers       lakers    West      
 #>  6 00        22026     1610612765 Detroit      Pistons      pistons   East      
-#>  7 00        22026     1610612748 Miami        Heat         heat      East      
-#>  8 00        22026     1610612750 Minnesota    Timberwolves timberwo… West      
+#>  7 00        22026     1610612750 Minnesota    Timberwolves timberwo… West      
+#>  8 00        22026     1610612737 Atlanta      Hawks        hawks     East      
 #>  9 00        22026     1610612738 Boston       Celtics      celtics   East      
 #> 10 00        22026     1610612763 Memphis      Grizzlies    grizzlies West      
 #> # ℹ 20 more rows
@@ -1174,7 +1174,7 @@ Other NBA Stats loader functions:
   # Interactive only: this help page holds 18 loaders, each a download.
   try(load_nba_stats_team_boxscores(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 594 × 29
+#> # A tibble: 624 × 29
 #>       team_id team_city     team_name    team_tricode team_slug    side  minutes
 #>         <int> <chr>         <chr>        <chr>        <chr>        <chr> <chr>  
 #>  1 1610612765 Detroit       Pistons      DET          pistons      home  240:00 
@@ -1187,7 +1187,7 @@ Other NBA Stats loader functions:
 #>  8 1610612750 Minnesota     Timberwolves MIN          timberwolves away  240:00 
 #>  9 1610612747 Los Angeles   Lakers       LAL          lakers       home  240:00 
 #> 10 1610612744 Golden State  Warriors     GSW          warriors     away  240:00 
-#> # ℹ 584 more rows
+#> # ℹ 614 more rows
 #> # ℹ 22 more variables: field_goals_made <int>, field_goals_attempted <int>,
 #> #   field_goals_percentage <dbl>, three_pointers_made <int>,
 #> #   three_pointers_attempted <int>, three_pointers_percentage <dbl>,
@@ -1202,16 +1202,16 @@ Other NBA Stats loader functions:
 #> # A tibble: 420 × 188
 #>       team_id team_name       gp     w     l w_pct   min e_off_rating off_rating
 #>         <int> <chr>        <int> <int> <int> <dbl> <dbl>        <dbl>      <dbl>
-#>  1 1610612737 Atlanta Haw…    19    13     6 0.684   917         110.       113.
-#>  2 1610612738 Boston Celt…    20    12     8 0.6     965         111        114 
-#>  3 1610612751 Brooklyn Ne…    19     5    14 0.263   917         109        111.
-#>  4 1610612766 Charlotte H…    18     4    14 0.222   869         103.       106.
-#>  5 1610612741 Chicago Bul…    19     7    12 0.368   922         110.       113.
-#>  6 1610612739 Cleveland C…    20     9    11 0.45    965         114.       117 
-#>  7 1610612742 Dallas Mave…    19    12     7 0.632   912         111        113.
-#>  8 1610612743 Denver Nugg…    18    11     7 0.611   874         114.       116.
-#>  9 1610612765 Detroit Pis…    19    12     7 0.632   922         113.       113.
-#> 10 1610612744 Golden Stat…    20    11     9 0.55    965         110.       112.
+#>  1 1610612737 Atlanta Haw…    20    13     7 0.65    965         110.       112.
+#>  2 1610612738 Boston Celt…    21    13     8 0.619  1013         112.       115.
+#>  3 1610612751 Brooklyn Ne…    20     5    15 0.25    965         109        111.
+#>  4 1610612766 Charlotte H…    19     5    14 0.263   917         104.       107.
+#>  5 1610612741 Chicago Bul…    20     8    12 0.4     970         111.       113.
+#>  6 1610612739 Cleveland C…    21     9    12 0.429  1013         114        117.
+#>  7 1610612742 Dallas Mave…    20    12     8 0.6     960         110.       112.
+#>  8 1610612743 Denver Nugg…    19    11     8 0.579   922         113.       115.
+#>  9 1610612765 Detroit Pis…    20    13     7 0.65    970         112.       113.
+#> 10 1610612744 Golden Stat…    21    11    10 0.524  1013         110.       111.
 #> # ℹ 410 more rows
 #> # ℹ 179 more variables: e_def_rating <dbl>, def_rating <dbl>,
 #> #   e_net_rating <dbl>, net_rating <dbl>, ast_pct <dbl>, ast_to <dbl>,

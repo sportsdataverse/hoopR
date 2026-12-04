@@ -66,7 +66,7 @@ Other FEB Functions:
 # \donttest{
   try(feb_standings(group = 1, season = 2027))
 #> ── FEB standings from baloncestoenvivo.feb.es ─────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 21:01:05 UTC
+#> ℹ Data updated: 2026-12-04 05:11:15 UTC
 #> # A tibble: 18 × 17
 #>    group season competition comp_id table position team_id team     played   won
 #>    <int>  <int> <chr>         <int> <chr>    <int>   <int> <chr>     <int> <int>
@@ -86,7 +86,7 @@ Other FEB Functions:
 #> 14     1   2027 PRIMERA FEB     115 live        14 1008400 GRUPO U…      9     3
 #> 15     1   2027 PRIMERA FEB     115 live        15 1008378 INVEREA…      9     3
 #> 16     1   2027 PRIMERA FEB     115 live        16 1010494 PARTIZÁ…      9     2
-#> 17     1   2027 PRIMERA FEB     115 live        17 1009929 BÀSQUET…      9     2
+#> 17     1   2027 PRIMERA FEB     115 live        17 1009929 TALIS M…      9     2
 #> 18     1   2027 PRIMERA FEB     115 live        18 1009072 FIBWI M…      9     1
 #> # ℹ 7 more variables: lost <int>, points_for <int>, points_against <int>,
 #> #   point_diff <int>, win_pct <dbl>, streak <int>, streak_text <chr>

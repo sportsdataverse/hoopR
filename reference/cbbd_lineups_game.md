@@ -61,14 +61,14 @@ A `hoopR_data` tibble with one row per lineup (same columns as
 ``` r
 # \donttest{
   try(cbbd_lineups_team(season = 2024, team = "Duke"))
-#> ✖ 2026-11-30 20:58:48.649554: Invalid arguments or no lineup data available for Duke!
+#> ✖ 2026-12-04 05:09:01.278378: Invalid arguments or no lineup data available for Duke!
 #> ✖ Args: season = 2024, team = "Duke", start_date_range = NULL, end_date_range = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(cbbd_lineups_game(game_id = 5881))
-#> ✖ 2026-11-30 20:58:48.661012: Invalid arguments or no lineup data available for 5881!
+#> ✖ 2026-12-04 05:09:01.290516: Invalid arguments or no lineup data available for 5881!
 #> ✖ Args: game_id = 5881
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows

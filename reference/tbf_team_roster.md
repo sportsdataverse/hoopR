@@ -91,17 +91,17 @@ lists every function in this family.
 # \donttest{
   try(tbf_team_roster(season = 2027, team_process_id = 265995))
 #> ── TBF Team Roster ────────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 21:07:35 UTC
+#> ℹ Data updated: 2026-12-04 05:17:45 UTC
 #> # A tibble: 18 × 13
 #>    season competition team_process_id person_id first_name last_name nationality
 #>     <int> <chr>                 <int>     <int> <chr>      <chr>     <chr>      
 #>  1   2027 bsl                  265995    395705 Berkay     Gönül     TÜRKİYE    
 #>  2   2027 bsl                  265995    778401 Bryce      Jones     ABD        
-#>  3   2027 bsl                  265995    389934 Efe        Postel    TÜRKİYE    
-#>  4   2027 bsl                  265995    434482 Emirhan    Serbest   TÜRKİYE    
-#>  5   2027 bsl                  265995    778398 Gabe       Brown     ABD        
-#>  6   2027 bsl                  265995    508900 Jamuni     McNeace   ABD        
-#>  7   2027 bsl                  265995    381976 Karahan    Efeoğlu   TÜRKİYE    
+#>  3   2027 bsl                  265995    790524 CHASSON J… RANDLE    ABD        
+#>  4   2027 bsl                  265995    389934 Efe        Postel    TÜRKİYE    
+#>  5   2027 bsl                  265995    434482 Emirhan    Serbest   TÜRKİYE    
+#>  6   2027 bsl                  265995    778398 Gabe       Brown     ABD        
+#>  7   2027 bsl                  265995    508900 Jamuni     McNeace   ABD        
 #>  8   2027 bsl                  265995    452216 Kerem      Çorumlul… TÜRKİYE    
 #>  9   2027 bsl                  265995    197570 Leon       Apaydın   TÜRKİYE    
 #> 10   2027 bsl                  265995    732657 Mantas     Rubstavi… LİTVANYA   

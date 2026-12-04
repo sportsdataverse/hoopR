@@ -69,7 +69,7 @@ Other Genius Functions:
   standings <- data.frame(team_uuid = c("a1", "b2"), team_id = c(101L, 102L))
   genius_team_crosswalk(standings, "sportality_standings")
 #> ── Genius LiveStats team crosswalk ────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 21:01:42 UTC
+#> ℹ Data updated: 2026-12-04 05:11:52 UTC
 #> # A tibble: 2 × 2
 #>   team_uuid genius_team_id
 #>   <chr>              <int>

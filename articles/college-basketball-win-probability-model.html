@@ -240,7 +240,7 @@ three-point line moved) is tested below.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
 <span><span class="co">#&gt;     plays share_with_wp evaluated_plays games home_win_rate mean_home_win_prob</span></span>
 <span><span class="co">#&gt;     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 2<span style="text-decoration: underline;">915</span>731             1         2<span style="text-decoration: underline;">915</span>210  <span style="text-decoration: underline;">6</span>274         0.667              0.668</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 2<span style="text-decoration: underline;">915</span>731             1         2<span style="text-decoration: underline;">915</span>210  <span style="text-decoration: underline;">6</span>274         0.667              0.665</span></span></code></pre></div>
 <p>The mean predicted probability close to the realized home-win rate is
 the first, coarsest calibration check. College home-court advantage is
 large, and both numbers show it.</p>
@@ -275,9 +275,9 @@ weight each bin by its plays.</p>
 <span></span>
 <span><span class="va">metrics</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html" class="external-link">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html" class="external-link">everything</a></span><span class="op">(</span><span class="op">)</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   brier_in_game brier_baseline calibration_mae_20bin brier_pregame</span></span>
-<span><span class="co">#&gt; 1        0.1212          0.221                0.0089        0.1872</span></span>
+<span><span class="co">#&gt; 1        0.1194          0.221                0.0088        0.1872</span></span>
 <span><span class="co">#&gt;   skill_vs_baseline</span></span>
-<span><span class="co">#&gt; 1            0.4517</span></span></code></pre></div>
+<span><span class="co">#&gt; 1              0.46</span></span></code></pre></div>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">bins</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">predicted</span>, <span class="va">observed</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_abline</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"grey60"</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -305,11 +305,11 @@ time runs out:</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 3</span></span></span>
 <span><span class="co">#&gt;   period_number   plays  brier</span></span>
 <span><span class="co">#&gt;           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>             1 1<span style="text-decoration: underline;">394</span>943 0.154 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>             2 1<span style="text-decoration: underline;">496</span>074 0.090<span style="text-decoration: underline;">1</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>             3   <span style="text-decoration: underline;">20</span>509 0.148 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>             4    <span style="text-decoration: underline;">3</span>119 0.136 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>             5     565 0.157</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>             1 1<span style="text-decoration: underline;">394</span>943 0.152 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>             2 1<span style="text-decoration: underline;">496</span>074 0.088<span style="text-decoration: underline;">6</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>             3   <span style="text-decoration: underline;">20</span>509 0.146 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>             4    <span style="text-decoration: underline;">3</span>119 0.130 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>             5     565 0.124</span></span></code></pre></div>
 <p>Period 3 and beyond are overtimes, which start from a tie and are
 inherently uncertain.</p>
 </div>
@@ -353,11 +353,11 @@ the same thing then:</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"The 2012 asset does not carry the WP columns."</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="co">#&gt;                           era   plays  brier skill_vs_baseline</span></span>
-<span><span class="co">#&gt; 1               2026 (in era) 2915210 0.1212            0.4517</span></span>
-<span><span class="co">#&gt; 2 2012 (35-second shot clock) 1118161 0.1186            0.4491</span></span>
+<span><span class="co">#&gt; 1               2026 (in era) 2915210 0.1194            0.4600</span></span>
+<span><span class="co">#&gt; 2 2012 (35-second shot clock) 1118161 0.1182            0.4507</span></span>
 <span><span class="co">#&gt;   calibration_mae_20bin</span></span>
-<span><span class="co">#&gt; 1                0.0089</span></span>
-<span><span class="co">#&gt; 2                0.0310</span></span></code></pre></div>
+<span><span class="co">#&gt; 1                0.0088</span></span>
+<span><span class="co">#&gt; 2                0.0315</span></span></code></pre></div>
 <p>As reported in the model card (computed on its own render), 2012
 scored a Brier of 0.1242 with 42.3% skill over the baseline and a 20-bin
 calibration error of 0.0255, against 0.1212, 45.1% and 0.0106 in 2026: a
@@ -377,9 +377,9 @@ team came back to win:</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">comeback</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
-<span><span class="co">#&gt;     game_id home_team_abbrev away_team_abbrev  min_wp</span></span>
-<span><span class="co">#&gt;       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 401<span style="text-decoration: underline;">824</span>361 UNH              BU               0.001<span style="text-decoration: underline;">26</span></span></span></code></pre></div>
+<span><span class="co">#&gt;     game_id home_team_abbrev away_team_abbrev   min_wp</span></span>
+<span><span class="co">#&gt;       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 401<span style="text-decoration: underline;">824</span>361 UNH              BU               0.000<span style="text-decoration: underline;">498</span></span></span></code></pre></div>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># elapsed time from the period clock: two 20-minute halves, then 5-minute overtimes</span></span>
 <span><span class="va">game</span> <span class="op">&lt;-</span> <span class="va">wp</span> <span class="op">|&gt;</span></span>

@@ -46,20 +46,20 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_team_gamelog("1"))
 #> ── Fox Sports NBA gamelog ─────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 21:01:34 UTC
+#> ℹ Data updated: 2026-12-04 05:11:44 UTC
 #> # A tibble: 165 × 8
 #>    team_id season_type    category game_id game_date opponent stat         value
 #>    <chr>   <chr>          <chr>    <chr>   <chr>     <chr>    <chr>        <chr>
-#>  1 1       REGULAR SEASON scoring  106819  11/29     @SAS     fgm          39   
-#>  2 1       REGULAR SEASON scoring  106819  11/29     @SAS     fga          90   
-#>  3 1       REGULAR SEASON scoring  106819  11/29     @SAS     fg_percent   43.3 
-#>  4 1       REGULAR SEASON scoring  106819  11/29     @SAS     ftm          12   
-#>  5 1       REGULAR SEASON scoring  106819  11/29     @SAS     fta          13   
-#>  6 1       REGULAR SEASON scoring  106819  11/29     @SAS     ft_percent   92.3 
-#>  7 1       REGULAR SEASON scoring  106819  11/29     @SAS     x3fgm        15   
-#>  8 1       REGULAR SEASON scoring  106819  11/29     @SAS     x3fga        43   
-#>  9 1       REGULAR SEASON scoring  106819  11/29     @SAS     x3fg_percent 34.9 
-#> 10 1       REGULAR SEASON scoring  106819  11/29     @SAS     pts          105  
+#>  1 1       REGULAR SEASON scoring  106845  12/2      CHA      fgm          38   
+#>  2 1       REGULAR SEASON scoring  106845  12/2      CHA      fga          84   
+#>  3 1       REGULAR SEASON scoring  106845  12/2      CHA      fg_percent   45.2 
+#>  4 1       REGULAR SEASON scoring  106845  12/2      CHA      ftm          15   
+#>  5 1       REGULAR SEASON scoring  106845  12/2      CHA      fta          15   
+#>  6 1       REGULAR SEASON scoring  106845  12/2      CHA      ft_percent   100.0
+#>  7 1       REGULAR SEASON scoring  106845  12/2      CHA      x3fgm        14   
+#>  8 1       REGULAR SEASON scoring  106845  12/2      CHA      x3fga        38   
+#>  9 1       REGULAR SEASON scoring  106845  12/2      CHA      x3fg_percent 36.8 
+#> 10 1       REGULAR SEASON scoring  106845  12/2      CHA      pts          105  
 #> # ℹ 155 more rows
 # }
 ```

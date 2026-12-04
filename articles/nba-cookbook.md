@@ -111,12 +111,12 @@ lebron |>
 #> 1 0             26.7
 ```
 
-Margin note: `athlete_career_stats()` defaults to fetching *both*
-regular season and postseason and stacking them, keyed by a
-`stat_type_id` column. A lot of the newer `espn_nba_*` functions do this
-– when a function could sensibly return “regular + playoffs,” it usually
-returns both and lets you filter. If you only want one, pass
-`season_type`.
+Margin note:
+[`espn_nba_player_career_stats()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_career_stats.md)
+fetches one stat type by default (`stat_type = 0L`, the regular-season
+splits). Pass a vector, such as `stat_type = c(0L, 1L)`, to fetch
+several and stack them, keyed by a `stat_type_id` column; a type ESPN
+doesn’t serve for that player is skipped.
 
 Want the season-by-season index instead of the career rollup? The
 grammar predicts it: swap `career_stats` for `seasons`.
@@ -379,9 +379,9 @@ espn_nba_leaders(season = most_recent_nba_season())
 #>  4   2027           2 pointsPerGame PTS          5104157    NA           24     
 #>  5   2027           2 pointsPerGame PTS          3032977    NA           14     
 #>  6   2027           2 pointsPerGame PTS          3975       NA           9      
-#>  7   2027           2 pointsPerGame PTS          4065648    NA           2      
-#>  8   2027           2 pointsPerGame PTS          4433134    NA           28     
-#>  9   2027           2 pointsPerGame PTS          3936299    NA           7      
+#>  7   2027           2 pointsPerGame PTS          4433134    NA           28     
+#>  8   2027           2 pointsPerGame PTS          3936299    NA           7      
+#>  9   2027           2 pointsPerGame PTS          4065648    NA           2      
 #> 10   2027           2 pointsPerGame PTS          3934672    NA           18     
 #> # ℹ 390 more rows
 #> # ℹ 4 more variables: team_abbrev <chr>, value <dbl>, rank <int>,

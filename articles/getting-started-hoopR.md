@@ -88,7 +88,7 @@ from, so you only need to learn a dozen patterns.
 
 | Prefix | Source | What you get | Notes |
 |----|----|----|----|
-| `load_nba_*()`, `load_mbb_*()` | SportsDataverse data releases built from ESPN | Season files: play-by-play, team and player box scores, schedules, shots, rosters, standings | Fast, no rate limits. NBA from 2002, men’s college from 2003/2006. |
+| `load_nba_*()`, `load_mbb_*()` | SportsDataverse data releases built from ESPN | Season files: play-by-play, team and player box scores, schedules, shots, rosters, standings | Fast, no rate limits. NBA play-by-play from 2002 (box scores and schedules from 1994); men’s college play-by-play 2003 and 2006 onward. |
 | `load_nba_stats_*()` | Data releases built from the NBA Stats API | Possessions with lineups, shots in the NBA Stats frame, lineups, game logs, season stats | Takes the season **start** year (see below). |
 | `load_ncaa_mbb_*()` | Data releases built from stats.ncaa.org | NCAA play-by-play, shots, lineups, 10-man stints, possessions, RAPM | Uses stats.ncaa.org ids. |
 | [`load_nba_player_impact()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md), [`load_mbb_ratings()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md), [`load_mbb_player_value()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md) | Model datasets published by the SportsDataverse | Player impact (RAPM, BPM, WAR), team ratings, player box plus-minus | See the model articles below. |

@@ -64,7 +64,7 @@ Other FEB Functions:
 # \donttest{
   try(feb_pbp(game_id = 2535725))
 #> ── FEB pbp from intrafeb.feb.es ───────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 21:01:00 UTC
+#> ℹ Data updated: 2026-12-04 05:11:09 UTC
 #> # A tibble: 570 × 27
 #>    game_id play_num period clock clock_seconds team_side team_id player_id
 #>      <int>    <int>  <int> <chr>         <int> <chr>       <int>     <int>

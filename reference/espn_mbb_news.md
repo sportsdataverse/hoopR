@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 20:59:56 UTC
-#> # A tibble: 5 × 9
-#>        id type  headline description published premium byline link_web league_id
-#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.06e7 Media SW Adve… SW Adventi… 2026-11-… FALSE   NA     https:/… 41       
-#> 2  5.06e7 Story Breakin… Houston st… 2026-11-… FALSE   ESPN   https:/… 41       
-#> 3  5.06e7 Head… Louisvi… Louisville… 2026-11-… FALSE   NA     https:/… 41       
-#> 4  5.06e7 Head… LSU hir… LSU presid… 2026-11-… FALSE   Alex … https:/… 23       
-#> 5  5.06e7 Story 14 can'… December i… 2026-11-… FALSE   Joe L… https:/… 41       
+#> ℹ Data updated: 2026-12-04 05:10:06 UTC
+#> # A tibble: 5 × 8
+#>         id type  headline       description published premium link_web league_id
+#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50681731 Recap Gibson's 21 l… — Christia… 2026-12-… FALSE   http://… 41       
+#> 2 50681573 Recap Idaho State s… — Malachi … 2026-12-… FALSE   http://… 41       
+#> 3 50681510 Media Weber State W… Weber Stat… 2026-12-… FALSE   https:/… 41       
+#> 4 50681469 Recap Clark's 16 he… — Jordan C… 2026-12-… FALSE   http://… 41       
+#> 5 50681389 Media UT Rio Grande… UT Rio Gra… 2026-12-… FALSE   https:/… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-30 20:59:57 UTC
-#> # A tibble: 5 × 9
-#>        id type  headline description published premium byline link_web league_id
-#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.06e7 Head… Bucks c… Milwaukee … 2026-11-… FALSE   Jamal… https:/… 46       
-#> 2  5.06e7 Head… Cavs' E… Cavs forwa… 2026-11-… FALSE   Jamal… https:/… 46       
-#> 3  5.06e7 Head… Pacers'… Pacers sta… 2026-11-… FALSE   Jamal… https:/… 46       
-#> 4  5.06e7 Head… Defendi… The NBA ch… 2026-11-… FALSE   Vince… https:/… 46       
-#> 5  5.06e7 Media Can you… Can you hi… 2026-11-… FALSE   NA     https:/… 46       
+#> ℹ Data updated: 2026-12-04 05:10:06 UTC
+#> # A tibble: 5 × 8
+#>         id type        headline description published premium link_web league_id
+#>      <int> <chr>       <chr>    <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50681408 Recap       Allen a… — Jarrett … 2026-12-… FALSE   http://… 46       
+#> 2 50681223 Media       Clevela… Cleveland … 2026-12-… FALSE   https:/… 46       
+#> 3 50681055 Media       Washing… Washington… 2026-12-… FALSE   https:/… 46       
+#> 4 50680978 Recap       Heat er… — Giannis … 2026-12-… FALSE   http://… 46       
+#> 5 50680914 HeadlineNe… Klay Th… Klay Thomp… 2026-12-… FALSE   https:/… 46       
 # }
 ```

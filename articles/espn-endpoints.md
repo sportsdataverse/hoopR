@@ -173,12 +173,12 @@ head(mbb_news[, c("headline", "published")])
 #> # A tibble: 6 × 2
 #>   headline                                                             published
 #>   <chr>                                                                <chr>    
-#> 1 SW Adventist Knights vs. Texas A&M-CC Islanders: Game Highlights     2026-11-…
-#> 2 Breaking down the 2026-27 AP Top 25 men's basketball poll for Week 4 2026-11-…
-#> 3 Louisville vaults to No. 7 in AP men's basketball poll; Houston hol… 2026-11-…
-#> 4 LSU hires legal counsel to defend SEC membership                     2026-11-…
-#> 5 14 can't-miss December men's games that could impact the March Madn… 2026-11-…
-#> 6 Could LSU really get kicked out of the SEC? Everything you need to … 2026-11-…
+#> 1 UC Santa Barbara Gauchos vs. CSU Bakersfield Roadrunners: Game High… 2026-12-…
+#> 2 Gibson's 21 lead Utah Tech over Weber State 82-77                    2026-12-…
+#> 3 Idaho State secures 86-70 win against Southern Utah                  2026-12-…
+#> 4 Weber State Wildcats vs. Utah Tech Trailblazers: Game Highlights     2026-12-…
+#> 5 Clark's 16 help Montana knock off Northern Arizona 80-62             2026-12-…
+#> 6 UT Rio Grande Valley Vaqueros vs. Nicholls Colonels: Game Highlights 2026-12-…
 
 # 2025 MBB season calendar
 mbb_cal <- espn_mbb_calendar(season = 2025)
@@ -285,69 +285,112 @@ library(dplyr)
 
 duke_roster <- espn_mbb_team_roster(team_id = 150, season = 2025)
 
-athlete_id   <- uconn_roster$athlete_id[1]
-#> Error:
-#> ! object 'uconn_roster' not found
-athlete_name <- uconn_roster$athlete_display_name[1]
-#> Error:
-#> ! object 'uconn_roster' not found
+athlete_id   <- duke_roster$athlete_id[1]
+athlete_name <- duke_roster$full_name[1]
 message("Selected: ", athlete_name, " (", athlete_id, ")")
-#> Error:
-#> ! object 'athlete_name' not found
 
 # Bio and profile
 bio <- espn_mbb_player_info(athlete_id = athlete_id)
-#> Error:
-#> ! object 'athlete_id' not found
 glimpse(bio)
-#> Error:
-#> ! object 'bio' not found
+#> List of 6
+#>  $ Bio     : hoopR_dt [1 × 18] (S3: hoopR_data/tbl_df/tbl/data.frame)
+#>   ..$ id            : chr "4431753"
+#>   ..$ uid           : chr "s:40~l:41~a:4431753"
+#>   ..$ guid          : chr "1fcd0874-0f3c-350f-932e-124451e2d214"
+#>   ..$ first_name    : chr "Mason"
+#>   ..$ last_name     : chr "Gillis"
+#>   ..$ full_name     : chr "Mason Gillis"
+#>   ..$ display_name  : chr "Mason Gillis"
+#>   ..$ short_name    : chr "M. Gillis"
+#>   ..$ weight        : num 225
+#>   ..$ display_weight: chr "225 lbs"
+#>   ..$ height        : num 78
+#>   ..$ display_height: chr "6' 6\""
+#>   ..$ jersey        : chr "18"
+#>   ..$ active        : logi FALSE
+#>   ..$ headshot_href : chr "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4431753.png"
+#>   ..$ birth_city    : chr "New Castle"
+#>   ..$ birth_state   : chr "IN"
+#>   ..$ birth_country : chr "USA"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-04 05:20:31"
+#>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
+#>  $ Team    : hoopR_dt [1 × 1] (S3: hoopR_data/tbl_df/tbl/data.frame)
+#>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&region=us"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-04 05:20:31"
+#>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
+#>  $ Position: hoopR_dt [1 × 5] (S3: hoopR_data/tbl_df/tbl/data.frame)
+#>   ..$ id          : chr "2"
+#>   ..$ name        : chr "Forward"
+#>   ..$ display_name: chr "Forward"
+#>   ..$ abbreviation: chr "F"
+#>   ..$ leaf        : logi FALSE
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-04 05:20:31"
+#>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
+#>  $ Status  : hoopR_dt [1 × 4] (S3: hoopR_data/tbl_df/tbl/data.frame)
+#>   ..$ id          : chr "2"
+#>   ..$ name        : chr "Inactive"
+#>   ..$ type        : chr "inactive"
+#>   ..$ abbreviation: chr "Inactive"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-04 05:20:31"
+#>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
+#>  $ College : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
+#>  Named list()
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-04 05:20:31"
+#>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
+#>  $ Draft   : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
+#>  Named list()
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-04 05:20:31"
+#>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)
 overview <- espn_mbb_player_overview(
   athlete_id = athlete_id, season = 2025
 )
-#> Error:
-#> ! object 'athlete_id' not found
 names(overview)
-#> Error:
-#> ! object 'overview' not found
+#> [1] "Statistics"     "NextGame"       "Last5Games"     "Headlines"     
+#> [5] "FantasyOutlook"
 
 # Game-by-game log
 gamelog <- espn_mbb_player_gamelog(
   athlete_id = athlete_id, season = 2025
 )
-#> Error:
-#> ! object 'athlete_id' not found
-head(gamelog[, c("game_date", "opponent", "points", "rebounds", "assists")])
-#> Error:
-#> ! object 'gamelog' not found
+head(gamelog[, c("game_date", "opponent_display_name", "score", "game_result")])
+#> # A tibble: 6 × 4
+#>   game_date                     opponent_display_name         score  game_result
+#>   <chr>                         <chr>                         <chr>  <chr>      
+#> 1 2025-04-06T01:28:00.000+00:00 Houston Cougars               70-67  L          
+#> 2 2025-03-30T00:59:00.000+00:00 Alabama Crimson Tide          85-65  W          
+#> 3 2025-03-28T02:03:00.000+00:00 Arizona Wildcats              100-93 W          
+#> 4 2025-03-23T19:04:00.000+00:00 Baylor Bears                  89-66  W          
+#> 5 2025-03-21T19:09:00.000+00:00 Mount St. Mary's Mountaineers 93-49  W          
+#> 6 2025-03-16T00:30:00.000+00:00 Louisville Cardinals          73-62  W
 
 # Situational splits (home/away, by month, vs ranked, ...)
 splits <- espn_mbb_player_splits(
   athlete_id = athlete_id, season = 2025
 )
-#> Error:
-#> ! object 'athlete_id' not found
 head(splits)
-#> Error:
-#> ! object 'splits' not found
+#> # A tibble: 1 × 3
+#>   name  display_name splits      
+#>   <chr> <chr>        <list>      
+#> 1 split split        <df [2 × 3]>
 ```
 
 Everything above works the same on the NBA side – swap `espn_mbb_*` for
-`espn_nba_*` and use a NBA `athlete_id` (A’ja Wilson is `"1966"`).
+`espn_nba_*` and use an NBA `athlete_id` (LeBron James is `"1966"`).
 
 A few things to know about the athlete endpoints:
 
-- `espn_*_athlete_eventlog()` returns `$ref` URL columns rather than
-  parsed game stats. Reach for `espn_*_athlete_gamelog()` if you want
-  per-game numbers in tibble form.
-- `espn_*_athlete_awards()` is sparse. Many athletes have no
+- `espn_*_player_eventlog()` returns `$ref` URL columns rather than
+  parsed game stats. `espn_*_player_gamelog()` gives one row per game
+  (date, opponent, score, result) but not the player’s stats; for those,
+  call `espn_*_game_player_box()` for each game.
+- `espn_*_player_awards()` is sparse. Many athletes have no
   ESPN-recorded awards, so an empty tibble is normal.
-- The web-common-v3 endpoints (`_athlete_overview`, `_athlete_stats`,
-  `_athlete_gamelog`, `_athlete_splits`) are less stable than the rest
-  of the surface. Some seasons before roughly 2018 return HTTP 404, and
-  not every athlete is in the index.
+- The web-common-v3 endpoints (`_player_overview`, `_player_stats_v3`,
+  `_player_gamelog`, `_player_splits`) are less stable than the rest of
+  the surface. Some seasons before roughly 2018 return HTTP 404, and not
+  every athlete is in the index.
 
 #### Charting win probability
 
@@ -494,7 +537,7 @@ nba_athletes <- espn_nba_athletes_index(
   season = 2025, active = TRUE, limit = 5000
 )
 nrow(nba_athletes)
-#> [1] 767
+#> [1] 768
 head(nba_athletes[, c("display_name", "position_name", "team_name")])
 #> Error in `nba_athletes[, c("display_name", "position_name", "team_name")]`:
 #> ! Can't subset columns that don't exist.
@@ -894,7 +937,7 @@ espn_mbb_coach_record(coach_id = 32116, record_type = 2)
 
 ``` r
 
-# All four take an event_id from espn_*_schedule() or any boxscore.
+# All four take an event_id: espn_*_scoreboard(season = "YYYYMMDD")$game_id or any boxscore.
 EID <- "401283399"
 
 # Live game situation -- timeouts, fouls, bonus state, last play $ref.
@@ -946,7 +989,8 @@ espn_nba_game_propbets(event_id = EID, provider_id = 58)
 Five resource families under
 `events/{eid}/competitions/{cid}/competitors/{team_id}/`, each shimmed
 for NBA + MBB. Pair `team_id` with `event_id` from
-`espn_nba_schedule()$id` (or the team_id from any boxscore-style call).
+`espn_nba_scoreboard(season = "20210511")$game_id` (or the team_id from
+any boxscore-style call).
 
 ``` r
 
@@ -1053,7 +1097,7 @@ long format plus single-play deep dives.
 EID <- "401283399"; TID <- 29; AID <- 6440  # event, team, athlete
 
 # Per-game box score for one athlete -- one row per (category x stat).
-# Same shape as event_competitor_statistics() but scoped to an athlete.
+# Same shape as espn_nba_game_team_statistics() but scoped to an athlete.
 espn_nba_game_player_box(event_id = EID, team_id = TID,
                            athlete_id = AID)
 #> # A tibble: 0 × 0
@@ -1209,9 +1253,10 @@ And a handful of endpoints we do wrap that have known data quirks:
   – always empty; ESPN doesn’t carry NCAA lines.
 - **[`espn_nba_freeagents()`](https://hoopR.sportsdataverse.org/reference/espn_nba_freeagents.md)**
   – empty outside the FA window.
-- **`espn_*_athlete_awards()`** – sparse for most athletes.
-- **`espn_*_athlete_eventlog()`** – returns `$ref` URLs, not parsed
-  stats. Use `_athlete_gamelog()` instead.
+- **`espn_*_player_awards()`** – sparse for most athletes.
+- **`espn_*_player_eventlog()`** – returns `$ref` URLs, not parsed
+  stats. Use `_player_gamelog()` for the games and `_game_player_box()`
+  for the stats.
 - **`espn_*_season_info()`** – mostly `$ref` URLs.
 - **web-common-v3 endpoints** – some legacy seasons return HTTP 404.
 
