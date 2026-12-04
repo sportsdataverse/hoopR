@@ -58,9 +58,9 @@
 #' Internal: ESPN basketball athlete career statistics (long format)
 #'
 #' Returns one row per (stat_type x category x stat) for an athlete's
-#' career stats. By default fetches both regular-season (type 0) and
-#' postseason (type 1) and binds them, exposed via a `stat_type_id`
-#' column. Pass a single integer (0 / 1 / 2) to fetch one type only.
+#' career stats. By default fetches the regular-season type (0) only.
+#' Pass several integers (0 / 1 / 2) to fetch those types and bind them,
+#' exposed via a `stat_type_id` column.
 #'
 #' Stat type codes: 0 = regular season (default endpoint), 1 = postseason,
 #' 2 = career aggregate.

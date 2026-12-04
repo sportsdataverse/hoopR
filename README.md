@@ -132,7 +132,7 @@ nba_pbp <- hoopR::load_nba_pbp(seasons = 2026)
 
 ### **Men's college basketball play-by-play for a season**
 
-`load_mbb_pbp()` covers 2006-2027.
+`load_mbb_pbp()` covers 2003 and 2006-2027 (2004 and 2005 were never published).
 
 ``` r
 mbb_pbp <- hoopR::load_mbb_pbp(seasons = 2026)

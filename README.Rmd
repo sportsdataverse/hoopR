@@ -87,7 +87,7 @@ glue::glue("{nrow(nba_pbp)} rows of NBA play-by-play data from {length(unique(nb
 
 ### **Men's college basketball play-by-play for a season**
 
-`load_mbb_pbp()` covers 2006-`r hoopR::most_recent_mbb_season()`.
+`load_mbb_pbp()` covers 2003 and 2006-`r hoopR::most_recent_mbb_season()` (2004 and 2005 were never published).
 ```{r mbb_load_pbp_readme}
 mbb_pbp <- hoopR::load_mbb_pbp(seasons = 2026)
 ```

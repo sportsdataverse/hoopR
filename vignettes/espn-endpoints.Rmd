@@ -261,8 +261,8 @@ library(dplyr)
 
 duke_roster <- espn_mbb_team_roster(team_id = 150, season = 2025)
 
-athlete_id   <- uconn_roster$athlete_id[1]
-athlete_name <- uconn_roster$athlete_display_name[1]
+athlete_id   <- duke_roster$athlete_id[1]
+athlete_name <- duke_roster$full_name[1]
 message("Selected: ", athlete_name, " (", athlete_id, ")")
 
 # Bio and profile
@@ -279,7 +279,7 @@ names(overview)
 gamelog <- espn_mbb_player_gamelog(
   athlete_id = athlete_id, season = 2025
 )
-head(gamelog[, c("game_date", "opponent", "points", "rebounds", "assists")])
+head(gamelog[, c("game_date", "opponent_display_name", "score", "game_result")])
 
 # Situational splits (home/away, by month, vs ranked, ...)
 splits <- espn_mbb_player_splits(
@@ -289,18 +289,19 @@ head(splits)
 ```
 
 Everything above works the same on the NBA side -- swap `espn_mbb_*`
-for `espn_nba_*` and use a NBA `athlete_id` (A'ja Wilson is
+for `espn_nba_*` and use an NBA `athlete_id` (LeBron James is
 `"1966"`).
 
 A few things to know about the athlete endpoints:
 
-- `espn_*_athlete_eventlog()` returns `$ref` URL columns rather than
-  parsed game stats. Reach for `espn_*_athlete_gamelog()` if you want
-  per-game numbers in tibble form.
-- `espn_*_athlete_awards()` is sparse. Many athletes have no
+- `espn_*_player_eventlog()` returns `$ref` URL columns rather than
+  parsed game stats. `espn_*_player_gamelog()` gives one row per game
+  (date, opponent, score, result) but not the player's stats; for those,
+  call `espn_*_game_player_box()` for each game.
+- `espn_*_player_awards()` is sparse. Many athletes have no
   ESPN-recorded awards, so an empty tibble is normal.
-- The web-common-v3 endpoints (`_athlete_overview`, `_athlete_stats`,
-  `_athlete_gamelog`, `_athlete_splits`) are less stable than the rest
+- The web-common-v3 endpoints (`_player_overview`, `_player_stats_v3`,
+  `_player_gamelog`, `_player_splits`) are less stable than the rest
   of the surface. Some seasons before roughly 2018 return HTTP 404, and
   not every athlete is in the index.
 
@@ -580,7 +581,7 @@ espn_mbb_coach_record(coach_id = 32116, record_type = 2)
 ### Event meta: live situation, predictor, power index, prop bets
 
 ```{r}
-# All four take an event_id from espn_*_schedule() or any boxscore.
+# All four take an event_id: espn_*_scoreboard(season = "YYYYMMDD")$game_id or any boxscore.
 EID <- "401283399"
 
 # Live game situation -- timeouts, fouls, bonus state, last play $ref.
@@ -600,7 +601,7 @@ espn_nba_game_propbets(event_id = EID, provider_id = 58)
 
 Five resource families under `events/{eid}/competitions/{cid}/competitors/{team_id}/`,
 each shimmed for NBA + MBB. Pair `team_id` with `event_id` from
-`espn_nba_schedule()$id` (or the team_id from any boxscore-style call).
+`espn_nba_scoreboard(season = "20210511")$game_id` (or the team_id from any boxscore-style call).
 
 ```{r}
 EID <- "401283399"; TID <- 29  # team_id of one competitor
@@ -633,7 +634,7 @@ in long format plus single-play deep dives.
 EID <- "401283399"; TID <- 29; AID <- 6440  # event, team, athlete
 
 # Per-game box score for one athlete -- one row per (category x stat).
-# Same shape as event_competitor_statistics() but scoped to an athlete.
+# Same shape as espn_nba_game_team_statistics() but scoped to an athlete.
 espn_nba_game_player_box(event_id = EID, team_id = TID,
                            athlete_id = AID)
 
@@ -705,9 +706,10 @@ And a handful of endpoints we do wrap that have known data quirks:
 - **`espn_mbb_game_odds()`** -- always empty; ESPN doesn't carry NCAA
   lines.
 - **`espn_nba_freeagents()`** -- empty outside the FA window.
-- **`espn_*_athlete_awards()`** -- sparse for most athletes.
-- **`espn_*_athlete_eventlog()`** -- returns `$ref` URLs, not parsed
-  stats. Use `_athlete_gamelog()` instead.
+- **`espn_*_player_awards()`** -- sparse for most athletes.
+- **`espn_*_player_eventlog()`** -- returns `$ref` URLs, not parsed
+  stats. Use `_player_gamelog()` for the games and `_game_player_box()`
+  for the stats.
 - **`espn_*_season_info()`** -- mostly `$ref` URLs.
 - **web-common-v3 endpoints** -- some legacy seasons return HTTP 404.
 
