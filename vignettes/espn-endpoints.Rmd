@@ -295,11 +295,12 @@ for `espn_nba_*` and use an NBA `athlete_id` (LeBron James is
 A few things to know about the athlete endpoints:
 
 - `espn_*_player_eventlog()` returns `$ref` URL columns rather than
-  parsed game stats. Reach for `espn_*_player_gamelog()` if you want
-  per-game numbers in tibble form.
+  parsed game stats. `espn_*_player_gamelog()` gives one row per game
+  (date, opponent, score, result) but not the player's stats; for those,
+  call `espn_*_game_player_box()` for each game.
 - `espn_*_player_awards()` is sparse. Many athletes have no
   ESPN-recorded awards, so an empty tibble is normal.
-- The web-common-v3 endpoints (`_player_overview`, `_player_stats`,
+- The web-common-v3 endpoints (`_player_overview`, `_player_stats_v3`,
   `_player_gamelog`, `_player_splits`) are less stable than the rest
   of the surface. Some seasons before roughly 2018 return HTTP 404, and
   not every athlete is in the index.
@@ -707,7 +708,8 @@ And a handful of endpoints we do wrap that have known data quirks:
 - **`espn_nba_freeagents()`** -- empty outside the FA window.
 - **`espn_*_player_awards()`** -- sparse for most athletes.
 - **`espn_*_player_eventlog()`** -- returns `$ref` URLs, not parsed
-  stats. Use `_player_gamelog()` instead.
+  stats. Use `_player_gamelog()` for the games and `_game_player_box()`
+  for the stats.
 - **`espn_*_season_info()`** -- mostly `$ref` URLs.
 - **web-common-v3 endpoints** -- some legacy seasons return HTTP 404.
 
