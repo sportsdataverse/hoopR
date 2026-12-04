@@ -600,7 +600,7 @@ espn_nba_game_propbets(event_id = EID, provider_id = 58)
 
 Five resource families under `events/{eid}/competitions/{cid}/competitors/{team_id}/`,
 each shimmed for NBA + MBB. Pair `team_id` with `event_id` from
-`espn_nba_schedule()$id` (or the team_id from any boxscore-style call).
+`espn_nba_scoreboard()$game_id` (or the team_id from any boxscore-style call).
 
 ```{r}
 EID <- "401283399"; TID <- 29  # team_id of one competitor
