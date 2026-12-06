@@ -4,9 +4,27 @@
 )
 .nba_pc_added <- c(
   "home_team_id", "away_team_id", "is_home_offense", "start_score_off", "start_score_def", "duration_seconds",
-  "is_assisted"
+  "is_assisted", "first_shot_type"
 )
 .nba_pc_lineup <- c(paste0("off_player_", 1:5, "_id"), paste0("def_player_", 1:5, "_id"))
+
+## a field-goal attempt's `sub_type` in the classes the current (2025+) NCAA release gives `first_shot_type`: every
+## alley-oop and tip dunk a Dunk, a tip-in (a "Tip Shot" to 2016) a Layup; NA on other rows, a Heave among them
+.nba_shot_class <- function(action_type, sub_type, shot_value) {
+  attempt <- trimws(as.character(action_type), whitespace = "[\\h\\v]") %in% c("Made Shot", "Missed Shot")
+  kind <- tolower(as.character(sub_type))
+  has <- function(pattern) grepl(pattern, kind) & !is.na(kind)
+  value <- suppressWarnings(as.numeric(as.character(shot_value)))
+  data.table::fcase(
+    !attempt, NA_character_,
+    has("dunk|alley oop"), "Dunk",
+    has("hook"), "Hook",
+    has("layup|finger roll|tip"), "Layup",
+    value %in% 3, "Three Point Jumper",
+    value %in% 2, "Two Point Jumper",
+    default = NA_character_
+  )
+}
 
 ## per possession start: each side's score before its first row and whether the offense had an assisted basket;
 ## per game, its teams; per (game, period), its opening clock
@@ -45,8 +63,13 @@
   cover$ord <- ord[at]
   cover$h <- before("home_score")[at]
   cover$a <- before("away_score")[at]
+  own <- (.nba_id(rows$team_id)[at] == cover$offense) %in% TRUE
   cover$assisted <- assisted[at] & (.nba_id(rows$team_id)[at] == cover$offense)
-  ctx <- cover[order(ord), list(h0 = h[1], a0 = a[1], is_assisted = any(assisted, na.rm = TRUE)),
+  # the offense's first field-goal attempt (an NBA range can run one row onto the defense's next shot)
+  cover$shot <- data.table::fifelse(own, .nba_shot_class(rows$action_type, rows$sub_type, rows$shot_value)[at],
+                                    NA_character_)
+  ctx <- cover[order(ord), list(h0 = h[1], a0 = a[1], is_assisted = any(assisted, na.rm = TRUE),
+                                first_shot_type = shot[!is.na(shot)][1]),
                by = c("game_id", "poss")]
   teams <- data.table::data.table(game_id = game, home = rows$home_team_id, away = rows$away_team_id)[
     , list(home = home[!is.na(home)][1], away = away[!is.na(away)][1]), by = "game_id"]
@@ -73,6 +96,10 @@
 #'   start for its first) to its end, as the NCAA's `last_event_time`. `start_seconds_remaining` is the first row's
 #'   clock, which can come later.
 #' * `is_assisted`: a basket by the offense with an assister.
+#' * `first_shot_type`: the offense's first field-goal attempt, in the classes the current NCAA release gives its
+#'   own `first_shot_type` (`Three Point Jumper`, `Two Point Jumper`, `Layup`, `Dunk`, `Hook`; an alley-oop is a
+#'   `Dunk`, a tip-in a `Layup`; a `Heave`, as in the release's `fg3a`, and a jumper without a `shot_value` are not
+#'   counted, so the next attempt is the first); `NA` when the offense has no counted attempt.
 #' * When the possessions carry the release's `off_player_n` / `def_player_n` slots, the same ids as
 #'   `off_player_n_id` / `def_player_n_id`.
 #'
@@ -86,8 +113,8 @@
 #'   order range joins the two, as in [nba_pbp_possession_flags()].
 #' @eval .returns_rd("nba_possessions_canonical", class = "data frame")
 #' @return The input's own columns come first, in its row order; the table lists the columns appended after them (a
-#'   column of the same name is replaced). A possession whose range holds no play-by-play row has `NA` scores and
-#'   `is_assisted`; one whose side neither team id decides has `NA` `is_home_offense` and scores.
+#'   column of the same name is replaced). A possession whose range holds no play-by-play row has `NA` scores,
+#'   `is_assisted` and `first_shot_type`; one whose side neither team id decides has `NA` `is_home_offense` and scores.
 #' @export
 #' @family canonical play-by-play functions
 #' @examplesIf interactive()
@@ -146,7 +173,8 @@ nba_possessions_canonical <- function(possessions, pbp) {
     duration_seconds = data.table::fifelse(
       is.na(poss), NA_real_, data.table::fifelse(is.na(prev_end), opening, prev_end) - end_clock
     ),
-    is_assisted = context$ctx$is_assisted[at]
+    is_assisted = context$ctx$is_assisted[at],
+    first_shot_type = context$ctx$first_shot_type[at]
   )
   if (lineups) {
     for (slot in c(.nba_canonical_off, .nba_canonical_def)) added[[paste0(slot, "_id")]] <- .nba_id(possessions[[slot]])
