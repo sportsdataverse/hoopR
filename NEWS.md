@@ -353,7 +353,9 @@ the sections below.
   team ids, `is_home_offense`, the players by role, the order range and clock, each side's score before the
   possession, the offense's box (`fg2a`..`tov`, `points`) and logical flags. A team rebound the shooting team takes
   after its own miss (`Deadball Rebound`) counts as an offensive rebound; the defense's after the offense's missed field
-  goal, and a defensive rebound filed under the rebounder's next possession, count in `dreb` (sportsdataverse-py #1578).
+  goal, and a defensive rebound filed under the rebounder's next possession, count in `dreb` (sportsdataverse-py #1578);
+  an offensive rebound filed under the other team's next possession counts in `oreb` of the rebounder's possession
+  before it, or after it when the next one holds only the rebound (sportsdataverse-py #1580).
 * `nba_possessions_canonical()` adds the rest to the NBA and WNBA possessions: `home_team_id` / `away_team_id`,
   `is_home_offense`, `start_score_off` / `start_score_def`, `duration_seconds` from the change of possession,
   `is_assisted`, `first_shot_type` (the offense's first field-goal attempt, in the NCAA release's classes) and

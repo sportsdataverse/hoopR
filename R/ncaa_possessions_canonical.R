@@ -32,14 +32,15 @@
   dt[, v := data.table::nafill(as.numeric(v), type = "locf"), by = "g"]$v
 }
 
-## the defensive rebounds the next possession's rows hold that end this possession (0 otherwise): the next possession
-## must be the other team's, in the same period and numbered next, and this one must have a miss to end and no
-## defensive rebound of its own. `box` is sorted by (contest_id, poss_num)
-.ncaa_filed_next_credit <- function(box) {
+## the rebounds of column `col` the next possession's rows hold that end or extend this possession (0 otherwise): the
+## next possession must be the other team's, in the same period and numbered next, and this one must have a miss to
+## end and no defensive rebound of its own. `box` is sorted by (contest_id, poss_num)
+.ncaa_filed_next_credit <- function(box, col = "dreb_next") {
   following <- function(x) rev(.ncaa_lag_by(rev(x), rev(box$contest_id)))
-  ok <- (following(box$poss_team_first) != box$poss_team_first) %in% TRUE & (following(box$period) == box$period) %in% TRUE &
+  ok <- (following(box$poss_team_first) != box$poss_team_first) %in% TRUE &
+    (following(box$period) == box$period) %in% TRUE &
     (following(box$poss_num) - box$poss_num == 1) %in% TRUE & box$missed %in% TRUE & box$dreb %in% 0L
-  data.table::fifelse(ok, data.table::fcoalesce(following(box$dreb_next), 0L), 0L)
+  data.table::fifelse(ok, data.table::fcoalesce(following(box[[col]]), 0L), 0L)
 }
 
 ## per (contest_id, poss_num): the order range, the clock, the score before it and the offense's box
@@ -76,6 +77,18 @@
   deadball_oreb <- deadball & (last_missed_by == event_team) %in% TRUE
   # the other team's after that miss is a defensive rebound, as the NBA builder credits team rebounds to both sides
   deadball_dreb <- deadball & (last_missed_by != event_team) %in% TRUE & (last_missed_by != "") %in% TRUE
+  # a missed field goal or free throw (a free throw with no result is no miss, as polars' null comparison); a live
+  # one is one a rebound can take: not a free throw with another to come (a dead ball). With no free-throw numbers
+  # (the releases before 2016) every miss is live
+  miss <- (rows$is_missed_shot | (rows$is_free_throw & !made & !is.na(rows$event_result))) %in% TRUE
+  live_miss <- miss
+  if (all(c("ft_number", "ft_attempts") %in% names(rows))) {
+    live_miss <- miss & !(rows$is_free_throw & rows$ft_number < rows$ft_attempts) %in% TRUE
+  }
+  # the team of the last live miss before the row (an offensive rebound rebounds its own); a miss with no team
+  # breaks the chain
+  miss_team <- ifelse(live_miss, ifelse(is.na(event_team), "", event_team), NA_character_)
+  last_miss_team <- .ncaa_locf_by(.ncaa_lag_by(miss_team, contest), contest)
   dt <- data.table::data.table(
     contest_id = contest,
     poss_num = rows$possession_number,
@@ -94,9 +107,12 @@
     dreb = (et %in% "Defensive Rebound" | deadball_dreb) & defense,
     # a defensive rebound filed under the rebounder's own (new) possession ended the one before it
     dreb_next = et %in% "Defensive Rebound" & offense,
+    # an offensive rebound filed under the other team's possession, after the rebounder's own live miss, extended
+    # the one before it
+    oreb_next = et %in% "Offensive Rebound" & defense & (last_miss_team == event_team) %in% TRUE,
     # a missed field goal or free throw by the offense: a rebound has a miss to end
-    # (a free throw with no result is no miss, as polars' null comparison)
-    missed = (rows$is_missed_shot | (rows$is_free_throw & !made & !is.na(rows$event_result))) & offense,
+    missed = miss & offense,
+    live_missed = live_miss & offense,
     poss_team_first = poss_team,
     tov = rows$is_turnover & offense
   )
@@ -109,12 +125,36 @@
     start_score_off = as.integer(off_before[1]),
     start_score_def = as.integer(def_before[1]),
     fg2m = sum(fg2m), fg2a = sum(fg2a), fg3m = sum(fg3m), fg3a = sum(fg3a),
-    ftm = sum(ftm), fta = sum(fta), oreb = sum(oreb), dreb = sum(dreb), dreb_next = sum(dreb_next), tov = sum(tov),
-    poss_team_first = poss_team_first[1], missed = any(missed)
+    ftm = sum(ftm), fta = sum(fta), oreb = sum(oreb), dreb = sum(dreb), dreb_next = sum(dreb_next),
+    oreb_next = sum(oreb_next), tov = sum(tov),
+    poss_team_first = poss_team_first[1], missed = any(missed), nmiss = sum(live_missed)
   ), by = c("contest_id", "poss_num")]
   box <- box[order(box$contest_id, box$poss_num)]
-  box$dreb <- box$dreb + .ncaa_filed_next_credit(box)
+  # both credits read the box before either is added (a possession can have both, each filed late)
+  dreb_credit <- .ncaa_filed_next_credit(box)
+  # an offensive rebound needs a live miss of this possession left to rebound: at most its unrebounded live misses
+  oreb_credit <- pmin(.ncaa_filed_next_credit(box, "oreb_next"), pmax(box$nmiss - box$oreb, 0L))
+  # when the next possession holds nothing of its offense's own (the rebound row alone, the release splitting the
+  # rebounder's possession in three), the offensive rebound goes on to the rebounder's possession after it, where its
+  # second chance is played
+  ahead <- function(x, k) {
+    for (i in seq_len(k)) x <- rev(.ncaa_lag_by(rev(x), rev(box$contest_id)))
+    x
+  }
+  behind <- function(x, k) {
+    for (i in seq_len(k)) x <- .ncaa_lag_by(x, box$contest_id)
+    x
+  }
+  acts <- box$fg2a + box$fg3a + box$fta + box$tov
+  onward <- oreb_credit > 0 & (ahead(acts, 1) == 0) %in% TRUE &
+    (ahead(box$poss_team_first, 2) == box$poss_team_first) %in% TRUE & (ahead(box$period, 2) == box$period) %in% TRUE &
+    (ahead(box$poss_num, 2) - box$poss_num == 2) %in% TRUE
+  moved <- data.table::fifelse(onward, oreb_credit, 0L)
+  box$dreb <- box$dreb + dreb_credit
+  box$oreb <- box$oreb + oreb_credit - moved + data.table::fcoalesce(behind(moved, 2), 0L)
   box$dreb_next <- NULL
+  box$oreb_next <- NULL
+  box$nmiss <- NULL
   box$poss_team_first <- NULL
   box$missed <- NULL
   # the possession's place in its period, from the whole contest's play-by-play (not the possessions given)
@@ -139,7 +179,11 @@
 #'   `Deadball Rebound`; it counts, except at the period's buzzer or after a free throw. The defense's after the
 #'   offense's missed field goal counts in `dreb`, and so does a defensive rebound filed under the rebounder's next
 #'   possession, in the possession before (when that is the other team's, just before in the same period, with a miss
-#'   and no defensive rebound of its own).
+#'   and no defensive rebound of its own). An offensive rebound filed under the other team's next possession counts in
+#'   `oreb` of the possession before, under the same conditions, when the last live miss (not a free throw with
+#'   another to come) was the rebounder's and that possession has a live miss left to rebound; when the next
+#'   possession holds only the rebound, it counts in the rebounder's possession after that one, where the second
+#'   chance is played.
 #' * `duration_seconds` and `seconds_to_first_shot` count from the change of possession; `start_seconds_remaining`
 #'   is the first play-by-play row's clock, which can be later.
 #'
