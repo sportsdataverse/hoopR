@@ -77,6 +77,7 @@ test_that("nba_possessions_canonical() skips a possession without an order range
   moved <- nba_possessions_canonical(nulled, pbp)
   expect_identical(sum(hit), 2L)
   expect_true(all(is.na(moved$duration_seconds[hit])) && all(is.na(moved$is_assisted[hit])))
+  expect_true(all(is.na(moved$first_shot_type[hit])))
   keep <- setdiff(names(got), c("start_order_index", "end_order_index"))
   expect_equal(moved[!hit, keep], got[!hit, keep], ignore_attr = TRUE)
 })
@@ -124,4 +125,21 @@ test_that(".nba_shot_class() gives the current NCAA format's classes", {
   )
   expect_identical(.nba_shot_class("Heave", "", 3), NA_character_) # a heave is not counted
   expect_identical(.nba_shot_class(NA, "Dunk Shot", 2), NA_character_)
+})
+
+test_that("nba_possessions_canonical() takes only the offense's attempt as the first shot", {
+  skip_if_not_installed("arrow")
+  poss <- .read_pbp_canonical("nba_possessions")
+  pbp <- .read_pbp_canonical("nba_pbp")
+  got <- nba_possessions_canonical(poss, pbp)
+  i <- which(!is.na(got$first_shot_type) & got$game_id != "0020000376")[1]
+  inside <- pbp$game_id == poss$game_id[i] & pbp$order_index >= poss$start_order_index[i] &
+    pbp$order_index <= poss$end_order_index[i] & trimws(pbp$action_type) %in% c("Made Shot", "Missed Shot")
+  # every attempt of the possession credited to the defense: no first shot of its own
+  pbp$team_id[inside] <- poss$defense_team_id[i]
+  moved <- nba_possessions_canonical(poss, pbp)
+  expect_true(is.na(moved$first_shot_type[i]))
+  # NA exactly where the release's own seconds_to_first_shot is, outside the padded 2001 game's older build
+  keep <- got$game_id != "0020000376"
+  expect_identical(is.na(got$first_shot_type[keep]), is.na(got$seconds_to_first_shot[keep]))
 })

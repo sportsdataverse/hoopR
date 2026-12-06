@@ -98,7 +98,8 @@
 #' * `is_assisted`: a basket by the offense with an assister.
 #' * `first_shot_type`: the offense's first field-goal attempt, in the classes the current NCAA release gives its
 #'   own `first_shot_type` (`Three Point Jumper`, `Two Point Jumper`, `Layup`, `Dunk`, `Hook`; an alley-oop is a
-#'   `Dunk`, a tip-in a `Layup`; a `Heave` is not counted, as in the release's `fg3a`).
+#'   `Dunk`, a tip-in a `Layup`; a `Heave` is not counted, as in the release's `fg3a`); `NA` when the offense attempts
+#'   none.
 #' * When the possessions carry the release's `off_player_n` / `def_player_n` slots, the same ids as
 #'   `off_player_n_id` / `def_player_n_id`.
 #'
@@ -112,8 +113,8 @@
 #'   order range joins the two, as in [nba_pbp_possession_flags()].
 #' @eval .returns_rd("nba_possessions_canonical", class = "data frame")
 #' @return The input's own columns come first, in its row order; the table lists the columns appended after them (a
-#'   column of the same name is replaced). A possession whose range holds no play-by-play row has `NA` scores and
-#'   `is_assisted`; one whose side neither team id decides has `NA` `is_home_offense` and scores.
+#'   column of the same name is replaced). A possession whose range holds no play-by-play row has `NA` scores,
+#'   `is_assisted` and `first_shot_type`; one whose side neither team id decides has `NA` `is_home_offense` and scores.
 #' @export
 #' @family canonical play-by-play functions
 #' @examplesIf interactive()

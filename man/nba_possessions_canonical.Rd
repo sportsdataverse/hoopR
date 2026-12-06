@@ -42,8 +42,8 @@ A data frame.
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_possessions_canonical")} for the column table.}
 
 The input's own columns come first, in its row order; the table lists the columns appended after them (a
-column of the same name is replaced). A possession whose range holds no play-by-play row has \code{NA} scores and
-\code{is_assisted}; one whose side neither team id decides has \code{NA} \code{is_home_offense} and scores.
+column of the same name is replaced). A possession whose range holds no play-by-play row has \code{NA} scores,
+\code{is_assisted} and \code{first_shot_type}; one whose side neither team id decides has \code{NA} \code{is_home_offense} and scores.
 }
 \description{
 The NBA and WNBA possessions releases (\code{\link[=load_nba_stats_possessions]{load_nba_stats_possessions()}}) already carry most of the canonical
@@ -61,7 +61,8 @@ clock, which can come later.
 \item \code{is_assisted}: a basket by the offense with an assister.
 \item \code{first_shot_type}: the offense's first field-goal attempt, in the classes the current NCAA release gives its
 own \code{first_shot_type} (\verb{Three Point Jumper}, \verb{Two Point Jumper}, \code{Layup}, \code{Dunk}, \code{Hook}; an alley-oop is a
-\code{Dunk}, a tip-in a \code{Layup}; a \code{Heave} is not counted, as in the release's \code{fg3a}).
+\code{Dunk}, a tip-in a \code{Layup}; a \code{Heave} is not counted, as in the release's \code{fg3a}); \code{NA} when the offense attempts
+none.
 \item When the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots, the same ids as
 \code{off_player_n_id} / \code{def_player_n_id}.
 }
