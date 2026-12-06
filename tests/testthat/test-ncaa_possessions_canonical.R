@@ -112,7 +112,8 @@ test_that("ncaa_possessions_canonical() credits a filed-next offensive rebound a
                                  event_team = "UCLA", shot_value = 2L)), 0L)
   # a UCLA free throw 1 of 2 missed at 435 is a dead ball: the last live miss is still Pepperdine's
   expect_identical(oreb_108(edit(435, event_team = "UCLA", event_result = "missed")), 1L)
-  # a miss with no team in between breaks the chain rather than being skipped
+  # a miss with no team in between breaks the chain rather than being skipped, a dead-ball one too
+  expect_identical(oreb_108(edit(435, event_result = "missed", event_team = NA_character_)), 0L)
   expect_identical(oreb_108(edit(436, event_type = "Two Point Jumper", event_result = "missed",
                                  event_team = NA_character_, shot_value = 2L)), 0L)
   # UCLA's at 291 follows only a dead ball (free throw 1 of 2 at 283; 73's live misses are rebounded): refused,
@@ -179,6 +180,10 @@ test_that("ncaa_possessions_canonical() moves a filed-next offensive rebound onw
   p <- pbp
   p$event_type[at(440)] <- "Turnover"
   p$event_result[at(440)] <- NA
+  p$shot_value[at(440)] <- NA
+  expect_identical(.pbox_oreb(p[-at(441), ], 108), 1L)
+  # 109 with UCLA's jumper at 440 kept but its shot_value unknown (outside fg2a/fg3a, still a shot of its own)
+  p <- pbp
   p$shot_value[at(440)] <- NA
   expect_identical(.pbox_oreb(p[-at(441), ], 108), 1L)
 })

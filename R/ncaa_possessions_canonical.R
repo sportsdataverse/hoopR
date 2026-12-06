@@ -87,9 +87,9 @@
     ft_of <- suppressWarnings(as.integer(as.character(rows$ft_attempts)))
     live_miss <- miss & !(rows$is_free_throw & ft_n < ft_of) %in% TRUE
   }
-  # the team of the last live miss before the row (an offensive rebound rebounds its own); a miss with no team
-  # breaks the chain
-  miss_team <- ifelse(live_miss, ifelse(is.na(event_team), "", event_team), NA_character_)
+  # the team of the last live miss before the row (an offensive rebound rebounds its own); a miss with no team,
+  # live or not, breaks the chain
+  miss_team <- ifelse(miss & is.na(event_team), "", ifelse(live_miss, event_team, NA_character_))
   last_miss_team <- .ncaa_locf_by(.ncaa_lag_by(miss_team, contest), contest)
   dt <- data.table::data.table(
     contest_id = contest,
@@ -116,7 +116,9 @@
     missed = miss & offense,
     live_missed = live_miss & offense,
     poss_team_first = poss_team,
-    tov = rows$is_turnover & offense
+    tov = rows$is_turnover & offense,
+    # the offense's own plays, a field goal with no shot_value included: the onward move needs none
+    acts = (rows$is_field_goal | rows$is_free_throw | rows$is_turnover) %in% TRUE & offense
   )
   box <- dt[!is.na(dt$poss_num), list(
     period = period[1],
@@ -128,7 +130,7 @@
     start_score_def = as.integer(def_before[1]),
     fg2m = sum(fg2m), fg2a = sum(fg2a), fg3m = sum(fg3m), fg3a = sum(fg3a),
     ftm = sum(ftm), fta = sum(fta), oreb = sum(oreb), dreb = sum(dreb), dreb_next = sum(dreb_next),
-    oreb_next = sum(oreb_next), tov = sum(tov),
+    oreb_next = sum(oreb_next), tov = sum(tov), acts = sum(acts),
     poss_team_first = poss_team_first[1], missed = any(missed), nmiss = sum(live_missed)
   ), by = c("contest_id", "poss_num")]
   box <- box[order(box$contest_id, box$poss_num)]
@@ -147,7 +149,7 @@
     for (i in seq_len(k)) x <- .ncaa_lag_by(x, box$contest_id)
     x
   }
-  acts <- box$fg2a + box$fg3a + box$fta + box$tov
+  acts <- box$acts
   onward <- oreb_credit > 0 & (ahead(acts, 1) == 0) %in% TRUE &
     (ahead(box$poss_team_first, 2) == box$poss_team_first) %in% TRUE & (ahead(box$period, 2) == box$period) %in% TRUE &
     (ahead(box$poss_num, 2) - box$poss_num == 2) %in% TRUE
@@ -157,6 +159,7 @@
   box$dreb_next <- NULL
   box$oreb_next <- NULL
   box$nmiss <- NULL
+  box$acts <- NULL
   box$poss_team_first <- NULL
   box$missed <- NULL
   # the possession's place in its period, from the whole contest's play-by-play (not the possessions given)
@@ -184,8 +187,9 @@
 #'   and no defensive rebound of its own). An offensive rebound filed under the other team's next possession counts in
 #'   `oreb` of the possession before, under the same conditions, when the last live miss (not a free throw with
 #'   another to come) was the rebounder's and that possession has a live miss left to rebound; when the next
-#'   possession has no shot, free throw or turnover of its own and the one after it is the rebounder's (same period,
-#'   numbered next), it counts in that one, where the second chance is played.
+#'   possession has no shot, free throw or turnover of its own (a foul or substitution does not count) and the one
+#'   after it is the rebounder's (same period, numbered next), it counts in that one, where the second chance is
+#'   played. With no free-throw numbers (before 2016) every miss is live.
 #' * `duration_seconds` and `seconds_to_first_shot` count from the change of possession; `start_seconds_remaining`
 #'   is the first play-by-play row's clock, which can be later.
 #'
