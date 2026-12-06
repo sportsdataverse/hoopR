@@ -61,3 +61,22 @@ test_that("nba_possessions_canonical() counts only the offense's assisted basket
   expect_false(moved$is_assisted[i])
   expect_identical(moved$is_assisted[-i], got$is_assisted[-i])
 })
+
+test_that("nba_possessions_canonical() skips a possession without an order range", {
+  skip_if_not_installed("arrow")
+  poss <- .read_pbp_canonical("nba_possessions")
+  pbp <- .read_pbp_canonical("nba_pbp")
+  got <- nba_possessions_canonical(poss, pbp)
+  # the last possession of two periods: no successor in the period, so every other row is unchanged
+  last <- aggregate(start_order_index ~ game_id + period, poss, max)
+  last <- last[order(last$game_id, last$period), ][1:2, ]
+  hit <- paste(poss$game_id, poss$period, poss$start_order_index) %in% paste(last$game_id, last$period, last$start_order_index)
+  nulled <- poss
+  nulled$start_order_index[hit] <- NA
+  nulled$end_order_index[hit] <- NA
+  moved <- nba_possessions_canonical(nulled, pbp)
+  expect_identical(sum(hit), 2L)
+  expect_true(all(is.na(moved$duration_seconds[hit])) && all(is.na(moved$is_assisted[hit])))
+  keep <- setdiff(names(got), c("start_order_index", "end_order_index"))
+  expect_equal(moved[!hit, keep], got[!hit, keep], ignore_attr = TRUE)
+})
