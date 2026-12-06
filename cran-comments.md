@@ -21,9 +21,11 @@ full list of changes is in NEWS.md. The main additions:
   carry stats.ncaa.org ids (player crosswalk from 2004).
 * `nba_game_story()` and `mbb_game_story()`: how the winner won a game, as
   six tibbles from the play-by-play and box scores (no network calls).
-* Canonical play-by-play columns, so one consumer reads the NBA and NCAA
-  releases: `ncaa_pbp_canonical()`, `nba_pbp_canonical()` and
-  `nba_pbp_possession_flags()` (no network calls), ports of the
+* Canonical play-by-play and possessions columns, so one consumer reads the
+  NBA and NCAA releases: `ncaa_pbp_canonical()`, `nba_pbp_canonical()`,
+  `nba_pbp_possession_flags()`, `ncaa_possessions_canonical()`,
+  `nba_possessions_canonical()` and `ncaa_pbp_shot_locations()` (no network
+  calls), ports of the
   sportsdataverse-py functions of the same names whose tests check the
   values against sportsdataverse-py's output on the same rows.
 * Second-chance stats (`nba_second_chance_plays()`,
