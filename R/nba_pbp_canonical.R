@@ -46,12 +46,18 @@
 
 ## the id columns as integers, read through a number so 203501.0 and "203501.0" still match
 .nba_id <- function(x) {
-  suppressWarnings(as.integer(as.numeric(as.character(x))))
+  # a plain whole number goes straight to integer (formatting it as text first is most of the cost on a season);
+  # anything else (a classed number such as bit64 integer64, a factor, text, a double just off a whole number,
+  # which the text's 15 digits round) goes through its text, as before
+  whole <- is.numeric(x) && !is.object(x) && (is.integer(x) || isTRUE(all(x == trunc(x), na.rm = TRUE)))
+  suppressWarnings(as.integer(if (whole) x else as.numeric(as.character(x))))
 }
 
 ## accents, commas and case folded ("Jović" -> "jovic", "Porter, Jr." -> "porter jr.")
 .nba_fold <- function(x) {
-  stringi::stri_trans_tolower(gsub("\\p{Mn}|,", "", stringi::stri_trans_nfkd(x), perl = TRUE))
+  # each distinct string once: a season repeats a few thousand names over its rows
+  u <- unique(x)
+  stringi::stri_trans_tolower(gsub("\\p{Mn}|,", "", stringi::stri_trans_nfkd(u), perl = TRUE))[match(x, u)]
 }
 
 ## the description's leading text through `through` ("Jay. Williams 1' Layup" -> "Jay. Williams")
@@ -78,16 +84,19 @@
 
 ## each row's assister id: the one teammate in its game the description's assist name points to
 .nba_assister_ids <- function(pbp, name) {
-  named <- !is.na(pbp$player_name) & pbp$player_name != ""
-  family <- vapply(strsplit(as.character(pbp$player_name), " ", fixed = TRUE),
-                   function(w) if (length(w)) w[[1]] else NA_character_, character(1))
-  own <- .nba_own_name(pbp$description, pbp$player_name)
-  own_family <- .nba_own_name(pbp$description, family)
+  # only the rows with a player name are read: their own name is parsed for them alone
+  named <- which(!is.na(pbp$player_name) & pbp$player_name != "")
+  player <- as.character(pbp$player_name)[named]
+  desc <- as.character(pbp$description)[named]
+  own <- .nba_own_name(desc, player)
+  own_family <- .nba_own_name(desc, sub(" .*", "", player))
   people <- data.table::data.table(
-    game_id = pbp$game_id, team_id = .nba_id(pbp$team_id), person_id = .nba_id(pbp$person_id),
-    player_name = as.character(pbp$player_name), player_name_i = as.character(pbp$player_name_i),
-    own_name = ifelse(is.na(own), own_family, own)
-  )[which(named)]
+    game_id = pbp$game_id[named], team_id = .nba_id(pbp$team_id)[named], person_id = .nba_id(pbp$person_id)[named],
+    player_name = player, player_name_i = as.character(pbp$player_name_i)[named],
+    own_name = data.table::fifelse(is.na(own), own_family, own)
+  )
+  # every step below works on sets of keys: a player's rows repeat the same names, so one of each is enough
+  people <- unique(people)
   exact <- .nba_name_keys(people, c("player_name", "player_name_i"))
   others <- people[, list(game_id, team_id, other = person_id, nkey = .nba_fold(own_name))]
   others <- others[stats::complete.cases(others)]
@@ -97,20 +106,30 @@
     exact <- exact[!shared, on = c("game_id", "team_id", "nkey")]
   }
   own_keys <- .nba_name_keys(people, "own_name")
-  rows <- data.table::data.table(game_id = pbp$game_id, team_id = .nba_id(pbp$team_id), nkey = .nba_fold(name),
-                                 i = seq_along(name))
-  rows <- merge(rows, exact, by = c("game_id", "team_id", "nkey"), all.x = TRUE, sort = FALSE)
-  rows <- merge(rows, own_keys, by = c("game_id", "team_id", "nkey"), all.x = TRUE, sort = FALSE,
-                suffixes = c("", "_own"))
-  rows <- rows[order(rows$i)]
-  ifelse(is.na(rows$person_id), rows$person_id_own, rows$person_id)
+  # only the rows with an assist name can match: an exact name first, else the own-name key
+  want <- which(!is.na(name))
+  out <- rep(NA_integer_, length(name))
+  if (!length(want)) return(out)
+  # the game by its place, not its text: an NA game and a game named "NA" stay apart
+  games <- unique(pbp$game_id)
+  key <- function(game, team, nkey) paste(match(game, games), team, nkey, sep = "\r")
+  k <- key(pbp$game_id[want], .nba_id(pbp$team_id)[want], .nba_fold(name[want]))
+  exact_id <- exact$person_id[match(k, key(exact$game_id, exact$team_id, exact$nkey))]
+  own_id <- own_keys$person_id[match(k, key(own_keys$game_id, own_keys$team_id, own_keys$nkey))]
+  out[want] <- data.table::fcoalesce(as.integer(exact_id), as.integer(own_id))
+  out
 }
 
-## the team id that occurs most often, the smallest of a tie
-.nba_mode_min <- function(x) {
-  if (!length(x)) return(NA_integer_)
-  counts <- table(x)
-  as.integer(min(as.numeric(names(counts)[counts == max(counts)])))
+## per `by` group, the `team_id` that occurs most often, the smallest of a tie (one count per group and team)
+.nba_mode_by <- function(dt, by) {
+  # count a column that is not grouped on: inside a grouped `j` each `by` column is one value per group
+  dt <- dt[, c(by, "team_id"), with = FALSE]
+  dt$rows <- 1L
+  counts <- dt[, list(n = sum(rows)), by = c(by, "team_id")]
+  counts <- counts[order(-counts$n, counts$team_id)]
+  counts <- counts[!duplicated(counts, by = by)]
+  counts$n <- NULL
+  counts
 }
 
 ## `df` with the `added` columns at the end; a column of the same name is dropped first. `[[<-` works on a
@@ -127,7 +146,7 @@
   dt <- data.table::data.table(game_id = pbp$game_id, location = as.character(pbp$location),
                                team_id = .nba_id(pbp$team_id))
   dt <- dt[dt$location %in% c("h", "v") & !is.na(dt$team_id) & dt$team_id != 0]
-  sides <- dt[, list(team_id = .nba_mode_min(team_id)), by = c("game_id", "location")]
+  sides <- .nba_mode_by(dt, c("game_id", "location"))
   games <- data.table::data.table(game_id = unique(pbp$game_id))
   home <- sides[sides$location == "h", list(game_id, home_team_id = team_id)]
   away <- sides[sides$location == "v", list(game_id, away_team_id = team_id)]
@@ -172,18 +191,17 @@
   rows <- data.table::data.table(game_id = pbp$game_id, team_id = .nba_id(pbp$team_id),
                                  person_id = .nba_id(pbp$person_id))
   rows <- rows[!is.na(rows$team_id) & rows$team_id != 0 & !is.na(rows$person_id)]
-  team_of <- rows[, list(team = .nba_mode_min(team_id)), by = c("game_id", "person_id")]
-  lookup <- stats::setNames(team_of$team, paste(team_of$game_id, team_of$person_id))
+  team_of <- .nba_mode_by(rows, c("game_id", "person_id"))
+  # (game, person) as one number: a game's place times 1e10 plus the id, so each slot is one hashed match rather
+  # than a pasted key per row (exact in a double below about 900,000 games in one call; int32 ids never collide)
+  games <- unique(as.character(pbp$game_id))
+  key <- function(game, ids) match(as.character(game), games) * 1e10 + ids
+  team_key <- key(team_of$game_id, team_of$person_id)
   slots <- lapply(c(.nba_canonical_off, .nba_canonical_def), function(col) .nba_id(pbp[[col]]))
   names(slots) <- c(.nba_canonical_off, .nba_canonical_def)
-  team_at <- lapply(slots, function(ids) unname(lookup[paste(pbp$game_id, ids)]))
-  first_known <- function(cols) {
-    out <- rep(NA_integer_, nrow(pbp))
-    for (col in rev(cols)) out <- ifelse(is.na(team_at[[col]]), out, team_at[[col]])
-    out
-  }
-  off_team <- first_known(.nba_canonical_off)
-  def_team <- first_known(.nba_canonical_def)
+  team_at <- lapply(slots, function(ids) team_of$team_id[match(key(pbp$game_id, ids), team_key)])
+  off_team <- data.table::fcoalesce(team_at[.nba_canonical_off])
+  def_team <- data.table::fcoalesce(team_at[.nba_canonical_def])
   home_ball <- ifelse(!is.na(off_team), off_team == home_team_id, def_team == away_team_id)
   away_ball <- ifelse(!is.na(off_team), off_team == away_team_id, def_team == home_team_id)
   out <- list()
@@ -192,12 +210,16 @@
   for (n in 1:5) {
     o <- slots[[.nba_canonical_off[n]]]
     d <- slots[[.nba_canonical_def[n]]]
-    out[[paste0("home_", n, "_player_id")]] <- ifelse(home_ball %in% TRUE, o, ifelse(away_ball %in% TRUE, d, NA))
+    out[[paste0("home_", n, "_player_id")]] <- data.table::fifelse(
+      home_ball %in% TRUE, o, data.table::fifelse(away_ball %in% TRUE, d, NA_integer_)
+    )
   }
   for (n in 1:5) {
     o <- slots[[.nba_canonical_off[n]]]
     d <- slots[[.nba_canonical_def[n]]]
-    out[[paste0("away_", n, "_player_id")]] <- ifelse(home_ball %in% TRUE, d, ifelse(away_ball %in% TRUE, o, NA))
+    out[[paste0("away_", n, "_player_id")]] <- data.table::fifelse(
+      home_ball %in% TRUE, d, data.table::fifelse(away_ball %in% TRUE, o, NA_integer_)
+    )
   }
   lapply(out, as.integer)
 }
