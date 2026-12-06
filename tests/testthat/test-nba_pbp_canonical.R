@@ -1,0 +1,48 @@
+## nba_pbp_canonical() against sportsdataverse-py's nba_pbp_canonical() on the same release rows
+## (fixtures/pbp_canonical/README.md).
+
+.read_canonical_nba <- function(file) {
+  as.data.frame(arrow::read_parquet(testthat::test_path("fixtures", "pbp_canonical", file)))
+}
+
+test_that("nba_pbp_canonical() gives sportsdataverse-py's columns and values", {
+  skip_if_not_installed("arrow")
+  for (league in c("nba_pbp", "wnba_pbp")) {
+    pbp <- .read_canonical_nba(paste0(league, ".parquet"))
+    want <- .read_canonical_nba(paste0("expected_nba_pbp_canonical_", league, ".parquet"))
+    got <- nba_pbp_canonical(pbp)
+    added <- setdiff(names(want), c("game_id", "order_index"))
+    expect_identical(names(got), c(names(pbp), added), label = paste("columns", league))
+    expect_identical(as.numeric(got$order_index), as.numeric(want$order_index))
+    for (col in added) {
+      a <- got[[col]]
+      b <- want[[col]]
+      if (is.numeric(b) || inherits(b, "integer64")) {
+        a <- as.numeric(a)
+        b <- as.numeric(b)
+      }
+      expect_equal(a, b, label = paste(league, col), expected.label = "sportsdataverse-py")
+    }
+  }
+})
+
+test_that("nba_pbp_canonical() keeps the input, runs twice and checks its columns", {
+  skip_if_not_installed("arrow")
+  pbp <- .read_canonical_nba("nba_pbp.parquet")
+  got <- nba_pbp_canonical(pbp)
+  expect_identical(got[names(pbp)], pbp)
+  expect_identical(nba_pbp_canonical(got), got)
+  expect_error(nba_pbp_canonical(pbp[setdiff(names(pbp), "score_home")]), "score_home")
+  bare <- pbp[setdiff(names(pbp), c(paste0("off_player_", 1:5), paste0("def_player_", 1:5)))]
+  expect_false("home_1_player_id" %in% names(nba_pbp_canonical(bare)))
+})
+
+test_that("nba_pbp_canonical() takes a data.table and an empty play-by-play", {
+  skip_if_not_installed("arrow")
+  pbp <- .read_canonical_nba("nba_pbp.parquet")
+  got <- nba_pbp_canonical(pbp)
+  expect_equal(as.data.frame(nba_pbp_canonical(data.table::as.data.table(pbp))), got)
+  expect_no_warning(empty <- nba_pbp_canonical(pbp[0, ]))
+  expect_identical(names(empty), names(got))
+  expect_identical(nrow(empty), 0L)
+})

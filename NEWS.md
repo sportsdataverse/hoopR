@@ -338,6 +338,20 @@ the sections below.
   is not a whole number (2.5, `NaN`) stops. The parity test adds NBA
   401810108 and men's college 401824858, 401829458 and 401827664 (2025-26).
 
+### **Canonical play-by-play (ports of sportsdataverse-py)**
+
+* `ncaa_pbp_canonical()` gives the NCAA men's play-by-play the names the NBA play-by-play uses: `order_index`,
+  `possession_number`, `seconds_remaining`, the ESPN team ids, the offense and defense of each row and their players,
+  and the `is_*` event flags.
+* `nba_pbp_canonical()` gives the NBA Stats play-by-play the NCAA's names: each side's team id, the posted score
+  carried forward, the free-throw, foul, turnover, timeout and challenge classes, the assister's name and id,
+  `is_paint`, and the on-floor ten in both orientations (`off_player_n_id` / `def_player_n_id`,
+  `home_n_player_id` / `away_n_player_id`).
+* `nba_pbp_possession_flags()` puts each possession's offense, defense, `is_transition` and `is_garbage_time` on
+  its play-by-play rows, with the NCAA's event-level `is_second_chance` and `is_from_turnover`.
+* All three are ports of the `sportsdataverse-py` functions of the same names, and their tests check the values
+  against `sportsdataverse-py`'s output on the same release rows.
+
 ### **ESPN**
 
 * Every ESPN play-by-play result carries `play_id`, a character copy of the play `id`,
