@@ -95,6 +95,12 @@ nba_pbp_possession_flags <- function(pbp, possessions) {
     missing <- setdiff(checks[[label]][[2]], names(checks[[label]][[1]]))
     if (length(missing)) cli::cli_abort("nba_pbp_possession_flags: {label} is missing column(s) {.val {missing}}")
   }
+  if (!identical(class(pbp$game_id), class(possessions$game_id))) {
+    cli::cli_abort(paste(
+      "nba_pbp_possession_flags: game_id types differ, pbp {.cls {class(pbp$game_id)}}",
+      "vs possessions {.cls {class(possessions$game_id)}}"
+    ))
+  }
   number <- "possession_number" %in% names(pbp) && "possession_number" %in% names(possessions)
   cover <- .nba_possession_cover(possessions, number)
   game <- as.character(pbp$game_id)
@@ -112,7 +118,7 @@ nba_pbp_possession_flags <- function(pbp, possessions) {
   offense <- cover$offense_team_id[at_row]
   poss <- cover$poss[at_row]
   covered <- !is.na(offense)
-  at <- trimws(as.character(pbp$action_type))
+  at <- trimws(as.character(pbp$action_type), whitespace = "[\\h\\v]")
   team <- .nba_id(pbp$team_id)
   scoring <- covered & at %in% c("Made Shot", "Missed Shot", "Free Throw") & (team == offense) %in% TRUE
   sub <- as.character(pbp$sub_type)

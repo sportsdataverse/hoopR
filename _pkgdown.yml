@@ -428,6 +428,12 @@ reference:
       - '`mbb_second_chance_plays`'
       - '`nba_team_second_chance_box`'
       - '`mbb_team_second_chance_box`'
+      - '`nba_player_second_chance_box`'
+      - '`mbb_player_second_chance_box`'
+      - '`nba_team_second_chance_season`'
+      - '`mbb_team_second_chance_season`'
+      - '`nba_player_second_chance_season`'
+      - '`mbb_player_second_chance_season`'
   - subtitle: Canonical Play-by-Play
     desc: >
       The NCAA and NBA play-by-play under one set of names: the ids, the
@@ -437,12 +443,6 @@ reference:
       - '`ncaa_pbp_canonical`'
       - '`nba_pbp_canonical`'
       - '`nba_pbp_possession_flags`'
-      - '`nba_player_second_chance_box`'
-      - '`mbb_player_second_chance_box`'
-      - '`nba_team_second_chance_season`'
-      - '`mbb_team_second_chance_season`'
-      - '`nba_player_second_chance_season`'
-      - '`mbb_player_second_chance_season`'
   - subtitle: NBA Dictionaries & Media
     desc: Player / team dictionaries and CDN headshot / logo URL helpers.
     contents:
