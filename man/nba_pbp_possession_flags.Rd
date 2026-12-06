@@ -59,6 +59,9 @@ table(pbp$is_second_chance, pbp$is_transition)
 \seealso{
 Other canonical play-by-play functions:
 \code{\link[=nba_pbp_canonical]{nba_pbp_canonical()}},
-\code{\link[=ncaa_pbp_canonical]{ncaa_pbp_canonical()}}
+\code{\link[=nba_possessions_canonical]{nba_possessions_canonical()}},
+\code{\link[=ncaa_pbp_canonical]{ncaa_pbp_canonical()}},
+\code{\link[=ncaa_pbp_shot_locations]{ncaa_pbp_shot_locations()}},
+\code{\link[=ncaa_possessions_canonical]{ncaa_possessions_canonical()}}
 }
 \concept{canonical play-by-play functions}

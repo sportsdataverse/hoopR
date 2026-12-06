@@ -1,0 +1,196 @@
+.ncaa_poss_needed <- c(
+  "contest_id", "period", "poss_num", "poss_team", "home", "away", "home_espn_team_id", "away_espn_team_id",
+  "is_assisted", "is_transition", "is_garbage_time", "first_shot_time", "last_event_time",
+  paste0("home_", 1:5, "_player_id"), paste0("away_", 1:5, "_player_id")
+)
+.ncaa_poss_pbp_needed <- c("event_team", "shot_value", "home_score", "away_score", "period")
+.ncaa_poss_added <- c(
+  "game_id", "possession_number", "number_in_period", "home_team_id", "away_team_id", "offense_team_id",
+  "defense_team_id", "is_home_offense", paste0("off_player_", 1:5, "_id"), paste0("def_player_", 1:5, "_id"),
+  "start_order_index", "end_order_index", "start_seconds_remaining", "end_seconds_remaining", "duration_seconds",
+  "seconds_to_first_shot", "start_score_off", "start_score_def", "points", "fg2a", "fg2m", "fg3a", "fg3m", "fta",
+  "ftm", "oreb", "dreb", "tov", "is_second_chance", "is_transition", "is_garbage_time", "is_assisted"
+)
+
+## `x` shifted one row down within each group, the rows taken in the order given
+.ncaa_lag_by <- function(x, group) {
+  if (!length(x)) return(x)
+  out <- c(x[1][NA], x[-length(x)])
+  out[c(TRUE, group[-1] != group[-length(group)])] <- x[1][NA]
+  out
+}
+
+## the last non-NA value so far within each group, the rows taken in the order given
+.ncaa_locf_by <- function(x, group) {
+  dt <- data.table::data.table(g = group, i = seq_along(x), v = x)
+  if (is.character(x)) {
+    idx <- ifelse(is.na(x), NA_integer_, seq_along(x))
+    dt$v <- idx
+    filled <- dt[, v := data.table::nafill(v, type = "locf"), by = "g"]$v
+    return(x[filled])
+  }
+  dt[, v := data.table::nafill(as.numeric(v), type = "locf"), by = "g"]$v
+}
+
+## per (contest_id, poss_num): the order range, the clock, the score before it and the offense's box
+.ncaa_possession_box <- function(pbp) {
+  rows <- ncaa_pbp_canonical(pbp)
+  contest <- as.character(rows$contest_id)
+  o <- order(contest, rows$order_index)
+  rows <- rows[o, , drop = FALSE]
+  contest <- contest[o]
+  et <- as.character(rows$event_type)
+  event_team <- as.character(rows$event_team)
+  poss_team <- as.character(rows$poss_team)
+  offense <- (event_team == poss_team) %in% TRUE
+  defense <- (event_team != poss_team) %in% TRUE
+  value <- suppressWarnings(as.integer(rows$shot_value))
+  made <- as.character(rows$event_result) %in% "made"
+  # the score after the row before, carried past any scoreless row
+  before <- function(col) {
+    carried <- .ncaa_locf_by(as.numeric(rows[[col]]), contest)
+    prev <- .ncaa_lag_by(carried, contest)
+    prev[is.na(prev)] <- 0
+    prev
+  }
+  h0 <- before("home_score")
+  a0 <- before("away_score")
+  home_off <- poss_team == as.character(rows$home)
+  # a team rebound the shooting team takes after its own missed shot (looking past substitutions, timeouts,
+  # blocks, steals and fouls), not at the period's buzzer
+  aside <- rows$is_substitution | rows$is_timeout | rows$is_foul | et %in% c("Blocked Shot", "Steal", "Draw Foul")
+  missed_by <- ifelse(aside, NA_character_, ifelse(rows$is_missed_shot, event_team, ""))
+  last_missed_by <- .ncaa_locf_by(.ncaa_lag_by(missed_by, contest), contest)
+  buzzer <- (rows$seconds_remaining == 0) %in% TRUE
+  deadball_oreb <- et %in% "Deadball Rebound" & (last_missed_by == event_team) %in% TRUE & !buzzer
+  dt <- data.table::data.table(
+    contest_id = contest,
+    poss_num = rows$possession_number,
+    period = suppressWarnings(as.integer(rows$period)),
+    order_index = rows$order_index,
+    seconds_remaining = rows$seconds_remaining,
+    off_before = ifelse(home_off %in% TRUE, h0, ifelse(home_off %in% FALSE, a0, NA)),
+    def_before = ifelse(home_off %in% TRUE, a0, ifelse(home_off %in% FALSE, h0, NA)),
+    fg2m = rows$is_made_shot & value %in% 2L & offense,
+    fg2a = rows$is_field_goal & value %in% 2L & offense,
+    fg3m = rows$is_made_shot & value %in% 3L & offense,
+    fg3a = rows$is_field_goal & value %in% 3L & offense,
+    ftm = rows$is_free_throw & made & offense,
+    fta = rows$is_free_throw & offense,
+    oreb = (et %in% "Offensive Rebound" | deadball_oreb) & offense,
+    dreb = et %in% "Defensive Rebound" & defense,
+    tov = rows$is_turnover & offense
+  )
+  box <- dt[!is.na(dt$poss_num), list(
+    period = period[1],
+    start_order_index = order_index[1],
+    end_order_index = order_index[.N],
+    start_seconds_remaining = seconds_remaining[1],
+    end_seconds_remaining = seconds_remaining[.N],
+    start_score_off = as.integer(off_before[1]),
+    start_score_def = as.integer(def_before[1]),
+    fg2m = sum(fg2m), fg2a = sum(fg2a), fg3m = sum(fg3m), fg3a = sum(fg3a),
+    ftm = sum(ftm), fta = sum(fta), oreb = sum(oreb), dreb = sum(dreb), tov = sum(tov)
+  ), by = c("contest_id", "poss_num")]
+  # the possession's place in its period, from the whole contest's play-by-play (not the possessions given)
+  box[, number_in_period := match(poss_num, sort(unique(poss_num))), by = c("contest_id", "period")]
+  box
+}
+
+#' **Add the NBA possessions release's columns to NCAA men's possessions**
+#'
+#' @description
+#' The NBA release ([load_nba_stats_possessions()]) carries each possession's offense and defense, its order range
+#' and clock, its box and Boolean flags; the NCAA one ([load_ncaa_mbb_possessions()]) has the possession team by
+#' name, 0/1 flags and no box. This gives the NCAA rows the NBA names, from the possessions release and its
+#' play-by-play. It is the R port of `sportsdataverse-py`'s `ncaa_possessions_canonical()`, and gives the same
+#' values on the same rows.
+#'
+#' * The ids as ESPN team ids (`NA` for a non-Division I team, which has none) and the players by role.
+#' * From the play-by-play: the order range and clock, each side's score before the possession, and the
+#'   offense's box. `points` is the offense's own (`2 * fg2m + 3 * fg3m + ftm`); the release's `pts` also counts
+#'   the few defense points its play-by-play files under the possession.
+#' * `is_second_chance` is `oreb > 0`. A team rebound the shooting team takes after its own missed shot is logged
+#'   `Deadball Rebound`; it counts, except at the period's buzzer or after a free throw.
+#' * `duration_seconds` and `seconds_to_first_shot` count from the change of possession; `start_seconds_remaining`
+#'   is the first play-by-play row's clock, which can be later.
+#'
+#' @param possessions A data frame of [load_ncaa_mbb_possessions()] rows.
+#' @param pbp A data frame of [load_ncaa_mbb_pbp()] rows of the same contests and build, whole contests in the
+#'   release's row order.
+#' @eval .returns_rd("ncaa_possessions_canonical", class = "data frame")
+#' @return The input's own columns come first, unchanged (the 0/1 flags move to the end as logicals); the table
+#'   lists the columns appended after them.
+#' @export
+#' @family canonical play-by-play functions
+#' @examplesIf interactive()
+#' # Downloads a season of possessions and of play-by-play.
+#' poss <- load_ncaa_mbb_possessions(2026)
+#' pbp <- load_ncaa_mbb_pbp(2026)
+#' game <- poss$contest_id[1]
+#' poss <- ncaa_possessions_canonical(poss[poss$contest_id == game, ], pbp[pbp$contest_id == game, ])
+#' mean(poss$points)
+ncaa_possessions_canonical <- function(possessions, pbp) {
+  checks <- list(
+    possessions = list(possessions, .ncaa_poss_needed),
+    pbp = list(pbp, c(.ncaa_canonical_needed, .ncaa_poss_pbp_needed))
+  )
+  for (label in names(checks)) {
+    missing <- setdiff(checks[[label]][[2]], names(checks[[label]][[1]]))
+    if (length(missing)) cli::cli_abort("ncaa_possessions_canonical: {label} is missing column(s) {.val {missing}}")
+  }
+  if (!identical(class(possessions$contest_id), class(pbp$contest_id))) {
+    cli::cli_abort(paste(
+      "ncaa_possessions_canonical: contest_id types differ, possessions {.cls {class(possessions$contest_id)}}",
+      "vs pbp {.cls {class(pbp$contest_id)}}"
+    ))
+  }
+  box <- .ncaa_possession_box(pbp)
+  at <- match(paste(as.character(possessions$contest_id), possessions$poss_num),
+              paste(box$contest_id, box$poss_num))
+  b <- function(col) box[[col]][at]
+  home_off <- as.character(possessions$poss_team) == as.character(possessions$home)
+  home_ball <- home_off %in% TRUE
+  away_ball <- home_off %in% FALSE
+  home_id <- suppressWarnings(as.integer(as.character(possessions$home_espn_team_id)))
+  away_id <- suppressWarnings(as.integer(as.character(possessions$away_espn_team_id)))
+  pick <- function(when_home, when_away) {
+    out <- rep(NA, length(home_off))
+    out[home_ball] <- when_home[home_ball]
+    out[away_ball] <- when_away[away_ball]
+    out
+  }
+  added <- list(
+    game_id = as.character(possessions$contest_id),
+    possession_number = as.integer(possessions$poss_num),
+    number_in_period = b("number_in_period"),
+    home_team_id = home_id,
+    away_team_id = away_id,
+    offense_team_id = as.integer(pick(home_id, away_id)),
+    defense_team_id = as.integer(pick(away_id, home_id)),
+    is_home_offense = home_off
+  )
+  for (role in c("off", "def")) {
+    own <- if (role == "off") "home" else "away"
+    other <- if (role == "off") "away" else "home"
+    for (n in 1:5) {
+      added[[paste0(role, "_player_", n, "_id")]] <- as.character(pick(
+        as.character(possessions[[paste0(own, "_", n, "_player_id")]]),
+        as.character(possessions[[paste0(other, "_", n, "_player_id")]])
+      ))
+    }
+  }
+  box_cols <- c("start_order_index", "end_order_index", "start_seconds_remaining", "end_seconds_remaining")
+  for (col in box_cols) added[[col]] <- b(col)
+  added$duration_seconds <- as.numeric(possessions$last_event_time)
+  added$seconds_to_first_shot <- as.numeric(possessions$first_shot_time)
+  added$start_score_off <- b("start_score_off")
+  added$start_score_def <- b("start_score_def")
+  added$points <- 2L * b("fg2m") + 3L * b("fg3m") + b("ftm")
+  for (col in c("fg2a", "fg2m", "fg3a", "fg3m", "fta", "ftm", "oreb", "dreb", "tov")) added[[col]] <- b(col)
+  added$is_second_chance <- b("oreb") > 0
+  added$is_transition <- as.numeric(possessions$is_transition) > 0
+  added$is_garbage_time <- as.numeric(possessions$is_garbage_time) > 0
+  added$is_assisted <- as.numeric(possessions$is_assisted) > 0
+  .nba_append(possessions, added[.ncaa_poss_added])
+}

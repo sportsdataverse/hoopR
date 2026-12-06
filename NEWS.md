@@ -349,7 +349,16 @@ the sections below.
   `home_n_player_id` / `away_n_player_id`).
 * `nba_pbp_possession_flags()` puts each possession's offense, defense, `is_transition` and `is_garbage_time` on
   its play-by-play rows, with the NCAA's event-level `is_second_chance` and `is_from_turnover`.
-* All three are ports of the `sportsdataverse-py` functions of the same names, and their tests check the values
+* `ncaa_possessions_canonical()` gives the NCAA men's possessions the NBA possessions release's names: the ESPN
+  team ids, `is_home_offense`, the players by role, the order range and clock, each side's score before the
+  possession, the offense's box (`fg2a`..`tov`, `points`) and logical flags. A team rebound the shooting team takes
+  after its own miss (`Deadball Rebound`) counts as an offensive rebound.
+* `nba_possessions_canonical()` adds the rest to the NBA and WNBA possessions: `home_team_id` / `away_team_id`,
+  `is_home_offense`, `start_score_off` / `start_score_def`, `duration_seconds` from the change of possession,
+  `is_assisted` and `off_player_n_id` / `def_player_n_id`, with `NA` for the columns the WNBA release lacks.
+* `ncaa_pbp_shot_locations()` pairs each NCAA field goal with its shot-chart shot, by time and then by shooter
+  sequence, and adds `shot_x`, `shot_y`, `shot_distance`, `shot_zone` and `shot_match`.
+* All six are ports of the `sportsdataverse-py` functions of the same names, and their tests check the values
   against `sportsdataverse-py`'s output on the same release rows.
 
 ### **ESPN**

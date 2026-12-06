@@ -988,7 +988,11 @@ check_status <- function(res) {
 #' @import utils
 utils::globalVariables(c("where"))
 # data.table column names of the canonical play-by-play ports (R/nba_pbp_canonical.R, R/ncaa_possessions_canonical.R)
-utils::globalVariables(c("v", "r", "person_id", "team_id", "game_id", "own_name", "nkey"))
+utils::globalVariables(c(
+  "v", "r", "person_id", "team_id", "game_id", "own_name", "nkey", "h", "a", "offense", "ord", "home", "away", "open",
+  "assisted", "poss_num", "period", "order_index", "seconds_remaining", "off_before", "def_before", "fg2m", "fg2a",
+  "fg3m", "fg3a", "ftm", "fta", "oreb", "dreb", "tov", "number_in_period"
+))
 
 
 
