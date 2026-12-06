@@ -128,7 +128,9 @@ nba_possessions_canonical <- function(possessions, pbp) {
   group <- paste(game, period)[o]
   prev_end <- numeric(length(o))
   prev_end[o] <- .ncaa_lag_by(end_clock[o], group)
+  # a null period has no opening clock (a polars join never matches a null key)
   opening <- context$opens$open[match(paste(game, period), paste(context$opens$game_id, context$opens$period))]
+  opening[is.na(period)] <- NA_real_
   added <- list(
     home_team_id = home_id,
     away_team_id = away_id,
@@ -136,7 +138,10 @@ nba_possessions_canonical <- function(possessions, pbp) {
     # NA where the side is unknown, never the other side's score
     start_score_off = data.table::fifelse(home_off, h0, a0),
     start_score_def = data.table::fifelse(home_off, a0, h0),
-    duration_seconds = ifelse(is.na(prev_end), opening, prev_end) - end_clock,
+    # none without a start (sorted last, such a possession is no other one's previous)
+    duration_seconds = data.table::fifelse(
+      is.na(poss), NA_real_, data.table::fifelse(is.na(prev_end), opening, prev_end) - end_clock
+    ),
     is_assisted = context$ctx$is_assisted[at]
   )
   if (lineups) {
