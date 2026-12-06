@@ -136,7 +136,7 @@
 ## `home_score` / `away_score`: the posted score carried forward in `order_index` order (see the Python port)
 .nba_running_score <- function(pbp, at) {
   posted <- function(col) {
-    x <- trimws(as.character(pbp[[col]]))
+    x <- trimws(as.character(pbp[[col]]), whitespace = "[\\h\\v]")
     x[x %in% ""] <- NA
     suppressWarnings(as.integer(as.numeric(x)))
   }
@@ -237,8 +237,8 @@ nba_pbp_canonical <- function(pbp) {
   if (length(missing) > 0) {
     cli::cli_abort("nba_pbp_canonical: missing column(s) {.val {missing}}")
   }
-  at <- trimws(as.character(pbp$action_type))
-  st <- trimws(as.character(pbp$sub_type))
+  at <- trimws(as.character(pbp$action_type), whitespace = "[\\h\\v]")
+  st <- trimws(as.character(pbp$sub_type), whitespace = "[\\h\\v]")
   named <- !is.na(st) & st != ""
   is_foul <- at %in% "Foul"
   is_to <- at %in% "Turnover"

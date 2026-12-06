@@ -57,3 +57,16 @@ test_that("nba_pbp_possession_flags() takes a data.table and empty inputs", {
   expect_identical(names(uncovered), names(got))
   expect_true(all(is.na(uncovered$is_second_chance)) && all(is.na(uncovered$offense_team_id)))
 })
+
+test_that("nba_pbp_possession_flags() refuses game_ids of different types and reads Unicode-padded types", {
+  skip_if_not_installed("arrow")
+  pbp <- .read_flags_fixture("nba_pbp.parquet")
+  poss <- .read_flags_fixture("nba_possessions.parquet")
+  wrong <- poss
+  wrong$game_id <- as.integer(wrong$game_id)
+  expect_error(nba_pbp_possession_flags(pbp, wrong), "types\\s+differ")
+  got <- nba_pbp_possession_flags(pbp, poss)
+  padded <- pbp
+  padded$action_type <- paste0(padded$action_type, " ")
+  expect_identical(nba_pbp_possession_flags(padded, poss)$is_second_chance, got$is_second_chance)
+})

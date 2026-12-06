@@ -56,7 +56,7 @@ ncaa_pbp_canonical <- function(pbp) {
     out
   }
   added <- list(
-    order_index = stats::ave(seq_len(nrow(pbp)), as.character(pbp$contest_id), FUN = seq_along),
+    order_index = data.table::rowid(as.character(pbp$contest_id)),
     possession_number = as.integer(pbp$poss_num),
     seconds_remaining = mins * 60 + secs,
     home_team_id = home_id,
