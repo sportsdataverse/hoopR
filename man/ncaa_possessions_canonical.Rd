@@ -50,10 +50,10 @@ A data frame.
   fg3m \tab integer \tab The offense's made three-pointers in the possession. \cr
   fta \tab integer \tab The offense's free-throw attempts in the possession. \cr
   ftm \tab integer \tab The offense's made free throws in the possession. \cr
-  oreb \tab integer \tab The offense's offensive rebounds in the possession. A team rebound the shooting team takes after its own missed shot (logged Deadball Rebound) counts, looking past a block, foul, steal, substitution or timeout in between; not one at the period's buzzer or after a free throw. An Offensive Rebound row (not a Deadball Rebound) filed under the other team's next possession in the same period counts in the rebounder's possession just before it, when that one has a miss and no defensive rebound of its own and the last live miss (not a free throw with another to come) was the rebounder's, at most one per live miss it has left unrebounded; when the next possession holds only the rebound, it counts in the rebounder's possession after that one instead. \cr
+  oreb \tab integer \tab The offense's offensive rebounds in the possession. A team rebound the shooting team takes after its own missed shot (logged Deadball Rebound) counts, looking past a block, foul, steal, substitution or timeout in between; not one at the period's buzzer or after a free throw. An Offensive Rebound row (not a Deadball Rebound) filed under the other team's next possession in the same period counts in the rebounder's possession just before it, when that one has a miss and no defensive rebound of its own and the last live miss (not a free throw with another to come) was the rebounder's, at most one per live miss it has left unrebounded; when the next possession has no shot, free throw or turnover of its own and the one after it is the rebounder's (same period, numbered next), it counts in that one instead. \cr
   dreb \tab integer \tab The defense's defensive rebounds in the possession, with its team rebounds (\code{Deadball Rebound}) after the offense's missed field goal, as the offense's own count in \code{oreb}; a defensive rebound the play-by-play files under the rebounder's own next possession counts here when this possession is the other team's, just before it in the same period, with a miss and no defensive rebound of its own. \cr
   tov \tab integer \tab The offense's turnovers in the possession. \cr
-  is_second_chance \tab logical \tab True when the possession has an offensive rebound (\code{oreb > 0}), so a filed-next Offensive Rebound row flags the possession its \code{oreb} goes to under the conditions there: the rebounder's possession after a next possession that holds only the rebound, where the second chance is played. The NBA possessions release's own flag also requires the rebound to extend the possession. \cr
+  is_second_chance \tab logical \tab True when the possession has an offensive rebound (\code{oreb > 0}), so a filed-next Offensive Rebound row flags the possession its \code{oreb} goes to under the conditions there: the rebounder's possession after a next possession with no shot, free throw or turnover of its own, where the second chance is played. The NBA possessions release's own flag also requires the rebound to extend the possession. \cr
   is_transition \tab logical \tab The release's transition flag as a Boolean: the possession's first event comes within 10 seconds of the previous one, after a possession that ended on a terminal event (8 seconds and a field-goal attempt for the NBA). \cr
   is_garbage_time \tab logical \tab The release's garbage-time flag as a Boolean. \cr
   is_assisted \tab logical \tab True when an assisted shot falls in the possession (the release counts them, 0 to 2). \cr
@@ -81,8 +81,8 @@ possession, in the possession before (when that is the other team's, just before
 and no defensive rebound of its own). An offensive rebound filed under the other team's next possession counts in
 \code{oreb} of the possession before, under the same conditions, when the last live miss (not a free throw with
 another to come) was the rebounder's and that possession has a live miss left to rebound; when the next
-possession holds only the rebound, it counts in the rebounder's possession after that one, where the second
-chance is played.
+possession has no shot, free throw or turnover of its own and the one after it is the rebounder's (same period,
+numbered next), it counts in that one, where the second chance is played.
 \item \code{duration_seconds} and \code{seconds_to_first_shot} count from the change of possession; \code{start_seconds_remaining}
 is the first play-by-play row's clock, which can be later.
 }

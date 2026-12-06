@@ -34,7 +34,7 @@
 
 ## the rebounds of column `col` the next possession's rows hold that end or extend this possession (0 otherwise): the
 ## next possession must be the other team's, in the same period and numbered next, and this one must have a miss to
-## end and no defensive rebound of its own. `box` is sorted by (contest_id, poss_num)
+## end or extend and no defensive rebound of its own. `box` is sorted by (contest_id, poss_num)
 .ncaa_filed_next_credit <- function(box, col = "dreb_next") {
   following <- function(x) rev(.ncaa_lag_by(rev(x), rev(box$contest_id)))
   ok <- (following(box$poss_team_first) != box$poss_team_first) %in% TRUE &
@@ -83,7 +83,9 @@
   miss <- (rows$is_missed_shot | (rows$is_free_throw & !made & !is.na(rows$event_result))) %in% TRUE
   live_miss <- miss
   if (all(c("ft_number", "ft_attempts") %in% names(rows))) {
-    live_miss <- miss & !(rows$is_free_throw & rows$ft_number < rows$ft_attempts) %in% TRUE
+    ft_n <- suppressWarnings(as.integer(as.character(rows$ft_number)))
+    ft_of <- suppressWarnings(as.integer(as.character(rows$ft_attempts)))
+    live_miss <- miss & !(rows$is_free_throw & ft_n < ft_of) %in% TRUE
   }
   # the team of the last live miss before the row (an offensive rebound rebounds its own); a miss with no team
   # breaks the chain
@@ -134,9 +136,9 @@
   dreb_credit <- .ncaa_filed_next_credit(box)
   # an offensive rebound needs a live miss of this possession left to rebound: at most its unrebounded live misses
   oreb_credit <- pmin(.ncaa_filed_next_credit(box, "oreb_next"), pmax(box$nmiss - box$oreb, 0L))
-  # when the next possession holds nothing of its offense's own (the rebound row alone, the release splitting the
-  # rebounder's possession in three), the offensive rebound goes on to the rebounder's possession after it, where its
-  # second chance is played
+  # when the next possession has no shot, free throw or turnover of its own (the release splitting the rebounder's
+  # possession in three around the rebound row) and the one after it is the rebounder's, in the same period and
+  # numbered next, the offensive rebound goes on to that one, where its second chance is played
   ahead <- function(x, k) {
     for (i in seq_len(k)) x <- rev(.ncaa_lag_by(rev(x), rev(box$contest_id)))
     x
@@ -182,8 +184,8 @@
 #'   and no defensive rebound of its own). An offensive rebound filed under the other team's next possession counts in
 #'   `oreb` of the possession before, under the same conditions, when the last live miss (not a free throw with
 #'   another to come) was the rebounder's and that possession has a live miss left to rebound; when the next
-#'   possession holds only the rebound, it counts in the rebounder's possession after that one, where the second
-#'   chance is played.
+#'   possession has no shot, free throw or turnover of its own and the one after it is the rebounder's (same period,
+#'   numbered next), it counts in that one, where the second chance is played.
 #' * `duration_seconds` and `seconds_to_first_shot` count from the change of possession; `start_seconds_remaining`
 #'   is the first play-by-play row's clock, which can be later.
 #'

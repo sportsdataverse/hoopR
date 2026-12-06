@@ -149,3 +149,70 @@ test_that("ncaa_possessions_canonical() gives a possession both filed-next rebou
   got <- .box_6388907(poss, both, 108)
   expect_identical(got, modifyList(base, list(dreb = base$dreb + 1L)))
 })
+
+## a possession's oreb from the box alone (no join with the possessions given)
+.pbox_oreb <- function(pbp, poss_num) {
+  box <- .ncaa_possession_box(pbp)
+  box$oreb[as.character(box$contest_id) == "6388907" & box$poss_num == poss_num]
+}
+
+test_that("ncaa_possessions_canonical() moves a filed-next offensive rebound onward only when every guard holds", {
+  skip_if_not_installed("arrow")
+  # 6388907 split as above (109 the rebound row alone): each broken guard keeps the rebound in 108
+  pbp <- .read_pbp_canonical("possessions_mbb_pbp")
+  at <- function(order) .at_6388907(pbp, order)
+  split <- pbp[-at(440:441), ]
+  expect_identical(c(.pbox_oreb(split, 108), .pbox_oreb(split, 110)), c(0L, 1L))
+  later <- as.character(split$contest_id) == "6388907" & split$poss_num >= 110
+  in_110 <- as.character(split$contest_id) == "6388907" & split$poss_num == 110
+  # the possession after in another period, numbered past +2, or the other team's
+  p <- split
+  p$period[later] <- 3L
+  expect_identical(.pbox_oreb(p, 108), 1L)
+  p <- split
+  p$poss_num[later] <- p$poss_num[later] + 1L
+  expect_identical(.pbox_oreb(p, 108), 1L)
+  p <- split
+  p$poss_team[in_110] <- "UCLA"
+  expect_identical(.pbox_oreb(p, 108), 1L)
+  # 109 with a UCLA turnover of its own instead of rows 440-441
+  p <- pbp
+  p$event_type[at(440)] <- "Turnover"
+  p$event_result[at(440)] <- NA
+  p$shot_value[at(440)] <- NA
+  expect_identical(.pbox_oreb(p[-at(441), ], 108), 1L)
+})
+
+test_that("ncaa_possessions_canonical() floors the offensive rebound cap at zero", {
+  skip_if_not_installed("arrow")
+  # 108 with two offensive rebounds of its own and one live miss: nothing left to rebound, so the credit is 0 (not -1)
+  pbp <- .read_pbp_canonical("possessions_mbb_pbp")
+  i <- .at_6388907(pbp, 431)
+  more <- pbp[c(i, i), ]
+  more$event_type <- "Offensive Rebound"
+  more$event_team <- "Pepperdine"
+  expect_identical(.pbox_oreb(rbind(pbp[seq_len(i), ], more, pbp[-seq_len(i), ]), 108), 2L)
+})
+
+test_that("ncaa_possessions_canonical() keeps an offense's own offensive rebound in its possession", {
+  skip_if_not_installed("arrow")
+  # without Pepperdine's 439, UCLA's own offensive rebound (441, after UCLA's miss at 440) stays in UCLA's 109
+  pbp <- .read_pbp_canonical("possessions_mbb_pbp")
+  at <- function(order) .at_6388907(pbp, order)
+  pbp$event_type[at(441)] <- "Offensive Rebound"
+  pbp$event_team[at(441)] <- "UCLA"
+  own <- pbp[-at(439), ]
+  expect_identical(c(.pbox_oreb(own, 108), .pbox_oreb(own, 109)), c(0L, 1L))
+})
+
+test_that("ncaa_possessions_canonical() reads factor free-throw numbers as numbers", {
+  skip_if_not_installed("arrow")
+  pbp <- .read_pbp_canonical("possessions_mbb_pbp")
+  pbp$event_team[.at_6388907(pbp, 435)] <- "UCLA"
+  pbp$event_result[.at_6388907(pbp, 435)] <- "missed"
+  as_factor <- pbp
+  as_factor$ft_number <- factor(as_factor$ft_number)
+  as_factor$ft_attempts <- factor(as_factor$ft_attempts)
+  expect_identical(.pbox_oreb(as_factor, 108), .pbox_oreb(pbp, 108))
+  expect_identical(.pbox_oreb(pbp, 108), 1L)
+})
