@@ -51,7 +51,7 @@ A data frame.
   fta \tab integer \tab The offense's free-throw attempts in the possession. \cr
   ftm \tab integer \tab The offense's made free throws in the possession. \cr
   oreb \tab integer \tab The offense's offensive rebounds in the possession. A team rebound the shooting team takes after its own missed shot (logged Deadball Rebound) counts, looking past a block, foul, steal, substitution or timeout in between; not one at the period's buzzer or after a free throw. \cr
-  dreb \tab integer \tab The defense's defensive rebounds in the possession; a rebound the play-by-play files under the wrong side's possession is not counted (1.8\% of 2026's). \cr
+  dreb \tab integer \tab The defense's defensive rebounds in the possession, with its team rebounds (\code{Deadball Rebound}) after the offense's missed field goal, as the offense's own count in \code{oreb}; a defensive rebound the play-by-play files under the rebounder's own next possession counts here when this possession is the other team's, just before it in the same period, with a miss and no defensive rebound of its own. \cr
   tov \tab integer \tab The offense's turnovers in the possession. \cr
   is_second_chance \tab logical \tab True when the possession has an offensive rebound (\code{oreb > 0}). The NBA possessions release's own flag also requires the rebound to extend the possession. A rebound the play-by-play files under the wrong side's possession is missed (about 1,300 2026 possessions). \cr
   is_transition \tab logical \tab The release's transition flag as a Boolean: the possession's first event comes within 10 seconds of the previous one, after a possession that ended on a terminal event (8 seconds and a field-goal attempt for the NBA). \cr
@@ -75,7 +75,10 @@ values on the same rows.
 offense's box. \code{points} is the offense's own (\code{2 * fg2m + 3 * fg3m + ftm}); the release's \code{pts} also counts
 the few defense points its play-by-play files under the possession.
 \item \code{is_second_chance} is \code{oreb > 0}. A team rebound the shooting team takes after its own missed shot is logged
-\verb{Deadball Rebound}; it counts, except at the period's buzzer or after a free throw.
+\verb{Deadball Rebound}; it counts, except at the period's buzzer or after a free throw. The defense's after the
+offense's missed field goal counts in \code{dreb}, and so does a defensive rebound filed under the rebounder's next
+possession, in the possession before (when that is the other team's, just before in the same period, with a miss
+and no defensive rebound of its own).
 \item \code{duration_seconds} and \code{seconds_to_first_shot} count from the change of possession; \code{start_seconds_remaining}
 is the first play-by-play row's clock, which can be later.
 }
