@@ -1,0 +1,273 @@
+.nba_canonical_needed <- c(
+  "game_id", "order_index", "team_id", "person_id", "player_name", "player_name_i", "location",
+  "description", "action_type", "sub_type", "score_home", "score_away", "shot_value", "x_legacy", "y_legacy"
+)
+.nba_canonical_added <- c(
+  "home_team_id", "away_team_id", "home_score", "away_score", "ft_number", "ft_attempts", "foul_class",
+  "is_shooting_foul", "is_looseball_foul", "is_flagrant", "turnover_type", "is_team_turnover", "timeout_type",
+  "challenge_outcome", "assist_player_name", "assist_player_id", "is_paint"
+)
+.nba_canonical_off <- paste0("off_player_", 1:5)
+.nba_canonical_def <- paste0("def_player_", 1:5)
+.nba_canonical_lineup_added <- c(
+  paste0("off_player_", 1:5, "_id"), paste0("def_player_", 1:5, "_id"),
+  paste0("home_", 1:5, "_player_id"), paste0("away_", 1:5, "_player_id")
+)
+.nba_foul_class <- c(
+  "Offensive" = "offensive", "Offensive Charge" = "offensive", "Technical" = "technical",
+  "Double Technical" = "technical", "Hanging Technical" = "technical",
+  "Non-Unsportsmanlike Technical" = "technical", "Defense 3 Second" = "technical", "Flopping" = "technical",
+  "Bench" = "technical", "Delay Technical" = "adminTechnical", "Excess Timeout Technical" = "adminTechnical",
+  "Too Many Players Technical" = "adminTechnical", "Taunting Technical" = "technical"
+)
+.nba_turnover_type <- c(
+  "Bad Pass" = "badpass", "Out of Bounds - Bad Pass Turnover" = "badpass", "Lost Ball" = "lostball",
+  "Out of Bounds Lost Ball Turnover" = "lostball", "Offensive Foul Turnover" = "offensive",
+  "Traveling" = "travel", "Step Out of Bounds Turnover" = "outofbounds", "Shot Clock Turnover" = "shotclock",
+  "Double Dribble" = "dribbling", "Discontinue Dribble" = "dribbling", "Palming Turnover" = "dribbling",
+  "3 Second Violation" = "3sec", "5 Second Violation" = "5sec", "8 Second Violation" = "8sec",
+  "10 Second Violaton" = "10sec", "Lane Violation" = "laneviolation",
+  "Offensive Goaltending" = "offensivegoaltending",
+  "Foul" = "offensive", "Illegal Screen Turnover" = "offensive", "Illegal Pick" = "offensive",
+  "Poss Lost Ball Turnover" = "lostball", "Stolen Pass Turnover" = "badpass", "Out Of Bounds" = "outofbounds",
+  "Player Out of Bounds Violation Turnover" = "outofbounds", "5 Second Inbound Turnover" = "5sec"
+)
+.nba_timeout_type <- c(
+  "Regular" = "full", "Short" = "short", "Official" = "official", "Official TV" = "official",
+  "Coach Challenge" = "challenge"
+)
+
+## a value from a named lookup, `default` where the key is not in it
+.nba_lookup <- function(x, map, default) {
+  out <- unname(map[x])
+  out[is.na(out) & !is.na(x)] <- default
+  out
+}
+
+## the id columns as integers, read through a number so 203501.0 and "203501.0" still match
+.nba_id <- function(x) {
+  suppressWarnings(as.integer(as.numeric(as.character(x))))
+}
+
+## accents, commas and case folded ("Jović" -> "jovic", "Porter, Jr." -> "porter jr.")
+.nba_fold <- function(x) {
+  stringi::stri_trans_tolower(gsub("\\p{Mn}|,", "", stringi::stri_trans_nfkd(x), perl = TRUE))
+}
+
+## the description's leading text through `through` ("Jay. Williams 1' Layup" -> "Jay. Williams")
+.nba_own_name <- function(description, through) {
+  desc <- sub("^MISS ", "", description)
+  through[through %in% ""] <- NA_character_ # rows with no player name: their own name is never read
+  at <- stringi::stri_locate_first_fixed(desc, through)[, "start"] - 1
+  ifelse(!is.na(at) & at <= 8, substr(desc, 1, at + nchar(through)), NA_character_)
+}
+
+## (game_id, team_id, folded name) -> the one person the name points to; a name two teammates share drops
+.nba_name_keys <- function(people, cols) {
+  keys <- data.table::rbindlist(lapply(cols, function(col) {
+    data.table::data.table(game_id = people$game_id, team_id = people$team_id, person_id = people$person_id,
+                           nkey = people[[col]])
+  }))
+  keys <- unique(keys[!is.na(keys$nkey)])
+  keys$nkey <- .nba_fold(keys$nkey)
+  keys <- unique(keys)
+  counts <- keys[, list(n = data.table::uniqueN(person_id), person_id = person_id[1]),
+                 by = c("game_id", "team_id", "nkey")]
+  counts[counts$n == 1, c("game_id", "team_id", "nkey", "person_id")]
+}
+
+## each row's assister id: the one teammate in its game the description's assist name points to
+.nba_assister_ids <- function(pbp, name) {
+  named <- !is.na(pbp$player_name) & pbp$player_name != ""
+  family <- vapply(strsplit(as.character(pbp$player_name), " ", fixed = TRUE),
+                   function(w) if (length(w)) w[[1]] else NA_character_, character(1))
+  own <- .nba_own_name(pbp$description, pbp$player_name)
+  own_family <- .nba_own_name(pbp$description, family)
+  people <- data.table::data.table(
+    game_id = pbp$game_id, team_id = .nba_id(pbp$team_id), person_id = .nba_id(pbp$person_id),
+    player_name = as.character(pbp$player_name), player_name_i = as.character(pbp$player_name_i),
+    own_name = ifelse(is.na(own), own_family, own)
+  )[which(named)]
+  exact <- .nba_name_keys(people, c("player_name", "player_name_i"))
+  others <- people[, list(game_id, team_id, other = person_id, nkey = .nba_fold(own_name))]
+  others <- others[stats::complete.cases(others)]
+  shared <- merge(others, exact, by = c("game_id", "team_id", "nkey"))
+  shared <- unique(shared[shared$other != shared$person_id, c("game_id", "team_id", "nkey")])
+  if (nrow(shared)) {
+    exact <- exact[!shared, on = c("game_id", "team_id", "nkey")]
+  }
+  own_keys <- .nba_name_keys(people, "own_name")
+  rows <- data.table::data.table(game_id = pbp$game_id, team_id = .nba_id(pbp$team_id), nkey = .nba_fold(name),
+                                 i = seq_along(name))
+  rows <- merge(rows, exact, by = c("game_id", "team_id", "nkey"), all.x = TRUE, sort = FALSE)
+  rows <- merge(rows, own_keys, by = c("game_id", "team_id", "nkey"), all.x = TRUE, sort = FALSE,
+                suffixes = c("", "_own"))
+  rows <- rows[order(rows$i)]
+  ifelse(is.na(rows$person_id), rows$person_id_own, rows$person_id)
+}
+
+## the team id that occurs most often, the smallest of a tie
+.nba_mode_min <- function(x) {
+  counts <- table(x)
+  as.integer(min(as.numeric(names(counts)[counts == max(counts)])))
+}
+
+## (game_id, home_team_id, away_team_id): the team each `location` most often marks
+.nba_home_away <- function(pbp) {
+  dt <- data.table::data.table(game_id = pbp$game_id, location = as.character(pbp$location),
+                               team_id = .nba_id(pbp$team_id))
+  dt <- dt[dt$location %in% c("h", "v") & !is.na(dt$team_id) & dt$team_id != 0]
+  sides <- dt[, list(team_id = .nba_mode_min(team_id)), by = c("game_id", "location")]
+  games <- data.table::data.table(game_id = unique(pbp$game_id))
+  home <- sides[sides$location == "h", list(game_id, home_team_id = team_id)]
+  away <- sides[sides$location == "v", list(game_id, away_team_id = team_id)]
+  merge(merge(games, home, by = "game_id", all.x = TRUE), away, by = "game_id", all.x = TRUE)
+}
+
+## `home_score` / `away_score`: the posted score carried forward in `order_index` order (see the Python port)
+.nba_running_score <- function(pbp, at) {
+  posted <- function(col) {
+    x <- trimws(as.character(pbp[[col]]))
+    x[x %in% ""] <- NA
+    suppressWarnings(as.integer(as.numeric(x)))
+  }
+  o <- order(pbp$game_id, as.numeric(pbp$order_index))
+  game <- pbp$game_id[o]
+  carry <- function(kept) {
+    kept <- kept[o]
+    filled <- data.table::data.table(g = game, v = kept)[, v := data.table::nafill(v, type = "locf"), by = "g"]$v
+    filled[is.na(filled)] <- 0L
+    out <- integer(length(filled))
+    out[o] <- filled
+    out
+  }
+  h <- posted("score_home")
+  a <- posted("score_away")
+  zero <- (h == 0 & a == 0) %in% TRUE
+  is_period <- at == "period"
+  plays_h <- carry(ifelse((zero | is_period) %in% TRUE, NA_integer_, h))
+  plays_a <- carry(ifelse((zero | is_period) %in% TRUE, NA_integer_, a))
+  lowers <- (h < plays_h) | (a < plays_a)
+  lowers[is.na(lowers)] <- TRUE
+  skip <- zero | (is_period & lowers)
+  list(
+    home = carry(ifelse(skip %in% TRUE, NA_integer_, h)),
+    away = carry(ifelse(skip %in% TRUE, NA_integer_, a))
+  )
+}
+
+## both orientations of the on-floor ten: the offense's side is the team that the first of its five with rows of
+## his own in the game acts for there, else the side opposite the first such defender
+.nba_lineup_ids <- function(pbp, home_team_id, away_team_id) {
+  rows <- data.table::data.table(game_id = pbp$game_id, team_id = .nba_id(pbp$team_id),
+                                 person_id = .nba_id(pbp$person_id))
+  rows <- rows[!is.na(rows$team_id) & rows$team_id != 0 & !is.na(rows$person_id)]
+  team_of <- rows[, list(team = .nba_mode_min(team_id)), by = c("game_id", "person_id")]
+  lookup <- stats::setNames(team_of$team, paste(team_of$game_id, team_of$person_id))
+  slots <- lapply(c(.nba_canonical_off, .nba_canonical_def), function(col) .nba_id(pbp[[col]]))
+  names(slots) <- c(.nba_canonical_off, .nba_canonical_def)
+  team_at <- lapply(slots, function(ids) unname(lookup[paste(pbp$game_id, ids)]))
+  first_known <- function(cols) {
+    out <- rep(NA_integer_, nrow(pbp))
+    for (col in rev(cols)) out <- ifelse(is.na(team_at[[col]]), out, team_at[[col]])
+    out
+  }
+  off_team <- first_known(.nba_canonical_off)
+  def_team <- first_known(.nba_canonical_def)
+  home_ball <- ifelse(!is.na(off_team), off_team == home_team_id, def_team == away_team_id)
+  away_ball <- ifelse(!is.na(off_team), off_team == away_team_id, def_team == home_team_id)
+  out <- list()
+  for (n in 1:5) out[[paste0("off_player_", n, "_id")]] <- slots[[.nba_canonical_off[n]]]
+  for (n in 1:5) out[[paste0("def_player_", n, "_id")]] <- slots[[.nba_canonical_def[n]]]
+  for (n in 1:5) {
+    o <- slots[[.nba_canonical_off[n]]]
+    d <- slots[[.nba_canonical_def[n]]]
+    out[[paste0("home_", n, "_player_id")]] <- ifelse(home_ball %in% TRUE, o, ifelse(away_ball %in% TRUE, d, NA))
+  }
+  for (n in 1:5) {
+    o <- slots[[.nba_canonical_off[n]]]
+    d <- slots[[.nba_canonical_def[n]]]
+    out[[paste0("away_", n, "_player_id")]] <- ifelse(home_ball %in% TRUE, d, ifelse(away_ball %in% TRUE, o, NA))
+  }
+  lapply(out, as.integer)
+}
+
+#' **Add the canonical cross-league columns to NBA Stats play-by-play**
+#'
+#' @description
+#' Adds the names the NCAA play-by-play uses to [load_nba_stats_pbp()] rows, so one consumer reads both
+#' leagues. This is the R port of `sportsdataverse-py`'s `nba_pbp_canonical()`, and gives the same values on the
+#' same rows (`tests/testthat/test-nba_pbp_canonical.R` compares them).
+#'
+#' * The team ids of each side, from the team each `location` most often marks.
+#' * `home_score` / `away_score`, the posted score carried forward in `order_index` order. A 0-0 row is not read,
+#'   and a period row only where it does not lower the score the plays carry.
+#' * `sub_type` parsed into the NCAA names: free-throw numbers, the foul class and its flags, the turnover type,
+#'   team turnovers, the timeout type and the coach's challenge outcome.
+#' * The assister's name from the description (`"(Brunson 5 AST)"`) and id: the one teammate in the game the
+#'   name points to.
+#' * `is_paint`, a two-point attempt in the lane (`|x_legacy| <= 80`, `y_legacy <= 137`).
+#' * When the pbp has the release's `off_player_n` / `def_player_n` slots, the on-floor ten in both
+#'   orientations: `off_player_n_id` / `def_player_n_id` and `home_n_player_id` / `away_n_player_id`. The
+#'   offense's side is the team that the first of its five with rows of his own in the game acts for there, or
+#'   the side opposite the first such defender.
+#'
+#' @param pbp A data frame of [load_nba_stats_pbp()] rows, whole games.
+#' @eval .returns_rd("nba_pbp_canonical", class = "data frame")
+#' @return The input's own columns come first, unchanged; the table lists the columns appended after them (a
+#'   column of the same name is replaced). The last 20 come only with the off/def slots.
+#' @export
+#' @family canonical play-by-play functions
+#' @examples
+#' \donttest{
+#'   pbp <- nba_pbp_canonical(load_nba_stats_pbp(2025))
+#'   table(pbp$turnover_type)
+#' }
+nba_pbp_canonical <- function(pbp) {
+  missing <- setdiff(.nba_canonical_needed, names(pbp))
+  if (length(missing) > 0) {
+    cli::cli_abort("nba_pbp_canonical: missing column(s) {.val {missing}}")
+  }
+  at <- trimws(as.character(pbp$action_type))
+  st <- trimws(as.character(pbp$sub_type))
+  named <- !is.na(st) & st != ""
+  is_foul <- at %in% "Foul"
+  is_to <- at %in% "Turnover"
+  ast_name <- stringr::str_match(as.character(pbp$description), "\\(([^()]+?) \\d+ AST\\)")[, 2]
+  sides <- .nba_home_away(pbp)
+  idx <- match(pbp$game_id, sides$game_id)
+  home_team_id <- sides$home_team_id[idx]
+  away_team_id <- sides$away_team_id[idx]
+  score <- .nba_running_score(pbp, at)
+  lineups <- all(c(.nba_canonical_off, .nba_canonical_def) %in% names(pbp))
+  added <- list(
+    home_team_id = home_team_id,
+    away_team_id = away_team_id,
+    home_score = score$home,
+    away_score = score$away,
+    ft_number = suppressWarnings(as.integer(stringr::str_match(st, "(\\d+) of \\d+")[, 2])),
+    ft_attempts = suppressWarnings(as.integer(stringr::str_match(st, "\\d+ of (\\d+)")[, 2])),
+    foul_class = ifelse(is_foul & named, .nba_lookup(st, .nba_foul_class, "personal"), NA_character_),
+    is_shooting_foul = is_foul & startsWith(st, "Shooting") %in% TRUE,
+    is_looseball_foul = is_foul & st %in% "Loose Ball",
+    is_flagrant = is_foul & grepl("Flagrant", st) & !is.na(st),
+    turnover_type = ifelse(is_to & named, .nba_lookup(st, .nba_turnover_type, "other"), NA_character_),
+    is_team_turnover = is_to & .nba_id(pbp$team_id) %in% 0L & (is.na(pbp$player_name) | pbp$player_name == ""),
+    timeout_type = ifelse(at %in% "Timeout", unname(.nba_timeout_type[st]), NA_character_),
+    challenge_outcome = ifelse(
+      at %in% "Instant Replay" & startsWith(st, "Coach Challenge") %in% TRUE,
+      ifelse(grepl("Overturn", st), "accepted", "rejected"),
+      NA_character_
+    ),
+    assist_player_name = ast_name,
+    assist_player_id = as.integer(.nba_assister_ids(pbp, ast_name)),
+    is_paint = (at %in% c("Made Shot", "Missed Shot") & .nba_id(pbp$shot_value) %in% 2L &
+                  (abs(as.numeric(pbp$x_legacy)) <= 80) %in% TRUE & (as.numeric(pbp$y_legacy) <= 137) %in% TRUE)
+  )
+  if (lineups) {
+    added <- c(added, .nba_lineup_ids(pbp, home_team_id, away_team_id))
+  }
+  out <- pbp[setdiff(names(pbp), names(added))]
+  for (name in names(added)) out[[name]] <- added[[name]]
+  out
+}

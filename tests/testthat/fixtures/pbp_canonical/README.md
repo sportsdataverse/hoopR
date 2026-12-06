@@ -1,0 +1,15 @@
+# Canonical-columns parity fixtures
+
+R ports of sportsdataverse-py's canonical play-by-play functions are tested against sportsdataverse-py's own output
+on the same rows.
+
+| File | What |
+|---|---|
+| `ncaa_mbb_pbp_{2015,2026,2027}.parquet` | Whole contests from the `ncaa_mbb_pbp` release, copied from sportsdataverse-py's `tests/fixtures/bb_ncaa_pbp_canonical` (its README has the contest picks: overtime, a non-Division I opponent, the old page format). |
+| `expected_ncaa_pbp_canonical_{year}.parquet` | `contest_id` and the columns sportsdataverse-py's `ncaa_pbp_canonical()` appends to those rows, from sportsdataverse-py 245376c097. |
+| `nba_pbp.parquet` / `wnba_pbp.parquet` | The nine NBA games (1997-2026, including the padded 2001 game 0020000376, of an older build) and the one WNBA game of sportsdataverse-py's `tests/fixtures/nba_pbp_canonical` (its README has the picks). The WNBA pbp has no off/def slots. |
+| `expected_nba_pbp_canonical_{nba,wnba}_pbp.parquet` | `game_id`, `order_index` and the columns sportsdataverse-py's `nba_pbp_canonical()` appends to those rows, from sportsdataverse-py 245376c097. |
+| `{nba,wnba}_possessions.parquet` | The possessions release rows of those games, from the same builds as their pbp (sportsdataverse-py's `tests/fixtures/nba_pbp_canonical`). |
+| `expected_nba_pbp_possession_flags_{nba,wnba}.parquet` | `game_id`, `order_index` and the columns sportsdataverse-py's `nba_pbp_possession_flags()` appends, from sportsdataverse-py 245376c097. |
+
+Regenerate the expected files from sportsdataverse-py when its canonical functions change, and record the sha here.
