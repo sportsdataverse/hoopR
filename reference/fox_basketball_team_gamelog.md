@@ -46,20 +46,20 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_team_gamelog("1"))
 #> ── Fox Sports NBA gamelog ─────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-04 05:11:44 UTC
+#> ℹ Data updated: 2026-12-06 06:24:01 UTC
 #> # A tibble: 165 × 8
 #>    team_id season_type    category game_id game_date opponent stat         value
 #>    <chr>   <chr>          <chr>    <chr>   <chr>     <chr>    <chr>        <chr>
-#>  1 1       REGULAR SEASON scoring  106845  12/2      CHA      fgm          38   
-#>  2 1       REGULAR SEASON scoring  106845  12/2      CHA      fga          84   
-#>  3 1       REGULAR SEASON scoring  106845  12/2      CHA      fg_percent   45.2 
-#>  4 1       REGULAR SEASON scoring  106845  12/2      CHA      ftm          15   
-#>  5 1       REGULAR SEASON scoring  106845  12/2      CHA      fta          15   
-#>  6 1       REGULAR SEASON scoring  106845  12/2      CHA      ft_percent   100.0
-#>  7 1       REGULAR SEASON scoring  106845  12/2      CHA      x3fgm        14   
-#>  8 1       REGULAR SEASON scoring  106845  12/2      CHA      x3fga        38   
-#>  9 1       REGULAR SEASON scoring  106845  12/2      CHA      x3fg_percent 36.8 
-#> 10 1       REGULAR SEASON scoring  106845  12/2      CHA      pts          105  
+#>  1 1       REGULAR SEASON scoring  107734  12/5      @DET     fgm          45   
+#>  2 1       REGULAR SEASON scoring  107734  12/5      @DET     fga          84   
+#>  3 1       REGULAR SEASON scoring  107734  12/5      @DET     fg_percent   53.6 
+#>  4 1       REGULAR SEASON scoring  107734  12/5      @DET     ftm          16   
+#>  5 1       REGULAR SEASON scoring  107734  12/5      @DET     fta          21   
+#>  6 1       REGULAR SEASON scoring  107734  12/5      @DET     ft_percent   76.2 
+#>  7 1       REGULAR SEASON scoring  107734  12/5      @DET     x3fgm        11   
+#>  8 1       REGULAR SEASON scoring  107734  12/5      @DET     x3fga        29   
+#>  9 1       REGULAR SEASON scoring  107734  12/5      @DET     x3fg_percent 37.9 
+#> 10 1       REGULAR SEASON scoring  107734  12/5      @DET     pts          117  
 #> # ℹ 155 more rows
 # }
 ```

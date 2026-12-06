@@ -622,6 +622,8 @@
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_officiating.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_oreb_pct.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_pace.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/nba_pbp_canonical.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/nba_pbp_possession_flags.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_per_minutes.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_per_possessions.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_player_crosswalk.html</loc></url>
@@ -632,6 +634,7 @@
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_playerdashboard.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_possession_lineups.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_possessions.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/nba_possessions_canonical.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_rapm.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_referee_assignments.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nba_schedule.html</loc></url>
@@ -687,6 +690,9 @@
 <url><loc>https://hoopR.sportsdataverse.org/reference/nbl_rosetta_teams.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/ncaa_mbb_NET_rankings.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/ncaa_mbb_teams.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/ncaa_pbp_canonical.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/ncaa_pbp_shot_locations.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/ncaa_possessions_canonical.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/nznbl_competition.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/parameter_descriptions.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/parquet_from_url.html</loc></url>

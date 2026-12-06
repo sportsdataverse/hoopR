@@ -171,14 +171,14 @@ library(hoopR)
 mbb_news <- espn_mbb_news(limit = 10)
 head(mbb_news[, c("headline", "published")])
 #> # A tibble: 6 × 2
-#>   headline                                                             published
-#>   <chr>                                                                <chr>    
-#> 1 UC Santa Barbara Gauchos vs. CSU Bakersfield Roadrunners: Game High… 2026-12-…
-#> 2 Gibson's 21 lead Utah Tech over Weber State 82-77                    2026-12-…
-#> 3 Idaho State secures 86-70 win against Southern Utah                  2026-12-…
-#> 4 Weber State Wildcats vs. Utah Tech Trailblazers: Game Highlights     2026-12-…
-#> 5 Clark's 16 help Montana knock off Northern Arizona 80-62             2026-12-…
-#> 6 UT Rio Grande Valley Vaqueros vs. Nicholls Colonels: Game Highlights 2026-12-…
+#>   headline                                                      published       
+#>   <chr>                                                         <chr>           
+#> 1 Justin Neely scores 16, Colorado beats Colorado State 75-60   2026-12-06T05:5…
+#> 2 Isaac scores 16, UC Irvine knocks off UCSD 77-57              2026-12-06T05:2…
+#> 3 UC San Diego Tritons vs. UC Irvine Anteaters: Game Highlights 2026-12-06T05:1…
+#> 4 Cal Baptist earns 73-62 win over UC Riverside                 2026-12-06T04:4…
+#> 5 Gibson scores 23 as Utah Tech beats Idaho State 84-74         2026-12-06T04:2…
+#> 6 Taylor and Howard knock off Hampton 64-60                     2026-12-06T04:2…
 
 # 2025 MBB season calendar
 mbb_cal <- espn_mbb_calendar(season = 2025)
@@ -312,11 +312,11 @@ glimpse(bio)
 #>   ..$ birth_city    : chr "New Castle"
 #>   ..$ birth_state   : chr "IN"
 #>   ..$ birth_country : chr "USA"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-04 05:20:31"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-06 06:33:35"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
 #>  $ Team    : hoopR_dt [1 × 1] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&region=us"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-04 05:20:31"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-06 06:33:35"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
 #>  $ Position: hoopR_dt [1 × 5] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
@@ -324,22 +324,22 @@ glimpse(bio)
 #>   ..$ display_name: chr "Forward"
 #>   ..$ abbreviation: chr "F"
 #>   ..$ leaf        : logi FALSE
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-04 05:20:31"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-06 06:33:35"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
 #>  $ Status  : hoopR_dt [1 × 4] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
 #>   ..$ name        : chr "Inactive"
 #>   ..$ type        : chr "inactive"
 #>   ..$ abbreviation: chr "Inactive"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-04 05:20:31"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-06 06:33:35"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
 #>  $ College : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-04 05:20:31"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-06 06:33:36"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
 #>  $ Draft   : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-04 05:20:31"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-06 06:33:36"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)

@@ -1515,6 +1515,47 @@ boxes and their season sums (no network calls).
   **Second-chance player season: the player box summed per season and
   season type**
 
+### Canonical Play-by-Play
+
+The NCAA and NBA play-by-play and possessions under one set of names:
+the ids, the offense and defense, the on-floor ten, the event flags, the
+possession box and the shot-chart locations (no network calls; ports of
+sportsdataverse-py).
+
+- [`ncaa_pbp_canonical()`](https://hoopR.sportsdataverse.org/reference/ncaa_pbp_canonical.md)
+  :
+
+  **Add the canonical cross-league columns to NCAA men's play-by-play**
+
+- [`nba_pbp_canonical()`](https://hoopR.sportsdataverse.org/reference/nba_pbp_canonical.md)
+  :
+
+  **Add the canonical cross-league columns to NBA Stats play-by-play**
+
+- [`nba_pbp_possession_flags()`](https://hoopR.sportsdataverse.org/reference/nba_pbp_possession_flags.md)
+  :
+
+  **Add each play's possession offense, defense and flags to NBA Stats
+  play-by-play**
+
+- [`ncaa_possessions_canonical()`](https://hoopR.sportsdataverse.org/reference/ncaa_possessions_canonical.md)
+  :
+
+  **Add the NBA possessions release's columns to NCAA men's
+  possessions**
+
+- [`nba_possessions_canonical()`](https://hoopR.sportsdataverse.org/reference/nba_possessions_canonical.md)
+  :
+
+  **Add the NCAA possessions view's remaining columns to NBA Stats
+  possessions**
+
+- [`ncaa_pbp_shot_locations()`](https://hoopR.sportsdataverse.org/reference/ncaa_pbp_shot_locations.md)
+  :
+
+  **Add the shot chart's location to each field goal of the NCAA
+  play-by-play**
+
 ### NBA Dictionaries & Media
 
 Player / team dictionaries and CDN headshot / logo URL helpers.
@@ -1816,6 +1857,17 @@ Functions exported by hoopR to access the NBA Stats API
 
   **Pace (possessions per 48 minutes)**
 
+- [`nba_pbp_canonical()`](https://hoopR.sportsdataverse.org/reference/nba_pbp_canonical.md)
+  :
+
+  **Add the canonical cross-league columns to NBA Stats play-by-play**
+
+- [`nba_pbp_possession_flags()`](https://hoopR.sportsdataverse.org/reference/nba_pbp_possession_flags.md)
+  :
+
+  **Add each play's possession offense, defense and flags to NBA Stats
+  play-by-play**
+
 - [`nba_per_minutes()`](https://hoopR.sportsdataverse.org/reference/nba_per_minutes.md)
   :
 
@@ -1881,6 +1933,12 @@ Functions exported by hoopR to access the NBA Stats API
   :
 
   **Estimated Possessions**
+
+- [`nba_possessions_canonical()`](https://hoopR.sportsdataverse.org/reference/nba_possessions_canonical.md)
+  :
+
+  **Add the NCAA possessions view's remaining columns to NBA Stats
+  possessions**
 
 - [`nba_rapm()`](https://hoopR.sportsdataverse.org/reference/nba_rapm.md)
   :
@@ -2088,6 +2146,23 @@ Functions exported by hoopR to access NCAA Men’s College Basketball Data
   :
 
   **Scrape NCAA Men's Baskebtall Teams (Division I, II, and III)**
+
+- [`ncaa_pbp_canonical()`](https://hoopR.sportsdataverse.org/reference/ncaa_pbp_canonical.md)
+  :
+
+  **Add the canonical cross-league columns to NCAA men's play-by-play**
+
+- [`ncaa_pbp_shot_locations()`](https://hoopR.sportsdataverse.org/reference/ncaa_pbp_shot_locations.md)
+  :
+
+  **Add the shot chart's location to each field goal of the NCAA
+  play-by-play**
+
+- [`ncaa_possessions_canonical()`](https://hoopR.sportsdataverse.org/reference/ncaa_possessions_canonical.md)
+  :
+
+  **Add the NBA possessions release's columns to NCAA men's
+  possessions**
 
 ## KenPom Data
 

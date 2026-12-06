@@ -47,8 +47,8 @@ Other CEBL Functions:
 # \donttest{
   try(cebl_teams())
 #> ── CEBL Teams from the CEBL Stats API ─────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-04 05:09:11 UTC
-#> # A tibble: 15 × 8
+#> ℹ Data updated: 2026-12-06 06:21:52 UTC
+#> # A tibble: 16 × 8
 #>    team_id name_en        short_name_en name_fr short_name_fr is_active logo_url
 #>      <int> <chr>          <chr>         <chr>   <chr>         <lgl>     <chr>   
 #>  1      16 Vancouver Ban… Vancouver     Les Ba… Vancouver     TRUE      https:/…
@@ -66,6 +66,7 @@ Other CEBL Functions:
 #> 13      19 Brampton Hone… Brampton      Honey … Brampton      TRUE      https:/…
 #> 14      56 Saskatoon Mam… Saskatoon     Saskat… Saskatoon     TRUE      https:/…
 #> 15      24 Winnipeg Sea … Winnipeg      Sea Be… Winnipeg      TRUE      https:/…
+#> 16      57 Kitchener-Wat… KW Titans     Kitche… KW Titans     TRUE      https:/…
 #> # ℹ 1 more variable: icon_url <chr>
 # }
 ```

@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-04 05:10:06 UTC
+#> ℹ Data updated: 2026-12-06 06:22:38 UTC
 #> # A tibble: 5 × 8
 #>         id type  headline       description published premium link_web league_id
 #>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50681731 Recap Gibson's 21 l… — Christia… 2026-12-… FALSE   http://… 41       
-#> 2 50681573 Recap Idaho State s… — Malachi … 2026-12-… FALSE   http://… 41       
-#> 3 50681510 Media Weber State W… Weber Stat… 2026-12-… FALSE   https:/… 41       
-#> 4 50681469 Recap Clark's 16 he… — Jordan C… 2026-12-… FALSE   http://… 41       
-#> 5 50681389 Media UT Rio Grande… UT Rio Gra… 2026-12-… FALSE   https:/… 41       
+#> 1 50700256 Recap Justin Neely … — Justin N… 2026-12-… FALSE   http://… 41       
+#> 2 50700077 Recap Isaac scores … — Tama Isa… 2026-12-… FALSE   http://… 41       
+#> 3 50700017 Media UC San Diego … UC San Die… 2026-12-… FALSE   https:/… 41       
+#> 4 50699799 Recap Cal Baptist e… — Justas S… 2026-12-… FALSE   http://… 41       
+#> 5 50699660 Recap Gibson scores… — Christia… 2026-12-… FALSE   http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-04 05:10:06 UTC
-#> # A tibble: 5 × 8
-#>         id type        headline description published premium link_web league_id
-#>      <int> <chr>       <chr>    <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50681408 Recap       Allen a… — Jarrett … 2026-12-… FALSE   http://… 46       
-#> 2 50681223 Media       Clevela… Cleveland … 2026-12-… FALSE   https:/… 46       
-#> 3 50681055 Media       Washing… Washington… 2026-12-… FALSE   https:/… 46       
-#> 4 50680978 Recap       Heat er… — Giannis … 2026-12-… FALSE   http://… 46       
-#> 5 50680914 HeadlineNe… Klay Th… Klay Thomp… 2026-12-… FALSE   https:/… 46       
+#> ℹ Data updated: 2026-12-06 06:22:38 UTC
+#> # A tibble: 5 × 9
+#>        id type  headline description published premium byline link_web league_id
+#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
+#> 1  4.96e7 Story 2026 NB… "Here's ev… 2026-12-… FALSE   ESPN   https:/… 46       
+#> 2  5.07e7 Head… Grizzli… "Cam Spenc… 2026-12-… FALSE   NA     https:/… 46       
+#> 3  5.07e7 Recap Grizzli… "— Cam Spe… 2026-12-… FALSE   NA     http://… 46       
+#> 4  5.07e7 Media Memphis… "Memphis G… 2026-12-… FALSE   NA     https:/… 46       
+#> 5  5.07e7 Head… Jayson … "Jayson Ta… 2026-12-… FALSE   Vince… https:/… 46       
 # }
 ```

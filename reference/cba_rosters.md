@@ -47,8 +47,8 @@ lists every function in this family.
 # \donttest{
   try(cba_rosters(schedule_id = 100105799))
 #> ── CBA Rosters from data-server.cbaleague.com ─────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-04 05:08:54 UTC
-#> # A tibble: 32 × 38
+#> ℹ Data updated: 2026-12-06 06:21:36 UTC
+#> # A tibble: 32 × 39
 #>    schedule_id side    age birth_date body_data   cn_alias cn_alias_show cn_name
 #>          <int> <chr> <int> <chr>      <chr>       <chr>    <chr>         <chr>  
 #>  1   100105799 home      0 2006-01-24 "{\"cNName… 蔡束林森 蔡束林森      蔡束林森……
@@ -62,7 +62,7 @@ lists every function in this family.
 #>  9   100105799 home      0 1999-06-02 "{\"cNName… 吴骁     吴骁          吴骁   
 #> 10   100105799 home      0 2004-03-19 "{\"cNName… 续峻玮   续峻玮        续峻玮 
 #> # ℹ 22 more rows
-#> # ℹ 30 more variables: created_date <chr>, first_name <chr>, height <int>,
+#> # ℹ 31 more variables: created_date <chr>, first_name <chr>, height <int>,
 #> #   id <chr>, is_captain <lgl>, is_delete <lgl>, is_injury <lgl>,
 #> #   is_three <int>, last_modified_date <chr>, last_name <chr>,
 #> #   match_type_id <int>, nationality <chr>, number <chr>, player_cba_id <int>,

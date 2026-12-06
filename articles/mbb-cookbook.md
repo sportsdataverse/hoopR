@@ -67,7 +67,7 @@ espn_mbb_team(team_id = team_id)                              # identity + recor
 #> # A tibble: 1 × 4
 #>   description    stats         summary type 
 #>   <chr>          <list>        <chr>   <chr>
-#> 1 Overall Record <df [30 × 2]> 6-2     total
+#> 1 Overall Record <df [30 × 2]> 7-2     total
 #> 
 #> $NextEvent
 #> # A tibble: 1 × 4
@@ -488,16 +488,16 @@ espn_mbb_standings(year = season)
 #> # A tibble: 365 × 87
 #>    team_id team             conference avgpointsagainst avgpointsfor gamesbehind
 #>      <int> <chr>            <chr>                 <dbl>        <dbl>       <dbl>
-#>  1    2066 Binghamton Bear… America E…             68.1         69           0  
-#>  2     160 New Hampshire W… America E…             61.8         65.9         0  
-#>  3    2349 UMass Lowell Ri… America E…             66.4         73.7         0  
-#>  4    2803 Bryant Bulldogs  America E…             68.4         68.7         1  
-#>  5     311 Maine Black Bea… America E…             73.7         71.2         1.5
-#>  6    2378 UMBC Retrievers  America E…             75.3         68.1         1.5
-#>  7     399 UAlbany Great D… America E…             75.3         68.2         2  
-#>  8     261 Vermont Catamou… America E…             73.1         73.8         3.5
-#>  9    2885 NJIT Highlanders America E…             78.9         64.2         4.5
-#> 10    2724 Wichita State S… American …             69.9         86.6         0  
+#>  1    2066 Binghamton Bear… America E…             68.8         70.1         0  
+#>  2     160 New Hampshire W… America E…             63.5         66.9         1  
+#>  3    2349 UMass Lowell Ri… America E…             67.2         72.4         1  
+#>  4    2378 UMBC Retrievers  America E…             74           67.8         1.5
+#>  5    2803 Bryant Bulldogs  America E…             68.3         68.3         2  
+#>  6     311 Maine Black Bea… America E…             73           69.4         2.5
+#>  7     399 UAlbany Great D… America E…             76.9         69.8         3  
+#>  8     261 Vermont Catamou… America E…             73.1         73.8         4  
+#>  9    2885 NJIT Highlanders America E…             78.9         64.2         5  
+#> 10    2724 Wichita State S… American …             70.4         87.2         0  
 #> # ℹ 355 more rows
 #> # ℹ 81 more variables: leaguewinpercent <dbl>, losses <dbl>, playoffseed <dbl>,
 #> #   pointdifferential <chr>, pointsagainst <dbl>, pointsfor <dbl>,

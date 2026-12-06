@@ -81,7 +81,7 @@ lists every function in this family.
 # \donttest{
   try(tbf_weeks(competition = "bsl", season = 2027))
 #> ── TBF Weeks ──────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-04 05:17:47 UTC
+#> ℹ Data updated: 2026-12-06 06:31:10 UTC
 #> # A tibble: 30 × 8
 #>    activity_id season competition week  phase phase_name label    is_current
 #>          <int>  <int> <chr>       <chr> <int> <chr>      <chr>    <lgl>     
@@ -93,8 +93,8 @@ lists every function in this family.
 #>  6       22214   2027 bsl         6         1 NA         Hafta 6  FALSE     
 #>  7       22214   2027 bsl         7         1 NA         Hafta 7  FALSE     
 #>  8       22214   2027 bsl         8         1 NA         Hafta 8  FALSE     
-#>  9       22214   2027 bsl         9         1 NA         Hafta 9  TRUE      
-#> 10       22214   2027 bsl         10        1 NA         Hafta 10 FALSE     
+#>  9       22214   2027 bsl         9         1 NA         Hafta 9  FALSE     
+#> 10       22214   2027 bsl         10        1 NA         Hafta 10 TRUE      
 #> # ℹ 20 more rows
 # }
 ```

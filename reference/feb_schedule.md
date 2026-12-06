@@ -67,24 +67,7 @@ Other FEB Functions:
 ``` r
 # \donttest{
   try(feb_schedule(group = 1, season = 2027))
-#> ── FEB schedule from baloncestoenvivo.feb.es ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-04 05:11:13 UTC
-#> # A tibble: 306 × 18
-#>    group season competition round round_label    round_date game_id home_team_id
-#>    <int>  <int> <chr>       <int> <chr>          <date>       <int>        <int>
-#>  1     1   2027 PRIMERA FEB     1 Jornada 1 25/… 2026-09-25 2535725      1009716
-#>  2     1   2027 PRIMERA FEB     1 Jornada 1 25/… 2026-09-25 2535726      1008687
-#>  3     1   2027 PRIMERA FEB     1 Jornada 1 25/… 2026-09-25 2535727      1009713
-#>  4     1   2027 PRIMERA FEB     1 Jornada 1 25/… 2026-09-25 2535728      1009110
-#>  5     1   2027 PRIMERA FEB     1 Jornada 1 25/… 2026-09-25 2535729      1009109
-#>  6     1   2027 PRIMERA FEB     1 Jornada 1 25/… 2026-09-25 2535730      1010493
-#>  7     1   2027 PRIMERA FEB     1 Jornada 1 25/… 2026-09-25 2535731      1009095
-#>  8     1   2027 PRIMERA FEB     1 Jornada 1 25/… 2026-09-25 2535732      1008797
-#>  9     1   2027 PRIMERA FEB     1 Jornada 1 25/… 2026-09-25 2535733      1009584
-#> 10     1   2027 PRIMERA FEB     2 Jornada 2 02/… 2026-10-02 2535734      1009072
-#> # ℹ 296 more rows
-#> # ℹ 10 more variables: home_team <chr>, away_team_id <int>, away_team <chr>,
-#> #   result_text <chr>, home_score <int>, away_score <int>, status <chr>,
-#> #   weekday <chr>, date <date>, time <chr>
+#> Error in feb_schedule(group = 1, season = 2027) : 
+#>   baloncestoenvivo.feb.es/calendario.aspx answered HTTP 403, not 200.
 # }
 ```

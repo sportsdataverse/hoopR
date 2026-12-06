@@ -39,7 +39,7 @@ lists every function in this family.
 # \donttest{
   try(cba_match_types())
 #> ── CBA Match Types from data-server.cbaleague.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-04 05:08:48 UTC
+#> ℹ Data updated: 2026-12-06 06:21:30 UTC
 #> # A tibble: 5 × 3
 #>   is_default key    value
 #>        <int> <chr>  <chr>

@@ -87,8 +87,8 @@ Other CEBL Functions:
 # \donttest{
   try(cebl_seasons())
 #> ── CEBL Seasons from the CEBL Stats API ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-04 05:09:09 UTC
-#> # A tibble: 8 × 4
+#> ℹ Data updated: 2026-12-06 06:21:50 UTC
+#> # A tibble: 9 × 4
 #>   season_id season is_active is_live
 #>       <int>  <int> <lgl>     <lgl>  
 #> 1         1   2019 FALSE     FALSE  
@@ -99,5 +99,6 @@ Other CEBL Functions:
 #> 6         6   2024 FALSE     FALSE  
 #> 7         7   2025 FALSE     FALSE  
 #> 8         8   2026 TRUE      TRUE   
+#> 9         9   2027 FALSE     FALSE  
 # }
 ```

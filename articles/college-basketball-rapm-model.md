@@ -297,11 +297,11 @@ nba_poss <- load_nba_stats_possessions(seasons = 2025) |>
 
 c(possessions = nrow(nba_poss), games = n_distinct(nba_poss$game_id))
 #> possessions       games 
-#>      245646        1230
+#>      245661        1230
 
 fit_time <- system.time(my_rapm <- nba_rapm(nba_poss))
 round(fit_time[["elapsed"]], 1)
-#> [1] 10.5
+#> [1] 8.6
 
 my_rapm |>
   summarise(players = n(),

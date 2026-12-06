@@ -448,6 +448,44 @@ in full in the sections below.
   parity test adds NBA 401810108 and men’s college 401824858, 401829458
   and 401827664 (2025-26).
 
+#### **Canonical play-by-play (ports of sportsdataverse-py)**
+
+- [`ncaa_pbp_canonical()`](https://hoopR.sportsdataverse.org/reference/ncaa_pbp_canonical.md)
+  gives the NCAA men’s play-by-play the names the NBA play-by-play uses:
+  `order_index`, `possession_number`, `seconds_remaining`, the ESPN team
+  ids, the offense and defense of each row and their players, and the
+  `is_*` event flags.
+- [`nba_pbp_canonical()`](https://hoopR.sportsdataverse.org/reference/nba_pbp_canonical.md)
+  gives the NBA Stats play-by-play the NCAA’s names: each side’s team
+  id, the posted score carried forward, the free-throw, foul, turnover,
+  timeout and challenge classes, the assister’s name and id, `is_paint`,
+  and the on-floor ten in both orientations (`off_player_n_id` /
+  `def_player_n_id`, `home_n_player_id` / `away_n_player_id`).
+- [`nba_pbp_possession_flags()`](https://hoopR.sportsdataverse.org/reference/nba_pbp_possession_flags.md)
+  puts each possession’s offense, defense, `is_transition` and
+  `is_garbage_time` on its play-by-play rows, with the NCAA’s
+  event-level `is_second_chance` and `is_from_turnover`.
+- [`ncaa_possessions_canonical()`](https://hoopR.sportsdataverse.org/reference/ncaa_possessions_canonical.md)
+  gives the NCAA men’s possessions the NBA possessions release’s names:
+  the ESPN team ids, `is_home_offense`, the players by role, the order
+  range and clock, each side’s score before the possession, the
+  offense’s box (`fg2a`..`tov`, `points`) and logical flags. A team
+  rebound the shooting team takes after its own miss
+  (`Deadball Rebound`) counts as an offensive rebound.
+- [`nba_possessions_canonical()`](https://hoopR.sportsdataverse.org/reference/nba_possessions_canonical.md)
+  adds the rest to the NBA and WNBA possessions: `home_team_id` /
+  `away_team_id`, `is_home_offense`, `start_score_off` /
+  `start_score_def`, `duration_seconds` from the change of possession,
+  `is_assisted` and `off_player_n_id` / `def_player_n_id`, with `NA` for
+  the columns the WNBA release lacks.
+- [`ncaa_pbp_shot_locations()`](https://hoopR.sportsdataverse.org/reference/ncaa_pbp_shot_locations.md)
+  pairs each NCAA field goal with its shot-chart shot, by time and then
+  by shooter sequence, and adds `shot_x`, `shot_y`, `shot_distance`,
+  `shot_zone` and `shot_match`.
+- All six are ports of the `sportsdataverse-py` functions of the same
+  names, and their tests check the values against `sportsdataverse-py`’s
+  output on the same release rows.
+
 #### **ESPN**
 
 - Every ESPN play-by-play result carries `play_id`, a character copy of
