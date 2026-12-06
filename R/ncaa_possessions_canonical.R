@@ -95,7 +95,8 @@
     # a defensive rebound filed under the rebounder's own (new) possession ended the one before it
     dreb_next = et %in% "Defensive Rebound" & offense,
     # a missed field goal or free throw by the offense: a rebound has a miss to end
-    missed = (rows$is_missed_shot | (rows$is_free_throw & !made)) & offense,
+    # (a free throw with no result is no miss, as polars' null comparison)
+    missed = (rows$is_missed_shot | (rows$is_free_throw & !made & !is.na(rows$event_result))) & offense,
     team = poss_team,
     tov = rows$is_turnover & offense
   )
@@ -135,7 +136,9 @@
 #'   offense's box. `points` is the offense's own (`2 * fg2m + 3 * fg3m + ftm`); the release's `pts` also counts
 #'   the few defense points its play-by-play files under the possession.
 #' * `is_second_chance` is `oreb > 0`. A team rebound the shooting team takes after its own missed shot is logged
-#'   `Deadball Rebound`; it counts, except at the period's buzzer or after a free throw.
+#'   `Deadball Rebound`; it counts, except at the period's buzzer or after a free throw. The defense's after the
+#'   offense's missed field goal counts in `dreb`, and so does a defensive rebound filed under the rebounder's next
+#'   possession, in the possession before (when that is the other team's, just before in the same period, with a miss).
 #' * `duration_seconds` and `seconds_to_first_shot` count from the change of possession; `start_seconds_remaining`
 #'   is the first play-by-play row's clock, which can be later.
 #'

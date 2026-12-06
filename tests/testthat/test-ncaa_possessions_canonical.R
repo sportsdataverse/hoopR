@@ -45,4 +45,9 @@ test_that(".ncaa_filed_next_credit() credits only when every guard holds", {
   expect_identical(.ncaa_filed_next_credit(box_of(poss_num = 3L)), c(0L, 0L))
   expect_identical(.ncaa_filed_next_credit(box_of(missed = FALSE)), c(0L, 0L))
   expect_identical(.ncaa_filed_next_credit(box_of(dreb = 1L)), c(0L, 0L))
+  # two rebounds credited at once; the last possession of a contest has no next one
+  two <- box_of()
+  two$dreb_next <- c(0L, 2L)
+  expect_identical(.ncaa_filed_next_credit(two), c(2L, 0L))
+  expect_identical(.ncaa_filed_next_credit(box_of()[1]), 0L)
 })

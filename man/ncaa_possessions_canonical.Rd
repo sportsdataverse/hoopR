@@ -75,7 +75,9 @@ values on the same rows.
 offense's box. \code{points} is the offense's own (\code{2 * fg2m + 3 * fg3m + ftm}); the release's \code{pts} also counts
 the few defense points its play-by-play files under the possession.
 \item \code{is_second_chance} is \code{oreb > 0}. A team rebound the shooting team takes after its own missed shot is logged
-\verb{Deadball Rebound}; it counts, except at the period's buzzer or after a free throw.
+\verb{Deadball Rebound}; it counts, except at the period's buzzer or after a free throw. The defense's after the
+offense's missed field goal counts in \code{dreb}, and so does a defensive rebound filed under the rebounder's next
+possession, in the possession before (when that is the other team's, just before in the same period, with a miss).
 \item \code{duration_seconds} and \code{seconds_to_first_shot} count from the change of possession; \code{start_seconds_remaining}
 is the first play-by-play row's clock, which can be later.
 }
