@@ -134,8 +134,8 @@ nba_possessions_canonical <- function(possessions, pbp) {
     away_team_id = away_id,
     is_home_offense = home_off,
     # NA where the side is unknown, never the other side's score
-    start_score_off = ifelse(home_off, h0, a0),
-    start_score_def = ifelse(home_off, a0, h0),
+    start_score_off = data.table::fifelse(home_off, h0, a0),
+    start_score_def = data.table::fifelse(home_off, a0, h0),
     duration_seconds = ifelse(is.na(prev_end), opening, prev_end) - end_clock,
     is_assisted = context$ctx$is_assisted[at]
   )

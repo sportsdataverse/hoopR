@@ -11,7 +11,7 @@
   nth <- function(key) {
     ok <- !is.na(key)
     n <- integer(length(key))
-    n[ok] <- stats::ave(seq_along(key)[ok], key[ok], FUN = seq_along)
+    n[ok] <- data.table::rowid(key[ok])
     ifelse(ok, paste(key, n, sep = "\r"), NA_character_)
   }
   l <- nth(left)
@@ -71,13 +71,13 @@ ncaa_pbp_shot_locations <- function(pbp, shots) {
   value <- suppressWarnings(as.integer(pbp$shot_value))
   result <- as.character(pbp$event_result)
   fg <- which(value %in% c(2L, 3L) & result %in% c("made", "missed"))
-  clock <- strsplit(as.character(pbp$clock[fg]), ":", fixed = TRUE)
-  part <- function(i) suppressWarnings(as.numeric(vapply(clock, function(p) if (length(p) >= i) p[i] else NA_character_, "")))
-  minutes <- part(1)
-  minutes[minutes != floor(minutes)] <- NA
+  clock <- as.character(pbp$clock[fg])
+  minutes <- sub(":.*", "", clock)
+  minutes <- ifelse(grepl("^[0-9]+$", minutes), suppressWarnings(as.numeric(minutes)), NA_real_)
+  seconds <- ifelse(grepl(":", clock, fixed = TRUE), sub("^[^:]*:([^:]*).*$", "\\1", clock), NA_character_)
   f <- list(
     contest = as.character(pbp$contest_id[fg]), period = suppressWarnings(as.integer(pbp$period[fg])),
-    sec = minutes * 60 + part(2), made = result[fg] == "made", value = value[fg],
+    sec = minutes * 60 + suppressWarnings(as.numeric(seconds)), made = result[fg] == "made", value = value[fg],
     shooter = as.character(pbp$player_1_id[fg])
   )
   # the chart in game order: timed shots by period and seconds left (tenths included, ties as given), untimed last
@@ -90,7 +90,7 @@ ncaa_pbp_shot_locations <- function(pbp, shots) {
     shooter = as.character(shots$shooter_player_id)[so]
   )
   # pass 1: time
-  timed_s <- ifelse(is.na(s$sec), NA_character_, .ncaa_key(s$contest, s$period, s$sec, s$made, s$value))
+  timed_s <- .ncaa_key(s$contest, s$period, s$sec, s$made, s$value)
   timed <- .ncaa_nth_pairs(.ncaa_key(f$contest, f$period, f$sec, f$made, f$value), timed_s)
   disagree <- !is.na(timed) & (f$shooter != s$shooter[timed]) %in% TRUE
   timed[disagree] <- NA

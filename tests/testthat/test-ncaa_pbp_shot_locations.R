@@ -48,3 +48,10 @@ test_that("ncaa_pbp_shot_locations() drops a time pair whose shooters disagree",
   expect_lt(sum(moved$shot_match %in% "time"), sum(got$shot_match %in% "time"))
   expect_false(any(moved$shot_match %in% "sequence"))
 })
+
+test_that("ncaa_pbp_shot_locations() returns a data.table the caller can still update by reference", {
+  skip_if_not_installed("arrow")
+  pbp <- data.table::as.data.table(.read_pbp_canonical("shot_join_mbb_2027_pbp"))
+  got <- ncaa_pbp_shot_locations(pbp, .read_pbp_canonical("shot_join_mbb_2027_shots"))
+  expect_no_warning(got[, extra := 1L])
+})

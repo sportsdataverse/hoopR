@@ -118,6 +118,7 @@
 .nba_append <- function(df, added) {
   for (name in intersect(names(added), names(df))) df[[name]] <- NULL
   for (name in names(added)) df[[name]] <- added[[name]]
+  if (data.table::is.data.table(df)) df <- data.table::setalloccol(df)
   df
 }
 

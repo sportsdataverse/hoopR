@@ -44,6 +44,7 @@ test_that("nba_possessions_canonical() runs twice, fills the WNBA's missing colu
   expect_error(nba_possessions_canonical(overlap, pbp), "same\\s+order_index")
   expect_no_warning(empty <- nba_possessions_canonical(poss[0, ], pbp))
   expect_identical(names(empty), names(got))
+  expect_identical(vapply(empty, typeof, ""), vapply(got, typeof, ""))
 })
 
 test_that("nba_possessions_canonical() counts only the offense's assisted baskets", {
