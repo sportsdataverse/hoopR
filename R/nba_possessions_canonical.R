@@ -40,8 +40,12 @@
   at <- match(paste(cover$game_id, cover$order_index), paste(game, ord))
   cover <- cover[!is.na(at)]
   at <- at[!is.na(at)]
-  cover[, `:=`(ord = ord[at], h = before("home_score")[at], a = before("away_score")[at],
-               assisted = assisted[at] & (.nba_id(rows$team_id)[at] == offense))]
+  # plain assignment: codetools checks a multi-argument `:=` call against rlang's two-argument `:=`, imported in
+  # R/utils.R (an R CMD check NOTE)
+  cover$ord <- ord[at]
+  cover$h <- before("home_score")[at]
+  cover$a <- before("away_score")[at]
+  cover$assisted <- assisted[at] & (.nba_id(rows$team_id)[at] == cover$offense)
   ctx <- cover[order(ord), list(h0 = h[1], a0 = a[1], is_assisted = any(assisted, na.rm = TRUE)),
                by = c("game_id", "poss")]
   teams <- data.table::data.table(game_id = game, home = rows$home_team_id, away = rows$away_team_id)[

@@ -84,9 +84,9 @@
   box <- dt[!is.na(dt$poss_num), list(
     period = period[1],
     start_order_index = order_index[1],
-    end_order_index = order_index[.N],
+    end_order_index = order_index[length(order_index)],
     start_seconds_remaining = seconds_remaining[1],
-    end_seconds_remaining = seconds_remaining[.N],
+    end_seconds_remaining = seconds_remaining[length(seconds_remaining)],
     start_score_off = as.integer(off_before[1]),
     start_score_def = as.integer(def_before[1]),
     fg2m = sum(fg2m), fg2a = sum(fg2a), fg3m = sum(fg3m), fg3a = sum(fg3a),
