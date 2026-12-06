@@ -45,7 +45,7 @@ lists every function in this family.
 # \donttest{
   try(cba_team_options(season = 2026))
 #> ── CBA Team Options from data-server.cbaleague.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 10:42:19 UTC
+#> ℹ Data updated: 2026-12-06 12:10:22 UTC
 #> # A tibble: 20 × 3
 #>    is_default key          value    
 #>         <int> <chr>        <chr>    

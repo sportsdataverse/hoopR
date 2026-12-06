@@ -65,7 +65,7 @@ lists every function in this family.
     euroleague_game_report(competition_code = "E", season_code = "E2025", game_code = 1)
   })
 #> ── EuroLeague game report from api-live.euroleague.net ────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 10:43:48 UTC
+#> ℹ Data updated: 2026-12-06 12:11:55 UTC
 #> # A tibble: 1 × 45
 #>   game_code round round_alias round_name played date              confirmed_date
 #>   <chr>     <int> <chr>       <chr>      <lgl>  <chr>             <lgl>         

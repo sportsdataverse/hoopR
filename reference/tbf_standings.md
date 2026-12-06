@@ -89,22 +89,22 @@ lists every function in this family.
 # \donttest{
   try(tbf_standings(competition = "bsl", season = 2027))
 #> ── TBF Standings ──────────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 10:51:23 UTC
+#> ℹ Data updated: 2026-12-06 12:19:34 UTC
 #> # A tibble: 16 × 18
 #>    season competition group activity_id team_process_id team_name     week  rank
 #>     <int> <chr>       <chr>       <int>           <int> <chr>        <int> <int>
 #>  1   2027 bsl         NA          22214          265991 BAHÇEŞEHİR …    10     1
-#>  2   2027 bsl         NA          22214          266026 GALATASARAY…    10     2
-#>  3   2027 bsl         NA          22214          266030 TÜRK TELEKOM    10     3
-#>  4   2027 bsl         NA          22214          266027 KARŞIYAKA       10     4
-#>  5   2027 bsl         NA          22214          265990 ANADOLU EFES    10     5
-#>  6   2027 bsl         NA          22214          266025 FENERBAHÇE …    10     6
+#>  2   2027 bsl         NA          22214          266025 FENERBAHÇE …    10     2
+#>  3   2027 bsl         NA          22214          266026 GALATASARAY…    10     3
+#>  4   2027 bsl         NA          22214          266030 TÜRK TELEKOM    10     4
+#>  5   2027 bsl         NA          22214          266027 KARŞIYAKA       10     5
+#>  6   2027 bsl         NA          22214          265990 ANADOLU EFES    10     6
 #>  7   2027 bsl         NA          22214          266048 ALİAĞA PETK…    10     7
 #>  8   2027 bsl         NA          22214          265992 BEŞİKTAŞ FU…    10     8
 #>  9   2027 bsl         NA          22214          265995 TOFAŞ           10     9
-#> 10   2027 bsl         NA          22214          266024 ESENLER ERO…    10    10
-#> 11   2027 bsl         NA          22214          265993 PİZZABULLS …    10    11
-#> 12   2027 bsl         NA          22214          266029 TRABZONSPOR     10    12
+#> 10   2027 bsl         NA          22214          266029 TRABZONSPOR     10    10
+#> 11   2027 bsl         NA          22214          266024 ESENLER ERO…    10    11
+#> 12   2027 bsl         NA          22214          265993 PİZZABULLS …    10    12
 #> 13   2027 bsl         NA          22214          266028 YUKATEL DEN…    10    13
 #> 14   2027 bsl         NA          22214          265994 GLİNT ÇAYIR…    10    14
 #> 15   2027 bsl         NA          22214          268222 BİOTEKNO KÖ…    10    15

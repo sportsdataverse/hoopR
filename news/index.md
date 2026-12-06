@@ -475,7 +475,12 @@ in full in the sections below.
   after the offense’s missed field goal, and a defensive rebound filed
   under the rebounder’s next possession, count in `dreb`
   (sportsdataverse-py
-  [\#1578](https://github.com/sportsdataverse/hoopR/issues/1578)).
+  [\#1578](https://github.com/sportsdataverse/hoopR/issues/1578)); an
+  offensive rebound filed under the other team’s next possession counts
+  in `oreb` of the rebounder’s possession before it, or after it when
+  the next one has no shot, free throw or turnover of its own
+  (sportsdataverse-py
+  [\#1580](https://github.com/sportsdataverse/hoopR/issues/1580)).
 - [`nba_possessions_canonical()`](https://hoopR.sportsdataverse.org/reference/nba_possessions_canonical.md)
   adds the rest to the NBA and WNBA possessions: `home_team_id` /
   `away_team_id`, `is_home_offense`, `start_score_off` /

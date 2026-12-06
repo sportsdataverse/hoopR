@@ -65,7 +65,7 @@ lists every function in this family.
 # \donttest{
   try(bleague_shots(schedule_key = 504734))
 #> ── B.LEAGUE shots from b-league.s3.amazonaws.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 10:42:00 UTC
+#> ℹ Data updated: 2026-12-06 12:10:04 UTC
 #> # A tibble: 134 × 23
 #>    schedule_key season feed  period event_no team_side team_id player_id 
 #>           <int>  <int> <chr>  <int>    <int> <chr>     <chr>   <chr>     

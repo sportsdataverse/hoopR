@@ -59,7 +59,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gamepage_pbp(game_id = 100720, comp = 208182))
 #> ── FIBA gamepage_pbp from fiba.basketball ─────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 10:44:04 UTC
+#> ℹ Data updated: 2026-12-06 12:12:15 UTC
 #> # A tibble: 497 × 26
 #>    game_id competition_id statistic_system period period_number action_id order
 #>      <int>          <int> <chr>            <chr>          <int> <chr>     <int>

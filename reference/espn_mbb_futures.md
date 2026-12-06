@@ -82,7 +82,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_futures(season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Season Futures ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 10:42:57 UTC
+#> ℹ Data updated: 2026-12-06 12:11:01 UTC
 #> # A tibble: 1,793 × 11
 #>    season league    market_id market_name market_type market_display provider_id
 #>     <int> <chr>         <int> <chr>       <chr>       <chr>          <chr>      
@@ -103,7 +103,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_futures(season = 2025)
 #> ── ESPN NBA Season Futures ────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 10:42:58 UTC
+#> ℹ Data updated: 2026-12-06 12:11:02 UTC
 #> # A tibble: 578 × 11
 #>    season league market_id market_name  market_type market_display   provider_id
 #>     <int> <chr>      <int> <chr>        <chr>       <chr>            <chr>      
