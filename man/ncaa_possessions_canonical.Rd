@@ -51,7 +51,7 @@ A data frame.
   fta \tab integer \tab The offense's free-throw attempts in the possession. \cr
   ftm \tab integer \tab The offense's made free throws in the possession. \cr
   oreb \tab integer \tab The offense's offensive rebounds in the possession. A team rebound the shooting team takes after its own missed shot (logged Deadball Rebound) counts, looking past a block, foul, steal, substitution or timeout in between; not one at the period's buzzer or after a free throw. \cr
-  dreb \tab integer \tab The defense's defensive rebounds in the possession; a rebound the play-by-play files under the wrong side's possession is not counted (1.8\% of 2026's). \cr
+  dreb \tab integer \tab The defense's defensive rebounds in the possession, with its team rebounds (\code{Deadball Rebound}) after the offense's missed field goal, as the offense's own count in \code{oreb}; a defensive rebound the play-by-play files under the rebounder's own next possession counts here when this possession is the other team's, just before it in the same period, with a miss and no defensive rebound of its own. \cr
   tov \tab integer \tab The offense's turnovers in the possession. \cr
   is_second_chance \tab logical \tab True when the possession has an offensive rebound (\code{oreb > 0}). The NBA possessions release's own flag also requires the rebound to extend the possession. A rebound the play-by-play files under the wrong side's possession is missed (about 1,300 2026 possessions). \cr
   is_transition \tab logical \tab The release's transition flag as a Boolean: the possession's first event comes within 10 seconds of the previous one, after a possession that ended on a terminal event (8 seconds and a field-goal attempt for the NBA). \cr

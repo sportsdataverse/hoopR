@@ -32,3 +32,17 @@ test_that("ncaa_possessions_canonical() runs twice, takes a data.table and check
   expect_no_warning(empty <- ncaa_possessions_canonical(poss[0, ], pbp[0, ]))
   expect_identical(names(empty), names(got))
 })
+
+test_that(".ncaa_filed_next_credit() credits only when every guard holds", {
+  # A misses, B's defensive rebound filed under B's next possession: back to A; each guard alone stops it
+  box_of <- function(team = "B", period = 1L, poss_num = 2L, missed = TRUE, dreb = 0L) {
+    data.table::data.table(contest_id = c("c", "c"), poss_num = c(1L, poss_num), period = c(1L, period),
+                           team = c("A", team), missed = c(missed, FALSE), dreb = c(dreb, 0L), dreb_next = c(0L, 1L))
+  }
+  expect_identical(.ncaa_filed_next_credit(box_of()), c(1L, 0L))
+  expect_identical(.ncaa_filed_next_credit(box_of(team = "A")), c(0L, 0L))
+  expect_identical(.ncaa_filed_next_credit(box_of(period = 2L)), c(0L, 0L))
+  expect_identical(.ncaa_filed_next_credit(box_of(poss_num = 3L)), c(0L, 0L))
+  expect_identical(.ncaa_filed_next_credit(box_of(missed = FALSE)), c(0L, 0L))
+  expect_identical(.ncaa_filed_next_credit(box_of(dreb = 1L)), c(0L, 0L))
+})

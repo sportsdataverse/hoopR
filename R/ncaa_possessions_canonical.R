@@ -32,6 +32,16 @@
   dt[, v := data.table::nafill(as.numeric(v), type = "locf"), by = "g"]$v
 }
 
+## the defensive rebounds the next possession's rows hold that end this possession (0 otherwise): the next possession
+## must be the other team's, in the same period and numbered next, and this one must have a miss to end and no
+## defensive rebound of its own. `box` is sorted by (contest_id, poss_num)
+.ncaa_filed_next_credit <- function(box) {
+  following <- function(x) rev(.ncaa_lag_by(rev(x), rev(box$contest_id)))
+  ok <- (following(box$team) != box$team) %in% TRUE & (following(box$period) == box$period) %in% TRUE &
+    (following(box$poss_num) - box$poss_num == 1) %in% TRUE & box$missed %in% TRUE & box$dreb %in% 0L
+  data.table::fifelse(ok, data.table::fcoalesce(following(box$dreb_next), 0L), 0L)
+}
+
 ## per (contest_id, poss_num): the order range, the clock, the score before it and the offense's box
 .ncaa_possession_box <- function(pbp) {
   rows <- ncaa_pbp_canonical(pbp)
@@ -62,7 +72,10 @@
   missed_by <- ifelse(aside, NA_character_, ifelse(rows$is_missed_shot, event_team, ""))
   last_missed_by <- .ncaa_locf_by(.ncaa_lag_by(missed_by, contest), contest)
   buzzer <- (rows$seconds_remaining == 0) %in% TRUE
-  deadball_oreb <- et %in% "Deadball Rebound" & (last_missed_by == event_team) %in% TRUE & !buzzer
+  deadball <- et %in% "Deadball Rebound" & !buzzer
+  deadball_oreb <- deadball & (last_missed_by == event_team) %in% TRUE
+  # the other team's after that miss is a defensive rebound, as the NBA builder credits team rebounds to both sides
+  deadball_dreb <- deadball & (last_missed_by != event_team) %in% TRUE & (last_missed_by != "") %in% TRUE
   dt <- data.table::data.table(
     contest_id = contest,
     poss_num = rows$possession_number,
@@ -78,7 +91,12 @@
     ftm = rows$is_free_throw & made & offense,
     fta = rows$is_free_throw & offense,
     oreb = (et %in% "Offensive Rebound" | deadball_oreb) & offense,
-    dreb = et %in% "Defensive Rebound" & defense,
+    dreb = (et %in% "Defensive Rebound" | deadball_dreb) & defense,
+    # a defensive rebound filed under the rebounder's own (new) possession ended the one before it
+    dreb_next = et %in% "Defensive Rebound" & offense,
+    # a missed field goal or free throw by the offense: a rebound has a miss to end
+    missed = (rows$is_missed_shot | (rows$is_free_throw & !made)) & offense,
+    team = poss_team,
     tov = rows$is_turnover & offense
   )
   box <- dt[!is.na(dt$poss_num), list(
@@ -90,8 +108,14 @@
     start_score_off = as.integer(off_before[1]),
     start_score_def = as.integer(def_before[1]),
     fg2m = sum(fg2m), fg2a = sum(fg2a), fg3m = sum(fg3m), fg3a = sum(fg3a),
-    ftm = sum(ftm), fta = sum(fta), oreb = sum(oreb), dreb = sum(dreb), tov = sum(tov)
+    ftm = sum(ftm), fta = sum(fta), oreb = sum(oreb), dreb = sum(dreb), dreb_next = sum(dreb_next), tov = sum(tov),
+    team = team[1], missed = any(missed)
   ), by = c("contest_id", "poss_num")]
+  box <- box[order(box$contest_id, box$poss_num)]
+  box$dreb <- box$dreb + .ncaa_filed_next_credit(box)
+  box$dreb_next <- NULL
+  box$team <- NULL
+  box$missed <- NULL
   # the possession's place in its period, from the whole contest's play-by-play (not the possessions given)
   box[, number_in_period := match(poss_num, sort(unique(poss_num))), by = c("contest_id", "period")]
   box
