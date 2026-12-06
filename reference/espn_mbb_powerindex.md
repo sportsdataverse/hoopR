@@ -96,7 +96,7 @@ Saiem Gilani
   # Interactive only: every team's power index for a season, 2-5 s.
   espn_mbb_powerindex(season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Season Power Index ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 07:44:52 UTC
+#> ℹ Data updated: 2026-12-06 08:26:32 UTC
 #> # A tibble: 1,475 × 12
 #>    league         season season_type team_id stat_name abbreviation display_name
 #>    <chr>           <int>       <int> <chr>   <chr>     <chr>        <chr>       
@@ -117,7 +117,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_powerindex(season = 2025)
 #> ── ESPN NBA Season Power Index ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 07:44:55 UTC
+#> ℹ Data updated: 2026-12-06 08:26:36 UTC
 #> # A tibble: 4,260 × 12
 #>    league season season_type team_id stat_name     abbreviation display_name
 #>    <chr>   <int>       <int> <chr>   <chr>         <chr>        <chr>       

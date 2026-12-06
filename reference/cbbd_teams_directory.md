@@ -38,7 +38,7 @@ Other CBD Teams Functions:
 ``` r
 # \donttest{
   try(cbbd_teams_directory(season = 2025))
-#> ✖ 2026-12-06 07:43:43.204128: Invalid arguments or no team directory data available!
+#> ✖ 2026-12-06 08:25:25.541901: Invalid arguments or no team directory data available!
 #> ✖ Args: season = 2025
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> list()
