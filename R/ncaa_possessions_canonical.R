@@ -138,7 +138,8 @@
 #' * `is_second_chance` is `oreb > 0`. A team rebound the shooting team takes after its own missed shot is logged
 #'   `Deadball Rebound`; it counts, except at the period's buzzer or after a free throw. The defense's after the
 #'   offense's missed field goal counts in `dreb`, and so does a defensive rebound filed under the rebounder's next
-#'   possession, in the possession before (when that is the other team's, just before in the same period, with a miss).
+#'   possession, in the possession before (when that is the other team's, just before in the same period, with a miss
+#'   and no defensive rebound of its own).
 #' * `duration_seconds` and `seconds_to_first_shot` count from the change of possession; `start_seconds_remaining`
 #'   is the first play-by-play row's clock, which can be later.
 #'

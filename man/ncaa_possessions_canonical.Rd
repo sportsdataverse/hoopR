@@ -77,7 +77,8 @@ the few defense points its play-by-play files under the possession.
 \item \code{is_second_chance} is \code{oreb > 0}. A team rebound the shooting team takes after its own missed shot is logged
 \verb{Deadball Rebound}; it counts, except at the period's buzzer or after a free throw. The defense's after the
 offense's missed field goal counts in \code{dreb}, and so does a defensive rebound filed under the rebounder's next
-possession, in the possession before (when that is the other team's, just before in the same period, with a miss).
+possession, in the possession before (when that is the other team's, just before in the same period, with a miss
+and no defensive rebound of its own).
 \item \code{duration_seconds} and \code{seconds_to_first_shot} count from the change of possession; \code{start_seconds_remaining}
 is the first play-by-play row's clock, which can be later.
 }
