@@ -991,7 +991,7 @@ utils::globalVariables(c("where"))
 utils::globalVariables(c(
   "v", "r", "person_id", "team_id", "game_id", "own_name", "nkey", "h", "a", "offense", "ord", "home", "away", "open",
   "assisted", "poss_num", "period", "order_index", "seconds_remaining", "off_before", "def_before", "fg2m", "fg2a",
-  "fg3m", "fg3a", "ftm", "fta", "oreb", "dreb", "tov", "number_in_period", "rows", "shot", "dreb_next", "team", "missed"
+  "fg3m", "fg3a", "ftm", "fta", "oreb", "dreb", "tov", "number_in_period", "rows", "shot", "dreb_next", "poss_team_first", "missed"
 ))
 
 

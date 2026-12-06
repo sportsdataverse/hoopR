@@ -37,7 +37,7 @@
 ## defensive rebound of its own. `box` is sorted by (contest_id, poss_num)
 .ncaa_filed_next_credit <- function(box) {
   following <- function(x) rev(.ncaa_lag_by(rev(x), rev(box$contest_id)))
-  ok <- (following(box$team) != box$team) %in% TRUE & (following(box$period) == box$period) %in% TRUE &
+  ok <- (following(box$poss_team_first) != box$poss_team_first) %in% TRUE & (following(box$period) == box$period) %in% TRUE &
     (following(box$poss_num) - box$poss_num == 1) %in% TRUE & box$missed %in% TRUE & box$dreb %in% 0L
   data.table::fifelse(ok, data.table::fcoalesce(following(box$dreb_next), 0L), 0L)
 }
@@ -97,7 +97,7 @@
     # a missed field goal or free throw by the offense: a rebound has a miss to end
     # (a free throw with no result is no miss, as polars' null comparison)
     missed = (rows$is_missed_shot | (rows$is_free_throw & !made & !is.na(rows$event_result))) & offense,
-    team = poss_team,
+    poss_team_first = poss_team,
     tov = rows$is_turnover & offense
   )
   box <- dt[!is.na(dt$poss_num), list(
@@ -110,12 +110,12 @@
     start_score_def = as.integer(def_before[1]),
     fg2m = sum(fg2m), fg2a = sum(fg2a), fg3m = sum(fg3m), fg3a = sum(fg3a),
     ftm = sum(ftm), fta = sum(fta), oreb = sum(oreb), dreb = sum(dreb), dreb_next = sum(dreb_next), tov = sum(tov),
-    team = team[1], missed = any(missed)
+    poss_team_first = poss_team_first[1], missed = any(missed)
   ), by = c("contest_id", "poss_num")]
   box <- box[order(box$contest_id, box$poss_num)]
   box$dreb <- box$dreb + .ncaa_filed_next_credit(box)
   box$dreb_next <- NULL
-  box$team <- NULL
+  box$poss_team_first <- NULL
   box$missed <- NULL
   # the possession's place in its period, from the whole contest's play-by-play (not the possessions given)
   box[, number_in_period := match(poss_num, sort(unique(poss_num))), by = c("contest_id", "period")]
