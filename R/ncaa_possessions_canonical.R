@@ -139,6 +139,12 @@ ncaa_possessions_canonical <- function(possessions, pbp) {
     missing <- setdiff(checks[[label]][[2]], names(checks[[label]][[1]]))
     if (length(missing)) cli::cli_abort("ncaa_possessions_canonical: {label} is missing column(s) {.val {missing}}")
   }
+  if (!identical(class(possessions$contest_id), class(pbp$contest_id))) {
+    cli::cli_abort(paste(
+      "ncaa_possessions_canonical: contest_id types differ, possessions {.cls {class(possessions$contest_id)}}",
+      "vs pbp {.cls {class(pbp$contest_id)}}"
+    ))
+  }
   box <- .ncaa_possession_box(pbp)
   at <- match(paste(as.character(possessions$contest_id), possessions$poss_num),
               paste(box$contest_id, box$poss_num))

@@ -26,6 +26,9 @@ test_that("ncaa_possessions_canonical() runs twice, takes a data.table and check
   expect_equal(as.data.frame(ncaa_possessions_canonical(data.table::as.data.table(poss), pbp)), got)
   expect_error(ncaa_possessions_canonical(poss[setdiff(names(poss), "poss_team")], pbp), "poss_team")
   expect_error(ncaa_possessions_canonical(poss, pbp[setdiff(names(pbp), "home_score")]), "home_score")
+  wrong <- poss
+  wrong$contest_id <- as.numeric(wrong$contest_id)
+  expect_error(ncaa_possessions_canonical(wrong, pbp), "types\\s+differ")
   expect_no_warning(empty <- ncaa_possessions_canonical(poss[0, ], pbp[0, ]))
   expect_identical(names(empty), names(got))
 })
