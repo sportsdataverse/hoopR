@@ -27,7 +27,7 @@ A data frame.
   start_score_def \tab integer \tab The defense's score before the possession's first row. \cr
   duration_seconds \tab numeric \tab Seconds from the change of possession (the previous possession's end, or the period's start for its first) to the possession's end, Float64, as the NCAA's \code{last_event_time}. \cr
   is_assisted \tab logical \tab True when the offense makes a basket with an assister (\code{(X n AST)} in the description) in the possession. \cr
-  first_shot_type \tab character \tab The offense's first field-goal attempt of the possession, in the classes the current (2025+) NCAA release gives \code{first_shot_type}: \code{Three Point Jumper}, \code{Two Point Jumper}, \code{Layup}, \code{Dunk} or \code{Hook} (from \code{sub_type}; every alley-oop and tip dunk is a \code{Dunk}, a tip-in a \code{Layup}; a \code{Heave}, the team attempt from 2025-26, is not counted, as in the release's \code{fg3a}); NA when the offense attempts none. \cr
+  first_shot_type \tab character \tab The offense's first field-goal attempt of the possession, in the classes the current (2025+) NCAA release gives \code{first_shot_type}: \code{Three Point Jumper}, \code{Two Point Jumper}, \code{Layup}, \code{Dunk} or \code{Hook} (from \code{sub_type}; every alley-oop and tip dunk is a \code{Dunk}, a tip-in a \code{Layup}; a \code{Heave}, the team attempt from 2025-26, is not counted, as in the release's \code{fg3a}, nor an attempt with no class, a jumper without a \code{shot_value}, 7 in all NBA seasons: the next attempt is then the first); NA when the offense has no counted attempt. \cr
   off_player_1_id \tab integer \tab The offense's on-floor player 1 of 5 (\code{off_player_1}) under the NCAA canonical name, Int64. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
   off_player_2_id \tab integer \tab The offense's on-floor player 2 of 5 (\code{off_player_2}) under the NCAA canonical name, Int64. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
   off_player_3_id \tab integer \tab The offense's on-floor player 3 of 5 (\code{off_player_3}) under the NCAA canonical name, Int64. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
@@ -61,8 +61,8 @@ clock, which can come later.
 \item \code{is_assisted}: a basket by the offense with an assister.
 \item \code{first_shot_type}: the offense's first field-goal attempt, in the classes the current NCAA release gives its
 own \code{first_shot_type} (\verb{Three Point Jumper}, \verb{Two Point Jumper}, \code{Layup}, \code{Dunk}, \code{Hook}; an alley-oop is a
-\code{Dunk}, a tip-in a \code{Layup}; a \code{Heave} is not counted, as in the release's \code{fg3a}); \code{NA} when the offense attempts
-none.
+\code{Dunk}, a tip-in a \code{Layup}; a \code{Heave}, as in the release's \code{fg3a}, and a jumper without a \code{shot_value} are not
+counted, so the next attempt is the first); \code{NA} when the offense has no counted attempt.
 \item When the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots, the same ids as
 \code{off_player_n_id} / \code{def_player_n_id}.
 }

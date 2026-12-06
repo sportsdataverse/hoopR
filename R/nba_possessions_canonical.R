@@ -98,8 +98,8 @@
 #' * `is_assisted`: a basket by the offense with an assister.
 #' * `first_shot_type`: the offense's first field-goal attempt, in the classes the current NCAA release gives its
 #'   own `first_shot_type` (`Three Point Jumper`, `Two Point Jumper`, `Layup`, `Dunk`, `Hook`; an alley-oop is a
-#'   `Dunk`, a tip-in a `Layup`; a `Heave` is not counted, as in the release's `fg3a`); `NA` when the offense attempts
-#'   none.
+#'   `Dunk`, a tip-in a `Layup`; a `Heave`, as in the release's `fg3a`, and a jumper without a `shot_value` are not
+#'   counted, so the next attempt is the first); `NA` when the offense has no counted attempt.
 #' * When the possessions carry the release's `off_player_n` / `def_player_n` slots, the same ids as
 #'   `off_player_n_id` / `def_player_n_id`.
 #'
