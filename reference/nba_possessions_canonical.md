@@ -25,6 +25,14 @@ values on the same rows.
 
 - `is_assisted`: a basket by the offense with an assister.
 
+- `first_shot_type`: the offense's first field-goal attempt, in the
+  classes the current NCAA release gives its own `first_shot_type`
+  (`Three Point Jumper`, `Two Point Jumper`, `Layup`, `Dunk`, `Hook`; an
+  alley-oop is a `Dunk`, a tip-in a `Layup`; a `Heave`, as in the
+  release's `fg3a`, and a jumper without a `shot_value` are not counted,
+  so the next attempt is the first); `NA` when the offense has no
+  counted attempt.
+
 - When the possessions carry the release's `off_player_n` /
   `def_player_n` slots, the same ids as `off_player_n_id` /
   `def_player_n_id`.
@@ -75,6 +83,7 @@ A data frame.
 | start_score_def | integer | The defense's score before the possession's first row. |
 | duration_seconds | numeric | Seconds from the change of possession (the previous possession's end, or the period's start for its first) to the possession's end, Float64, as the NCAA's `last_event_time`. |
 | is_assisted | logical | True when the offense makes a basket with an assister (`(X n AST)` in the description) in the possession. |
+| first_shot_type | character | The offense's first field-goal attempt of the possession, in the classes the current (2025+) NCAA release gives `first_shot_type`: `Three Point Jumper`, `Two Point Jumper`, `Layup`, `Dunk` or `Hook` (from `sub_type`; every alley-oop and tip dunk is a `Dunk`, a tip-in a `Layup`; a `Heave`, the team attempt from 2025-26, is not counted, as in the release's `fg3a`, nor an attempt with no class, a jumper without a `shot_value`, 7 in all NBA seasons: the next attempt is then the first); NA when the offense has no counted attempt. |
 | off_player_1_id | integer | The offense's on-floor player 1 of 5 (`off_player_1`) under the NCAA canonical name, Int64. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
 | off_player_2_id | integer | The offense's on-floor player 2 of 5 (`off_player_2`) under the NCAA canonical name, Int64. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
 | off_player_3_id | integer | The offense's on-floor player 3 of 5 (`off_player_3`) under the NCAA canonical name, Int64. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
@@ -88,9 +97,9 @@ A data frame.
 
 The input's own columns come first, in its row order; the table lists
 the columns appended after them (a column of the same name is replaced).
-A possession whose range holds no play-by-play row has `NA` scores and
-`is_assisted`; one whose side neither team id decides has `NA`
-`is_home_offense` and scores.
+A possession whose range holds no play-by-play row has `NA` scores,
+`is_assisted` and `first_shot_type`; one whose side neither team id
+decides has `NA` `is_home_offense` and scores.
 
 ## See also
 

@@ -94,7 +94,7 @@ lists every function in this family.
     euroleague_player_stats(competition_code = "E", season_code = "E2025", mode = "advanced")
   })
 #> ── EuroLeague advanced player stats from api-live.euroleague.net ───────────────
-#> ℹ Data updated: 2026-12-06 08:27:11 UTC
+#> ℹ Data updated: 2026-12-06 09:06:04 UTC
 #> # A tibble: 100 × 23
 #>    player_ranking games_played minutes_played effective_field_goal_percentage
 #>             <int>        <dbl>          <dbl> <chr>                          

@@ -57,7 +57,7 @@ lists every function in this family.
     date_to = "2025-10-31T23:59:59.000Z"
   ))
 #> ── KZS Matches from api.kzs.si ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 08:28:31 UTC
+#> ℹ Data updated: 2026-12-06 09:07:16 UTC
 #> # A tibble: 21 × 70
 #>    match_id competition_id competition_name competition_type
 #>       <int>          <int> <chr>            <chr>           

@@ -46,7 +46,7 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_boxscore("106422"))
 #> ── Fox Sports NBA boxscore ────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 08:27:47 UTC
+#> ℹ Data updated: 2026-12-06 09:06:37 UTC
 #> # A tibble: 326 × 7
 #>    game_id team    stat_group player   athlete_id stat  value
 #>    <chr>   <chr>   <chr>      <chr>    <chr>      <chr> <chr>

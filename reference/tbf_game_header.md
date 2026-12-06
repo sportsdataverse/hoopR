@@ -75,7 +75,7 @@ lists every function in this family.
 # \donttest{
   try(tbf_game_header(match_id = 346279))
 #> ── TBF Game Header ────────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 08:35:42 UTC
+#> ℹ Data updated: 2026-12-06 09:13:29 UTC
 #> # A tibble: 1 × 27
 #>   match_id match_code genius_id activity_id activity_name season_id season_label
 #>      <int> <chr>          <int>       <int> <chr>             <int> <chr>       

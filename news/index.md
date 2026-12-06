@@ -476,8 +476,9 @@ in full in the sections below.
   adds the rest to the NBA and WNBA possessions: `home_team_id` /
   `away_team_id`, `is_home_offense`, `start_score_off` /
   `start_score_def`, `duration_seconds` from the change of possession,
-  `is_assisted` and `off_player_n_id` / `def_player_n_id`, with `NA` for
-  the columns the WNBA release lacks.
+  `is_assisted`, `first_shot_type` (the offense’s first field-goal
+  attempt, in the NCAA release’s classes) and `off_player_n_id` /
+  `def_player_n_id`, with `NA` for the columns the WNBA release lacks.
 - [`ncaa_pbp_shot_locations()`](https://hoopR.sportsdataverse.org/reference/ncaa_pbp_shot_locations.md)
   pairs each NCAA field goal with its shot-chart shot, by time and then
   by shooter sequence, and adds `shot_x`, `shot_y`, `shot_distance`,

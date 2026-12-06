@@ -45,7 +45,7 @@ lists every function in this family.
 # \donttest{
   try(easl_schedule(season = 2026))
 #> ── EASL Schedule from easl.joshricha.com ──────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 08:25:51 UTC
+#> ℹ Data updated: 2026-12-06 09:04:47 UTC
 #> # A tibble: 42 × 44
 #>    season season_id   fixture_id fixture_number fixture_type status fixture_name
 #>     <int> <chr>       <chr>               <int> <chr>        <chr>  <chr>       

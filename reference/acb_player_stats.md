@@ -62,7 +62,7 @@ lists every function in this family.
 # \donttest{
   try(acb_player_stats(player_id = 20209407))
 #> ── ACB Player Stats from api2.acb.com ─────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 08:24:24 UTC
+#> ℹ Data updated: 2026-12-06 09:03:25 UTC
 #> # A tibble: 13 × 96
 #>    player_id team_id competition_id edition_id season edition_year club_id team 
 #>        <int>   <int>          <int>      <int>  <int> <chr>          <int> <chr>
