@@ -62,10 +62,10 @@ Other MBB Crosswalk Functions:
 ``` r
 # \donttest{
   try(mbb_player_crosswalk(season = 2025))
-#> ✖ 2026-12-06 06:26:16.125209: Invalid arguments or no T-Rank ratings available for 2025!
+#> ✖ 2026-12-06 07:48:28.297841: Invalid arguments or no T-Rank ratings available for 2025!
 #> ✖ Args: year = 2025L
 #> ✖ Error: HTTP 403 Forbidden from https://barttorvik.com/2025_team_results.csv
-#> ✖ 2026-12-06 06:26:16.138506: Could not build MBB player crosswalk for 2025!
+#> ✖ 2026-12-06 07:48:28.313806: Could not build MBB player crosswalk for 2025!
 #> ✖ Args: season = 2025, min_confidence = 0.92
 #> ✖ Error: Torvik 2025: no team rows (0 rows, columns ); a blocked or empty response must not ship as NA bart_* columns
 #> data frame with 0 columns and 0 rows

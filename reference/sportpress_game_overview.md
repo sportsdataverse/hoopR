@@ -46,7 +46,7 @@ lists every function in this family.
 # \donttest{
   try(sportpress_game_overview(game_id = 11295))
 #> ── BNXT League Game Overview from Sportpress ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 06:30:42 UTC
+#> ℹ Data updated: 2026-12-06 07:53:32 UTC
 #> # A tibble: 2 × 35
 #>   game_id team_side competition_team_id team  team_short_name score minute  foul
 #>     <int> <chr>                   <int> <chr> <chr>           <int>  <int> <int>

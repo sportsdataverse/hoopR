@@ -52,7 +52,7 @@ lists every function in this family.
 # \donttest{
   try(scb_game(game_id = "2006920"))
 #> ── BBL/DBBL Game from the SCB API ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 06:30:06 UTC
+#> ℹ Data updated: 2026-12-06 07:52:56 UTC
 #> # A tibble: 1 × 91
 #>   league season season_id game_id competition stage      status   stat_status
 #>   <chr>   <int>     <int> <chr>   <chr>       <chr>      <chr>    <chr>      
