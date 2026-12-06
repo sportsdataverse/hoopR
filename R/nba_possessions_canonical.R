@@ -128,7 +128,9 @@ nba_possessions_canonical <- function(possessions, pbp) {
   group <- paste(game, period)[o]
   prev_end <- numeric(length(o))
   prev_end[o] <- .ncaa_lag_by(end_clock[o], group)
+  # a null period has no opening clock (a polars join never matches a null key)
   opening <- context$opens$open[match(paste(game, period), paste(context$opens$game_id, context$opens$period))]
+  opening[is.na(period)] <- NA_real_
   added <- list(
     home_team_id = home_id,
     away_team_id = away_id,

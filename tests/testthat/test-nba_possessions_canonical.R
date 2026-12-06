@@ -80,3 +80,34 @@ test_that("nba_possessions_canonical() skips a possession without an order range
   keep <- setdiff(names(got), c("start_order_index", "end_order_index"))
   expect_equal(moved[!hit, keep], got[!hit, keep], ignore_attr = TRUE)
 })
+
+test_that("on edge input both NBA functions give sportsdataverse-py's values", {
+  skip_if_not_installed("arrow")
+  # a game with null periods, a mid-period turnover possession without a start, two possessions without an end
+  # (fixtures/pbp_canonical/README.md): the values sportsdataverse-py #1566 gives
+  pbp <- .read_pbp_canonical("nba_pbp")
+  edge <- .read_pbp_canonical("nba_possessions_edge")
+  want <- .read_pbp_canonical("expected_nba_possessions_canonical_edge")
+  got <- nba_possessions_canonical(edge, pbp)
+  expect_identical(as.numeric(got$possession_number), as.numeric(want$possession_number))
+  .expect_like_py(got, want, setdiff(names(want), c("game_id", "possession_number")), "edge possessions")
+  want_flags <- .read_pbp_canonical("expected_nba_pbp_possession_flags_edge")
+  flags <- nba_pbp_possession_flags(pbp, edge)
+  at <- match(paste(want_flags$game_id, want_flags$order_index), paste(flags$game_id, flags$order_index))
+  .expect_like_py(flags[at, ], want_flags, setdiff(names(want_flags), c("game_id", "order_index")), "edge flags")
+})
+
+test_that("nba_possessions_canonical() finds no opening clock for a null period", {
+  skip_if_not_installed("arrow")
+  # null in both inputs: sportsdataverse-py's join never matches a null key, so the first possession has no duration
+  poss <- .read_pbp_canonical("nba_possessions")
+  pbp <- .read_pbp_canonical("nba_pbp")
+  game <- poss$game_id[1]
+  poss$period[poss$game_id == game] <- NA
+  pbp$period[pbp$game_id == game] <- NA
+  got <- nba_possessions_canonical(poss, pbp)
+  mine <- got[got$game_id == game, ]
+  first <- which.min(mine$start_order_index)
+  expect_true(is.na(mine$duration_seconds[first]))
+  expect_false(anyNA(mine$duration_seconds[-first]))
+})
