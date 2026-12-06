@@ -46,9 +46,11 @@
 
 ## the id columns as integers, read through a number so 203501.0 and "203501.0" still match
 .nba_id <- function(x) {
-  # a plain number goes straight to integer (formatting it as text first is most of the cost on a season); a
-  # classed one (bit64 integer64, a factor) goes through its text
-  suppressWarnings(as.integer(if (is.numeric(x) && !is.object(x)) x else as.numeric(as.character(x))))
+  # a plain whole number goes straight to integer (formatting it as text first is most of the cost on a season);
+  # anything else (a classed number such as bit64 integer64, a factor, text, a double just off a whole number,
+  # which the text's 15 digits round) goes through its text, as before
+  whole <- is.numeric(x) && !is.object(x) && (is.integer(x) || isTRUE(all(x == trunc(x), na.rm = TRUE)))
+  suppressWarnings(as.integer(if (whole) x else as.numeric(as.character(x))))
 }
 
 ## accents, commas and case folded ("Jović" -> "jovic", "Porter, Jr." -> "porter jr.")
@@ -108,9 +110,12 @@
   want <- which(!is.na(name))
   out <- rep(NA_integer_, length(name))
   if (!length(want)) return(out)
-  k <- paste(pbp$game_id[want], .nba_id(pbp$team_id)[want], .nba_fold(name[want]), sep = "\r")
-  exact_id <- exact$person_id[match(k, paste(exact$game_id, exact$team_id, exact$nkey, sep = "\r"))]
-  own_id <- own_keys$person_id[match(k, paste(own_keys$game_id, own_keys$team_id, own_keys$nkey, sep = "\r"))]
+  # the game by its place, not its text: an NA game and a game named "NA" stay apart
+  games <- unique(pbp$game_id)
+  key <- function(game, team, nkey) paste(match(game, games), team, nkey, sep = "\r")
+  k <- key(pbp$game_id[want], .nba_id(pbp$team_id)[want], .nba_fold(name[want]))
+  exact_id <- exact$person_id[match(k, key(exact$game_id, exact$team_id, exact$nkey))]
+  own_id <- own_keys$person_id[match(k, key(own_keys$game_id, own_keys$team_id, own_keys$nkey))]
   out[want] <- data.table::fcoalesce(as.integer(exact_id), as.integer(own_id))
   out
 }
@@ -187,8 +192,8 @@
                                  person_id = .nba_id(pbp$person_id))
   rows <- rows[!is.na(rows$team_id) & rows$team_id != 0 & !is.na(rows$person_id)]
   team_of <- .nba_mode_by(rows, c("game_id", "person_id"))
-  # (game, person) as one number: a game's place times 1e10 plus the id (exact in a double), so each slot is one
-  # hashed match rather than a pasted key per row
+  # (game, person) as one number: a game's place times 1e10 plus the id, so each slot is one hashed match rather
+  # than a pasted key per row (exact in a double below about 900,000 games in one call; int32 ids never collide)
   games <- unique(as.character(pbp$game_id))
   key <- function(game, ids) match(as.character(game), games) * 1e10 + ids
   team_key <- key(team_of$game_id, team_of$person_id)

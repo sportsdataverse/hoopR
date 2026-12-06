@@ -57,3 +57,10 @@ test_that(".nba_mode_by() takes the most frequent team, the smaller id of a tie"
   expect_identical(got$team_id[got$game_id == "a"], 30L) # a majority beats a smaller id
   expect_identical(got$team_id[got$game_id == "b"], 10L) # 2-2: the smaller id
 })
+
+test_that(".nba_id reads a number as its text would", {
+  # a double just off a whole number rounds as the 15-digit text does, not down
+  expect_identical(.nba_id(c(1610612737 - 1e-6, 2 - 2e-16, 203501, NA)), c(1610612737L, 2L, 203501L, NA))
+  expect_identical(.nba_id(c("203501.0", "", NA)), c(203501L, NA, NA))
+  expect_identical(.nba_id(factor(c("12", "7"))), c(12L, 7L))
+})
