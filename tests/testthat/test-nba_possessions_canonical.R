@@ -111,3 +111,17 @@ test_that("nba_possessions_canonical() finds no opening clock for a null period"
   expect_true(is.na(mine$duration_seconds[first]))
   expect_false(anyNA(mine$duration_seconds[-first]))
 })
+
+test_that(".nba_shot_class() gives the current NCAA format's classes", {
+  sub <- c("Tip Dunk Shot", "Alley Oop Layup shot", "Tip Layup Shot", "Tip Shot", "Running Finger Roll Shot",
+           "Driving Bank Hook Shot", "Driving Floating Jump Shot", "Jump Shot", "Jump Shot", "Dunk Shot")
+  at <- c(rep("Made Shot", 9), "Foul")
+  value <- c(2, 2, 2, 2, 2, 2, 2, 3, 2, 2)
+  expect_identical(
+    .nba_shot_class(at, sub, value),
+    c("Dunk", "Dunk", "Layup", "Layup", "Layup", "Hook", "Two Point Jumper", "Three Point Jumper",
+      "Two Point Jumper", NA)
+  )
+  expect_identical(.nba_shot_class("Heave", "", 3), NA_character_) # a heave is not counted
+  expect_identical(.nba_shot_class(NA, "Dunk Shot", 2), NA_character_)
+})
