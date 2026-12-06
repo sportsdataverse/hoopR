@@ -45,7 +45,7 @@ lists every function in this family.
 # \donttest{
   try(nbl_rosetta_seasons_current(org = "nbl"))
 #> ── NBL Rosetta seasons_current from prod.rosetta.nbl.com.au ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 09:10:47 UTC
+#> ℹ Data updated: 2026-12-06 10:48:25 UTC
 #> # A tibble: 1 × 12
 #>   org   season_id     rosetta_season_id name  season_year season_type start_date
 #>   <chr> <chr>         <chr>             <chr>       <int> <chr>       <chr>     

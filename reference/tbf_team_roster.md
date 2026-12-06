@@ -91,7 +91,7 @@ lists every function in this family.
 # \donttest{
   try(tbf_team_roster(season = 2027, team_process_id = 265995))
 #> ── TBF Team Roster ────────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 09:13:42 UTC
+#> ℹ Data updated: 2026-12-06 10:51:25 UTC
 #> # A tibble: 18 × 13
 #>    season competition team_process_id person_id first_name last_name nationality
 #>     <int> <chr>                 <int>     <int> <chr>      <chr>     <chr>      

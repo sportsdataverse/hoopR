@@ -81,7 +81,7 @@ lists every function in this family.
 # \donttest{
   try(kzs_seasons())
 #> ── KZS Seasons from api.kzs.si ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 09:07:20 UTC
+#> ℹ Data updated: 2026-12-06 10:45:05 UTC
 #> # A tibble: 39 × 5
 #>    season_id name      is_active active season
 #>        <int> <chr>     <lgl>     <lgl>   <int>

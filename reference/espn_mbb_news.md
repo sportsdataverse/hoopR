@@ -83,20 +83,20 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 09:05:19 UTC
+#> ℹ Data updated: 2026-12-06 10:43:12 UTC
 #> # A tibble: 5 × 8
-#>         id type  headline       description published premium link_web league_id
-#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50700679 Recap No. 14 UCLA b… — Trent Pe… 2026-12-… FALSE   http://… 41       
-#> 2 50700579 Recap Daniel Freita… — Daniel F… 2026-12-… FALSE   http://… 41       
-#> 3 50700518 Recap Efe Demirel s… — Efe Demi… 2026-12-… FALSE   http://… 41       
-#> 4 50700508 Recap Mason William… — Mason Wi… 2026-12-… FALSE   http://… 41       
-#> 5 50700256 Recap Justin Neely … — Justin N… 2026-12-… FALSE   http://… 41       
+#>         id type    headline     description published premium link_web league_id
+#>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50700938 Preview Oklahoma pl… Alabama St… 2026-12-… FALSE   http://… 41       
+#> 2 50700937 Preview William & M… William & … 2026-12-… FALSE   http://… 41       
+#> 3 50700936 Preview McNeese hos… Incarnate … 2026-12-… FALSE   http://… 41       
+#> 4 50700935 Preview No. 19 Indi… Indiana Ho… 2026-12-… FALSE   http://… 41       
+#> 5 50700933 Preview VCU takes h… North Caro… 2026-12-… FALSE   http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 09:05:19 UTC
+#> ℹ Data updated: 2026-12-06 10:43:13 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    

@@ -45,7 +45,7 @@ lists every function in this family.
 # \donttest{
   try(sportality_game_overview(game_uuid = "c4hh5nig6t"))
 #> ── Basketligaen Game Overview from basketligaen.dk ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 09:12:55 UTC
+#> ℹ Data updated: 2026-12-06 10:50:39 UTC
 #> # A tibble: 1 × 29
 #>   game_uuid  home_team_game_source_id home_team_game_id home_team_team_id
 #>   <chr>                         <int>             <int>             <int>

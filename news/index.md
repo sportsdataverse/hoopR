@@ -471,7 +471,11 @@ in full in the sections below.
   range and clock, each side’s score before the possession, the
   offense’s box (`fg2a`..`tov`, `points`) and logical flags. A team
   rebound the shooting team takes after its own miss
-  (`Deadball Rebound`) counts as an offensive rebound.
+  (`Deadball Rebound`) counts as an offensive rebound; the defense’s
+  after the offense’s missed field goal, and a defensive rebound filed
+  under the rebounder’s next possession, count in `dreb`
+  (sportsdataverse-py
+  [\#1578](https://github.com/sportsdataverse/hoopR/issues/1578)).
 - [`nba_possessions_canonical()`](https://hoopR.sportsdataverse.org/reference/nba_possessions_canonical.md)
   adds the rest to the NBA and WNBA possessions: `home_team_id` /
   `away_team_id`, `is_home_offense`, `start_score_off` /
