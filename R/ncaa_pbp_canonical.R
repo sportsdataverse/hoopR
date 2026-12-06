@@ -28,11 +28,11 @@
 #'   column of the same name is replaced in place).
 #' @export
 #' @family canonical play-by-play functions
-#' @examples
-#' \donttest{
-#'   pbp <- ncaa_pbp_canonical(load_ncaa_mbb_pbp(2026))
-#'   table(pbp$is_field_goal, pbp$is_home_offense)
-#' }
+#' @examplesIf interactive()
+#' # Downloads a season of play-by-play.
+#' pbp <- load_ncaa_mbb_pbp(2026)
+#' pbp <- ncaa_pbp_canonical(pbp[pbp$contest_id == pbp$contest_id[1], ])
+#' table(pbp$is_field_goal, pbp$is_home_offense)
 ncaa_pbp_canonical <- function(pbp) {
   missing <- setdiff(.ncaa_canonical_needed, names(pbp))
   if (length(missing) > 0) {

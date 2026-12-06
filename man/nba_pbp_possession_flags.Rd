@@ -47,10 +47,14 @@ ending on a turnover, in the same period.
 A row no possession covers (period rows, and a few replay, substitution, timeout and foul rows) gets \code{NA}.
 }
 \examples{
-\donttest{
-  pbp <- nba_pbp_possession_flags(load_nba_stats_pbp(2025), load_nba_stats_possessions(2025))
-  table(pbp$is_second_chance, pbp$is_transition)
-}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# Downloads a season of play-by-play and of possessions.
+pbp <- load_nba_stats_pbp(2025)
+poss <- load_nba_stats_possessions(2025)
+game <- pbp$game_id[1]
+pbp <- nba_pbp_possession_flags(pbp[pbp$game_id == game, ], poss[poss$game_id == game, ])
+table(pbp$is_second_chance, pbp$is_transition)
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Other canonical play-by-play functions:

@@ -428,6 +428,15 @@ reference:
       - '`mbb_second_chance_plays`'
       - '`nba_team_second_chance_box`'
       - '`mbb_team_second_chance_box`'
+  - subtitle: Canonical Play-by-Play
+    desc: >
+      The NCAA and NBA play-by-play under one set of names: the ids, the
+      offense and defense, the on-floor ten and the event flags (no network
+      calls; ports of sportsdataverse-py).
+    contents:
+      - '`ncaa_pbp_canonical`'
+      - '`nba_pbp_canonical`'
+      - '`nba_pbp_possession_flags`'
       - '`nba_player_second_chance_box`'
       - '`mbb_player_second_chance_box`'
       - '`nba_team_second_chance_season`'

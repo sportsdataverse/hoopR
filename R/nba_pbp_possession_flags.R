@@ -28,7 +28,7 @@
   # a possession right after one that ended on the other side's turnover, in the same period
   o <- order(as.character(possessions$game_id), period, start)
   same <- c(FALSE, (as.character(possessions$game_id)[o][-1] == as.character(possessions$game_id)[o][-length(o)]) &
-                     (period[o][-1] %in% period[o][-length(o)] & period[o][-1] == period[o][-length(o)]))
+                     (period[o][-1] == period[o][-length(o)]) %in% TRUE)
   prev_tov <- c(FALSE, (tov[o] > 0)[-length(o)])
   prev_off <- c(NA, offense[o][-length(o)])
   after <- (same & prev_tov & prev_off != offense[o]) %in% TRUE
@@ -38,7 +38,7 @@
   idx <- rep(seq_along(start), lengths)
   cover <- data.table::data.table(
     game_id = as.character(possessions$game_id)[idx],
-    order_index = unlist(Map(function(s, n) if (n > 0) seq.int(s, length.out = n) else integer(0), start, lengths)),
+    order_index = as.integer(unlist(Map(function(s, n) if (n > 0) seq.int(s, length.out = n) else integer(0), start, lengths))),
     offense_team_id = offense[idx],
     defense_team_id = .nba_id(possessions$defense_team_id)[idx],
     is_transition = as.logical(possessions$is_transition)[idx],
@@ -79,11 +79,13 @@
 #'   column of the same name is replaced).
 #' @export
 #' @family canonical play-by-play functions
-#' @examples
-#' \donttest{
-#'   pbp <- nba_pbp_possession_flags(load_nba_stats_pbp(2025), load_nba_stats_possessions(2025))
-#'   table(pbp$is_second_chance, pbp$is_transition)
-#' }
+#' @examplesIf interactive()
+#' # Downloads a season of play-by-play and of possessions.
+#' pbp <- load_nba_stats_pbp(2025)
+#' poss <- load_nba_stats_possessions(2025)
+#' game <- pbp$game_id[1]
+#' pbp <- nba_pbp_possession_flags(pbp[pbp$game_id == game, ], poss[poss$game_id == game, ])
+#' table(pbp$is_second_chance, pbp$is_transition)
 nba_pbp_possession_flags <- function(pbp, possessions) {
   checks <- list(
     pbp = list(pbp, c("game_id", "order_index", "action_type", "team_id", "location", "sub_type")),
@@ -140,9 +142,5 @@ nba_pbp_possession_flags <- function(pbp, possessions) {
     is_second_chance = ifelse(covered, scoring & before, NA),
     is_from_turnover = ifelse(covered, scoring & cover$after_tov[at_row] %in% TRUE, NA)
   )
-  out <- pbp[setdiff(names(pbp), .nba_poss_added)]
-  for (name in names(added)) out[[name]] <- added[[name]]
-  out
+  .nba_append(pbp, added)
 }
-
-utils::globalVariables(c("v", "r", "person_id", "team_id", "game_id", "own_name", "nkey"))

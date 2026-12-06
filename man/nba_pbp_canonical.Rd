@@ -77,10 +77,12 @@ the side opposite the first such defender.
 }
 }
 \examples{
-\donttest{
-  pbp <- nba_pbp_canonical(load_nba_stats_pbp(2025))
-  table(pbp$turnover_type)
-}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# Downloads a season of play-by-play.
+pbp <- load_nba_stats_pbp(2025)
+pbp <- nba_pbp_canonical(pbp[pbp$game_id == pbp$game_id[1], ])
+table(pbp$turnover_type)
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Other canonical play-by-play functions:

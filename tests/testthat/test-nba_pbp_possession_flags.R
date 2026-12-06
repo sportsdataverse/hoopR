@@ -33,6 +33,7 @@ test_that("nba_pbp_possession_flags() keeps the input and rejects mixed builds",
   got <- nba_pbp_possession_flags(pbp, poss)
   expect_identical(got[names(pbp)], pbp)
   expect_identical(nba_pbp_possession_flags(got, poss), got)
+  withr::local_seed(1)
   shuffled <- nba_pbp_possession_flags(pbp[sample(nrow(pbp)), ], poss)
   key <- paste(got$game_id, got$order_index)
   expect_equal(shuffled$is_second_chance[match(key, paste(shuffled$game_id, shuffled$order_index))],
@@ -41,4 +42,18 @@ test_that("nba_pbp_possession_flags() keeps the input and rejects mixed builds",
   bad$possession_number <- bad$possession_number + 1
   expect_error(nba_pbp_possession_flags(bad, poss), "different\\s+builds")
   expect_error(nba_pbp_possession_flags(pbp[setdiff(names(pbp), "location")], poss), "location")
+})
+
+test_that("nba_pbp_possession_flags() takes a data.table and empty inputs", {
+  skip_if_not_installed("arrow")
+  pbp <- .read_flags_fixture("nba_pbp.parquet")
+  poss <- .read_flags_fixture("nba_possessions.parquet")
+  got <- nba_pbp_possession_flags(pbp, poss)
+  expect_equal(as.data.frame(nba_pbp_possession_flags(data.table::as.data.table(pbp), poss)), got)
+  expect_no_warning(empty <- nba_pbp_possession_flags(pbp[0, ], poss))
+  expect_identical(names(empty), names(got))
+  # no possessions: no row is covered, so every added column is NA
+  uncovered <- nba_pbp_possession_flags(pbp, poss[0, ])
+  expect_identical(names(uncovered), names(got))
+  expect_true(all(is.na(uncovered$is_second_chance)) && all(is.na(uncovered$offense_team_id)))
 })

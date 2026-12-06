@@ -61,10 +61,12 @@ player's \verb{Draw Foul} row, so a foul counts once. The release already carrie
 (\code{is_fastbreak}, \code{is_paint}, \code{assist_player}, ...), so they are left as they are.
 }
 \examples{
-\donttest{
-  pbp <- ncaa_pbp_canonical(load_ncaa_mbb_pbp(2026))
-  table(pbp$is_field_goal, pbp$is_home_offense)
-}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# Downloads a season of play-by-play.
+pbp <- load_ncaa_mbb_pbp(2026)
+pbp <- ncaa_pbp_canonical(pbp[pbp$contest_id == pbp$contest_id[1], ])
+table(pbp$is_field_goal, pbp$is_home_offense)
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Other canonical play-by-play functions:

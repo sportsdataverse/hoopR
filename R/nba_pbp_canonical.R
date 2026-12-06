@@ -108,8 +108,17 @@
 
 ## the team id that occurs most often, the smallest of a tie
 .nba_mode_min <- function(x) {
+  if (!length(x)) return(NA_integer_)
   counts <- table(x)
   as.integer(min(as.numeric(names(counts)[counts == max(counts)])))
+}
+
+## `df` with the `added` columns at the end; a column of the same name is dropped first. `[[<-` works on a
+## data.table, where `df[cols]` does not
+.nba_append <- function(df, added) {
+  for (name in intersect(names(added), names(df))) df[[name]] <- NULL
+  for (name in names(added)) df[[name]] <- added[[name]]
+  df
 }
 
 ## (game_id, home_team_id, away_team_id): the team each `location` most often marks
@@ -218,11 +227,11 @@
 #'   column of the same name is replaced). The last 20 come only with the off/def slots.
 #' @export
 #' @family canonical play-by-play functions
-#' @examples
-#' \donttest{
-#'   pbp <- nba_pbp_canonical(load_nba_stats_pbp(2025))
-#'   table(pbp$turnover_type)
-#' }
+#' @examplesIf interactive()
+#' # Downloads a season of play-by-play.
+#' pbp <- load_nba_stats_pbp(2025)
+#' pbp <- nba_pbp_canonical(pbp[pbp$game_id == pbp$game_id[1], ])
+#' table(pbp$turnover_type)
 nba_pbp_canonical <- function(pbp) {
   missing <- setdiff(.nba_canonical_needed, names(pbp))
   if (length(missing) > 0) {
@@ -267,7 +276,5 @@ nba_pbp_canonical <- function(pbp) {
   if (lineups) {
     added <- c(added, .nba_lineup_ids(pbp, home_team_id, away_team_id))
   }
-  out <- pbp[setdiff(names(pbp), names(added))]
-  for (name in names(added)) out[[name]] <- added[[name]]
-  out
+  .nba_append(pbp, added)
 }

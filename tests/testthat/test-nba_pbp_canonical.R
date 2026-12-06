@@ -36,3 +36,13 @@ test_that("nba_pbp_canonical() keeps the input, runs twice and checks its column
   bare <- pbp[setdiff(names(pbp), c(paste0("off_player_", 1:5), paste0("def_player_", 1:5)))]
   expect_false("home_1_player_id" %in% names(nba_pbp_canonical(bare)))
 })
+
+test_that("nba_pbp_canonical() takes a data.table and an empty play-by-play", {
+  skip_if_not_installed("arrow")
+  pbp <- .read_canonical_nba("nba_pbp.parquet")
+  got <- nba_pbp_canonical(pbp)
+  expect_equal(as.data.frame(nba_pbp_canonical(data.table::as.data.table(pbp))), got)
+  expect_no_warning(empty <- nba_pbp_canonical(pbp[0, ]))
+  expect_identical(names(empty), names(got))
+  expect_identical(nrow(empty), 0L)
+})
