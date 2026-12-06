@@ -40,7 +40,8 @@
   at <- match(paste(cover$game_id, cover$order_index), paste(game, ord))
   cover <- cover[!is.na(at)]
   at <- at[!is.na(at)]
-  # plain assignment: codetools reads a multi-argument `:=` call as data.table's two-argument one (a check NOTE)
+  # plain assignment: codetools checks a multi-argument `:=` call against rlang's two-argument `:=`, imported in
+  # R/utils.R (an R CMD check NOTE)
   cover$ord <- ord[at]
   cover$h <- before("home_score")[at]
   cover$a <- before("away_score")[at]
