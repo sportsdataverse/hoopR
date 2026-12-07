@@ -194,7 +194,7 @@ Two regeneration steps are part of the commit workflow whenever the relevant sou
 - V3-to-V2 conversion pipeline (`nba_pbp()` V3 path): `nba_playbyplayv3()` -> `.build_player_roster()` -> `.v3_to_v2_format()` -> `.players_on_court_v3()`. Produces V2-compatible columns while retaining V3-only columns (x_legacy, y_legacy, shot_distance, shot_result, is_field_goal, points_total, shot_value).
 - `.players_on_court_v3()` uses `nba_gamerotation()` stint data with interval mapping (not substitution-event parsing like V2).
 - V3 boxscore endpoints namespace: `boxscoretraditionalv3`, `boxscoreadvancedv3`, etc.
-- V3-style leader/standings endpoints (dunkscoreleaders, gravityleaders, iststandings) return flat nested JSON arrays. Parse via `purrr::pluck("key")` -> `dplyr::as_tibble()` -> `dplyr::mutate(across(everything(), as.character))` -> `janitor::clean_names()`.
+- V3-style leader/standings endpoints (dunkscoreleaders, gravityleaders, shotqualityleaders, leverageleaders, zonedefenseteamleaders, handlescore, iststandings) return flat nested JSON arrays (`jsonlite::flatten()` first when a row holds a nested object, as `handlescore`'s `VIDEO_DATA` does). Parse via `purrr::pluck("key")` -> `dplyr::as_tibble()` -> `dplyr::mutate(across(everything(), as.character))` -> `janitor::clean_names()`.
 - V3-style schedule endpoint (scheduleleaguev2int) follows the same nested structure as `nba_schedule()`.
 - NBAGL wrappers can follow NBA Stats-backed payloads. In particular, `nbagl_players()` and `nbagl_standings()` may return named lists of data frames (e.g., `PlayerIndex`, `Standings`) rather than a single flat data frame.
 

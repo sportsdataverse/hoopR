@@ -447,6 +447,17 @@ the sections below.
 
 ### **NBA Stats, CDN and G League**
 
+* nba.com's "Inside the Game" stats get wrappers: `nba_shotqualityleaders()`
+  (shot difficulty, with a `team_id` filter), `nba_leverageleaders()`,
+  `nba_zonedefenseteamleaders()` (`type = "defense"` or `"offense"`) and
+  `nba_handlescore()` (one row per handle for the whole season, its nested
+  `VIDEO_DATA` flattened into `video_data_*` columns). `nba_gravityleaders()`
+  takes a `team_id` filter. The endpoints have NBA data from 2025-26 on
+  (2024-25 answers HTTP 500); with `league_id = "10"` shot quality and gravity
+  also return the WNBA's 2025 and 2026 seasons. The G League has none. The
+  server keeps qualified players only (and handles scoring 60 or more), and no
+  parameter lifts that; the help page gives each endpoint's cut-off.
+
 * `nbagl_live_pbp()` and `nbagl_live_boxscore()` returned nothing on every
   call. They sent no browser headers, and cdn-gleague.nba.com answered with
   a 403 "Access Denied" page. The NBA CDN wrappers (`nba_live_pbp()`,

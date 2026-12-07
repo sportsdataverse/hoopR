@@ -791,6 +791,66 @@ test_that("nba_dunkscoreleaders(season = '2024-25') parses a recorded stats.nba.
     c(`game_id` = "character", `game_date` = "character", `matchup` = "character", `period` = "character", `game_clock_time` = "character", `event_num` = "character", `player_id` = "character", `player_name` = "character", `first_name` = "character", `last_name` = "character", `team_id` = "character", `team_name` = "character"))
 })
 
+test_that("nba_gravityleaders(season = '2025-26', team_id = '1610612747') parses a recorded stats.nba.com response", {
+  skip_on_cran()
+  local_http_fixtures(dir = "nba_stats")
+  x <- suppressMessages(nba_gravityleaders(season = "2025-26", team_id = "1610612747"))
+  expect_named(x, c("GravityLeaders"))
+  expect_s3_class(x[["GravityLeaders"]], "data.frame")
+  expect_equal(nrow(x[["GravityLeaders"]]), 5L)
+  expect_gte(ncol(x[["GravityLeaders"]]), 28L)
+  expect_equal(vapply(x[["GravityLeaders"]][c("playerid", "firstname", "lastname", "jerseynum", "teamid", "teamabbreviation", "teamname", "teamcity", "frames", "gravityscore", "avggravityscore", "onballperimeterframes")], function(v) class(v)[1], ""),
+    c(`playerid` = "character", `firstname` = "character", `lastname` = "character", `jerseynum` = "character", `teamid` = "character", `teamabbreviation` = "character", `teamname` = "character", `teamcity` = "character", `frames` = "character", `gravityscore` = "character", `avggravityscore` = "character", `onballperimeterframes` = "character"))
+})
+
+test_that("nba_shotqualityleaders(season = '2025-26') parses a recorded stats.nba.com response", {
+  skip_on_cran()
+  local_http_fixtures(dir = "nba_stats")
+  x <- suppressMessages(nba_shotqualityleaders(season = "2025-26"))
+  expect_named(x, c("ShotQualityLeaders"))
+  expect_s3_class(x[["ShotQualityLeaders"]], "data.frame")
+  expect_equal(nrow(x[["ShotQualityLeaders"]]), 5L)
+  expect_gte(ncol(x[["ShotQualityLeaders"]]), 60L)
+  expect_equal(vapply(x[["ShotQualityLeaders"]][c("playerid", "firstname", "lastname", "playername", "jerseynum", "position", "teamid", "teamcity", "teamname", "teamabbreviation", "avgshotquality", "avgmadeshotquality")], function(v) class(v)[1], ""),
+    c(`playerid` = "character", `firstname` = "character", `lastname` = "character", `playername` = "character", `jerseynum` = "character", `position` = "character", `teamid` = "character", `teamcity` = "character", `teamname` = "character", `teamabbreviation` = "character", `avgshotquality` = "character", `avgmadeshotquality` = "character"))
+})
+
+test_that("nba_leverageleaders(season = '2025-26') parses a recorded stats.nba.com response", {
+  skip_on_cran()
+  local_http_fixtures(dir = "nba_stats")
+  x <- suppressMessages(nba_leverageleaders(season = "2025-26"))
+  expect_named(x, c("LeverageLeaders"))
+  expect_s3_class(x[["LeverageLeaders"]], "data.frame")
+  expect_equal(nrow(x[["LeverageLeaders"]]), 5L)
+  expect_gte(ncol(x[["LeverageLeaders"]]), 20L)
+  expect_equal(vapply(x[["LeverageLeaders"]][c("playerid", "firstname", "lastname", "teamid", "teamabbreviation", "teamname", "teamcity", "offense", "defense", "full", "shooting", "turnovers")], function(v) class(v)[1], ""),
+    c(`playerid` = "character", `firstname` = "character", `lastname` = "character", `teamid` = "character", `teamabbreviation` = "character", `teamname` = "character", `teamcity` = "character", `offense` = "character", `defense` = "character", `full` = "character", `shooting` = "character", `turnovers` = "character"))
+})
+
+test_that("nba_zonedefenseteamleaders(season = '2025-26', type = 'offense') parses a recorded stats.nba.com response", {
+  skip_on_cran()
+  local_http_fixtures(dir = "nba_stats")
+  x <- suppressMessages(nba_zonedefenseteamleaders(season = "2025-26", type = "offense"))
+  expect_named(x, c("TeamZoneDefense"))
+  expect_s3_class(x[["TeamZoneDefense"]], "data.frame")
+  expect_equal(nrow(x[["TeamZoneDefense"]]), 5L)
+  expect_gte(ncol(x[["TeamZoneDefense"]]), 45L)
+  expect_equal(vapply(x[["TeamZoneDefense"]][c("team_id", "team_city", "team_name", "team_abbreviation", "gp", "poss", "poss_zone", "pct_poss_zone", "poss_zone_pts", "pts_per_poss_zone", "pct_fga_2pt_zone", "pct_fga_3pt_zone")], function(v) class(v)[1], ""),
+    c(`team_id` = "character", `team_city` = "character", `team_name` = "character", `team_abbreviation` = "character", `gp` = "character", `poss` = "character", `poss_zone` = "character", `pct_poss_zone` = "character", `poss_zone_pts` = "character", `pts_per_poss_zone` = "character", `pct_fga_2pt_zone` = "character", `pct_fga_3pt_zone` = "character"))
+})
+
+test_that("nba_handlescore(season = '2025-26') parses a recorded stats.nba.com response", {
+  skip_on_cran()
+  local_http_fixtures(dir = "nba_stats")
+  x <- suppressMessages(nba_handlescore(season = "2025-26"))
+  expect_named(x, c("HandleScore"))
+  expect_s3_class(x[["HandleScore"]], "data.frame")
+  expect_equal(nrow(x[["HandleScore"]]), 5L)
+  expect_gte(ncol(x[["HandleScore"]]), 49L)
+  expect_equal(vapply(x[["HandleScore"]][c("game_id", "game_date", "home_team_id", "home_team_city", "home_team_name", "home_team_abbreviation", "away_team_id", "away_team_city", "away_team_name", "away_team_abbreviation", "period", "possession")], function(v) class(v)[1], ""),
+    c(`game_id` = "character", `game_date` = "character", `home_team_id` = "character", `home_team_city` = "character", `home_team_name` = "character", `home_team_abbreviation` = "character", `away_team_id` = "character", `away_team_city` = "character", `away_team_name` = "character", `away_team_abbreviation` = "character", `period` = "character", `possession` = "character"))
+})
+
 test_that("nba_playbyplayv3(game_id = '0022201086') parses a recorded stats.nba.com response", {
   skip_on_cran()
   local_http_fixtures(dir = "nba_stats")

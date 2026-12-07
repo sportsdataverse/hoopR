@@ -71,7 +71,7 @@ Thank you for your interest in contributing to hoopR! This guide will help you g
 
 - **V2 endpoints** (e.g., `boxscoretraditionalv2`): Return `resultSets[].headers[] + rowSet[][]`. Parsed via `nba_stats_map_result_sets()`.
 - **V3 endpoints** (e.g., `boxscoretraditionalv3`): Return nested JSON. Parsed via `purrr::pluck()` -> `data.frame()` -> pipeline.
-- **V3-style leader/standings endpoints** (e.g., `dunkscoreleaders`, `gravityleaders`, `iststandings`): Return flat nested JSON arrays. Parse via `purrr::pluck("key")` -> `dplyr::as_tibble()` -> `dplyr::mutate(across(everything(), as.character))`.
+- **V3-style leader/standings endpoints** (e.g., `dunkscoreleaders`, `gravityleaders`, `shotqualityleaders`, `leverageleaders`, `zonedefenseteamleaders`, `handlescore`, `iststandings`): Return flat nested JSON arrays (`jsonlite::flatten()` first when a row holds a nested object, as `handlescore`'s `VIDEO_DATA` does). Parse via `purrr::pluck("key")` -> `dplyr::as_tibble()` -> `dplyr::mutate(across(everything(), as.character))`.
 
 ### Data Processing Pipeline
 

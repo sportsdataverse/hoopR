@@ -255,6 +255,7 @@
 "top_x","api","none"
 "touch_time_range","api","none"
 "two_way","api","none"
+"type","rd","endpoint"
 "type_grouping","api","rd"
 "vs_conference","wehoop","endpoint"
 "vs_division","wehoop","endpoint"

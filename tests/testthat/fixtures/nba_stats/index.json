@@ -119,6 +119,18 @@
     "type": "application/json; charset=utf-8",
     "trimmed": true
   },
+  "https://stats.nba.com/stats/gravityleaders?LeagueID=00&Season=2025-26&SeasonType=Regular%20Season&TeamID=1610612747": {
+    "file": "22b9e87032291089.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://stats.nba.com/stats/handlescore?LeagueID=00&Season=2025-26&SeasonType=Regular%20Season": {
+    "file": "4460709be9d87f19.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
   "https://stats.nba.com/stats/hustlestatsboxscore?GameID=0022200021": {
     "file": "4c70cb7c36f918ee.gz",
     "status": 200,
@@ -215,6 +227,12 @@
     "type": "application/json; charset=utf-8",
     "trimmed": true
   },
+  "https://stats.nba.com/stats/leverageleaders?LeagueID=00&Season=2025-26&SeasonType=Regular%20Season": {
+    "file": "bf82b211fa2cf51d.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
   "https://stats.nba.com/stats/playbyplayv2?EndPeriod=0&GameID=0022201086&StartPeriod=0": {
     "file": "59efa6d652ea0137.gz",
     "status": 200,
@@ -223,6 +241,18 @@
   },
   "https://stats.nba.com/stats/playbyplayv3?EndPeriod=0&GameID=0022201086&StartPeriod=0": {
     "file": "80192b44f4a486d2.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://stats.nba.com/stats/shotqualityleaders?LeagueID=00&Season=2025-26&SeasonType=Regular%20Season&TeamID=0": {
+    "file": "626336761cdaae75.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://stats.nba.com/stats/zonedefenseteamleaders?LeagueID=00&Season=2025-26&SeasonType=Regular%20Season&type=offense": {
+    "file": "2209ebdf993e1c4c.gz",
     "status": 200,
     "type": "application/json; charset=utf-8",
     "trimmed": true

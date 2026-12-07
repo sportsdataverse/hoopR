@@ -11,6 +11,10 @@
 \alias{nba_leagueleaders}
 \alias{nba_dunkscoreleaders}
 \alias{nba_gravityleaders}
+\alias{nba_shotqualityleaders}
+\alias{nba_leverageleaders}
+\alias{nba_zonedefenseteamleaders}
+\alias{nba_handlescore}
 \title{\strong{Get NBA Stats API All-time Leaders Grid}}
 \usage{
 nba_alltimeleadersgrids(
@@ -106,6 +110,37 @@ nba_gravityleaders(
   league_id = "00",
   season = year_to_season(most_recent_nba_season() - 2),
   season_type = "Regular Season",
+  team_id = "",
+  ...
+)
+
+nba_shotqualityleaders(
+  league_id = "00",
+  season = year_to_season(most_recent_nba_season() - 2),
+  season_type = "Regular Season",
+  team_id = "0",
+  ...
+)
+
+nba_leverageleaders(
+  league_id = "00",
+  season = year_to_season(most_recent_nba_season() - 2),
+  season_type = "Regular Season",
+  ...
+)
+
+nba_zonedefenseteamleaders(
+  league_id = "00",
+  season = year_to_season(most_recent_nba_season() - 2),
+  season_type = "Regular Season",
+  type = "defense",
+  ...
+)
+
+nba_handlescore(
+  league_id = "00",
+  season = year_to_season(most_recent_nba_season() - 2),
+  season_type = "Regular Season",
   ...
 )
 }
@@ -140,9 +175,13 @@ nba_gravityleaders(
 
 \item{player_id}{Player ID filter (optional, leave empty for all players)}
 
-\item{team_id}{Team ID filter (optional, leave empty for all teams)}
+\item{team_id}{Team ID filter (optional): leave empty for all teams, or
+'0' (its default) in \code{nba_shotqualityleaders()}.}
 
 \item{game_id}{Game ID filter (optional, leave empty for all games)}
+
+\item{type}{Zone defense side - 'defense' (each team playing zone) or
+'offense' (each team facing zone).}
 }
 \value{
 A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders}, \code{STLLeaders}, \code{OREBLeaders}, \code{DREBLeaders}, \code{REBLeaders}, \code{BLKLeaders}, \code{FGMLeaders}, \code{FGALeaders}, \code{FG_PCTLeaders}, \code{TOVLeaders}, \code{FG3MLeaders}, \code{FG3ALeaders}, \code{FG3_PCTLeaders}, \code{PFLeaders}, \code{FTMLeaders}, \code{FTALeaders}, \code{FT_PCTLeaders}.
@@ -700,6 +739,216 @@ A named list of \code{hoopR_data} tibbles: \code{GravityLeaders}.
   ast \tab character \tab Assists. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_gravityleaders")} for the column table.}
+
+A named list of \code{hoopR_data} tibbles: \code{ShotQualityLeaders}.
+
+\strong{ShotQualityLeaders}
+
+\if{html}{\tabular{lll}{
+  col_name \tab types \tab description \cr
+  playerid \tab character \tab Unique player identifier. \cr
+  firstname \tab character \tab Player's first name. \cr
+  lastname \tab character \tab Player's last name. \cr
+  playername \tab character \tab Player name. \cr
+  jerseynum \tab character \tab Jersey number. \cr
+  position \tab character \tab Listed position. \cr
+  teamid \tab character \tab Unique team identifier. \cr
+  teamcity \tab character \tab Team city or region. \cr
+  teamname \tab character \tab Team nickname. \cr
+  teamabbreviation \tab character \tab Short team abbreviation. \cr
+  avgshotquality \tab character \tab Average shot quality (expected field-goal probability, 0-1) of the player's shots. \cr
+  avgmadeshotquality \tab character \tab Average shot quality of made shots. \cr
+  avgmissedshotquality \tab character \tab Average shot quality of missed shots. \cr
+  minshotqualityonmake \tab character \tab Lowest shot quality on a made shot (the hardest make). \cr
+  avgshotquality2pt \tab character \tab Average shot quality of 2-point attempts. \cr
+  avgmadeshotquality2pt \tab character \tab Average shot quality of made 2-point shots. \cr
+  avgmissedshotquality2pt \tab character \tab Average shot quality of missed 2-point shots. \cr
+  avgshotquality3pt \tab character \tab Average shot quality of 3-point attempts. \cr
+  avgmadeshotquality3pt \tab character \tab Average shot quality of made 3-point shots. \cr
+  avgmissedshotquality3pt \tab character \tab Average shot quality of missed 3-point shots. \cr
+  fg2m \tab character \tab 2-point field goals made. \cr
+  fg2m_rank \tab character \tab League rank of \code{fg2m}. \cr
+  fg2a \tab character \tab 2-point field goals attempted. \cr
+  fg2a_rank \tab character \tab League rank of \code{fg2a}. \cr
+  fg3m \tab character \tab 3-point field goals made. \cr
+  fg3m_rank \tab character \tab League rank of \code{fg3m}. \cr
+  fg3a \tab character \tab 3-point field goals attempted. \cr
+  fg3a_rank \tab character \tab League rank of \code{fg3a}. \cr
+  fgm \tab character \tab Field goals made. \cr
+  fgm_rank \tab character \tab League rank of \code{fgm}. \cr
+  fga \tab character \tab Field goals attempted. \cr
+  fga_rank \tab character \tab League rank of \code{fga}. \cr
+  fgpct \tab character \tab Field-goal percentage (0-1). \cr
+  fgpctaboveexpected \tab character \tab Field-goal percentage minus the average shot quality (expected FG\%). \cr
+  fg3pct \tab character \tab 3-point field-goal percentage (0-1). \cr
+  fg3pctaboveexpected \tab character \tab 3-point percentage above expected, as published. \cr
+  avgdefensivehandheight \tab character \tab Average height of the nearest defender's hand at the shot, as published. \cr
+  avgdefenderballdistance \tab character \tab Average distance from the nearest defender to the ball at the shot, as published. \cr
+  avgshooterspeed \tab character \tab Average shooter speed at the shot, as published. \cr
+  avgrotationdegrees \tab character \tab Average shooter body rotation at the shot, in degrees. \cr
+  avgdefenderpressurescore \tab character \tab Average defender pressure score at the shot. \cr
+  avgshotquality_rank \tab character \tab League rank of \code{avgshotquality}. \cr
+  avgmadeshotquality_rank \tab character \tab League rank of \code{avgmadeshotquality}. \cr
+  avgmissedshotquality_rank \tab character \tab League rank of \code{avgmissedshotquality}. \cr
+  minshotqualityonmake_rank \tab character \tab League rank of \code{minshotqualityonmake}. \cr
+  avgshotquality2pt_rank \tab character \tab League rank of \code{avgshotquality2pt}. \cr
+  avgmadeshotquality2pt_rank \tab character \tab League rank of \code{avgmadeshotquality2pt}. \cr
+  avgmissedshotquality2pt_rank \tab character \tab League rank of \code{avgmissedshotquality2pt}. \cr
+  avgshotquality3pt_rank \tab character \tab League rank of \code{avgshotquality3pt}. \cr
+  avgmadeshotquality3pt_rank \tab character \tab League rank of \code{avgmadeshotquality3pt}. \cr
+  avgmissedshotquality3pt_rank \tab character \tab League rank of \code{avgmissedshotquality3pt}. \cr
+  fgpct_rank \tab character \tab League rank of \code{fgpct}. \cr
+  fgpctaboveexpected_rank \tab character \tab League rank of \code{fgpctaboveexpected}. \cr
+  fg3pct_rank \tab character \tab League rank of \code{fg3pct}. \cr
+  fg3pctaboveexpected_rank \tab character \tab League rank of \code{fg3pctaboveexpected}. \cr
+  avgdefensivehandheight_rank \tab character \tab League rank of \code{avgdefensivehandheight}. \cr
+  avgdefenderballdistance_rank \tab character \tab League rank of \code{avgdefenderballdistance}. \cr
+  avgshooterspeed_rank \tab character \tab League rank of \code{avgshooterspeed}. \cr
+  avgrotationdegrees_rank \tab character \tab League rank of \code{avgrotationdegrees}. \cr
+  avgdefenderpressurescore_rank \tab character \tab League rank of \code{avgdefenderpressurescore}. \cr
+}}
+\if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_shotqualityleaders")} for the column table.}
+
+A named list of \code{hoopR_data} tibbles: \code{LeverageLeaders}.
+
+\strong{LeverageLeaders}
+
+\if{html}{\tabular{lll}{
+  col_name \tab types \tab description \cr
+  playerid \tab character \tab Unique player identifier. \cr
+  firstname \tab character \tab Player's first name. \cr
+  lastname \tab character \tab Player's last name. \cr
+  teamid \tab character \tab Unique team identifier. \cr
+  teamabbreviation \tab character \tab Short team abbreviation. \cr
+  teamname \tab character \tab Team nickname. \cr
+  teamcity \tab character \tab Team city or region. \cr
+  offense \tab character \tab Offensive leverage score, as published. \cr
+  defense \tab character \tab Defensive leverage score, as published. \cr
+  full \tab character \tab Full leverage score (offense plus defense), as published. \cr
+  shooting \tab character \tab Leverage from shooting. \cr
+  turnovers \tab character \tab Leverage from turnovers (negative = costly). \cr
+  rebounds \tab character \tab Leverage from rebounding. \cr
+  creation \tab character \tab Leverage from shot creation for others. \cr
+  onballdef \tab character \tab Leverage from on-ball defense. \cr
+  gamesplayed \tab character \tab Games played. \cr
+  minutes \tab character \tab Minutes per game. \cr
+  pts \tab character \tab Points per game. \cr
+  reb \tab character \tab Rebounds per game. \cr
+  ast \tab character \tab Assists per game. \cr
+}}
+\if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_leverageleaders")} for the column table.}
+
+A named list of \code{hoopR_data} tibbles: \code{TeamZoneDefense}.
+
+\strong{TeamZoneDefense}
+
+\if{html}{\tabular{lll}{
+  col_name \tab types \tab description \cr
+  team_id \tab character \tab Unique team identifier. \cr
+  team_city \tab character \tab Team city or region. \cr
+  team_name \tab character \tab Team nickname. \cr
+  team_abbreviation \tab character \tab Short team abbreviation. \cr
+  gp \tab character \tab Games played. \cr
+  poss \tab character \tab Total possessions (on the side set by \code{type}). \cr
+  poss_zone \tab character \tab Possessions against a zone defense. \cr
+  pct_poss_zone \tab character \tab Share of possessions against a zone defense (0-1). \cr
+  poss_zone_pts \tab character \tab Points scored on possessions against a zone defense. \cr
+  pts_per_poss_zone \tab character \tab Points per possession on zone-defense possessions. \cr
+  pct_fga_2pt_zone \tab character \tab Share of field-goal attempts that were 2-pointers on zone-defense possessions. \cr
+  pct_fga_3pt_zone \tab character \tab Share of field-goal attempts that were 3-pointers on zone-defense possessions. \cr
+  pct_tov_zone \tab character \tab Turnovers per possession on zone-defense possessions. \cr
+  dreb_pct_zone \tab character \tab Defensive rebound percentage on zone-defense possessions. \cr
+  oreb_pct_zone \tab character \tab Offensive rebound percentage on zone-defense possessions. \cr
+  fg_pct_zone \tab character \tab Field-goal percentage on zone-defense possessions. \cr
+  fg3_pct_zone \tab character \tab 3-point field-goal percentage on zone-defense possessions. \cr
+  pct_poss_no_zone \tab character \tab Share of possessions against a non-zone defense (0-1). \cr
+  pts_per_poss_no_zone \tab character \tab Points per possession on non-zone possessions. \cr
+  pct_fga_2pt_no_zone \tab character \tab Share of field-goal attempts that were 2-pointers on non-zone possessions. \cr
+  pct_fga_3pt_no_zone \tab character \tab Share of field-goal attempts that were 3-pointers on non-zone possessions. \cr
+  pct_tov_no_zone \tab character \tab Turnovers per possession on non-zone possessions. \cr
+  dreb_pct_no_zone \tab character \tab Defensive rebound percentage on non-zone possessions. \cr
+  oreb_pct_no_zone \tab character \tab Offensive rebound percentage on non-zone possessions. \cr
+  fg_pct_no_zone \tab character \tab Field-goal percentage on non-zone possessions. \cr
+  fg3_pct_no_zone \tab character \tab 3-point field-goal percentage on non-zone possessions. \cr
+  gp_rank \tab character \tab League rank of \code{gp}. \cr
+  pct_poss_zone_rank \tab character \tab League rank of \code{pct_poss_zone}. \cr
+  pts_per_poss_zone_rank \tab character \tab League rank of \code{pts_per_poss_zone}. \cr
+  pct_fga_2pt_zone_rank \tab character \tab League rank of \code{pct_fga_2pt_zone}. \cr
+  pct_fga_3pt_zone_rank \tab character \tab League rank of \code{pct_fga_3pt_zone}. \cr
+  pct_tov_zone_rank \tab character \tab League rank of \code{pct_tov_zone}. \cr
+  dreb_pct_zone_rank \tab character \tab League rank of \code{dreb_pct_zone}. \cr
+  oreb_pct_zone_rank \tab character \tab League rank of \code{oreb_pct_zone}. \cr
+  fg_pct_zone_rank \tab character \tab League rank of \code{fg_pct_zone}. \cr
+  fg3_pct_zone_rank \tab character \tab League rank of \code{fg3_pct_zone}. \cr
+  pct_poss_no_zone_rank \tab character \tab League rank of \code{pct_poss_no_zone}. \cr
+  pts_per_poss_no_zone_rank \tab character \tab League rank of \code{pts_per_poss_no_zone}. \cr
+  pct_fga_2pt_no_zone_rank \tab character \tab League rank of \code{pct_fga_2pt_no_zone}. \cr
+  pct_fga_3pt_no_zone_rank \tab character \tab League rank of \code{pct_fga_3pt_no_zone}. \cr
+  pct_tov_no_zone_rank \tab character \tab League rank of \code{pct_tov_no_zone}. \cr
+  dreb_pct_no_zone_rank \tab character \tab League rank of \code{dreb_pct_no_zone}. \cr
+  oreb_pct_no_zone_rank \tab character \tab League rank of \code{oreb_pct_no_zone}. \cr
+  fg_pct_no_zone_rank \tab character \tab League rank of \code{fg_pct_no_zone}. \cr
+  fg3_pct_no_zone_rank \tab character \tab League rank of \code{fg3_pct_no_zone}. \cr
+}}
+\if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_zonedefenseteamleaders")} for the column table.}
+
+A named list of \code{hoopR_data} tibbles: \code{HandleScore}.
+
+\strong{HandleScore}
+
+\if{html}{\tabular{lll}{
+  col_name \tab types \tab description \cr
+  game_id \tab character \tab Unique game identifier. \cr
+  game_date \tab character \tab Game date (MM/DD/YYYY). \cr
+  home_team_id \tab character \tab Home team identifier. \cr
+  home_team_city \tab character \tab Home team city or region. \cr
+  home_team_name \tab character \tab Home team nickname. \cr
+  home_team_abbreviation \tab character \tab Home team abbreviation. \cr
+  away_team_id \tab character \tab Away team identifier. \cr
+  away_team_city \tab character \tab Away team city or region. \cr
+  away_team_name \tab character \tab Away team nickname. \cr
+  away_team_abbreviation \tab character \tab Away team abbreviation. \cr
+  period \tab character \tab Period of the game (1-4 quarters; 5+ for OT). \cr
+  possession \tab character \tab Possession number within the game. \cr
+  start_game_clock \tab character \tab Game clock (M:SS) when the handle starts. \cr
+  end_game_clock \tab character \tab Game clock (M:SS) when the handle ends. \cr
+  player_id \tab character \tab Ball handler's player identifier. \cr
+  player_name \tab character \tab Ball handler's name. \cr
+  team_id \tab character \tab Ball handler's team identifier. \cr
+  team_city \tab character \tab Ball handler's team city or region. \cr
+  team_name \tab character \tab Ball handler's team nickname. \cr
+  team_abbreviation \tab character \tab Ball handler's team abbreviation. \cr
+  handle_score \tab character \tab Handle score of the possession segment. \cr
+  dribbles \tab character \tab Dribbles in the handle. \cr
+  through_legs_count \tab character \tab Between-the-legs dribbles. \cr
+  behind_back_count \tab character \tab Behind-the-back dribbles. \cr
+  hand_switch_count \tab character \tab Hand switches. \cr
+  total_maneuvers \tab character \tab Total dribble maneuvers. \cr
+  spin_count \tab character \tab Spin moves. \cr
+  total_distance \tab character \tab Distance the handler travelled, as published. \cr
+  max_speed \tab character \tab Handler's top speed, as published. \cr
+  start_distance_to_basket \tab character \tab Handler's distance to the basket at the start, as published. \cr
+  end_distance_to_basket \tab character \tab Handler's distance to the basket at the end, as published. \cr
+  net_distance_change \tab character \tab End minus start distance to the basket (negative = toward the rim). \cr
+  avg_primary_defender_distance \tab character \tab Average distance to the primary defender, as published. \cr
+  defender_on_ground \tab character \tab Whether the primary defender was on the ground ("TRUE"/"FALSE"). \cr
+  video_data_guid \tab character \tab Handle video clip GUID. \cr
+  video_data_small_url \tab character \tab Small MP4 clip URL. \cr
+  video_data_med_url \tab character \tab Medium MP4 clip URL. \cr
+  video_data_large_url \tab character \tab Large MP4 clip URL. \cr
+  video_data_duration \tab character \tab Clip duration in milliseconds. \cr
+  video_data_small_thumb \tab character \tab Small thumbnail URL. \cr
+  video_data_med_thumb \tab character \tab Medium thumbnail URL. \cr
+  video_data_large_thumb \tab character \tab Large thumbnail URL. \cr
+  video_data_vtt \tab character \tab WebVTT caption file URL. \cr
+  video_data_scc \tab character \tab SCC caption file URL (often empty). \cr
+  video_data_srt \tab character \tab SRT caption file URL. \cr
+  video_data_small_hls_url \tab character \tab Small HLS stream URL. \cr
+  video_data_med_hls_url \tab character \tab Medium HLS stream URL. \cr
+  video_data_large_hls_url \tab character \tab Large HLS stream URL. \cr
+  video_data_playlist \tab character \tab Clip playlist URL. \cr
+}}
+\if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_handlescore")} for the column table.}
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
@@ -760,10 +1009,72 @@ league leaders by stat.
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_leagueleaders(league_id = '00')
 }\if{html}{\out{</div>}}
 
+\code{nba_dunkscoreleaders()} returns one row per dunk. NBA data starts in
+2024-25; the WNBA and the G League have none.
+Every dunk is returned (no qualifier).
+
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_dunkscoreleaders(season = year_to_season(most_recent_nba_season() - 2))
 }\if{html}{\out{</div>}}
 
+\code{nba_gravityleaders()} backs nba.com's Inside the Game gravity page: one row
+per player for the season; a \code{team_id} keeps that team's players. NBA data
+starts in 2025-26 (2024-25 and earlier answer HTTP 500); the WNBA
+(\code{league_id = '10'}, a bare year such as \code{season = '2025'}) has 2025 and
+2026, regular season and playoffs (2023 and 2024 answer HTTP 500). The G
+League (\code{'20'}) has none.
+The server keeps qualified players only: about two thirds of the team's
+games and 8.4 or more minutes per game (55 games for 2025-26, 234 players).
+No parameter lifts the qualifier; a \code{team_id} filter applies the same one.
+
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_gravityleaders(season = year_to_season(most_recent_nba_season() - 2))
+}\if{html}{\out{</div>}}
+
+\code{nba_shotqualityleaders()} backs nba.com's Inside the Game shot difficulty
+page: one row per qualified shooter for the season. \code{team_id = '0'} is every
+team; a team ID keeps that team's players. NBA data starts in 2025-26 (2024-25
+and earlier answer HTTP 500); the WNBA (\code{league_id = '10'}, a bare year such as
+\code{season = '2025'}) has 2025 and 2026, regular season and playoffs (2023 and
+2024 answer HTTP 500). The G League (\code{'20'}) has none.
+The server keeps qualified shooters only (455 or more field-goal attempts
+for 2025-26, 125 players; the cut-off grows through the season), and no
+parameter lifts it; a \code{team_id} filter applies the same qualifier.
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_shotqualityleaders(season = year_to_season(most_recent_nba_season() - 2))
+}\if{html}{\out{</div>}}
+
+\code{nba_leverageleaders()} backs nba.com's Inside the Game leverage page: one
+row per player for the season. NBA data starts in 2025-26 (2024-25 and
+earlier answer HTTP 500); the WNBA and the G League have none.
+The server keeps qualified players only: about two thirds of the team's
+games and 8.5 or more minutes per game (57 games for 2025-26, 234 players).
+No parameter lifts the qualifier.
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_leverageleaders(season = year_to_season(most_recent_nba_season() - 2))
+}\if{html}{\out{</div>}}
+
+\code{nba_zonedefenseteamleaders()} backs nba.com's Inside the Game team zone
+defense page: one row per team for the season, from the defense's side
+(\code{type = 'defense'}) or the offense's (\code{type = 'offense'}). NBA data starts
+in 2025-26 (2024-25 and earlier answer HTTP 500); the WNBA and the G League
+have none.
+Every team qualifies (30 rows).
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_zonedefenseteamleaders(season = year_to_season(most_recent_nba_season() - 2))
+ nba_zonedefenseteamleaders(season = year_to_season(most_recent_nba_season() - 2), type = 'offense')
+}\if{html}{\out{</div>}}
+
+\code{nba_handlescore()} backs nba.com's Inside the Game handle score page: one
+row per handle (a ball-handling possession segment) for the whole season.
+The endpoint ignores team, player and game filters, so there are none; one
+call returns the season (about 2,500 rows for 2025-26). Each row's nested
+\code{VIDEO_DATA} object is flattened into \verb{video_data_*} columns (GUID, clip and
+HLS URLs, duration, thumbnails, caption files), so the tibble is rectangular.
+NBA data starts in 2025-26 (2024-25 and earlier answer HTTP 500); the WNBA
+and the G League have none.
+The server returns only handles with a handle score of 60 or more
+(2,456 for 2025-26), and no parameter lifts that cut-off.
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_handlescore(season = year_to_season(most_recent_nba_season() - 2))
 }\if{html}{\out{</div>}}
 }
 \author{

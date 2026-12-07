@@ -62,6 +62,11 @@ nba_homepagev2(league_id = "00", season = "2024-25", player_or_team = "Player")
 nba_leaderstiles(league_id = "00", season = "2024-25", player_or_team = "Player")
 nba_leagueleaders(league_id = "00", season = "2024-25")
 nba_dunkscoreleaders(season = "2024-25")
+nba_gravityleaders(season = "2025-26", team_id = "1610612747")
+nba_shotqualityleaders(season = "2025-26")
+nba_leverageleaders(season = "2025-26")
+nba_zonedefenseteamleaders(season = "2025-26", type = "offense")
+nba_handlescore(season = "2025-26")
 
 # Play-by-play
 nba_playbyplayv3(game_id = "0022201086")

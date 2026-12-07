@@ -5,7 +5,7 @@
 \alias{return_columns}
 \title{\strong{Return Columns of hoopR Functions}}
 \format{
-A data frame with 28,634 rows (one per returned column) and 5 variables:\tabular{lll}{
+A data frame with 29,626 rows (one per returned column) and 5 variables:\tabular{lll}{
    col_name \tab type \tab description \cr
    \code{fn} \tab character \tab Function name. \cr
    \code{component} \tab character \tab Element of the returned named list the column belongs to (\code{PlayerStats}, \code{TeamStats}, ...), or the argument value that selects the table (\code{kind = "streaks"}); \code{NA} when the function returns a single data frame. \cr
@@ -24,7 +24,7 @@ return_columns
 }
 \description{
 The columns of every data frame a hoopR function returns: one row per
-column, with its type and description, for 981 functions. Most functions
+column, with its type and description, for 993 functions. Most functions
 outside the NBA and men's college basketball families list their columns
 here rather than in their help page; the NBA and MBB functions show the
 same table in their help page too. Built by \code{data-raw/return_columns.R}

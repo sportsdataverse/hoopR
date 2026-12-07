@@ -5,7 +5,7 @@
 \alias{parameter_descriptions}
 \title{\strong{NBA Stats API Parameter Descriptions}}
 \format{
-A data frame with 300 rows (one per parameter) and 7 variables:\tabular{ll}{
+A data frame with 293 rows (one per parameter) and 7 variables:\tabular{ll}{
    col_name \tab description \cr
    \code{parameter} \tab character. R argument name (snake_case). \cr
    \code{api_name} \tab character. NBA Stats API query parameter (CamelCase) the argument is sent as; comma-separated, most common first, when functions send it under different names. \cr

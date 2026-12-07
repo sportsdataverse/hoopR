@@ -25,7 +25,7 @@
 #' `nba_*()` functions that take it. Built by `data-raw/parameter_descriptions.R`
 #' from the wrappers' own bodies, formals and `@param` text, the stats.nba.com
 #' parameter values (cross-checked against nba_api) and wehoop's WNBA table.
-#' @format A data frame with 300 rows (one per parameter) and 7 variables:
+#' @format A data frame with 293 rows (one per parameter) and 7 variables:
 #'
 #' | col_name | description |
 #' |---|---|
@@ -45,7 +45,7 @@
 #' **Return Columns of hoopR Functions**
 #'
 #' The columns of every data frame a hoopR function returns: one row per
-#' column, with its type and description, for 981 functions. Most functions
+#' column, with its type and description, for 993 functions. Most functions
 #' outside the NBA and men's college basketball families list their columns
 #' here rather than in their help page; the NBA and MBB functions show the
 #' same table in their help page too. Built by `data-raw/return_columns.R`
@@ -53,7 +53,7 @@
 #' is generated from. The same table is searchable in the
 #' [return columns](https://hoopR.sportsdataverse.org/articles/return-columns.html)
 #' article.
-#' @format A data frame with 28,634 rows (one per returned column) and 5 variables:
+#' @format A data frame with 29,626 rows (one per returned column) and 5 variables:
 #'
 #' | col_name | type | description |
 #' |---|---|---|

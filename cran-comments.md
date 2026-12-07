@@ -19,6 +19,10 @@ full list of changes is in NEWS.md. The main additions:
   loaders read the static stats.ncaa.org to ESPN team crosswalk tables
   (`load_mbb_ncaa_espn_*()`), and the MBB schedule and player crosswalks
   carry stats.ncaa.org ids (player crosswalk from 2004).
+* nba.com "Inside the Game" stats: `nba_shotqualityleaders()`,
+  `nba_leverageleaders()`, `nba_zonedefenseteamleaders()` and
+  `nba_handlescore()` (2025-26 onward), and a `team_id` filter for
+  `nba_gravityleaders()`.
 * `nba_game_story()` and `mbb_game_story()`: how the winner won a game, as
   six tibbles from the play-by-play and box scores (no network calls).
 * Canonical play-by-play and possessions columns, so one consumer reads the
