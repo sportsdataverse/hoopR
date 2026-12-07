@@ -455,8 +455,8 @@ the sections below.
   takes a `team_id` filter. The endpoints have NBA data from 2025-26 on
   (2024-25 answers HTTP 500); with `league_id = "10"` shot quality and gravity
   also return the WNBA's 2025 and 2026 seasons. The G League has none. The
-  server keeps qualified players only (and handles scoring 60 or more), and no
-  parameter lifts that; the help page gives each endpoint's cut-off.
+  server returns qualified players only (and high-scoring handles only); the
+  help page gives the smallest values returned for 2025-26.
 
 * `nbagl_live_pbp()` and `nbagl_live_boxscore()` returned nothing on every
   call. They sent no browser headers, and cdn-gleague.nba.com answered with

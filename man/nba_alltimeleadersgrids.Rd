@@ -767,17 +767,17 @@ A named list of \code{hoopR_data} tibbles: \code{ShotQualityLeaders}.
   avgmadeshotquality3pt \tab character \tab Average shot quality of made 3-point shots. \cr
   avgmissedshotquality3pt \tab character \tab Average shot quality of missed 3-point shots. \cr
   fg2m \tab character \tab 2-point field goals made. \cr
-  fg2m_rank \tab character \tab League rank of \code{fg2m}. \cr
+  fg2m_rank \tab character \tab Rank of \code{fg2m} among the returned rows, as published. \cr
   fg2a \tab character \tab 2-point field goals attempted. \cr
-  fg2a_rank \tab character \tab League rank of \code{fg2a}. \cr
+  fg2a_rank \tab character \tab Rank of \code{fg2a} among the returned rows, as published. \cr
   fg3m \tab character \tab 3-point field goals made. \cr
-  fg3m_rank \tab character \tab League rank of \code{fg3m}. \cr
+  fg3m_rank \tab character \tab Rank of \code{fg3m} among the returned rows, as published. \cr
   fg3a \tab character \tab 3-point field goals attempted. \cr
-  fg3a_rank \tab character \tab League rank of \code{fg3a}. \cr
+  fg3a_rank \tab character \tab Rank of \code{fg3a} among the returned rows, as published. \cr
   fgm \tab character \tab Field goals made. \cr
-  fgm_rank \tab character \tab League rank of \code{fgm}. \cr
+  fgm_rank \tab character \tab Rank of \code{fgm} among the returned rows, as published. \cr
   fga \tab character \tab Field goals attempted. \cr
-  fga_rank \tab character \tab League rank of \code{fga}. \cr
+  fga_rank \tab character \tab Rank of \code{fga} among the returned rows, as published. \cr
   fgpct \tab character \tab Field-goal percentage (0-1). \cr
   fgpctaboveexpected \tab character \tab Field-goal percentage minus the average shot quality (expected FG\%). \cr
   fg3pct \tab character \tab 3-point field-goal percentage (0-1). \cr
@@ -785,27 +785,27 @@ A named list of \code{hoopR_data} tibbles: \code{ShotQualityLeaders}.
   avgdefensivehandheight \tab character \tab Average height of the nearest defender's hand at the shot, as published. \cr
   avgdefenderballdistance \tab character \tab Average distance from the nearest defender to the ball at the shot, as published. \cr
   avgshooterspeed \tab character \tab Average shooter speed at the shot, as published. \cr
-  avgrotationdegrees \tab character \tab Average shooter body rotation at the shot, in degrees. \cr
+  avgrotationdegrees \tab character \tab Average shooter rotation at the shot, as published. \cr
   avgdefenderpressurescore \tab character \tab Average defender pressure score at the shot. \cr
-  avgshotquality_rank \tab character \tab League rank of \code{avgshotquality}. \cr
-  avgmadeshotquality_rank \tab character \tab League rank of \code{avgmadeshotquality}. \cr
-  avgmissedshotquality_rank \tab character \tab League rank of \code{avgmissedshotquality}. \cr
-  minshotqualityonmake_rank \tab character \tab League rank of \code{minshotqualityonmake}. \cr
-  avgshotquality2pt_rank \tab character \tab League rank of \code{avgshotquality2pt}. \cr
-  avgmadeshotquality2pt_rank \tab character \tab League rank of \code{avgmadeshotquality2pt}. \cr
-  avgmissedshotquality2pt_rank \tab character \tab League rank of \code{avgmissedshotquality2pt}. \cr
-  avgshotquality3pt_rank \tab character \tab League rank of \code{avgshotquality3pt}. \cr
-  avgmadeshotquality3pt_rank \tab character \tab League rank of \code{avgmadeshotquality3pt}. \cr
-  avgmissedshotquality3pt_rank \tab character \tab League rank of \code{avgmissedshotquality3pt}. \cr
-  fgpct_rank \tab character \tab League rank of \code{fgpct}. \cr
-  fgpctaboveexpected_rank \tab character \tab League rank of \code{fgpctaboveexpected}. \cr
-  fg3pct_rank \tab character \tab League rank of \code{fg3pct}. \cr
-  fg3pctaboveexpected_rank \tab character \tab League rank of \code{fg3pctaboveexpected}. \cr
-  avgdefensivehandheight_rank \tab character \tab League rank of \code{avgdefensivehandheight}. \cr
-  avgdefenderballdistance_rank \tab character \tab League rank of \code{avgdefenderballdistance}. \cr
-  avgshooterspeed_rank \tab character \tab League rank of \code{avgshooterspeed}. \cr
-  avgrotationdegrees_rank \tab character \tab League rank of \code{avgrotationdegrees}. \cr
-  avgdefenderpressurescore_rank \tab character \tab League rank of \code{avgdefenderpressurescore}. \cr
+  avgshotquality_rank \tab character \tab Rank of \code{avgshotquality} among the returned rows, as published. \cr
+  avgmadeshotquality_rank \tab character \tab Rank of \code{avgmadeshotquality} among the returned rows, as published. \cr
+  avgmissedshotquality_rank \tab character \tab Rank of \code{avgmissedshotquality} among the returned rows, as published. \cr
+  minshotqualityonmake_rank \tab character \tab Rank of \code{minshotqualityonmake} among the returned rows, as published. \cr
+  avgshotquality2pt_rank \tab character \tab Rank of \code{avgshotquality2pt} among the returned rows, as published. \cr
+  avgmadeshotquality2pt_rank \tab character \tab Rank of \code{avgmadeshotquality2pt} among the returned rows, as published. \cr
+  avgmissedshotquality2pt_rank \tab character \tab Rank of \code{avgmissedshotquality2pt} among the returned rows, as published. \cr
+  avgshotquality3pt_rank \tab character \tab Rank of \code{avgshotquality3pt} among the returned rows, as published. \cr
+  avgmadeshotquality3pt_rank \tab character \tab Rank of \code{avgmadeshotquality3pt} among the returned rows, as published. \cr
+  avgmissedshotquality3pt_rank \tab character \tab Rank of \code{avgmissedshotquality3pt} among the returned rows, as published. \cr
+  fgpct_rank \tab character \tab Rank of \code{fgpct} among the returned rows, as published. \cr
+  fgpctaboveexpected_rank \tab character \tab Rank of \code{fgpctaboveexpected} among the returned rows, as published. \cr
+  fg3pct_rank \tab character \tab Rank of \code{fg3pct} among the returned rows, as published. \cr
+  fg3pctaboveexpected_rank \tab character \tab Rank of \code{fg3pctaboveexpected} among the returned rows, as published. \cr
+  avgdefensivehandheight_rank \tab character \tab Rank of \code{avgdefensivehandheight} among the returned rows, as published. \cr
+  avgdefenderballdistance_rank \tab character \tab Rank of \code{avgdefenderballdistance} among the returned rows, as published. \cr
+  avgshooterspeed_rank \tab character \tab Rank of \code{avgshooterspeed} among the returned rows, as published. \cr
+  avgrotationdegrees_rank \tab character \tab Rank of \code{avgrotationdegrees} among the returned rows, as published. \cr
+  avgdefenderpressurescore_rank \tab character \tab Rank of \code{avgdefenderpressurescore} among the returned rows, as published. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_shotqualityleaders")} for the column table.}
 
@@ -828,7 +828,7 @@ A named list of \code{hoopR_data} tibbles: \code{LeverageLeaders}.
   shooting \tab character \tab Leverage from shooting. \cr
   turnovers \tab character \tab Leverage from turnovers (negative = costly). \cr
   rebounds \tab character \tab Leverage from rebounding. \cr
-  creation \tab character \tab Leverage from shot creation for others. \cr
+  creation \tab character \tab Leverage from creation, as published. \cr
   onballdef \tab character \tab Leverage from on-ball defense. \cr
   gamesplayed \tab character \tab Games played. \cr
   minutes \tab character \tab Minutes per game. \cr
@@ -870,25 +870,25 @@ A named list of \code{hoopR_data} tibbles: \code{TeamZoneDefense}.
   oreb_pct_no_zone \tab character \tab Offensive rebound percentage on non-zone possessions. \cr
   fg_pct_no_zone \tab character \tab Field-goal percentage on non-zone possessions. \cr
   fg3_pct_no_zone \tab character \tab 3-point field-goal percentage on non-zone possessions. \cr
-  gp_rank \tab character \tab League rank of \code{gp}. \cr
-  pct_poss_zone_rank \tab character \tab League rank of \code{pct_poss_zone}. \cr
-  pts_per_poss_zone_rank \tab character \tab League rank of \code{pts_per_poss_zone}. \cr
-  pct_fga_2pt_zone_rank \tab character \tab League rank of \code{pct_fga_2pt_zone}. \cr
-  pct_fga_3pt_zone_rank \tab character \tab League rank of \code{pct_fga_3pt_zone}. \cr
-  pct_tov_zone_rank \tab character \tab League rank of \code{pct_tov_zone}. \cr
-  dreb_pct_zone_rank \tab character \tab League rank of \code{dreb_pct_zone}. \cr
-  oreb_pct_zone_rank \tab character \tab League rank of \code{oreb_pct_zone}. \cr
-  fg_pct_zone_rank \tab character \tab League rank of \code{fg_pct_zone}. \cr
-  fg3_pct_zone_rank \tab character \tab League rank of \code{fg3_pct_zone}. \cr
-  pct_poss_no_zone_rank \tab character \tab League rank of \code{pct_poss_no_zone}. \cr
-  pts_per_poss_no_zone_rank \tab character \tab League rank of \code{pts_per_poss_no_zone}. \cr
-  pct_fga_2pt_no_zone_rank \tab character \tab League rank of \code{pct_fga_2pt_no_zone}. \cr
-  pct_fga_3pt_no_zone_rank \tab character \tab League rank of \code{pct_fga_3pt_no_zone}. \cr
-  pct_tov_no_zone_rank \tab character \tab League rank of \code{pct_tov_no_zone}. \cr
-  dreb_pct_no_zone_rank \tab character \tab League rank of \code{dreb_pct_no_zone}. \cr
-  oreb_pct_no_zone_rank \tab character \tab League rank of \code{oreb_pct_no_zone}. \cr
-  fg_pct_no_zone_rank \tab character \tab League rank of \code{fg_pct_no_zone}. \cr
-  fg3_pct_no_zone_rank \tab character \tab League rank of \code{fg3_pct_no_zone}. \cr
+  gp_rank \tab character \tab Rank of \code{gp} among the returned rows, as published. \cr
+  pct_poss_zone_rank \tab character \tab Rank of \code{pct_poss_zone} among the returned rows, as published. \cr
+  pts_per_poss_zone_rank \tab character \tab Rank of \code{pts_per_poss_zone} among the returned rows, as published. \cr
+  pct_fga_2pt_zone_rank \tab character \tab Rank of \code{pct_fga_2pt_zone} among the returned rows, as published. \cr
+  pct_fga_3pt_zone_rank \tab character \tab Rank of \code{pct_fga_3pt_zone} among the returned rows, as published. \cr
+  pct_tov_zone_rank \tab character \tab Rank of \code{pct_tov_zone} among the returned rows, as published. \cr
+  dreb_pct_zone_rank \tab character \tab Rank of \code{dreb_pct_zone} among the returned rows, as published. \cr
+  oreb_pct_zone_rank \tab character \tab Rank of \code{oreb_pct_zone} among the returned rows, as published. \cr
+  fg_pct_zone_rank \tab character \tab Rank of \code{fg_pct_zone} among the returned rows, as published. \cr
+  fg3_pct_zone_rank \tab character \tab Rank of \code{fg3_pct_zone} among the returned rows, as published. \cr
+  pct_poss_no_zone_rank \tab character \tab Rank of \code{pct_poss_no_zone} among the returned rows, as published. \cr
+  pts_per_poss_no_zone_rank \tab character \tab Rank of \code{pts_per_poss_no_zone} among the returned rows, as published. \cr
+  pct_fga_2pt_no_zone_rank \tab character \tab Rank of \code{pct_fga_2pt_no_zone} among the returned rows, as published. \cr
+  pct_fga_3pt_no_zone_rank \tab character \tab Rank of \code{pct_fga_3pt_no_zone} among the returned rows, as published. \cr
+  pct_tov_no_zone_rank \tab character \tab Rank of \code{pct_tov_no_zone} among the returned rows, as published. \cr
+  dreb_pct_no_zone_rank \tab character \tab Rank of \code{dreb_pct_no_zone} among the returned rows, as published. \cr
+  oreb_pct_no_zone_rank \tab character \tab Rank of \code{oreb_pct_no_zone} among the returned rows, as published. \cr
+  fg_pct_no_zone_rank \tab character \tab Rank of \code{fg_pct_no_zone} among the returned rows, as published. \cr
+  fg3_pct_no_zone_rank \tab character \tab Rank of \code{fg3_pct_no_zone} among the returned rows, as published. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_zonedefenseteamleaders")} for the column table.}
 
@@ -909,7 +909,7 @@ A named list of \code{hoopR_data} tibbles: \code{HandleScore}.
   away_team_name \tab character \tab Away team nickname. \cr
   away_team_abbreviation \tab character \tab Away team abbreviation. \cr
   period \tab character \tab Period of the game (1-4 quarters; 5+ for OT). \cr
-  possession \tab character \tab Possession number within the game. \cr
+  possession \tab character \tab Possession sequence number as published (not a 1-to-N count: it runs to several hundred per game). \cr
   start_game_clock \tab character \tab Game clock (M:SS) when the handle starts. \cr
   end_game_clock \tab character \tab Game clock (M:SS) when the handle ends. \cr
   player_id \tab character \tab Ball handler's player identifier. \cr
@@ -923,7 +923,7 @@ A named list of \code{hoopR_data} tibbles: \code{HandleScore}.
   through_legs_count \tab character \tab Between-the-legs dribbles. \cr
   behind_back_count \tab character \tab Behind-the-back dribbles. \cr
   hand_switch_count \tab character \tab Hand switches. \cr
-  total_maneuvers \tab character \tab Total dribble maneuvers. \cr
+  total_maneuvers \tab character \tab Total dribble maneuvers, as published (not the sum of the listed counts). \cr
   spin_count \tab character \tab Spin moves. \cr
   total_distance \tab character \tab Distance the handler travelled, as published. \cr
   max_speed \tab character \tab Handler's top speed, as published. \cr
@@ -1057,7 +1057,8 @@ defense page: one row per team for the season, from the defense's side
 (\code{type = 'defense'}) or the offense's (\code{type = 'offense'}). NBA data starts
 in 2025-26 (2024-25 and earlier answer HTTP 500); the WNBA and the G League
 have none.
-Every team qualifies (30 rows).
+Every team that played in the requested season type is returned (30 in the
+regular season, 16 in the 2025-26 playoffs).
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_zonedefenseteamleaders(season = year_to_season(most_recent_nba_season() - 2))
  nba_zonedefenseteamleaders(season = year_to_season(most_recent_nba_season() - 2), type = 'offense')
@@ -1070,8 +1071,9 @@ call returns the season. Each row's nested \code{VIDEO_DATA} object is flattened
 into \verb{video_data_*} columns (GUID, clip and HLS URLs, duration, thumbnails,
 caption files), so the tibble is rectangular. NBA data starts in 2025-26
 (2024-25 and earlier answer HTTP 500); the WNBA and the G League have none.
-The server returns high-scoring handles only, and no parameter lifts that:
-the lowest handle score returned for 2025-26 was 60 (2,456 handles).
+The server returns high-scoring handles only: the lowest handle score
+returned for 2025-26 was 60 (2,456 handles). No parameter tried lifts that
+(only the ignored team, player and game filters were tried).
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_handlescore(season = year_to_season(most_recent_nba_season() - 2))
 }\if{html}{\out{</div>}}

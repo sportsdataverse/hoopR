@@ -903,7 +903,8 @@ NULL
 #' (`type = 'defense'`) or the offense's (`type = 'offense'`). NBA data starts
 #' in 2025-26 (2024-25 and earlier answer HTTP 500); the WNBA and the G League
 #' have none.
-#' Every team qualifies (30 rows).
+#' Every team that played in the requested season type is returned (30 in the
+#' regular season, 16 in the 2025-26 playoffs).
 #' ```r
 #'  nba_zonedefenseteamleaders(season = year_to_season(most_recent_nba_season() - 2))
 #'  nba_zonedefenseteamleaders(season = year_to_season(most_recent_nba_season() - 2), type = 'offense')
@@ -982,8 +983,9 @@ NULL
 #' into `video_data_*` columns (GUID, clip and HLS URLs, duration, thumbnails,
 #' caption files), so the tibble is rectangular. NBA data starts in 2025-26
 #' (2024-25 and earlier answer HTTP 500); the WNBA and the G League have none.
-#' The server returns high-scoring handles only, and no parameter lifts that:
-#' the lowest handle score returned for 2025-26 was 60 (2,456 handles).
+#' The server returns high-scoring handles only: the lowest handle score
+#' returned for 2025-26 was 60 (2,456 handles). No parameter tried lifts that
+#' (only the ignored team, player and game filters were tried).
 #' ```r
 #'  nba_handlescore(season = year_to_season(most_recent_nba_season() - 2))
 #' ```
