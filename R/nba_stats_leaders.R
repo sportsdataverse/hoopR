@@ -1016,6 +1016,19 @@ nba_handlescore <- function(
         purrr::pluck("handleScores")
 
       if (length(handles) > 0) {
+        # An all-null VIDEO_DATA parses to a logical column, not a data frame:
+        # give it the documented fields so the column set does not depend on the rows.
+        if (!is.data.frame(handles$VIDEO_DATA)) {
+          video_fields <- c(
+            "GUID", "SMALL_URL", "MED_URL", "LARGE_URL", "DURATION",
+            "SMALL_THUMB", "MED_THUMB", "LARGE_THUMB", "VTT", "SCC", "SRT",
+            "SMALL_HLS_URL", "MED_HLS_URL", "LARGE_HLS_URL", "PLAYLIST"
+          )
+          handles$VIDEO_DATA <- as.data.frame(matrix(
+            NA_character_, nrow(handles), length(video_fields),
+            dimnames = list(NULL, video_fields)
+          ))
+        }
         # VIDEO_DATA parses to a nested data frame: VIDEO_DATA.GUID -> video_data_guid
         data <- handles %>%
           jsonlite::flatten() %>%

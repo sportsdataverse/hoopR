@@ -33,6 +33,19 @@ test_that("nba_handlescore() flattens VIDEO_DATA into video_data_* columns", {
   expect_equal(x$video_data_guid, c("a", NA))
 })
 
+test_that("nba_handlescore() keeps the video_data_* columns when every VIDEO_DATA is null", {
+  body <- jsonlite::fromJSON(paste0(
+    '{"handleScores": [',
+    '{"GAME_ID": "0022500001", "HANDLE_SCORE": 65.7, "VIDEO_DATA": null},',
+    '{"GAME_ID": "0022500002", "HANDLE_SCORE": 61.2, "VIDEO_DATA": null}]}'
+  ))
+  local_mocked_bindings(request_with_proxy = function(...) body, .package = "hoopR")
+  x <- nba_handlescore()$HandleScore
+  expect_false("video_data" %in% colnames(x))
+  expect_equal(sum(startsWith(colnames(x), "video_data_")), 15L)
+  expect_equal(x$video_data_guid, c(NA_character_, NA_character_))
+})
+
 test_that("nba_shotqualityleaders() sends TeamID 0 for an empty team_id", {
   sent <- NULL
   local_mocked_bindings(
