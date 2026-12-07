@@ -87,6 +87,30 @@ test_that(".add_shot_zones reads the shared rim", {
   ))
   expect_equal(.is_rim(c(NA_real_, NaN, 3.9, 4), c("Dunk", "Dunk", NA, NA)), c(TRUE, FALSE, TRUE, FALSE))
   expect_equal(.is_rim(rep(NA_real_, 3), c("Hook Shot", "Hook Shot", NA), c(TRUE, NA, TRUE)), c(TRUE, FALSE, FALSE))
+  expect_equal(.is_rim(rep(NA_real_, 5), c("Driving Lay-up", "Finger Roll Layup", "Tip Shot", "Hook Shot", "Hook Shot"),
+                       c(NA, NA, NA, FALSE, NA)), c(TRUE, TRUE, TRUE, FALSE, FALSE))
+  expect_equal(.is_rim(NA_real_, "Hook Shot"), FALSE)  # no paint argument: a hook is never at the rim
+  # a NaN whole-foot distance settles the cut, as polars orders NaN above every number
+  expect_equal(.rim_distance_ft(data.frame(x_legacy = 10, y_legacy = 10, shot_distance = NaN)), NaN)
+  # a source the frame lacks is skipped; with no sub_type, a shot with no location is not at the rim
+  expect_equal(.rim_distance_ft(data.frame(shot_distance = c(4, NA))), c(4, NA))
+  expect_equal(.rim_distance_ft(data.frame(x_legacy = 30, y_legacy = 20)), sqrt(1300) / 10)
+  no_type <- .add_shot_zones(data.frame(event_type = "1", shot_value = 2L, x_legacy = NA_real_, y_legacy = NA_real_,
+                                        shot_distance = NA_real_))
+  expect_equal(no_type$shot_zone, "mid_range")
+  # an input column named `rim` does not replace the computed rim
+  expect_equal(.add_shot_zones(data.frame(event_type = "1", shot_value = 2L, x_legacy = 10, y_legacy = 10,
+                                          shot_distance = 1, rim = FALSE))$shot_zone, "restricted_area")
+})
+
+test_that(".add_shot_zones matches sportsdataverse-py add_shot_zones() on the fixture game", {
+  skip_on_cran()
+  pbp <- readRDS(test_path("fixtures", "nba_engine", "pbp_0022200001.rds"))
+  golden <- utils::read.csv(test_path("fixtures", "nba_engine", "shot_zones_0022200001_sdvpy.csv"),
+                            comment.char = "#", na.strings = "", stringsAsFactors = FALSE)
+  result <- .add_shot_zones(pbp)
+  expect_identical(as.integer(result$action_number), golden$action_number)
+  expect_identical(unname(result$shot_zone), golden$shot_zone)
 })
 
 # ---------------------------------------------------------------------------

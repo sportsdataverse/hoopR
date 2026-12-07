@@ -11,7 +11,7 @@
 .RIM_FT <- 4
 
 # The distance the rim cut reads: the whole-foot `shot_distance` where it settles it, else the coordinates' exact
-# distance, else the whole-foot value. NA with no source (a NaN `shot_distance` stays NaN, as in polars).
+# distance, else the whole-foot value. NA with no source; a NaN `shot_distance` stays NaN, as in polars.
 .rim_distance_ft <- function(df) {
   n <- nrow(df)
   legacy <- rep(NA_real_, n)
@@ -24,7 +24,8 @@
   }
   whole <- as.numeric(df$shot_distance)
   located <- ifelse(is.na(legacy), whole, legacy)
-  ifelse(!is.na(whole) & (whole <= 3 | whole >= 5), whole, located)
+  # polars orders NaN above every number, so a NaN whole-foot value settles the cut (and is not at the rim)
+  ifelse(is.nan(whole) | (!is.na(whole) & (whole <= 3 | whole >= 5)), whole, located)
 }
 
 # Whether a shot is at the rim: by `distance` (feet) where it has one, else by `shot_type` (and `paint`).

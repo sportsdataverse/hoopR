@@ -31,7 +31,7 @@
       # Rule 3: any other 3-pointer
       .data$shot_value == 3L ~ "above_the_break_3",
       # Rule 4: restricted area — at the rim (under 4 ft; see R/shot_rim.R)
-      rim ~ "restricted_area",
+      .env$rim ~ "restricted_area",
       # Rule 5: paint (non-RA) — distance < 8 ft AND close to the lane
       .data$shot_distance < 8 & abs(.data$x_legacy) <= 80 ~ "in_the_paint_non_ra",
       # Rule 6: everything else

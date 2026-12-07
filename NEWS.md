@@ -161,7 +161,7 @@ the sections below.
 * `nba_shot_zones()` puts a two in the `restricted_area` by sportsdataverse-py's shared rim (#1588): under 4 ft by
   the whole-foot `shot_distance` where it reads 3 or under or 5 or over, else by the exact `x_legacy` / `y_legacy`
   distance, and with no location by a dunk, layup, tip-in or finger-roll `sub_type`. NBA 2025-26 restricted-area
-  attempts rise from 14,884 to 16,130; none leave. R matches Python on every row of four NBA seasons (1997-2026).
+  attempts rise from 14,884 to 16,130; none leave. R matches Python on every row of the 1997, 2001, 2010 and 2026 NBA seasons.
 * `load_nba_stats_player_game_logs()` now returns one row per player-game, with
   `player_id`, `player_name` and `fantasy_pts`. Until 2026-11-13 the
   `nba_stats_player_game_logs` release held team rows; those moved to
