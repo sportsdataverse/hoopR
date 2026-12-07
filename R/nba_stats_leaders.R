@@ -71,7 +71,7 @@ NULL
 #' **Get NBA Stats API Assist Leaders**
 #' @rdname nba_alltimeleadersgrids
 #' @author Saiem Gilani
-#' @param season Season - format 2020-21
+#' @param season Season - format 2020-21 (a bare year such as '2025' for the WNBA)
 #' @param player_or_team Player or Team
 #' @param league_id League - default: '00'. Other options include '10': WNBA, '20': G-League
 #' @param ... Additional arguments passed to an underlying function like httr.
@@ -586,6 +586,9 @@ NULL
 #' @export
 #' @family NBA Leaders Functions
 #' @details
+#' `nba_dunkscoreleaders()` returns one row per dunk. NBA data starts in
+#' 2024-25; the WNBA and the G League have none.
+#' Every dunk is returned (no qualifier).
 #' ```r
 #'  nba_dunkscoreleaders(season = year_to_season(most_recent_nba_season() - 2))
 #' ```
@@ -664,6 +667,15 @@ NULL
 #' @export
 #' @family NBA Leaders Functions
 #' @details
+#' `nba_gravityleaders()` backs nba.com's Inside the Game gravity page: one row
+#' per player for the season; a `team_id` keeps that team's players. NBA data
+#' starts in 2025-26 (2024-25 and earlier answer HTTP 500); the WNBA
+#' (`league_id = '10'`, a bare year such as `season = '2025'`) has 2025 and
+#' 2026, regular season and playoffs (2023 and 2024 answer HTTP 500). The G
+#' League (`'20'`) has none.
+#' The server keeps qualified players only, and no parameter lifts that; a
+#' `team_id` filter applies the same qualifier. For 2025-26 the smallest values
+#' returned were 55 games and 8.4 minutes per game (234 players).
 #' ```r
 #'  nba_gravityleaders(season = year_to_season(most_recent_nba_season() - 2))
 #' ```
@@ -671,6 +683,7 @@ nba_gravityleaders <- function(
     league_id = '00',
     season = year_to_season(most_recent_nba_season() - 2),
     season_type = 'Regular Season',
+    team_id = '',
     ...){
   .args <- mget(setdiff(names(formals()), "..."))
 
@@ -683,6 +696,7 @@ nba_gravityleaders <- function(
     Season = season,
     SeasonType = season_type
   )
+  if (nchar(team_id) > 0) params[["TeamID"]] <- team_id
 
   df_list <- list()
   tryCatch(
@@ -710,6 +724,329 @@ nba_gravityleaders <- function(
     error = function(e) .report_api_error(
       e,
       hint = "Invalid arguments or no gravity leaders data for {season} available!",
+      args = .args
+    ),
+    finally = {
+    }
+  )
+  return(df_list)
+}
+
+
+#' **Get NBA Stats API Shot Quality Leaders**
+#' @rdname nba_alltimeleadersgrids
+#' @name nba_shotqualityleaders
+NULL
+#' @title
+#' **Get NBA Stats API Shot Quality Leaders**
+#' @rdname nba_alltimeleadersgrids
+#' @author Saiem Gilani
+#' @eval .returns_rd("nba_shotqualityleaders")
+#' @export
+#' @family NBA Leaders Functions
+#' @details
+#' `nba_shotqualityleaders()` backs nba.com's Inside the Game shot difficulty
+#' page: one row per qualified shooter for the season. `team_id = '0'` is every
+#' team; a team ID keeps that team's players. NBA data starts in 2025-26 (2024-25
+#' and earlier answer HTTP 500); the WNBA (`league_id = '10'`, a bare year such as
+#' `season = '2025'`) has 2025 and 2026, regular season and playoffs (2023 and
+#' 2024 answer HTTP 500). The G League (`'20'`) has none.
+#' The server keeps qualified shooters only, and no parameter lifts that; a
+#' `team_id` filter applies the same qualifier. For 2025-26 the fewest field-goal
+#' attempts returned were 455 (125 players); the cut-off grows through a season.
+#' ```r
+#'  nba_shotqualityleaders(season = year_to_season(most_recent_nba_season() - 2))
+#' ```
+nba_shotqualityleaders <- function(
+    league_id = '00',
+    season = year_to_season(most_recent_nba_season() - 2),
+    season_type = 'Regular Season',
+    team_id = '0',
+    ...){
+  .args <- mget(setdiff(names(formals()), "..."))
+
+  version <- "shotqualityleaders"
+  endpoint <- nba_endpoint(version)
+  full_url <- endpoint
+
+  params <- list(
+    LeagueID = league_id,
+    Season = season,
+    SeasonType = season_type,
+    TeamID = if (nzchar(team_id)) team_id else "0"
+  )
+
+  df_list <- list()
+  tryCatch(
+    expr = .hoopR_with_warnings("nba_shotqualityleaders", {
+
+      resp <- request_with_proxy(url = full_url, params = params, ...)
+
+      shots <- resp %>%
+        purrr::pluck("shots")
+
+      if (length(shots) > 0) {
+        data <- shots %>%
+          dplyr::as_tibble() %>%
+          dplyr::mutate(dplyr::across(dplyr::everything(), as.character)) %>%
+          janitor::clean_names() %>%
+          make_hoopR_data("Shot Quality Leaders from NBA.com", Sys.time())
+      } else {
+        data <- dplyr::tibble()
+      }
+
+      df_list <- c(list(data))
+      names(df_list) <- c("ShotQualityLeaders")
+
+    }),
+    error = function(e) .report_api_error(
+      e,
+      hint = "Invalid arguments or no shot quality leaders data for {season} available!",
+      args = .args
+    ),
+    finally = {
+    }
+  )
+  return(df_list)
+}
+
+
+#' **Get NBA Stats API Leverage Leaders**
+#' @rdname nba_alltimeleadersgrids
+#' @name nba_leverageleaders
+NULL
+#' @title
+#' **Get NBA Stats API Leverage Leaders**
+#' @rdname nba_alltimeleadersgrids
+#' @author Saiem Gilani
+#' @eval .returns_rd("nba_leverageleaders")
+#' @export
+#' @family NBA Leaders Functions
+#' @details
+#' `nba_leverageleaders()` backs nba.com's Inside the Game leverage page: one
+#' row per player for the season. NBA data starts in 2025-26 (2024-25 and
+#' earlier answer HTTP 500); the WNBA and the G League have none.
+#' The server keeps qualified players only, and no parameter lifts that. For
+#' 2025-26 the smallest values returned were 57 games and 8.5 minutes per game
+#' (234 players).
+#' ```r
+#'  nba_leverageleaders(season = year_to_season(most_recent_nba_season() - 2))
+#' ```
+nba_leverageleaders <- function(
+    league_id = '00',
+    season = year_to_season(most_recent_nba_season() - 2),
+    season_type = 'Regular Season',
+    ...){
+  .args <- mget(setdiff(names(formals()), "..."))
+
+  version <- "leverageleaders"
+  endpoint <- nba_endpoint(version)
+  full_url <- endpoint
+
+  params <- list(
+    LeagueID = league_id,
+    Season = season,
+    SeasonType = season_type
+  )
+
+  df_list <- list()
+  tryCatch(
+    expr = .hoopR_with_warnings("nba_leverageleaders", {
+
+      resp <- request_with_proxy(url = full_url, params = params, ...)
+
+      leaders <- resp %>%
+        purrr::pluck("leaders")
+
+      if (length(leaders) > 0) {
+        data <- leaders %>%
+          dplyr::as_tibble() %>%
+          dplyr::mutate(dplyr::across(dplyr::everything(), as.character)) %>%
+          janitor::clean_names() %>%
+          make_hoopR_data("Leverage Leaders from NBA.com", Sys.time())
+      } else {
+        data <- dplyr::tibble()
+      }
+
+      df_list <- c(list(data))
+      names(df_list) <- c("LeverageLeaders")
+
+    }),
+    error = function(e) .report_api_error(
+      e,
+      hint = "Invalid arguments or no leverage leaders data for {season} available!",
+      args = .args
+    ),
+    finally = {
+    }
+  )
+  return(df_list)
+}
+
+
+#' **Get NBA Stats API Team Zone Defense Leaders**
+#' @rdname nba_alltimeleadersgrids
+#' @name nba_zonedefenseteamleaders
+NULL
+#' @title
+#' **Get NBA Stats API Team Zone Defense Leaders**
+#' @rdname nba_alltimeleadersgrids
+#' @author Saiem Gilani
+#' @param type Zone defense side - 'defense' (each team playing zone) or
+#'   'offense' (each team facing zone).
+#' @eval .returns_rd("nba_zonedefenseteamleaders")
+#' @export
+#' @family NBA Leaders Functions
+#' @details
+#' `nba_zonedefenseteamleaders()` backs nba.com's Inside the Game team zone
+#' defense page: one row per team for the season, from the defense's side
+#' (`type = 'defense'`) or the offense's (`type = 'offense'`). NBA data starts
+#' in 2025-26 (2024-25 and earlier answer HTTP 500); the WNBA and the G League
+#' have none.
+#' Every team that played in the requested season type is returned (30 in the
+#' regular season, 16 in the 2025-26 playoffs).
+#' ```r
+#'  nba_zonedefenseteamleaders(season = year_to_season(most_recent_nba_season() - 2))
+#'  nba_zonedefenseteamleaders(season = year_to_season(most_recent_nba_season() - 2), type = 'offense')
+#' ```
+nba_zonedefenseteamleaders <- function(
+    league_id = '00',
+    season = year_to_season(most_recent_nba_season() - 2),
+    season_type = 'Regular Season',
+    type = 'defense',
+    ...){
+  type <- match.arg(type, c("defense", "offense"))
+  .args <- mget(setdiff(names(formals()), "..."))
+
+  version <- "zonedefenseteamleaders"
+  endpoint <- nba_endpoint(version)
+  full_url <- endpoint
+
+  params <- list(
+    LeagueID = league_id,
+    Season = season,
+    SeasonType = season_type,
+    type = type
+  )
+
+  df_list <- list()
+  tryCatch(
+    expr = .hoopR_with_warnings("nba_zonedefenseteamleaders", {
+
+      resp <- request_with_proxy(url = full_url, params = params, ...)
+
+      teams <- resp %>%
+        purrr::pluck("teamZoneDefense")
+
+      if (length(teams) > 0) {
+        data <- teams %>%
+          dplyr::as_tibble() %>%
+          dplyr::mutate(dplyr::across(dplyr::everything(), as.character)) %>%
+          janitor::clean_names() %>%
+          make_hoopR_data("Team Zone Defense Leaders from NBA.com", Sys.time())
+      } else {
+        data <- dplyr::tibble()
+      }
+
+      df_list <- c(list(data))
+      names(df_list) <- c("TeamZoneDefense")
+
+    }),
+    error = function(e) .report_api_error(
+      e,
+      hint = "Invalid arguments or no team zone defense data for {season} available!",
+      args = .args
+    ),
+    finally = {
+    }
+  )
+  return(df_list)
+}
+
+
+#' **Get NBA Stats API Handle Score**
+#' @rdname nba_alltimeleadersgrids
+#' @name nba_handlescore
+NULL
+#' @title
+#' **Get NBA Stats API Handle Score**
+#' @rdname nba_alltimeleadersgrids
+#' @author Saiem Gilani
+#' @eval .returns_rd("nba_handlescore")
+#' @export
+#' @family NBA Leaders Functions
+#' @details
+#' `nba_handlescore()` backs nba.com's Inside the Game handle score page: one
+#' row per handle (a ball-handling possession segment) for the whole season.
+#' The endpoint ignores team, player and game filters, so there are none; one
+#' call returns the season. Each row's nested `VIDEO_DATA` object is flattened
+#' into `video_data_*` columns (GUID, clip and HLS URLs, duration, thumbnails,
+#' caption files), so the tibble is rectangular. NBA data starts in 2025-26
+#' (2024-25 and earlier answer HTTP 500); the WNBA and the G League have none.
+#' The server returns high-scoring handles only: the lowest handle score
+#' returned for 2025-26 was 60 (2,456 handles). No parameter tried lifts that
+#' (only the ignored team, player and game filters were tried).
+#' ```r
+#'  nba_handlescore(season = year_to_season(most_recent_nba_season() - 2))
+#' ```
+nba_handlescore <- function(
+    league_id = '00',
+    season = year_to_season(most_recent_nba_season() - 2),
+    season_type = 'Regular Season',
+    ...){
+  .args <- mget(setdiff(names(formals()), "..."))
+
+  version <- "handlescore"
+  endpoint <- nba_endpoint(version)
+  full_url <- endpoint
+
+  params <- list(
+    LeagueID = league_id,
+    Season = season,
+    SeasonType = season_type
+  )
+
+  df_list <- list()
+  tryCatch(
+    expr = .hoopR_with_warnings("nba_handlescore", {
+
+      resp <- request_with_proxy(url = full_url, params = params, ...)
+
+      handles <- resp %>%
+        purrr::pluck("handleScores")
+
+      if (length(handles) > 0) {
+        # An all-null VIDEO_DATA parses to a logical column, not a data frame:
+        # give it the documented fields so the column set does not depend on the rows.
+        if (!is.data.frame(handles$VIDEO_DATA)) {
+          video_fields <- c(
+            "GUID", "SMALL_URL", "MED_URL", "LARGE_URL", "DURATION",
+            "SMALL_THUMB", "MED_THUMB", "LARGE_THUMB", "VTT", "SCC", "SRT",
+            "SMALL_HLS_URL", "MED_HLS_URL", "LARGE_HLS_URL", "PLAYLIST"
+          )
+          handles$VIDEO_DATA <- as.data.frame(matrix(
+            NA_character_, nrow(handles), length(video_fields),
+            dimnames = list(NULL, video_fields)
+          ))
+        }
+        # VIDEO_DATA parses to a nested data frame: VIDEO_DATA.GUID -> video_data_guid
+        data <- handles %>%
+          jsonlite::flatten() %>%
+          dplyr::as_tibble() %>%
+          dplyr::mutate(dplyr::across(dplyr::everything(), as.character)) %>%
+          janitor::clean_names() %>%
+          make_hoopR_data("Handle Score from NBA.com", Sys.time())
+      } else {
+        data <- dplyr::tibble()
+      }
+
+      df_list <- c(list(data))
+      names(df_list) <- c("HandleScore")
+
+    }),
+    error = function(e) .report_api_error(
+      e,
+      hint = "Invalid arguments or no handle score data for {season} available!",
       args = .args
     ),
     finally = {

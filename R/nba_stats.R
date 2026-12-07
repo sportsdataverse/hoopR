@@ -50,6 +50,8 @@
 #' See [nba_leagueleaders()], [nba_leaguestandings()],
 #' [nba_leaguestandingsv3()], [nba_iststandings()],
 #' [nba_dunkscoreleaders()], [nba_gravityleaders()],
+#' [nba_shotqualityleaders()], [nba_leverageleaders()],
+#' [nba_zonedefenseteamleaders()], [nba_handlescore()],
 #' [nba_homepageleaders()], [nba_leaderstiles()].
 #'
 #' ## **Player + team season + game stats**

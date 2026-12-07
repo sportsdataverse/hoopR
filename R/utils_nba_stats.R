@@ -206,6 +206,7 @@ nba_endpoint <- function(endpoint) {
     "franchiseplayers",
     "gamerotation",
     "glalumboxscoresimilarityscore",
+    "handlescore",
     "homepageleaders",
     "homepagev2",
     "hustlestatsboxscore",
@@ -238,6 +239,7 @@ nba_endpoint <- function(endpoint) {
     "leagueseasonmatchups",
     "leaguestandings",
     "leaguestandingsv3",
+    "leverageleaders",
     "matchupsrollup",
     "playbyplay", # d
     "playbyplayv2", # d
@@ -275,6 +277,7 @@ nba_endpoint <- function(endpoint) {
     "shotchartdetail",
     "shotchartleaguewide",
     "shotchartlineupdetail",
+    "shotqualityleaders",
     "synergyplaytypes",
     "teamandplayersvsplayers",
     "teamdashlineups",
@@ -305,7 +308,8 @@ nba_endpoint <- function(endpoint) {
     "videoevents",
     "videoeventsasset",
     "videostatus",
-    "winprobabilitypbp"
+    "winprobabilitypbp",
+    "zonedefenseteamleaders"
   )
   base_url <- paste0("https://stats.nba.com/stats/", endpoint)
   return(base_url)

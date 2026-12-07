@@ -55,6 +55,8 @@ Nested JSON responses parsed via \code{purrr::pluck()}. See
 See \code{\link[=nba_leagueleaders]{nba_leagueleaders()}}, \code{\link[=nba_leaguestandings]{nba_leaguestandings()}},
 \code{\link[=nba_leaguestandingsv3]{nba_leaguestandingsv3()}}, \code{\link[=nba_iststandings]{nba_iststandings()}},
 \code{\link[=nba_dunkscoreleaders]{nba_dunkscoreleaders()}}, \code{\link[=nba_gravityleaders]{nba_gravityleaders()}},
+\code{\link[=nba_shotqualityleaders]{nba_shotqualityleaders()}}, \code{\link[=nba_leverageleaders]{nba_leverageleaders()}},
+\code{\link[=nba_zonedefenseteamleaders]{nba_zonedefenseteamleaders()}}, \code{\link[=nba_handlescore]{nba_handlescore()}},
 \code{\link[=nba_homepageleaders]{nba_homepageleaders()}}, \code{\link[=nba_leaderstiles]{nba_leaderstiles()}}.
 }
 
