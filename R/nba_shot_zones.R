@@ -19,6 +19,10 @@
     return(pbp)
   }
 
+  # the shared rim (R/shot_rim.R): the type text decides a shot with no location. A whole-frame vector, so the
+  # frame is ungrouped first (a grouped frame would recycle it per group)
+  pbp <- dplyr::ungroup(pbp)
+  rim <-.is_rim(.rim_distance_ft(pbp), if ("sub_type" %in% names(pbp)) pbp$sub_type)
   pbp <- dplyr::mutate(
     pbp,
     shot_zone = dplyr::case_when(
@@ -28,8 +32,8 @@
       .data$shot_value == 3L & abs(.data$x_legacy) >= 220 & .data$y_legacy <= 87.5 ~ "corner_3",
       # Rule 3: any other 3-pointer
       .data$shot_value == 3L ~ "above_the_break_3",
-      # Rule 4: restricted area — distance < 4 ft
-      .data$shot_distance < 4 ~ "restricted_area",
+      # Rule 4: restricted area — at the rim (under 4 ft; see R/shot_rim.R)
+      .env$rim ~ "restricted_area",
       # Rule 5: paint (non-RA) — distance < 8 ft AND close to the lane
       .data$shot_distance < 8 & abs(.data$x_legacy) <= 80 ~ "in_the_paint_non_ra",
       # Rule 6: everything else
@@ -65,7 +69,10 @@ NULL
 #'   * `"corner_3"` - three-point attempt with `abs(x_legacy) >= 220` and
 #'     `y_legacy <= 87.5` (baseline corner area).
 #'   * `"above_the_break_3"` - all other three-point attempts.
-#'   * `"restricted_area"` - two-point attempt within 4 ft of the basket.
+#'   * `"restricted_area"` - two-point attempt at the rim: under 4 ft by the whole-foot
+#'     `shot_distance` where it reads 3 or under or 5 or over, else by the exact
+#'     `x_legacy`/`y_legacy` distance; with no location, a dunk, layup, tip-in or
+#'     finger roll `sub_type` (sportsdataverse-py's shared rim).
 #'   * `"in_the_paint_non_ra"` - two-point attempt 4-8 ft from the basket and
 #'     within 80 legacy units of the paint center (`abs(x_legacy) <= 80`).
 #'   * `"mid_range"` - all remaining two-point attempts.
