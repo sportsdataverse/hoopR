@@ -36,12 +36,12 @@ article.
 # \donttest{
   try(rotowire_injuries())
 #> ── NBA injury report from rotowire.com ────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 12:18:33 UTC
+#> ℹ Data updated: 2026-12-07 08:04:14 UTC
 #> # A tibble: 5 × 10
 #>   player_id player first_name last_name team  position injury status return_date
 #>   <chr>     <chr>  <chr>      <chr>     <chr> <chr>    <chr>  <chr>  <chr>      
 #> 1 6725      Jaden… Jaden      Akins     NYK   G        Ankle  Quest… NA         
-#> 2 4122      Jarre… Jarrett    Allen     CLE   C        Obliq… Quest… NA         
+#> 2 3456      Giann… Giannis    Antetoko… MIA   F        Toe    Quest… NA         
 #> 3 4121      OG An… OG         Anunoby   NYK   F        Hamst… Quest… NA         
 #> 4 4372      Deand… Deandre    Ayton     WAS   C        Illne… Quest… NA         
 #> 5 5151      LaMel… LaMelo     Ball      MIN   G        Ankle  Out    NA         

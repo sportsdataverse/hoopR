@@ -46,7 +46,7 @@ lists every function in this family.
 # \donttest{
   try(kzs_competition(competition_id = 579))
 #> ── KZS Competition from api.kzs.si ────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 12:13:08 UTC
+#> ℹ Data updated: 2026-12-07 07:58:44 UTC
 #> # A tibble: 1 × 12
 #>   competition_id name       season_id season_name season_is_active season_active
 #>            <int> <chr>          <int> <chr>       <lgl>            <lgl>        

@@ -495,7 +495,7 @@ espn_mbb_standings(year = season)
 #>  5    2803 Bryant Bulldogs  America E…             68.3         68.3         2  
 #>  6     311 Maine Black Bea… America E…             73           69.4         2.5
 #>  7     399 UAlbany Great D… America E…             76.9         69.8         3  
-#>  8     261 Vermont Catamou… America E…             73.1         73.8         4  
+#>  8     261 Vermont Catamou… America E…             74.2         71.6         4.5
 #>  9    2885 NJIT Highlanders America E…             78.9         64.2         5  
 #> 10    2724 Wichita State S… American …             70.4         87.2         0  
 #> # ℹ 355 more rows

@@ -65,25 +65,26 @@ lists every function in this family.
 # \donttest{
   try(acb_team_stats(club_id = 2, season = 2027))
 #> ── ACB Team Stats from api2.acb.com ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 12:09:33 UTC
-#> # A tibble: 15 × 97
+#> ℹ Data updated: 2026-12-07 07:54:53 UTC
+#> # A tibble: 16 × 97
 #>    club_id team_id edition_id season player_id player_name  first_name last_name
 #>      <int>   <int>      <int>  <int>     <int> <chr>        <chr>      <chr>    
-#>  1       2    4467         91   2027  30005357 Olivier Nka… Olivier    Nkamhoua 
-#>  2       2    4467         91   2027  30003361 Kevin Punter Kevin      Punter   
-#>  3       2    4467         91   2027  30005377 Tosan Evbuo… Torisesan  Evbuomwan
-#>  4       2    4467         91   2027  30005356 Josh Nebo    Joshua     Nebo     
-#>  5       2    4467         91   2027  30004602 Abdu Kone    Abdrahama… Kone     
-#>  6       2    4467         91   2027  20212243 Olek Balcer… Aleksander Balcerow…
-#>  7       2    4467         91   2027  30005378 Tyrese Mart… Tyrese     Martin   
-#>  8       2    4467         91   2027  30001332 Agustín Ubal Agustín    Ubal     
-#>  9       2    4467         91   2027  20212265 Joel Parra   Joel       Parra    
-#> 10       2    4467         91   2027  30003340 Justin Robi… Justin     Robinson 
-#> 11       2    4467         91   2027  30005355 Umoja Gibson Umoja      Gibson   
-#> 12       2    4467         91   2027  30000093 Juan Núñez   Juan       Núñez    
-#> 13       2    4467         91   2027  30005361 Stanley Umu… Stanley    Umude    
-#> 14       2    4467         91   2027  20209919 Darío Brizu… Darío      Brizuela 
-#> 15       2    4467         91   2027  30005476 Justin Mina… Justin     Minaya   
+#>  1       2    4467         91   2027  30003340 Justin Robi… Justin     Robinson 
+#>  2       2    4467         91   2027  30000093 Juan Núñez   Juan       Núñez    
+#>  3       2    4467         91   2027  30005476 Justin Mina… Justin     Minaya   
+#>  4       2    4467         91   2027  30005917 Killian Hay… Killian    Hayes    
+#>  5       2    4467         91   2027  30005357 Olivier Nka… Olivier    Nkamhoua 
+#>  6       2    4467         91   2027  30003361 Kevin Punter Kevin      Punter   
+#>  7       2    4467         91   2027  30005377 Tosan Evbuo… Torisesan  Evbuomwan
+#>  8       2    4467         91   2027  30005356 Josh Nebo    Joshua     Nebo     
+#>  9       2    4467         91   2027  30004602 Abdu Kone    Abdrahama… Kone     
+#> 10       2    4467         91   2027  20212243 Olek Balcer… Aleksander Balcerow…
+#> 11       2    4467         91   2027  30005378 Tyrese Mart… Tyrese     Martin   
+#> 12       2    4467         91   2027  30001332 Agustín Ubal Agustín    Ubal     
+#> 13       2    4467         91   2027  20212265 Joel Parra   Joel       Parra    
+#> 14       2    4467         91   2027  30005355 Umoja Gibson Umoja      Gibson   
+#> 15       2    4467         91   2027  30005361 Stanley Umu… Stanley    Umude    
+#> 16       2    4467         91   2027  20209919 Darío Brizu… Darío      Brizuela 
 #> # ℹ 89 more variables: shirt_number <chr>, game_role <chr>,
 #> #   total_num_games <int>, total_time_played <int>, total_starter <int>,
 #> #   total_points <int>, total_max_points <int>,

@@ -47,7 +47,7 @@ lists every function in this family.
 # \donttest{
   try(kbl_team_box(gmkey = "S47G01N49"))
 #> ── KBL Team Box Score from api.kbl.or.kr ──────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 12:13:02 UTC
+#> ℹ Data updated: 2026-12-07 07:58:37 UTC
 #> # A tibble: 2 × 68
 #>   gmkey   season_code season game_code game_no team_code score    fg  fg_a   fgt
 #>   <chr>         <int>  <int> <chr>       <int> <chr>     <int> <int> <int> <int>

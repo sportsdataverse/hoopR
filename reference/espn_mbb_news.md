@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 12:11:17 UTC
+#> ℹ Data updated: 2026-12-07 07:56:45 UTC
 #> # A tibble: 5 × 8
-#>         id type    headline     description published premium link_web league_id
-#>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50700938 Preview Oklahoma pl… Alabama St… 2026-12-… FALSE   http://… 41       
-#> 2 50700937 Preview William & M… William & … 2026-12-… FALSE   http://… 41       
-#> 3 50700936 Preview McNeese hos… Incarnate … 2026-12-… FALSE   http://… 41       
-#> 4 50700935 Preview No. 19 Indi… Indiana Ho… 2026-12-… FALSE   http://… 41       
-#> 5 50700933 Preview VCU takes h… North Caro… 2026-12-… FALSE   http://… 41       
+#>         id type  headline       description published premium link_web league_id
+#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50710988 Media Vanderbilt's … Tanner exp… 2026-12-… FALSE   https:/… 41       
+#> 2 50710831 Recap Ace Glass sco… — Ace Glas… 2026-12-… FALSE   http://… 41       
+#> 3 50710718 Media Vanderbilt Co… Vanderbilt… 2026-12-… FALSE   https:/… 41       
+#> 4 50710611 Recap NC State over… — Preston … 2026-12-… FALSE   http://… 41       
+#> 5 50710461 Recap Jaylen Lawal … — Jaylen L… 2026-12-… FALSE   http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 12:11:17 UTC
+#> ℹ Data updated: 2026-12-07 07:56:46 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.07e7 Prev… Randle,… Brooklyn N… 2026-12-… FALSE   NA     http://… 46       
-#> 2  5.07e7 Prev… Charlot… Charlotte … 2026-12-… FALSE   NA     http://… 46       
-#> 3  5.07e7 Prev… Golden … Golden Sta… 2026-12-… FALSE   NA     http://… 46       
-#> 4  5.07e7 Prev… Miami f… Miami Heat… 2026-12-… FALSE   NA     http://… 46       
-#> 5  4.96e7 Story 2026 NB… Here's eve… 2026-12-… FALSE   ESPN   https:/… 46       
+#> 1  5.07e7 Prev… Hawks a… Boston Cel… 2026-12-… FALSE   NA     http://… 46       
+#> 2  5.07e7 Prev… Grizzli… San Antoni… 2026-12-… FALSE   NA     http://… 46       
+#> 3  5.07e7 Head… Luka Do… Playing th… 2026-12-… FALSE   Dave … https:/… 46       
+#> 4  5.07e7 Media Jontay … Jontay Por… 2026-12-… FALSE   NA     https:/… 46       
+#> 5  5.07e7 Recap Nikola … — Nikola J… 2026-12-… FALSE   NA     http://… 46       
 # }
 ```

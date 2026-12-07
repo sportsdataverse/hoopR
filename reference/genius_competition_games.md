@@ -102,17 +102,12 @@ Other Genius Functions:
 # \donttest{
   try(genius_competition_games(comp_id = 49915))
 #> ── Genius LiveStats competition games ─────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 12:12:35 UTC
-#> # A tibble: 7 × 20
+#> ℹ Data updated: 2026-12-07 07:58:09 UTC
+#> # A tibble: 2 × 20
 #>   league_id competition_id match_id match_status match_time match_time_utc  live
 #>       <int>          <int>    <int> <chr>        <chr>      <chr>          <int>
-#> 1       115          49915  2902748 IN_PROGRESS  2026-12-0… 2026-12-06 12…     1
-#> 2       115          49915  2902738 COMPLETE     2026-12-0… 2026-12-05 14…     0
-#> 3       115          49915  2902741 COMPLETE     2026-12-0… 2026-12-05 15…     0
-#> 4       115          49915  2902742 COMPLETE     2026-12-0… 2026-12-05 15…     0
-#> 5       115          49915  2902744 COMPLETE     2026-12-0… 2026-12-05 15…     0
-#> 6       115          49915  2902746 COMPLETE     2026-12-0… 2026-12-05 15…     0
-#> 7       115          49915  2902750 SCHEDULED    2026-12-0… 2026-12-06 15…     0
+#> 1       115          49915  2902748 COMPLETE     2026-12-0… 2026-12-06 12…     0
+#> 2       115          49915  2902750 COMPLETE     2026-12-0… 2026-12-06 15…     0
 #> # ℹ 13 more variables: period <int>, period_type <chr>, clock <chr>,
 #> #   home_team_id <int>, home_name <chr>, home_name_international <chr>,
 #> #   home_code <chr>, home_score <int>, away_team_id <int>, away_name <chr>,

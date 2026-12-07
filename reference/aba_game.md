@@ -106,7 +106,7 @@ Other ABA Functions:
   # Interactive only: aba-liga.com can take 20+ s to answer.
   try(aba_game(game_no = 6, season = 2026))
 #> ── ABA League Game ────────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 12:09:09 UTC
+#> ℹ Data updated: 2026-12-07 07:54:28 UTC
 #> # A tibble: 1 × 27
 #>   game_no season league_id league season_label round   competition   group when 
 #>     <int>  <int>     <int> <chr>  <chr>        <chr>   <chr>         <chr> <chr>

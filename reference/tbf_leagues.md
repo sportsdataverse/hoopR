@@ -75,7 +75,7 @@ lists every function in this family.
 # \donttest{
   try(tbf_leagues(season = 2027))
 #> ── TBF Leagues ────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 12:19:26 UTC
+#> ℹ Data updated: 2026-12-07 08:05:11 UTC
 #> # A tibble: 8 × 9
 #>   activity_id name        display_name competition gender season_id season_label
 #>         <int> <chr>       <chr>        <chr>       <chr>      <int> <chr>       

@@ -205,8 +205,8 @@ load_nba_team_crosswalk(seasons = most_recent_nba_season())
 # \donttest{
 load_nba_schedule_crosswalk(seasons = most_recent_nba_season())
 #> ── NBA schedule crosswalk (ESPN / NBA Stats) ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-05 16:31:39 UTC
-#> # A tibble: 1,230 × 16
+#> ℹ Data updated: 2026-12-06 16:31:25 UTC
+#> # A tibble: 1,232 × 16
 #>    season season_type game_date  home_espn_team_id away_espn_team_id
 #>     <int> <chr>       <date>                 <int>             <int>
 #>  1   2027 NA          2027-04-11                 6                29
@@ -219,7 +219,7 @@ load_nba_schedule_crosswalk(seasons = most_recent_nba_season())
 #>  8   2027 NA          2027-04-11                 2                15
 #>  9   2027 NA          2027-04-11                17                28
 #> 10   2027 NA          2027-04-11                 5                 1
-#> # ℹ 1,220 more rows
+#> # ℹ 1,222 more rows
 #> # ℹ 11 more variables: espn_game_id <int>, nba_game_id <chr>,
 #> #   nba_game_code <chr>, nba_home_team_id <int>, nba_away_team_id <int>,
 #> #   fox_game_id <chr>, fox_home_team_id <chr>, fox_away_team_id <chr>,
@@ -228,7 +228,7 @@ load_nba_schedule_crosswalk(seasons = most_recent_nba_season())
 # \donttest{
 load_nba_player_crosswalk(seasons = most_recent_nba_season())
 #> ── NBA player crosswalk (ESPN / NBA Stats / Fox) ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-05 16:31:59 UTC
+#> ℹ Data updated: 2026-12-06 16:31:47 UTC
 #> # A tibble: 517 × 21
 #>    season espn_team_id team_abbreviation player_name         espn_athlete_id
 #>     <int>        <int> <chr>             <chr>                         <int>
@@ -278,7 +278,7 @@ load_mbb_team_crosswalk(seasons = most_recent_mbb_season())
 # \donttest{
 load_mbb_schedule_crosswalk(seasons = most_recent_mbb_season())
 #> ── MBB schedule crosswalk (ESPN / Torvik) ─────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 12:01:30 UTC
+#> ℹ Data updated: 2026-12-06 16:45:55 UTC
 #> # A tibble: 6,126 × 15
 #>    season game_date  home_espn_team_id away_espn_team_id espn_game_id bart_muid 
 #>     <int> <date>                 <int>             <int>        <int> <chr>     
@@ -300,7 +300,7 @@ load_mbb_schedule_crosswalk(seasons = most_recent_mbb_season())
 # \donttest{
 load_mbb_player_crosswalk(seasons = most_recent_mbb_season())
 #> ── MBB player crosswalk (ESPN / Fox) ──────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-06 12:03:14 UTC
+#> ℹ Data updated: 2026-12-06 18:09:33 UTC
 #> # A tibble: 5,577 × 19
 #>    season espn_team_id team_abbreviation player_name        espn_athlete_id
 #>     <int>        <int> <chr>             <chr>                        <int>

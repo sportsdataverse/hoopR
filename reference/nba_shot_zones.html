@@ -152,7 +152,10 @@ fetched (never-raise).</p>
 <p><strong>Shot zone definitions (pbpstats-core aligned):</strong></p><ul><li><p><code>"corner_3"</code> - three-point attempt with <code>abs(x_legacy) &gt;= 220</code> and
 <code>y_legacy &lt;= 87.5</code> (baseline corner area).</p></li>
 <li><p><code>"above_the_break_3"</code> - all other three-point attempts.</p></li>
-<li><p><code>"restricted_area"</code> - two-point attempt within 4 ft of the basket.</p></li>
+<li><p><code>"restricted_area"</code> - two-point attempt at the rim: under 4 ft by the whole-foot
+<code>shot_distance</code> where it reads 3 or under or 5 or over, else by the exact
+<code>x_legacy</code>/<code>y_legacy</code> distance; with no location, a dunk, layup, tip-in or
+finger roll <code>sub_type</code> (sportsdataverse-py's shared rim).</p></li>
 <li><p><code>"in_the_paint_non_ra"</code> - two-point attempt 4-8 ft from the basket and
 within 80 legacy units of the paint center (<code>abs(x_legacy) &lt;= 80</code>).</p></li>
 <li><p><code>"mid_range"</code> - all remaining two-point attempts.</p></li>
