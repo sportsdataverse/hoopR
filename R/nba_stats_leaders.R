@@ -71,7 +71,7 @@ NULL
 #' **Get NBA Stats API Assist Leaders**
 #' @rdname nba_alltimeleadersgrids
 #' @author Saiem Gilani
-#' @param season Season - format 2020-21
+#' @param season Season - format 2020-21 (a bare year such as '2025' for the WNBA)
 #' @param player_or_team Player or Team
 #' @param league_id League - default: '00'. Other options include '10': WNBA, '20': G-League
 #' @param ... Additional arguments passed to an underlying function like httr.
@@ -576,8 +576,7 @@ NULL
 #' @author Saiem Gilani
 #' @param league_id League - default: '00'. Other options include '10': WNBA, '20': G-League
 #' @param player_id Player ID filter (optional, leave empty for all players)
-#' @param team_id Team ID filter (optional): leave empty for all teams, or
-#'   '0' (its default) in `nba_shotqualityleaders()`.
+#' @param team_id Team ID filter (optional, leave empty for all teams)
 #' @param game_id Game ID filter (optional, leave empty for all games)
 #' @param ... Additional arguments passed to an underlying function like httr.
 #' @eval .returns_rd("nba_dunkscoreleaders")
@@ -674,9 +673,9 @@ NULL
 #' (`league_id = '10'`, a bare year such as `season = '2025'`) has 2025 and
 #' 2026, regular season and playoffs (2023 and 2024 answer HTTP 500). The G
 #' League (`'20'`) has none.
-#' The server keeps qualified players only: about two thirds of the team's
-#' games and 8.4 or more minutes per game (55 games for 2025-26, 234 players).
-#' No parameter lifts the qualifier; a `team_id` filter applies the same one.
+#' The server keeps qualified players only, and no parameter lifts that; a
+#' `team_id` filter applies the same qualifier. For 2025-26 the smallest values
+#' returned were 55 games and 8.4 minutes per game (234 players).
 #' ```r
 #'  nba_gravityleaders(season = year_to_season(most_recent_nba_season() - 2))
 #' ```
@@ -752,9 +751,9 @@ NULL
 #' and earlier answer HTTP 500); the WNBA (`league_id = '10'`, a bare year such as
 #' `season = '2025'`) has 2025 and 2026, regular season and playoffs (2023 and
 #' 2024 answer HTTP 500). The G League (`'20'`) has none.
-#' The server keeps qualified shooters only (455 or more field-goal attempts
-#' for 2025-26, 125 players; the cut-off grows through the season), and no
-#' parameter lifts it; a `team_id` filter applies the same qualifier.
+#' The server keeps qualified shooters only, and no parameter lifts that; a
+#' `team_id` filter applies the same qualifier. For 2025-26 the fewest field-goal
+#' attempts returned were 455 (125 players); the cut-off grows through a season.
 #' ```r
 #'  nba_shotqualityleaders(season = year_to_season(most_recent_nba_season() - 2))
 #' ```
@@ -774,7 +773,7 @@ nba_shotqualityleaders <- function(
     LeagueID = league_id,
     Season = season,
     SeasonType = season_type,
-    TeamID = team_id
+    TeamID = if (nzchar(team_id)) team_id else "0"
   )
 
   df_list <- list()
@@ -827,9 +826,9 @@ NULL
 #' `nba_leverageleaders()` backs nba.com's Inside the Game leverage page: one
 #' row per player for the season. NBA data starts in 2025-26 (2024-25 and
 #' earlier answer HTTP 500); the WNBA and the G League have none.
-#' The server keeps qualified players only: about two thirds of the team's
-#' games and 8.5 or more minutes per game (57 games for 2025-26, 234 players).
-#' No parameter lifts the qualifier.
+#' The server keeps qualified players only, and no parameter lifts that. For
+#' 2025-26 the smallest values returned were 57 games and 8.5 minutes per game
+#' (234 players).
 #' ```r
 #'  nba_leverageleaders(season = year_to_season(most_recent_nba_season() - 2))
 #' ```
@@ -979,13 +978,12 @@ NULL
 #' `nba_handlescore()` backs nba.com's Inside the Game handle score page: one
 #' row per handle (a ball-handling possession segment) for the whole season.
 #' The endpoint ignores team, player and game filters, so there are none; one
-#' call returns the season (about 2,500 rows for 2025-26). Each row's nested
-#' `VIDEO_DATA` object is flattened into `video_data_*` columns (GUID, clip and
-#' HLS URLs, duration, thumbnails, caption files), so the tibble is rectangular.
-#' NBA data starts in 2025-26 (2024-25 and earlier answer HTTP 500); the WNBA
-#' and the G League have none.
-#' The server returns only handles with a handle score of 60 or more
-#' (2,456 for 2025-26), and no parameter lifts that cut-off.
+#' call returns the season. Each row's nested `VIDEO_DATA` object is flattened
+#' into `video_data_*` columns (GUID, clip and HLS URLs, duration, thumbnails,
+#' caption files), so the tibble is rectangular. NBA data starts in 2025-26
+#' (2024-25 and earlier answer HTTP 500); the WNBA and the G League have none.
+#' The server returns high-scoring handles only, and no parameter lifts that:
+#' the lowest handle score returned for 2025-26 was 60 (2,456 handles).
 #' ```r
 #'  nba_handlescore(season = year_to_season(most_recent_nba_season() - 2))
 #' ```

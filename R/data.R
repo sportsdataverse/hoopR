@@ -53,7 +53,7 @@
 #' is generated from. The same table is searchable in the
 #' [return columns](https://hoopR.sportsdataverse.org/articles/return-columns.html)
 #' article.
-#' @format A data frame with 29,626 rows (one per returned column) and 5 variables:
+#' @format A data frame with 29,627 rows (one per returned column) and 5 variables:
 #'
 #' | col_name | type | description |
 #' |---|---|---|

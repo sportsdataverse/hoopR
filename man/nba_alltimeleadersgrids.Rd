@@ -157,7 +157,7 @@ nba_handlescore(
 
 \item{player_or_team}{Player or Team}
 
-\item{season}{Season - format 2020-21}
+\item{season}{Season - format 2020-21 (a bare year such as '2025' for the WNBA)}
 
 \item{game_scope}{Game Scope - Season, Last 10, ,Yesterday, Finals}
 
@@ -175,8 +175,7 @@ nba_handlescore(
 
 \item{player_id}{Player ID filter (optional, leave empty for all players)}
 
-\item{team_id}{Team ID filter (optional): leave empty for all teams, or
-'0' (its default) in \code{nba_shotqualityleaders()}.}
+\item{team_id}{Team ID filter (optional, leave empty for all teams)}
 
 \item{game_id}{Game ID filter (optional, leave empty for all games)}
 
@@ -710,33 +709,34 @@ A named list of \code{hoopR_data} tibbles: \code{GravityLeaders}.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  playerid \tab character \tab Playerid. \cr
-  firstname \tab character \tab Firstname. \cr
-  lastname \tab character \tab Lastname. \cr
-  teamid \tab character \tab Teamid. \cr
-  teamabbreviation \tab character \tab Teamabbreviation. \cr
-  teamname \tab character \tab Teamname. \cr
-  teamcity \tab character \tab Teamcity. \cr
-  frames \tab character \tab Frames. \cr
-  gravityscore \tab character \tab Gravityscore. \cr
-  avggravityscore \tab character \tab Avggravityscore. \cr
-  onballperimeterframes \tab character \tab Onballperimeterframes. \cr
-  onballperimetergravityscore \tab character \tab Onballperimetergravityscore. \cr
-  avgonballperimetergravityscore \tab character \tab Avgonballperimetergravityscore. \cr
-  offballperimeterframes \tab character \tab Offballperimeterframes. \cr
-  offballperimetergravityscore \tab character \tab Offballperimetergravityscore. \cr
-  avgoffballperimetergravityscore \tab character \tab Avgoffballperimetergravityscore. \cr
-  onballinteriorframes \tab character \tab Onballinteriorframes. \cr
-  onballinteriorgravityscore \tab character \tab Onballinteriorgravityscore. \cr
-  avgonballinteriorgravityscore \tab character \tab Avgonballinteriorgravityscore. \cr
-  offballinteriorframes \tab character \tab Offballinteriorframes. \cr
-  offballinteriorgravityscore \tab character \tab Offballinteriorgravityscore. \cr
-  avgoffballinteriorgravityscore \tab character \tab Avgoffballinteriorgravityscore. \cr
-  gamesplayed \tab character \tab Gamesplayed. \cr
-  minutes \tab character \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
-  pts \tab character \tab Points scored. \cr
-  reb \tab character \tab Total rebounds. \cr
-  ast \tab character \tab Assists. \cr
+  playerid \tab character \tab Unique player identifier. \cr
+  firstname \tab character \tab Player's first name. \cr
+  lastname \tab character \tab Player's last name. \cr
+  jerseynum \tab character \tab Jersey number. \cr
+  teamid \tab character \tab Unique team identifier. \cr
+  teamabbreviation \tab character \tab Short team abbreviation. \cr
+  teamname \tab character \tab Team nickname. \cr
+  teamcity \tab character \tab Team city or region. \cr
+  frames \tab character \tab Tracking frames counted for the player. \cr
+  gravityscore \tab character \tab Gravity score, as published. \cr
+  avggravityscore \tab character \tab Average gravity score, as published. \cr
+  onballperimeterframes \tab character \tab Tracking frames with the player on-ball on the perimeter. \cr
+  onballperimetergravityscore \tab character \tab Gravity score with the player on-ball on the perimeter, as published. \cr
+  avgonballperimetergravityscore \tab character \tab Average gravity score with the player on-ball on the perimeter, as published. \cr
+  offballperimeterframes \tab character \tab Tracking frames with the player off-ball on the perimeter. \cr
+  offballperimetergravityscore \tab character \tab Gravity score with the player off-ball on the perimeter, as published. \cr
+  avgoffballperimetergravityscore \tab character \tab Average gravity score with the player off-ball on the perimeter, as published. \cr
+  onballinteriorframes \tab character \tab Tracking frames with the player on-ball in the interior. \cr
+  onballinteriorgravityscore \tab character \tab Gravity score with the player on-ball in the interior, as published. \cr
+  avgonballinteriorgravityscore \tab character \tab Average gravity score with the player on-ball in the interior, as published. \cr
+  offballinteriorframes \tab character \tab Tracking frames with the player off-ball in the interior. \cr
+  offballinteriorgravityscore \tab character \tab Gravity score with the player off-ball in the interior, as published. \cr
+  avgoffballinteriorgravityscore \tab character \tab Average gravity score with the player off-ball in the interior, as published. \cr
+  gamesplayed \tab character \tab Games played. \cr
+  minutes \tab character \tab Minutes per game. \cr
+  pts \tab character \tab Points per game. \cr
+  reb \tab character \tab Rebounds per game. \cr
+  ast \tab character \tab Assists per game. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_gravityleaders")} for the column table.}
 
@@ -1022,9 +1022,9 @@ starts in 2025-26 (2024-25 and earlier answer HTTP 500); the WNBA
 (\code{league_id = '10'}, a bare year such as \code{season = '2025'}) has 2025 and
 2026, regular season and playoffs (2023 and 2024 answer HTTP 500). The G
 League (\code{'20'}) has none.
-The server keeps qualified players only: about two thirds of the team's
-games and 8.4 or more minutes per game (55 games for 2025-26, 234 players).
-No parameter lifts the qualifier; a \code{team_id} filter applies the same one.
+The server keeps qualified players only, and no parameter lifts that; a
+\code{team_id} filter applies the same qualifier. For 2025-26 the smallest values
+returned were 55 games and 8.4 minutes per game (234 players).
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_gravityleaders(season = year_to_season(most_recent_nba_season() - 2))
 }\if{html}{\out{</div>}}
@@ -1035,9 +1035,9 @@ team; a team ID keeps that team's players. NBA data starts in 2025-26 (2024-25
 and earlier answer HTTP 500); the WNBA (\code{league_id = '10'}, a bare year such as
 \code{season = '2025'}) has 2025 and 2026, regular season and playoffs (2023 and
 2024 answer HTTP 500). The G League (\code{'20'}) has none.
-The server keeps qualified shooters only (455 or more field-goal attempts
-for 2025-26, 125 players; the cut-off grows through the season), and no
-parameter lifts it; a \code{team_id} filter applies the same qualifier.
+The server keeps qualified shooters only, and no parameter lifts that; a
+\code{team_id} filter applies the same qualifier. For 2025-26 the fewest field-goal
+attempts returned were 455 (125 players); the cut-off grows through a season.
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_shotqualityleaders(season = year_to_season(most_recent_nba_season() - 2))
 }\if{html}{\out{</div>}}
@@ -1045,9 +1045,9 @@ parameter lifts it; a \code{team_id} filter applies the same qualifier.
 \code{nba_leverageleaders()} backs nba.com's Inside the Game leverage page: one
 row per player for the season. NBA data starts in 2025-26 (2024-25 and
 earlier answer HTTP 500); the WNBA and the G League have none.
-The server keeps qualified players only: about two thirds of the team's
-games and 8.5 or more minutes per game (57 games for 2025-26, 234 players).
-No parameter lifts the qualifier.
+The server keeps qualified players only, and no parameter lifts that. For
+2025-26 the smallest values returned were 57 games and 8.5 minutes per game
+(234 players).
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_leverageleaders(season = year_to_season(most_recent_nba_season() - 2))
 }\if{html}{\out{</div>}}
@@ -1066,13 +1066,12 @@ Every team qualifies (30 rows).
 \code{nba_handlescore()} backs nba.com's Inside the Game handle score page: one
 row per handle (a ball-handling possession segment) for the whole season.
 The endpoint ignores team, player and game filters, so there are none; one
-call returns the season (about 2,500 rows for 2025-26). Each row's nested
-\code{VIDEO_DATA} object is flattened into \verb{video_data_*} columns (GUID, clip and
-HLS URLs, duration, thumbnails, caption files), so the tibble is rectangular.
-NBA data starts in 2025-26 (2024-25 and earlier answer HTTP 500); the WNBA
-and the G League have none.
-The server returns only handles with a handle score of 60 or more
-(2,456 for 2025-26), and no parameter lifts that cut-off.
+call returns the season. Each row's nested \code{VIDEO_DATA} object is flattened
+into \verb{video_data_*} columns (GUID, clip and HLS URLs, duration, thumbnails,
+caption files), so the tibble is rectangular. NBA data starts in 2025-26
+(2024-25 and earlier answer HTTP 500); the WNBA and the G League have none.
+The server returns high-scoring handles only, and no parameter lifts that:
+the lowest handle score returned for 2025-26 was 60 (2,456 handles).
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_handlescore(season = year_to_season(most_recent_nba_season() - 2))
 }\if{html}{\out{</div>}}

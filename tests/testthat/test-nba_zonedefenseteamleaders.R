@@ -21,5 +21,5 @@ test_that("NBA Team Zone Defense Leaders", {
 })
 
 test_that("nba_zonedefenseteamleaders() rejects an unknown type before any request", {
-  expect_error(nba_zonedefenseteamleaders(type = "zone"), "should be one of")
+  expect_error(nba_zonedefenseteamleaders(type = "zone"), "offense")
 })
