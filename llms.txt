@@ -1976,6 +1976,10 @@ Functions exported by hoopR to access the NBA Stats API
   [`nba_leagueleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
   [`nba_dunkscoreleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
   [`nba_gravityleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
+  [`nba_shotqualityleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
+  [`nba_leverageleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
+  [`nba_zonedefenseteamleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
+  [`nba_handlescore()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
   **\[deprecated\]** :
 
   **Get NBA Stats API All-time Leaders Grid**

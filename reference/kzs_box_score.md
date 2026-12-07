@@ -45,27 +45,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(kzs_box_score(match_id = 101839))
-#> ── KZS Player Box Score from api.kzs.si ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 07:58:42 UTC
-#> # A tibble: 23 × 61
-#>    match_id team_side team_id team_name         minutes two_pm two_pa two_p_perc
-#>       <int> <chr>       <int> <chr>               <dbl>  <int>  <int>      <dbl>
-#>  1   101839 home        17551 Perspektiva Ilir…   39.7       5      8       62.5
-#>  2   101839 home        17551 Perspektiva Ilir…    5.68      0      0        0  
-#>  3   101839 home        17551 Perspektiva Ilir…    0         0      0        0  
-#>  4   101839 home        17551 Perspektiva Ilir…   24.5       0      3        0  
-#>  5   101839 home        17551 Perspektiva Ilir…   36.9       5      9       55.6
-#>  6   101839 home        17551 Perspektiva Ilir…   37.4       6      7       85.7
-#>  7   101839 home        17551 Perspektiva Ilir…    4.76      3      3      100  
-#>  8   101839 home        17551 Perspektiva Ilir…   31.7       5      5      100  
-#>  9   101839 home        17551 Perspektiva Ilir…   16.6       1      2       50  
-#> 10   101839 home        17551 Perspektiva Ilir…   20.2       1      5       20  
-#> # ℹ 13 more rows
-#> # ℹ 53 more variables: three_pm <int>, three_pa <int>, three_p_perc <dbl>,
-#> #   f_tm <int>, f_ta <int>, f_t_perc <dbl>, fg_m <int>, fg_a <int>,
-#> #   fg_perc <dbl>, offensive_rebounds <int>, defensive_rebounds <int>,
-#> #   total_rebounds <int>, assists <int>, steals <int>, turnovers <int>,
-#> #   blocks_in_favor <int>, blocks_against <int>, foul_commited <int>,
-#> #   foul_received <int>, p_ir <int>, plus_minus <int>, …
+#> Error in kzs_box_score(match_id = 101839) : 
+#>   api.kzs.si/api/v1/public/matches/101839/stats answered HTTP 403:
+#> <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 7]> <html class="no-js ie7 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 8]> <html class="no-js ie8
 # }
 ```

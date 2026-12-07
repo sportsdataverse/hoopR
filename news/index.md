@@ -653,6 +653,23 @@ in full in the sections below.
 
 #### **NBA Stats, CDN and G League**
 
+- nba.com’s “Inside the Game” stats get wrappers:
+  [`nba_shotqualityleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
+  (shot difficulty, with a `team_id` filter),
+  [`nba_leverageleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md),
+  [`nba_zonedefenseteamleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
+  (`type = "defense"` or `"offense"`) and
+  [`nba_handlescore()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
+  (one row per handle for the whole season, its nested `VIDEO_DATA`
+  flattened into `video_data_*` columns).
+  [`nba_gravityleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
+  takes a `team_id` filter. The endpoints have NBA data from 2025-26 on
+  (2024-25 answers HTTP 500); with `league_id = "10"` shot quality and
+  gravity also return the WNBA’s 2025 and 2026 seasons. The G League has
+  none. The server returns qualified players only (and high-scoring
+  handles only); the help page gives the smallest values returned for
+  2025-26.
+
 - [`nbagl_live_pbp()`](https://hoopR.sportsdataverse.org/reference/nbagl_live_pbp.md)
   and
   [`nbagl_live_boxscore()`](https://hoopR.sportsdataverse.org/reference/nbagl_live_boxscore.md)

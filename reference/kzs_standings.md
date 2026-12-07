@@ -43,26 +43,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(kzs_standings(competition_id = 579))
-#> ── KZS Standings from api.kzs.si ──────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 07:58:53 UTC
-#> # A tibble: 24 × 25
-#>    competition_id phase_id phase_name phase_type group_id group_name position
-#>             <int>    <int> <chr>      <chr>         <int> <chr>         <int>
-#>  1            579     5811 Redni del  GROUP            NA NA                1
-#>  2            579     5811 Redni del  GROUP            NA NA                2
-#>  3            579     5811 Redni del  GROUP            NA NA                3
-#>  4            579     5811 Redni del  GROUP            NA NA                4
-#>  5            579     5811 Redni del  GROUP            NA NA                5
-#>  6            579     5811 Redni del  GROUP            NA NA                6
-#>  7            579     5811 Redni del  GROUP            NA NA                7
-#>  8            579     5811 Redni del  GROUP            NA NA                8
-#>  9            579     5811 Redni del  GROUP            NA NA                9
-#> 10            579     5811 Redni del  GROUP            NA NA               10
-#> # ℹ 14 more rows
-#> # ℹ 18 more variables: team_id <int>, team_name <chr>, club_code <chr>,
-#> #   logo_uuid <chr>, games_played <int>, won <int>, lost <int>, pts_plus <int>,
-#> #   pts_minus <int>, home_won <int>, home_lost <int>, away_won <int>,
-#> #   away_lost <int>, points <int>, draws <int>, lost_points <int>,
-#> #   tie_break_position <int>, pts_difference <int>
+#> Error in kzs_standings(competition_id = 579) : 
+#>   api.kzs.si/api/v1/public/matches/standings answered HTTP 403: <!DOCTYPE
+#> html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 7]> <html class="no-js ie7 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 8]> <html class="no-js ie8
 # }
 ```

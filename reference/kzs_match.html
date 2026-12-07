@@ -157,19 +157,11 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">kzs_match</span><span class="op">(</span>match_id <span class="op">=</span> <span class="fl">101839</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ── KZS Match Header from api.kzs.si ───────────────────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-07 07:58:45 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 99</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   match_id competition_id competition_name competition_type competition_phase_id</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>   <span style="text-decoration: underline;">101</span>839            579 Liga OTP banka   LEAGUE                           <span style="text-decoration: underline;">5</span>811</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 94 more variables: competition_phase_name &lt;chr&gt;, transferred &lt;lgl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   season_id &lt;int&gt;, season &lt;int&gt;, genius_match_id &lt;int&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   organiser_team_id &lt;int&gt;, round &lt;int&gt;, fiba_live_stats_url &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   game_index &lt;int&gt;, date_time &lt;chr&gt;, attendance &lt;int&gt;, first_team_id &lt;int&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   first_team_team_id &lt;int&gt;, first_team_name &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   first_team_home_jersey_color &lt;chr&gt;, first_team_guest_jersey_color &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   first_team_logo_uuid &lt;chr&gt;, first_team_code &lt;chr&gt;, …</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Error in kzs_match(match_id = 101839) : </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   api.kzs.si/api/v1/public/matches/101839 answered HTTP 403: &lt;!DOCTYPE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> html&gt; &lt;!--[if lt IE 7]&gt; &lt;html class="no-js ie6 oldie" lang="en-US"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;![endif]--&gt; &lt;!--[if IE 7]&gt; &lt;html class="no-js ie7 oldie" lang="en-US"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;![endif]--&gt; &lt;!--[if IE 8]&gt; &lt;html class="no-js ie8</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

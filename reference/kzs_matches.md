@@ -56,27 +56,10 @@ lists every function in this family.
     competition_id = 579, date_from = "2025-10-01T00:00:00.000Z",
     date_to = "2025-10-31T23:59:59.000Z"
   ))
-#> ── KZS Matches from api.kzs.si ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 07:58:47 UTC
-#> # A tibble: 21 × 70
-#>    match_id competition_id competition_name competition_type
-#>       <int>          <int> <chr>            <chr>           
-#>  1   101846            579 Liga OTP banka   LEAGUE          
-#>  2   101842            579 Liga OTP banka   LEAGUE          
-#>  3   101843            579 Liga OTP banka   LEAGUE          
-#>  4   101844            579 Liga OTP banka   LEAGUE          
-#>  5   101845            579 Liga OTP banka   LEAGUE          
-#>  6   101848            579 Liga OTP banka   LEAGUE          
-#>  7   101847            579 Liga OTP banka   LEAGUE          
-#>  8   101849            579 Liga OTP banka   LEAGUE          
-#>  9   101851            579 Liga OTP banka   LEAGUE          
-#> 10   101850            579 Liga OTP banka   LEAGUE          
-#> # ℹ 11 more rows
-#> # ℹ 66 more variables: competition_phase_id <int>,
-#> #   competition_phase_name <chr>, transferred <lgl>, season_id <int>,
-#> #   season <int>, genius_match_id <int>, organiser_team_id <int>, round <int>,
-#> #   fiba_live_stats_url <chr>, game_index <int>, date_time <chr>,
-#> #   attendance <int>, sport_hall_name <chr>, sport_hall_address <chr>,
-#> #   sport_hall_id <int>, first_team_id <int>, first_team_team_id <int>, …
+#> Error in kzs_matches(competition_id = 579, date_from = "2025-10-01T00:00:00.000Z",  : 
+#>   api.kzs.si/api/v1/public/matches/ answered HTTP 403: <!DOCTYPE html>
+#> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+#> <!--[if IE 7]> <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if
+#> IE 8]> <html class="no-js ie8
 # }
 ```

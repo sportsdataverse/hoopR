@@ -70,7 +70,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_editions(family_id = 201, season = 2023))
 #> ── FIBA gdap_editions from fiba.basketball ────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 07:57:52 UTC
+#> ℹ Data updated: 2026-12-07 17:04:45 UTC
 #> # A tibble: 1 × 29
 #>   hosts  competition_id competition_code season official_name start end   status
 #>   <chr>           <int> <chr>             <int> <chr>         <chr> <chr> <chr> 

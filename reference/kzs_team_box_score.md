@@ -43,19 +43,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(kzs_team_box_score(match_id = 101839))
-#> ── KZS Team Box Score from api.kzs.si ─────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 07:58:54 UTC
-#> # A tibble: 2 × 77
-#>   match_id team_side team_id team_name minutes two_pm two_pa two_p_perc three_pm
-#>      <int> <chr>       <int> <chr>       <dbl>  <int>  <int>      <dbl>    <int>
-#> 1   101839 home        17551 Perspekt…     225     26     43       60.5        7
-#> 2   101839 away        17555 Terme Ol…     225     23     45       51.1       12
-#> # ℹ 68 more variables: three_pa <int>, three_p_perc <dbl>, f_tm <int>,
-#> #   f_ta <int>, f_t_perc <dbl>, fg_m <int>, fg_a <int>, fg_perc <dbl>,
-#> #   offensive_rebounds <int>, defensive_rebounds <int>, total_rebounds <int>,
-#> #   assists <int>, steals <int>, turnovers <int>, blocks_in_favor <int>,
-#> #   blocks_against <int>, foul_commited <int>, foul_received <int>, p_ir <int>,
-#> #   plus_minus <int>, assists_turnover_ratio <dbl>, defensive_rating <dbl>,
-#> #   efficiency <int>, points <int>, efficiency_custom <dbl>, …
+#> Error in kzs_team_box_score(match_id = 101839) : 
+#>   api.kzs.si/api/v1/public/matches/101839/stats answered HTTP 403:
+#> <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 7]> <html class="no-js ie7 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 8]> <html class="no-js ie8
 # }
 ```

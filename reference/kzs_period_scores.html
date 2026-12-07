@@ -157,16 +157,11 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">kzs_period_scores</span><span class="op">(</span>match_id <span class="op">=</span> <span class="fl">101839</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ── KZS Period Scores from api.kzs.si ──────────────────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-07 07:58:49 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 5 × 5</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   match_id score_id match_part first_team_score second_team_score</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>   <span style="text-decoration: underline;">101</span>839   <span style="text-decoration: underline;">370</span>873 QUARTER1                 25                24</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>   <span style="text-decoration: underline;">101</span>839   <span style="text-decoration: underline;">370</span>874 QUARTER2                 24                22</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>   <span style="text-decoration: underline;">101</span>839   <span style="text-decoration: underline;">370</span>875 QUARTER3                 18                18</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>   <span style="text-decoration: underline;">101</span>839   <span style="text-decoration: underline;">370</span>876 QUARTER4                 19                22</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>   <span style="text-decoration: underline;">101</span>839   <span style="text-decoration: underline;">370</span>877 OT1                       9                 7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Error in kzs_period_scores(match_id = 101839) : </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   api.kzs.si/api/v1/public/matches/101839 answered HTTP 403: &lt;!DOCTYPE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> html&gt; &lt;!--[if lt IE 7]&gt; &lt;html class="no-js ie6 oldie" lang="en-US"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;![endif]--&gt; &lt;!--[if IE 7]&gt; &lt;html class="no-js ie7 oldie" lang="en-US"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;![endif]--&gt; &lt;!--[if IE 8]&gt; &lt;html class="no-js ie8</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

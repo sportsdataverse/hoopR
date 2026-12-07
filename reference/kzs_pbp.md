@@ -45,27 +45,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(kzs_pbp(match_id = 101839))
-#> ── KZS Play-by-Play from api.kzs.si ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 07:58:48 UTC
-#> # A tibble: 816 × 27
-#>    match_id action_number team_side source clock action_type sub_type qualifiers
-#>       <int>         <int> <chr>     <chr>  <chr> <chr>       <chr>    <chr>     
-#>  1   101839             1 NA        GENIU… 10:0… game        "start"  ""        
-#>  2   101839             2 NA        GENIU… 10:0… period      "start"  ""        
-#>  3   101839             3 NA        GENIU… 10:0… clock       "start"  ""        
-#>  4   101839             4 NA        GENIU… 10:0… jumpball    "startp… ""        
-#>  5   101839             5 away      GENIU… 09:5… jumpball    "won"    ""        
-#>  6   101839             6 home      GENIU… 09:5… jumpball    "lost"   ""        
-#>  7   101839             7 NA        GENIU… 09:5… clock       "stop"   ""        
-#>  8   101839             8 away      GENIU… 09:5… 2pt         "drivin… "pointsin…
-#>  9   101839             9 home      GENIU… 09:5… foul        "person… "shooting…
-#> 10   101839            10 away      GENIU… 09:5… foulon      ""       ""        
-#> # ℹ 806 more rows
-#> # ℹ 19 more variables: x <dbl>, y <dbl>, area <chr>, side <chr>, success <lgl>,
-#> #   score1 <int>, score2 <int>, period <int>, period_type <chr>, part <chr>,
-#> #   match_team_player_id <int>, player_id <int>,
-#> #   match_team_player_first_name <chr>, match_team_player_last_name <chr>,
-#> #   team_application_id <int>, team_name <chr>, match_team_id <int>,
-#> #   player_photo_uuid <chr>, shirt_number <chr>
+#> Error in kzs_pbp(match_id = 101839) : 
+#>   api.kzs.si/api/v1/public/matches/101839/playByPlay answered HTTP 403:
+#> <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 7]> <html class="no-js ie7 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 8]> <html class="no-js ie8
 # }
 ```

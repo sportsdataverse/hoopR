@@ -44,23 +44,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(kzs_competitions(season = 2026))
-#> ── KZS Competitions from api.kzs.si ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 07:58:44 UTC
-#> # A tibble: 44 × 11
-#>    competition_id name               gender category rank  season_id season_name
-#>             <int> <chr>              <chr>  <chr>    <chr>     <int> <chr>      
-#>  1            579 Liga OTP banka     MALE   ABSOLUTE FIRST        26 2025/2026  
-#>  2            553 Pripravljalne tek… MALE   ABSOLUTE FIRST        26 2025/2026  
-#>  3            585 1. Ž SKL           FEMALE ABSOLUTE FIRST        26 2025/2026  
-#>  4            546 Pripravljalne tek… FEMALE ABSOLUTE FIRST        26 2025/2026  
-#>  5            581 2. SKL             MALE   ABSOLUTE SECO…        26 2025/2026  
-#>  6            582 3. SKL             MALE   ABSOLUTE THIRD        26 2025/2026  
-#>  7            583 4. SKL             MALE   ABSOLUTE FOUR…        26 2025/2026  
-#>  8            584 Pokal Spar         MALE   ABSOLUTE TOUR…        26 2025/2026  
-#>  9            580 Superpokal         MALE   ABSOLUTE TOUR…        26 2025/2026  
-#> 10            586 Pokal članice      FEMALE ABSOLUTE TOUR…        26 2025/2026  
-#> # ℹ 34 more rows
-#> # ℹ 4 more variables: season_is_active <lgl>, season_active <lgl>, type <chr>,
-#> #   season <int>
+#> Error in kzs_competitions(season = 2026) : 
+#>   api.kzs.si/api/v1/public/competitions/ answered HTTP 403: <!DOCTYPE
+#> html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 7]> <html class="no-js ie7 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 8]> <html class="no-js ie8
 # }
 ```

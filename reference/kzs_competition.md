@@ -45,13 +45,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(kzs_competition(competition_id = 579))
-#> ── KZS Competition from api.kzs.si ────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 07:58:44 UTC
-#> # A tibble: 1 × 12
-#>   competition_id name       season_id season_name season_is_active season_active
-#>            <int> <chr>          <int> <chr>       <lgl>            <lgl>        
-#> 1            579 Liga OTP …        26 2025/2026   FALSE            FALSE        
-#> # ℹ 6 more variables: gender <chr>, category <chr>, rank <chr>, type <chr>,
-#> #   season <int>, social_medias <chr>
+#> Error in kzs_competition(competition_id = 579) : 
+#>   api.kzs.si/api/v1/public/competitions/579 answered HTTP 403: <!DOCTYPE
+#> html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 7]> <html class="no-js ie7 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 8]> <html class="no-js ie8
 # }
 ```

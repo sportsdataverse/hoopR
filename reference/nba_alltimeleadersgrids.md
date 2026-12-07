@@ -122,6 +122,37 @@ nba_gravityleaders(
   league_id = "00",
   season = year_to_season(most_recent_nba_season() - 2),
   season_type = "Regular Season",
+  team_id = "",
+  ...
+)
+
+nba_shotqualityleaders(
+  league_id = "00",
+  season = year_to_season(most_recent_nba_season() - 2),
+  season_type = "Regular Season",
+  team_id = "0",
+  ...
+)
+
+nba_leverageleaders(
+  league_id = "00",
+  season = year_to_season(most_recent_nba_season() - 2),
+  season_type = "Regular Season",
+  ...
+)
+
+nba_zonedefenseteamleaders(
+  league_id = "00",
+  season = year_to_season(most_recent_nba_season() - 2),
+  season_type = "Regular Season",
+  type = "defense",
+  ...
+)
+
+nba_handlescore(
+  league_id = "00",
+  season = year_to_season(most_recent_nba_season() - 2),
+  season_type = "Regular Season",
   ...
 )
 ```
@@ -155,7 +186,7 @@ nba_gravityleaders(
 
 - season:
 
-  Season - format 2020-21
+  Season - format 2020-21 (a bare year such as '2025' for the WNBA)
 
 - game_scope:
 
@@ -197,6 +228,11 @@ nba_gravityleaders(
 - game_id:
 
   Game ID filter (optional, leave empty for all games)
+
+- type:
+
+  Zone defense side - 'defense' (each team playing zone) or 'offense'
+  (each team facing zone).
 
 ## Value
 
@@ -702,33 +738,240 @@ A named list of `hoopR_data` tibbles: `GravityLeaders`.
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| playerid | character | Playerid. |
-| firstname | character | Firstname. |
-| lastname | character | Lastname. |
-| teamid | character | Teamid. |
-| teamabbreviation | character | Teamabbreviation. |
-| teamname | character | Teamname. |
-| teamcity | character | Teamcity. |
-| frames | character | Frames. |
-| gravityscore | character | Gravityscore. |
-| avggravityscore | character | Avggravityscore. |
-| onballperimeterframes | character | Onballperimeterframes. |
-| onballperimetergravityscore | character | Onballperimetergravityscore. |
-| avgonballperimetergravityscore | character | Avgonballperimetergravityscore. |
-| offballperimeterframes | character | Offballperimeterframes. |
-| offballperimetergravityscore | character | Offballperimetergravityscore. |
-| avgoffballperimetergravityscore | character | Avgoffballperimetergravityscore. |
-| onballinteriorframes | character | Onballinteriorframes. |
-| onballinteriorgravityscore | character | Onballinteriorgravityscore. |
-| avgonballinteriorgravityscore | character | Avgonballinteriorgravityscore. |
-| offballinteriorframes | character | Offballinteriorframes. |
-| offballinteriorgravityscore | character | Offballinteriorgravityscore. |
-| avgoffballinteriorgravityscore | character | Avgoffballinteriorgravityscore. |
-| gamesplayed | character | Gamesplayed. |
-| minutes | character | Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). |
-| pts | character | Points scored. |
-| reb | character | Total rebounds. |
-| ast | character | Assists. |
+| playerid | character | Unique player identifier. |
+| firstname | character | Player's first name. |
+| lastname | character | Player's last name. |
+| jerseynum | character | Jersey number. |
+| teamid | character | Unique team identifier. |
+| teamabbreviation | character | Short team abbreviation. |
+| teamname | character | Team nickname. |
+| teamcity | character | Team city or region. |
+| frames | character | Tracking frames counted for the player. |
+| gravityscore | character | Gravity score, as published. |
+| avggravityscore | character | Average gravity score, as published. |
+| onballperimeterframes | character | Tracking frames with the player on-ball on the perimeter. |
+| onballperimetergravityscore | character | Gravity score with the player on-ball on the perimeter, as published. |
+| avgonballperimetergravityscore | character | Average gravity score with the player on-ball on the perimeter, as published. |
+| offballperimeterframes | character | Tracking frames with the player off-ball on the perimeter. |
+| offballperimetergravityscore | character | Gravity score with the player off-ball on the perimeter, as published. |
+| avgoffballperimetergravityscore | character | Average gravity score with the player off-ball on the perimeter, as published. |
+| onballinteriorframes | character | Tracking frames with the player on-ball in the interior. |
+| onballinteriorgravityscore | character | Gravity score with the player on-ball in the interior, as published. |
+| avgonballinteriorgravityscore | character | Average gravity score with the player on-ball in the interior, as published. |
+| offballinteriorframes | character | Tracking frames with the player off-ball in the interior. |
+| offballinteriorgravityscore | character | Gravity score with the player off-ball in the interior, as published. |
+| avgoffballinteriorgravityscore | character | Average gravity score with the player off-ball in the interior, as published. |
+| gamesplayed | character | Games played. |
+| minutes | character | Minutes per game. |
+| pts | character | Points per game. |
+| reb | character | Rebounds per game. |
+| ast | character | Assists per game. |
+
+A named list of `hoopR_data` tibbles: `ShotQualityLeaders`.
+
+**ShotQualityLeaders**
+
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| playerid | character | Unique player identifier. |
+| firstname | character | Player's first name. |
+| lastname | character | Player's last name. |
+| playername | character | Player name. |
+| jerseynum | character | Jersey number. |
+| position | character | Listed position. |
+| teamid | character | Unique team identifier. |
+| teamcity | character | Team city or region. |
+| teamname | character | Team nickname. |
+| teamabbreviation | character | Short team abbreviation. |
+| avgshotquality | character | Average shot quality (expected field-goal probability, 0-1) of the player's shots. |
+| avgmadeshotquality | character | Average shot quality of made shots. |
+| avgmissedshotquality | character | Average shot quality of missed shots. |
+| minshotqualityonmake | character | Lowest shot quality on a made shot (the hardest make). |
+| avgshotquality2pt | character | Average shot quality of 2-point attempts. |
+| avgmadeshotquality2pt | character | Average shot quality of made 2-point shots. |
+| avgmissedshotquality2pt | character | Average shot quality of missed 2-point shots. |
+| avgshotquality3pt | character | Average shot quality of 3-point attempts. |
+| avgmadeshotquality3pt | character | Average shot quality of made 3-point shots. |
+| avgmissedshotquality3pt | character | Average shot quality of missed 3-point shots. |
+| fg2m | character | 2-point field goals made. |
+| fg2m_rank | character | Rank of `fg2m` among the returned rows, as published. |
+| fg2a | character | 2-point field goals attempted. |
+| fg2a_rank | character | Rank of `fg2a` among the returned rows, as published. |
+| fg3m | character | 3-point field goals made. |
+| fg3m_rank | character | Rank of `fg3m` among the returned rows, as published. |
+| fg3a | character | 3-point field goals attempted. |
+| fg3a_rank | character | Rank of `fg3a` among the returned rows, as published. |
+| fgm | character | Field goals made. |
+| fgm_rank | character | Rank of `fgm` among the returned rows, as published. |
+| fga | character | Field goals attempted. |
+| fga_rank | character | Rank of `fga` among the returned rows, as published. |
+| fgpct | character | Field-goal percentage (0-1). |
+| fgpctaboveexpected | character | Field-goal percentage minus the average shot quality (expected FG%). |
+| fg3pct | character | 3-point field-goal percentage (0-1). |
+| fg3pctaboveexpected | character | 3-point percentage above expected, as published. |
+| avgdefensivehandheight | character | Average height of the nearest defender's hand at the shot, as published. |
+| avgdefenderballdistance | character | Average distance from the nearest defender to the ball at the shot, as published. |
+| avgshooterspeed | character | Average shooter speed at the shot, as published. |
+| avgrotationdegrees | character | Average shooter rotation at the shot, as published. |
+| avgdefenderpressurescore | character | Average defender pressure score at the shot. |
+| avgshotquality_rank | character | Rank of `avgshotquality` among the returned rows, as published. |
+| avgmadeshotquality_rank | character | Rank of `avgmadeshotquality` among the returned rows, as published. |
+| avgmissedshotquality_rank | character | Rank of `avgmissedshotquality` among the returned rows, as published. |
+| minshotqualityonmake_rank | character | Rank of `minshotqualityonmake` among the returned rows, as published. |
+| avgshotquality2pt_rank | character | Rank of `avgshotquality2pt` among the returned rows, as published. |
+| avgmadeshotquality2pt_rank | character | Rank of `avgmadeshotquality2pt` among the returned rows, as published. |
+| avgmissedshotquality2pt_rank | character | Rank of `avgmissedshotquality2pt` among the returned rows, as published. |
+| avgshotquality3pt_rank | character | Rank of `avgshotquality3pt` among the returned rows, as published. |
+| avgmadeshotquality3pt_rank | character | Rank of `avgmadeshotquality3pt` among the returned rows, as published. |
+| avgmissedshotquality3pt_rank | character | Rank of `avgmissedshotquality3pt` among the returned rows, as published. |
+| fgpct_rank | character | Rank of `fgpct` among the returned rows, as published. |
+| fgpctaboveexpected_rank | character | Rank of `fgpctaboveexpected` among the returned rows, as published. |
+| fg3pct_rank | character | Rank of `fg3pct` among the returned rows, as published. |
+| fg3pctaboveexpected_rank | character | Rank of `fg3pctaboveexpected` among the returned rows, as published. |
+| avgdefensivehandheight_rank | character | Rank of `avgdefensivehandheight` among the returned rows, as published. |
+| avgdefenderballdistance_rank | character | Rank of `avgdefenderballdistance` among the returned rows, as published. |
+| avgshooterspeed_rank | character | Rank of `avgshooterspeed` among the returned rows, as published. |
+| avgrotationdegrees_rank | character | Rank of `avgrotationdegrees` among the returned rows, as published. |
+| avgdefenderpressurescore_rank | character | Rank of `avgdefenderpressurescore` among the returned rows, as published. |
+
+A named list of `hoopR_data` tibbles: `LeverageLeaders`.
+
+**LeverageLeaders**
+
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| playerid | character | Unique player identifier. |
+| firstname | character | Player's first name. |
+| lastname | character | Player's last name. |
+| teamid | character | Unique team identifier. |
+| teamabbreviation | character | Short team abbreviation. |
+| teamname | character | Team nickname. |
+| teamcity | character | Team city or region. |
+| offense | character | Offensive leverage score, as published. |
+| defense | character | Defensive leverage score, as published. |
+| full | character | Full leverage score (offense plus defense), as published. |
+| shooting | character | Leverage from shooting. |
+| turnovers | character | Leverage from turnovers (negative = costly). |
+| rebounds | character | Leverage from rebounding. |
+| creation | character | Leverage from creation, as published. |
+| onballdef | character | Leverage from on-ball defense. |
+| gamesplayed | character | Games played. |
+| minutes | character | Minutes per game. |
+| pts | character | Points per game. |
+| reb | character | Rebounds per game. |
+| ast | character | Assists per game. |
+
+A named list of `hoopR_data` tibbles: `TeamZoneDefense`.
+
+**TeamZoneDefense**
+
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| team_id | character | Unique team identifier. |
+| team_city | character | Team city or region. |
+| team_name | character | Team nickname. |
+| team_abbreviation | character | Short team abbreviation. |
+| gp | character | Games played. |
+| poss | character | Total possessions (on the side set by `type`). |
+| poss_zone | character | Possessions against a zone defense. |
+| pct_poss_zone | character | Share of possessions against a zone defense (0-1). |
+| poss_zone_pts | character | Points scored on possessions against a zone defense. |
+| pts_per_poss_zone | character | Points per possession on zone-defense possessions. |
+| pct_fga_2pt_zone | character | Share of field-goal attempts that were 2-pointers on zone-defense possessions. |
+| pct_fga_3pt_zone | character | Share of field-goal attempts that were 3-pointers on zone-defense possessions. |
+| pct_tov_zone | character | Turnovers per possession on zone-defense possessions. |
+| dreb_pct_zone | character | Defensive rebound percentage on zone-defense possessions. |
+| oreb_pct_zone | character | Offensive rebound percentage on zone-defense possessions. |
+| fg_pct_zone | character | Field-goal percentage on zone-defense possessions. |
+| fg3_pct_zone | character | 3-point field-goal percentage on zone-defense possessions. |
+| pct_poss_no_zone | character | Share of possessions against a non-zone defense (0-1). |
+| pts_per_poss_no_zone | character | Points per possession on non-zone possessions. |
+| pct_fga_2pt_no_zone | character | Share of field-goal attempts that were 2-pointers on non-zone possessions. |
+| pct_fga_3pt_no_zone | character | Share of field-goal attempts that were 3-pointers on non-zone possessions. |
+| pct_tov_no_zone | character | Turnovers per possession on non-zone possessions. |
+| dreb_pct_no_zone | character | Defensive rebound percentage on non-zone possessions. |
+| oreb_pct_no_zone | character | Offensive rebound percentage on non-zone possessions. |
+| fg_pct_no_zone | character | Field-goal percentage on non-zone possessions. |
+| fg3_pct_no_zone | character | 3-point field-goal percentage on non-zone possessions. |
+| gp_rank | character | Rank of `gp` among the returned rows, as published. |
+| pct_poss_zone_rank | character | Rank of `pct_poss_zone` among the returned rows, as published. |
+| pts_per_poss_zone_rank | character | Rank of `pts_per_poss_zone` among the returned rows, as published. |
+| pct_fga_2pt_zone_rank | character | Rank of `pct_fga_2pt_zone` among the returned rows, as published. |
+| pct_fga_3pt_zone_rank | character | Rank of `pct_fga_3pt_zone` among the returned rows, as published. |
+| pct_tov_zone_rank | character | Rank of `pct_tov_zone` among the returned rows, as published. |
+| dreb_pct_zone_rank | character | Rank of `dreb_pct_zone` among the returned rows, as published. |
+| oreb_pct_zone_rank | character | Rank of `oreb_pct_zone` among the returned rows, as published. |
+| fg_pct_zone_rank | character | Rank of `fg_pct_zone` among the returned rows, as published. |
+| fg3_pct_zone_rank | character | Rank of `fg3_pct_zone` among the returned rows, as published. |
+| pct_poss_no_zone_rank | character | Rank of `pct_poss_no_zone` among the returned rows, as published. |
+| pts_per_poss_no_zone_rank | character | Rank of `pts_per_poss_no_zone` among the returned rows, as published. |
+| pct_fga_2pt_no_zone_rank | character | Rank of `pct_fga_2pt_no_zone` among the returned rows, as published. |
+| pct_fga_3pt_no_zone_rank | character | Rank of `pct_fga_3pt_no_zone` among the returned rows, as published. |
+| pct_tov_no_zone_rank | character | Rank of `pct_tov_no_zone` among the returned rows, as published. |
+| dreb_pct_no_zone_rank | character | Rank of `dreb_pct_no_zone` among the returned rows, as published. |
+| oreb_pct_no_zone_rank | character | Rank of `oreb_pct_no_zone` among the returned rows, as published. |
+| fg_pct_no_zone_rank | character | Rank of `fg_pct_no_zone` among the returned rows, as published. |
+| fg3_pct_no_zone_rank | character | Rank of `fg3_pct_no_zone` among the returned rows, as published. |
+
+A named list of `hoopR_data` tibbles: `HandleScore`.
+
+**HandleScore**
+
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| game_id | character | Unique game identifier. |
+| game_date | character | Game date (MM/DD/YYYY). |
+| home_team_id | character | Home team identifier. |
+| home_team_city | character | Home team city or region. |
+| home_team_name | character | Home team nickname. |
+| home_team_abbreviation | character | Home team abbreviation. |
+| away_team_id | character | Away team identifier. |
+| away_team_city | character | Away team city or region. |
+| away_team_name | character | Away team nickname. |
+| away_team_abbreviation | character | Away team abbreviation. |
+| period | character | Period of the game (1-4 quarters; 5+ for OT). |
+| possession | character | Possession sequence number as published (not a 1-to-N count: it runs to several hundred per game). |
+| start_game_clock | character | Game clock (M:SS) when the handle starts. |
+| end_game_clock | character | Game clock (M:SS) when the handle ends. |
+| player_id | character | Ball handler's player identifier. |
+| player_name | character | Ball handler's name. |
+| team_id | character | Ball handler's team identifier. |
+| team_city | character | Ball handler's team city or region. |
+| team_name | character | Ball handler's team nickname. |
+| team_abbreviation | character | Ball handler's team abbreviation. |
+| handle_score | character | Handle score of the possession segment. |
+| dribbles | character | Dribbles in the handle. |
+| through_legs_count | character | Between-the-legs dribbles. |
+| behind_back_count | character | Behind-the-back dribbles. |
+| hand_switch_count | character | Hand switches. |
+| total_maneuvers | character | Total dribble maneuvers, as published (not the sum of the listed counts). |
+| spin_count | character | Spin moves. |
+| total_distance | character | Distance the handler travelled, as published. |
+| max_speed | character | Handler's top speed, as published. |
+| start_distance_to_basket | character | Handler's distance to the basket at the start, as published. |
+| end_distance_to_basket | character | Handler's distance to the basket at the end, as published. |
+| net_distance_change | character | End minus start distance to the basket (negative = toward the rim). |
+| avg_primary_defender_distance | character | Average distance to the primary defender, as published. |
+| defender_on_ground | character | Whether the primary defender was on the ground ("TRUE"/"FALSE"). |
+| video_data_guid | character | Handle video clip GUID. |
+| video_data_small_url | character | Small MP4 clip URL. |
+| video_data_med_url | character | Medium MP4 clip URL. |
+| video_data_large_url | character | Large MP4 clip URL. |
+| video_data_duration | character | Clip duration in milliseconds. |
+| video_data_small_thumb | character | Small thumbnail URL. |
+| video_data_med_thumb | character | Medium thumbnail URL. |
+| video_data_large_thumb | character | Large thumbnail URL. |
+| video_data_vtt | character | WebVTT caption file URL. |
+| video_data_scc | character | SCC caption file URL (often empty). |
+| video_data_srt | character | SRT caption file URL. |
+| video_data_small_hls_url | character | Small HLS stream URL. |
+| video_data_med_hls_url | character | Medium HLS stream URL. |
+| video_data_large_hls_url | character | Large HLS stream URL. |
+| video_data_playlist | character | Clip playlist URL. |
 
 ## Details
 
@@ -755,9 +998,69 @@ A named list of `hoopR_data` tibbles: `GravityLeaders`.
 
      nba_leagueleaders(league_id = '00')
 
+`nba_dunkscoreleaders()` returns one row per dunk. NBA data starts in
+2024-25; the WNBA and the G League have none. Every dunk is returned (no
+qualifier).
+
      nba_dunkscoreleaders(season = year_to_season(most_recent_nba_season() - 2))
 
+`nba_gravityleaders()` backs nba.com's Inside the Game gravity page: one
+row per player for the season; a `team_id` keeps that team's players.
+NBA data starts in 2025-26 (2024-25 and earlier answer HTTP 500); the
+WNBA (`league_id = '10'`, a bare year such as `season = '2025'`) has
+2025 and 2026, regular season and playoffs (2023 and 2024 answer HTTP
+500). The G League (`'20'`) has none. The server keeps qualified players
+only, and no parameter lifts that; a `team_id` filter applies the same
+qualifier. For 2025-26 the smallest values returned were 55 games and
+8.4 minutes per game (234 players).
+
      nba_gravityleaders(season = year_to_season(most_recent_nba_season() - 2))
+
+`nba_shotqualityleaders()` backs nba.com's Inside the Game shot
+difficulty page: one row per qualified shooter for the season.
+`team_id = '0'` is every team; a team ID keeps that team's players. NBA
+data starts in 2025-26 (2024-25 and earlier answer HTTP 500); the WNBA
+(`league_id = '10'`, a bare year such as `season = '2025'`) has 2025 and
+2026, regular season and playoffs (2023 and 2024 answer HTTP 500). The G
+League (`'20'`) has none. The server keeps qualified shooters only, and
+no parameter lifts that; a `team_id` filter applies the same qualifier.
+For 2025-26 the fewest field-goal attempts returned were 455 (125
+players); the cut-off grows through a season.
+
+     nba_shotqualityleaders(season = year_to_season(most_recent_nba_season() - 2))
+
+`nba_leverageleaders()` backs nba.com's Inside the Game leverage page:
+one row per player for the season. NBA data starts in 2025-26 (2024-25
+and earlier answer HTTP 500); the WNBA and the G League have none. The
+server keeps qualified players only, and no parameter lifts that. For
+2025-26 the smallest values returned were 57 games and 8.5 minutes per
+game (234 players).
+
+     nba_leverageleaders(season = year_to_season(most_recent_nba_season() - 2))
+
+`nba_zonedefenseteamleaders()` backs nba.com's Inside the Game team zone
+defense page: one row per team for the season, from the defense's side
+(`type = 'defense'`) or the offense's (`type = 'offense'`). NBA data
+starts in 2025-26 (2024-25 and earlier answer HTTP 500); the WNBA and
+the G League have none. Every team that played in the requested season
+type is returned (30 in the regular season, 16 in the 2025-26 playoffs).
+
+     nba_zonedefenseteamleaders(season = year_to_season(most_recent_nba_season() - 2))
+     nba_zonedefenseteamleaders(season = year_to_season(most_recent_nba_season() - 2), type = 'offense')
+
+`nba_handlescore()` backs nba.com's Inside the Game handle score page:
+one row per handle (a ball-handling possession segment) for the whole
+season. The endpoint ignores team, player and game filters, so there are
+none; one call returns the season. Each row's nested `VIDEO_DATA` object
+is flattened into `video_data_*` columns (GUID, clip and HLS URLs,
+duration, thumbnails, caption files), so the tibble is rectangular. NBA
+data starts in 2025-26 (2024-25 and earlier answer HTTP 500); the WNBA
+and the G League have none. The server returns high-scoring handles
+only: the lowest handle score returned for 2025-26 was 60 (2,456
+handles). No parameter tried lifts that (only the ignored team, player
+and game filters were tried).
+
+     nba_handlescore(season = year_to_season(most_recent_nba_season() - 2))
 
 ## Author
 

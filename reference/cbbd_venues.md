@@ -22,7 +22,7 @@ article.
 ``` r
 # \donttest{
   try(cbbd_venues())
-#> ✖ 2026-12-07 07:55:51.924059: Invalid arguments or no venues data available!
+#> ✖ 2026-12-07 17:02:22.425935: Invalid arguments or no venues data available!
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }

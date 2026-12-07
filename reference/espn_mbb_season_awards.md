@@ -70,7 +70,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_season_awards(season = 2024)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Season Awards Index ───────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 07:56:57 UTC
+#> ℹ Data updated: 2026-12-07 17:03:40 UTC
 #> # A tibble: 11 × 4
 #>    season award_id ref                                                    league
 #>     <int> <chr>    <chr>                                                  <chr> 
@@ -89,7 +89,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_season_awards(season = 2024)
 #> ── ESPN NBA Season Awards Index ───────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 07:56:57 UTC
+#> ℹ Data updated: 2026-12-07 17:03:40 UTC
 #> # A tibble: 20 × 4
 #>    season award_id ref                                                    league
 #>     <int> <chr>    <chr>                                                  <chr> 

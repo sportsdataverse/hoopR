@@ -158,24 +158,11 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">kzs_competitions</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ── KZS Competitions from api.kzs.si ───────────────────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-07 07:58:44 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 44 × 11</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    competition_id name               gender category rank  season_id season_name</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>            579 Liga OTP banka     MALE   ABSOLUTE FIRST        26 2025/2026  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>            553 Pripravljalne tek… MALE   ABSOLUTE FIRST        26 2025/2026  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>            585 1. Ž SKL           FEMALE ABSOLUTE FIRST        26 2025/2026  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>            546 Pripravljalne tek… FEMALE ABSOLUTE FIRST        26 2025/2026  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>            581 2. SKL             MALE   ABSOLUTE SECO…        26 2025/2026  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>            582 3. SKL             MALE   ABSOLUTE THIRD        26 2025/2026  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>            583 4. SKL             MALE   ABSOLUTE FOUR…        26 2025/2026  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>            584 Pokal Spar         MALE   ABSOLUTE TOUR…        26 2025/2026  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>            580 Superpokal         MALE   ABSOLUTE TOUR…        26 2025/2026  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>            586 Pokal članice      FEMALE ABSOLUTE TOUR…        26 2025/2026  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 34 more rows</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 4 more variables: season_is_active &lt;lgl&gt;, season_active &lt;lgl&gt;, type &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   season &lt;int&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Error in kzs_competitions(season = 2026) : </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   api.kzs.si/api/v1/public/competitions/ answered HTTP 403: &lt;!DOCTYPE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> html&gt; &lt;!--[if lt IE 7]&gt; &lt;html class="no-js ie6 oldie" lang="en-US"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;![endif]--&gt; &lt;!--[if IE 7]&gt; &lt;html class="no-js ie7 oldie" lang="en-US"&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;![endif]--&gt; &lt;!--[if IE 8]&gt; &lt;html class="no-js ie8</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

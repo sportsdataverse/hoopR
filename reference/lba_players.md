@@ -48,7 +48,7 @@ lists every function in this family.
 # \donttest{
   try(lba_players(season = 2027))
 #> ── LBA Players from legabasket.it ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 07:59:08 UTC
+#> ℹ Data updated: 2026-12-07 17:06:02 UTC
 #> # A tibble: 50 × 8
 #>    season player_id name        surname code  team_name  year player_picture_key
 #>     <int>     <int> <chr>       <chr>   <chr> <chr>     <int> <chr>             

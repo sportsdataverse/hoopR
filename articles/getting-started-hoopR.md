@@ -82,7 +82,7 @@ library(ggplot2)
 
 ### How is hoopR organized? Function prefixes and data sources
 
-`hoopR` version 3.2.0 exports 1360 functions. That sounds like a lot,
+`hoopR` version 3.2.0 exports 1364 functions. That sounds like a lot,
 but the **prefix** of a function name tells you where its data comes
 from, so you only need to learn a dozen patterns.
 
@@ -93,7 +93,7 @@ from, so you only need to learn a dozen patterns.
 | `load_ncaa_mbb_*()` | Data releases built from stats.ncaa.org | NCAA play-by-play, shots, lineups, 10-man stints, possessions, RAPM | Uses stats.ncaa.org ids. |
 | [`load_nba_player_impact()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md), [`load_mbb_ratings()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md), [`load_mbb_player_value()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md) | Model datasets published by the SportsDataverse | Player impact (RAPM, BPM, WAR), team ratings, player box plus-minus | See the model articles below. |
 | `espn_nba_*()`, `espn_mbb_*()` | ESPN’s live APIs | Scoreboards, game summaries, play-by-play, rankings, standings, team and player stats | 105 NBA and 94 college functions. |
-| `nba_*()` | The NBA Stats API (stats.nba.com) and other NBA.com sources | Every NBA Stats endpoint: box scores, tracking, shot charts, lineups, draft, play-by-play | 208 functions; slow and sometimes blocked from cloud servers. |
+| `nba_*()` | The NBA Stats API (stats.nba.com) and other NBA.com sources | Every NBA Stats endpoint: box scores, tracking, shot charts, lineups, draft, play-by-play | 212 functions; slow and sometimes blocked from cloud servers. |
 | `nbagl_*()` | NBA G League Stats API | G League schedules and stats | 6 functions. |
 | `kp_*()` | [KenPom.com](https://kenpom.com) | Efficiency ratings, four factors, team and player pages | Requires a paid KenPom subscription. |
 | `cbbd_*()` | [CollegeBasketballData.com](https://collegebasketballdata.com) | Games, lines, ratings, plays, lineups | Free API key, stored in the `CBBD_API_KEY` environment variable ([how to register](https://hoopR.sportsdataverse.org/reference/register_cbbd.md)). |

@@ -43,15 +43,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(kzs_period_scores(match_id = 101839))
-#> ── KZS Period Scores from api.kzs.si ──────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 07:58:49 UTC
-#> # A tibble: 5 × 5
-#>   match_id score_id match_part first_team_score second_team_score
-#>      <int>    <int> <chr>                 <int>             <int>
-#> 1   101839   370873 QUARTER1                 25                24
-#> 2   101839   370874 QUARTER2                 24                22
-#> 3   101839   370875 QUARTER3                 18                18
-#> 4   101839   370876 QUARTER4                 19                22
-#> 5   101839   370877 OT1                       9                 7
+#> Error in kzs_period_scores(match_id = 101839) : 
+#>   api.kzs.si/api/v1/public/matches/101839 answered HTTP 403: <!DOCTYPE
+#> html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 7]> <html class="no-js ie7 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 8]> <html class="no-js ie8
 # }
 ```

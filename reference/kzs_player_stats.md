@@ -50,19 +50,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(kzs_player_stats(player_id = 106285, season = 2026))
-#> ── KZS Player Season Stats from api.kzs.si ────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 07:58:51 UTC
-#> # A tibble: 2 × 51
-#>   player_id season_id season competition_id    a1    a2    a3   pts   ass  blag
-#>       <int>     <int>  <int>          <int> <int> <int> <int> <int> <int> <int>
-#> 1    106285        26   2026            579   108   175   162   432   148    16
-#> 2    106285        26   2026            584     9     8    12    25     3     1
-#> # ℹ 41 more variables: blfv <int>, captain <int>, m1 <int>, m2 <int>, m3 <int>,
-#> #   mins <dbl>, pfcm <int>, pfrv <int>, rd <int>, ro <int>, st <int>,
-#> #   startinglineup <int>, tov <int>, played <int>, plus_minus <int>,
-#> #   efficiency <int>, avgpts <dbl>, avga1 <dbl>, avga2 <dbl>, avga3 <dbl>,
-#> #   avgass <dbl>, avgblag <dbl>, avgblfv <dbl>, avgm1 <dbl>, avgm2 <dbl>,
-#> #   avgm3 <dbl>, avgmins <dbl>, avgpfcm <dbl>, avgpfrv <dbl>, avgrd <dbl>,
-#> #   avgro <dbl>, avgsecs <int>, avgst <dbl>, avgtov <dbl>, …
+#> Error in kzs_player_stats(player_id = 106285, season = 2026) : 
+#>   api.kzs.si/api/v1/public/players/106285/stats answered HTTP 403:
+#> <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 7]> <html class="no-js ie7 oldie" lang="en-US">
+#> <![endif]--> <!--[if IE 8]> <html class="no-js ie8
 # }
 ```

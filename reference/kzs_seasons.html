@@ -175,22 +175,11 @@ before any request). HTTP 500 is retried. Wrappers raise; they never return an e
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">kzs_seasons</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ── KZS Seasons from api.kzs.si ────────────────────────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-07 07:58:52 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 39 × 5</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    season_id name      is_active active season</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>         1 2000/2001 FALSE     FALSE    <span style="text-decoration: underline;">2</span>001</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>         2 2001/2002 FALSE     FALSE    <span style="text-decoration: underline;">2</span>002</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>         3 2002/2003 FALSE     FALSE    <span style="text-decoration: underline;">2</span>003</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>         4 2003/2004 FALSE     FALSE    <span style="text-decoration: underline;">2</span>004</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>         5 2004/2005 FALSE     FALSE    <span style="text-decoration: underline;">2</span>005</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>         6 2005/2006 FALSE     FALSE    <span style="text-decoration: underline;">2</span>006</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>         7 2006/2007 FALSE     FALSE    <span style="text-decoration: underline;">2</span>007</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>         8 2007/2008 FALSE     FALSE    <span style="text-decoration: underline;">2</span>008</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>         9 2008/2009 FALSE     FALSE    <span style="text-decoration: underline;">2</span>009</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>        10 2009/2010 FALSE     FALSE    <span style="text-decoration: underline;">2</span>010</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 29 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Error in kzs_seasons() : </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   api.kzs.si/api/v1/public/seasons/ answered HTTP 403: &lt;!DOCTYPE html&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;!--[if lt IE 7]&gt; &lt;html class="no-js ie6 oldie" lang="en-US"&gt; &lt;![endif]--&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;!--[if IE 7]&gt; &lt;html class="no-js ie7 oldie" lang="en-US"&gt; &lt;![endif]--&gt; &lt;!--[if</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> IE 8]&gt; &lt;html class="no-js ie8</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

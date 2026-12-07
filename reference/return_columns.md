@@ -1,7 +1,7 @@
 # **Return Columns of hoopR Functions**
 
 The columns of every data frame a hoopR function returns: one row per
-column, with its type and description, for 981 functions. Most functions
+column, with its type and description, for 993 functions. Most functions
 outside the NBA and men's college basketball families list their columns
 here rather than in their help page; the NBA and MBB functions show the
 same table in their help page too. Built by `data-raw/return_columns.R`
@@ -18,7 +18,7 @@ return_columns
 
 ## Format
 
-A data frame with 28,634 rows (one per returned column) and 5 variables:
+A data frame with 29,627 rows (one per returned column) and 5 variables:
 
 |  |  |  |
 |----|----|----|

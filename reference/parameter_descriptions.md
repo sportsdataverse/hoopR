@@ -16,7 +16,7 @@ parameter_descriptions
 
 ## Format
 
-A data frame with 300 rows (one per parameter) and 7 variables:
+A data frame with 293 rows (one per parameter) and 7 variables:
 
 |  |  |
 |----|----|

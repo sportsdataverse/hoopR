@@ -98,8 +98,12 @@ help you get started.
   -\> [`data.frame()`](https://rdrr.io/r/base/data.frame.html) -\>
   pipeline.
 - **V3-style leader/standings endpoints** (e.g., `dunkscoreleaders`,
-  `gravityleaders`, `iststandings`): Return flat nested JSON arrays.
-  Parse via `purrr::pluck("key")` -\>
+  `gravityleaders`, `shotqualityleaders`, `leverageleaders`,
+  `zonedefenseteamleaders`, `handlescore`, `iststandings`): Return flat
+  nested JSON arrays
+  ([`jsonlite::flatten()`](https://rdrr.io/pkg/jsonlite/man/flatten.html)
+  first when a row holds a nested object, as `handlescore`’s
+  `VIDEO_DATA` does). Parse via `purrr::pluck("key")` -\>
   [`dplyr::as_tibble()`](https://tibble.tidyverse.org/reference/as_tibble.html)
   -\> `dplyr::mutate(across(everything(), as.character))`.
 

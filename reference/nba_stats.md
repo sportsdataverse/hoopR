@@ -66,6 +66,10 @@ See
 [`nba_iststandings()`](https://hoopR.sportsdataverse.org/reference/nba_iststandings.md),
 [`nba_dunkscoreleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md),
 [`nba_gravityleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md),
+[`nba_shotqualityleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md),
+[`nba_leverageleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md),
+[`nba_zonedefenseteamleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md),
+[`nba_handlescore()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md),
 [`nba_homepageleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md),
 [`nba_leaderstiles()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md).
 

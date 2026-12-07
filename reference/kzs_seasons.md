@@ -80,21 +80,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(kzs_seasons())
-#> ── KZS Seasons from api.kzs.si ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 07:58:52 UTC
-#> # A tibble: 39 × 5
-#>    season_id name      is_active active season
-#>        <int> <chr>     <lgl>     <lgl>   <int>
-#>  1         1 2000/2001 FALSE     FALSE    2001
-#>  2         2 2001/2002 FALSE     FALSE    2002
-#>  3         3 2002/2003 FALSE     FALSE    2003
-#>  4         4 2003/2004 FALSE     FALSE    2004
-#>  5         5 2004/2005 FALSE     FALSE    2005
-#>  6         6 2005/2006 FALSE     FALSE    2006
-#>  7         7 2006/2007 FALSE     FALSE    2007
-#>  8         8 2007/2008 FALSE     FALSE    2008
-#>  9         9 2008/2009 FALSE     FALSE    2009
-#> 10        10 2009/2010 FALSE     FALSE    2010
-#> # ℹ 29 more rows
+#> Error in kzs_seasons() : 
+#>   api.kzs.si/api/v1/public/seasons/ answered HTTP 403: <!DOCTYPE html>
+#> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+#> <!--[if IE 7]> <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if
+#> IE 8]> <html class="no-js ie8
 # }
 ```
