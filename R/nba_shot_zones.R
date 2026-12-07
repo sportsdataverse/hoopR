@@ -19,8 +19,10 @@
     return(pbp)
   }
 
-  # the shared rim (R/shot_rim.R): the type text decides a shot with no location
-  rim <- .is_rim(.rim_distance_ft(pbp), if ("sub_type" %in% names(pbp)) pbp$sub_type)
+  # the shared rim (R/shot_rim.R): the type text decides a shot with no location. A whole-frame vector, so the
+  # frame is ungrouped first (a grouped frame would recycle it per group)
+  pbp <- dplyr::ungroup(pbp)
+  rim <-.is_rim(.rim_distance_ft(pbp), if ("sub_type" %in% names(pbp)) pbp$sub_type)
   pbp <- dplyr::mutate(
     pbp,
     shot_zone = dplyr::case_when(

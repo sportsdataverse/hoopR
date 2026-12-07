@@ -101,6 +101,9 @@ test_that(".add_shot_zones reads the shared rim", {
   # an input column named `rim` does not replace the computed rim
   expect_equal(.add_shot_zones(data.frame(event_type = "1", shot_value = 2L, x_legacy = 10, y_legacy = 10,
                                           shot_distance = 1, rim = FALSE))$shot_zone, "restricted_area")
+  # a grouped frame is classified row by row, as an ungrouped one
+  grouped <- dplyr::group_by(df, .data$sub_type)
+  expect_equal(.add_shot_zones(grouped)$shot_zone, .add_shot_zones(df)$shot_zone)
 })
 
 test_that(".add_shot_zones matches sportsdataverse-py add_shot_zones() on the fixture game", {
