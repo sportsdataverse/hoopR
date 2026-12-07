@@ -36,7 +36,10 @@ fetched (never-raise).
 \item \code{"corner_3"} - three-point attempt with \code{abs(x_legacy) >= 220} and
 \code{y_legacy <= 87.5} (baseline corner area).
 \item \code{"above_the_break_3"} - all other three-point attempts.
-\item \code{"restricted_area"} - two-point attempt within 4 ft of the basket.
+\item \code{"restricted_area"} - two-point attempt at the rim: under 4 ft by the whole-foot
+\code{shot_distance} where it reads 3 or under or 5 or over, else by the exact
+\code{x_legacy}/\code{y_legacy} distance; with no location, a dunk, layup, tip-in or
+finger roll \code{sub_type} (sportsdataverse-py's shared rim).
 \item \code{"in_the_paint_non_ra"} - two-point attempt 4-8 ft from the basket and
 within 80 legacy units of the paint center (\code{abs(x_legacy) <= 80}).
 \item \code{"mid_range"} - all remaining two-point attempts.

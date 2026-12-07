@@ -9,7 +9,7 @@
 ##   Rule 1: NOT FG → NA
 ##   Rule 2: shot_value == 3 & abs(x_legacy) >= 220 & y_legacy <= 87.5 → "corner_3"
 ##   Rule 3: shot_value == 3 (other) → "above_the_break_3"
-##   Rule 4: shot_distance < 4 → "restricted_area"
+##   Rule 4: at the rim (R/shot_rim.R, sdv-py's shared rim) → "restricted_area"
 ##   Rule 5: shot_distance < 8 & abs(x_legacy) <= 80 → "in_the_paint_non_ra"
 ##   Rule 6: else → "mid_range"
 
@@ -57,6 +57,36 @@ test_that(".add_shot_zones classifies all zones correctly", {
   # Row 6: non-FG (event_type="3", FreeThrow) → NA
   expect_true(is.na(result$shot_zone[6]),
               label = "non-FG row (event_type=3) → NA shot_zone")
+})
+
+# ---------------------------------------------------------------------------
+# The shared rim (sdv-py _common/shot_rim.py): whole-foot distance, coordinates, type
+# ---------------------------------------------------------------------------
+
+test_that(".add_shot_zones reads the shared rim", {
+  skip_on_cran()
+  df <- data.frame(
+    event_type    = rep("1", 7L),
+    shot_value    = rep(2L, 7L),
+    x_legacy      = c(30, 40, 40, 10, NA, NA, 20),
+    y_legacy      = c(20, 20, 30, 10, NA, NA, 20),
+    shot_distance = c(4, 4, 3, 5, NA, NA, NA),
+    sub_type      = c("Jump Shot", "Jump Shot", "Jump Shot", "Layup Shot",
+                      "Driving Layup Shot", "Jump Shot", "Jump Shot"),
+    stringsAsFactors = FALSE
+  )
+  result <- .add_shot_zones(df)
+  expect_equal(result$shot_zone, c(
+    "restricted_area",      # whole 4: the coordinates decide, 3.61 ft
+    "in_the_paint_non_ra",  # whole 4: 4.47 ft by the coordinates
+    "restricted_area",      # whole 3 settles it, whatever the coordinates (5.0 ft)
+    "in_the_paint_non_ra",  # whole 5 settles it (the coordinates read 1.4 ft)
+    "restricted_area",      # no location: a layup
+    "mid_range",            # no location, not a rim type
+    "restricted_area"       # no whole-foot value: the coordinates, 2.83 ft
+  ))
+  expect_equal(.is_rim(c(NA_real_, NaN, 3.9, 4), c("Dunk", "Dunk", NA, NA)), c(TRUE, FALSE, TRUE, FALSE))
+  expect_equal(.is_rim(rep(NA_real_, 3), c("Hook Shot", "Hook Shot", NA), c(TRUE, NA, TRUE)), c(TRUE, FALSE, FALSE))
 })
 
 # ---------------------------------------------------------------------------
