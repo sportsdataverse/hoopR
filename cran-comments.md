@@ -243,8 +243,11 @@ These examples run only in interactive sessions (`@examplesIf interactive()`):
   second-chance functions and the game-story functions make no network
   calls themselves, but their examples first load a season of
   play-by-play (and, for the game-story functions, box scores) with
-  `load_nba_pbp()`, `load_nba_team_box()` and `load_nba_player_box()`.
-  Their tests run on committed fixtures.
+  `load_nba_pbp()`, `load_nba_team_box()`, `load_nba_player_box()`,
+  `load_nba_stats_pbp()`, `load_nba_stats_possessions()`,
+  `load_mbb_pbp()`, `load_mbb_team_box()`, `load_mbb_player_box()`,
+  `load_ncaa_mbb_pbp()` and `load_ncaa_mbb_possessions()`. Their tests run
+  on committed fixtures.
 * Slow parsing (2-5 s of CPU): `torvik_game_schedule()` and
   `torvik_game_stats()` (a whole season each), `espn_mbb_powerindex()`,
   `atrium_player_stats()`, `espn_mbb_game_all()`, `aba_box_players()`,
