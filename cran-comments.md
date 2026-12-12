@@ -121,7 +121,8 @@ submitted commit differs from it only in this file and NEWS.md.
   cfcd0986f
   (https://github.com/sportsdataverse/hoopR/actions/runs/47872808730,
   attempt 2, 2026-12-11): `Status: OK`, installed size 8.6 Mb (INFO). That
-  job runs the live-API tests too (26,925 passes, 0 failures).
+  job runs with `NOT_CRAN=true`, so the tests that skip on CRAN run there
+  too (26,925 passes, 0 failures).
 * win-builder: not used (unreachable from this machine since 2026-11-24).
 
 ## R CMD check results
