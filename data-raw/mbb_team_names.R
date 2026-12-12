@@ -4,9 +4,9 @@
 #
 # Run from the package root:
 #   Rscript data-raw/mbb_team_names.R
-# Needs pkgload and usethis. Makes one network call: ESPN's men's college
-# basketball team directory (site.api.espn.com), the list mbb_team_crosswalk()
-# itself is built on.
+# Needs pkgload and usethis. Reads the network through ESPN's 2026-27 Division I
+# team directory (.bb_espn_team_directory(): ESPN's group, the season schedule
+# and the SDV conference reference), the list mbb_team_crosswalk() is built on.
 #
 # Inputs
 #   * data-raw/dict_hoopR.csv: 367 rows, all 2023, keyed by the KenPom team
@@ -16,7 +16,8 @@
 #     Tech's Warren Nolan and 247 names are "Dixie St.", Purdue Fort Wayne's
 #     are "IPFW").
 #   * hoopR::teams_links: the current KenPom names (2026 and 2027).
-#   * ESPN's current team directory (.bb_espn_team_directory()).
+#   * ESPN's 2026-27 team directory (.bb_espn_team_directory()), with ESPN's
+#     current names.
 # Outputs
 #   * data/mbb_team_names.rda and data-raw/mbb_team_names.csv
 #
@@ -101,7 +102,7 @@ xw <- .bb_assemble_team_crosswalk_mbb(
 )
 ids <- stats::setNames(xw$espn_team_id, xw$kp_team)[!is.na(xw$kp_team)]
 
-# Not in the directory the crosswalk reads (site.api.espn.com teams?groups=50),
+# Not in the 2026-27 directory the crosswalk reads,
 # so resolved by hand. Each id is checked against the SDV conference-membership
 # fixtures (tests/testthat/fixtures/crosswalk_basketball/
 # mbb_team_group_seasons_<season>.parquet) or the 2023 directory snapshot.

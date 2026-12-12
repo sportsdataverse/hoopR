@@ -633,8 +633,11 @@ the sections below.
     leaves out Hartford 2024-2027 and St. Francis Brooklyn 2024), and any team
     with ten distinct games under a Division I conference on its own side of
     the schedule. Seasons now run from 326 teams (2004) to 365 (2026, 2027),
-    and match Torvik's team count in 2010, 2012-2019 and 2022-2027; the other
-    seasons differ by reclassifying programs and the 2020-21 opt-outs. Name
+    and match Torvik's team count in 2010, 2012-2019 and 2022-2027. In the
+    other seasons the extra teams are ones that both ESPN's group and the
+    reference list but Torvik leaves out: reclassifying programs, the 2020-21
+    opt-outs (the Ivy League, Bethune-Cookman, Maryland Eastern Shore) and
+    Morris Brown in 2009. Name
     columns are ESPN's current names, which the alias tables follow; a
     program ESPN no longer lists keeps that season's names. A season whose
     schedule is not published yet (before October) raises an error. Port of
