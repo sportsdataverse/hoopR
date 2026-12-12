@@ -208,10 +208,24 @@
   )
   tryCatch(
     expr = .hoopR_with_warnings(".espn_basketball_season_group_teams", {
-      res <- .retry_request(url); check_status(res)
-      raw <- res %>% .resp_text() %>%
-        jsonlite::fromJSON(simplifyVector = FALSE)
+      get_page <- function(u) {
+        res <- .retry_request(u); check_status(res)
+        res %>% .resp_text() %>% jsonlite::fromJSON(simplifyVector = FALSE)
+      }
+      raw <- get_page(url)
       items <- raw[["items"]] %||% list()
+      # A conference fits on one page; the whole Division I group does not.
+      pages <- as.integer(raw[["pageCount"]] %||% 1L)
+      if (pages > 1L) {
+        for (page in seq.int(2L, pages)) {
+          items <- c(items, get_page(paste0(url, "&page=", page))[["items"]])
+        }
+      }
+      # Check `count` only across pages: the offline fixtures are single pages
+      # whose `items` are trimmed while `count` is kept.
+      if (pages > 1L && length(items) < as.integer(raw[["count"]] %||% 0L)) {
+        stop("Incomplete ESPN group teams index")
+      }
       refs <- if (length(items) == 0L) character(0) else
         vapply(items, function(x) x[["$ref"]] %||% NA_character_,
                character(1))

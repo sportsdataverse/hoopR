@@ -51,7 +51,11 @@
   "Fort Wayne"             = "Purdue Fort Wayne",
   "Texas A&M-Commerce"     = "East Texas A&M",
   "Dixie St."              = "Utah Tech",
-  "New Orleans"            = "LSU New Orleans"
+  "New Orleans"            = "LSU New Orleans",
+  # Older-season spellings, now that the crosswalk lists past seasons' teams.
+  "St. Francis NY"         = "St. Francis Brooklyn",
+  "Centenary"              = "Centenary Louisiana",
+  "Winston Salem St."      = "Winston Salem"
 )
 
 # ---------------------------------------------------------------------------
@@ -100,11 +104,23 @@
   "Texas A&M-Commerce"     = "East Texas A&M",
   "Dixie St."              = "Utah Tech",
   "New Orleans"            = "LSU New Orleans",
+  "St. Francis NY"         = "St. Francis Brooklyn",
+  "Centenary"              = "Centenary Louisiana",
+  "Winston Salem St."      = "Winston Salem",
   # KenPom-specific
   "CSUN"                   = "Cal State Northridge",
   "SIUE"                   = "SIU Edwardsville",
   "Southeast Missouri"     = "Southeast Missouri State",
-  "Texas A&M Commerce"     = "East Texas A&M"
+  "Texas A&M Commerce"     = "East Texas A&M",
+  # Older KenPom seasons (2002-2016)
+  "Arkansas Little Rock"   = "Little Rock",
+  "IPFW"                   = "Purdue Fort Wayne",
+  "Southwest Missouri St." = "Missouri State",
+  "Southwest Texas St."    = "Texas State",
+  "Texas Pan American"     = "UT Rio Grande Valley",
+  "Troy St."               = "Troy",
+  "Middle Tennessee St."   = "Middle Tennessee",
+  "Utah Valley St."        = "Utah Valley"
 )
 
 # ---------------------------------------------------------------------------
@@ -371,11 +387,21 @@ NULL
 #'
 #' Every source is read **as of `season`**:
 #'
+#' * The team list is that season's Division I: the teams in the SDV
+#'   conference reference ([load_mbb_team_group_seasons()] and
+#'   [load_mbb_group_seasons()]), the teams in ESPN's Division I group for
+#'   the season that play at least ten games on [load_mbb_schedule()]
+#'   (scheduled games count), and any team with at least ten distinct games
+#'   under a Division I conference on its own side of that schedule. A new
+#'   season's schedule is published in October; until then the season raises
+#'   an error.
 #' * `espn_conference` is the conference each team was in that season, under
-#'   that season's name, from the SDV conference reference
-#'   ([load_mbb_team_group_seasons()] and [load_mbb_group_seasons()]). The
-#'   ESPN team list itself is today's Division I list, so a team that was not
-#'   in a Division I conference that season has an NA `espn_conference`.
+#'   that season's name, from the same reference; NA for a team outside a
+#'   Division I conference that season.
+#' * `espn_abbreviation`, `espn_display_name`, `espn_short_name`,
+#'   `espn_location` and `espn_mascot` are ESPN's current names, which the
+#'   Fox, Torvik and KenPom joins follow; a program ESPN no longer lists keeps
+#'   that season's names.
 #' * `fox_section` comes from Fox's per-conference standings for that season
 #'   (`league/standings?groupId=&season=`), which start in 2017-18: earlier
 #'   seasons get NA `fox_*`. Fox lists teams under the conference they joined
@@ -396,8 +422,9 @@ NULL
 #' A source that fails raises an error instead of returning a crosswalk
 #' whose columns are silently all NA. Torvik answering with no teams
 #' (blocked or empty) for a season it covers, Fox returning no standings for
-#' the season, and a missing conference reference raise an error of class
-#' `crosswalk_source_error`.
+#' the season, a missing conference reference, an incomplete ESPN Division I
+#' index, an empty or malformed schedule and a missing season profile raise an
+#' error of class `crosswalk_source_error`.
 #'
 #' @param season Season year (4-digit, ending year, e.g. `2025` = 2024-25).
 #'   Defaults to `most_recent_mbb_season()`.

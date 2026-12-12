@@ -309,34 +309,115 @@
              stringsAsFactors = FALSE)
 }
 
-#' ESPN Division I team directory with each team's conference AS OF `season`
+#' ESPN Division I team directory for the requested season
 #'
-#' The team list is ESPN's current one (every season gets today's teams); the
-#' conference comes from [.bb_conference_map()], so a team that was not in a
-#' Division I conference that season gets an NA `conference_name`.
-#' @param sport ESPN slug, `"mens-college-basketball"` or
-#'   `"womens-college-basketball"`.
+#' The teams in the SDV conference reference for the season
+#' ([.bb_conference_map()]), the teams in ESPN's regular-season Division I
+#' group that play at least ten games that season, and programs whose own
+#' schedule records at least ten distinct games under a Division I conference
+#' ID. The opponent's conference does not confer membership. Names are ESPN's current ones for a team ESPN
+#' still lists, else that season's (from the schedule, or the team's season
+#' profile). Port of wehoop #143.
+#' @param sport ESPN slug; only `"mens-college-basketball"` is wired, since
+#'   the game counts come from [load_mbb_schedule()].
+#' @param league SDV conference-reference prefix, `"mbb"`.
 #' @keywords internal
 #' @noRd
 .bb_espn_team_directory <- function(sport, league, season) {
+  core <- .espn_basketball_season_group_teams(sport, season, group_id = 50L)$team_id
+  conferences <- .espn_basketball_season_group_children(sport, season, group_id = 50L)$child_group_id
+  if (!length(core) || !length(conferences) ||
+      !all(grepl("^[0-9]+$", c(core, conferences)))) {
+    .bb_source_error(sprintf("ESPN %d: incomplete Division I team or conference index", season))
+  }
+
+  schedule <- as.data.frame(load_mbb_schedule(seasons = season))
+  if (!nrow(schedule)) {
+    .bb_source_error(sprintf(
+      "ESPN %d: empty MBB schedule (load_mbb_schedule(): not published yet -- a new season's file appears in October -- or the download failed)",
+      season))
+  }
+  # Select the two sides separately so each team carries its own conference.
+  team_fields <- c(team_id = "id", conference_id = "conference_id",
+                   abbreviation = "abbreviation", display_name = "display_name",
+                   short_name = "short_display_name", team = "location", mascot = "name")
+  side <- function(prefix) {
+    fields <- paste0(prefix, "_", unname(team_fields))
+    if (!all(c("game_id", fields) %in% names(schedule))) {
+      .bb_source_error(sprintf("ESPN %d: MBB schedule missing team or game columns", season))
+    }
+    out <- schedule[fields]
+    names(out) <- names(team_fields)
+    # Through integer, never straight from a double: as.character(1e5) is "1e+05".
+    out$team_id <- as.character(as.integer(out$team_id))
+    out$game_id <- schedule$game_id
+    out
+  }
+  teams <- rbind(side("home"), side("away"))
+  # Distinct games per team, overall and under a Division I conference ID.
+  game_counts <- function(keep) table(unique(teams[keep, c("team_id", "game_id")])$team_id)
+  played <- !is.na(teams$game_id)
+  all_games <- game_counts(played)
+  d1_games <- game_counts(played & teams$conference_id %in% conferences)
+  conf <- .bb_conference_map(league, season)
+  # Join on character ids both sides -- never through a numeric cast.
+  stopifnot(is.character(conf$team_id))
+  # The reference also lists members that neither ESPN's group nor the
+  # schedule's conference labels carry. ESPN's group keeps some departed
+  # programs (Hartford 2024-2027, St. Francis Brooklyn 2024), so a group team
+  # the reference does not list needs ten games of its own that season.
+  ids <- Reduce(union, list(conf$team_id,
+                            intersect(core, names(all_games)[all_games >= 10L]),
+                            names(d1_games)[d1_games >= 10L]))
+
+  out <- teams[teams$team_id %in% ids & !duplicated(teams$team_id),
+               setdiff(names(team_fields), "conference_id"), drop = FALSE]
+  # A reference team with no game in that season's published schedule gets
+  # its names from its season profile.
+  for (id in setdiff(conf$team_id, out$team_id)) {
+    profile <- .espn_basketball_team_season_profile(sport, id, season)
+    if (!identical(as.character(profile$id), id)) {
+      .bb_source_error(sprintf("ESPN %d: missing season profile for team %s", season, id))
+    }
+    out <- rbind(out, data.frame(team_id = id, abbreviation = profile$abbreviation,
+      display_name = profile$display_name, short_name = profile$short_display_name,
+      team = profile$location, mascot = profile$name, stringsAsFactors = FALSE))
+  }
+  # The Torvik/KenPom alias tables and Fox's names follow ESPN's CURRENT names,
+  # so a team ESPN still lists takes today's names; a departed program keeps
+  # the season's.
+  now <- .bb_espn_current_teams(sport)
+  stopifnot(is.character(out$team_id), is.character(now$team_id))
+  i <- match(out$team_id, now$team_id, incomparables = NA)
+  for (col in setdiff(names(now), "team_id")) {
+    today <- now[[col]][i]
+    out[[col]] <- ifelse(is.na(today), out[[col]], today)
+  }
+  out$conference_name <- conf$conference_name[match(out$team_id, conf$team_id)]
+  out
+}
+
+#' ESPN's current Division I team list with today's names
+#' @keywords internal
+#' @noRd
+.bb_espn_current_teams <- function(sport) {
   res <- .retry_request(
-    paste0("http://site.api.espn.com/apis/site/v2/sports/basketball/", sport, "/teams"),
+    paste0("https://site.api.espn.com/apis/site/v2/sports/basketball/", sport, "/teams"),
     params = list(groups = 50, limit = 1000)
   )
   check_status(res)
   teams <- jsonlite::fromJSON(.resp_text(res), simplifyVector = FALSE)[["sports"]][[1]][["leagues"]][[1]][["teams"]]
   pick <- function(k) vapply(teams, function(t) as.character(t[["team"]][[k]] %||% NA_character_), character(1))
-  out <- data.frame(
+  # An empty list would silently keep every season name and break the joins.
+  if (!length(teams) || !all(grepl("^[0-9]+$", pick("id")))) {
+    .bb_source_error(sprintf("ESPN %s: empty or malformed current Division I team list", sport))
+  }
+  data.frame(
     team_id = pick("id"), abbreviation = pick("abbreviation"),
     display_name = pick("displayName"), short_name = pick("shortDisplayName"),
     team = pick("location"), mascot = pick("name"),
     stringsAsFactors = FALSE
   )
-  conf <- .bb_conference_map(league, season)
-  # Join on character ids both sides -- never through a numeric cast.
-  stopifnot(is.character(out$team_id), is.character(conf$team_id))
-  out$conference_name <- conf$conference_name[match(out$team_id, conf$team_id)]
-  out
 }
 
 #' Null `fox_section` where Fox files a team under a conference it was not in
