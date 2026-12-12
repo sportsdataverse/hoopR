@@ -20,6 +20,10 @@ full list of changes is in NEWS.md. The main additions:
   loaders read the static stats.ncaa.org to ESPN team crosswalk tables
   (`load_mbb_ncaa_espn_*()`), and the MBB schedule and player crosswalks
   carry stats.ncaa.org ids (player crosswalk from 2004).
+* `mbb_team_crosswalk()` lists the teams that were Division I in the
+  requested season instead of today's teams, and
+  `espn_mbb_season_group_teams()` / `espn_nba_season_group_teams()` read
+  every page instead of stopping at 200 teams.
 * nba.com "Inside the Game" stats: `nba_shotqualityleaders()`,
   `nba_leverageleaders()`, `nba_zonedefenseteamleaders()` and
   `nba_handlescore()` (2025-26 onward), and a `team_id` filter for
@@ -102,51 +106,71 @@ full list of changes is in NEWS.md. The main additions:
 
 ## Test environments
 
-The checks below ran on cfcd0986f (2026-12-07), the head of main; the
+The checks below ran on 9e570bb22 (2026-12-11), the head of main; the
 submitted commit differs from it only in this file and NEWS.md.
 
 * Local Windows 10 x64 (build 19045), R 4.6.0 (ucrt),
   `R CMD check --as-cran --timings --run-donttest` with the PDF manual, on
-  the tarball built from `git archive` of cfcd0986f (4,966,874 bytes), with
+  the tarball built from `git archive` of 9e570bb22 (4,972,387 bytes), with
   `_R_CHECK_CRAN_INCOMING_REMOTE_=true` and an empty user `.Renviron` (no
-  API keys; NOT_CRAN and every live-test variable unset), 2026-12-11.
-* R-hub v2, R-devel, `--as-cran --no-manual`, on cfcd0986f, 2026-12-11 (US Eastern)
-  (https://github.com/sportsdataverse/hoopR/actions/runs/48911707211):
-  `Status: OK` on linux and windows, tests 0 failures, 0 warnings, 1,438
-  skips, 16,883 passes on each; installed size 8.7 Mb (linux) and 8.6 Mb
-  (windows), reported as INFO. Its macOS job hung in R setup for over an
-  hour before the check started and was canceled, and a macOS-only re-run
-  (48922604312) was canceled after an hour in the same step. macOS is covered by GitHub Actions
-  R-CMD-check (`--as-cran --no-manual`, macos-latest, R release) on
-  cfcd0986f
-  (https://github.com/sportsdataverse/hoopR/actions/runs/47872808730,
-  attempt 2, 2026-12-11): `Status: OK`, installed size 8.6 Mb (INFO). That
-  job runs with `NOT_CRAN=true`, so the tests that skip on CRAN run there
-  too (26,925 passes, 0 failures).
+  API keys; NOT_CRAN and every live-test variable unset), 2026-12-11
+  (US Eastern), while this machine was running other heavy jobs.
+* R-hub v2, R-devel, `--as-cran --no-manual`, on 9e570bb22, 2026-12-11
+  (US Eastern) (https://github.com/sportsdataverse/hoopR/actions/runs/48931608624):
+  `Status: OK` on linux and windows, no test failures or warnings;
+  installed size 8.7 Mb (linux) and 8.6 Mb (windows), reported as INFO.
+  Its macOS job was left out: on every R-hub run this week (hoopR, wehoop,
+  fastRhockey, cfbfastR, cfb4th) it hung in R setup for over an hour
+  before the check started.
+* GitHub Actions R-CMD-check (`--as-cran --no-manual`, R release) on
+  9e570bb22 (https://github.com/sportsdataverse/hoopR/actions/runs/48929235802):
+  `Status: OK` on macos-latest and ubuntu-latest. Those jobs run with
+  `NOT_CRAN=true`, so the tests that skip on CRAN run there too (26,939
+  passes, 0 failures).
 * win-builder: not used (unreachable from this machine since 2026-11-24).
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note (local R 4.6.0 run)
+0 errors | 0 warnings | 0 notes on R-hub (linux and windows, R-devel). The
+local R 4.6.0 run gave 2 notes, both from this machine's network and load
+on the night of the check:
 
-Tests: 0 failures (248 s in the check: 16,883 passes, 1,438 skips; the
+Tests: 0 failures (333 s in the check: 16,897 passes, 1,437 skips; the
 skipped tests need the network, credentials, or files that are not in the
-tarball). The PDF and HTML manuals build, and the CRAN incoming
-feasibility check (with the remote URL checks) is OK.
+tarball). The PDF and HTML manuals build.
+
+* checking CRAN incoming feasibility ... NOTE: the README's six
+  `https://sportsdataverse.org/status` links failed with a TLS error
+  (`libcurl error code 35`, schannel `SEC_E_INVALID_TOKEN`). Re-tried on
+  2026-12-12 each answers 200 (a 308 redirect to
+  `https://www.sportsdataverse.org/status`). The same links were OK in the
+  previous local check, on 2026-12-11.
 
 * checking examples ... NOTE
 
   ```
   Examples with CPU (user + system) or elapsed time > 5s
-                user system elapsed
-  load_nba_pbp  1.68   0.26    5.95
-  lba_box_score 0.16   0.00    8.28
+                           user system elapsed
+  load_ncaa_mbb_lineups    2.94   4.93   35.20
+  scb_games                3.73   0.06    5.58
+  load_nba_pbp             2.43   0.52   13.94
+  espn_mbb_team            2.71   0.12    9.54
+  espn_mbb_player_overview 2.08   0.28    6.33
+  load_nba_team_crosswalk  0.42   0.07   15.97
+  vtb_infobasket_box_score 0.42   0.00    5.42
   ```
 
-  Both are network waits in `\donttest{}` examples: `lba_box_score()` used
-  0.16 s of CPU and `load_nba_pbp()` 1.94 s (its help page downloads
-  five one-season files: play-by-play, team and player box scores,
-  schedule and shots). No example uses 5 s of CPU.
+  All seven are networked `\donttest{}` examples, and the time is network
+  wait and machine load. Re-timed one at a time afterwards with
+  `system.time(example(fn, package = "hoopR", run.donttest = TRUE))`, none
+  used 5 s of CPU: `load_ncaa_mbb_lineups` 0.84 s (11.15 s elapsed),
+  `scb_games` 3.82 s, `load_nba_pbp` 2.86 s (its help page downloads five
+  one-season files: play-by-play, team and player box scores, schedule and
+  shots), `espn_mbb_team` 2.24 s, `espn_mbb_player_overview` 1.56 s,
+  `load_nba_team_crosswalk` 0.27 s and `vtb_infobasket_box_score` 0.38 s.
+  In the local check of the previous head (cfcd0986f) on 2026-12-11 only
+  `load_nba_pbp` (1.94 s CPU, 5.95 s elapsed) and `lba_box_score` (0.16 s
+  CPU, 8.28 s elapsed) went over 5 s elapsed.
 
 * checking installed package size ... INFO
 
