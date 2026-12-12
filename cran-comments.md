@@ -82,7 +82,8 @@ full list of changes is in NEWS.md. The main additions:
   `nba_shot_zones()` classes more shots as `restricted_area`;
   `nba_playerprofilev2()` defaults `league_id` to `"00"`; and the
   `SeasonHighs`/`CareerHighs` value column is always `STAT_VALUE`. Also
-  visible, though a fix rather than a breaking change: a CollegeBasketballData 401 (key
+  visible, though a fix rather than a breaking change: a
+  CollegeBasketballData 401 (key
   below the endpoint's tier) or 429 (monthly allowance used up) is now
   reported as an HTTP error naming the status, and the function returns an
   empty data frame, instead of a one-row tibble that holds the error
@@ -126,23 +127,24 @@ submitted commit differs from it only in this file and NEWS.md.
   9e570bb22 (https://github.com/sportsdataverse/hoopR/actions/runs/48929235802):
   `Status: OK` on macos-latest and ubuntu-latest. Those jobs run with
   `NOT_CRAN=true`, so the tests that skip on CRAN run there too (26,939
-  passes, 0 failures).
+  passes, 0 failures, 0 warnings).
 * win-builder: not used (unreachable from this machine since 2026-11-24).
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes on R-hub (linux and windows, R-devel). The
-local R 4.6.0 run gave 2 notes, both from this machine's network and load
-on the night of the check:
+0 errors | 0 warnings | 0 notes on R-hub (linux and windows, R-devel;
+R-hub does not run `\donttest{}` examples).
 
-Tests: 0 failures (333 s in the check: 16,897 passes, 1,437 skips; the
-skipped tests need the network, credentials, or files that are not in the
-tarball). The PDF and HTML manuals build.
+Locally, tests: 0 failures, 0 warnings (333 s in the check: 16,897 passes,
+1,437 skips; the skipped tests need the network, credentials, or files that
+are not in the tarball). The PDF and HTML manuals build. The local R 4.6.0
+run gave 2 notes, both from this machine's network and load on the night of
+the check:
 
 * checking CRAN incoming feasibility ... NOTE: the README's six
   `https://sportsdataverse.org/status` links failed with a TLS error
   (`libcurl error code 35`, schannel `SEC_E_INVALID_TOKEN`). Re-tried on
-  2026-12-12 each answers 200 (a 308 redirect to
+  2026-12-12, each answers 200 (a 308 redirect to
   `https://www.sportsdataverse.org/status`). The same links were OK in the
   previous local check, on 2026-12-11.
 
@@ -158,16 +160,21 @@ tarball). The PDF and HTML manuals build.
   espn_mbb_player_overview 2.08   0.28    6.33
   load_nba_team_crosswalk  0.42   0.07   15.97
   vtb_infobasket_box_score 0.42   0.00    5.42
+  load_mbb_pbp             0.37   0.03    5.24
+  load_mbb_player_value    0.23   0.03    5.07
+  load_nba_stats_synergy   0.11   0.00    5.18
   ```
 
-  All seven are networked `\donttest{}` examples, and the time is network
-  wait and machine load. Re-timed one at a time afterwards with
+  All ten are networked `\donttest{}` examples, and the time is network
+  wait and machine load. The last three used under 0.5 s of CPU each in
+  the check itself. Re-timed one at a time afterwards with
   `system.time(example(fn, package = "hoopR", run.donttest = TRUE))`, none
   used 5 s of CPU: `load_ncaa_mbb_lineups` 0.84 s (11.15 s elapsed),
   `scb_games` 3.82 s, `load_nba_pbp` 2.86 s (its help page downloads five
   one-season files: play-by-play, team and player box scores, schedule and
   shots), `espn_mbb_team` 2.24 s, `espn_mbb_player_overview` 1.56 s,
-  `load_nba_team_crosswalk` 0.27 s and `vtb_infobasket_box_score` 0.38 s.
+  `load_nba_team_crosswalk` 0.27 s and `vtb_infobasket_box_score` 0.38 s
+  (2.27 s elapsed).
   In the local check of the previous head (cfcd0986f) on 2026-12-11 only
   `load_nba_pbp` (1.94 s CPU, 5.95 s elapsed) and `lba_box_score` (0.16 s
   CPU, 8.28 s elapsed) went over 5 s elapsed.
@@ -236,7 +243,8 @@ These examples run only in interactive sessions (`@examplesIf interactive()`):
   second-chance functions and the game-story functions make no network
   calls themselves, but their examples first load a season of
   play-by-play (and, for the game-story functions, box scores) with
-  `load_nba_pbp()`, `load_nba_team_box()` and `load_nba_player_box()`. Their tests run on committed fixtures.
+  `load_nba_pbp()`, `load_nba_team_box()` and `load_nba_player_box()`.
+  Their tests run on committed fixtures.
 * Slow parsing (2-5 s of CPU): `torvik_game_schedule()` and
   `torvik_game_stats()` (a whole season each), `espn_mbb_powerindex()`,
   `atrium_player_stats()`, `espn_mbb_game_all()`, `aba_box_players()`,
