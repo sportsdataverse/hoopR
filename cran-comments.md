@@ -7,8 +7,9 @@ full list of changes is in NEWS.md. The main additions:
   league families (FIBA, ACB, LBA, VTB, B.LEAGUE, NBL, KBL, CBA and others)
   plus per-competition shortcuts for FIBA, Genius Sports and Sportradar
   Atrium competitions. Each family waits at least 1 s between requests to a
-  host and raises classed conditions (`hoopR_no_data`, `hoopR_asset_fetch`,
-  `hoopR_bad_request`) instead of returning an empty result.
+  host and raises classed conditions instead of returning an empty result
+  (`hoopR_no_data`, `hoopR_asset_fetch`, `hoopR_bad_request`; EuroLeague
+  raises `hoopR_no_data`, `hoopR_invalid_request` and `hoopR_fetch_error`).
 * NBA officiating reports from official.nba.com (`nba_l2m()`,
   `nba_l2m_games()`, `nba_referee_assignments()`), new `load_*()` loaders
   and new CollegeBasketballData endpoints. After the data releases'
@@ -19,6 +20,10 @@ full list of changes is in NEWS.md. The main additions:
   loaders read the static stats.ncaa.org to ESPN team crosswalk tables
   (`load_mbb_ncaa_espn_*()`), and the MBB schedule and player crosswalks
   carry stats.ncaa.org ids (player crosswalk from 2004).
+* `mbb_team_crosswalk()` lists the teams that were Division I in the
+  requested season instead of today's teams, and
+  `espn_mbb_season_group_teams()` / `espn_nba_season_group_teams()` read
+  every page instead of stopping at 200 teams.
 * nba.com "Inside the Game" stats: `nba_shotqualityleaders()`,
   `nba_leverageleaders()`, `nba_zonedefenseteamleaders()` and
   `nba_handlescore()` (2025-26 onward), and a `team_id` filter for
@@ -44,7 +49,7 @@ full list of changes is in NEWS.md. The main additions:
 * Fixes for ESPN play-by-play, game rosters and prop bets, ESPN wrappers
   that a harmless parse warning emptied, Fox odds, the NBA CDN and G League
   feeds, Torvik, KenPom, `nba_gamerotation()` and `nba_pbp()` on-court players.
-  `build_mbb_db()` and `build_nba_db()` now stop, leaving the existing table
+  `update_mbb_db()` and `update_nba_db()` now stop, leaving the existing table
   as it was, when the games index cannot be read.
   The wrappers that make their own request (ESPN win probability, the NBA
   and G League CDN feeds, `nba_schedule()`, `ncaa_mbb_teams()`, RotoWire,
@@ -73,8 +78,12 @@ full list of changes is in NEWS.md. The main additions:
   parse warnings are now real R warnings: 229 call sites that were silent
   and 174 that printed a `cli` message now raise a classed `hoopR_warning`
   that names the function, so `suppressMessages()` no longer hides them
-  (use `suppressWarnings(<call>, classes = "hoopR_warning")`). Also
-  visible, though a fix rather than a breaking change: a CollegeBasketballData 401 (key
+  (use `suppressWarnings(<call>, classes = "hoopR_warning")`);
+  `nba_shot_zones()` classes more shots as `restricted_area`;
+  `nba_playerprofilev2()` defaults `league_id` to `"00"`; and the
+  `SeasonHighs`/`CareerHighs` value column is always `STAT_VALUE`. Also
+  visible, though a fix rather than a breaking change: a
+  CollegeBasketballData 401 (key
   below the endpoint's tier) or 429 (monthly allowance used up) is now
   reported as an HTTP error naming the status, and the function returns an
   empty data frame, instead of a one-row tibble that holds the error
@@ -83,97 +92,106 @@ full list of changes is in NEWS.md. The main additions:
   code), magrittr and lubridate are no longer imported; glmnet, Matrix and
   stringdist moved to Suggests; withr and xml2 are now imported; ggplot2
   (used by no function, example or test) left Suggests; bit64 joined
-  Suggests (the game-story functions use it, via
+  Suggests (the game-story and second-chance functions use it, via
   `rlang::check_installed()`, to read 64-bit integer columns).
-* The package now ships its `inst/CITATION` file, and three datasets:
+* The package now ships its `inst/CITATION` file, and three new datasets:
   `parameter_descriptions` (10 KB), `mbb_team_names` (6 KB) and
-  `return_columns` (249 KB, xz): the returned columns of 983 functions.
-  The NBA and men's college basketball help pages keep their column
-  tables; the other 649 (647 whose tables moved there, and the two new
-  CollegeBasketballData wrappers) point to `return_columns` instead.
+  `return_columns` (249 KB, xz): the returned columns of 993 functions.
+  The NBA and ESPN/NCAA men's college basketball help pages keep their
+  column tables; the pages of the other 649 functions (647 whose tables
+  moved there, and the two new CollegeBasketballData wrappers) point to
+  `return_columns` instead.
 * `ByteCompile: false`: the package is no longer byte-compiled at install
   (the byte code was 2.5 MB of the installed size); R's JIT compiles each
   function on first use.
 
 ## Test environments
 
-The local checks below ran on d83f8e30 (2026-11-24), the head of the 3.2.0
-preparation branch; its merge to main (#275) differs from it only in this
-file. Eleven commits have landed on main since (#276 to #284, #287 and a CI
-matrix change); they change R code, NAMESPACE (four new exports),
-DESCRIPTION (bit64 in Suggests), `data/`, help pages and tests. The GitHub
-Actions runs below checked 1cf240e0c, the head before #284 and #287. The
-R-hub run checked ca2c83daf, which includes all of them. After it, #289
-changed the game-story code (a NaN or blank `game_id` counts as missing) and
-its tests, and the game-story tests now call `skip_on_cran()`. Then the
-second-chance functions landed (R code, ten new exports, five help pages and
-their tests, which also call `skip_on_cran()`). Local
-`R CMD check --as-cran` (R 4.6.0) and R-hub will be run again on the final
-commit at submission, and the results below replaced with those runs'.
+The checks below ran on 9e570bb22 (2026-12-11), the head of main; the
+submitted commit differs from it only in this file and NEWS.md.
 
-* GitHub Actions, `--as-cran --no-manual`, on 1cf240e0c (2026-11-26):
-  - Weekly run 46070610442 (2026-11-27): R release (4.6.2) on Ubuntu,
-    macOS and Windows, and R-devel on Ubuntu (which fails on a NOTE): all
-    four `Status: OK`.
-  - Push run 45904994747 (2026-11-26): R release on Ubuntu and macOS: both
-    `Status: OK`.
-* Local Windows 10 x64 (build 19045), R 4.6.1 (ucrt),
+* Local Windows 10 x64 (build 19045), R 4.6.0 (ucrt),
   `R CMD check --as-cran --timings --run-donttest` with the PDF manual, on
-  the tarball built from `git archive` of d83f8e30, with
+  the tarball built from `git archive` of 9e570bb22 (4,972,387 bytes), with
   `_R_CHECK_CRAN_INCOMING_REMOTE_=true` and an empty user `.Renviron` (no
-  API keys; NOT_CRAN and every live-test variable unset).
-* The same tarball with R 4.6.0 (ucrt) on the same machine and settings:
-  0 errors, 0 warnings, 1 NOTE, and no `'NULL'` directory. The NOTE is one
-  example over 5 s elapsed: `espn_mbb_coaches` (0.07 s CPU, 8.88 s
-  elapsed), a network wait in a `\donttest{}` example; run again on its
-  own it took 0.54 s. Same test counts.
-* R-hub v2 on ca2c83daf (run 46365251976, 2026-11-30): linux, macos and
-  windows, all R-devel, all `Status: OK`, with testthat
-  `[ FAIL 0 | WARN 0 | SKIP 1423 | PASS 17478 ]` on each.
-* win-builder: not used (unreachable since 2026-11-24).
+  API keys; NOT_CRAN and every live-test variable unset), 2026-12-11
+  (US Eastern), while this machine was running other heavy jobs.
+* R-hub v2, R-devel, `--as-cran --no-manual`, on 9e570bb22, 2026-12-11
+  (US Eastern) (https://github.com/sportsdataverse/hoopR/actions/runs/48931608624):
+  `Status: OK` on linux and windows, no test failures or warnings;
+  installed size 8.7 Mb (linux) and 8.6 Mb (windows), reported as INFO.
+  Its macOS job was left out: on every R-hub run this week (hoopR, wehoop,
+  fastRhockey, cfbfastR, cfb4th) it hung in R setup for over an hour
+  before the check started.
+* GitHub Actions R-CMD-check (`--as-cran --no-manual`, R release) on
+  9e570bb22 (https://github.com/sportsdataverse/hoopR/actions/runs/48929235802):
+  `Status: OK` on macos-latest and ubuntu-latest. Those jobs run with
+  `NOT_CRAN=true`, so the tests that skip on CRAN run there too (26,939
+  passes, 0 failures, 0 warnings).
+* win-builder: not used (unreachable from this machine since 2026-11-24).
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note (the R 4.6.1 run on d83f8e30)
+0 errors | 0 warnings | 0 notes on R-hub (linux and windows, R-devel;
+R-hub does not run `\donttest{}` examples).
 
-The numbers in this section are from the local runs on d83f8e30; the
-submission-time run on the final commit will replace them.
+Locally, tests: 0 failures, 0 warnings (333 s in the check: 16,897 passes,
+1,437 skips; the skipped tests need the network, credentials, or files that
+are not in the tarball). The PDF and HTML manuals build. The local R 4.6.0
+run gave 2 notes, both from this machine's network and load on the night of
+the check:
 
-Tests: 0 failures (230 s in the check: 16,367 passes, 1,330 skips; the
-skipped tests need the network, credentials, or files that are not in the
-tarball). The PDF and HTML manuals build, and the CRAN incoming
-feasibility check (with the remote URL checks) is OK. In the R 4.6.1 run
-no example took 5 s (the slowest, `load_nba_pbp`, took 4.68 s elapsed and
-1.2 s of CPU); the examples are networked, so their elapsed times vary
-from run to run.
+* checking CRAN incoming feasibility ... NOTE: the README's six
+  `https://sportsdataverse.org/status` links failed with a TLS error
+  (`libcurl error code 35`, schannel `SEC_E_INVALID_TOKEN`). Re-tried on
+  2026-12-12, each answers 200 (a 308 redirect to
+  `https://www.sportsdataverse.org/status`). The same links were OK in the
+  previous local check, on 2026-12-11.
 
-* checking for non-standard things in the check directory ... NOTE
+* checking examples ... NOTE
 
   ```
-  Found the following files/directories:
-    ''NULL''
+  Examples with CPU (user + system) or elapsed time > 5s
+                           user system elapsed
+  load_ncaa_mbb_lineups    2.94   4.93   35.20
+  scb_games                3.73   0.06    5.58
+  load_nba_pbp             2.43   0.52   13.94
+  espn_mbb_team            2.71   0.12    9.54
+  espn_mbb_player_overview 2.08   0.28    6.33
+  load_nba_team_crosswalk  0.42   0.07   15.97
+  vtb_infobasket_box_score 0.42   0.00    5.42
+  load_mbb_pbp             0.37   0.03    5.24
+  load_mbb_player_value    0.23   0.03    5.07
+  load_nba_stats_synergy   0.11   0.00    5.18
   ```
 
-  Not from hoopR: R 4.6.1's `--as-cran` example run leaves an empty
-  directory named `'NULL'` on this machine for any package. A one-function
-  package with no file access gets the same NOTE under R 4.6.1
-  `--as-cran`, and none under R 4.6.1 without `--as-cran` or under R 4.6.0
-  `--as-cran`.
+  All ten are networked `\donttest{}` examples, and the time is network
+  wait and machine load. The last three used under 0.5 s of CPU each in
+  the check itself. Re-timed one at a time afterwards with
+  `system.time(example(fn, package = "hoopR", run.donttest = TRUE))`, none
+  used 5 s of CPU: `load_ncaa_mbb_lineups` 0.84 s (11.15 s elapsed),
+  `scb_games` 3.82 s, `load_nba_pbp` 2.86 s (its help page downloads five
+  one-season files: play-by-play, team and player box scores, schedule and
+  shots), `espn_mbb_team` 2.24 s, `espn_mbb_player_overview` 1.56 s,
+  `load_nba_team_crosswalk` 0.27 s and `vtb_infobasket_box_score` 0.38 s
+  (2.27 s elapsed).
+  In the local check of the previous head (cfcd0986f) on 2026-12-11 only
+  `load_nba_pbp` (1.94 s CPU, 5.95 s elapsed) and `lba_box_score` (0.16 s
+  CPU, 8.28 s elapsed) went over 5 s elapsed.
 
 * checking installed package size ... INFO
 
   ```
-  installed size is  6.6Mb
+  installed size is  6.7Mb
   sub-directories of 1Mb or more:
-    R      1.7Mb
-    help   4.0Mb
+    R      1.8Mb
+    help   4.1Mb
   ```
 
-  hoopR now documents 1,344 exported functions (621 in 3.1.0), most of the
+  hoopR now documents 1,364 exported functions (621 in 3.1.0), most of the
   new ones the international league families. A plain `R CMD INSTALL` of
-  the tarballs built from the v3.1.0 tag and from d83f8e30 is 4.4 MB for
-  3.1.0 (help 2.4 MB) and 6.5 MB for 3.2.0 (help 3.9 MB). To keep the
-  growth down:
+  the tarball built from the v3.1.0 tag is 4.4 MB (help 2.4 MB). To keep
+  the growth down:
   - The 22 largest families link to one family index page instead of
     listing every other member in each page's "See also" (n^2 links per
     family).
@@ -181,26 +199,23 @@ from run to run.
     college basketball families moved from their help pages to the
     `return_columns` dataset.
   - `ByteCompile: false` in DESCRIPTION: the byte code more than doubled
-    the `R/` directory (1.7 MB without it, 4.2 MB with it). The functions
+    the `R/` directory (1.8 MB without it, 4.2 MB with it). The functions
     are mostly HTTP wrappers and parsers whose time goes to the network;
     R's JIT compiler still compiles each function the first time it is
     called.
 
   An install that keeps source references (`R_KEEP_PKG_SOURCE=yes`, as on
-  GitHub Actions) is larger, because `R/` then holds them as well. On
-  1cf240e0c GitHub Actions reports 8.3 to 8.4 MB on Ubuntu and Windows
-  (R 3.6 MB, help 3.9 MB) and 9.6 to 9.9 MB on macOS (R 4.3 MB, help 4.5 to
-  4.7 MB).
+  GitHub Actions) is larger, because `R/` then holds them as well.
 
-  The tarball built from d83f8e30 is 3.81 MB (3,812,859 bytes; 3.1.0 was
-  0.88 MB), most of the growth being test fixtures. Five test-fixture
-  folders whose tests skip when the folder is absent are left out of it.
+  The tarball is 4.97 MB (3.1.0 was 1.03 MB on CRAN), most of the growth being
+  test fixtures. Seven test-fixture folders whose tests skip when the
+  folder is absent are left out of it.
 
 ## Examples
 
 These examples run only in interactive sessions (`@examplesIf interactive()`):
 
-* Hosts that refuse or stall requests from data-centre machines:
+* Hosts that refuse or stall requests from data-center machines:
   Basketball-Reference (the nine `bref_*()` pages), and the stats.nba.com
   helpers `nba_player_dict()`, `nba_team_dict()`, `nba_tidy_boxscore()`,
   `nba_tidy_franchise_history()`, `nba_tidy_player_profile()`,
@@ -224,6 +239,15 @@ These examples run only in interactive sessions (`@examplesIf interactive()`):
   `load_nba_stats_draft()` still run (1.2 s elapsed together), the other
   16 are interactive-only. On `?load_ncaa_mbb_lineups`, the six large NCAA
   loaders listed above are interactive-only and the other seven run.
+* Season inputs: the canonical play-by-play and possessions functions, the
+  second-chance functions and the game-story functions make no network
+  calls themselves, but their examples first load a season of
+  play-by-play (and, for the game-story functions, box scores) with
+  `load_nba_pbp()`, `load_nba_team_box()`, `load_nba_player_box()`,
+  `load_nba_stats_pbp()`, `load_nba_stats_possessions()`,
+  `load_mbb_pbp()`, `load_mbb_team_box()`, `load_mbb_player_box()`,
+  `load_ncaa_mbb_pbp()` and `load_ncaa_mbb_possessions()`. Their tests run
+  on committed fixtures.
 * Slow parsing (2-5 s of CPU): `torvik_game_schedule()` and
   `torvik_game_stats()` (a whole season each), `espn_mbb_powerindex()`,
   `atrium_player_stats()`, `espn_mbb_game_all()`, `aba_box_players()`,
@@ -276,4 +300,4 @@ site answers automated requests (such as the incoming URL check) with HTTP
 
 There are no reverse dependencies on CRAN
 (`tools::package_dependencies("hoopR", reverse = TRUE, which = "most")`,
-and `which = "all"`, against the CRAN cloud mirror, 2026-11-29).
+and `which = "all"`, against the CRAN cloud mirror, 2026-12-11).

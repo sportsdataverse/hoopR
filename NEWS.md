@@ -69,6 +69,12 @@ the sections below.
   printed a `cli` message now raise a classed `hoopR_warning` naming the function.
   `suppressMessages()` no longer hides them; use
   `suppressWarnings(<call>, classes = "hoopR_warning")`.
+* `nba_shot_zones()` classes more shots as `restricted_area` (sportsdataverse-py's
+  shared rim; see "Behavior changes"); none leave it.
+* `nba_playerprofilev2()` defaults `league_id` to `"00"`, not an empty string.
+* The `SeasonHighs` and `CareerHighs` sets of `nba_playerprofilev2()` and
+  `nba_playercareerstats()` always name the value column `STAT_VALUE`, also where the
+  API sends `STATS_VALUE`.
 
 ### **International basketball**
 
