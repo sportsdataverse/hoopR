@@ -522,6 +522,18 @@ shared internal engine in `R/crosswalk_basketball.R`.
 - `.bb_to_eastern(x)` — reduces a UTC datetime to the local ET game date (used
   to align ESPN and Stats CDN dates for the schedule join key).
 
+- `.bb_espn_team_directory(sport, league, season)` — that season's Division I
+  team list: the SDV conference reference, ESPN's `groups/50` teams with at
+  least ten games on `load_mbb_schedule()`, and any team with ten distinct
+  games under a Division I conference on its own schedule side. Names come
+  from `.bb_espn_current_teams()` (today's ESPN list) so the alias tables keep
+  matching; departed programs keep the season's names. ESPN's group keeps
+  Hartford (2024-2027) and St. Francis Brooklyn (2024) after they left, which
+  is why the group alone does not admit a team. Port of wehoop #143.
+- `.espn_basketball_season_group_teams()` pages (`pageCount`); its `count`
+  check runs only for multi-page responses, because the offline fixtures trim
+  `items` to five while keeping `count`.
+
 **MBB alias tables** (in `R/mbb_crosswalk.R`):
 
 - `.mbb_bart_alias` — maps common Torvik terse team names to ESPN location names

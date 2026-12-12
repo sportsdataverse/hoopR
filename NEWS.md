@@ -627,6 +627,21 @@ the sections below.
     newest season's KenPom conferences.
   * Any failed source (ESPN, Fox, Torvik, or the conference reference) now
     raises instead of being reported and returned as an empty tibble.
+  * The team list is that season's Division I, not today's 365 teams for
+    every season: the `mbb_groups` reference, ESPN's Division I group for the
+    season (a team it lists needs ten games on `load_mbb_schedule()`, which
+    leaves out Hartford 2024-2027 and St. Francis Brooklyn 2024), and any team
+    with ten distinct games under a Division I conference on its own side of
+    the schedule. Seasons now run from 326 teams (2004) to 365 (2026, 2027),
+    and match Torvik's team count in 2010, 2012-2019 and 2022-2027; the other
+    seasons differ by reclassifying programs and the 2020-21 opt-outs. Name
+    columns are ESPN's current names, which the alias tables follow; a
+    program ESPN no longer lists keeps that season's names. A season whose
+    schedule is not published yet (before October) raises an error. Port of
+    wehoop #143.
+* `espn_mbb_season_group_teams()` and `espn_nba_season_group_teams()` read
+  every page of a group's teams. The Division I group (about 365 teams)
+  used to stop at the first 200.
 
 * `torvik_ratings()` returned an empty tibble for every season from 2008 to
   2021: those files quote one header, `fread()` warns while fixing it, and
