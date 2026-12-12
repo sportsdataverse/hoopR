@@ -136,6 +136,11 @@
 <li>
 <code><a href="../reference/nba_schedule.html">nba_schedule()</a></code> reads each league’s own CDN: <code>league_id</code> <code>"00"</code> (NBA, the default), <code>"10"</code> (WNBA) and <code>"20"</code> (G League). Any other <code>league_id</code> is an argument error.</li>
 <li>Parse warnings are real R warnings: 229 call sites that were silent and 174 that printed a <code>cli</code> message now raise a classed <code>hoopR_warning</code> naming the function. <code><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressMessages()</a></code> no longer hides them; use <code>suppressWarnings(&lt;call&gt;, classes = "hoopR_warning")</code>.</li>
+<li>
+<code><a href="../reference/nba_shot_zones.html">nba_shot_zones()</a></code> classes more shots as <code>restricted_area</code> (sportsdataverse-py’s shared rim; see “Behavior changes”); none leave it.</li>
+<li>
+<code><a href="../reference/nba_infographicfanduelplayer.html">nba_playerprofilev2()</a></code> defaults <code>league_id</code> to <code>"00"</code>, not an empty string.</li>
+<li>The <code>SeasonHighs</code> and <code>CareerHighs</code> sets of <code><a href="../reference/nba_infographicfanduelplayer.html">nba_playerprofilev2()</a></code> and <code><a href="../reference/nba_infographicfanduelplayer.html">nba_playercareerstats()</a></code> always name the value column <code>STAT_VALUE</code>, also where the API sends <code>STATS_VALUE</code>.</li>
 </ul></div>
 <div class="section level4">
 <h4 id="international-basketball-3-2-0"><strong>International basketball</strong><a class="anchor" aria-label="anchor" href="#international-basketball-3-2-0"></a></h4>

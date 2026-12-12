@@ -271,7 +271,7 @@ for the per-game counts.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 46 more rows</span></span>
 <span class="r-in"><span><span class="va">pbp</span> <span class="op">&lt;-</span> <span class="fu"><a href="load_mbb_pbp.html">load_mbb_pbp</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">mbb_second_chance_plays</span><span class="op">(</span><span class="va">pbp</span><span class="op">[</span><span class="va">pbp</span><span class="op">$</span><span class="va">game_id</span> <span class="op">==</span> <span class="fl">401721104</span>, <span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 447 × 71</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 447 × 166</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    game_play_number id           play_id sequence_number type_id type_text text </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>                1 40172110411… 401721…       112<span style="text-decoration: underline;">255</span>277     615 Jumpball  Star…</span>
@@ -285,12 +285,12 @@ for the per-game counts.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>                9 40172110411… 401721…       112<span style="text-decoration: underline;">256</span>504     572 LayUpShot Devi…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>               10 40172110411… 401721…       112<span style="text-decoration: underline;">256</span>562     558 JumpShot  Jale…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 437 more rows</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 64 more variables: away_score &lt;int&gt;, home_score &lt;int&gt;, period_number &lt;int&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   period_display_value &lt;chr&gt;, clock_display_value &lt;chr&gt;, scoring_play &lt;lgl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   score_value &lt;int&gt;, team_id &lt;int&gt;, athlete_id_1 &lt;int&gt;, wallclock &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   shooting_play &lt;lgl&gt;, points_attempted &lt;int&gt;, short_description &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   athlete_id_2 &lt;int&gt;, game_id &lt;int&gt;, season &lt;int&gt;, season_type &lt;int&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   home_team_id &lt;int&gt;, home_team_name &lt;chr&gt;, home_team_mascot &lt;chr&gt;, …</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 159 more variables: away_score &lt;int&gt;, home_score &lt;int&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   period_number &lt;int&gt;, period_display_value &lt;chr&gt;, clock_display_value &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   scoring_play &lt;lgl&gt;, score_value &lt;int&gt;, team_id &lt;int&gt;, athlete_id_1 &lt;int&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   wallclock &lt;chr&gt;, shooting_play &lt;lgl&gt;, points_attempted &lt;int&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   short_description &lt;chr&gt;, athlete_id_2 &lt;int&gt;, game_id &lt;int&gt;, season &lt;int&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   season_type &lt;int&gt;, home_team_id &lt;int&gt;, home_team_name &lt;chr&gt;, …</span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

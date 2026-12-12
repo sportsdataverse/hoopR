@@ -50,6 +50,17 @@ in full in the sections below.
   `hoopR_warning` naming the function.
   [`suppressMessages()`](https://rdrr.io/r/base/message.html) no longer
   hides them; use `suppressWarnings(<call>, classes = "hoopR_warning")`.
+- [`nba_shot_zones()`](https://hoopR.sportsdataverse.org/reference/nba_shot_zones.md)
+  classes more shots as `restricted_area` (sportsdataverse-py’s shared
+  rim; see “Behavior changes”); none leave it.
+- [`nba_playerprofilev2()`](https://hoopR.sportsdataverse.org/reference/nba_infographicfanduelplayer.md)
+  defaults `league_id` to `"00"`, not an empty string.
+- The `SeasonHighs` and `CareerHighs` sets of
+  [`nba_playerprofilev2()`](https://hoopR.sportsdataverse.org/reference/nba_infographicfanduelplayer.md)
+  and
+  [`nba_playercareerstats()`](https://hoopR.sportsdataverse.org/reference/nba_infographicfanduelplayer.md)
+  always name the value column `STAT_VALUE`, also where the API sends
+  `STATS_VALUE`.
 
 #### **International basketball**
 

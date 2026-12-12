@@ -68,7 +68,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_tournament(tournament_id = 3)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Tournament Detail ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-12 04:15:55 UTC
+#> ℹ Data updated: 2026-12-12 06:38:19 UTC
 #> # A tibble: 1 × 4
 #>   tournament_id display_name                   seasons_ref                league
 #>   <chr>         <chr>                          <chr>                      <chr> 
@@ -77,7 +77,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_tournament(tournament_id = 1)
 #> ── ESPN NBA Tournament Detail ─────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-12 04:15:55 UTC
+#> ℹ Data updated: 2026-12-12 06:38:19 UTC
 #> # A tibble: 1 × 4
 #>   tournament_id display_name seasons_ref                                  league
 #>   <chr>         <chr>        <chr>                                        <chr> 

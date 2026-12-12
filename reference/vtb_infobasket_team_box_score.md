@@ -45,7 +45,7 @@ lists every function in this family.
 # \donttest{
   try(vtb_infobasket_team_box_score(game_id = 921391))
 #> ── VTB Infobasket Team Box Score from org.infobasket.su ───────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-12 04:23:34 UTC
+#> ℹ Data updated: 2026-12-12 06:47:07 UTC
 #> # A tibble: 2 × 45
 #>   game_id is_home team_number team_id score points shot1 goal1 shot2 goal2 shot3
 #>     <int> <lgl>         <int>   <int> <int>  <int> <int> <int> <int> <int> <int>

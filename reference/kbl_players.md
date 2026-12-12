@@ -37,7 +37,7 @@ lists every function in this family.
 # \donttest{
   try(kbl_players())
 #> ── KBL Players from api.kbl.or.kr ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-12 04:16:59 UTC
+#> ℹ Data updated: 2026-12-12 06:39:27 UTC
 #> # A tibble: 1,567 × 10
 #>    pcode  player_name player_name_en   team_code team_name team_name_en back_num
 #>    <chr>  <chr>       <chr>            <chr>     <chr>     <chr>        <chr>   

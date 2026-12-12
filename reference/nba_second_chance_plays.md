@@ -119,7 +119,7 @@ sc[sc$is_second_chance_play %in% TRUE, c("text", "chance_number", "sc_play_pts")
 #> # ℹ 46 more rows
 pbp <- load_mbb_pbp(2025)
 mbb_second_chance_plays(pbp[pbp$game_id == 401721104, ])
-#> # A tibble: 447 × 71
+#> # A tibble: 447 × 166
 #>    game_play_number id           play_id sequence_number type_id type_text text 
 #>               <int> <chr>        <chr>             <int>   <int> <chr>     <chr>
 #>  1                1 40172110411… 401721…       112255277     615 Jumpball  Star…
@@ -133,10 +133,10 @@ mbb_second_chance_plays(pbp[pbp$game_id == 401721104, ])
 #>  9                9 40172110411… 401721…       112256504     572 LayUpShot Devi…
 #> 10               10 40172110411… 401721…       112256562     558 JumpShot  Jale…
 #> # ℹ 437 more rows
-#> # ℹ 64 more variables: away_score <int>, home_score <int>, period_number <int>,
-#> #   period_display_value <chr>, clock_display_value <chr>, scoring_play <lgl>,
-#> #   score_value <int>, team_id <int>, athlete_id_1 <int>, wallclock <chr>,
-#> #   shooting_play <lgl>, points_attempted <int>, short_description <chr>,
-#> #   athlete_id_2 <int>, game_id <int>, season <int>, season_type <int>,
-#> #   home_team_id <int>, home_team_name <chr>, home_team_mascot <chr>, …
+#> # ℹ 159 more variables: away_score <int>, home_score <int>,
+#> #   period_number <int>, period_display_value <chr>, clock_display_value <chr>,
+#> #   scoring_play <lgl>, score_value <int>, team_id <int>, athlete_id_1 <int>,
+#> #   wallclock <chr>, shooting_play <lgl>, points_attempted <int>,
+#> #   short_description <chr>, athlete_id_2 <int>, game_id <int>, season <int>,
+#> #   season_type <int>, home_team_id <int>, home_team_name <chr>, …
 ```

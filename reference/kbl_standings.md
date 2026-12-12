@@ -58,7 +58,7 @@ lists every function in this family.
 # \donttest{
   try(kbl_standings(season = 2025))
 #> ── KBL Standings from api.kbl.or.kr ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-12 04:17:02 UTC
+#> ℹ Data updated: 2026-12-12 06:39:31 UTC
 #> # A tibble: 10 × 64
 #>    season season_code game_code  rank team_code team_name         team_name_full
 #>     <int>       <int> <chr>     <int> <chr>     <chr>             <chr>         
