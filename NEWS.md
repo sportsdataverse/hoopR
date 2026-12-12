@@ -682,6 +682,14 @@ the sections below.
   ESPN renamed the team; the Fox alias with the same stale target is gone too. Against the 2026 ESPN directory, 361 of 362 teams now
   join Torvik and KenPom (359 before); only West Florida, new to Division I in
   2026-27, does not. Older KenPom seasons gain 2 to 8 teams each.
+* With past seasons' teams in the crosswalk, both alias tables add
+  `St. Francis NY`, `Centenary` and `Winston Salem St.`, and KenPom adds eight
+  2002-2016 names (`Arkansas Little Rock`, `IPFW`, `Southwest Missouri St.`,
+  `Southwest Texas St.`, `Texas Pan American`, `Troy St.`,
+  `Middle Tennessee St.`, `Utah Valley St.`). Every team KenPom lists for a
+  2002-2027 season now joins, except St. Francis (PA) in 2024; Torvik misses
+  it for 2008-2024. Both call it `Saint Francis`, ESPN's name for it only from
+  2025, so one alias cannot serve every season.
 
 ### **NBA officiating (`nba_l2m`, `nba_l2m_games`, `nba_referee_assignments`)**
 

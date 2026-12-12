@@ -51,7 +51,11 @@
   "Fort Wayne"             = "Purdue Fort Wayne",
   "Texas A&M-Commerce"     = "East Texas A&M",
   "Dixie St."              = "Utah Tech",
-  "New Orleans"            = "LSU New Orleans"
+  "New Orleans"            = "LSU New Orleans",
+  # Older-season spellings, now that the crosswalk lists past seasons' teams.
+  "St. Francis NY"         = "St. Francis Brooklyn",
+  "Centenary"              = "Centenary Louisiana",
+  "Winston Salem St."      = "Winston Salem"
 )
 
 # ---------------------------------------------------------------------------
@@ -100,11 +104,23 @@
   "Texas A&M-Commerce"     = "East Texas A&M",
   "Dixie St."              = "Utah Tech",
   "New Orleans"            = "LSU New Orleans",
+  "St. Francis NY"         = "St. Francis Brooklyn",
+  "Centenary"              = "Centenary Louisiana",
+  "Winston Salem St."      = "Winston Salem",
   # KenPom-specific
   "CSUN"                   = "Cal State Northridge",
   "SIUE"                   = "SIU Edwardsville",
   "Southeast Missouri"     = "Southeast Missouri State",
-  "Texas A&M Commerce"     = "East Texas A&M"
+  "Texas A&M Commerce"     = "East Texas A&M",
+  # Older KenPom seasons (2002-2016)
+  "Arkansas Little Rock"   = "Little Rock",
+  "IPFW"                   = "Purdue Fort Wayne",
+  "Southwest Missouri St." = "Missouri State",
+  "Southwest Texas St."    = "Texas State",
+  "Texas Pan American"     = "UT Rio Grande Valley",
+  "Troy St."               = "Troy",
+  "Middle Tennessee St."   = "Middle Tennessee",
+  "Utah Valley St."        = "Utah Valley"
 )
 
 # ---------------------------------------------------------------------------
