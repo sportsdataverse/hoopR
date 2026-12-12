@@ -111,9 +111,8 @@ hand_ids <- c(
   "Hartford"         = 42L,    # data-raw/espn_mbb_teams.csv (2023), "Hartford Hawks"
   "St. Francis NY"   = 2597L,  # data-raw/espn_mbb_teams.csv (2023), "St. Francis Brooklyn Terriers"
   "Saint Francis"    = 2598L,  # group seasons 2026, "Saint Francis Red Wolves"; Division II from 2026-27
-  # Division I (in the 2026 and 2027 group seasons and in espn_mbb_teams()),
-  # but missing from the groups=50 directory, so the crosswalk has no row for
-  # them yet. Kept so they join once ESPN lists them.
+  # Division I in the 2026 and 2027 group seasons; the season directory now
+  # lists them, so these are only checked against the ids it resolves.
   "Lindenwood"       = 2815L,  # "Lindenwood Lions"
   "Queens"           = 2511L,  # "Queens University Royals"
   "Southern Indiana" = 88L     # "Southern Indiana Screaming Eagles"
@@ -123,9 +122,12 @@ gs <- as.data.frame(arrow::read_parquet(
 ))
 stopifnot(as.character(hand_ids[c("Saint Francis", "Lindenwood", "Queens", "Southern Indiana")]) %in% gs$team_id)
 unmapped <- setdiff(keys, names(ids))
-cli::cli_alert_info("Not matched to ESPN's current directory: {.val {unmapped}}")
-stopifnot(setequal(unmapped, names(hand_ids)))
-ids <- c(ids, hand_ids)
+cli::cli_alert_info("Not matched to the 2026-27 ESPN directory: {.val {unmapped}}")
+# A hand id the directory resolves must agree with it; only the rest are added.
+resolved <- intersect(names(hand_ids), names(ids))
+stopifnot(setequal(unmapped, setdiff(names(hand_ids), resolved)),
+          ids[resolved] == hand_ids[resolved])
+ids <- c(ids, hand_ids[unmapped])
 
 # Cross-check: the dict's Torvik names land on the same ESPN teams.
 xb <- .bb_assemble_team_crosswalk_mbb(
