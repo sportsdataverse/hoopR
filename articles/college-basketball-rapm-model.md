@@ -301,7 +301,7 @@ c(possessions = nrow(nba_poss), games = n_distinct(nba_poss$game_id))
 
 fit_time <- system.time(my_rapm <- nba_rapm(nba_poss))
 round(fit_time[["elapsed"]], 1)
-#> [1] 10.9
+#> [1] 6.5
 
 my_rapm |>
   summarise(players = n(),
@@ -352,7 +352,7 @@ compare |>
 #> # A tibble: 2 × 3
 #>   floor              players r_with_published
 #>   <chr>                <int>            <dbl>
-#> 1 1,000+ possessions     384            0.997
+#> 1 1,000+ possessions     384            0.998
 #> 2 under 1,000            198            0.998
 ```
 

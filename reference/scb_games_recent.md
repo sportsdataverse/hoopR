@@ -52,20 +52,20 @@ lists every function in this family.
 # \donttest{
   try(scb_games_recent())
 #> ── BBL/DBBL Recent Games from the SCB API ─────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 17:12:33 UTC
+#> ℹ Data updated: 2026-12-12 04:22:12 UTC
 #> # A tibble: 27 × 91
 #>    league season season_id game_id competition stage status bucket game_progress
 #>    <chr>   <int>     <int> <chr>   <chr>       <chr> <chr>  <chr>  <chr>        
-#>  1 bbl      2027      2026 2006844 BBL         MAIN… OFFIC… past   E            
-#>  2 bbl      2027      2026 2006919 BBL         MAIN… OFFIC… past   E            
-#>  3 bbl      2027      2026 2006830 BBL         MAIN… OFFIC… past   E            
-#>  4 bbl      2027      2026 2006831 BBL         MAIN… OFFIC… past   E            
-#>  5 bbl      2027      2026 2006829 BBL         MAIN… OFFIC… past   E            
-#>  6 bbl      2027      2026 2006832 BBL         MAIN… OFFIC… past   E            
-#>  7 bbl      2027      2026 2006835 BBL         MAIN… OFFIC… past   E            
-#>  8 bbl      2027      2026 2006836 BBL         MAIN… OFFIC… past   E            
-#>  9 bbl      2027      2026 2006833 BBL         MAIN… OFFIC… past   E            
-#> 10 bbl      2027      2026 2006834 BBL         MAIN… OFFIC… prese… E            
+#>  1 bbl      2027      2026 2006830 BBL         MAIN… OFFIC… past   E            
+#>  2 bbl      2027      2026 2006831 BBL         MAIN… OFFIC… past   E            
+#>  3 bbl      2027      2026 2006829 BBL         MAIN… OFFIC… past   E            
+#>  4 bbl      2027      2026 2006832 BBL         MAIN… OFFIC… past   E            
+#>  5 bbl      2027      2026 2006835 BBL         MAIN… OFFIC… past   E            
+#>  6 bbl      2027      2026 2006836 BBL         MAIN… OFFIC… past   E            
+#>  7 bbl      2027      2026 2006833 BBL         MAIN… OFFIC… past   E            
+#>  8 bbl      2027      2026 2006834 BBL         MAIN… OFFIC… past   E            
+#>  9 bbl      2027      2026 2006837 BBL         MAIN… OFFIC… past   E            
+#> 10 bbl      2027      2026 2008408 BBL_CUP     ROUN… PRE    prese… NA           
 #> # ℹ 17 more rows
 #> # ℹ 82 more variables: scheduled_time <chr>, match_day <int>, is_tbd <lgl>,
 #> #   is_hidden <lgl>, home_team_id <chr>, home_season_team_id <chr>,

@@ -620,7 +620,7 @@ Other hoopR Loader Functions:
 # One season is a ~80 MB download.
 load_mbb_pbp(seasons = most_recent_mbb_season())
 #> ── ESPN MBB pbp from hoopR data repository ────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 962,204 × 145
+#> # A tibble: 1,032,213 × 165
 #>    game_play_number id           play_id sequence_number type_id type_text text 
 #>               <int> <chr>        <chr>             <int>   <int> <chr>     <chr>
 #>  1                1 40190227512… 401902…       120473789     615 Jumpball  "Sta…
@@ -633,8 +633,8 @@ load_mbb_pbp(seasons = most_recent_mbb_season())
 #>  8                8 40190227512… 401902…       120474195     587 Defensiv… "Jas…
 #>  9                9 40190227512… 401902…       120474436     598 Lost Bal… "Coo…
 #> 10               10 40190227512… 401902…       120474439     607 Steal     "Jal…
-#> # ℹ 962,194 more rows
-#> # ℹ 138 more variables: away_score <int>, home_score <int>,
+#> # ℹ 1,032,203 more rows
+#> # ℹ 158 more variables: away_score <int>, home_score <int>,
 #> #   period_number <int>, period_display_value <chr>, clock_display_value <chr>,
 #> #   scoring_play <lgl>, score_value <int>, wallclock <chr>,
 #> #   shooting_play <lgl>, coordinate_x_raw <dbl>, coordinate_y_raw <dbl>,
@@ -644,21 +644,21 @@ load_mbb_pbp(seasons = most_recent_mbb_season())
 # \donttest{
 load_mbb_team_box(seasons = most_recent_mbb_season())
 #> ── ESPN MBB team_box from hoopR data repository ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 11:43:22 UTC
-#> # A tibble: 3,984 × 88
+#> ℹ Data updated: 2026-12-12 00:23:51 UTC
+#> # A tibble: 4,282 × 88
 #>      game_id season season_type game_date  game_date_time      team_id team_uid 
 #>        <int>  <int>       <int> <date>     <dttm>                <int> <chr>    
-#>  1 401906776   2027           2 2026-12-06 2026-12-06 12:00:00     261 s:40~l:4…
-#>  2 401906776   2027           2 2026-12-06 2026-12-06 12:00:00      57 s:40~l:4…
-#>  3 401909791   2027           2 2026-12-06 2026-12-06 17:00:00    2305 s:40~l:4…
-#>  4 401909791   2027           2 2026-12-06 2026-12-06 17:00:00     142 s:40~l:4…
-#>  5 401906855   2027           2 2026-12-06 2026-12-06 19:00:00     152 s:40~l:4…
-#>  6 401906855   2027           2 2026-12-06 2026-12-06 19:00:00    2633 s:40~l:4…
-#>  7 401918059   2027           2 2026-12-06 2026-12-06 20:00:00     238 s:40~l:4…
-#>  8 401918059   2027           2 2026-12-06 2026-12-06 20:00:00      25 s:40~l:4…
-#>  9 401921881   2027           2 2026-12-06 2026-12-06 12:00:00     120 s:40~l:4…
-#> 10 401921881   2027           2 2026-12-06 2026-12-06 12:00:00     194 s:40~l:4…
-#> # ℹ 3,974 more rows
+#>  1 401917565   2027           2 2026-12-10 2026-12-10 16:00:00    2320 s:40~l:4…
+#>  2 401917565   2027           2 2026-12-10 2026-12-10 16:00:00    2501 s:40~l:4…
+#>  3 401926205   2027           2 2026-12-10 2026-12-10 18:00:00     495 s:40~l:4…
+#>  4 401926205   2027           2 2026-12-10 2026-12-10 18:00:00    2678 s:40~l:4…
+#>  5 401924269   2027           2 2026-12-10 2026-12-10 19:00:00     299 s:40~l:4…
+#>  6 401924269   2027           2 2026-12-10 2026-12-10 19:00:00    2287 s:40~l:4…
+#>  7 401921110   2027           2 2026-12-10 2026-12-10 19:00:00    2589 s:40~l:4…
+#>  8 401921110   2027           2 2026-12-10 2026-12-10 19:00:00      91 s:40~l:4…
+#>  9 401920926   2027           2 2026-12-10 2026-12-10 19:00:00     116 s:40~l:4…
+#> 10 401920926   2027           2 2026-12-10 2026-12-10 19:00:00    2154 s:40~l:4…
+#> # ℹ 4,272 more rows
 #> # ℹ 81 more variables: team_slug <chr>, team_location <chr>, team_name <chr>,
 #> #   team_abbreviation <chr>, team_display_name <chr>,
 #> #   team_short_display_name <chr>, team_color <chr>,
@@ -670,21 +670,21 @@ load_mbb_team_box(seasons = most_recent_mbb_season())
 # One season is a ~7 MB download.
 load_mbb_player_box(seasons = most_recent_mbb_season())
 #> ── ESPN MBB player_box from hoopR data repository ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 11:44:26 UTC
-#> # A tibble: 62,522 × 66
+#> ℹ Data updated: 2026-12-12 00:24:38 UTC
+#> # A tibble: 67,228 × 66
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
-#>  1 401906776   2027           2 2026-12-06 2026-12-06 12:00:00    5457875
-#>  2 401906776   2027           2 2026-12-06 2026-12-06 12:00:00    4895789
-#>  3 401906776   2027           2 2026-12-06 2026-12-06 12:00:00    5457874
-#>  4 401906776   2027           2 2026-12-06 2026-12-06 12:00:00    5457872
-#>  5 401906776   2027           2 2026-12-06 2026-12-06 12:00:00    5313191
-#>  6 401906776   2027           2 2026-12-06 2026-12-06 12:00:00    5457871
-#>  7 401906776   2027           2 2026-12-06 2026-12-06 12:00:00    5242933
-#>  8 401906776   2027           2 2026-12-06 2026-12-06 12:00:00    5457873
-#>  9 401906776   2027           2 2026-12-06 2026-12-06 12:00:00    5457870
-#> 10 401906776   2027           2 2026-12-06 2026-12-06 12:00:00    5239827
-#> # ℹ 62,512 more rows
+#>  1 401917565   2027           2 2026-12-10 2026-12-10 16:00:00    5460774
+#>  2 401917565   2027           2 2026-12-10 2026-12-10 16:00:00    5460771
+#>  3 401917565   2027           2 2026-12-10 2026-12-10 16:00:00    5460776
+#>  4 401917565   2027           2 2026-12-10 2026-12-10 16:00:00    5126036
+#>  5 401917565   2027           2 2026-12-10 2026-12-10 16:00:00    5105618
+#>  6 401917565   2027           2 2026-12-10 2026-12-10 16:00:00    5246878
+#>  7 401917565   2027           2 2026-12-10 2026-12-10 16:00:00    5460778
+#>  8 401917565   2027           2 2026-12-10 2026-12-10 16:00:00    5460777
+#>  9 401917565   2027           2 2026-12-10 2026-12-10 16:00:00    5313127
+#> 10 401917565   2027           2 2026-12-10 2026-12-10 16:00:00    5243012
+#> # ℹ 67,218 more rows
 #> # ℹ 60 more variables: athlete_display_name <chr>, team_id <int>,
 #> #   team_name <chr>, team_location <chr>, team_short_display_name <chr>,
 #> #   minutes <dbl>, field_goals_made <int>, field_goals_attempted <int>,
@@ -695,21 +695,21 @@ load_mbb_player_box(seasons = most_recent_mbb_season())
 # \donttest{
 load_mbb_schedule(seasons = most_recent_mbb_season())
 #> ── ESPN MBB schedules from hoopR data repository ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 12:01:36 UTC
-#> # A tibble: 6,078 × 88
+#> ℹ Data updated: 2026-12-11 12:12:12 UTC
+#> # A tibble: 6,153 × 88
 #>         id uid   date  attendance time_valid neutral_site play_by_play_available
 #>      <int> <chr> <chr>      <dbl> <lgl>      <lgl>        <lgl>                 
-#>  1  4.02e8 s:40… 2027…          0 TRUE       FALSE        FALSE                 
-#>  2  4.02e8 s:40… 2027…          0 TRUE       FALSE        FALSE                 
-#>  3  4.02e8 s:40… 2027…          0 TRUE       FALSE        FALSE                 
-#>  4  4.02e8 s:40… 2027…          0 TRUE       FALSE        FALSE                 
-#>  5  4.02e8 s:40… 2027…          0 TRUE       FALSE        FALSE                 
-#>  6  4.02e8 s:40… 2027…          0 TRUE       FALSE        FALSE                 
-#>  7  4.02e8 s:40… 2027…          0 TRUE       FALSE        FALSE                 
-#>  8  4.02e8 s:40… 2027…          0 TRUE       FALSE        FALSE                 
-#>  9  4.02e8 s:40… 2027…          0 TRUE       FALSE        FALSE                 
-#> 10  4.02e8 s:40… 2027…          0 TRUE       FALSE        FALSE                 
-#> # ℹ 6,068 more rows
+#>  1  4.02e8 s:40… 2027…          0 FALSE      TRUE         FALSE                 
+#>  2  4.02e8 s:40… 2027…          0 FALSE      TRUE         FALSE                 
+#>  3  4.02e8 s:40… 2027…          0 FALSE      TRUE         FALSE                 
+#>  4  4.02e8 s:40… 2027…          0 FALSE      TRUE         FALSE                 
+#>  5  4.02e8 s:40… 2027…          0 FALSE      TRUE         FALSE                 
+#>  6  4.02e8 s:40… 2027…          0 FALSE      TRUE         FALSE                 
+#>  7  4.02e8 s:40… 2027…          0 FALSE      TRUE         FALSE                 
+#>  8  4.02e8 s:40… 2027…          0 FALSE      TRUE         FALSE                 
+#>  9  4.02e8 s:40… 2027…          0 FALSE      TRUE         FALSE                 
+#> 10  4.02e8 s:40… 2027…          0 FALSE      TRUE         FALSE                 
+#> # ℹ 6,143 more rows
 #> # ℹ 81 more variables: recent <lgl>, start_date <chr>, broadcast <chr>,
 #> #   notes_type <chr>, notes_headline <chr>, broadcast_market <chr>,
 #> #   broadcast_name <chr>, type_id <int>, type_abbreviation <chr>,
@@ -721,21 +721,21 @@ load_mbb_schedule(seasons = most_recent_mbb_season())
 # One season is a ~14 MB download.
 load_mbb_shots(seasons = most_recent_mbb_season())
 #> ── ESPN MBB shots from hoopR data repository ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 12:01:58 UTC
-#> # A tibble: 318,668 × 20
+#> ℹ Data updated: 2026-12-12 00:34:55 UTC
+#> # A tibble: 342,038 × 20
 #>      game_id season period_number clock_display_value team_id athlete_id_1
 #>        <int>  <int>         <int> <chr>                 <int>        <int>
-#>  1 401906776   2027             1 19:55                   261      5313191
-#>  2 401906776   2027             1 19:38                    57      5105527
-#>  3 401906776   2027             1 19:08                   261      5313191
-#>  4 401906776   2027             1 18:55                    57      5174657
-#>  5 401906776   2027             1 18:13                    57      5080489
-#>  6 401906776   2027             1 17:48                   261      5313191
-#>  7 401906776   2027             1 17:38                    57      5105527
-#>  8 401906776   2027             1 17:13                   261      5457875
-#>  9 401906776   2027             1 16:58                    57      5105527
-#> 10 401906776   2027             1 16:27                   261      5457875
-#> # ℹ 318,658 more rows
+#>  1 401917565   2027             1 19:35                  2501      5242402
+#>  2 401917565   2027             1 19:03                  2320      5460774
+#>  3 401917565   2027             1 18:53                  2501      5242402
+#>  4 401917565   2027             1 18:39                  2320      5460771
+#>  5 401917565   2027             1 18:35                  2320      5105618
+#>  6 401917565   2027             1 18:13                  2320      5460771
+#>  7 401917565   2027             1 18:07                  2501      5240934
+#>  8 401917565   2027             1 18:07                  2501      5240934
+#>  9 401917565   2027             1 17:50                  2320      5126036
+#> 10 401917565   2027             1 17:31                  2501      5314717
+#> # ℹ 342,028 more rows
 #> # ℹ 14 more variables: athlete_id_2 <int>, type_id <int>, type_text <chr>,
 #> #   scoring_play <lgl>, score_value <int>, coordinate_x <dbl>,
 #> #   coordinate_y <dbl>, coordinate_x_raw <dbl>, coordinate_y_raw <dbl>,

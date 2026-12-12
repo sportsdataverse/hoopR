@@ -65,13 +65,13 @@ lists every function in this family.
 # \donttest{
   try(acb_team_stats(club_id = 2, season = 2027))
 #> ── ACB Team Stats from api2.acb.com ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 17:01:24 UTC
+#> ℹ Data updated: 2026-12-12 04:13:48 UTC
 #> # A tibble: 16 × 97
 #>    club_id team_id edition_id season player_id player_name  first_name last_name
 #>      <int>   <int>      <int>  <int>     <int> <chr>        <chr>      <chr>    
-#>  1       2    4467         91   2027  30003340 Justin Robi… Justin     Robinson 
-#>  2       2    4467         91   2027  30000093 Juan Núñez   Juan       Núñez    
-#>  3       2    4467         91   2027  30005476 Justin Mina… Justin     Minaya   
+#>  1       2    4467         91   2027  30000093 Juan Núñez   Juan       Núñez    
+#>  2       2    4467         91   2027  30005476 Justin Mina… Justin     Minaya   
+#>  3       2    4467         91   2027  30003340 Justin Robi… Justin     Robinson 
 #>  4       2    4467         91   2027  30005917 Killian Hay… Killian    Hayes    
 #>  5       2    4467         91   2027  30005357 Olivier Nka… Olivier    Nkamhoua 
 #>  6       2    4467         91   2027  30003361 Kevin Punter Kevin      Punter   

@@ -173,12 +173,12 @@ head(mbb_news[, c("headline", "published")])
 #> # A tibble: 6 × 2
 #>   headline                                                             published
 #>   <chr>                                                                <chr>    
-#> 1 Illinois, Houston, Vanderbilt sit atop NCAA's initial NET rankings   2026-12-…
-#> 2 Tiering all 18 Big Ten teams by March Madness potential              2026-12-…
-#> 3 Southern Utah visits Watts and Washington                            2026-12-…
-#> 4 Green Bay takes on Bradley after Lovejoy's 22-point showing          2026-12-…
-#> 5 Boston University plays Saint Joseph's (PA) following Alexander's 2… 2026-12-…
-#> 6 Hall and No. 15 St. John's host Wagner                               2026-12-…
+#> 1 Brock Vice's double-double helps Kansas State defeat Wichita State … 2026-12-…
+#> 2 Jack Benter scores 28 points off the bench as Purdue routs No. 17 T… 2026-12-…
+#> 3 Drake knocks off North Carolina Central 85-67                        2026-12-…
+#> 4 Northern Kentucky earns 82-76 OT victory against South Carolina Sta… 2026-12-…
+#> 5 North Carolina Central Eagles vs. Drake Bulldogs: Game Highlights    2026-12-…
+#> 6 Campbell scores 17 off the bench, Liberty downs Kentucky Christian … 2026-12-…
 
 # 2025 MBB season calendar
 mbb_cal <- espn_mbb_calendar(season = 2025)
@@ -312,11 +312,11 @@ glimpse(bio)
 #>   ..$ birth_city    : chr "New Castle"
 #>   ..$ birth_state   : chr "IN"
 #>   ..$ birth_country : chr "USA"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-07 17:16:29"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-12 04:25:15"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
 #>  $ Team    : hoopR_dt [1 × 1] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&region=us"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-07 17:16:29"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-12 04:25:15"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
 #>  $ Position: hoopR_dt [1 × 5] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
@@ -324,22 +324,22 @@ glimpse(bio)
 #>   ..$ display_name: chr "Forward"
 #>   ..$ abbreviation: chr "F"
 #>   ..$ leaf        : logi FALSE
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-07 17:16:29"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-12 04:25:15"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
 #>  $ Status  : hoopR_dt [1 × 4] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
 #>   ..$ name        : chr "Inactive"
 #>   ..$ type        : chr "inactive"
 #>   ..$ abbreviation: chr "Inactive"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-07 17:16:29"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-12 04:25:15"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
 #>  $ College : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-07 17:16:29"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-12 04:25:15"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
 #>  $ Draft   : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-07 17:16:29"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-12 04:25:15"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)
@@ -814,7 +814,7 @@ espn_mbb_season_group(group_id = 50, season = 2024, season_type = 2)
 #> # ℹ 7 more variables: midsize_name <chr>, is_conference <lgl>, slug <chr>,
 #> #   parent_ref <chr>, children_ref <chr>, teams_ref <chr>, standings_ref <chr>
 espn_mbb_season_group_teams(group_id = 50, season = 2024, season_type = 2)
-#> # A tibble: 200 × 6
+#> # A tibble: 364 × 6
 #>    league                  season season_type group_id team_id ref              
 #>    <chr>                    <int>       <int> <chr>    <chr>   <chr>            
 #>  1 mens-college-basketball   2024           2 50       2       http://sports.co…
@@ -827,7 +827,7 @@ espn_mbb_season_group_teams(group_id = 50, season = 2024, season_type = 2)
 #>  8 mens-college-basketball   2024           2 50       16      http://sports.co…
 #>  9 mens-college-basketball   2024           2 50       21      http://sports.co…
 #> 10 mens-college-basketball   2024           2 50       23      http://sports.co…
-#> # ℹ 190 more rows
+#> # ℹ 354 more rows
 ```
 
 #### Team season profile, roster, and stats

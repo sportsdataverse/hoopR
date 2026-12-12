@@ -11,11 +11,21 @@ for common divergences (e.g. &quot;UConn&quot; / &quot;Connecticut&quot;, &quot;
 &quot;Mississippi&quot;, &quot;LIU&quot; / &quot;Long Island University&quot;). No authentication is
 required for any source.
 Every source is read as of season:
+The team list is that season's Division I: the teams in the SDV
+conference reference (load_mbb_team_group_seasons() and
+load_mbb_group_seasons()), the teams in ESPN's Division I group for
+the season that play at least ten games on load_mbb_schedule()
+(scheduled games count), and any team with at least ten distinct games
+under a Division I conference on its own side of that schedule. A new
+season's schedule is published in October; until then the season raises
+an error.
 espn_conference is the conference each team was in that season, under
-that season's name, from the SDV conference reference
-(load_mbb_team_group_seasons() and load_mbb_group_seasons()). The
-ESPN team list itself is today's Division I list, so a team that was not
-in a Division I conference that season has an NA espn_conference.
+that season's name, from the same reference; NA for a team outside a
+Division I conference that season.
+espn_abbreviation, espn_display_name, espn_short_name,
+espn_location and espn_mascot are ESPN's current names, which the
+Fox, Torvik and KenPom joins follow; a program ESPN no longer lists keeps
+that season's names.
 fox_section comes from Fox's per-conference standings for that season
 (league/standings?groupId=&amp;amp;season=), which start in 2017-18: earlier
 seasons get NA fox_*. Fox lists teams under the conference they joined
@@ -36,8 +46,9 @@ applied to every season. A name that is not known is NA, never a guess.
 A source that fails raises an error instead of returning a crosswalk
 whose columns are silently all NA. Torvik answering with no teams
 (blocked or empty) for a season it covers, Fox returning no standings for
-the season, and a missing conference reference raise an error of class
-crosswalk_source_error."><meta property="og:description" content="Build a wide, one-row-per-team-per-season crosswalk linking ESPN,
+the season, a missing conference reference, an incomplete ESPN Division I
+index, an empty or malformed schedule and a missing season profile raise an
+error of class crosswalk_source_error."><meta property="og:description" content="Build a wide, one-row-per-team-per-season crosswalk linking ESPN,
 Fox Sports (Bifrost), Bart Torvik (barttorvik.com), and KenPom
 (hoopR::teams_links bundled data) men's college basketball team
 identities, keyed on espn_team_id. Yahoo columns are NA placeholders.
@@ -49,11 +60,21 @@ for common divergences (e.g. &quot;UConn&quot; / &quot;Connecticut&quot;, &quot;
 &quot;Mississippi&quot;, &quot;LIU&quot; / &quot;Long Island University&quot;). No authentication is
 required for any source.
 Every source is read as of season:
+The team list is that season's Division I: the teams in the SDV
+conference reference (load_mbb_team_group_seasons() and
+load_mbb_group_seasons()), the teams in ESPN's Division I group for
+the season that play at least ten games on load_mbb_schedule()
+(scheduled games count), and any team with at least ten distinct games
+under a Division I conference on its own side of that schedule. A new
+season's schedule is published in October; until then the season raises
+an error.
 espn_conference is the conference each team was in that season, under
-that season's name, from the SDV conference reference
-(load_mbb_team_group_seasons() and load_mbb_group_seasons()). The
-ESPN team list itself is today's Division I list, so a team that was not
-in a Division I conference that season has an NA espn_conference.
+that season's name, from the same reference; NA for a team outside a
+Division I conference that season.
+espn_abbreviation, espn_display_name, espn_short_name,
+espn_location and espn_mascot are ESPN's current names, which the
+Fox, Torvik and KenPom joins follow; a program ESPN no longer lists keeps
+that season's names.
 fox_section comes from Fox's per-conference standings for that season
 (league/standings?groupId=&amp;amp;season=), which start in 2017-18: earlier
 seasons get NA fox_*. Fox lists teams under the conference they joined
@@ -74,8 +95,9 @@ applied to every season. A name that is not known is NA, never a guess.
 A source that fails raises an error instead of returning a crosswalk
 whose columns are silently all NA. Torvik answering with no teams
 (blocked or empty) for a season it covers, Fox returning no standings for
-the season, and a missing conference reference raise an error of class
-crosswalk_source_error."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/themes/hoopR_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-rWaW68xCPlDZZOQfwjPGF.js"></script><script>
+the season, a missing conference reference, an incomplete ESPN Division I
+index, an empty or malformed schedule and a missing season profile raise an
+error of class crosswalk_source_error."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/themes/hoopR_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-rWaW68xCPlDZZOQfwjPGF.js"></script><script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
 </script></head><body>
@@ -205,11 +227,21 @@ joined on the normalized school/location name after a curated alias pass
 for common divergences (e.g. "UConn" / "Connecticut", "Ole Miss" /
 "Mississippi", "LIU" / "Long Island University"). No authentication is
 required for any source.</p>
-<p>Every source is read <strong>as of <code>season</code></strong>:</p><ul><li><p><code>espn_conference</code> is the conference each team was in that season, under
-that season's name, from the SDV conference reference
-(<code><a href="load_mbb_team_group_seasons.html">load_mbb_team_group_seasons()</a></code> and <code><a href="load_mbb_group_seasons.html">load_mbb_group_seasons()</a></code>). The
-ESPN team list itself is today's Division I list, so a team that was not
-in a Division I conference that season has an NA <code>espn_conference</code>.</p></li>
+<p>Every source is read <strong>as of <code>season</code></strong>:</p><ul><li><p>The team list is that season's Division I: the teams in the SDV
+conference reference (<code><a href="load_mbb_team_group_seasons.html">load_mbb_team_group_seasons()</a></code> and
+<code><a href="load_mbb_group_seasons.html">load_mbb_group_seasons()</a></code>), the teams in ESPN's Division I group for
+the season that play at least ten games on <code><a href="load_mbb_pbp.html">load_mbb_schedule()</a></code>
+(scheduled games count), and any team with at least ten distinct games
+under a Division I conference on its own side of that schedule. A new
+season's schedule is published in October; until then the season raises
+an error.</p></li>
+<li><p><code>espn_conference</code> is the conference each team was in that season, under
+that season's name, from the same reference; NA for a team outside a
+Division I conference that season.</p></li>
+<li><p><code>espn_abbreviation</code>, <code>espn_display_name</code>, <code>espn_short_name</code>,
+<code>espn_location</code> and <code>espn_mascot</code> are ESPN's current names, which the
+Fox, Torvik and KenPom joins follow; a program ESPN no longer lists keeps
+that season's names.</p></li>
 <li><p><code>fox_section</code> comes from Fox's per-conference standings for that season
 (<code>league/standings?groupId=&amp;season=</code>), which start in 2017-18: earlier
 seasons get NA <code>fox_*</code>. Fox lists teams under the conference they joined
@@ -228,8 +260,9 @@ applied to every season. A name that is not known is NA, never a guess.</p>
 <p>A source that fails raises an error instead of returning a crosswalk
 whose columns are silently all NA. Torvik answering with no teams
 (blocked or empty) for a season it covers, Fox returning no standings for
-the season, and a missing conference reference raise an error of class
-<code>crosswalk_source_error</code>.</p>
+the season, a missing conference reference, an incomplete ESPN Division I
+index, an empty or malformed schedule and a missing season profile raise an
+error of class <code>crosswalk_source_error</code>.</p>
     </div>
 
     <div class="section level2">
@@ -270,7 +303,7 @@ standings live. Pass an empty <code><a href="https://rdrr.io/r/base/data.frame.h
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="co"># Builds from ESPN, Torvik and one Fox request per conference (about 30).</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">mbb_team_crosswalk</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-07 17:07:53.622936: Invalid arguments or no T-Rank ratings available for 2025!</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> 2026-12-12 04:18:56.197245: Invalid arguments or no T-Rank ratings available for 2025!</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Args: year = 2025L</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> Error: HTTP 403 Forbidden from https://barttorvik.com/2025_team_results.csv</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Error in .bb_source_error(sprintf("Torvik %d: no team rows (%d rows, columns %s); a blocked or empty response must not ship as NA bart_* columns",  : </span>

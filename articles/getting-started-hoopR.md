@@ -150,7 +150,7 @@ nba_team_box <- load_nba_team_box(seasons = season)
 dim(nba_team_box)
 ```
 
-    ## [1] 2652   59
+    ## [1] 2652   88
 
 ``` r
 
@@ -322,7 +322,7 @@ nba_pbp <- load_nba_pbp(seasons = season)
 dim(nba_pbp)
 ```
 
-    ## [1] 642472     69
+    ## [1] 642472    171
 
 ``` r
 

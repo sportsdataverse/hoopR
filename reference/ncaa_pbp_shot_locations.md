@@ -82,10 +82,10 @@ game <- pbp$contest_id[1]
 pbp <- ncaa_pbp_shot_locations(pbp[pbp$contest_id == game, ], shots[shots$contest_id == game, ])
 table(pbp$shot_zone, pbp$shot_match)
 #>              
-#>               sequence
-#>   abovebreak3       42
-#>   corner3            6
-#>   mid                2
-#>   paint             37
-#>   rim               16
+#>               time
+#>   abovebreak3   42
+#>   corner3        6
+#>   mid            2
+#>   paint         37
+#>   rim           16
 ```

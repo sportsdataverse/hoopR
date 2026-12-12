@@ -47,7 +47,7 @@ lists every function in this family.
     euroleague_competitions()
   })
 #> ── EuroLeague competitions from api-live.euroleague.net ───────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 17:04:16 UTC
+#> ℹ Data updated: 2026-12-12 04:15:59 UTC
 #> # A tibble: 43 × 2
 #>    name                   code 
 #>    <chr>                  <chr>

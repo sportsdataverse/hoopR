@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 17:03:26 UTC
-#> # A tibble: 5 × 9
-#>        id type  headline description published premium byline link_web league_id
-#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.07e7 Head… Illinoi… The NCAA's… 2026-12-… FALSE   Jeff … https:/… 41       
-#> 2  5.07e7 Story Tiering… From Illin… 2026-12-… FALSE   Joe L… https:/… 41       
-#> 3  5.07e7 Prev… Souther… Southern U… 2026-12-… FALSE   NA     http://… 41       
-#> 4  5.07e7 Prev… Green B… Green Bay … 2026-12-… FALSE   NA     http://… 41       
-#> 5  5.07e7 Prev… Boston … Boston Uni… 2026-12-… FALSE   NA     http://… 41       
+#> ℹ Data updated: 2026-12-12 04:15:28 UTC
+#> # A tibble: 5 × 8
+#>         id type  headline       description published premium link_web league_id
+#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50757248 Recap Jack Benter s… — Jack Ben… 2026-12-… FALSE   http://… 41       
+#> 2 50756950 Recap Drake knocks … — Eli Shet… 2026-12-… FALSE   http://… 41       
+#> 3 50756870 Recap Northern Kent… — Noah Pag… 2026-12-… FALSE   http://… 41       
+#> 4 50756796 Media North Carolin… North Caro… 2026-12-… FALSE   https:/… 41       
+#> 5 50756786 Recap Campbell scor… — Cobi Cam… 2026-12-… FALSE   http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 17:03:26 UTC
+#> ℹ Data updated: 2026-12-12 04:15:28 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.00e7 Story NBA buz… News, rumb… 2026-12-… FALSE   ESPN … https:/… 46       
-#> 2  5.07e7 Head… Michael… Retired NB… 2026-12-… FALSE   NA     https:/… 46       
-#> 3  5.05e7 Story What th… With Luka … 2026-12-… FALSE   Dave … https:/… 46       
-#> 4  5.07e7 Prev… Hawks a… Boston Cel… 2026-12-… FALSE   NA     http://… 46       
-#> 5  5.07e7 Prev… Grizzli… San Antoni… 2026-12-… FALSE   NA     http://… 46       
+#> 1  4.96e7 Story 2026 NB… Here's eve… 2026-12-… FALSE   ESPN   https:/… 46       
+#> 2  5.08e7 Media San Ant… San Antoni… 2026-12-… FALSE   NA     https:/… 46       
+#> 3  5.07e7 Story NBA Cup… The NBA Cu… 2026-12-… FALSE   ESPN … https:/… 46       
+#> 4  5.08e7 Recap Celtics… — Even in … 2026-12-… FALSE   NA     http://… 46       
+#> 5  5.08e7 Story NBA Cup… With the 2… 2026-12-… FALSE   Ben G… https:/… 46       
 # }
 ```

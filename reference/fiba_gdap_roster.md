@@ -55,8 +55,8 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_roster(team_id = 279569))
 #> ── FIBA gdap_roster from fiba.basketball ──────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 17:04:52 UTC
-#> # A tibble: 12 × 25
+#> ℹ Data updated: 2026-12-12 04:16:26 UTC
+#> # A tibble: 12 × 26
 #>    team_id team_code team_name organisation_id competition_id person_id
 #>      <int> <chr>     <chr>               <int>          <int>     <int>
 #>  1  279569 GER       Germany                64         208182    211501
@@ -71,12 +71,12 @@ lists every function in this family.
 #> 10  279569 GER       Germany                64         208182    188677
 #> 11  279569 GER       Germany                64         208182    227403
 #> 12  279569 GER       Germany                64         208182    210175
-#> # ℹ 19 more variables: first_name <chr>, last_name <chr>, gender <chr>,
+#> # ℹ 20 more variables: first_name <chr>, last_name <chr>, gender <chr>,
 #> #   date_of_birth <chr>, uniform_number <chr>, uniform_name <chr>,
 #> #   position <chr>, height_in_cm <int>, height_in_feet_inches <chr>,
 #> #   nationality <chr>, is_on_final_roster <lgl>, games_played <int>,
 #> #   club_id <int>, club_name <chr>, country_fiba_code <chr>,
 #> #   club_country_fiba_code <chr>, is_captain <lgl>, is_player_free_agent <lgl>,
-#> #   final_roster_member_status_code <chr>
+#> #   final_roster_member_status_code <chr>, pronunciation_audio_url <chr>
 # }
 ```

@@ -67,7 +67,7 @@ espn_mbb_team(team_id = team_id)                              # identity + recor
 #> # A tibble: 1 × 4
 #>   description    stats         summary type 
 #>   <chr>          <list>        <chr>   <chr>
-#> 1 Overall Record <df [30 × 2]> 7-2     total
+#> 1 Overall Record <df [30 × 2]> 8-2     total
 #> 
 #> $NextEvent
 #> # A tibble: 1 × 4
@@ -488,16 +488,16 @@ espn_mbb_standings(year = season)
 #> # A tibble: 365 × 87
 #>    team_id team             conference avgpointsagainst avgpointsfor gamesbehind
 #>      <int> <chr>            <chr>                 <dbl>        <dbl>       <dbl>
-#>  1    2066 Binghamton Bear… America E…             68.8         70.1         0  
-#>  2     160 New Hampshire W… America E…             63.5         66.9         1  
-#>  3    2349 UMass Lowell Ri… America E…             67.2         72.4         1  
-#>  4    2378 UMBC Retrievers  America E…             74           67.8         1.5
-#>  5    2803 Bryant Bulldogs  America E…             68.3         68.3         2  
-#>  6     311 Maine Black Bea… America E…             73           69.4         2.5
-#>  7     399 UAlbany Great D… America E…             76.9         69.8         3  
-#>  8     261 Vermont Catamou… America E…             74.2         71.6         4.5
-#>  9    2885 NJIT Highlanders America E…             78.9         64.2         5  
-#> 10    2724 Wichita State S… American …             70.4         87.2         0  
+#>  1    2066 Binghamton Bear… America E…             69.2         69           0  
+#>  2    2349 UMass Lowell Ri… America E…             66.8         71.6         0  
+#>  3     160 New Hampshire W… America E…             66.2         65.1         1  
+#>  4    2378 UMBC Retrievers  America E…             72.2         66.3         1.5
+#>  5    2803 Bryant Bulldogs  America E…             69.5         65.6         2.5
+#>  6     311 Maine Black Bea… America E…             73.1         68.1         2.5
+#>  7     399 UAlbany Great D… America E…             77.9         69.8         3  
+#>  8     261 Vermont Catamou… America E…             74.2         72.5         3.5
+#>  9    2885 NJIT Highlanders America E…             76.8         61.7         4.5
+#> 10    2724 Wichita State S… American …             70.8         85.5         0  
 #> # ℹ 355 more rows
 #> # ℹ 81 more variables: leaguewinpercent <dbl>, losses <dbl>, playoffseed <dbl>,
 #> #   pointdifferential <chr>, pointsagainst <dbl>, pointsfor <dbl>,
@@ -521,7 +521,7 @@ espn_mbb_season_group(group_id = 50, season = season, season_type = 2)
 #> # ℹ 7 more variables: midsize_name <chr>, is_conference <lgl>, slug <chr>,
 #> #   parent_ref <chr>, children_ref <chr>, teams_ref <chr>, standings_ref <chr>
 espn_mbb_season_group_teams(group_id = 50, season = season, season_type = 2)
-#> # A tibble: 200 × 6
+#> # A tibble: 366 × 6
 #>    league                  season season_type group_id team_id ref              
 #>    <chr>                    <int>       <int> <chr>    <chr>   <chr>            
 #>  1 mens-college-basketball   2027           2 50       2       http://sports.co…
@@ -534,7 +534,7 @@ espn_mbb_season_group_teams(group_id = 50, season = season, season_type = 2)
 #>  8 mens-college-basketball   2027           2 50       16      http://sports.co…
 #>  9 mens-college-basketball   2027           2 50       21      http://sports.co…
 #> 10 mens-college-basketball   2027           2 50       23      http://sports.co…
-#> # ℹ 190 more rows
+#> # ℹ 356 more rows
 ```
 
 Margin note: `season_groups` (plural) is the index; `season_group`

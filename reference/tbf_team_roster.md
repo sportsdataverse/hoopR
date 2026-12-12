@@ -91,13 +91,13 @@ lists every function in this family.
 # \donttest{
   try(tbf_team_roster(season = 2027, team_process_id = 265995))
 #> ── TBF Team Roster ────────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 17:13:31 UTC
+#> ℹ Data updated: 2026-12-12 04:23:06 UTC
 #> # A tibble: 18 × 13
 #>    season competition team_process_id person_id first_name last_name nationality
 #>     <int> <chr>                 <int>     <int> <chr>      <chr>     <chr>      
 #>  1   2027 bsl                  265995    395705 Berkay     Gönül     TÜRKİYE    
 #>  2   2027 bsl                  265995    778401 Bryce      Jones     ABD        
-#>  3   2027 bsl                  265995    790524 CHASSON J… RANDLE    ABD        
+#>  3   2027 bsl                  265995    790524 Chasson    Randle    ABD        
 #>  4   2027 bsl                  265995    389934 Efe        Postel    TÜRKİYE    
 #>  5   2027 bsl                  265995    434482 Emirhan    Serbest   TÜRKİYE    
 #>  6   2027 bsl                  265995    778398 Gabe       Brown     ABD        

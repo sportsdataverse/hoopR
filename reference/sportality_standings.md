@@ -46,21 +46,21 @@ lists every function in this family.
 # \donttest{
   try(sportality_standings(ssgt_uuid = "xs07bd3fmp"))
 #> ── Basketligaen Standings from basketligaen.dk ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 17:12:54 UTC
+#> ℹ Data updated: 2026-12-12 04:22:32 UTC
 #> # A tibble: 12 × 13
 #>    team_id team_uuid  team_code team_name     rank    gp     w     l    tp `for`
 #>      <int> <chr>      <chr>     <chr>        <int> <int> <int> <int> <int> <int>
-#>  1   22255 iutrlqp3ef TFN       Team FOG Næ…     1    12    11     1    22  1190
-#>  2   22249 hip2m60a45 HIC       Horsens IC       2    12    10     2    20  1080
-#>  3   22248 ktcu9aaala BAK       Bakken Bears     3    10     9     1    18  1062
-#>  4   22256 kgmhwo9l5d SVE       Svendborg R…     4    11     9     2    18  1011
-#>  5   22250 gvvuxe9ysw RAN       Randers Cim…     5    11     7     4    14  1040
+#>  1   22255 iutrlqp3ef TFN       Team FOG Næ…     1    13    12     1    24  1281
+#>  2   22248 ktcu9aaala BAK       Bakken Bears     2    11    10     1    20  1157
+#>  3   22249 hip2m60a45 HIC       Horsens IC       3    13    10     3    20  1152
+#>  4   22256 kgmhwo9l5d SVE       Svendborg R…     4    12    10     2    20  1136
+#>  5   22250 gvvuxe9ysw RAN       Randers Cim…     5    12     8     4    16  1139
 #>  6  153747 rfo82vr830 HOL       Holbæk-Sten…     6    12     5     7    10   937
-#>  7  156486 ka7lusvmtn BCC       BC Copenhag…     7    11     5     6    10   912
-#>  8  199228 nuzzapynfd GLX       Gladsaxe Ba…     8    12     3     9     6   959
+#>  7  156486 ka7lusvmtn BCC       BC Copenhag…     7    12     5     7    10   977
+#>  8  199228 nuzzapynfd GLX       Gladsaxe Ba…     8    13     3    10     6  1048
 #>  9  114932 ozojzoejir VBH       Værløse Blu…     9    12     3     9     6   939
 #> 10  187013 wv1lcxg0u2 BKV       BK Vejen        10    11     3     8     6   857
-#> 11  140898 kgejfzwwbd BMS       BMS Herlev      11    12     2    10     4   902
+#> 11  140898 kgejfzwwbd BMS       BMS Herlev      11    13     2    11     4   973
 #> 12  130088 swr1d65lew BAC       Bears Acade…    12    12     2    10     4   971
 #> # ℹ 3 more variables: ga <int>, plus_minus <int>, strk <int>
 # }

@@ -288,7 +288,7 @@ espn_nba_team_roster(team_id = team_id, season = season)
 #>  9 4592691    Jake LaR… 12     F               Forward       "6' 7… 235 l… 25   
 #> 10 3155535    Kevon Lo… 55     F               Forward       "6' 9… 222 l… 30   
 #> 11 4278580    Sandro M… 54     F               Forward       "6' 9… 240 l… 27   
-#> 12 4702972    Chris Ma… 30     G               Guard         "6' 4… 209 l… 24   
+#> 12 4702972    Chris Ma… 30     G               Guard         "6' 4… 209 l… 25   
 #> 13 5114350    AK Okere… 31     F               Forward       "6' 7… 244 l… 23   
 #> 14 4066457    Austin R… 15     G               Guard         "6' 5… 197 l… 28   
 #> 15 4277811    Collin S… 10     G               Guard         "6' 3… 190 l… 27   
@@ -375,14 +375,14 @@ espn_nba_leaders(season = most_recent_nba_season())
 #>     <int>       <int> <chr>         <chr>        <chr>      <chr>        <chr>  
 #>  1   2027           2 pointsPerGame PTS          3945274    NA           13     
 #>  2   2027           2 pointsPerGame PTS          4594268    NA           16     
-#>  3   2027           2 pointsPerGame PTS          4278073    NA           25     
-#>  4   2027           2 pointsPerGame PTS          5104157    NA           24     
-#>  5   2027           2 pointsPerGame PTS          3032977    NA           14     
-#>  6   2027           2 pointsPerGame PTS          3975       NA           9      
-#>  7   2027           2 pointsPerGame PTS          4433134    NA           28     
-#>  8   2027           2 pointsPerGame PTS          3936299    NA           7      
-#>  9   2027           2 pointsPerGame PTS          4065648    NA           2      
-#> 10   2027           2 pointsPerGame PTS          3934672    NA           18     
+#>  3   2027           2 pointsPerGame PTS          5104157    NA           24     
+#>  4   2027           2 pointsPerGame PTS          4278073    NA           25     
+#>  5   2027           2 pointsPerGame PTS          3975       NA           9      
+#>  6   2027           2 pointsPerGame PTS          4433134    NA           28     
+#>  7   2027           2 pointsPerGame PTS          3032977    NA           14     
+#>  8   2027           2 pointsPerGame PTS          4065648    NA           2      
+#>  9   2027           2 pointsPerGame PTS          3934672    NA           18     
+#> 10   2027           2 pointsPerGame PTS          3936299    NA           7      
 #> # ℹ 390 more rows
 #> # ℹ 4 more variables: team_abbrev <chr>, value <dbl>, rank <int>,
 #> #   display_value <chr>

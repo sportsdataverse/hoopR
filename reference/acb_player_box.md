@@ -54,7 +54,7 @@ lists every function in this family.
 # \donttest{
   try(acb_player_box(match_id = 105401))
 #> ── ACB Player Box from api2.acb.com ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-07 17:01:14 UTC
+#> ℹ Data updated: 2026-12-12 04:13:38 UTC
 #> # A tibble: 120 × 39
 #>    match_id edition_id season team_side team_id club_id team  team_abbr quarter
 #>       <int>      <int>  <int> <chr>       <int>   <int> <chr> <chr>       <int>
