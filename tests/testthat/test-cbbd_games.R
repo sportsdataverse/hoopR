@@ -74,3 +74,18 @@ test_that("CBD - Scoreboard", {
 
   Sys.sleep(1)
 })
+
+test_that("CBD - Team Records", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_cbbd_test()
+
+  x <- cbbd_records(season = 2025, team = "Duke")
+  if (is.null(x) || !is.data.frame(x) || nrow(x) == 0L) skip("CBD rate-limited or returned no rows")
+
+  cols <- c("season", "team_id", "team", "conference", "total_wins", "total_losses", "complete")
+  expect_in(sort(cols), sort(colnames(x)))
+  expect_s3_class(x, "data.frame")
+
+  Sys.sleep(1)
+})
