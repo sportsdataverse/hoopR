@@ -610,6 +610,10 @@ the sections below.
   splits (total, conference, home, away, neutral site, regular season,
   postseason). Give a `season`, a `team` / `team_id` or both.
 
+* Added `cbbd_teams_ats()` (CBD `/teams/ats`, upstream v1.33.0): each team's
+  against-the-spread record for a season, with the games each lines provider
+  supplied in a nested `provider_counts` column.
+
 * `ncaa_mbb_NET_rankings()` failed on every call with "invalid first
   argument" and returned an empty tibble: it recorded its arguments with
   `mget(setdiff(names(formals()), "..."))`, and for a function with no

@@ -173,3 +173,18 @@ test_that("CBD - Team Season Overview parses a captured payload offline", {
   expect_in(c("state", "coveredGames"), names(attr(x$players, "coverage")))
   expect_true(all(vapply(x, inherits, logical(1), "hoopR_data")))
 })
+
+test_that("CBD - Team ATS Records", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_cbbd_test()
+
+  x <- cbbd_teams_ats(season = 2025, conference = "ACC")
+  if (is.null(x) || !is.data.frame(x) || nrow(x) == 0L) skip("CBD rate-limited or returned no rows")
+
+  cols <- c("season", "team_id", "team", "conference", "games", "ats_wins", "ats_losses", "ats_pushes")
+  expect_in(sort(cols), sort(colnames(x)))
+  expect_s3_class(x, "data.frame")
+
+  Sys.sleep(1)
+})

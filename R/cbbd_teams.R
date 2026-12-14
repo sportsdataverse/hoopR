@@ -175,6 +175,51 @@ cbbd_teams_season_overview <- function(team_id, season = most_recent_mbb_season(
   return(df)
 }
 
+#' @title
+#' **CBD Team ATS Records**
+#' @description
+#' **Get against-the-spread records for a season from the CollegeBasketballData API.**
+#' @param season (*integer* required): Season, in 4-digit format ending-year
+#'   (e.g. `2025` for the 2024-25 season). Defaults to
+#'   `most_recent_mbb_season()`.
+#' @param team (*character* optional): Team name filter (e.g. `Duke`). Omit
+#'   when using `team_id`.
+#' @param conference (*character* optional): Conference abbreviation filter
+#'   (e.g. `ACC`).
+#' @param team_id (*integer* optional): CollegeBasketballData team id filter.
+#' @eval .returns_rd("cbbd_teams_ats", inline = FALSE, unit = "team")
+#' @keywords CBD Teams
+#' @importFrom jsonlite fromJSON
+#' @importFrom janitor clean_names
+#' @importFrom dplyr as_tibble
+#' @family CBD Teams Functions
+#' @export
+#' @examples
+#' \donttest{
+#'   try(cbbd_teams_ats(season = 2025, conference = "ACC"))
+#' }
+cbbd_teams_ats <- function(season = most_recent_mbb_season(), team = NULL, conference = NULL,
+                           team_id = NULL) {
+  .args <- .capture_args()
+
+  df <- data.frame()
+
+  tryCatch(
+    expr = .hoopR_with_warnings("cbbd_teams_ats", {
+      data <- .cbbd_get("/teams/ats", query = list(
+        season = season, team = team, conference = conference, teamId = team_id))
+      df <- janitor::clean_names(dplyr::as_tibble(data))
+      df <- make_hoopR_data(df, "CBD Team ATS Records from collegebasketballdata.com", Sys.time())
+    }),
+    error = function(e) {
+      .report_api_error(e, hint = "Invalid arguments or no team ATS data available!", args = .args)
+    },
+    finally = {
+    }
+  )
+  return(df)
+}
+
 #' Flatten a nested CBD record into one row's worth of named scalars
 #'
 #' @description Ported from cfbfastR's `.cfbd_flatten_scalars()`. Nested
