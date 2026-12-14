@@ -188,3 +188,19 @@ test_that("CBD - Team ATS Records", {
 
   Sys.sleep(1)
 })
+
+test_that("CBD - Team Matchup", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_cbbd_test()
+
+  x <- cbbd_teams_matchup(team1 = "Duke", team2 = "North Carolina")
+  if (is.null(x) || !is.data.frame(x) || nrow(x) == 0L) skip("CBD rate-limited or returned no rows")
+
+  cols <- c("game_id", "season", "season_type", "date", "team1_id", "team2_id", "team1_score", "team2_score")
+  expect_in(sort(cols), sort(colnames(x)))
+  expect_s3_class(x, "data.frame")
+  expect_in(c("team1", "team2", "team1_wins", "team2_wins"), names(attributes(x)))
+
+  Sys.sleep(1)
+})

@@ -220,6 +220,65 @@ cbbd_teams_ats <- function(season = most_recent_mbb_season(), team = NULL, confe
   return(df)
 }
 
+#' @title
+#' **CBD Team Matchup**
+#' @description
+#' **Get the historical matchups between two teams from the CollegeBasketballData API.**
+#' @param team1 (*character* optional): The first team name. Provide either
+#'   `team1` or `team1_id`.
+#' @param team2 (*character* optional): The second team name. Provide either
+#'   `team2` or `team2_id`.
+#' @param min_season (*integer* optional): Includes games in or after this season.
+#' @param max_season (*integer* optional): Includes games in or before this season.
+#' @param team1_id (*integer* optional): The first team's CollegeBasketballData id.
+#' @param team2_id (*integer* optional): The second team's CollegeBasketballData id.
+#' @eval .returns_rd("cbbd_teams_matchup", inline = FALSE, unit = "game")
+#' @return The matchup summary rides along as attributes of the tibble:
+#'   `team1`, `team2`, `team1_id`, `team2_id`, `min_season`, `max_season`,
+#'   `team1_wins`, `team2_wins`, `unresolved`, `unknown_eligibility_games` and
+#'   `score_conflict_games`.
+#' @keywords CBD Teams
+#' @importFrom jsonlite fromJSON
+#' @importFrom janitor clean_names
+#' @importFrom dplyr as_tibble
+#' @family CBD Teams Functions
+#' @export
+#' @examples
+#' \donttest{
+#'   try(cbbd_teams_matchup(team1 = "Duke", team2 = "North Carolina"))
+#' }
+cbbd_teams_matchup <- function(team1 = NULL, team2 = NULL, min_season = NULL, max_season = NULL,
+                               team1_id = NULL, team2_id = NULL) {
+  .args <- .capture_args()
+
+  df <- data.frame()
+
+  tryCatch(
+    expr = .hoopR_with_warnings("cbbd_teams_matchup", {
+      data <- .cbbd_get("/teams/matchup", query = list(
+        team1 = team1, team2 = team2, minSeason = min_season, maxSeason = max_season,
+        team1Id = team1_id, team2Id = team2_id))
+      df <- .cbbd_rows_tbl(data$games)
+      df <- make_hoopR_data(df, "CBD Team Matchup from collegebasketballdata.com", Sys.time())
+      summary_fields <- c(
+        team1 = "team1", team2 = "team2", team1_id = "team1Id", team2_id = "team2Id",
+        min_season = "minSeason", max_season = "maxSeason", team1_wins = "team1Wins",
+        team2_wins = "team2Wins", unresolved = "unresolved",
+        unknown_eligibility_games = "unknownEligibilityGames",
+        score_conflict_games = "scoreConflictGames")
+      for (nm in names(summary_fields)) {
+        attr(df, nm) <- data[[summary_fields[[nm]]]]
+      }
+    }),
+    error = function(e) {
+      .report_api_error(e, hint = "Invalid arguments or no team matchup data available!", args = .args)
+    },
+    finally = {
+    }
+  )
+  return(df)
+}
+
 #' Flatten a nested CBD record into one row's worth of named scalars
 #'
 #' @description Ported from cfbfastR's `.cfbd_flatten_scalars()`. Nested

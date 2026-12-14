@@ -614,6 +614,10 @@ the sections below.
   against-the-spread record for a season, with the games each lines provider
   supplied in a nested `provider_counts` column.
 
+* Added `cbbd_teams_matchup()` (CBD `/teams/matchup`, upstream v1.33.0): every
+  game between two teams, one row per game, with the head-to-head summary
+  (`team1_wins`, `team2_wins`, ...) as attributes of the tibble.
+
 * `ncaa_mbb_NET_rankings()` failed on every call with "invalid first
   argument" and returned an empty tibble: it recorded its arguments with
   `mget(setdiff(names(formals()), "..."))`, and for a function with no
