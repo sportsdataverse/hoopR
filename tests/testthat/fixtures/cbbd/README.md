@@ -2,7 +2,7 @@
 
 Real payloads for the offline wrapper tests in `tests/testthat/test-cbbd_teams.R` and
 `tests/testthat/test-cbbd_games.R` (served by `local_cbbd_fixture()` in `helper-cbbd.R`),
-stored gzipped. Each was captured with a `Authorization: Bearer <CBBD_API_KEY>` header; the
+stored gzipped. Each was captured with an `Authorization: Bearer <CBBD_API_KEY>` header; the
 bytes are the unmodified response body. The first two were captured on 2026-09-30 UTC (CBD API
 v1.29.0) with curl 7.68.0; the last three on 2026-12-15 UTC (CBD API v1.33.0) with curl 8.19.0.
 

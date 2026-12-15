@@ -38,8 +38,9 @@ The matchup summary rides along as attributes of the tibble:
 \code{team1}, \code{team2}, \code{team1_id}, \code{team2_id}, \code{min_season}, \code{max_season},
 \code{team1_wins}, \code{team2_wins}, \code{unresolved}, \code{unknown_eligibility_games} and
 \code{score_conflict_games} (e.g. \code{attr(x, "team1_wins")}). An attribute is
-absent if the API sends \code{null} for it, and most dplyr verbs drop these
-attributes, so read them before transforming the tibble.
+absent if the API sends \code{null} for it. Most dplyr verbs keep the
+attributes unchanged, so after a \code{filter()} they still describe the full
+matchup, not the remaining rows; \code{summarise()} drops them.
 }
 \description{
 \strong{Get the historical matchups between two teams from the CollegeBasketballData API.}
