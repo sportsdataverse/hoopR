@@ -270,7 +270,7 @@ pleague_box_teams <- function(gid) {
 #' * `tov_other`: turnover: other \[51\]
 #' * `tov_out_of_bounds`: turnover: ball out of bounds \[441\]
 #' * `tov_shot_clock`: turnover: shot-clock violation \[489\]
-#' * `tov_travel`: turnover: traveling \[718\]
+#' * `tov_travel`: turnover: travelling \[718\]
 #' * `unlabelled`: row has a player but no action text; in the corpus a shot with x/y followed by a rebound, i.e. a missed shot (inferred) \[(blank), 169\]
 #' @eval .intl_details(.pleague_schedule_details)
 #' @examples

@@ -10519,7 +10519,7 @@
 "ibba_segev_pbp",,"clock","character","Game clock remaining in the period as 'mm:ss', counting down from 10:00."
 "ibba_segev_pbp",,"user_time_utc","character","Wall-clock time the scorer logged the action, 'HH:MM:SS', UTC (inferred: game 50 tipped at 18:40 Israel time and its first tick reads 15:42)."
 "ibba_segev_pbp",,"type","character","Action type: game, quarter, clock, substitution, shot, freeThrow, rebound, assist, steal, turnover, block, deflection, foul, foul-drawn or timeout."
-"ibba_segev_pbp",,"subtype","character","Subtype by type: shot jump-shot / lay-up / dunk; rebound offensive / defensive; turnover bad-pass, ball-handling, traveling, ...; foul personal / technical / unsportsmanlike; start-of-game, end-of-quarter, ..."
+"ibba_segev_pbp",,"subtype","character","Subtype by type: shot jump-shot / lay-up / dunk; rebound offensive / defensive; turnover bad-pass, ball-handling, travelling, ...; foul personal / technical / unsportsmanlike; start-of-game, end-of-quarter, ..."
 "ibba_segev_pbp",,"team_id","integer","Segev team id of the acting side (stable across seasons); null on game-level actions."
 "ibba_segev_pbp",,"player_id","integer","Segev player id (key space: Segev players, stable across seasons: Jaylen Hoard = 1000 in games 50 and 419); null on team lines and on actions without a player. Not an IBBA player-season id."
 "ibba_segev_pbp",,"team_side","character","Side of the game: home or away (the feed's homeTeam / awayTeam; an action's parameters.team 1 = home, 2 = away)."
