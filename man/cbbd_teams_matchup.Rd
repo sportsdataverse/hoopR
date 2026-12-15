@@ -41,6 +41,11 @@ The matchup summary rides along as attributes of the tibble:
 absent if the API sends \code{null} for it. Most dplyr verbs keep the
 attributes unchanged, so after a \code{filter()} they still describe the full
 matchup, not the remaining rows; \code{summarise()} drops them.
+
+On a request error (a missing API key, an HTTP error) the error is
+reported and an empty \code{data.frame()} is returned. When the two teams have
+no games in range, the result is a \code{hoopR_data} tibble with no columns
+that still carries the summary attributes.
 }
 \description{
 \strong{Get the historical matchups between two teams from the CollegeBasketballData API.}

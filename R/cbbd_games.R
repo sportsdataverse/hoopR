@@ -219,6 +219,9 @@ cbbd_scoreboard <- function(conference = NULL) {
 #' @param conference (*character* optional): Conference abbreviation filter.
 #' @param team_id (*integer* optional): CollegeBasketballData team id filter.
 #' @eval .returns_rd("cbbd_records", inline = FALSE, unit = "team season")
+#' @return On a request error (a missing API key, an HTTP error) the error is
+#'   reported and an empty `data.frame()` is returned. When the API has no
+#'   rows, the result is a `hoopR_data` tibble with no columns.
 #' @keywords CBD Games
 #' @importFrom jsonlite fromJSON
 #' @importFrom janitor clean_names

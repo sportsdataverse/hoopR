@@ -188,6 +188,9 @@ cbbd_teams_season_overview <- function(team_id, season = most_recent_mbb_season(
 #'   (e.g. `ACC`).
 #' @param team_id (*integer* optional): CollegeBasketballData team id filter.
 #' @eval .returns_rd("cbbd_teams_ats", inline = FALSE, unit = "team")
+#' @return On a request error (a missing API key, an HTTP error) the error is
+#'   reported and an empty `data.frame()` is returned. When the API has no
+#'   rows, the result is a `hoopR_data` tibble with no columns.
 #' @keywords CBD Teams
 #' @importFrom jsonlite fromJSON
 #' @importFrom janitor clean_names
@@ -240,6 +243,10 @@ cbbd_teams_ats <- function(season = most_recent_mbb_season(), team = NULL, confe
 #'   absent if the API sends `null` for it. Most dplyr verbs keep the
 #'   attributes unchanged, so after a `filter()` they still describe the full
 #'   matchup, not the remaining rows; `summarise()` drops them.
+#' @return On a request error (a missing API key, an HTTP error) the error is
+#'   reported and an empty `data.frame()` is returned. When the two teams have
+#'   no games in range, the result is a `hoopR_data` tibble with no columns
+#'   that still carries the summary attributes.
 #' @keywords CBD Teams
 #' @importFrom jsonlite fromJSON
 #' @importFrom janitor clean_names

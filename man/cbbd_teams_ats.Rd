@@ -29,6 +29,10 @@ A \code{hoopR_data} tibble with one row per team.
 Its columns are listed in \link{return_columns}
 (\code{subset(return_columns, fn == "cbbd_teams_ats")}) and in the searchable
 \href{https://hoopR.sportsdataverse.org/articles/return-columns.html}{return columns} article.
+
+On a request error (a missing API key, an HTTP error) the error is
+reported and an empty \code{data.frame()} is returned. When the API has no
+rows, the result is a \code{hoopR_data} tibble with no columns.
 }
 \description{
 \strong{Get against-the-spread records for a season from the CollegeBasketballData API.}
