@@ -65,6 +65,7 @@ test_that("the loader stamps the season and casts ids to integer when a file doe
     out <- getExportedValue("hoopR", fn)(seasons = 2026)
     expect_identical(out$season, rep(2026L, 3L))
     expect_type(out$player_id, "integer")
+    expect_type(out$team_id, "integer")
   }
 })
 
@@ -76,6 +77,7 @@ test_that("a load that reads no file returns the documented columns with zero ro
   for (fn in names(.nba_model_releases)) {
     out <- suppressWarnings(getExportedValue("hoopR", fn)(seasons = 2026))
     expect_identical(nrow(out), 0L)
+    expect_gt(ncol(out), 0L)
     .expect_documented_schema(out, fn)
   }
 })
