@@ -75,19 +75,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(tbf_team_box(match_id = 346279))
-#> ── TBF Team Box Score ─────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-12 06:46:37 UTC
-#> # A tibble: 2 × 33
-#>   match_id side  team_process_id seconds_played points fg_made fg_attempted
-#>      <int> <chr>           <int>          <int>  <int>   <int>        <int>
-#> 1   346279 home           265995          12000     90      30           64
-#> 2   346279 away           265993          12000     89      29           59
-#> # ℹ 26 more variables: fg_pct <int>, fg2_made <int>, fg2_attempted <int>,
-#> #   fg2_pct <int>, fg3_made <int>, fg3_attempted <int>, fg3_pct <int>,
-#> #   ft_made <int>, ft_attempted <int>, ft_pct <int>, off_rebounds <int>,
-#> #   def_rebounds <int>, rebounds <int>, assists <int>, steals <int>,
-#> #   blocks <int>, turnovers <int>, fouls <int>, fouls_drawn <int>,
-#> #   blocks_received <int>, efficiency <int>, team_off_rebounds <int>,
-#> #   team_def_rebounds <int>, team_rebounds <int>, team_turnovers <int>, …
+#> Error in tbf_team_box(match_id = 346279) : 
+#>   miniappapi.tbf.org.tr/webapi-service/api/Match/mac-header answered HTTP
+#> 403: <!DOCTYPE html><html lang="en-US"><head><title>Just a
+#> moment...</title><meta http-equiv="Content-Type" content="text/html;
+#> charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta nam
 # }
 ```

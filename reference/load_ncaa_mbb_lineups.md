@@ -401,7 +401,7 @@ Saiem Gilani
   # One season is a ~80 MB download.
   try(load_ncaa_mbb_pbp(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 1,089,829 × 142
+#> # A tibble: 1,158,093 × 142
 #>    game_date  home       away  period clock game_time game_seconds home_score
 #>    <chr>      <chr>      <chr>  <int> <chr> <chr>            <int>      <int>
 #>  1 12/05/2026 Lindenwood Omaha      1 19:59 00:01                1          0
@@ -414,7 +414,7 @@ Saiem Gilani
 #>  8 12/05/2026 Lindenwood Omaha      1 18:53 01:07               67          2
 #>  9 12/05/2026 Lindenwood Omaha      1 18:48 01:12               72          2
 #> 10 12/05/2026 Lindenwood Omaha      1 18:42 01:18               78          2
-#> # ℹ 1,089,819 more rows
+#> # ℹ 1,158,083 more rows
 #> # ℹ 134 more variables: away_score <int>, event_team <chr>,
 #> #   event_description <chr>, player_1 <chr>, player_2 <chr>, event_type <chr>,
 #> #   event_result <chr>, shot_value <int>, event_length <int>, poss_num <int>,
@@ -426,7 +426,7 @@ Saiem Gilani
   # One season is a ~10 MB download.
   try(load_ncaa_mbb_shots(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 255,640 × 19
+#> # A tibble: 271,908 × 19
 #>    season team_id    shooter_id  shot_x shot_y dist_ft shot_zone shot_type made 
 #>     <int> <chr>      <chr>        <dbl>  <dbl>   <dbl> <chr>     <chr>     <lgl>
 #>  1   2027 Omaha      DeThompson    9     25.1    26.6  abovebre… unknown   TRUE 
@@ -439,7 +439,7 @@ Saiem Gilani
 #>  8   2027 Omaha      DeThompson   -5     24.1    24.7  abovebre… unknown   TRUE 
 #>  9   2027 Lindenwood MaDiouf       1.50  24.1    24.2  abovebre… unknown   FALSE
 #> 10   2027 Omaha      DeThompson   10.0   23.2    25.3  abovebre… unknown   FALSE
-#> # ℹ 255,630 more rows
+#> # ℹ 271,898 more rows
 #> # ℹ 10 more variables: point_value <int>, period <int>, sec_left <dbl>,
 #> #   source <chr>, contest_id <chr>, ncaa_team_id <chr>, espn_team_id <int>,
 #> #   shooter_player_id <chr>, shooter_clean_name <chr>, espn_game_id <int>
@@ -448,7 +448,7 @@ Saiem Gilani
   # One season is a ~20 MB download.
   try(load_ncaa_mbb_lineups(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 101,335 × 77
+#> # A tibble: 107,783 × 77
 #>    lineup_key   date  location_type team  team_year opponent lineup_id start_min
 #>    <chr>        <chr> <chr>         <chr>     <int> <chr>    <chr>         <dbl>
 #>  1 961358b60a4… 2026… Home          Lind…      2026 Omaha    DoClay_M…      0   
@@ -461,7 +461,7 @@ Saiem Gilani
 #>  8 8cf8f182a6c… 2026… Home          Lind…      2026 Omaha    MaArchie…     17.8 
 #>  9 fb294a27d19… 2026… Home          Lind…      2026 Omaha    DeRollin…     19.4 
 #> 10 540d0d5d06a… 2026… Home          Lind…      2026 Omaha    MaDiouf_…     20   
-#> # ℹ 101,325 more rows
+#> # ℹ 107,773 more rows
 #> # ℹ 69 more variables: end_min <dbl>, duration_mins <dbl>, player_1 <chr>,
 #> #   player_2 <chr>, player_3 <chr>, player_4 <chr>, player_5 <chr>,
 #> #   players_in <chr>, players_out <chr>, start_scored <int>,
@@ -473,7 +473,7 @@ Saiem Gilani
   # One season is a ~12 MB download.
   try(load_ncaa_mbb_matchup_stints(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 86,582 × 33
+#> # A tibble: 92,000 × 33
 #>    contest_id season game_date  home   away  game_stint_num period start_seconds
 #>    <chr>       <int> <chr>      <chr>  <chr>          <int>  <int>         <int>
 #>  1 6607169      2027 12/05/2026 Linde… Omaha              1      1             1
@@ -486,7 +486,7 @@ Saiem Gilani
 #>  8 6607169      2027 12/05/2026 Linde… Omaha              8      1           377
 #>  9 6607169      2027 12/05/2026 Linde… Omaha              9      1           387
 #> 10 6607169      2027 12/05/2026 Linde… Omaha             10      1           593
-#> # ℹ 86,572 more rows
+#> # ℹ 91,990 more rows
 #> # ℹ 25 more variables: end_seconds <int>, duration_seconds <int>,
 #> #   matchup_key <chr>, home_lineup_key <chr>, away_lineup_key <chr>,
 #> #   home_lineup <chr>, away_lineup <chr>, end_home_score <int>,
@@ -498,7 +498,7 @@ Saiem Gilani
   # One season is a ~17 MB download.
   try(load_ncaa_mbb_possessions(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 304,852 × 56
+#> # A tibble: 323,944 × 56
 #>    game_date  home   away  period poss_num poss_team home_1 home_2 home_3 home_4
 #>    <chr>      <chr>  <chr>  <int>    <int> <chr>     <chr>  <chr>  <chr>  <chr> 
 #>  1 12/05/2026 Linde… Omaha      1        1 Omaha     MAKHA… MARSA… NOAH.… SHAMI…
@@ -511,7 +511,7 @@ Saiem Gilani
 #>  8 12/05/2026 Linde… Omaha      1        8 Lindenwo… MAKHA… MARSA… NOAH.… SHAMI…
 #>  9 12/05/2026 Linde… Omaha      1        9 Omaha     MAKHA… MARSA… NOAH.… SHAMI…
 #> 10 12/05/2026 Linde… Omaha      1       10 Lindenwo… MAKHA… MARSA… NOAH.… SHAMI…
-#> # ℹ 304,842 more rows
+#> # ℹ 323,934 more rows
 #> # ℹ 46 more variables: home_5 <chr>, away_1 <chr>, away_2 <chr>, away_3 <chr>,
 #> #   away_4 <chr>, away_5 <chr>, home_score <int>, away_score <int>, pts <int>,
 #> #   is_assisted <int>, is_transition <int>, is_garbage_time <int>,
@@ -535,23 +535,29 @@ Saiem Gilani
 # }
 # \donttest{
   try(load_ncaa_mbb_rapm(seasons = most_recent_mbb_season()))
-#> Warning: Failed to read
-#> <https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mbb_rapm/ncaa_mbb_rapm_2027.rds>
-#> after 1 attempt.
-#> ! The result is incomplete: it is missing this file.
-#> ✖ cannot open the connection to
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mbb_rapm/ncaa_mbb_rapm_2027.rds';
-#>   cannot open URL
-#>   'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mbb_rapm/ncaa_mbb_rapm_2027.rds':
-#>   HTTP status was '404 Not Found'
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 0 × 0
+#> # A tibble: 5,093 × 14
+#>    season player_id person_id     player     team  orapm drapm rapm_net off_poss
+#>     <int> <chr>     <chr>         <chr>      <chr> <dbl> <dbl>    <dbl>    <int>
+#>  1   2027 11476490  pa460bb65ae77 MOTIEJUS.… Ariz…  5.98  6.43    12.4       573
+#>  2   2027 11483673  p282bb9c701d5 JOSEPH.TU… Hous…  6.09  5.56    11.6       508
+#>  3   2027 11475953  p846ff4eb8f1e PRYCE.SAN… Nebr…  8.42  2.88    11.3       621
+#>  4   2027 11472863  p6e9d93df6890 TYLER.TAN… Vand…  5.43  5.71    11.1       605
+#>  5   2027 11956217  p2004c1baf42d ADAM.CLARK Ole …  3.66  6.19     9.85      567
+#>  6   2027 11956201  pc795a21e83de FLORY.BID… Loui…  4.33  5.22     9.55      545
+#>  7   2027 11476878  pe706f0f5f849 THOMAS.HA… Flor…  6.26  3.15     9.41      604
+#>  8   2027 11479671  p0fec10ae4c09 ANDREJ.ST… Illi…  7.27  1.99     9.26      466
+#>  9   2027 12156176  p342450be86de TREY.KAUF… Kans…  5.13  3.87     9.00      508
+#> 10   2027 11638858  p28cf4217a661 DEDAN.THO… Hous…  5.60  3.32     8.93      593
+#> # ℹ 5,083 more rows
+#> # ℹ 5 more variables: def_poss <int>, estimand <chr>, orapm_se <dbl>,
+#> #   drapm_se <dbl>, rapm_net_se <dbl>
 # }
 # \donttest{
   # One season is a ~10 MB download.
   try(load_ncaa_mbb_player_box(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 48,174 × 125
+#> # A tibble: 51,153 × 125
 #>    game_date home  away  team  player  mins o_poss   pts   orb   drb   ast   stl
 #>    <chr>     <chr> <chr> <chr> <chr>  <dbl>  <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>
 #>  1 12/05/20… Lind… Omaha Lind… DEREK… 11.9      22     2     0     1     0     1
@@ -564,7 +570,7 @@ Saiem Gilani
 #>  8 12/05/20… Lind… Omaha Lind… NOAH.… 19.0      35     0     1     2     0     0
 #>  9 12/05/20… Lind… Omaha Lind… PARKE… 18.5      33    14     4     2     1     0
 #> 10 12/05/20… Lind… Omaha Lind… SHAMI… 31.7      57    18     1     1     1     2
-#> # ℹ 48,164 more rows
+#> # ℹ 51,143 more rows
 #> # ℹ 113 more variables: blk <dbl>, tov <dbl>, pf <dbl>, ts_pct <dbl>,
 #> #   efg_pct <dbl>, fgm <dbl>, fga <dbl>, fg_pct <dbl>, tpm <dbl>, tpa <dbl>,
 #> #   tp_pct <dbl>, ftm <dbl>, fta <dbl>, ft_pct <dbl>, rimm <dbl>, rima <dbl>,
@@ -575,20 +581,20 @@ Saiem Gilani
 # \donttest{
   try(load_ncaa_mbb_team_box(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 4,290 × 81
+#> # A tibble: 4,564 × 81
 #>    home   away  team   mins o_mins d_mins o_poss d_poss  ortg  drtg netrtg   pts
 #>    <chr>  <chr> <chr> <dbl>  <dbl>  <dbl>  <dbl>  <dbl> <dbl> <dbl>  <dbl> <dbl>
-#>  1 Linde… Omaha Lind…  39.3   19.8   19.6     71     70 100   120    -20      71
-#>  2 Linde… Omaha Omaha  39.3   19.6   19.8     70     71 120   100     20      84
-#>  3 Linde… East… East…  39.4   25.4   13.9     73     72  60.3 160.   -99.4    44
-#>  4 Linde… East… Lind…  39.4   13.9   25.4     72     73 160.   60.3   99.4   115
-#>  5 Linde… Miss… Lind…  39.4   17.1   22.4     80     79 136.   75.9   60.3   109
-#>  6 Linde… Miss… Miss…  39.4   22.4   17.1     79     80  75.9 136.   -60.3    60
-#>  7 TCU    Lind… Lind…  39.6   21.0   18.7     75     77  78.7 127.   -48.6    59
-#>  8 TCU    Lind… TCU    39.6   18.7   21.0     77     75 127.   78.7   48.6    98
-#>  9 Nebra… Lind… Lind…  39.5   20.3   19.2     79     78  75.9 121.   -44.6    60
-#> 10 Nebra… Lind… Nebr…  39.5   19.2   20.3     78     79 121.   75.9   44.6    94
-#> # ℹ 4,280 more rows
+#>  1 Linde… Omaha Lind…  39.3   19.8   19.6     71     70 100   120   -20       71
+#>  2 Linde… Omaha Omaha  39.3   19.6   19.8     70     71 120   100    20       84
+#>  3 Linde… NIU   Lind…  39.3   17.1   22.2     69     70  97.1  87.1   9.96    67
+#>  4 Linde… NIU   NIU    39.3   22.2   17.1     70     69  87.1  97.1  -9.96    61
+#>  5 Linde… East… East…  39.4   25.4   13.9     73     72  60.3 160.  -99.4     44
+#>  6 Linde… East… Lind…  39.4   13.9   25.4     72     73 160.   60.3  99.4    115
+#>  7 Linde… Miss… Lind…  39.4   17.1   22.4     80     79 136.   75.9  60.3    109
+#>  8 Linde… Miss… Miss…  39.4   22.4   17.1     79     80  75.9 136.  -60.3     60
+#>  9 TCU    Lind… Lind…  39.6   21.0   18.7     75     77  78.7 127.  -48.6     59
+#> 10 TCU    Lind… TCU    39.6   18.7   21.0     77     75 127.   78.7  48.6     98
+#> # ℹ 4,554 more rows
 #> # ℹ 69 more variables: d_pts <dbl>, fga <dbl>, d_fga <dbl>, fgm <dbl>,
 #> #   d_fgm <dbl>, tpa <dbl>, d_tpa <dbl>, tpm <dbl>, d_tpm <dbl>, fta <dbl>,
 #> #   d_fta <dbl>, ftm <dbl>, d_ftm <dbl>, rima <dbl>, d_rima <dbl>, rimm <dbl>,
@@ -599,20 +605,20 @@ Saiem Gilani
 # \donttest{
   try(load_ncaa_mbb_rosters(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 9,600 × 4
+#> # A tibble: 9,740 × 4
 #>    season team               player                  games
 #>     <int> <chr>              <chr>                   <int>
-#>  1   2027 A&M-Corpus Christi BEAU.BILLINGSLEY           10
-#>  2   2027 A&M-Corpus Christi BINAEL.BASIL               10
-#>  3   2027 A&M-Corpus Christi BRYSON.WHEATFALL            6
-#>  4   2027 A&M-Corpus Christi CEDRIC.HORTON               2
-#>  5   2027 A&M-Corpus Christi CJ.WORSHAM                  9
-#>  6   2027 A&M-Corpus Christi DAMARION.WINSTON            9
-#>  7   2027 A&M-Corpus Christi DAN.MUKUNA                 10
-#>  8   2027 A&M-Corpus Christi DANIEL.MICHELINIJACKSON    10
-#>  9   2027 A&M-Corpus Christi DESMOND.KENT               10
-#> 10   2027 A&M-Corpus Christi ISAIAH.LEWIS               10
-#> # ℹ 9,590 more rows
+#>  1   2027 A&M-Corpus Christi BEAU.BILLINGSLEY           11
+#>  2   2027 A&M-Corpus Christi BINAEL.BASIL               11
+#>  3   2027 A&M-Corpus Christi BRYSON.WHEATFALL            7
+#>  4   2027 A&M-Corpus Christi CEDRIC.HORTON               3
+#>  5   2027 A&M-Corpus Christi CJ.WORSHAM                 10
+#>  6   2027 A&M-Corpus Christi DAMARION.WINSTON           10
+#>  7   2027 A&M-Corpus Christi DAN.MUKUNA                 11
+#>  8   2027 A&M-Corpus Christi DANIEL.MICHELINIJACKSON    11
+#>  9   2027 A&M-Corpus Christi DESMOND.KENT               11
+#> 10   2027 A&M-Corpus Christi ISAIAH.LEWIS               11
+#> # ℹ 9,730 more rows
 # }
 # \donttest{
   try(load_ncaa_mbb_team_rosters(seasons = most_recent_mbb_season()))
@@ -637,20 +643,20 @@ Saiem Gilani
 # \donttest{
   try(load_ncaa_mbb_schedule(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 2,145 × 7
-#>    contest_id game_date  home         away         home_score away_score season
-#>    <chr>      <chr>      <chr>        <chr>             <int>      <int>  <int>
-#>  1 6607169    12/05/2026 Lindenwood   Omaha                71         84   2027
-#>  2 6607173    11/07/2026 Lindenwood   East-West U.        115         44   2027
-#>  3 6607197    12/08/2026 Lindenwood   Mission U.          109         60   2027
-#>  4 6607592    11/02/2026 TCU          Lindenwood           98         59   2027
-#>  5 6607593    11/11/2026 Nebraska     Lindenwood           94         60   2027
-#>  6 6607594    11/13/2026 Omaha        Lindenwood           67         56   2027
-#>  7 6607597    11/17/2026 UNI          Lindenwood           81         74   2027
-#>  8 6607601    11/24/2026 Lindenwood   New Haven            60         63   2027
-#>  9 6607603    11/25/2026 Stony Brook  Lindenwood           69         63   2027
-#> 10 6607608    11/30/2026 Missouri St. Lindenwood           61         84   2027
-#> # ℹ 2,135 more rows
+#> # A tibble: 2,282 × 7
+#>    contest_id game_date  home        away         home_score away_score season
+#>    <chr>      <chr>      <chr>       <chr>             <int>      <int>  <int>
+#>  1 6607169    12/05/2026 Lindenwood  Omaha                71         84   2027
+#>  2 6607172    12/12/2026 Lindenwood  NIU                  67         61   2027
+#>  3 6607173    11/07/2026 Lindenwood  East-West U.        115         44   2027
+#>  4 6607197    12/08/2026 Lindenwood  Mission U.          109         60   2027
+#>  5 6607592    11/02/2026 TCU         Lindenwood           98         59   2027
+#>  6 6607593    11/11/2026 Nebraska    Lindenwood           94         60   2027
+#>  7 6607594    11/13/2026 Omaha       Lindenwood           67         56   2027
+#>  8 6607597    11/17/2026 UNI         Lindenwood           81         74   2027
+#>  9 6607601    11/24/2026 Lindenwood  New Haven            60         63   2027
+#> 10 6607603    11/25/2026 Stony Brook Lindenwood           69         63   2027
+#> # ℹ 2,272 more rows
 # }
 # \donttest{
   try(load_ncaa_mbb_team_ids(seasons = most_recent_mbb_season()))

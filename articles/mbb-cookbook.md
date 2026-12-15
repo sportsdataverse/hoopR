@@ -489,15 +489,15 @@ espn_mbb_standings(year = season)
 #>    team_id team             conference avgpointsagainst avgpointsfor gamesbehind
 #>      <int> <chr>            <chr>                 <dbl>        <dbl>       <dbl>
 #>  1    2066 Binghamton Bear… America E…             69.2         69           0  
-#>  2    2349 UMass Lowell Ri… America E…             66.8         71.6         0  
-#>  3     160 New Hampshire W… America E…             66.2         65.1         1  
-#>  4    2378 UMBC Retrievers  America E…             72.2         66.3         1.5
+#>  2    2349 UMass Lowell Ri… America E…             67.2         71.2         0.5
+#>  3     160 New Hampshire W… America E…             67.8         65.8         1.5
+#>  4    2378 UMBC Retrievers  America E…             71.5         65.2         2  
 #>  5    2803 Bryant Bulldogs  America E…             69.5         65.6         2.5
-#>  6     311 Maine Black Bea… America E…             73.1         68.1         2.5
-#>  7     399 UAlbany Great D… America E…             77.9         69.8         3  
-#>  8     261 Vermont Catamou… America E…             74.2         72.5         3.5
-#>  9    2885 NJIT Highlanders America E…             76.8         61.7         4.5
-#> 10    2724 Wichita State S… American …             70.8         85.5         0  
+#>  6     311 Maine Black Bea… America E…             73.2         66.7         3  
+#>  7     399 UAlbany Great D… America E…             79.9         70           3.5
+#>  8     261 Vermont Catamou… America E…             74.4         72.3         4  
+#>  9    2885 NJIT Highlanders America E…             75.7         60.9         5  
+#> 10    2429 Charlotte 49ers  American …             67.1         77.8         0  
 #> # ℹ 355 more rows
 #> # ℹ 81 more variables: leaguewinpercent <dbl>, losses <dbl>, playoffseed <dbl>,
 #> #   pointdifferential <chr>, pointsagainst <dbl>, pointsfor <dbl>,

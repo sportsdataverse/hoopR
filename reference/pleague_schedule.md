@@ -100,7 +100,7 @@ lists every function in this family.
 # \donttest{
   try(pleague_schedule(season = 2025))
 #> ── P. LEAGUE+ Schedule from pleagueofficial.com ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-12 06:45:28 UTC
+#> ℹ Data updated: 2026-12-15 02:11:00 UTC
 #> # A tibble: 48 × 23
 #>    season season_slug stage   gid date       weekday_zh time  starred game_label
 #>     <int> <chr>       <chr> <int> <date>     <chr>      <chr> <lgl>   <chr>     

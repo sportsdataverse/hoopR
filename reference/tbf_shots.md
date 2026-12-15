@@ -75,22 +75,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(tbf_shots(match_id = 346279))
-#> ── TBF Shots ──────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-12 06:46:35 UTC
-#> # A tibble: 123 × 10
-#>    match_id period period_type side  shot_player_id player_name    jersey_number
-#>       <int>  <int>       <int> <chr>          <int> <chr>          <chr>        
-#>  1   346279      1           1 away         2814324 Quentin Peter… 77           
-#>  2   346279      1           1 home         2814314 Terrell Carte… 5            
-#>  3   346279      1           1 away         2814324 Quentin Peter… 77           
-#>  4   346279      1           1 away         2814322 Damien Jeffer… 23           
-#>  5   346279      1           1 away         2814320 Boubacar Toure 21           
-#>  6   346279      1           1 away         2814320 Boubacar Toure 21           
-#>  7   346279      1           1 home         2511112 Yiğitcan Sayb… 3            
-#>  8   346279      1           1 home         2511112 Yiğitcan Sayb… 3            
-#>  9   346279      1           1 home         2814319 Gabe Brown     44           
-#> 10   346279      1           1 home         2814317 Bryce Jones    32           
-#> # ℹ 113 more rows
-#> # ℹ 3 more variables: x <int>, y <int>, made <lgl>
+#> Error in tbf_shots(match_id = 346279) : 
+#>   miniappapi.tbf.org.tr/webapi-service/api/Match/mac-header answered HTTP
+#> 403: <!DOCTYPE html><html lang="en-US"><head><title>Just a
+#> moment...</title><meta http-equiv="Content-Type" content="text/html;
+#> charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta nam
 # }
 ```

@@ -188,6 +188,15 @@ in full in the sections below.
 
 #### **Behavior changes**
 
+- [`nba_possession_lineups()`](https://hoopR.sportsdataverse.org/reference/nba_possession_lineups.md)
+  picks the home and away teams as sportsdataverse-py’s
+  `_pick_home_away()` does: the pair of two different teams with the
+  most rows filed under their own side, ties to the smaller id. It took
+  the first row of each side, so one row the feed files under the wrong
+  side could make both sides the same team. A game whose sides never
+  show two different teams now returns no possessions, as in
+  sportsdataverse-py.
+
 - [`nba_shot_zones()`](https://hoopR.sportsdataverse.org/reference/nba_shot_zones.md)
   puts a two in the `restricted_area` by sportsdataverse-py’s shared rim
   (sportsdataverse-py

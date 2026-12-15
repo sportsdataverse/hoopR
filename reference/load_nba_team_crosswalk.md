@@ -205,7 +205,7 @@ load_nba_team_crosswalk(seasons = most_recent_nba_season())
 # \donttest{
 load_nba_schedule_crosswalk(seasons = most_recent_nba_season())
 #> ── NBA schedule crosswalk (ESPN / NBA Stats) ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-11 16:30:50 UTC
+#> ℹ Data updated: 2026-12-14 16:30:50 UTC
 #> # A tibble: 1,231 × 16
 #>    season season_type game_date  home_espn_team_id away_espn_team_id
 #>     <int> <chr>       <date>                 <int>             <int>
@@ -228,8 +228,8 @@ load_nba_schedule_crosswalk(seasons = most_recent_nba_season())
 # \donttest{
 load_nba_player_crosswalk(seasons = most_recent_nba_season())
 #> ── NBA player crosswalk (ESPN / NBA Stats / Fox) ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-11 18:02:33 UTC
-#> # A tibble: 520 × 21
+#> ℹ Data updated: 2026-12-14 18:05:35 UTC
+#> # A tibble: 526 × 21
 #>    season espn_team_id team_abbreviation player_name         espn_athlete_id
 #>     <int>        <int> <chr>             <chr>                         <int>
 #>  1   2027            1 ATL               aaron wiggins               4397183
@@ -242,7 +242,7 @@ load_nba_player_crosswalk(seasons = most_recent_nba_season())
 #>  8   2027            1 ATL               jalen wilson                4431714
 #>  9   2027            1 ATL               jock landale                3146557
 #> 10   2027            1 ATL               kingston flemings           5149077
-#> # ℹ 510 more rows
+#> # ℹ 516 more rows
 #> # ℹ 16 more variables: espn_full_name <chr>, espn_jersey <chr>,
 #> #   espn_position <chr>, nba_player_id <int>, nba_player_name <chr>,
 #> #   nba_jersey_num <chr>, nba_position <chr>, fox_athlete_id <chr>,
@@ -253,20 +253,20 @@ load_nba_player_crosswalk(seasons = most_recent_nba_season())
 # \donttest{
 load_mbb_team_crosswalk(seasons = most_recent_mbb_season())
 #> ── MBB team crosswalk (ESPN / Fox / Torvik / KenPom) ──────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-11-24 09:18:15 UTC
+#> ℹ Data updated: 2026-12-13 00:26:41 UTC
 #> # A tibble: 365 × 27
 #>    season espn_team_id espn_abbreviation espn_display_name       espn_short_name
 #>     <int>        <int> <chr>             <chr>                   <chr>          
-#>  1   2027         2000 ACU               Abilene Christian Wild… Abilene Chrstn 
-#>  2   2027         2005 AF                Air Force Falcons       Air Force      
-#>  3   2027         2006 AKR               Akron Zips              Akron          
-#>  4   2027         2010 AAMU              Alabama A&M Bulldogs    Alabama A&M    
-#>  5   2027          333 ALA               Alabama Crimson Tide    Alabama        
-#>  6   2027         2011 ALST              Alabama State Hornets   Alabama St     
-#>  7   2027         2016 ALCN              Alcorn State Braves     Alcorn St      
-#>  8   2027           44 AMER              American University Ea… American       
-#>  9   2027         2026 APP               App State Mountaineers  App State      
-#> 10   2027            9 ASU               Arizona State Sun Devi… Arizona St     
+#>  1   2027          158 NEB               Nebraska Cornhuskers    Nebraska       
+#>  2   2027          249 UNT               North Texas Mean Green  North Texas    
+#>  3   2027          235 MEM               Memphis Tigers          Memphis        
+#>  4   2027          213 PSU               Penn State Nittany Lio… Penn State     
+#>  5   2027          194 OSU               Ohio State Buckeyes     Ohio State     
+#>  6   2027         2636 UTSA              UTSA Roadrunners        UTSA           
+#>  7   2027         2226 FAU               Florida Atlantic Owls   FAU            
+#>  8   2027         2429 CLT               Charlotte 49ers         Charlotte      
+#>  9   2027          120 MD                Maryland Terrapins      Maryland       
+#> 10   2027           62 HAW               Hawai'i Rainbow Warrio… Hawai'i        
 #> # ℹ 355 more rows
 #> # ℹ 22 more variables: espn_location <chr>, espn_mascot <chr>,
 #> #   espn_conference <chr>, fox_team_id <chr>, fox_team_name <chr>,
@@ -278,7 +278,7 @@ load_mbb_team_crosswalk(seasons = most_recent_mbb_season())
 # \donttest{
 load_mbb_schedule_crosswalk(seasons = most_recent_mbb_season())
 #> ── MBB schedule crosswalk (ESPN / Torvik) ─────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-12 00:49:54 UTC
+#> ℹ Data updated: 2026-12-14 12:40:54 UTC
 #> # A tibble: 6,125 × 15
 #>    season game_date  home_espn_team_id away_espn_team_id espn_game_id bart_muid 
 #>     <int> <date>                 <int>             <int>        <int> <chr>     
@@ -300,21 +300,21 @@ load_mbb_schedule_crosswalk(seasons = most_recent_mbb_season())
 # \donttest{
 load_mbb_player_crosswalk(seasons = most_recent_mbb_season())
 #> ── MBB player crosswalk (ESPN / Fox) ──────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-11 16:32:01 UTC
-#> # A tibble: 5,578 × 19
-#>    season espn_team_id team_abbreviation player_name        espn_athlete_id
-#>     <int>        <int> <chr>             <chr>                        <int>
-#>  1   2027         2000 ACU               evan boisdur               5313910
-#>  2   2027         2000 ACU               noah bolanga               5245765
-#>  3   2027         2000 ACU               isaac dye                  5314820
-#>  4   2027         2000 ACU               drew haffner               5461594
-#>  5   2027         2000 ACU               cade hornecker             5107885
-#>  6   2027         2000 ACU               xabi lopez                 5461597
-#>  7   2027         2000 ACU               willan marie anais         5461596
-#>  8   2027         2000 ACU               isaiah neyhart             5314819
-#>  9   2027         2000 ACU               timeo pons                 5315586
-#> 10   2027         2000 ACU               yaniel rivera              5177702
-#> # ℹ 5,568 more rows
+#> ℹ Data updated: 2026-12-13 18:03:08 UTC
+#> # A tibble: 5,583 × 19
+#>    season espn_team_id team_abbreviation player_name     espn_athlete_id
+#>     <int>        <int> <chr>             <chr>                     <int>
+#>  1   2027          158 NEB               kadyn betts             5105819
+#>  2   2027          158 NEB               henry burt              5105828
+#>  3   2027          158 NEB               will cooper             5248172
+#>  4   2027          158 NEB               leo curtis              5263670
+#>  5   2027          158 NEB               taj degourville         4873147
+#>  6   2027          158 NEB               connor essegian         5105861
+#>  7   2027          158 NEB               braden frager           5239571
+#>  8   2027          158 NEB               cale jacobsen           5105827
+#>  9   2027          158 NEB               boden kapke             5103631
+#> 10   2027          158 NEB               jacob lanier            5144502
+#> # ℹ 5,573 more rows
 #> # ℹ 14 more variables: espn_full_name <chr>, espn_jersey <chr>,
 #> #   espn_position <chr>, fox_athlete_id <chr>, fox_player <chr>,
 #> #   fox_jersey <chr>, fox_position_group <chr>, yahoo_player_id <chr>,

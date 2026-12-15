@@ -81,8 +81,8 @@ lists every function in this family.
 # \donttest{
   try(scb_games())
 #> ── BBL/DBBL Games from the SCB API ────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-12 06:45:42 UTC
-#> # A tibble: 325 × 89
+#> ℹ Data updated: 2026-12-15 02:11:14 UTC
+#> # A tibble: 328 × 89
 #>    league season season_id game_id competition stage       status scheduled_time
 #>    <chr>   <int>     <int> <chr>   <chr>       <chr>       <chr>  <chr>         
 #>  1 bbl      2027      2026 2006720 BBL_CUP     FIRST_ROUND OFFIC… 2026-09-10T16…
@@ -95,7 +95,7 @@ lists every function in this family.
 #>  8 bbl      2027      2026 2006725 BBL_CUP     FIRST_ROUND OFFIC… 2026-09-13T16…
 #>  9 bbl      2027      2026 2006920 BBL         MAIN_ROUND  OFFIC… 2026-09-18T18…
 #> 10 bbl      2027      2026 2006923 BBL         MAIN_ROUND  OFFIC… 2026-09-19T16…
-#> # ℹ 315 more rows
+#> # ℹ 318 more rows
 #> # ℹ 81 more variables: match_day <int>, is_tbd <lgl>, is_hidden <lgl>,
 #> #   home_team_id <chr>, home_season_team_id <chr>, home_team_name <chr>,
 #> #   home_tlc <chr>, home_is_foreign <lgl>, home_rank <int>, home_streak <chr>,

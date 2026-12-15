@@ -88,29 +88,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(tbf_standings(competition = "bsl", season = 2027))
-#> ── TBF Standings ──────────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-12 06:46:36 UTC
-#> # A tibble: 16 × 18
-#>    season competition group activity_id team_process_id team_name     week  rank
-#>     <int> <chr>       <chr>       <int>           <int> <chr>        <int> <int>
-#>  1   2027 bsl         NA          22214          265991 BAHÇEŞEHİR …    11     1
-#>  2   2027 bsl         NA          22214          266025 FENERBAHÇE …    11     2
-#>  3   2027 bsl         NA          22214          266030 TÜRK TELEKOM    11     3
-#>  4   2027 bsl         NA          22214          265990 ANADOLU EFES    11     4
-#>  5   2027 bsl         NA          22214          266026 GALATASARAY…    11     5
-#>  6   2027 bsl         NA          22214          265992 BEŞİKTAŞ FU…    11     6
-#>  7   2027 bsl         NA          22214          266027 KARŞIYAKA       11     7
-#>  8   2027 bsl         NA          22214          266048 ALİAĞA PETK…    11     8
-#>  9   2027 bsl         NA          22214          265994 GLİNT ÇAYIR…    11     9
-#> 10   2027 bsl         NA          22214          265993 PİZZABULLS …    11    10
-#> 11   2027 bsl         NA          22214          265995 TOFAŞ           11    11
-#> 12   2027 bsl         NA          22214          266029 TRABZONSPOR     11    12
-#> 13   2027 bsl         NA          22214          268222 BİOTEKNO KÖ…    11    13
-#> 14   2027 bsl         NA          22214          266024 ESENLER ERO…    11    14
-#> 15   2027 bsl         NA          22214          266028 YUKATEL DEN…    11    15
-#> 16   2027 bsl         NA          22214          266176 BURSASPOR B…    11    16
-#> # ℹ 10 more variables: played <int>, won <int>, lost <int>, points_for <int>,
-#> #   points_against <int>, points <int>, head_to_head_points <int>,
-#> #   head_to_head_diff <int>, total_diff <int>, excluded <int>
+#> Error in tbf_standings(competition = "bsl", season = 2027) : 
+#> miniappapi.tbf.org.tr/webapi-service/api/League/get-leagues-and-seasons-by-prefix
+#> answered HTTP 403: <!DOCTYPE html><html lang="en-US"><head><title>Just a
+#> moment...</title><meta http-equiv="Content-Type" content="text/html;
+#> charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta nam
 # }
 ```

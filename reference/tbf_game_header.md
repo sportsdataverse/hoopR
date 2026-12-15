@@ -74,18 +74,10 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(tbf_game_header(match_id = 346279))
-#> ── TBF Game Header ────────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-12 06:46:25 UTC
-#> # A tibble: 1 × 27
-#>   match_id match_code genius_id activity_id activity_name season_id season_label
-#>      <int> <chr>          <int>       <int> <chr>             <int> <chr>       
-#> 1   346279 1EA4917      2913588       22214 BSL 2026-2027       174 2026-2027   
-#> # ℹ 20 more variables: season <int>, tipoff <dttm>, status_id <int>,
-#> #   status <chr>, venue <chr>, attendance <int>, has_overtime <lgl>,
-#> #   broadcast_channel <chr>, home_team_process_id <int>, home_team <chr>,
-#> #   home_coach <chr>, home_score <int>, away_team_process_id <int>,
-#> #   away_team <chr>, away_coach <chr>, away_score <int>, referee <chr>,
-#> #   first_assistant_referee <chr>, second_assistant_referee <chr>,
-#> #   commissioner <chr>
+#> Error in tbf_game_header(match_id = 346279) : 
+#>   miniappapi.tbf.org.tr/webapi-service/api/Match/mac-header answered HTTP
+#> 403: <!DOCTYPE html><html lang="en-US"><head><title>Just a
+#> moment...</title><meta http-equiv="Content-Type" content="text/html;
+#> charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta nam
 # }
 ```

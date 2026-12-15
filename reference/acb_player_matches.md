@@ -58,8 +58,8 @@ lists every function in this family.
 # \donttest{
   try(acb_player_matches(player_id = 20209407, season = 2027))
 #> ── ACB Player Matches from api2.acb.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-12 06:35:59 UTC
-#> # A tibble: 11 × 42
+#> ℹ Data updated: 2026-12-15 01:59:58 UTC
+#> # A tibble: 12 × 42
 #>    player_id match_id round_type round_number date                home_team_id
 #>        <int>    <int> <chr>             <int> <dttm>                     <int>
 #>  1  20209407   105383 LR                    1 2026-09-27 17:00:00         4476
@@ -73,6 +73,7 @@ lists every function in this family.
 #>  9  20209407   105455 LR                    9 2026-11-22 18:00:00         4476
 #> 10  20209407   105461 LR                   10 2026-12-06 11:30:00         4476
 #> 11  20209407   105467 LR                   11 2026-12-08 16:00:00         4480
+#> 12  20209407   105475 LR                   12 2026-12-12 20:00:00         4464
 #> # ℹ 36 more variables: home_club_id <int>, home_team <chr>,
 #> #   home_team_abbr <chr>, away_team_id <int>, away_club_id <int>,
 #> #   away_team <chr>, away_team_abbr <chr>, edition_id <int>, season <int>,

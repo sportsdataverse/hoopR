@@ -49,14 +49,14 @@ lists every function in this family.
 # \donttest{
   try(vtb_infobasket_player_season_stats(person_id = 423011))
 #> ── VTB Infobasket Player Season Stats from org.infobasket.su ──── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-12 06:47:00 UTC
+#> ℹ Data updated: 2026-12-15 02:12:38 UTC
 #> # A tibble: 4 × 48
-#>   person_id season season_name_ru  season_name_en   team_short_name_ru
-#>       <int>  <int> <chr>           <chr>            <chr>             
-#> 1    423011   2027 Сезон 2026/2027 Season 2026/2027 Локомотив-Кубань  
-#> 2    423011   2026 Сезон 2025/2026 Season 2025/2026 Локомотив-К       
-#> 3    423011   2025 Сезон 2024/2025 Season 2024/2025 Локомотив-К       
-#> 4    423011   2024 Сезон 2023/2024 Season 2023/2024 Локомотив-К       
+#>   person_id season season_name_ru  season_name_en  team_short_name_ru
+#>       <int>  <int> <chr>           <chr>           <chr>             
+#> 1    423011   2027 Сезон 2026/2027 Сезон 2026/2027 Локомотив-Кубань  
+#> 2    423011   2026 Сезон 2025/2026 Сезон 2025/2026 Локомотив-К       
+#> 3    423011   2025 Сезон 2024/2025 Сезон 2024/2025 Локомотив-К       
+#> 4    423011   2024 Сезон 2023/2024 Сезон 2023/2024 Локомотив-К       
 #> # ℹ 43 more variables: team_short_name_en <chr>, team_name_ru <chr>,
 #> #   team_name_en <chr>, team_region_name_ru <chr>, team_region_name_en <chr>,
 #> #   team_id <int>, game_count <int>, in_game_count <int>, start_count <int>,
