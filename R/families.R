@@ -56,9 +56,11 @@
 #' @param unit What one row is ("player", "game", ...), for a single data
 #'   frame.
 #' @param class `"hoopR_data"` (default), `"tibble"` or `"data frame"`.
+#' @param db `TRUE` for a loader with `dbConnection` / `tablename`: adds that a
+#'   database write returns `NULL` instead.
 #' @return Character vector of roxygen lines.
 #' @noRd
-.returns_rd <- function(fn, inline = TRUE, unit = NULL, class = "hoopR_data") {
+.returns_rd <- function(fn, inline = TRUE, unit = NULL, class = "hoopR_data", db = FALSE) {
   if (is.null(.returns_cache$rc)) {
     .returns_cache$rc <- utils::read.csv("data-raw/return_columns.csv", stringsAsFactors = FALSE,
                                           na.strings = "", colClasses = "character", encoding = "UTF-8")
@@ -80,6 +82,10 @@
   } else {
     elems <- trimws(unlist(strsplit(comps, " / ", fixed = TRUE)))
     lead <- paste0("A named list of ", noun, "s: ", paste0("`", elems, "`", collapse = ", "), ".")
+  }
+  if (db) {
+    lead <- paste(lead, "When both `dbConnection` and `tablename` are supplied, the rows are",
+                  "appended to that table and `NULL` is returned instead.")
   }
   if (!inline) {
     sub_call <- paste0("`subset(return_columns, fn == \"", fn, "\")`")

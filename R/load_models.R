@@ -71,8 +71,8 @@ NULL
 #' @rdname load_nba_current_impact
 #' @author Saiem Gilani
 #' @param seasons A vector of 4-digit season-ending years (`2026` = 2025-26),
-#'   like [load_nba_player_impact()]. Published coverage runs 2007 through
-#'   2026, with no gaps; the default [most_recent_nba_season()] falls back to
+#'   like [load_nba_player_impact()]. Published coverage runs from 2007
+#'   (2006-07) to the current season, with no gaps; the default [most_recent_nba_season()] falls back to
 #'   the newest published season with a message. Pass `seasons = TRUE` for
 #'   every published season. (Min: 2007)
 #' @param ... Additional arguments passed to an underlying function that writes
@@ -88,7 +88,7 @@ NULL
 #'   season, this says what to expect from him on a date. Produced by the
 #'   sportsdataverse-py `nba_current_impact()` model (published by
 #'   `hoopR-nba-stats-data`'s `nba_model_publish current-impact`); `player_id`
-#'   is the NBA Stats `person_id`. Coverage is 2007 (2006-07) to 2026.
+#'   is the NBA Stats `person_id`. Coverage starts with 2007 (2006-07).
 #' @eval .returns_rd("load_nba_current_impact", unit = "player per as-of date")
 #' @source The `nba_current_impact` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_current_impact>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
 #' @export
@@ -106,6 +106,239 @@ load_nba_current_impact <- function(seasons = most_recent_nba_season(),
                        first = 2007, last = most_recent_nba_season(),
                        default = missing(seasons), offset = 0L, ext = "rds",
                        dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+
+# The hoopR-nba-stats-data model releases below publish one parquet per
+# END-year season (`{tag}/{stem}_{season}.parquet`, through the current
+# season); the sportsdataverse-py loaders of the same names read the same
+# files unchanged. NBA Stats ids are integer, `game_id` / `lineup_id` stay
+# character.
+.load_nba_model_release <- function(fn, tag, stem, first, seasons, default,
+                                    dbConnection, tablename, ...) {
+  .load_release_assets(fn, tag, list(list(stem = stem, stamps = list())), seasons,
+                       first = first, last = most_recent_nba_season(),
+                       default = default, offset = 0L,
+                       id_cols = c("player_id", "person_id", "team_id", "offense_team_id"),
+                       dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+#' **Load NBA shot-value (shooting above expectation) ratings**
+#' @name load_nba_shot_value
+NULL
+#' @title
+#' **Load NBA shot-value ratings (makes and points above the shot-make model) from the data repo**
+#' @rdname load_nba_shot_value
+#' @author Saiem Gilani
+#' @param seasons A vector of 4-digit season-ending years (`2026` = 2025-26).
+#'   Published coverage runs from 1997 (1996-97) to the current season, with
+#'   no gaps; the default [most_recent_nba_season()] falls back to the newest
+#'   published season with a message. Pass `seasons = TRUE` for every
+#'   published season. (Min: 1997)
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @family Model Dataset loader functions
+#' @description Loads the `nba_shot_value` release's season table: one row per
+#'   shooter per season (regular-season located field-goal attempts, players
+#'   with 50 or more), with makes and points above the shot-make model's
+#'   expectation, regressed shooting talent and shot-selection quality.
+#'   [load_nba_shot_xfg()] reads the per-attempt scores behind it.
+#'
+#'   The shot-make booster was trained on the 2022-23 to 2024-25 regular
+#'   seasons and its walk-forward check starts in 2018-19, so `xfg` before
+#'   then is not validated (recentering still matches each season's make
+#'   rate). It reads the play-by-play shot label, so it credits part of the
+#'   shooter's skill to the shot. Matches the sportsdataverse-py
+#'   `load_nba_shot_value()` loader.
+#' @eval .returns_rd("load_nba_shot_value", unit = "shooter per season", db = TRUE)
+#' @source The `nba_shot_value` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_shot_value>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @export
+#' @examples
+#' \donttest{
+#'   try(load_nba_shot_value(seasons = 2026))
+#' }
+load_nba_shot_value <- function(seasons = most_recent_nba_season(),
+                                ...,
+                                dbConnection = NULL, tablename = NULL) {
+  .load_nba_model_release("load_nba_shot_value", "nba_shot_value", "nba_shot_value", 1997,
+                          seasons, missing(seasons), dbConnection, tablename, ...)
+}
+
+#' **Load NBA shot-make (xFG) scores per field-goal attempt**
+#' @name load_nba_shot_xfg
+NULL
+#' @title
+#' **Load NBA shot-make (xFG) scores per field-goal attempt from the data repo**
+#' @rdname load_nba_shot_xfg
+#' @author Saiem Gilani
+#' @inheritParams load_nba_shot_value
+#' @family Model Dataset loader functions
+#' @description Loads the `nba_shot_value` release's attempt table: one row
+#'   per field-goal attempt, scored by the shot-make model (`xfg`, `xpoints`).
+#'   Every season type is included (`season_type_id`); the recentering shift
+#'   is fit on the regular season. [load_nba_shot_value()] reads the
+#'   per-shooter season table built from it.
+#'
+#'   The shot-make booster was trained on the 2022-23 to 2024-25 regular
+#'   seasons and its walk-forward check starts in 2018-19, so `xfg` before
+#'   then is not validated (recentering still matches each season's make
+#'   rate). It reads the play-by-play shot label, so it credits part of the
+#'   shooter's skill to the shot. Matches the sportsdataverse-py
+#'   `load_nba_shot_xfg()` loader.
+#' @eval .returns_rd("load_nba_shot_xfg", unit = "field-goal attempt", db = TRUE)
+#' @source The `nba_shot_value` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_shot_value>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @export
+#' @examples
+#' \donttest{
+#'   try(load_nba_shot_xfg(seasons = 2026))
+#' }
+load_nba_shot_xfg <- function(seasons = most_recent_nba_season(),
+                              ...,
+                              dbConnection = NULL, tablename = NULL) {
+  .load_nba_model_release("load_nba_shot_xfg", "nba_shot_value", "nba_shot_xfg", 1997,
+                          seasons, missing(seasons), dbConnection, tablename, ...)
+}
+
+#' **Load NBA player-tracking value ratings**
+#' @name load_nba_tracking_value
+NULL
+#' @title
+#' **Load NBA player-tracking value ratings from the data repo**
+#' @rdname load_nba_tracking_value
+#' @author Saiem Gilani
+#' @param seasons A vector of 4-digit season-ending years (`2026` = 2025-26).
+#'   Published coverage runs from 2014 (2013-14) to the current season, with
+#'   no gaps; the default [most_recent_nba_season()] falls back to the newest
+#'   published season with a message. Pass `seasons = TRUE` for every
+#'   published season. (Min: 2014)
+#' @inheritParams load_nba_shot_value
+#' @family Model Dataset loader functions
+#' @description Loads the `nba_tracking_value` release: one row per player
+#'   per season from stats.nba.com's player-tracking tables (regular-season
+#'   totals), with rebounding, passing, drive, shot-diet, touch and
+#'   rim-protection value over a role-bucket expectation. Matches the
+#'   sportsdataverse-py `load_nba_tracking_value()` loader.
+#' @eval .returns_rd("load_nba_tracking_value", unit = "player per season", db = TRUE)
+#' @source The `nba_tracking_value` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_tracking_value>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @export
+#' @examples
+#' \donttest{
+#'   try(load_nba_tracking_value(seasons = 2026))
+#' }
+load_nba_tracking_value <- function(seasons = most_recent_nba_season(),
+                                    ...,
+                                    dbConnection = NULL, tablename = NULL) {
+  .load_nba_model_release("load_nba_tracking_value", "nba_tracking_value", "nba_tracking_value",
+                          2014, seasons, missing(seasons), dbConnection, tablename, ...)
+}
+
+#' **Load NBA team play-type ratings**
+#' @name load_nba_playtype
+NULL
+#' @title
+#' **Load NBA team play-type ratings (opponent-adjusted Synergy efficiency) from the data repo**
+#' @rdname load_nba_playtype
+#' @author Saiem Gilani
+#' @param seasons A vector of 4-digit season-ending years (`2026` = 2025-26).
+#'   Published coverage runs from 2016 (2015-16) to the current season, with
+#'   no gaps; the default [most_recent_nba_season()] falls back to the newest
+#'   published season with a message. Pass `seasons = TRUE` for every
+#'   published season. (Min: 2016)
+#' @inheritParams load_nba_shot_value
+#' @family Model Dataset loader functions
+#' @description Loads the `nba_playtype` release: one row per team per
+#'   season, with opponent-adjusted points per possession by Synergy play
+#'   type and the offense's play-type frequencies. [load_nba_stats_synergy()]
+#'   reads the raw Synergy splits. Matches the sportsdataverse-py
+#'   `load_nba_playtype()` loader.
+#' @eval .returns_rd("load_nba_playtype", unit = "team per season", db = TRUE)
+#' @source The `nba_playtype` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_playtype>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @export
+#' @examples
+#' \donttest{
+#'   try(load_nba_playtype(seasons = 2026))
+#' }
+load_nba_playtype <- function(seasons = most_recent_nba_season(),
+                              ...,
+                              dbConnection = NULL, tablename = NULL) {
+  .load_nba_model_release("load_nba_playtype", "nba_playtype", "nba_playtype", 2016,
+                          seasons, missing(seasons), dbConnection, tablename, ...)
+}
+
+#' **Load NBA play-context (transition / halfcourt) splits**
+#' @name load_nba_play_context
+NULL
+#' @title
+#' **Load NBA play-context (transition / halfcourt) scoring splits from the data repo**
+#' @rdname load_nba_play_context
+#' @author Saiem Gilani
+#' @inheritParams load_nba_shot_value
+#' @family Model Dataset loader functions
+#' @description Load the four tables of the `nba_play_context` release, each
+#'   one parquet per season:
+#'
+#'   * `load_nba_play_context_team()`: one row per offense per season, with
+#'     transition and halfcourt scoring splits.
+#'   * `load_nba_play_context_lineup()`: one row per five-player offensive
+#'     lineup per season, with the same splits.
+#'   * `load_nba_play_context_player()`: one row per player per offense per
+#'     season, with the offense's splits with the player on and off the floor.
+#'   * `load_nba_play_context_shots()`: one row per shot with its play context
+#'     (transition or halfcourt, putback, second chance, assisted).
+#'
+#'   Regular season only. Before 2017-18 the play-by-play feed writes 0-0 on
+#'   non-scoring rows; the garbage-time margin rule reads that as a blank and
+#'   keeps the running score. They match the sportsdataverse-py loaders of
+#'   the same names.
+#' @source The `nba_play_context` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_play_context>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @eval .returns_rd("load_nba_play_context_team", unit = "offense per season (`load_nba_play_context_team()`)", db = TRUE)
+#' @export
+#' @examples
+#' \donttest{
+#'   try(load_nba_play_context_team(seasons = 2026))
+#'   try(load_nba_play_context_shots(seasons = 2026))
+#' }
+load_nba_play_context_team <- function(seasons = most_recent_nba_season(),
+                                       ...,
+                                       dbConnection = NULL, tablename = NULL) {
+  .load_nba_model_release("load_nba_play_context_team", "nba_play_context",
+                          "nba_play_context_team", 1997,
+                          seasons, missing(seasons), dbConnection, tablename, ...)
+}
+
+#' @rdname load_nba_play_context
+#' @eval .returns_rd("load_nba_play_context_lineup", unit = "offensive lineup per season (`load_nba_play_context_lineup()`)", db = TRUE)
+#' @export
+load_nba_play_context_lineup <- function(seasons = most_recent_nba_season(),
+                                         ...,
+                                         dbConnection = NULL, tablename = NULL) {
+  .load_nba_model_release("load_nba_play_context_lineup", "nba_play_context",
+                          "nba_play_context_lineup", 1997,
+                          seasons, missing(seasons), dbConnection, tablename, ...)
+}
+
+#' @rdname load_nba_play_context
+#' @eval .returns_rd("load_nba_play_context_player", unit = "player per offense per season (`load_nba_play_context_player()`)", db = TRUE)
+#' @export
+load_nba_play_context_player <- function(seasons = most_recent_nba_season(),
+                                         ...,
+                                         dbConnection = NULL, tablename = NULL) {
+  .load_nba_model_release("load_nba_play_context_player", "nba_play_context",
+                          "nba_play_context_player", 1997,
+                          seasons, missing(seasons), dbConnection, tablename, ...)
+}
+
+#' @rdname load_nba_play_context
+#' @eval .returns_rd("load_nba_play_context_shots", unit = "shot (`load_nba_play_context_shots()`)", db = TRUE)
+#' @export
+load_nba_play_context_shots <- function(seasons = most_recent_nba_season(),
+                                        ...,
+                                        dbConnection = NULL, tablename = NULL) {
+  .load_nba_model_release("load_nba_play_context_shots", "nba_play_context",
+                          "nba_play_context_shots", 1997,
+                          seasons, missing(seasons), dbConnection, tablename, ...)
 }
 
 

@@ -213,7 +213,12 @@ published to the \code{mbb_ratings} release tag.
 }
 \seealso{
 Other Model Dataset loader functions:
-\code{\link[=load_nba_current_impact]{load_nba_current_impact()}}
+\code{\link[=load_nba_current_impact]{load_nba_current_impact()}},
+\code{\link{load_nba_play_context}},
+\code{\link[=load_nba_playtype]{load_nba_playtype()}},
+\code{\link[=load_nba_shot_value]{load_nba_shot_value()}},
+\code{\link[=load_nba_shot_xfg]{load_nba_shot_xfg()}},
+\code{\link[=load_nba_tracking_value]{load_nba_tracking_value()}}
 }
 \author{
 Saiem Gilani

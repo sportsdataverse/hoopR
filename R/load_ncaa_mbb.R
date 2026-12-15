@@ -331,7 +331,11 @@ load_ncaa_mbb_possessions <- function(seasons = most_recent_mbb_season(),
 #'   lineup/possession data; backed by the `ncaa-mbb-hoops-data` pipeline,
 #'   published to the `ncaa_mbb_rapm_within_team` release tag as
 #'   csv.gz/parquet/rds. The default season falls back to the newest published
-#'   one, with a message, until its file is published.
+#'   one, with a message, until its file is published. Its sign convention
+#'   differs from [load_ncaa_mbb_rapm()]: `rapm_def` is points allowed, so a
+#'   negative value is good, and `rapm_net = rapm_off - rapm_def`; the
+#'   league-wide file's positive `drapm` is good and its
+#'   `rapm_net = orapm + drapm`.
 #' @param ... Additional arguments passed to an underlying function that writes
 #'   the season data into a database.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
@@ -393,7 +397,7 @@ load_ncaa_mbb_rapm_within_team <- function(seasons = most_recent_mbb_season(),
 #' @details League-wide regularized adjusted plus-minus -- a single ridge
 #'   fit over all Division I stints per season, distinct from
 #'   [load_ncaa_mbb_rapm_within_team()]'s within-team fit. Published
-#'   coverage runs seasons 2011 through 2026. The default season falls back to
+#'   coverage starts with the 2011 season. The default season falls back to
 #'   the newest published one, with a message, until its file is published.
 #' @param ... Additional arguments passed to an underlying function that writes
 #'   the season data into a database.
