@@ -430,7 +430,7 @@ Saiem Gilani
   # One season is a ~10 MB download.
   try(load_ncaa_mbb_shots(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 271,908 × 19
+#> # A tibble: 275,946 × 19
 #>    season team_id    shooter_id  shot_x shot_y dist_ft shot_zone shot_type made 
 #>     <int> <chr>      <chr>        <dbl>  <dbl>   <dbl> <chr>     <chr>     <lgl>
 #>  1   2027 Omaha      DeThompson    9     25.1    26.6  abovebre… unknown   TRUE 
@@ -443,7 +443,7 @@ Saiem Gilani
 #>  8   2027 Omaha      DeThompson   -5     24.1    24.7  abovebre… unknown   TRUE 
 #>  9   2027 Lindenwood MaDiouf       1.50  24.1    24.2  abovebre… unknown   FALSE
 #> 10   2027 Omaha      DeThompson   10.0   23.2    25.3  abovebre… unknown   FALSE
-#> # ℹ 271,898 more rows
+#> # ℹ 275,936 more rows
 #> # ℹ 10 more variables: point_value <int>, period <int>, sec_left <dbl>,
 #> #   source <chr>, contest_id <chr>, ncaa_team_id <chr>, espn_team_id <int>,
 #> #   shooter_player_id <chr>, shooter_clean_name <chr>, espn_game_id <int>
@@ -452,7 +452,7 @@ Saiem Gilani
   # One season is a ~20 MB download.
   try(load_ncaa_mbb_lineups(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 107,783 × 77
+#> # A tibble: 109,239 × 77
 #>    lineup_key   date  location_type team  team_year opponent lineup_id start_min
 #>    <chr>        <chr> <chr>         <chr>     <int> <chr>    <chr>         <dbl>
 #>  1 961358b60a4… 2026… Home          Lind…      2026 Omaha    DoClay_M…      0   
@@ -465,7 +465,7 @@ Saiem Gilani
 #>  8 8cf8f182a6c… 2026… Home          Lind…      2026 Omaha    MaArchie…     17.8 
 #>  9 fb294a27d19… 2026… Home          Lind…      2026 Omaha    DeRollin…     19.4 
 #> 10 540d0d5d06a… 2026… Home          Lind…      2026 Omaha    MaDiouf_…     20   
-#> # ℹ 107,773 more rows
+#> # ℹ 109,229 more rows
 #> # ℹ 69 more variables: end_min <dbl>, duration_mins <dbl>, player_1 <chr>,
 #> #   player_2 <chr>, player_3 <chr>, player_4 <chr>, player_5 <chr>,
 #> #   players_in <chr>, players_out <chr>, start_scored <int>,
@@ -477,7 +477,7 @@ Saiem Gilani
   # One season is a ~12 MB download.
   try(load_ncaa_mbb_matchup_stints(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 92,000 × 33
+#> # A tibble: 93,253 × 33
 #>    contest_id season game_date  home   away  game_stint_num period start_seconds
 #>    <chr>       <int> <chr>      <chr>  <chr>          <int>  <int>         <int>
 #>  1 6607169      2027 12/05/2026 Linde… Omaha              1      1             1
@@ -490,7 +490,7 @@ Saiem Gilani
 #>  8 6607169      2027 12/05/2026 Linde… Omaha              8      1           377
 #>  9 6607169      2027 12/05/2026 Linde… Omaha              9      1           387
 #> 10 6607169      2027 12/05/2026 Linde… Omaha             10      1           593
-#> # ℹ 91,990 more rows
+#> # ℹ 93,243 more rows
 #> # ℹ 25 more variables: end_seconds <int>, duration_seconds <int>,
 #> #   matchup_key <chr>, home_lineup_key <chr>, away_lineup_key <chr>,
 #> #   home_lineup <chr>, away_lineup <chr>, end_home_score <int>,
@@ -502,7 +502,7 @@ Saiem Gilani
   # One season is a ~17 MB download.
   try(load_ncaa_mbb_possessions(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 323,944 × 56
+#> # A tibble: 328,689 × 56
 #>    game_date  home   away  period poss_num poss_team home_1 home_2 home_3 home_4
 #>    <chr>      <chr>  <chr>  <int>    <int> <chr>     <chr>  <chr>  <chr>  <chr> 
 #>  1 12/05/2026 Linde… Omaha      1        1 Omaha     MAKHA… MARSA… NOAH.… SHAMI…
@@ -515,7 +515,7 @@ Saiem Gilani
 #>  8 12/05/2026 Linde… Omaha      1        8 Lindenwo… MAKHA… MARSA… NOAH.… SHAMI…
 #>  9 12/05/2026 Linde… Omaha      1        9 Omaha     MAKHA… MARSA… NOAH.… SHAMI…
 #> 10 12/05/2026 Linde… Omaha      1       10 Lindenwo… MAKHA… MARSA… NOAH.… SHAMI…
-#> # ℹ 323,934 more rows
+#> # ℹ 328,679 more rows
 #> # ℹ 46 more variables: home_5 <chr>, away_1 <chr>, away_2 <chr>, away_3 <chr>,
 #> #   away_4 <chr>, away_5 <chr>, home_score <int>, away_score <int>, pts <int>,
 #> #   is_assisted <int>, is_transition <int>, is_garbage_time <int>,

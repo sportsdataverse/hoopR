@@ -6,7 +6,10 @@ the `nba_stats_hustle` release: eight files per season
 contested shots, deflections, charges drawn, screen assists, loose balls
 and box-outs. The requested season types and per modes (all of them by
 default) are bound into one frame, with `season_type` and `per_mode`
-columns saying which file a row came from.
+columns saying which file a row came from. Reading both per modes widens
+the counting columns (contested shots, deflections, charges, screen
+assists, loose balls, box-outs), which are integer in `totals` files and
+double in `pergame` files, to double.
 
 ## Usage
 
@@ -82,23 +85,23 @@ mode (`load_nba_stats_hustle_player()`).
 | age | numeric | Player age in years at the season's reference date, as stats.nba.com reports it. |
 | g | integer | Games played in the split. |
 | min | numeric | Minutes played (per game in 'pergame' files, season total in 'totals' files). |
-| contested_shots | numeric | Shots the player (or team) contested. |
-| contested_shots_2_pt | numeric | Two-point shots contested. |
-| contested_shots_3_pt | numeric | Three-point shots contested. |
-| deflections | numeric | Deflections of opponent passes or dribbles. |
-| charges_drawn | numeric | Offensive fouls (charges) drawn. |
-| screen_assists | numeric | Screens set that led directly to a teammate's made field goal. |
-| screen_ast_pts | numeric | Points scored on field goals created by the screen assists. |
-| off_loose_balls_recovered | numeric | Loose balls recovered on offense. |
-| def_loose_balls_recovered | numeric | Loose balls recovered on defense. |
-| loose_balls_recovered | numeric | Loose balls recovered (offense plus defense). |
+| contested_shots | numeric | Shots the player (or team) contested (integer in 'totals' files, double per game). |
+| contested_shots_2_pt | numeric | Two-point shots contested (integer in 'totals' files, double per game). |
+| contested_shots_3_pt | numeric | Three-point shots contested (integer in 'totals' files, double per game). |
+| deflections | numeric | Deflections of opponent passes or dribbles (integer in 'totals' files, double per game). |
+| charges_drawn | numeric | Offensive fouls (charges) drawn (integer in 'totals' files, double per game). |
+| screen_assists | numeric | Screens set that led directly to a teammate's made field goal (integer in 'totals' files, double per game). |
+| screen_ast_pts | numeric | Points scored on field goals created by the screen assists (integer in 'totals' files, double per game). |
+| off_loose_balls_recovered | numeric | Loose balls recovered on offense (integer in 'totals' files, double per game). |
+| def_loose_balls_recovered | numeric | Loose balls recovered on defense (integer in 'totals' files, double per game). |
+| loose_balls_recovered | numeric | Loose balls recovered (offense plus defense) (integer in 'totals' files, double per game). |
 | pct_loose_balls_recovered_off | numeric | Share (0-1) of loose-ball recoveries made on offense. |
 | pct_loose_balls_recovered_def | numeric | Share (0-1) of loose-ball recoveries made on defense. |
-| off_boxouts | numeric | Box-outs on offense. |
-| def_boxouts | numeric | Box-outs on defense. |
-| box_outs | numeric | Box-outs executed (offense plus defense). |
-| box_out_player_team_rebs | numeric | Rebounds secured by the player's team on the player's box-outs. |
-| box_out_player_rebs | numeric | Rebounds secured by the player himself on his own box-outs. |
+| off_boxouts | numeric | Box-outs on offense (integer in 'totals' files, double per game). |
+| def_boxouts | numeric | Box-outs on defense (integer in 'totals' files, double per game). |
+| box_outs | numeric | Box-outs executed (offense plus defense) (integer in 'totals' files, double per game). |
+| box_out_player_team_rebs | numeric | Rebounds secured by the player's team on the player's box-outs (integer in 'totals' files, double per game). |
+| box_out_player_rebs | numeric | Rebounds secured by the player himself on his own box-outs (integer in 'totals' files, double per game). |
 | pct_box_outs_off | numeric | Share (0-1) of box-outs made on offense. |
 | pct_box_outs_def | numeric | Share (0-1) of box-outs made on defense. |
 | pct_box_outs_team_reb | numeric | Share (0-1) of the player's box-outs that ended in a team rebound. |
@@ -116,21 +119,21 @@ A `hoopR_data` tibble with one row per team per season type per per mode
 | team_id | integer | stats.nba.com team identifier. |
 | team_name | character | Team nickname (e.g. 'Celtics'). |
 | min | numeric | Minutes played (per game in 'pergame' files, season total in 'totals' files). |
-| contested_shots | numeric | Shots the team contested. |
-| contested_shots_2_pt | numeric | Two-point shots contested. |
-| contested_shots_3_pt | numeric | Three-point shots contested. |
-| deflections | numeric | Deflections of opponent passes or dribbles. |
-| charges_drawn | numeric | Offensive fouls (charges) drawn. |
-| screen_assists | numeric | Screens set that led directly to a teammate's made field goal. |
-| screen_ast_pts | numeric | Points scored on field goals created by the screen assists. |
-| off_loose_balls_recovered | numeric | Loose balls recovered on offense. |
-| def_loose_balls_recovered | numeric | Loose balls recovered on defense. |
-| loose_balls_recovered | numeric | Loose balls recovered (offense plus defense). |
+| contested_shots | numeric | Shots the team contested (integer in 'totals' files, double per game). |
+| contested_shots_2_pt | numeric | Two-point shots contested (integer in 'totals' files, double per game). |
+| contested_shots_3_pt | numeric | Three-point shots contested (integer in 'totals' files, double per game). |
+| deflections | numeric | Deflections of opponent passes or dribbles (integer in 'totals' files, double per game). |
+| charges_drawn | numeric | Offensive fouls (charges) drawn (integer in 'totals' files, double per game). |
+| screen_assists | numeric | Screens set that led directly to a teammate's made field goal (integer in 'totals' files, double per game). |
+| screen_ast_pts | numeric | Points scored on field goals created by the screen assists (integer in 'totals' files, double per game). |
+| off_loose_balls_recovered | numeric | Loose balls recovered on offense (integer in 'totals' files, double per game). |
+| def_loose_balls_recovered | numeric | Loose balls recovered on defense (integer in 'totals' files, double per game). |
+| loose_balls_recovered | numeric | Loose balls recovered (offense plus defense) (integer in 'totals' files, double per game). |
 | pct_loose_balls_recovered_off | numeric | Share (0-1) of loose-ball recoveries made on offense. |
 | pct_loose_balls_recovered_def | numeric | Share (0-1) of loose-ball recoveries made on defense. |
-| off_boxouts | numeric | Box-outs on offense. |
-| def_boxouts | numeric | Box-outs on defense. |
-| box_outs | numeric | Box-outs executed (offense plus defense). |
+| off_boxouts | numeric | Box-outs on offense (integer in 'totals' files, double per game). |
+| def_boxouts | numeric | Box-outs on defense (integer in 'totals' files, double per game). |
+| box_outs | numeric | Box-outs executed (offense plus defense) (integer in 'totals' files, double per game). |
 | pct_box_outs_off | numeric | Share (0-1) of box-outs made on offense. |
 | pct_box_outs_def | numeric | Share (0-1) of box-outs made on defense. |
 | season | integer | END year of the NBA season (2025 = 2024-25) – the published asset's own stamp, one more than the `seasons` argument. |

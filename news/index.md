@@ -1237,6 +1237,11 @@ vocabulary.
   [`load_nba_current_impact()`](https://hoopR.sportsdataverse.org/reference/load_nba_current_impact.md))
   and every `load_ncaa_mbb_*()` loader applies the same cast, to
   all-`NA` columns only.
+- The multi-file release reader returns columns in the documented order,
+  whichever file it read first: the hustle player `totals` files store
+  `box_outs` after `box_out_player_rebs`, so
+  `load_nba_stats_hustle_player(per_mode = "totals")` returned a
+  different order from a `pergame` read.
 
 #### **Dependencies**
 
@@ -1412,7 +1417,10 @@ vocabulary.
   [`load_nba_stats_hustle_team()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md)
   and
   [`load_nba_stats_synergy()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_synergy.md)
-  (numeric, not integer).
+  (numeric: integer in `totals` files, double per game; reading both per
+  modes gives double; the 2026-27
+  [`load_nba_stats_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.md)
+  totals file stores them as double too).
 - [`spotrac_team_cap()`](https://hoopR.sportsdataverse.org/reference/spotrac_team_cap.md)’s
   return columns follow the table Spotrac now serves (`total_cap`,
   `cap_space`, `cap_status`, `active_cap`, `dead_cap`, `cap_holds`,
