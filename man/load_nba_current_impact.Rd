@@ -16,8 +16,8 @@ load_nba_current_impact(
 }
 \arguments{
 \item{seasons}{A vector of 4-digit season-ending years (\code{2026} = 2025-26),
-like \code{\link[=load_nba_player_impact]{load_nba_player_impact()}}. Published coverage runs 2007 through
-2026, with no gaps; the default \code{\link[=most_recent_nba_season]{most_recent_nba_season()}} falls back to
+like \code{\link[=load_nba_player_impact]{load_nba_player_impact()}}. Published coverage runs from 2007
+(2006-07) to the current season, with no gaps; the default \code{\link[=most_recent_nba_season]{most_recent_nba_season()}} falls back to
 the newest published season with a message. Pass \code{seasons = TRUE} for
 every published season. (Min: 2007)}
 
@@ -59,7 +59,7 @@ seasons. Where \code{\link[=load_nba_player_impact]{load_nba_player_impact()}} s
 season, this says what to expect from him on a date. Produced by the
 sportsdataverse-py \code{nba_current_impact()} model (published by
 \code{hoopR-nba-stats-data}'s \verb{nba_model_publish current-impact}); \code{player_id}
-is the NBA Stats \code{person_id}. Coverage is 2007 (2006-07) to 2026.
+is the NBA Stats \code{person_id}. Coverage starts with 2007 (2006-07).
 }
 \examples{
 \donttest{

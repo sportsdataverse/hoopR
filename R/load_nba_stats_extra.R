@@ -75,6 +75,7 @@
   }
 
   out <- data.table::rbindlist(chunks, use.names = TRUE, fill = TRUE)
+  if (!ncol(out)) out <- .empty_as_documented(fn)
   if (in_db) {
     DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL

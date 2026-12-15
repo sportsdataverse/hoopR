@@ -1,7 +1,8 @@
 # The NBA model-release loaders in R/load_models.R (shot value, tracking
 # value, play type, play context). Offline tests mock the parquet reader onto
 # fixtures/model_release_loaders (three real rows of each 2026 asset); the
-# live tests compare against the sportsdataverse-py loaders' output.
+# live test checks the shapes sportsdataverse-py's loaders returned on
+# 2026-12-14 (exact for each finished first season, within 10% for 2026).
 
 # fn -> release tag, asset stem, first published season, and the sdv-py
 # loader's shape for 2026 and for the first season (read 2026-12-14).
@@ -49,6 +50,36 @@ test_that("each loader reads its tag's END-year parquet and returns the document
   }
 })
 
+test_that("the loader stamps the season and casts ids to integer when a file does not", {
+  skip_if_not_installed("arrow")
+  local_mocked_bindings(
+    .release_asset_exists = function(url) TRUE,
+    parquet_from_url = function(url) {
+      df <- data.table::setDT(arrow::read_parquet(test_path("fixtures", "model_release_loaders", basename(url))))
+      data.table::set(df, j = "season", value = NULL)
+      for (k in intersect(c("player_id", "team_id"), names(df))) data.table::set(df, j = k, value = as.character(df[[k]]))
+      df
+    }
+  )
+  for (fn in c("load_nba_shot_value", "load_nba_tracking_value")) {
+    out <- getExportedValue("hoopR", fn)(seasons = 2026)
+    expect_identical(out$season, rep(2026L, 3L))
+    expect_type(out$player_id, "integer")
+  }
+})
+
+test_that("a load that reads no file returns the documented columns with zero rows", {
+  local_mocked_bindings(
+    .release_asset_exists = function(url) TRUE,
+    parquet_from_url = function(url) data.table::data.table()
+  )
+  for (fn in names(.nba_model_releases)) {
+    out <- suppressWarnings(getExportedValue("hoopR", fn)(seasons = 2026))
+    expect_identical(nrow(out), 0L)
+    .expect_documented_schema(out, fn)
+  }
+})
+
 test_that("season floors match the first season each tag publishes", {
   local_mocked_bindings(.release_asset_exists = function(url) TRUE)
   for (fn in names(.nba_model_releases)) {
@@ -59,7 +90,7 @@ test_that("season floors match the first season each tag publishes", {
   }
 })
 
-test_that("the live loaders match the sportsdataverse-py loaders for 2026 and the first season", {
+test_that("the live loaders keep the 2026-12-14 shapes for 2026 and the first season", {
   skip_on_cran()
   skip_on_ci()
   skip_load_test()
@@ -71,7 +102,15 @@ test_that("the live loaders match the sportsdataverse-py loaders for 2026 and th
       df <- getExportedValue("hoopR", fn)(seasons = season)
       if (nrow(df) == 0) skip(paste(fn, season, "returned no rows at test time"))
       expect_s3_class(df, "hoopR_data")
-      expect_identical(dim(df), as.integer(m[[3 + k]]), label = paste(fn, season, "dim"))
+      want <- as.integer(m[[3 + k]])
+      expect_identical(ncol(df), want[2], label = paste(fn, season, "ncol"))
+      if (k == 1) {
+        # 2026 can be republished; allow 10%
+        expect_gte(nrow(df), floor(0.9 * want[1]))
+        expect_lte(nrow(df), ceiling(1.1 * want[1]))
+      } else {
+        expect_identical(nrow(df), want[1], label = paste(fn, season, "nrow"))
+      }
       .expect_documented_schema(df, fn)
       expect_identical(unique(df$season), as.integer(season))
     }

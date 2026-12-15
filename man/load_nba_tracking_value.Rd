@@ -36,7 +36,7 @@ A \code{hoopR_data} tibble with one row per player per season.
   season \tab integer \tab NBA season, ending year (2026 = 2025-26). Regular season totals. \cr
   player_id \tab integer \tab NBA stats person id. \cr
   team_id \tab integer \tab NBA stats team id on the player's leaguedashptstats row. \cr
-  player_name \tab character \tab Player name as stats.nba's tracking tables give it. \cr
+  player_name \tab character \tab Player name as stats.nba's tracking tables give it (diacritics kept). \cr
   position_bucket \tab character \tab Role bucket (guard, wing or big) from the season's stats.nba player positions; every baseline below is computed within it. \cr
   gp \tab integer \tab Regular-season games played (stats.nba tracking tables). \cr
   min \tab numeric \tab Minutes played (season total); the per-36 columns divide by it. \cr

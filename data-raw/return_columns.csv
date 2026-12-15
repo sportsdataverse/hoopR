@@ -14012,7 +14012,7 @@
 "load_nba_tracking_value",,"season","integer","NBA season, ending year (2026 = 2025-26). Regular season totals."
 "load_nba_tracking_value",,"player_id","integer","NBA stats person id."
 "load_nba_tracking_value",,"team_id","integer","NBA stats team id on the player's leaguedashptstats row."
-"load_nba_tracking_value",,"player_name","character","Player name as stats.nba's tracking tables give it."
+"load_nba_tracking_value",,"player_name","character","Player name as stats.nba's tracking tables give it (diacritics kept)."
 "load_nba_tracking_value",,"position_bucket","character","Role bucket (guard, wing or big) from the season's stats.nba player positions; every baseline below is computed within it."
 "load_nba_tracking_value",,"gp","integer","Regular-season games played (stats.nba tracking tables)."
 "load_nba_tracking_value",,"min","numeric","Minutes played (season total); the per-36 columns divide by it."

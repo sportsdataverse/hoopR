@@ -71,8 +71,8 @@ NULL
 #' @rdname load_nba_current_impact
 #' @author Saiem Gilani
 #' @param seasons A vector of 4-digit season-ending years (`2026` = 2025-26),
-#'   like [load_nba_player_impact()]. Published coverage runs 2007 through
-#'   2026, with no gaps; the default [most_recent_nba_season()] falls back to
+#'   like [load_nba_player_impact()]. Published coverage runs from 2007
+#'   (2006-07) to the current season, with no gaps; the default [most_recent_nba_season()] falls back to
 #'   the newest published season with a message. Pass `seasons = TRUE` for
 #'   every published season. (Min: 2007)
 #' @param ... Additional arguments passed to an underlying function that writes
@@ -88,7 +88,7 @@ NULL
 #'   season, this says what to expect from him on a date. Produced by the
 #'   sportsdataverse-py `nba_current_impact()` model (published by
 #'   `hoopR-nba-stats-data`'s `nba_model_publish current-impact`); `player_id`
-#'   is the NBA Stats `person_id`. Coverage is 2007 (2006-07) to 2026.
+#'   is the NBA Stats `person_id`. Coverage starts with 2007 (2006-07).
 #' @eval .returns_rd("load_nba_current_impact", unit = "player per as-of date")
 #' @source The `nba_current_impact` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_current_impact>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
 #' @export

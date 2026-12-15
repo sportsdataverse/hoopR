@@ -60,7 +60,9 @@ test_that("every exported function with a data return documents its columns", {
 
 test_that("the NCAA RAPM rows state each file's own sign", {
   # The releases compute league-wide rapm_net = orapm + drapm and within-team
-  # rapm_net = rapm_off - rapm_def (rapm_def is points allowed).
+  # rapm_net = rapm_off - rapm_def (rapm_def is points allowed). This pins the
+  # documented wording only; the gated live tests in test-load_ncaa_mbb.R check
+  # the data.
   rc <- hoopR::return_columns
   desc <- function(fn, col) rc$description[rc$fn == fn & rc$col_name == col]
   expect_match(desc("load_ncaa_mbb_rapm", "rapm_net"), "orapm + drapm", fixed = TRUE)
