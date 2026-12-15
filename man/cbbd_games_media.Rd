@@ -125,6 +125,10 @@ Its columns are listed in \link{return_columns}
   try(cbbd_scoreboard(conference = "ACC"))
 }
 }
+\seealso{
+Other CBD Games Functions:
+\code{\link[=cbbd_records]{cbbd_records()}}
+}
 \concept{CBD Games Functions}
 \keyword{CBD}
 \keyword{Games}
