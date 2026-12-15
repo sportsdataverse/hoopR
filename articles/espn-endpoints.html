@@ -648,14 +648,14 @@ feed and the calendar.</p>
 <span><span class="va">mbb_news</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_news.html">espn_mbb_news</a></span><span class="op">(</span>limit <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">mbb_news</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"headline"</span>, <span class="st">"published"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 2</span></span></span>
-<span><span class="co">#&gt;   headline                                                             published</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Connor Sevilla scores 28 to help UC Davis knock off Cal Baptist 71-… 2026-12-…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Nasir Meyer's 24 points help Wyoming take down Winthrop 88-79        2026-12-…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Freitag, Lake help Oregon State continue best start in 45 years wit… 2026-12-…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Nick Townsend drops 22 points in Stanford's 92-80 win over Northern… 2026-12-…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Northern Colorado Bears vs. Stanford Cardinal: Game Highlights       2026-12-…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> McNeese defeats Santa Clara 86-84                                    2026-12-…</span></span>
+<span><span class="co">#&gt;   headline                                                            published </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                               <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Norfolk State plays Columbia on 8-game road skid                    2026-12-1…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Bilal leads Texas Southern against Minnesota after 25-point outing  2026-12-1…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Holloway leads Alabama against South Florida after 30-point game    2026-12-1…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Fenner, Louisiana Tech Bulldogs square off against the Troy Trojans 2026-12-1…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Queens Royals to host UNC Asheville Bulldogs Wednesday              2026-12-1…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Dickerson and West Florida host Alabama State                       2026-12-1…</span></span>
 <span></span>
 <span><span class="co"># 2025 MBB season calendar</span></span>
 <span><span class="va">mbb_cal</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_calendar.html">espn_mbb_calendar</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span></span>
@@ -779,11 +779,11 @@ keyed off the same <code>athlete_id</code>.</p>
 <span><span class="co">#&gt;   ..$ birth_city    : chr "New Castle"</span></span>
 <span><span class="co">#&gt;   ..$ birth_state   : chr "IN"</span></span>
 <span><span class="co">#&gt;   ..$ birth_country : chr "USA"</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 08:19:44"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 10:45:15"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ Team    : hoopR_dt [1 × 1] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&amp;region=us"</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 08:19:44"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 10:45:15"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ Position: hoopR_dt [1 × 5] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ id          : chr "2"</span></span>
@@ -791,22 +791,22 @@ keyed off the same <code>athlete_id</code>.</p>
 <span><span class="co">#&gt;   ..$ display_name: chr "Forward"</span></span>
 <span><span class="co">#&gt;   ..$ abbreviation: chr "F"</span></span>
 <span><span class="co">#&gt;   ..$ leaf        : logi FALSE</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 08:19:44"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 10:45:15"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ Status  : hoopR_dt [1 × 4] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ id          : chr "2"</span></span>
 <span><span class="co">#&gt;   ..$ name        : chr "Inactive"</span></span>
 <span><span class="co">#&gt;   ..$ type        : chr "inactive"</span></span>
 <span><span class="co">#&gt;   ..$ abbreviation: chr "Inactive"</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 08:19:44"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 10:45:15"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ College : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;  Named list()</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 08:19:44"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 10:45:15"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ Draft   : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;  Named list()</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 08:19:44"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 10:45:15"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"</span></span>
 <span></span>
 <span><span class="co"># Season overview (web-common-v3)</span></span>
@@ -1687,11 +1687,11 @@ season-by-season indexes, and a richer event log.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 12</span></span></span>
 <span><span class="co">#&gt;   league          coach_id record_type_id record_name record_type record_summary</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 6 more variables: record_display &lt;chr&gt;, stat_name &lt;chr&gt;, stat_abbrev &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   stat_display &lt;chr&gt;, value &lt;dbl&gt;, stat_display_value &lt;chr&gt;</span></span></span></code></pre></div>
 </div>

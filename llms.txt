@@ -2728,6 +2728,11 @@ Functions exported by hoopR to access the CollegeBasketballData API
 
   **CBD SRS Ratings**
 
+- [`cbbd_records()`](https://hoopR.sportsdataverse.org/reference/cbbd_records.md)
+  :
+
+  **CBD Team Records**
+
 - [`cbbd_recruiting_players()`](https://hoopR.sportsdataverse.org/reference/cbbd_recruiting_players.md)
   [`cbbd_recruiting_teams()`](https://hoopR.sportsdataverse.org/reference/cbbd_recruiting_players.md)
   [`cbbd_recruiting_portal()`](https://hoopR.sportsdataverse.org/reference/cbbd_recruiting_players.md)
@@ -2757,10 +2762,20 @@ Functions exported by hoopR to access the CollegeBasketballData API
 
   **CBD Teams**
 
+- [`cbbd_teams_ats()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams_ats.md)
+  :
+
+  **CBD Team ATS Records**
+
 - [`cbbd_teams_directory()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams_directory.md)
   :
 
   **CBD Team Directory**
+
+- [`cbbd_teams_matchup()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams_matchup.md)
+  :
+
+  **CBD Team Matchup**
 
 - [`cbbd_teams_season_overview()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams_season_overview.md)
   :

@@ -40,14 +40,16 @@ article.
 
 Other CBD Teams Functions:
 [`cbbd_teams()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams.md),
-[`cbbd_teams_directory()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams_directory.md)
+[`cbbd_teams_ats()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams_ats.md),
+[`cbbd_teams_directory()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams_directory.md),
+[`cbbd_teams_matchup()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams_matchup.md)
 
 ## Examples
 
 ``` r
 # \donttest{
   try(cbbd_teams_season_overview(team_id = 72, season = 2025))
-#> ✖ 2026-12-15 08:05:23.179348: Invalid arguments or no team season overview data available!
+#> ✖ 2026-12-15 10:29:09.168103: Invalid arguments or no team season overview data available!
 #> ✖ Args: team_id = 72, season = 2025
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> list()

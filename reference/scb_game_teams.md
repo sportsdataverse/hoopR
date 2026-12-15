@@ -54,7 +54,7 @@ lists every function in this family.
 # \donttest{
   try(scb_game_teams(game_id = "2006920"))
 #> ── BBL/DBBL Game Team Box Score from the SCB API ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 08:15:37 UTC
+#> ℹ Data updated: 2026-12-15 10:40:48 UTC
 #> # A tibble: 2 × 63
 #>   league game_id season side  team_id head_coach_name status   scheduled_time   
 #>   <chr>  <chr>    <int> <chr> <chr>   <chr>           <chr>    <chr>            

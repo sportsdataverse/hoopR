@@ -47,7 +47,7 @@ lists every function in this family.
 # \donttest{
   try(cba_schedule_month(month = 12, year = 2025))
 #> ── CBA Schedule Month from data-server.cbaleague.com ──────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 08:05:15 UTC
+#> ℹ Data updated: 2026-12-15 10:29:00 UTC
 #> # A tibble: 31 × 2
 #>    schedule_num schedule_time      
 #>           <int> <chr>              

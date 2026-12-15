@@ -926,6 +926,24 @@ in full in the sections below.
   allowance (shared with CollegeFootballData), calls used and left, and
   next reset. The request costs no calls.
 
+- Added
+  [`cbbd_records()`](https://hoopR.sportsdataverse.org/reference/cbbd_records.md)
+  (CBD `/records`, upstream v1.33.0): team records and splits (total,
+  conference, home, away, neutral site, regular season, postseason).
+  Give a `season`, a `team` / `team_id` or both.
+
+- Added
+  [`cbbd_teams_ats()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams_ats.md)
+  (CBD `/teams/ats`, upstream v1.33.0): each team’s against-the-spread
+  record for a season, with the games each lines provider supplied in a
+  nested `provider_counts` column.
+
+- Added
+  [`cbbd_teams_matchup()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams_matchup.md)
+  (CBD `/teams/matchup`, upstream v1.33.0): every game between two
+  teams, one row per game, with the head-to-head summary (`team1_wins`,
+  `team2_wins`, …) as attributes of the tibble.
+
 - [`ncaa_mbb_NET_rankings()`](https://hoopR.sportsdataverse.org/reference/ncaa_mbb_NET_rankings.md)
   failed on every call with “invalid first argument” and returned an
   empty tibble: it recorded its arguments with

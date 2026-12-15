@@ -40,7 +40,7 @@ Other Salary & Draft Functions:
 # \donttest{
   try(hoopshype_salaries())
 #> ── Player salaries from hoopshype.com ─────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 08:08:04 UTC
+#> ℹ Data updated: 2026-12-15 10:31:27 UTC
 #> # A tibble: 0 × 0
 # }
 ```
