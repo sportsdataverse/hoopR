@@ -224,10 +224,10 @@ cbbd_teams_ats <- function(season = most_recent_mbb_season(), team = NULL, confe
 #' **CBD Team Matchup**
 #' @description
 #' **Get the historical matchups between two teams from the CollegeBasketballData API.**
-#' @param team1 (*character* optional): The first team name. Provide either
-#'   `team1` or `team1_id`.
-#' @param team2 (*character* optional): The second team name. Provide either
-#'   `team2` or `team2_id`.
+#' @param team1 (*character* optional): The first team name. Provide exactly
+#'   one of `team1` or `team1_id`.
+#' @param team2 (*character* optional): The second team name. Provide exactly
+#'   one of `team2` or `team2_id`.
 #' @param min_season (*integer* optional): Includes games in or after this season.
 #' @param max_season (*integer* optional): Includes games in or before this season.
 #' @param team1_id (*integer* optional): The first team's CollegeBasketballData id.
@@ -258,7 +258,11 @@ cbbd_teams_matchup <- function(team1 = NULL, team2 = NULL, min_season = NULL, ma
       data <- .cbbd_get("/teams/matchup", query = list(
         team1 = team1, team2 = team2, minSeason = min_season, maxSeason = max_season,
         team1Id = team1_id, team2Id = team2_id))
-      df <- .cbbd_rows_tbl(data$games)
+      games <- data$games
+      # clean_names() keeps a digit and the capital after it together
+      # (team1Id -> team1id), so split them first: team1Id -> team1_id.
+      if (is.data.frame(games)) names(games) <- gsub("([0-9])([A-Z])", "\\1_\\2", names(games))
+      df <- .cbbd_rows_tbl(games)
       df <- make_hoopR_data(df, "CBD Team Matchup from collegebasketballdata.com", Sys.time())
       summary_fields <- c(
         team1 = "team1", team2 = "team2", team1_id = "team1Id", team2_id = "team2Id",
