@@ -28,7 +28,9 @@
 .load_release_assets <- function(fn, tag, assets, seasons, first, last, default = FALSE,
                                  offset = 1L, ext = "parquet", id_cols = NULL,
                                  dbConnection = NULL, tablename = NULL, ...) {
-  old <- options(list(stringsAsFactors = FALSE, scipen = 999))
+  # arrow.int64_downcast = TRUE: an int64 column whose values fit is read as
+  # integer, as `return_columns` documents, even when the caller set it FALSE.
+  old <- options(list(stringsAsFactors = FALSE, scipen = 999, arrow.int64_downcast = TRUE))
   on.exit(options(old))
   in_db <- !is.null(dbConnection) && !is.null(tablename)
 

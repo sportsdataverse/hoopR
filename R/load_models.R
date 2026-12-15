@@ -152,7 +152,7 @@ NULL
 #'   rate). It reads the play-by-play shot label, so it credits part of the
 #'   shooter's skill to the shot. Matches the sportsdataverse-py
 #'   `load_nba_shot_value()` loader.
-#' @eval .returns_rd("load_nba_shot_value", unit = "shooter per season")
+#' @eval .returns_rd("load_nba_shot_value", unit = "shooter per season", db = TRUE)
 #' @source The `nba_shot_value` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_shot_value>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
 #' @export
 #' @examples
@@ -187,7 +187,7 @@ NULL
 #'   rate). It reads the play-by-play shot label, so it credits part of the
 #'   shooter's skill to the shot. Matches the sportsdataverse-py
 #'   `load_nba_shot_xfg()` loader.
-#' @eval .returns_rd("load_nba_shot_xfg", unit = "field-goal attempt")
+#' @eval .returns_rd("load_nba_shot_xfg", unit = "field-goal attempt", db = TRUE)
 #' @source The `nba_shot_value` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_shot_value>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
 #' @export
 #' @examples
@@ -220,7 +220,7 @@ NULL
 #'   totals), with rebounding, passing, drive, shot-diet, touch and
 #'   rim-protection value over a role-bucket expectation. Matches the
 #'   sportsdataverse-py `load_nba_tracking_value()` loader.
-#' @eval .returns_rd("load_nba_tracking_value", unit = "player per season")
+#' @eval .returns_rd("load_nba_tracking_value", unit = "player per season", db = TRUE)
 #' @source The `nba_tracking_value` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_tracking_value>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
 #' @export
 #' @examples
@@ -253,7 +253,7 @@ NULL
 #'   type and the offense's play-type frequencies. [load_nba_stats_synergy()]
 #'   reads the raw Synergy splits. Matches the sportsdataverse-py
 #'   `load_nba_playtype()` loader.
-#' @eval .returns_rd("load_nba_playtype", unit = "team per season")
+#' @eval .returns_rd("load_nba_playtype", unit = "team per season", db = TRUE)
 #' @source The `nba_playtype` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_playtype>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
 #' @export
 #' @examples
@@ -293,7 +293,7 @@ NULL
 #'   keeps the running score. They match the sportsdataverse-py loaders of
 #'   the same names.
 #' @source The `nba_play_context` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_play_context>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
-#' @eval .returns_rd("load_nba_play_context_team", unit = "offense per season (`load_nba_play_context_team()`)")
+#' @eval .returns_rd("load_nba_play_context_team", unit = "offense per season (`load_nba_play_context_team()`)", db = TRUE)
 #' @export
 #' @examples
 #' \donttest{
@@ -309,7 +309,7 @@ load_nba_play_context_team <- function(seasons = most_recent_nba_season(),
 }
 
 #' @rdname load_nba_play_context
-#' @eval .returns_rd("load_nba_play_context_lineup", unit = "offensive lineup per season (`load_nba_play_context_lineup()`)")
+#' @eval .returns_rd("load_nba_play_context_lineup", unit = "offensive lineup per season (`load_nba_play_context_lineup()`)", db = TRUE)
 #' @export
 load_nba_play_context_lineup <- function(seasons = most_recent_nba_season(),
                                          ...,
@@ -320,7 +320,7 @@ load_nba_play_context_lineup <- function(seasons = most_recent_nba_season(),
 }
 
 #' @rdname load_nba_play_context
-#' @eval .returns_rd("load_nba_play_context_player", unit = "player per offense per season (`load_nba_play_context_player()`)")
+#' @eval .returns_rd("load_nba_play_context_player", unit = "player per offense per season (`load_nba_play_context_player()`)", db = TRUE)
 #' @export
 load_nba_play_context_player <- function(seasons = most_recent_nba_season(),
                                          ...,
@@ -331,7 +331,7 @@ load_nba_play_context_player <- function(seasons = most_recent_nba_season(),
 }
 
 #' @rdname load_nba_play_context
-#' @eval .returns_rd("load_nba_play_context_shots", unit = "shot (`load_nba_play_context_shots()`)")
+#' @eval .returns_rd("load_nba_play_context_shots", unit = "shot (`load_nba_play_context_shots()`)", db = TRUE)
 #' @export
 load_nba_play_context_shots <- function(seasons = most_recent_nba_season(),
                                         ...,

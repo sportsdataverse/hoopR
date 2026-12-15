@@ -54,7 +54,7 @@ the season data into a database.}
 \item{tablename}{The name of the data table within the database}
 }
 \value{
-A \code{hoopR_data} tibble with one row per offense per season (\code{load_nba_play_context_team()}).
+A \code{hoopR_data} tibble with one row per offense per season (\code{load_nba_play_context_team()}). When both \code{dbConnection} and \code{tablename} are supplied, the rows are appended to that table and \code{NULL} is returned instead.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
@@ -76,7 +76,7 @@ A \code{hoopR_data} tibble with one row per offense per season (\code{load_nba_p
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "load_nba_play_context_team")} for the column table.}
 
-A \code{hoopR_data} tibble with one row per offensive lineup per season (\code{load_nba_play_context_lineup()}).
+A \code{hoopR_data} tibble with one row per offensive lineup per season (\code{load_nba_play_context_lineup()}). When both \code{dbConnection} and \code{tablename} are supplied, the rows are appended to that table and \code{NULL} is returned instead.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
@@ -104,7 +104,7 @@ A \code{hoopR_data} tibble with one row per offensive lineup per season (\code{l
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "load_nba_play_context_lineup")} for the column table.}
 
-A \code{hoopR_data} tibble with one row per player per offense per season (\code{load_nba_play_context_player()}).
+A \code{hoopR_data} tibble with one row per player per offense per season (\code{load_nba_play_context_player()}). When both \code{dbConnection} and \code{tablename} are supplied, the rows are appended to that table and \code{NULL} is returned instead.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
@@ -132,7 +132,7 @@ A \code{hoopR_data} tibble with one row per player per offense per season (\code
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "load_nba_play_context_player")} for the column table.}
 
-A \code{hoopR_data} tibble with one row per shot (\code{load_nba_play_context_shots()}).
+A \code{hoopR_data} tibble with one row per shot (\code{load_nba_play_context_shots()}). When both \code{dbConnection} and \code{tablename} are supplied, the rows are appended to that table and \code{NULL} is returned instead.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr

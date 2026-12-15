@@ -50,6 +50,21 @@ test_that("each loader reads its tag's END-year parquet and returns the document
   }
 })
 
+test_that("int64 columns come back as the documented integer whatever arrow.int64_downcast says", {
+  skip_if_not_installed("arrow")
+  withr::local_options(arrow.int64_downcast = FALSE)
+  local_mocked_bindings(
+    .release_asset_exists = function(url) TRUE,
+    parquet_from_url = function(url) {
+      data.table::setDT(arrow::read_parquet(test_path("fixtures", "model_release_loaders", basename(url))))
+    }
+  )
+  for (fn in names(.nba_model_releases)) {
+    .expect_documented_schema(getExportedValue("hoopR", fn)(seasons = 2026), fn)
+  }
+  expect_false(getOption("arrow.int64_downcast"))
+})
+
 test_that("the loader stamps the season and casts ids to integer when a file does not", {
   skip_if_not_installed("arrow")
   local_mocked_bindings(
