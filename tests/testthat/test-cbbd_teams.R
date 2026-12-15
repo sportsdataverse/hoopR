@@ -107,29 +107,7 @@ test_that("CBD - section helpers flatten records and arrays offline", {
   expect_equal(ncol(hoopR:::.cbbd_rows_tbl(list())), 0L)
 })
 
-# Serve a captured CBD payload (see fixtures/cbbd/README.md) and record the request,
-# so the wrappers run offline and in CI; every live cbbd test is skip_on_ci().
-local_cbbd_fixture <- function(file, env = parent.frame()) {
-  seen <- new.env()
-  local_mocked_bindings(
-    check_cbbd_key = function() invisible(TRUE),
-    cbbd_key = function() "fixture-key",
-    .retry_request = function(url, params = list(), headers = NULL, ...) {
-      seen$url <- url
-      seen$params <- params
-      con <- gzfile(test_path("fixtures", "cbbd", file), "rb")
-      on.exit(close(con))
-      httr2::response(
-        status_code = 200L,
-        url = url,
-        headers = list(`Content-Type` = "application/json"),
-        body = readBin(con, "raw", n = 1e7)
-      )
-    },
-    .env = env
-  )
-  seen
-}
+# local_cbbd_fixture() lives in helper-cbbd.R.
 
 test_that("CBD - Team Directory parses a captured payload offline", {
   seen <- local_cbbd_fixture("teams_directory_2025.json.gz")
@@ -203,4 +181,83 @@ test_that("CBD - Team Matchup", {
   expect_in(c("team1", "team2", "team1_wins", "team2_wins"), names(attributes(x)))
 
   Sys.sleep(1)
+})
+
+test_that("CBD - Team ATS Records parses a captured payload offline", {
+  skip_on_cran()
+  seen <- local_cbbd_fixture("teams_ats_acc_2025.json.gz")
+  x <- cbbd_teams_ats(season = 2025, conference = "ACC")
+
+  expect_equal(seen$url, "https://api.collegebasketballdata.com/teams/ats")
+  expect_equal(seen$params$season, 2025)
+  expect_equal(seen$params$conference, "ACC")
+  expect_null(seen$params$team)
+  expect_null(seen$params$teamId)
+  expect_s3_class(x, "hoopR_data")
+  expect_equal(nrow(x), 18L)
+  expect_setequal(colnames(x), return_columns$col_name[return_columns$fn == "cbbd_teams_ats"])
+  expect_true(all(x$season == 2025L))
+  expect_true(all(x$conference == "ACC"))
+  expect_type(x$team_id, "integer")
+  expect_type(x$avg_cover_margin, "double")
+  expect_type(x$provider_counts, "list")
+  bc <- x[x$team == "Boston College", ]
+  expect_equal(bc$team_id, 26L)
+  expect_equal(c(bc$games, bc$ats_wins, bc$ats_losses, bc$ats_pushes), c(29L, 11L, 18L, 0L))
+  expect_in(c("providerId", "provider", "games"), colnames(bc$provider_counts[[1]]))
+})
+
+test_that("CBD - Team ATS Records passes team_id as teamId", {
+  skip_on_cran()
+  seen <- local_cbbd_fixture("teams_ats_acc_2025.json.gz")
+  cbbd_teams_ats(season = 2025, team_id = 26)
+  expect_equal(seen$params$teamId, 26)
+  expect_false("team_id" %in% names(seen$params))
+})
+
+test_that("CBD - Team Matchup parses a captured payload offline", {
+  skip_on_cran()
+  seen <- local_cbbd_fixture("teams_matchup_duke_unc_2020_2025.json.gz")
+  x <- cbbd_teams_matchup(team1 = "Duke", team2 = "North Carolina", min_season = 2020, max_season = 2025)
+
+  expect_equal(seen$url, "https://api.collegebasketballdata.com/teams/matchup")
+  expect_equal(
+    seen$params[c("team1", "team2", "minSeason", "maxSeason")],
+    list(team1 = "Duke", team2 = "North Carolina", minSeason = 2020, maxSeason = 2025)
+  )
+  expect_null(seen$params$team1Id)
+  expect_null(seen$params$team2Id)
+  expect_s3_class(x, "hoopR_data")
+  expect_equal(nrow(x), 14L)
+  expect_setequal(colnames(x), return_columns$col_name[return_columns$fn == "cbbd_teams_matchup"])
+  expect_true(all(x$season >= 2020L & x$season <= 2025L))
+  expect_true(all(x$team1_id == 72L & x$team2_id == 200L))
+  expect_type(x$game_id, "integer")
+  expect_type(x$neutral_site, "logical")
+  expect_equal(x$game_id[1], 34326L)
+  expect_equal(c(x$team1_score[1], x$team2_score[1]), c(98L, 96L))
+  # The matchup summary rides along as attributes
+  expect_identical(attr(x, "team1"), "Duke")
+  expect_identical(attr(x, "team2"), "North Carolina")
+  expect_identical(attr(x, "team1_id"), 72L)
+  expect_identical(attr(x, "team2_id"), 200L)
+  expect_identical(attr(x, "min_season"), 2020L)
+  expect_identical(attr(x, "max_season"), 2025L)
+  expect_identical(attr(x, "team1_wins"), 8L)
+  expect_identical(attr(x, "team2_wins"), 6L)
+  expect_identical(attr(x, "unresolved"), 0L)
+  expect_identical(attr(x, "unknown_eligibility_games"), 0L)
+  expect_identical(attr(x, "score_conflict_games"), 0L)
+  expect_equal(sum(x$winner_id == 72L), attr(x, "team1_wins"))
+  expect_equal(sum(x$winner_id == 200L), attr(x, "team2_wins"))
+})
+
+test_that("CBD - Team Matchup passes team ids as team1Id / team2Id", {
+  skip_on_cran()
+  seen <- local_cbbd_fixture("teams_matchup_duke_unc_2020_2025.json.gz")
+  cbbd_teams_matchup(team1_id = 72, team2_id = 200)
+  expect_equal(seen$params$team1Id, 72)
+  expect_equal(seen$params$team2Id, 200)
+  expect_null(seen$params$team1)
+  expect_null(seen$params$minSeason)
 })
