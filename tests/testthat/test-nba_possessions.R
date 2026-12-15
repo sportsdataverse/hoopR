@@ -260,6 +260,10 @@ test_that(".home_away_team_ids picks the best-supported pair, ties to the smalle
   )
   # first "h" row is the visitor (2): the mode (1) wins; "" / NA / 0 rows are ignored
   expect_identical(.home_away_team_ids(pbp), c(home = 1L, away = 2L))
+  # a factor or text team_id reads by value, not by level code
+  fac <- transform(pbp, team_id = factor(team_id, levels = c(2, 1, 3, 0)))
+  expect_identical(.home_away_team_ids(fac), c(home = 1L, away = 2L))
+  expect_identical(.home_away_team_ids(transform(pbp, team_id = as.character(team_id))), c(home = 1L, away = 2L))
   # ties go to the smaller home id, then the smaller away id, whatever the row order
   tie <- data.frame(location = c("h", "h", "v", "v"), team_id = c(9, 4, 7, 5))
   expect_identical(.home_away_team_ids(tie), c(home = 4L, away = 5L))

@@ -454,7 +454,7 @@
 #' @noRd
 .home_away_team_ids <- function(pbp) {
   locs <- pbp[["location"]]
-  tids <- suppressWarnings(as.integer(pbp[["team_id"]]))
+  tids <- .nba_id(pbp[["team_id"]]) # a factor or text id by its value, not its level code
   keep <- !is.na(locs) & !is.na(tids) & tids != 0L
 
   side <- function(loc) {
