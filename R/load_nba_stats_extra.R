@@ -333,9 +333,10 @@ load_nba_stats_matchups <- function(seasons = most_recent_nba_stats_season(),
                                     season_type = c("regular-season", "playoffs"),
                                     ...,
                                     dbConnection = NULL, tablename = NULL) {
-  # The match.arg() idiom: left out, the first choice (the regular season);
-  # passed, every value given, and NULL reads both, as in sportsdataverse-py.
-  if (missing(season_type)) season_type <- "regular-season"
+  # match.arg() semantics: left out, or passed as the whole choice vector, it is
+  # the first choice (the regular season). NULL reads both, as in
+  # sportsdataverse-py; any other value(s) are read as given.
+  if (identical(season_type, c("regular-season", "playoffs"))) season_type <- "regular-season"
   assets <- list()
   for (st in .pick_choice("season_type", season_type, .nba_stats_season_types)) {
     for (pm in .pick_choice("per_mode", per_mode, .nba_stats_per_modes)) {
@@ -355,8 +356,10 @@ load_nba_stats_matchups <- function(seasons = most_recent_nba_stats_season(),
 #' **Load NBA Stats API defensive matchup roll-ups by position from the data repo**
 #' @rdname load_nba_stats_matchups
 #' @param season_type `"regular-season"` and/or `"playoffs"`; `NULL` reads
-#'   both. `load_nba_stats_matchups()` reads the regular season when it is left
-#'   out; `load_nba_stats_matchups_rollup()` reads both (its default is `NULL`).
+#'   both. In `load_nba_stats_matchups()` the default works as in [match.arg()]:
+#'   left out (or passed as the whole choice vector) it reads the regular season,
+#'   so pass `NULL` for both. `load_nba_stats_matchups_rollup()` reads both by
+#'   default (its default is `NULL`).
 #' @eval .returns_rd("load_nba_stats_matchups_rollup", unit = "defender per position per season type per per mode (`load_nba_stats_matchups_rollup()`)")
 #' @export
 load_nba_stats_matchups_rollup <- function(seasons = most_recent_nba_stats_season(),

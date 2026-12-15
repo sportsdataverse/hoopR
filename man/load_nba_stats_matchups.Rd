@@ -34,8 +34,10 @@ load_nba_stats_matchups_rollup(
 \item{per_mode}{\code{"pergame"} and/or \code{"totals"}; \code{NULL} (the default) reads both.}
 
 \item{season_type}{\code{"regular-season"} and/or \code{"playoffs"}; \code{NULL} reads
-both. \code{load_nba_stats_matchups()} reads the regular season when it is left
-out; \code{load_nba_stats_matchups_rollup()} reads both (its default is \code{NULL}).}
+both. In \code{load_nba_stats_matchups()} the default works as in \code{\link[=match.arg]{match.arg()}}:
+left out (or passed as the whole choice vector) it reads the regular season,
+so pass \code{NULL} for both. \code{load_nba_stats_matchups_rollup()} reads both by
+default (its default is \code{NULL}).}
 
 \item{...}{Additional arguments passed to an underlying function that writes
 the season data into a database.}

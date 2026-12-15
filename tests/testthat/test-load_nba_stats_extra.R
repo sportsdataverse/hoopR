@@ -78,14 +78,17 @@ test_that("hustle, matchups and draft-combine loaders build the published file n
   load_nba_stats_matchups(2023, per_mode = "totals", season_type = "playoffs")
   load_nba_stats_matchups(2023, per_mode = "totals", season_type = NULL)
   load_nba_stats_matchups(2023, per_mode = "totals", season_type = c("playoffs", "regular-season"))
+  # the whole choice vector is the default (match.arg()): the regular season only
+  load_nba_stats_matchups(2023, per_mode = "totals", season_type = c("regular-season", "playoffs"))
   expect_identical(basename(env$urls), c(
     "leagueseasonmatchups_playoffs_totals_2024.parquet",
     "leagueseasonmatchups_regular-season_totals_2024.parquet",
     "leagueseasonmatchups_playoffs_totals_2024.parquet",
     "leagueseasonmatchups_playoffs_totals_2024.parquet",
+    "leagueseasonmatchups_regular-season_totals_2024.parquet",
     "leagueseasonmatchups_regular-season_totals_2024.parquet"
   ))
-  expect_error(load_nba_stats_matchups(2023, season_type = "preseason"), "Unknown")
+  expect_error(load_nba_stats_matchups(2023, season_type = "preseason"), "season_type")
   env$urls <- NULL
   load_nba_stats_draft_combine_stats(2024)
   load_nba_stats_draft_combine_anthro(2024)

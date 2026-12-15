@@ -318,8 +318,10 @@ the sections below.
   2018-19.
 * `load_nba_stats_matchups()` gains `season_type`, as in sportsdataverse-py:
   left out it reads the regular-season files as before, `"playoffs"` reads the
-  playoff files and `NULL` reads both. On the 2024-25 playoffs (4,262 pairs) it
-  matches the Python loader column for column.
+  playoff files and `NULL` reads both. It sits before `...`, so a positional
+  argument after `per_mode` now lands in `season_type`. On the 2024-25 files
+  (read 2026-12-15: 4,262 playoff and 141,255 regular-season pairs) it matches
+  the Python loader column for column.
 
 ### **Game story**
 
