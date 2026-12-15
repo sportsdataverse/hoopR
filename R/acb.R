@@ -19,7 +19,7 @@
   "  season); `club_id` is the stable club.",
   "* Coverage: box scores from 1983-84 (old seasons carry only the whole-game period, quarter 0); play-by-play",
   "  and shots from 2016-17 (earlier games answer empty lists, which raise `hoopR_no_data`). Shot coordinates",
-  "  come in two systems, split by match id: millimetres from the attacked basket from 2020-21 (`coord_system`",
+  "  come in two systems, split by match id: millimeters from the attacked basket from 2020-21 (`coord_system`",
   "  mm), a 0-100 full-court percent grid before (grid). A game that is not finished (`matchFinished` false)",
   "  raises `hoopR_asset_fetch` for the routes that report it.",
   "* Errors are classed conditions, all inheriting `hoopR_error`: `hoopR_no_data` (HTTP 404 / 204, a route",
