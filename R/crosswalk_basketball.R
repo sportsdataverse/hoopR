@@ -251,7 +251,7 @@
 #'
 #' One `league/standings?groupId=&season=` call per conference in
 #' `{sport}/league/conferences` (Fox keys seasons by START year). Only
-#' standings labelled with the requested season count: Fox answers a season it
+#' standings labeled with the requested season count: Fox answers a season it
 #' does not have with the current one. Empty before `first_season`, which Fox
 #' cannot answer.
 #' @param sport Fox slug, `"cbk"` or `"wcbk"`.

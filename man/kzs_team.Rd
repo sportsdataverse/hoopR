@@ -17,7 +17,7 @@ Its columns are listed in \link{return_columns}
 \href{https://hoopR.sportsdataverse.org/articles/return-columns.html}{return columns} article.
 }
 \description{
-Team profile: club, home hall, colours and the competitions the team entered.
+Team profile: club, home hall, colors and the competitions the team entered.
 
 Endpoint: \verb{GET https://api.kzs.si/api/v1/public/teams/\{team_id\}}
 }

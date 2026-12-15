@@ -236,7 +236,7 @@ feb_overview <- function() {
 #' Played games carry no date or time on this page: use `round_date` or
 #' [feb_game_info()]'s `start_time`. The page renders only the FIRST phase of
 #' the group (Segunda FEB shows group A); other phases and the playoffs need an
-#' ASP.NET postback and are not modelled. A page for another group or season
+#' ASP.NET postback and are not modeled. A page for another group or season
 #' is refused (`hoopR_asset_fetch`), an unknown group is `hoopR_no_data`.
 #' @param group (*integer* required): The site's menu group: 1 Primera FEB, 2
 #'   Segunda FEB, 4 Liga Femenina Endesa, 9 and 10 LF-2, 67 LF Challenge, 73

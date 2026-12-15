@@ -17,7 +17,7 @@
   "* Coverage: schedule and rosters from 2021-22 (2020-21 is empty); box scores for 2021-22, 2024-25, 2025-26 and",
   "  2026-27 (2022-23 and 2023-24 answer empty); standings and averages for 2021-22 and 2024-25 on; play-by-play",
   "  ('film', with court x/y) for 2021-22 and 2026-27 only: for 2022-23 to 2025-26 use Genius play-by-play through",
-  "  `genius_id` ([sportpress_game_slider()], organisation BNXT). The game routes (box score, film, overview) refuse a",
+  "  `genius_id` ([sportpress_game_slider()], organization BNXT). The game routes (box score, film, overview) refuse a",
   "  game that is not finished (AssetFetchError).",
   "* Data notes: a team's box total can differ from the schedule final score on about 18 of 1,246 sampled team boxes",
   "  (mostly 2024-25, by 2-21 points); the frames report what the API serves. `nationality_code` is dirty (lower case,",
@@ -528,7 +528,7 @@ sportpress_player_games <- function(roster_id) {
 #' @title
 #' **Get BNXT League Game**
 #' @description
-#' One game: teams, scores, phase, venue and the neighbouring game ids.
+#' One game: teams, scores, phase, venue and the neighboring game ids.
 #'
 #' Endpoint: `GET https://bnxt.sportpress.info/api/v1/schedule/find/{game_id}`
 #' @param game_id (required) Game id (integer), unique across seasons; from [sportpress_schedule()] (`game_id`).

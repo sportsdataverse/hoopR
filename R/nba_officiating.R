@@ -5,9 +5,9 @@
 #' \href{https://github.com/atlhawksfanatic/L2M}{atlhawksfanatic/L2M} (MIT,
 #' (c) 2019 atlhawksfanatic). official.nba.com is S3 behind Akamai Bot
 #' Manager: a browser User-Agent is required, and a 403 means two different
-#' things -- an S3 XML `AccessDenied` body means "no such report" (signalled
+#' things -- an S3 XML `AccessDenied` body means "no such report" (signaled
 #' as a `hoopR_no_data` condition) while an Akamai HTML interstitial means the
-#' fetch was blocked (signalled as a `hoopR_fetch_error` condition). Each of
+#' fetch was blocked (signaled as a `hoopR_fetch_error` condition). Each of
 #' [nba_l2m()], [nba_l2m_games()] and [nba_referee_assignments()] lists the
 #' conditions it can raise in its own Errors section.
 #' @name nba_officiating
@@ -59,7 +59,7 @@ NULL
   "fetch_error"
 }
 
-#' GET a URL from official.nba.com, signalling classed conditions on failure
+#' GET a URL from official.nba.com, signaling classed conditions on failure
 #'
 #' Returns the response body (character) on HTTP 200. Any other status raises
 #' a classed condition instead of returning: a 404 is always `hoopR_no_data`;

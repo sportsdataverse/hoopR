@@ -18,7 +18,7 @@ RealGM (basketball.realgm.com).}
 
 One row per team with record, win pct, games back, streak, last-ten, scoring
 margin and home/away/division/conference splits. The Eastern and Western
-conference tables are stacked and labelled by a \code{conference} column.
+conference tables are stacked and labeled by a \code{conference} column.
 
 \strong{Requires a headless browser} (see \code{\link[=realgm_players]{realgm_players()}}).
 }

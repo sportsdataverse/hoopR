@@ -89,7 +89,7 @@
     paste0("**Per-competition shortcuts over the Atrium embed API for ", e$label, " (`website_id = ", site,
            "`; ", gender, ").**"),
     "",
-    paste0("Thin bindings of the parameterised `atrium_*()` wrappers to this site, minted from the competition ",
+    paste0("Thin bindings of the parameterized `atrium_*()` wrappers to this site, minted from the competition ",
            "registry shared with sportsdataverse-py; the full surface stays on the ",
            "`atrium_*()` wrappers."),
     paste0("@usage ", usage[[1]]), usage[-1],

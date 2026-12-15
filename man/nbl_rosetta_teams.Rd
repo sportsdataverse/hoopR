@@ -7,7 +7,7 @@
 nbl_rosetta_teams(org = "nbl", limit = NULL)
 }
 \arguments{
-\item{org}{(\emph{character} default \code{"nbl"}): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
+\item{org}{(\emph{character} default \code{"nbl"}): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
 
 \item{limit}{(\emph{integer} default \code{NULL}): Rows to return. Omitted = a page large enough for the whole list (a short page cut by Rosetta's path cache is refused).}
 }
@@ -18,7 +18,7 @@ Its columns are listed in \link{return_columns}
 \href{https://hoopR.sportsdataverse.org/articles/return-columns.html}{return columns} article.
 }
 \description{
-Every team record of an organisation: current, defunct, exhibition and development sides.
+Every team record of an organization: current, defunct, exhibition and development sides.
 
 Endpoint: \verb{GET https://prod.rosetta.nbl.com.au/get/\{org\}/teams}
 }

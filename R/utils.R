@@ -358,7 +358,7 @@ pbp_from_url <- function(url, type) {
   invisible()
 }
 
-# Play ids as character, without scientific notation or float artefacts.
+# Play ids as character, without scientific notation or float artifacts.
 .play_id_chr <- function(x) {
   if (is.character(x)) return(x)
   if (inherits(x, "integer64")) return(as.character(x))

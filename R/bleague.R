@@ -234,7 +234,7 @@ bleague_pbp <- function(schedule_key, season = NULL) {
 #' One row per field-goal attempt (`ActionCD1` 1-6) with a location, oldest first. `x`
 #' is the percent (0-100) of the court LENGTH from the `left` baseline and `y` the
 #' percent of the WIDTH (the baskets sit near x = 5 and 95 at y = 50). Which sideline is
-#' y = 0 is unverified, and metres (x / 100 x 28, y / 100 x 15) are an inference. `side`
+#' y = 0 is unverified, and meters (x / 100 x 28, y / 100 x 15) are an inference. `side`
 #' (`left` / `right`) names the basket a shot is charted at, from 2025-26 only; teams
 #' change ends at half-time. `in_paint` is `NA` on the B3 feed. Locations exist from
 #' 2022-23 on the v2 feed only: any other game gives a zero-row tibble.

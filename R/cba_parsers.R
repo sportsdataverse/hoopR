@@ -3,7 +3,7 @@
 #
 # Every parser takes the DECRYPTED body (stamped with `_request` = list(schedule_id) on the game
 # routes that answer an object) and returns a tibble with snake_case columns (.intl_clean_names, the
-# port of sportsdataverse-py dl_utils.underscore), typed by .cba_dtypes. An empty or unrecognised body gives a
+# port of sportsdataverse-py dl_utils.underscore), typed by .cba_dtypes. An empty or unrecognized body gives a
 # zero-row tibble with the documented columns.
 #
 # Row rule (.cba_routes, one entry per parser): a list body is the rows; `records` is the page of a
@@ -118,7 +118,7 @@
   a
 }
 
-#' The flat rows of `raw` under the route's row rule (`list()` for an unrecognised body).
+#' The flat rows of `raw` under the route's row rule (`list()` for an unrecognized body).
 #' @noRd
 .cba_rows <- function(short, raw) {
   route <- .cba_routes[[short]]

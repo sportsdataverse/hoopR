@@ -24,7 +24,7 @@ Its columns are listed in \link{return_columns}
 \href{https://hoopR.sportsdataverse.org/articles/return-columns.html}{return columns} article.
 }
 \description{
-\strong{One team-season: standings line and club profile (colours, sponsors, social links, arena id).}
+\strong{One team-season: standings line and club profile (colors, sponsors, social links, arena id).}
 
 Endpoint: \verb{GET https://basket.co.il/ws/ws.asmx/TeamById}
 }

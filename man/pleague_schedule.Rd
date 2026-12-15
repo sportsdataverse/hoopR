@@ -30,7 +30,7 @@ Endpoint: \verb{GET https://pleagueofficial.com/schedule-\{stage\}/\{season slug
 \itemize{
 \item Unofficial use of a public source: these wrappers read pleagueofficial.com (P. LEAGUE+, Taiwan's men's
 league), keyless. The site's /user-policy (members' terms, section 11) reserves all content on the site to the
-service and its rights holders and forbids use, copying, adaptation or distribution without authorisation (it
+service and its rights holders and forbids use, copying, adaptation or distribution without authorization (it
 says nothing about automated access); robots.txt holds only Cloudflare content-signal comment lines with no
 Allow, Disallow or Crawl-delay rule. Use for reference only, and check the terms before you republish the data.
 Requests are spaced at least 1 s apart per host, retries included.

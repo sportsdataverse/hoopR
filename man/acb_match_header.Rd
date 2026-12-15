@@ -31,7 +31,7 @@ Endpoint: \verb{GET https://api2.acb.com/api/matchdata/MatchHeader/match-header}
 \details{
 \itemize{
 \item Legal notice (the aviso legal of acb.com): ACEB, S.A.U. claims intellectual property in the site's databases
-(the EU sui generis database right) among its other content. It authorises viewing and private copies for
+(the EU sui generis database right) among its other content. It authorizes viewing and private copies for
 personal or journalistic use with the source credited, and requires prior express consent for distribution,
 reproduction or public communication. These wrappers fetch on your behalf for your own use; check the notice
 before you republish the data. robots.txt allows the paths.
@@ -44,7 +44,7 @@ first). The wrappers take \code{season}, the END year (2027 = 2026-27), and the 
 season); \code{club_id} is the stable club.
 \item Coverage: box scores from 1983-84 (old seasons carry only the whole-game period, quarter 0); play-by-play
 and shots from 2016-17 (earlier games answer empty lists, which raise \code{hoopR_no_data}). Shot coordinates
-come in two systems, split by match id: millimetres from the attacked basket from 2020-21 (\code{coord_system}
+come in two systems, split by match id: millimeters from the attacked basket from 2020-21 (\code{coord_system}
 mm), a 0-100 full-court percent grid before (grid). A game that is not finished (\code{matchFinished} false)
 raises \code{hoopR_asset_fetch} for the routes that report it.
 \item Errors are classed conditions, all inheriting \code{hoopR_error}: \code{hoopR_no_data} (HTTP 404 / 204, a route

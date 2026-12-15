@@ -23,7 +23,7 @@ Its columns are listed in \link{return_columns}
 Search players, teams and coaches by name.
 
 One row per hit; \code{kind} is player, team or coach. The sample holds players only (\code{teams} and \code{coaches} came
-back empty), so the team and coach row shapes are unverified. \code{person_id} is the licence number for players
+back empty), so the team and coach row shapes are unverified. \code{person_id} is the license number for players
 and coaches (a team hit carries its team entry id).
 
 Endpoint: \verb{GET https://api2.acb.com/api/seasondata/Search/search}
