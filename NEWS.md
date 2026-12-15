@@ -931,8 +931,8 @@ empty result, mirroring sportsdataverse-py's `NoDataError`/`AssetFetchError` voc
   `load_nba_stats_shots()` (`season_type_id`), and the types of the counts in
   `load_nba_stats_matchups()`, `load_nba_stats_matchups_rollup()`,
   `load_nba_stats_hustle_player()`, `load_nba_stats_hustle_team()` and
-  `load_nba_stats_synergy()` (numeric, not integer). Their count columns now say they are
-  integer in `totals` files and double per game; reading both per modes gives double.
+  `load_nba_stats_synergy()` (numeric: integer in `totals` files, double per game; reading
+  both per modes gives double).
 * `spotrac_team_cap()`'s return columns follow the table Spotrac now serves
   (`total_cap`, `cap_space`, `cap_status`, `active_cap`, `dead_cap`, `cap_holds`,
   `top_3`, `players`, `age`); `total_cap_allocations` and `cap_space_all` are gone.

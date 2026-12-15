@@ -55,28 +55,28 @@ A \code{hoopR_data} tibble with one row per matchup pair per per mode (\code{loa
   gp \tab integer \tab Games played in the split. \cr
   matchup_min \tab character \tab Time matched up: 'MM:SS' text in 'totals' files, decimal minutes in 'pergame' files (character when both are loaded together). \cr
   partial_poss \tab numeric \tab Possessions the pair was matched up for, apportioned by time (fractional). \cr
-  player_pts \tab numeric \tab Points the offensive player scored while guarded by the defender (integer in 'totals' files, double per game). \cr
-  team_pts \tab numeric \tab Points the offensive player's team scored while the pair was matched up (integer in 'totals' files, double per game). \cr
-  matchup_ast \tab numeric \tab Assists by the offensive player while guarded by the defender (integer in 'totals' files, double per game). \cr
-  matchup_tov \tab numeric \tab Turnovers by the offensive player while guarded by the defender (integer in 'totals' files, double per game). \cr
-  matchup_blk \tab numeric \tab Blocks by the defender on the offensive player's shots (integer in 'totals' files, double per game). \cr
-  matchup_fgm \tab numeric \tab Field goals made by the offensive player against the defender (integer in 'totals' files, double per game). \cr
-  matchup_fga \tab numeric \tab Field goals attempted by the offensive player against the defender (integer in 'totals' files, double per game). \cr
+  player_pts \tab numeric \tab Points the offensive player scored while guarded by the defender (integer in 'totals' files through 2025-26, double in 2026-27 and per game). \cr
+  team_pts \tab numeric \tab Points the offensive player's team scored while the pair was matched up (integer in 'totals' files through 2025-26, double in 2026-27 and per game). \cr
+  matchup_ast \tab numeric \tab Assists by the offensive player while guarded by the defender (integer in 'totals' files through 2025-26, double in 2026-27 and per game). \cr
+  matchup_tov \tab numeric \tab Turnovers by the offensive player while guarded by the defender (integer in 'totals' files through 2025-26, double in 2026-27 and per game). \cr
+  matchup_blk \tab numeric \tab Blocks by the defender on the offensive player's shots (integer in 'totals' files through 2025-26, double in 2026-27 and per game). \cr
+  matchup_fgm \tab numeric \tab Field goals made by the offensive player against the defender (integer in 'totals' files through 2025-26, double in 2026-27 and per game). \cr
+  matchup_fga \tab numeric \tab Field goals attempted by the offensive player against the defender (integer in 'totals' files through 2025-26, double in 2026-27 and per game). \cr
   matchup_fg_pct \tab numeric \tab Field-goal percentage (0-1) of the offensive player against the defender. \cr
-  matchup_fg3_m \tab numeric \tab Three-pointers made by the offensive player against the defender (integer in 'totals' files, double per game). \cr
-  matchup_fg3_a \tab numeric \tab Three-pointers attempted by the offensive player against the defender (integer in 'totals' files, double per game). \cr
+  matchup_fg3_m \tab numeric \tab Three-pointers made by the offensive player against the defender (integer in 'totals' files through 2025-26, double in 2026-27 and per game). \cr
+  matchup_fg3_a \tab numeric \tab Three-pointers attempted by the offensive player against the defender (integer in 'totals' files through 2025-26, double in 2026-27 and per game). \cr
   matchup_fg3_pct \tab numeric \tab Three-point percentage (0-1) of the offensive player against the defender. \cr
   help_blk \tab integer \tab Help-defense blocks credited to the matchup; stats.nba.com ships 0 in every row checked. \cr
   help_fgm \tab integer \tab Field goals made against help defense; stats.nba.com ships 0 in every row checked. \cr
   help_fga \tab integer \tab Field goals attempted against help defense; stats.nba.com ships 0 in every row checked. \cr
   help_fg_perc \tab integer \tab Field-goal percentage against help defense; stats.nba.com ships 0 in every row checked. \cr
-  matchup_ftm \tab numeric \tab Free throws made by the offensive player on fouls by the defender (integer in 'totals' files, double per game). \cr
-  matchup_fta \tab numeric \tab Free throws attempted by the offensive player on fouls by the defender (integer in 'totals' files, double per game). \cr
-  sfl \tab numeric \tab Shooting fouls committed by the defender on the offensive player (integer in 'totals' files, double per game). \cr
+  matchup_ftm \tab numeric \tab Free throws made by the offensive player on fouls by the defender (integer in 'totals' files through 2025-26, double in 2026-27 and per game). \cr
+  matchup_fta \tab numeric \tab Free throws attempted by the offensive player on fouls by the defender (integer in 'totals' files through 2025-26, double in 2026-27 and per game). \cr
+  sfl \tab numeric \tab Shooting fouls committed by the defender on the offensive player (integer in 'totals' files through 2025-26, double in 2026-27 and per game). \cr
+  matchup_time_sec \tab numeric \tab Time matched up in seconds; in every 'totals' file and no 'pergame' file (NA on 'pergame' rows). \cr
   season \tab integer \tab END year of the NBA season (2025 = 2024-25) -- the published asset's own stamp, one more than the \code{seasons} argument. \cr
   season_type \tab character \tab Season type of the source file: 'regular-season' or 'playoffs' (the release file-name token). \cr
   per_mode \tab character \tab Aggregation of the source file: 'pergame' (per-game averages) or 'totals' (season totals); stamped from the file name when the rows lack it. \cr
-  matchup_time_sec \tab numeric \tab Time matched up in seconds; present only in early 'totals' files (e.g. 2017-18). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "load_nba_stats_matchups")} for the column table.}
 
@@ -116,8 +116,8 @@ A \code{hoopR_data} tibble with one row per defender per position per season typ
 \code{load_nba_stats_matchups()} reads the
 \verb{leagueseasonmatchups_regular-season_\{per_mode\}_\{END year\}.parquet} files
 of the \code{nba_stats_matchups} release: one row per (offensive player,
-defensive player) pair. The tag publishes this table for the regular
-season only. \code{load_nba_stats_matchups_rollup()} reads the
+defensive player) pair; it reads the regular-season files only (the tag
+also has \verb{leagueseasonmatchups_playoffs_*} files). \code{load_nba_stats_matchups_rollup()} reads the
 \verb{matchupsrollup_\{season_type\}_\{per_mode\}_\{END year\}.parquet} files: one
 row per defender per offensive position (\code{G}/\code{F}/\code{C}) plus a \code{TOTAL} row.
 

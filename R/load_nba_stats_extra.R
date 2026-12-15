@@ -295,8 +295,8 @@ NULL
 #' @description `load_nba_stats_matchups()` reads the
 #'   `leagueseasonmatchups_regular-season_{per_mode}_{END year}.parquet` files
 #'   of the `nba_stats_matchups` release: one row per (offensive player,
-#'   defensive player) pair. The tag publishes this table for the regular
-#'   season only. `load_nba_stats_matchups_rollup()` reads the
+#'   defensive player) pair; it reads the regular-season files only (the tag
+#'   also has `leagueseasonmatchups_playoffs_*` files). `load_nba_stats_matchups_rollup()` reads the
 #'   `matchupsrollup_{season_type}_{per_mode}_{END year}.parquet` files: one
 #'   row per defender per offensive position (`G`/`F`/`C`) plus a `TOTAL` row.
 #'
