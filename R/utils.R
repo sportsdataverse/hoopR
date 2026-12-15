@@ -414,6 +414,21 @@ pbp_from_url <- function(url, type) {
   df
 }
 
+# The documented columns of `fn` (hoopR::return_columns) with zero rows, typed,
+# for a load that read no file; sportsdataverse-py returns the same shape. A
+# function with no documented columns gets the empty frame unchanged.
+.empty_as_documented <- function(fn) {
+  doc <- hoopR::return_columns
+  doc <- doc[doc$fn == fn & is.na(doc$component), c("col_name", "type")]
+  if (!nrow(doc)) return(data.table::data.table())
+  empty <- list(character = character(), integer = integer(), numeric = numeric(),
+                double = numeric(), logical = logical(), Date = as.Date(character()),
+                POSIXct = as.POSIXct(character(), tz = "UTC"))
+  cols <- lapply(doc$type, function(t) if (t %in% names(empty)) empty[[t]] else logical())
+  names(cols) <- doc$col_name
+  data.table::as.data.table(cols)
+}
+
 # Read a release `.rds` asset, or its `.parquet` sibling when the season was
 # published as parquet only (MBB officials and game rosters 2003-2024; needs
 # arrow, whose absence parquet_from_url() reports).

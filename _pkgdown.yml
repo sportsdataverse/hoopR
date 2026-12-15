@@ -323,10 +323,18 @@ reference:
       - '`load_ncaa_mbb_schedule`'
       - '`load_ncaa_mbb_team_ids`'
   - subtitle: Model Dataset Loaders
-    desc: Functions exported by hoopR to access model-derived datasets (player-impact, ratings, player-value) published to sportsdataverse-data
+    desc: Functions exported by hoopR to access model-derived datasets (player-impact, shot value, tracking value, play types, play context, ratings, player-value) published to sportsdataverse-data
     contents:
       - '`load_nba_player_impact`'
       - '`load_nba_current_impact`'
+      - '`load_nba_shot_value`'
+      - '`load_nba_shot_xfg`'
+      - '`load_nba_tracking_value`'
+      - '`load_nba_playtype`'
+      - '`load_nba_play_context_team`'
+      - '`load_nba_play_context_lineup`'
+      - '`load_nba_play_context_player`'
+      - '`load_nba_play_context_shots`'
       - '`load_mbb_player_value`'
       - '`load_mbb_ratings`'
   - subtitle: Conference and Division Group Loaders

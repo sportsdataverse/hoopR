@@ -164,6 +164,10 @@ the sections below.
 
 ### **Behavior changes**
 
+* `nba_possession_lineups()` picks the home and away teams as sportsdataverse-py's `_pick_home_away()` does: the
+  pair of two different teams with the most rows filed under their own side, ties to the smaller id. It took the
+  first row of each side, so one row the feed files under the wrong side could make both sides the same team. A game
+  whose sides never show two different teams now returns no possessions, as in sportsdataverse-py.
 * `nba_shot_zones()` puts a two in the `restricted_area` by sportsdataverse-py's shared rim (sportsdataverse-py #1588):
   under 4 ft by the whole-foot `shot_distance` where it reads 3 or under or 5 or over, else by the exact `x_legacy` /
   `y_legacy` distance, and with no location by a dunk, layup, tip-in or finger-roll `sub_type`. In the 2026-27 season so
@@ -299,6 +303,19 @@ the sections below.
   (`nba_current_impact`, weekly as-of player impact ratings, 2007 on). A
   file missing inside a published season (no playoffs file yet) is skipped
   quietly; a season with no file at all warns.
+* Eight loaders for the NBA model releases of hoopR-nba-stats-data, with the
+  names, columns and season floors of their sportsdataverse-py twins (seasons
+  are END years): `load_nba_shot_value()` (one row per shooter per season:
+  makes and points above the shot-make model, regressed shooting talent,
+  shot-selection quality) and `load_nba_shot_xfg()` (one row per field-goal
+  attempt with `xfg` / `xpoints`), both from `nba_shot_value`, 1997 on;
+  `load_nba_tracking_value()` (`nba_tracking_value`, player-tracking value
+  over a role-bucket expectation, 2014 on); `load_nba_playtype()`
+  (`nba_playtype`, opponent-adjusted team efficiency by Synergy play type,
+  2016 on); and `load_nba_play_context_team()` / `_lineup()` / `_player()` /
+  `_shots()` (`nba_play_context`, regular-season transition and halfcourt
+  splits, 1997 on). The shot-make model's `xfg` is not validated before
+  2018-19.
 
 ### **Game story**
 
@@ -845,6 +862,10 @@ empty result, mirroring sportsdataverse-py's `NoDataError`/`AssetFetchError` voc
 
 ### **Documentation**
 
+* `load_ncaa_mbb_rapm_within_team()` documents `rapm_net` as `rapm_off - rapm_def`, as the
+  release computes it (it read `rapm_off + rapm_def`), and `rapm_def` as points allowed, so a
+  negative value is good. The league-wide `load_ncaa_mbb_rapm()` is unchanged:
+  `rapm_net = orapm + drapm`, with a positive `drapm` good.
 * `check_status()` carries the `internal` keyword; it was `Internal`, which R and
   pkgdown do not read as internal.
 * The package now ships its `CITATION` file, so `citation("hoopR")` gives the curated

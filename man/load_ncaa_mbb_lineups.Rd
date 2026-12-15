@@ -263,7 +263,11 @@ sportsdataverse-py \code{ncaa_mbb} engine's RAPM model on top of the reconstruct
 lineup/possession data; backed by the \code{ncaa-mbb-hoops-data} pipeline,
 published to the \code{ncaa_mbb_rapm_within_team} release tag as
 csv.gz/parquet/rds. The default season falls back to the newest published
-one, with a message, until its file is published.
+one, with a message, until its file is published. Its sign convention
+differs from \code{\link[=load_ncaa_mbb_rapm]{load_ncaa_mbb_rapm()}}: \code{rapm_def} is points allowed, so a
+negative value is good, and \code{rapm_net = rapm_off - rapm_def}; the
+league-wide file's positive \code{drapm} is good and its
+\code{rapm_net = orapm + drapm}.
 
 Loads league-wide regularized adjusted plus-minus (RAPM)
 ratings for NCAA men's college basketball -- one row per
@@ -323,7 +327,7 @@ published to the \code{ncaa_mbb_team_ids} release tag as csv.gz/parquet/rds.
 League-wide regularized adjusted plus-minus -- a single ridge
 fit over all Division I stints per season, distinct from
 \code{\link[=load_ncaa_mbb_rapm_within_team]{load_ncaa_mbb_rapm_within_team()}}'s within-team fit. Published
-coverage runs seasons 2011 through 2026. The default season falls back to
+coverage starts with the 2011 season. The default season falls back to
 the newest published one, with a message, until its file is published.
 }
 \examples{

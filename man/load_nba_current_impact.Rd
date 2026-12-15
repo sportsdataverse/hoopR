@@ -16,8 +16,8 @@ load_nba_current_impact(
 }
 \arguments{
 \item{seasons}{A vector of 4-digit season-ending years (\code{2026} = 2025-26),
-like \code{\link[=load_nba_player_impact]{load_nba_player_impact()}}. Published coverage runs 2007 through
-2026, with no gaps; the default \code{\link[=most_recent_nba_season]{most_recent_nba_season()}} falls back to
+like \code{\link[=load_nba_player_impact]{load_nba_player_impact()}}. Published coverage runs from 2007
+(2006-07) to the current season, with no gaps; the default \code{\link[=most_recent_nba_season]{most_recent_nba_season()}} falls back to
 the newest published season with a message. Pass \code{seasons = TRUE} for
 every published season. (Min: 2007)}
 
@@ -44,6 +44,9 @@ A \code{hoopR_data} tibble with one row per player per as-of date.
   off_poss \tab integer \tab Offensive possessions the player played this season before \code{as_of} (0 when he has not played this season). \cr
   def_poss \tab integer \tab Defensive possessions the player played this season before \code{as_of} (0 when he has not played this season). \cr
   last_game_date \tab Date \tab Date of the player's last game before \code{as_of}. \cr
+  o_prior_weight \tab numeric \tab Prior weight of \code{o_current_impact} (0-1): the offensive deviation's posterior variance over its variance with no game updates. Near 1 for a player with few games; falls as his games (this season's and carried earlier ones) accumulate, and a season, team-change or drift shock raises it. \cr
+  d_prior_weight \tab numeric \tab Prior weight of \code{d_current_impact} (0-1): the same variance ratio for the defensive deviation. \cr
+  prior_weight \tab numeric \tab Prior weight of \code{current_impact} (0-1): the net (offense + defense) deviation's posterior variance over its no-update variance. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "load_nba_current_impact")} for the column table.}
 }
@@ -56,7 +59,7 @@ seasons. Where \code{\link[=load_nba_player_impact]{load_nba_player_impact()}} s
 season, this says what to expect from him on a date. Produced by the
 sportsdataverse-py \code{nba_current_impact()} model (published by
 \code{hoopR-nba-stats-data}'s \verb{nba_model_publish current-impact}); \code{player_id}
-is the NBA Stats \code{person_id}. Coverage is 2007 (2006-07) to 2026.
+is the NBA Stats \code{person_id}. Coverage starts with 2007 (2006-07).
 }
 \examples{
 \donttest{
@@ -65,7 +68,12 @@ is the NBA Stats \code{person_id}. Coverage is 2007 (2006-07) to 2026.
 }
 \seealso{
 Other Model Dataset loader functions:
-\code{\link[=load_nba_player_impact]{load_nba_player_impact()}}
+\code{\link{load_nba_play_context}},
+\code{\link[=load_nba_player_impact]{load_nba_player_impact()}},
+\code{\link[=load_nba_playtype]{load_nba_playtype()}},
+\code{\link[=load_nba_shot_value]{load_nba_shot_value()}},
+\code{\link[=load_nba_shot_xfg]{load_nba_shot_xfg()}},
+\code{\link[=load_nba_tracking_value]{load_nba_tracking_value()}}
 }
 \author{
 Saiem Gilani
