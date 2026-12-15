@@ -206,17 +206,22 @@ load_nba_stats_synergy <- function(seasons = most_recent_nba_stats_season(),
 }
 
 
-.hustle_assets <- function(entity, season_type, per_mode) {
+# `{prefix}_{season_type}_{per_mode}` assets, season type outer, as sportsdataverse-py builds them.
+.season_type_mode_assets <- function(prefix, season_type, per_mode) {
   out <- list()
   for (st in .pick_choice("season_type", season_type, .nba_stats_season_types)) {
     for (pm in .pick_choice("per_mode", per_mode, .nba_stats_per_modes)) {
       out[[length(out) + 1L]] <- list(
-        stem = paste0("leaguehustlestats", entity, "_", st, "_", pm),
+        stem = paste0(prefix, "_", st, "_", pm),
         stamps = list(season_type = st, per_mode = pm)
       )
     }
   }
   out
+}
+
+.hustle_assets <- function(entity, season_type, per_mode) {
+  .season_type_mode_assets(paste0("leaguehustlestats", entity), season_type, per_mode)
 }
 
 #' **Load hoopR NBA Stats hustle stats**
@@ -293,10 +298,11 @@ NULL
 #' **Load NBA Stats API offensive-vs-defensive player matchups from the data repo**
 #' @rdname load_nba_stats_matchups
 #' @description `load_nba_stats_matchups()` reads the
-#'   `leagueseasonmatchups_regular-season_{per_mode}_{END year}.parquet` files
+#'   `leagueseasonmatchups_{season_type}_{per_mode}_{END year}.parquet` files
 #'   of the `nba_stats_matchups` release: one row per (offensive player,
-#'   defensive player) pair; it reads the regular-season files only (the tag
-#'   also has `leagueseasonmatchups_playoffs_*` files). `load_nba_stats_matchups_rollup()` reads the
+#'   defensive player) pair. It reads the regular-season files by default;
+#'   `season_type = "playoffs"` reads the playoff files (a season whose playoffs
+#'   have not started has none). `load_nba_stats_matchups_rollup()` reads the
 #'   `matchupsrollup_{season_type}_{per_mode}_{END year}.parquet` files: one
 #'   row per defender per offensive position (`G`/`F`/`C`) plus a `TOTAL` row.
 #'
@@ -312,7 +318,7 @@ NULL
 #'   the season data into a database.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
-#' @eval .returns_rd("load_nba_stats_matchups", unit = "matchup pair per per mode (`load_nba_stats_matchups()`)")
+#' @eval .returns_rd("load_nba_stats_matchups", unit = "matchup pair per season type per per mode (`load_nba_stats_matchups()`)")
 #' @source The `nba_stats_matchups` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_matchups>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
 #' @seealso The publishing pipeline,
 #'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
@@ -324,15 +330,19 @@ NULL
 #' \donttest{
 #'   try(load_nba_stats_matchups(seasons = most_recent_nba_stats_season() - 1,
 #'                               per_mode = "totals"))
+#'   try(load_nba_stats_matchups(seasons = most_recent_nba_stats_season() - 1,
+#'                               per_mode = "totals", season_type = "playoffs"))
 #' }
 load_nba_stats_matchups <- function(seasons = most_recent_nba_stats_season(),
                                     per_mode = NULL,
+                                    season_type = c("regular-season", "playoffs"),
                                     ...,
                                     dbConnection = NULL, tablename = NULL) {
-  assets <- lapply(.pick_choice("per_mode", per_mode, .nba_stats_per_modes), function(pm) {
-    list(stem = paste0("leagueseasonmatchups_regular-season_", pm),
-         stamps = list(season_type = "regular-season", per_mode = pm))
-  })
+  # match.arg() semantics: left out, or passed as the whole choice vector, it is
+  # the first choice (the regular season). NULL reads both, as in
+  # sportsdataverse-py; any other value(s) are read as given.
+  if (identical(season_type, c("regular-season", "playoffs"))) season_type <- "regular-season"
+  assets <- .season_type_mode_assets("leagueseasonmatchups", season_type, per_mode)
   .load_release_assets("load_nba_stats_matchups", "nba_stats_matchups", assets, seasons,
                        first = 2017, last = most_recent_nba_stats_season(),
                        default = missing(seasons),
@@ -342,23 +352,18 @@ load_nba_stats_matchups <- function(seasons = most_recent_nba_stats_season(),
 #' @title
 #' **Load NBA Stats API defensive matchup roll-ups by position from the data repo**
 #' @rdname load_nba_stats_matchups
-#' @param season_type `"regular-season"` and/or `"playoffs"`; `NULL` (the
-#'   default) reads both.
+#' @param season_type `"regular-season"` and/or `"playoffs"`; `NULL` reads
+#'   both. In `load_nba_stats_matchups()` the default works as in [match.arg()]:
+#'   left out (or passed as the whole choice vector) it reads the regular season,
+#'   so pass `NULL` for both. `load_nba_stats_matchups_rollup()` reads both by
+#'   default (its default is `NULL`).
 #' @eval .returns_rd("load_nba_stats_matchups_rollup", unit = "defender per position per season type per per mode (`load_nba_stats_matchups_rollup()`)")
 #' @export
 load_nba_stats_matchups_rollup <- function(seasons = most_recent_nba_stats_season(),
                                            season_type = NULL, per_mode = NULL,
                                            ...,
                                            dbConnection = NULL, tablename = NULL) {
-  assets <- list()
-  for (st in .pick_choice("season_type", season_type, .nba_stats_season_types)) {
-    for (pm in .pick_choice("per_mode", per_mode, .nba_stats_per_modes)) {
-      assets[[length(assets) + 1L]] <- list(
-        stem = paste0("matchupsrollup_", st, "_", pm),
-        stamps = list(season_type = st, per_mode = pm)
-      )
-    }
-  }
+  assets <- .season_type_mode_assets("matchupsrollup", season_type, per_mode)
   .load_release_assets("load_nba_stats_matchups_rollup", "nba_stats_matchups", assets, seasons,
                        first = 2017, last = most_recent_nba_stats_season(),
                        default = missing(seasons),

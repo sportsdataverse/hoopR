@@ -75,6 +75,21 @@ test_that("hustle, matchups and draft-combine loaders build the published file n
     "matchupsrollup_playoffs_totals_2024.parquet"
   ))
   env$urls <- NULL
+  load_nba_stats_matchups(2023, per_mode = "totals", season_type = "playoffs")
+  load_nba_stats_matchups(2023, per_mode = "totals", season_type = NULL)
+  load_nba_stats_matchups(2023, per_mode = "totals", season_type = c("playoffs", "regular-season"))
+  # the whole choice vector is the default (match.arg()): the regular season only
+  load_nba_stats_matchups(2023, per_mode = "totals", season_type = c("regular-season", "playoffs"))
+  expect_identical(basename(env$urls), c(
+    "leagueseasonmatchups_playoffs_totals_2024.parquet",
+    "leagueseasonmatchups_regular-season_totals_2024.parquet",
+    "leagueseasonmatchups_playoffs_totals_2024.parquet",
+    "leagueseasonmatchups_playoffs_totals_2024.parquet",
+    "leagueseasonmatchups_regular-season_totals_2024.parquet",
+    "leagueseasonmatchups_regular-season_totals_2024.parquet"
+  ))
+  expect_error(load_nba_stats_matchups(2023, season_type = "preseason"), "season_type")
+  env$urls <- NULL
   load_nba_stats_draft_combine_stats(2024)
   load_nba_stats_draft_combine_anthro(2024)
   load_nba_stats_draft_combine_drills(2024)
@@ -200,6 +215,23 @@ test_that("the new loaders return published rows", {
   df <- load_nba_stats_synergy(seasons = 2024, play_type = "isolation", per_mode = "totals")
   if (nrow(df) == 0) skip("No rows returned at test time")
   expect_in(c("player_id", "play_type", "type_grouping", "ppp", "poss"), colnames(df))
+})
+
+test_that("season_type = 'playoffs' reads the published 2024-25 playoff matchups", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_nba_stats_load_test()
+
+  # leagueseasonmatchups_playoffs_totals_2025.parquet, read 2026-12-15: 4,262 pairs,
+  # equal column for column to sportsdataverse-py's
+  # load_nba_stats_matchups(2024, per_mode="totals", season_type="playoffs").
+  df <- load_nba_stats_matchups(2024, per_mode = "totals", season_type = "playoffs")
+  if (nrow(df) == 0) skip("No rows returned at test time")
+  expect_identical(nrow(df), 4262L)
+  expect_identical(unique(df$season_id), "42024")
+  expect_identical(unique(df$season_type), "playoffs")
+  expect_identical(unique(df$season), 2025L)
+  expect_false(anyDuplicated(df[, c("off_player_id", "def_player_id")]) > 0)
 })
 
 test_that("the newest season counts as published when any requested file is", {
