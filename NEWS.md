@@ -289,7 +289,11 @@ the sections below.
   `per_mode`, `type_grouping` and `play_type` pick among the 72 files of a
   season), `load_nba_stats_hustle_player()` / `load_nba_stats_hustle_team()`
   (`nba_stats_hustle`, 2015 on), `load_nba_stats_matchups()` /
-  `load_nba_stats_matchups_rollup()` (`nba_stats_matchups`, 2017 on),
+  `load_nba_stats_matchups_rollup()` (`nba_stats_matchups`, 2017 on;
+  `load_nba_stats_matchups(season_type = "playoffs")` reads the playoff pairs and
+  `NULL` both, left out the regular season; on the 2024-25 `totals` files, read
+  2026-12-15, 4,262 playoff and 141,255 regular-season pairs match the Python
+  loader column for column),
   `load_nba_stats_game_matchups()` (`nba_stats_game_matchups`, 2017 on),
   `load_nba_stats_injury_report()` (`nba_stats_injury_report`, the league's
   official injury reports, 2018 on), the five draft-combine tables
@@ -316,12 +320,6 @@ the sections below.
   `_shots()` (`nba_play_context`, regular-season transition and halfcourt
   splits, 1997 on). The shot-make model's `xfg` is not validated before
   2018-19.
-* `load_nba_stats_matchups()` gains `season_type`, as in sportsdataverse-py:
-  left out it reads the regular-season files as before, `"playoffs"` reads the
-  playoff files and `NULL` reads both. It sits before `...`, so a positional
-  argument after `per_mode` now lands in `season_type`. On the 2024-25 files
-  (read 2026-12-15: 4,262 playoff and 141,255 regular-season pairs) it matches
-  the Python loader column for column.
 
 ### **Game story**
 

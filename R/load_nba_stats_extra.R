@@ -206,17 +206,22 @@ load_nba_stats_synergy <- function(seasons = most_recent_nba_stats_season(),
 }
 
 
-.hustle_assets <- function(entity, season_type, per_mode) {
+# `{prefix}_{season_type}_{per_mode}` assets, season type outer, as sportsdataverse-py builds them.
+.season_type_mode_assets <- function(prefix, season_type, per_mode) {
   out <- list()
   for (st in .pick_choice("season_type", season_type, .nba_stats_season_types)) {
     for (pm in .pick_choice("per_mode", per_mode, .nba_stats_per_modes)) {
       out[[length(out) + 1L]] <- list(
-        stem = paste0("leaguehustlestats", entity, "_", st, "_", pm),
+        stem = paste0(prefix, "_", st, "_", pm),
         stamps = list(season_type = st, per_mode = pm)
       )
     }
   }
   out
+}
+
+.hustle_assets <- function(entity, season_type, per_mode) {
+  .season_type_mode_assets(paste0("leaguehustlestats", entity), season_type, per_mode)
 }
 
 #' **Load hoopR NBA Stats hustle stats**
@@ -337,15 +342,7 @@ load_nba_stats_matchups <- function(seasons = most_recent_nba_stats_season(),
   # the first choice (the regular season). NULL reads both, as in
   # sportsdataverse-py; any other value(s) are read as given.
   if (identical(season_type, c("regular-season", "playoffs"))) season_type <- "regular-season"
-  assets <- list()
-  for (st in .pick_choice("season_type", season_type, .nba_stats_season_types)) {
-    for (pm in .pick_choice("per_mode", per_mode, .nba_stats_per_modes)) {
-      assets[[length(assets) + 1L]] <- list(
-        stem = paste0("leagueseasonmatchups_", st, "_", pm),
-        stamps = list(season_type = st, per_mode = pm)
-      )
-    }
-  }
+  assets <- .season_type_mode_assets("leagueseasonmatchups", season_type, per_mode)
   .load_release_assets("load_nba_stats_matchups", "nba_stats_matchups", assets, seasons,
                        first = 2017, last = most_recent_nba_stats_season(),
                        default = missing(seasons),
@@ -366,15 +363,7 @@ load_nba_stats_matchups_rollup <- function(seasons = most_recent_nba_stats_seaso
                                            season_type = NULL, per_mode = NULL,
                                            ...,
                                            dbConnection = NULL, tablename = NULL) {
-  assets <- list()
-  for (st in .pick_choice("season_type", season_type, .nba_stats_season_types)) {
-    for (pm in .pick_choice("per_mode", per_mode, .nba_stats_per_modes)) {
-      assets[[length(assets) + 1L]] <- list(
-        stem = paste0("matchupsrollup_", st, "_", pm),
-        stamps = list(season_type = st, per_mode = pm)
-      )
-    }
-  }
+  assets <- .season_type_mode_assets("matchupsrollup", season_type, per_mode)
   .load_release_assets("load_nba_stats_matchups_rollup", "nba_stats_matchups", assets, seasons,
                        first = 2017, last = most_recent_nba_stats_season(),
                        default = missing(seasons),
