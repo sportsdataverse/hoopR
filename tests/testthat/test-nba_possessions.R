@@ -249,6 +249,54 @@ test_that("possession on-court ids are all in the boxscore roster (independent o
 })
 
 # ---------------------------------------------------------------------------
+# .home_away_team_ids — the side's most-supported team, not its first row
+# ---------------------------------------------------------------------------
+
+test_that(".home_away_team_ids picks the best-supported pair, ties to the smaller id", {
+  skip_on_cran()
+  pbp <- data.frame(
+    location = c("h", "h", "h", "v", "v", "", NA, "h", "v"),
+    team_id  = c(  2,   1,   1,   2,   2,  3,  1,   0,  NA)
+  )
+  # first "h" row is the visitor (2): the mode (1) wins; "" / NA / 0 rows are ignored
+  expect_identical(.home_away_team_ids(pbp), c(home = 1L, away = 2L))
+  # a factor or text team_id reads by value, not by level code
+  fac <- transform(pbp, team_id = factor(team_id, levels = c(2, 1, 3, 0)))
+  expect_identical(.home_away_team_ids(fac), c(home = 1L, away = 2L))
+  expect_identical(.home_away_team_ids(transform(pbp, team_id = as.character(team_id))), c(home = 1L, away = 2L))
+  # ties go to the smaller home id, then the smaller away id, whatever the row order
+  tie <- data.frame(location = c("h", "h", "v", "v"), team_id = c(9, 4, 7, 5))
+  expect_identical(.home_away_team_ids(tie), c(home = 4L, away = 5L))
+  expect_identical(.home_away_team_ids(tie[4:1, ]), c(home = 4L, away = 5L))
+  # a missing side, or no pair of different teams, is NA (the engine then returns an empty frame)
+  expect_identical(.home_away_team_ids(data.frame(location = "h", team_id = 1)),
+                   c(home = 1L, away = NA_integer_))
+  same <- data.frame(game_id = "x", location = c("h", "v"), team_id = c(1, 1))
+  expect_identical(.home_away_team_ids(same), c(home = 1L, away = NA_integer_))
+  expect_identical(nrow(.build_possessions(same)), 0L)
+})
+
+test_that("a wrong first home row does not flip the possession engine (real fixture)", {
+  skip_on_cran()
+  pbp <- readRDS(test_path("fixtures", "nba_engine", "pbp_0022200001.rds"))
+  box <- readRDS(test_path("fixtures", "nba_engine", "box_0022200001.rds"))
+  home_tid <- as.integer(box[["home_team_player_traditional"]][["team_id"]][1L])
+  away_tid <- as.integer(box[["away_team_player_traditional"]][["team_id"]][1L])
+  expect_identical(.home_away_team_ids(pbp), c(home = home_tid, away = away_tid))
+
+  # the feed files one row under the wrong side: make the first home row carry the visitor's id
+  first_h <- which(pbp$location == "h" & !is.na(pbp$team_id) & pbp$team_id != 0)[1L]
+  bad <- pbp
+  bad$team_id[first_h] <- away_tid
+  expect_identical(.home_away_team_ids(bad), c(home = home_tid, away = away_tid))
+
+  # the engine resolves the same two teams, so it still gives both sides possessions
+  poss <- .build_possessions(bad)
+  expect_setequal(unique(poss$offense_team_id), c(home_tid, away_tid))
+  expect_true(all(poss$offense_team_id != poss$defense_team_id))
+})
+
+# ---------------------------------------------------------------------------
 # never-raise on empty PBP (off-season / invalid game id / API hiccup)
 # ---------------------------------------------------------------------------
 
