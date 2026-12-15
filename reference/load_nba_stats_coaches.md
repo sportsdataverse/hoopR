@@ -846,7 +846,7 @@ Other NBA Stats loader functions:
   # Interactive only: this help page holds 18 loaders, each a download.
   try(load_nba_stats_game_lineups(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 189,731 × 15
+#> # A tibble: 195,200 × 15
 #>    game_id    action_number order_index period home_player_1 home_player_2
 #>    <chr>              <int>       <int>  <int>         <int>         <int>
 #>  1 0022600001             2           0      1       1628381       1629130
@@ -859,7 +859,7 @@ Other NBA Stats loader functions:
 #>  8 0022600001            13           7      1       1628381       1629130
 #>  9 0022600001            14           8      1       1628381       1629130
 #> 10 0022600001            15           9      1       1628381       1629130
-#> # ℹ 189,721 more rows
+#> # ℹ 195,190 more rows
 #> # ℹ 9 more variables: home_player_3 <int>, home_player_4 <int>,
 #> #   home_player_5 <int>, away_player_1 <int>, away_player_2 <int>,
 #> #   away_player_3 <int>, away_player_4 <int>, away_player_5 <int>, season <int>
@@ -933,7 +933,7 @@ Other NBA Stats loader functions:
   # One season is a ~19 MB download.
   try(load_nba_stats_pbp(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 189,731 × 109
+#> # A tibble: 195,200 × 109
 #>    order_index action_number clock       period   team_id team_tricode person_id
 #>          <int>         <int> <chr>        <int>     <int> <chr>            <int>
 #>  1           0             2 PT12M00.00S      1    0      ""                   0
@@ -946,7 +946,7 @@ Other NBA Stats loader functions:
 #>  8           7            13 PT11M12.00S      1    1.61e9 "DET"          1629130
 #>  9           8            14 PT11M12.00S      1    1.61e9 "DET"          1628381
 #> 10           9            15 PT11M09.00S      1    1.61e9 "DET"          1628381
-#> # ℹ 189,721 more rows
+#> # ℹ 195,190 more rows
 #> # ℹ 102 more variables: player_name <chr>, player_name_i <chr>, x_legacy <int>,
 #> #   y_legacy <int>, shot_distance <int>, shot_result <chr>,
 #> #   is_field_goal <int>, score_home <chr>, score_away <chr>,
@@ -1057,7 +1057,7 @@ Other NBA Stats loader functions:
   # Interactive only: this help page holds 18 loaders, each a download.
   try(load_nba_stats_possessions(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 72,749 × 46
+#> # A tibble: 74,868 × 46
 #>    game_id    period possession_number offense_team_id defense_team_id
 #>    <chr>       <int>             <int>           <int>           <int>
 #>  1 0022600001      1                 1      1610612738      1610612765
@@ -1070,7 +1070,7 @@ Other NBA Stats loader functions:
 #>  8 0022600001      1                 8      1610612765      1610612738
 #>  9 0022600001      1                 9      1610612738      1610612765
 #> 10 0022600001      1                10      1610612765      1610612738
-#> # ℹ 72,739 more rows
+#> # ℹ 74,858 more rows
 #> # ℹ 41 more variables: start_order_index <int>, end_order_index <int>,
 #> #   start_seconds_remaining <dbl>, end_seconds_remaining <dbl>, points <int>,
 #> #   is_second_chance <lgl>, number_in_period <int>,

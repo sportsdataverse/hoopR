@@ -1,14 +1,14 @@
 # **Load hoopR NBA Stats player matchups**
 
 `load_nba_stats_matchups()` reads the
-`leagueseasonmatchups_regular-season_{per_mode}_{END year}.parquet`
-files of the `nba_stats_matchups` release: one row per (offensive
-player, defensive player) pair; it reads the regular-season files only
-(the tag also has `leagueseasonmatchups_playoffs_*` files).
-`load_nba_stats_matchups_rollup()` reads the
-`matchupsrollup_{season_type}_{per_mode}_{END year}.parquet` files: one
-row per defender per offensive position (`G`/`F`/`C`) plus a `TOTAL`
-row.
+`leagueseasonmatchups_{season_type}_{per_mode}_{END year}.parquet` files
+of the `nba_stats_matchups` release: one row per (offensive player,
+defensive player) pair. It reads the regular-season files by default;
+`season_type = "playoffs"` reads the playoff files (a season whose
+playoffs have not started has none). `load_nba_stats_matchups_rollup()`
+reads the `matchupsrollup_{season_type}_{per_mode}_{END year}.parquet`
+files: one row per defender per offensive position (`G`/`F`/`C`) plus a
+`TOTAL` row.
 
 `matchup_min` is `"MM:SS"` text in `totals` files and decimal minutes in
 `pergame` files, so reading both per modes makes it character. Pass one
@@ -21,6 +21,7 @@ row.
 load_nba_stats_matchups(
   seasons = most_recent_nba_stats_season(),
   per_mode = NULL,
+  season_type = c("regular-season", "playoffs"),
   ...,
   dbConnection = NULL,
   tablename = NULL
@@ -54,6 +55,15 @@ published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
 
   `"pergame"` and/or `"totals"`; `NULL` (the default) reads both.
 
+- season_type:
+
+  `"regular-season"` and/or `"playoffs"`; `NULL` reads both. In
+  `load_nba_stats_matchups()` the default works as in
+  [`match.arg()`](https://rdrr.io/r/base/match.arg.html): left out (or
+  passed as the whole choice vector) it reads the regular season, so
+  pass `NULL` for both. `load_nba_stats_matchups_rollup()` reads both by
+  default (its default is `NULL`).
+
 - ...:
 
   Additional arguments passed to an underlying function that writes the
@@ -68,15 +78,10 @@ published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
 
   The name of the data table within the database
 
-- season_type:
-
-  `"regular-season"` and/or `"playoffs"`; `NULL` (the default) reads
-  both.
-
 ## Value
 
-A `hoopR_data` tibble with one row per matchup pair per per mode
-(`load_nba_stats_matchups()`).
+A `hoopR_data` tibble with one row per matchup pair per season type per
+per mode (`load_nba_stats_matchups()`).
 
 |  |  |  |
 |----|----|----|
@@ -183,6 +188,29 @@ Other NBA Stats loader functions:
 #>  9 22025           1628983 Shai Gilgeous-Al…       1641739 Toumani Camara      4
 #> 10 22025           1631094 Paolo Banchero          1630552 Jalen Johnson       4
 #> # ℹ 147,293 more rows
+#> # ℹ 24 more variables: matchup_min <chr>, partial_poss <dbl>, player_pts <int>,
+#> #   team_pts <int>, matchup_ast <int>, matchup_tov <int>, matchup_blk <int>,
+#> #   matchup_fgm <int>, matchup_fga <int>, matchup_fg_pct <dbl>,
+#> #   matchup_fg3_m <int>, matchup_fg3_a <int>, matchup_fg3_pct <dbl>,
+#> #   help_blk <int>, help_fgm <int>, help_fga <int>, help_fg_perc <int>,
+#> #   matchup_ftm <int>, matchup_fta <int>, sfl <int>, matchup_time_sec <dbl>, …
+  try(load_nba_stats_matchups(seasons = most_recent_nba_stats_season() - 1,
+                              per_mode = "totals", season_type = "playoffs"))
+#> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
+#> # A tibble: 4,566 × 30
+#>    season_id off_player_id off_player_name def_player_id def_player_name      gp
+#>    <chr>             <int> <chr>                   <int> <chr>             <int>
+#>  1 42025              2544 LeBron James           201142 Kevin Durant          1
+#>  2 42025              2544 LeBron James           201145 Jeff Green            1
+#>  3 42025              2544 LeBron James           203991 Clint Capela          3
+#>  4 42025              2544 LeBron James          1627827 Dorian Finney-Sm…     4
+#>  5 42025              2544 LeBron James          1627936 Alex Caruso           4
+#>  6 42025              2544 LeBron James          1628392 Isaiah Hartenste…     4
+#>  7 42025              2544 LeBron James          1628983 Shai Gilgeous-Al…     4
+#>  8 42025              2544 LeBron James          1628988 Aaron Holiday         5
+#>  9 42025              2544 LeBron James          1629006 Josh Okogie           5
+#> 10 42025              2544 LeBron James          1629652 Luguentz Dort         4
+#> # ℹ 4,556 more rows
 #> # ℹ 24 more variables: matchup_min <chr>, partial_poss <dbl>, player_pts <int>,
 #> #   team_pts <int>, matchup_ast <int>, matchup_tov <int>, matchup_blk <int>,
 #> #   matchup_fgm <int>, matchup_fga <int>, matchup_fg_pct <dbl>,

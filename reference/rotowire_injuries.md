@@ -36,12 +36,12 @@ article.
 # \donttest{
   try(rotowire_injuries())
 #> ── NBA injury report from rotowire.com ────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 13:16:47 UTC
+#> ℹ Data updated: 2026-12-15 17:59:42 UTC
 #> # A tibble: 5 × 10
 #>   player_id player first_name last_name team  position injury status return_date
 #>   <chr>     <chr>  <chr>      <chr>     <chr> <chr>    <chr>  <chr>  <chr>      
-#> 1 5700      Paolo… Paolo      Banchero  ORL   F        Ankle  Out    NA         
-#> 2 4767      RJ Ba… RJ         Barrett   TOR   F        Hamst… Proba… NA         
+#> 1 5700      Paolo… Paolo      Banchero  ORL   F        Ankle  Doubt… NA         
+#> 2 4767      RJ Ba… RJ         Barrett   TOR   F        Rest   Proba… NA         
 #> 3 3303      Bradl… Bradley    Beal      LAC   G        Knee   Out    NA         
 #> 4 6576      Joan … Joan       Beringer  MIN   C        Knee   Quest… NA         
 #> 5 6082      Tarik… Tarik      Biberovic DAL   F        Heel   Out    NA         

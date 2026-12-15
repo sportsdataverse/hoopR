@@ -56,7 +56,7 @@ lists every function in this family.
 # \donttest{
   try(acb_calendar(season = 2027))
 #> ── ACB Calendar from api2.acb.com ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 13:06:22 UTC
+#> ℹ Data updated: 2026-12-15 17:48:05 UTC
 #> # A tibble: 306 × 25
 #>    competition_id edition_id season round_id round_number subphase_id
 #>             <int>      <int>  <int>    <int>        <int>       <int>

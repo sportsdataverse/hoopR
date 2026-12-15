@@ -88,27 +88,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_news(team_id = "150", limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team News (team_id=150) from ESPN.com ──────────
-#> ℹ Data updated: 2026-12-15 13:08:59 UTC
+#> ℹ Data updated: 2026-12-15 17:51:01 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.08e7 Head… Sources… Duke's Cam… 2026-12-… FALSE   Ben G… https:/… 46       
-#> 2  5.08e7 Story Breakin… LSU's win … 2026-12-… FALSE   ESPN   https:/… 41       
-#> 3  5.08e7 Prev… Campbel… Campbell F… 2026-12-… FALSE   NA     http://… 41       
-#> 4  5.07e7 Story Ranking… Historical… 2026-12-… FALSE   Myron… https:/… 41       
-#> 5  5.07e7 Story Men's P… Houston's … 2026-12-… FALSE   Jeff … https:/… 41       
+#> 1  3.03e7 Etic… NCAA Br… Illinois f… 2026-12-… FALSE   Joe L… https:/… 41       
+#> 2  5.08e7 Head… Sources… Duke's Cam… 2026-12-… FALSE   Ben G… https:/… 46       
+#> 3  5.08e7 Story Breakin… LSU's win … 2026-12-… FALSE   ESPN   https:/… 41       
+#> 4  5.08e7 Prev… Campbel… Campbell F… 2026-12-… FALSE   NA     http://… 41       
+#> 5  5.07e7 Story Ranking… Historical… 2026-12-… FALSE   Myron… https:/… 41       
 # }
 # \donttest{
   espn_nba_team_news(team_id = "13", limit = 5)
 #> ── ESPN NBA Team News (team_id=13) from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 13:09:00 UTC
+#> ℹ Data updated: 2026-12-15 17:51:01 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.07e7 Story 2027 NB… The NBA's … 2026-12-… FALSE   ESPN … https:/… 46       
-#> 2  5.08e7 Story NBA tra… Happy NBA … 2026-12-… FALSE   Bobby… https:/… 46       
-#> 3  5.08e7 Prev… McDanie… Los Angele… 2026-12-… FALSE   NA     http://… 46       
-#> 4  5.08e7 Recap Austin … — Austin R… 2026-12-… FALSE   NA     http://… 46       
-#> 5  5.08e7 Media New Orl… New Orlean… 2026-12-… FALSE   NA     https:/… 46       
+#> 1  5.08e7 Story NBA tra… Happy NBA … 2026-12-… FALSE   Bobby… https:/… 46       
+#> 2  5.08e7 Prev… McDanie… Los Angele… 2026-12-… FALSE   NA     http://… 46       
+#> 3  5.08e7 Recap Austin … — Austin R… 2026-12-… FALSE   NA     http://… 46       
+#> 4  5.08e7 Media New Orl… New Orlean… 2026-12-… FALSE   NA     https:/… 46       
+#> 5  4.16e7 Story Which N… In 2024, B… 2026-12-… FALSE   Keith… https:/… NA       
 # }
 ```

@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 13:08:30 UTC
-#> # A tibble: 5 × 8
-#>         id type    headline     description published premium link_web league_id
-#>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50787859 Preview Norfolk Sta… Norfolk St… 2026-12-… FALSE   http://… 41       
-#> 2 50787858 Preview Bilal leads… Texas Sout… 2026-12-… FALSE   http://… 41       
-#> 3 50787857 Preview Holloway le… Alabama Cr… 2026-12-… FALSE   http://… 41       
-#> 4 50787856 Preview Fenner, Lou… Louisiana … 2026-12-… FALSE   http://… 41       
-#> 5 50787855 Preview Queens Roya… UNC Ashevi… 2026-12-… FALSE   http://… 41       
+#> ℹ Data updated: 2026-12-15 17:50:30 UTC
+#> # A tibble: 5 × 9
+#>        id type  headline description published premium byline link_web league_id
+#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
+#> 1  3.03e7 Etic… NCAA Br… Illinois f… 2026-12-… FALSE   Joe L… https:/… 41       
+#> 2  5.08e7 Prev… Norfolk… Norfolk St… 2026-12-… FALSE   NA     http://… 41       
+#> 3  5.08e7 Prev… Bilal l… Texas Sout… 2026-12-… FALSE   NA     http://… 41       
+#> 4  5.08e7 Prev… Hollowa… Alabama Cr… 2026-12-… FALSE   NA     http://… 41       
+#> 5  5.08e7 Prev… Fenner,… Louisiana … 2026-12-… FALSE   NA     http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 13:08:30 UTC
+#> ℹ Data updated: 2026-12-15 17:50:30 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.08e7 Recap Baylor … — Baylor S… 2026-12-… FALSE   NA     http://… 46       
-#> 2  5.07e7 Story 2027 NB… The NBA's … 2026-12-… FALSE   ESPN … https:/… 46       
-#> 3  5.08e7 Story NBA tra… Happy NBA … 2026-12-… FALSE   Bobby… https:/… 46       
-#> 4  5.08e7 Prev… Phoenix… Phoenix Su… 2026-12-… FALSE   NA     http://… 46       
-#> 5  5.08e7 Prev… McDanie… Los Angele… 2026-12-… FALSE   NA     http://… 46       
+#> 1  5.08e7 Head… Sources… Utah Jazz … 2026-12-… FALSE   Tim M… https:/… 46       
+#> 2  5.08e7 Media Stephen… Stephen A.… 2026-12-… FALSE   NA     https:/… 46       
+#> 3  5.08e7 Head… Run it … After a su… 2026-12-… FALSE   NA     https:/… 46       
+#> 4  5.08e7 Head… Brunson… Jalen Brun… 2026-12-… FALSE   NA     https:/… 46       
+#> 5  5.00e7 Story NBA buz… We have th… 2026-12-… FALSE   ESPN … https:/… 46       
 # }
 ```

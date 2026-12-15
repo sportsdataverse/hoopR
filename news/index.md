@@ -391,7 +391,11 @@ in full in the sections below.
   [`load_nba_stats_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.md)
   /
   [`load_nba_stats_matchups_rollup()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.md)
-  (`nba_stats_matchups`, 2017 on),
+  (`nba_stats_matchups`, 2017 on;
+  `load_nba_stats_matchups(season_type = "playoffs")` reads the playoff
+  pairs and `NULL` both, left out the regular season; on the 2024-25
+  `totals` files, read 2026-12-15, 4,262 playoff and 141,255
+  regular-season pairs match the Python loader column for column),
   [`load_nba_stats_game_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_matchups.md)
   (`nba_stats_game_matchups`, 2017 on),
   [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md)
