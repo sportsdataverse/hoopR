@@ -175,6 +175,124 @@ cbbd_teams_season_overview <- function(team_id, season = most_recent_mbb_season(
   return(df)
 }
 
+#' @title
+#' **CBD Team ATS Records**
+#' @description
+#' **Get against-the-spread records for a season from the CollegeBasketballData API.**
+#' @param season (*integer* required): Season, in 4-digit format ending-year
+#'   (e.g. `2025` for the 2024-25 season). Defaults to
+#'   `most_recent_mbb_season()`.
+#' @param team (*character* optional): Team name filter (e.g. `Duke`). Omit
+#'   when using `team_id`.
+#' @param conference (*character* optional): Conference abbreviation filter
+#'   (e.g. `ACC`).
+#' @param team_id (*integer* optional): CollegeBasketballData team id filter.
+#' @eval .returns_rd("cbbd_teams_ats", inline = FALSE, unit = "team")
+#' @return On a request error (a missing API key, an HTTP error) the error is
+#'   reported and an empty `data.frame()` is returned. When the API has no
+#'   rows, the result is a `hoopR_data` tibble with no columns.
+#' @keywords CBD Teams
+#' @importFrom jsonlite fromJSON
+#' @importFrom janitor clean_names
+#' @importFrom dplyr as_tibble
+#' @family CBD Teams Functions
+#' @export
+#' @examples
+#' \donttest{
+#'   try(cbbd_teams_ats(season = 2025, conference = "ACC"))
+#' }
+cbbd_teams_ats <- function(season = most_recent_mbb_season(), team = NULL, conference = NULL,
+                           team_id = NULL) {
+  .args <- .capture_args()
+
+  df <- data.frame()
+
+  tryCatch(
+    expr = .hoopR_with_warnings("cbbd_teams_ats", {
+      data <- .cbbd_get("/teams/ats", query = list(
+        season = season, team = team, conference = conference, teamId = team_id))
+      df <- janitor::clean_names(dplyr::as_tibble(data))
+      df <- make_hoopR_data(df, "CBD Team ATS Records from collegebasketballdata.com", Sys.time())
+    }),
+    error = function(e) {
+      .report_api_error(e, hint = "Invalid arguments or no team ATS data available!", args = .args)
+    },
+    finally = {
+    }
+  )
+  return(df)
+}
+
+#' @title
+#' **CBD Team Matchup**
+#' @description
+#' **Get the historical matchups between two teams from the CollegeBasketballData API.**
+#' @param team1 (*character* optional): The first team name. Provide exactly
+#'   one of `team1` or `team1_id`.
+#' @param team2 (*character* optional): The second team name. Provide exactly
+#'   one of `team2` or `team2_id`.
+#' @param min_season (*integer* optional): Includes games in or after this season.
+#' @param max_season (*integer* optional): Includes games in or before this season.
+#' @param team1_id (*integer* optional): The first team's CollegeBasketballData id.
+#' @param team2_id (*integer* optional): The second team's CollegeBasketballData id.
+#' @eval .returns_rd("cbbd_teams_matchup", inline = FALSE, unit = "game")
+#' @return The matchup summary rides along as attributes of the tibble:
+#'   `team1`, `team2`, `team1_id`, `team2_id`, `min_season`, `max_season`,
+#'   `team1_wins`, `team2_wins`, `unresolved`, `unknown_eligibility_games` and
+#'   `score_conflict_games` (e.g. `attr(x, "team1_wins")`). An attribute is
+#'   absent if the API sends `null` for it. Most dplyr verbs keep the
+#'   attributes unchanged, so after a `filter()` they still describe the full
+#'   matchup, not the remaining rows; `summarise()` drops them.
+#' @return On a request error (a missing API key, an HTTP error) the error is
+#'   reported and an empty `data.frame()` is returned. When the two teams have
+#'   no games in range, the result is a `hoopR_data` tibble with no columns
+#'   that still carries the summary attributes.
+#' @keywords CBD Teams
+#' @importFrom jsonlite fromJSON
+#' @importFrom janitor clean_names
+#' @importFrom dplyr as_tibble
+#' @family CBD Teams Functions
+#' @export
+#' @examples
+#' \donttest{
+#'   try(cbbd_teams_matchup(team1 = "Duke", team2 = "North Carolina"))
+#' }
+cbbd_teams_matchup <- function(team1 = NULL, team2 = NULL, min_season = NULL, max_season = NULL,
+                               team1_id = NULL, team2_id = NULL) {
+  .args <- .capture_args()
+
+  df <- data.frame()
+
+  tryCatch(
+    expr = .hoopR_with_warnings("cbbd_teams_matchup", {
+      data <- .cbbd_get("/teams/matchup", query = list(
+        team1 = team1, team2 = team2, minSeason = min_season, maxSeason = max_season,
+        team1Id = team1_id, team2Id = team2_id))
+      games <- data$games
+      # clean_names() keeps a digit and the capital after it together
+      # (team1Id -> team1id), so split them first: team1Id -> team1_id.
+      if (is.data.frame(games)) names(games) <- gsub("([0-9])([A-Z])", "\\1_\\2", names(games))
+      df <- .cbbd_rows_tbl(games)
+      df <- make_hoopR_data(df, "CBD Team Matchup from collegebasketballdata.com", Sys.time())
+      summary_fields <- c(
+        team1 = "team1", team2 = "team2", team1_id = "team1Id", team2_id = "team2Id",
+        min_season = "minSeason", max_season = "maxSeason", team1_wins = "team1Wins",
+        team2_wins = "team2Wins", unresolved = "unresolved",
+        unknown_eligibility_games = "unknownEligibilityGames",
+        score_conflict_games = "scoreConflictGames")
+      for (nm in names(summary_fields)) {
+        attr(df, nm) <- data[[summary_fields[[nm]]]]
+      }
+    }),
+    error = function(e) {
+      .report_api_error(e, hint = "Invalid arguments or no team matchup data available!", args = .args)
+    },
+    finally = {
+    }
+  )
+  return(df)
+}
+
 #' Flatten a nested CBD record into one row's worth of named scalars
 #'
 #' @description Ported from cfbfastR's `.cfbd_flatten_scalars()`. Nested

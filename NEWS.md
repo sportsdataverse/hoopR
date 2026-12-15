@@ -623,6 +623,18 @@ the sections below.
   your key's tier, monthly allowance (shared with CollegeFootballData),
   calls used and left, and next reset. The request costs no calls.
 
+* Added `cbbd_records()` (CBD `/records`, upstream v1.33.0): team records and
+  splits (total, conference, home, away, neutral site, regular season,
+  postseason). Give a `season`, a `team` / `team_id` or both.
+
+* Added `cbbd_teams_ats()` (CBD `/teams/ats`, upstream v1.33.0): each team's
+  against-the-spread record for a season, with the games each lines provider
+  supplied in a nested `provider_counts` column.
+
+* Added `cbbd_teams_matchup()` (CBD `/teams/matchup`, upstream v1.33.0): every
+  game between two teams, one row per game, with the head-to-head summary
+  (`team1_wins`, `team2_wins`, ...) as attributes of the tibble.
+
 * `ncaa_mbb_NET_rankings()` failed on every call with "invalid first
   argument" and returned an empty tibble: it recorded its arguments with
   `mget(setdiff(names(formals()), "..."))`, and for a function with no

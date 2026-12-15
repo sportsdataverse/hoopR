@@ -74,3 +74,57 @@ test_that("CBD - Scoreboard", {
 
   Sys.sleep(1)
 })
+
+test_that("CBD - Team Records", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_cbbd_test()
+
+  x <- cbbd_records(season = 2025, team = "Duke")
+  if (is.null(x) || !is.data.frame(x) || nrow(x) == 0L) skip("CBD rate-limited or returned no rows")
+
+  cols <- c("season", "team_id", "team", "conference", "total_wins", "total_losses", "complete")
+  expect_in(sort(cols), sort(colnames(x)))
+  expect_s3_class(x, "data.frame")
+
+  Sys.sleep(1)
+})
+
+test_that("CBD - Team Records parses a captured payload offline", {
+  skip_on_cran()
+  seen <- local_cbbd_fixture("records_duke_2025.json.gz")
+  x <- cbbd_records(season = 2025, team = "Duke")
+
+  expect_equal(seen$url, "https://api.collegebasketballdata.com/records")
+  expect_equal(seen$params$season, 2025)
+  expect_equal(seen$params$team, "Duke")
+  expect_null(seen$params$conference)
+  expect_null(seen$params$teamId)
+  expect_s3_class(x, "hoopR_data")
+  expect_equal(nrow(x), 1L)
+  expect_in(sort(return_columns$col_name[return_columns$fn == "cbbd_records"]), sort(colnames(x)))
+  expect_equal(x$team_id, 72L)
+  expect_identical(x$team, "Duke")
+  expect_identical(x$conference, "ACC")
+  expect_type(x$complete, "logical")
+  expect_equal(c(x$total_games, x$total_wins, x$total_losses), c(39L, 35L, 4L))
+  expect_equal(c(x$home_games_wins, x$away_games_wins, x$neutral_site_games_wins), c(17L, 10L, 8L))
+  expect_equal(x$regular_season_wins + x$postseason_wins, x$total_wins)
+})
+
+test_that("CBD - Team Records passes team_id as teamId and no default season", {
+  skip_on_cran()
+  seen <- local_cbbd_fixture("records_duke_2025.json.gz")
+  cbbd_records(season = NULL, team_id = 72)
+  expect_equal(seen$params$teamId, 72)
+  expect_null(seen$params$season)
+  expect_false("team_id" %in% names(seen$params))
+})
+
+test_that("CBD - Team Records returns an empty hoopR_data tibble for an empty payload", {
+  skip_on_cran()
+  local_mocked_bindings(.cbbd_get = function(...) jsonlite::fromJSON("[]", flatten = TRUE))
+  x <- cbbd_records(season = 2025, team = "Nobody")
+  expect_s3_class(x, "hoopR_data")
+  expect_equal(nrow(x), 0L)
+})

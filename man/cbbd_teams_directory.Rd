@@ -29,6 +29,8 @@ article.
 \seealso{
 Other CBD Teams Functions:
 \code{\link[=cbbd_teams]{cbbd_teams()}},
+\code{\link[=cbbd_teams_ats]{cbbd_teams_ats()}},
+\code{\link[=cbbd_teams_matchup]{cbbd_teams_matchup()}},
 \code{\link[=cbbd_teams_season_overview]{cbbd_teams_season_overview()}}
 }
 \concept{CBD Teams Functions}

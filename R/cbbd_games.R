@@ -205,3 +205,51 @@ cbbd_scoreboard <- function(conference = NULL) {
   )
   return(df)
 }
+
+#' @title
+#' **CBD Team Records**
+#' @description
+#' **Get team records and splits from the CollegeBasketballData API.**
+#'
+#' Provide at least a `season` or a `team` / `team_id`.
+#' @param season (*integer* optional): Season, 4-digit ending-year (e.g. `2025`).
+#'   Defaults to `most_recent_mbb_season()`. Pass `season = NULL` with a `team`
+#'   or `team_id` to return every season the team played.
+#' @param team (*character* optional): Team name filter. Omit when using `team_id`.
+#' @param conference (*character* optional): Conference abbreviation filter.
+#' @param team_id (*integer* optional): CollegeBasketballData team id filter.
+#' @eval .returns_rd("cbbd_records", inline = FALSE, unit = "team season")
+#' @return On a request error (a missing API key, an HTTP error) the error is
+#'   reported and an empty `data.frame()` is returned. When the API has no
+#'   rows, the result is a `hoopR_data` tibble with no columns.
+#' @keywords CBD Games
+#' @importFrom jsonlite fromJSON
+#' @importFrom janitor clean_names
+#' @importFrom dplyr as_tibble
+#' @family CBD Games Functions
+#' @export
+#' @examples
+#' \donttest{
+#'   try(cbbd_records(season = 2025, team = "Duke"))
+#' }
+cbbd_records <- function(season = most_recent_mbb_season(), team = NULL, conference = NULL,
+                         team_id = NULL) {
+  .args <- .capture_args()
+
+  df <- data.frame()
+
+  tryCatch(
+    expr = .hoopR_with_warnings("cbbd_records", {
+      data <- .cbbd_get("/records", query = list(
+        season = season, team = team, conference = conference, teamId = team_id))
+      df <- janitor::clean_names(dplyr::as_tibble(data))
+      df <- make_hoopR_data(df, "CBD Team Records from collegebasketballdata.com", Sys.time())
+    }),
+    error = function(e) {
+      .report_api_error(e, hint = "Invalid arguments or no team records data available!", args = .args)
+    },
+    finally = {
+    }
+  )
+  return(df)
+}
