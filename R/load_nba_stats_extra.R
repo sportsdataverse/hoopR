@@ -78,6 +78,13 @@
 
   out <- data.table::rbindlist(chunks, use.names = TRUE, fill = TRUE)
   if (!ncol(out)) out <- .empty_as_documented(fn)
+  # rbindlist() keeps the first file's column order, and files of one tag can
+  # differ (the hustle player `totals` files put `box_outs` after
+  # `box_out_player_rebs`), so return the documented order, undocumented
+  # columns last.
+  doc <- hoopR::return_columns
+  doc <- doc$col_name[doc$fn == fn & is.na(doc$component)]
+  data.table::setcolorder(out, intersect(doc, names(out)))
   if (in_db) {
     DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
@@ -128,7 +135,7 @@ NULL
 #'   frame, one row per player per play type per split. `season_type` and
 #'   `per_mode` are added from the file name when a file's rows lack them.
 #'   Reading both per modes widens the counting columns (`poss`, `pts`, `fgm`,
-#'   `fga`, `fgmx`), which are integer in `totals` files and decimal in
+#'   `fga`, `fgmx`), which are integer in `totals` files and double in
 #'   `pergame` files, to double.
 #' @param seasons A vector of 4-digit years -- the season's **START** year
 #'   (e.g. `2024` for the 2024-25 season), like every `load_nba_stats_*()`
@@ -224,7 +231,10 @@ NULL
 #'   contested shots, deflections, charges drawn, screen assists, loose balls
 #'   and box-outs. The requested season types and per modes (all of them by
 #'   default) are bound into one frame, with `season_type` and `per_mode`
-#'   columns saying which file a row came from.
+#'   columns saying which file a row came from. Reading both per modes widens
+#'   the counting columns (contested shots, deflections, charges, screen
+#'   assists, loose balls, box-outs), which are integer in `totals` files and
+#'   double in `pergame` files, to double.
 #' @param seasons A vector of 4-digit years -- the season's **START** year
 #'   (e.g. `2024` for the 2024-25 season). Published coverage starts at 2015
 #'   (2015-16). Pass `seasons = TRUE` for every published season.
@@ -285,8 +295,8 @@ NULL
 #' @description `load_nba_stats_matchups()` reads the
 #'   `leagueseasonmatchups_regular-season_{per_mode}_{END year}.parquet` files
 #'   of the `nba_stats_matchups` release: one row per (offensive player,
-#'   defensive player) pair. The tag publishes this table for the regular
-#'   season only. `load_nba_stats_matchups_rollup()` reads the
+#'   defensive player) pair; it reads the regular-season files only (the tag
+#'   also has `leagueseasonmatchups_playoffs_*` files). `load_nba_stats_matchups_rollup()` reads the
 #'   `matchupsrollup_{season_type}_{per_mode}_{END year}.parquet` files: one
 #'   row per defender per offensive position (`G`/`F`/`C`) plus a `TOTAL` row.
 #'

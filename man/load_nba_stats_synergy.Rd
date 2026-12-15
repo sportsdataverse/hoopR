@@ -69,10 +69,10 @@ A \code{hoopR_data} tibble with one row per player per play type per split.
   score_poss_pct \tab numeric \tab Share (0-1) of this play type's possessions that scored at least one point. \cr
   efg_pct \tab numeric \tab Effective field-goal percentage (0-1), weighting made threes by 1.5. \cr
   poss \tab numeric \tab Possessions of this play type (integer in 'totals' files, double per game). \cr
-  pts \tab numeric \tab Points scored on this play type. \cr
-  fgm \tab numeric \tab Field goals made on this play type. \cr
-  fga \tab numeric \tab Field goals attempted on this play type. \cr
-  fgmx \tab numeric \tab Field goals missed on this play type. \cr
+  pts \tab numeric \tab Points scored on this play type (integer in 'totals' files, double per game). \cr
+  fgm \tab numeric \tab Field goals made on this play type (integer in 'totals' files, double per game). \cr
+  fga \tab numeric \tab Field goals attempted on this play type (integer in 'totals' files, double per game). \cr
+  fgmx \tab numeric \tab Field goals missed on this play type (integer in 'totals' files, double per game). \cr
   season \tab integer \tab END year of the NBA season (2025 = 2024-25) -- the published asset's own stamp, one more than the \code{seasons} argument. \cr
   season_type \tab character \tab Season type of the source file: 'regular-season' or 'playoffs' (the release file-name token). \cr
   per_mode \tab character \tab Aggregation of the source file: 'pergame' (per-game averages) or 'totals' (season totals); stamped from the file name when the rows lack it. \cr
@@ -87,7 +87,7 @@ The requested combinations (all of them by default) are bound into one
 frame, one row per player per play type per split. \code{season_type} and
 \code{per_mode} are added from the file name when a file's rows lack them.
 Reading both per modes widens the counting columns (\code{poss}, \code{pts}, \code{fgm},
-\code{fga}, \code{fgmx}), which are integer in \code{totals} files and decimal in
+\code{fga}, \code{fgmx}), which are integer in \code{totals} files and double in
 \code{pergame} files, to double.
 }
 \examples{
