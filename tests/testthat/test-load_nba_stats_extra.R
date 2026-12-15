@@ -153,23 +153,36 @@ test_that("stamps never overwrite a column the file carries; all-null columns bi
 })
 
 test_that("columns come back in the documented order whatever the first file's order", {
-  # The published hustle player `totals` files store box_outs after
-  # box_out_player_rebs; the `pergame` files store it in the documented place.
+  # Column orders of the published nba_stats_hustle files
+  # leaguehustlestatsplayer_regular-season_{totals,pergame}_2025 (parquet footers
+  # read 2026-12-15): the totals files put box_outs after box_out_player_rebs.
+  head <- c("player_id", "player_name", "team_id", "team_abbreviation", "age", "g", "min",
+            "contested_shots", "contested_shots_2_pt", "contested_shots_3_pt", "deflections",
+            "charges_drawn", "screen_assists", "screen_ast_pts", "off_loose_balls_recovered",
+            "def_loose_balls_recovered", "loose_balls_recovered", "pct_loose_balls_recovered_off",
+            "pct_loose_balls_recovered_def", "off_boxouts", "def_boxouts")
+  tail <- c("pct_box_outs_off", "pct_box_outs_def", "pct_box_outs_team_reb", "pct_box_outs_reb",
+            "season", "season_type", "per_mode")
+  totals <- c(head, "box_out_player_team_rebs", "box_out_player_rebs", "box_outs", tail)
+  pergame <- c(head, "box_outs", "box_out_player_team_rebs", "box_out_player_rebs", tail)
+  one_row <- function(cols, pm) {
+    out <- data.table::as.data.table(stats::setNames(as.list(rep(1L, length(cols))), cols))
+    data.table::set(out, j = c("player_name", "team_abbreviation", "season_type", "per_mode"),
+                    value = list("A", "B", "regular-season", pm))
+    data.table::set(out, j = "season", value = 2025L)
+    out
+  }
   env <- new.env()
   rows <- function(url) {
-    if (grepl("_totals_", url)) {
-      data.table::data.table(player_id = 1L, box_out_player_rebs = 2L, box_outs = 3L, extra = 1)
-    } else {
-      data.table::data.table(player_id = 1L, box_outs = 3.5, box_out_player_rebs = 2.5, extra = 1)
-    }
+    if (grepl("_totals_", url)) one_row(totals, "totals") else one_row(pergame, "pergame")
   }
   .local_release(env, rows = rows)
   doc <- hoopR::return_columns
   doc <- doc$col_name[doc$fn == "load_nba_stats_hustle_player" & is.na(doc$component)]
+  expect_identical(doc, pergame)
   for (pm in list("totals", NULL)) {
     out <- load_nba_stats_hustle_player(2024, season_type = "regular-season", per_mode = pm)
-    expect_identical(names(out), c(intersect(doc, names(out)), "extra"))
-    expect_lt(match("box_outs", names(out)), match("box_out_player_rebs", names(out)))
+    expect_identical(names(out), pergame)
   }
 })
 
