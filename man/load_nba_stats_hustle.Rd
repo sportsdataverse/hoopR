@@ -123,7 +123,7 @@ default) are bound into one frame, with \code{season_type} and \code{per_mode}
 columns saying which file a row came from. Reading both per modes widens
 the counting columns (contested shots, deflections, charges, screen
 assists, loose balls, box-outs), which are integer in \code{totals} files and
-decimal in \code{pergame} files, to double.
+double in \code{pergame} files, to double.
 }
 \examples{
 \donttest{

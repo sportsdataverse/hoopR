@@ -135,7 +135,7 @@ NULL
 #'   frame, one row per player per play type per split. `season_type` and
 #'   `per_mode` are added from the file name when a file's rows lack them.
 #'   Reading both per modes widens the counting columns (`poss`, `pts`, `fgm`,
-#'   `fga`, `fgmx`), which are integer in `totals` files and decimal in
+#'   `fga`, `fgmx`), which are integer in `totals` files and double in
 #'   `pergame` files, to double.
 #' @param seasons A vector of 4-digit years -- the season's **START** year
 #'   (e.g. `2024` for the 2024-25 season), like every `load_nba_stats_*()`
@@ -234,7 +234,7 @@ NULL
 #'   columns saying which file a row came from. Reading both per modes widens
 #'   the counting columns (contested shots, deflections, charges, screen
 #'   assists, loose balls, box-outs), which are integer in `totals` files and
-#'   decimal in `pergame` files, to double.
+#'   double in `pergame` files, to double.
 #' @param seasons A vector of 4-digit years -- the season's **START** year
 #'   (e.g. `2024` for the 2024-25 season). Published coverage starts at 2015
 #'   (2015-16). Pass `seasons = TRUE` for every published season.
