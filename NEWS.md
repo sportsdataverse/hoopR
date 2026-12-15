@@ -164,6 +164,9 @@ the sections below.
 
 ### **Behavior changes**
 
+* `nba_possession_lineups()` picks the home and away teams as sportsdataverse-py's `_pick_home_away()` does: the
+  pair of two different teams with the most rows filed under their own side, ties to the smaller id. It took the
+  first row of each side, so one row the feed files under the wrong side could make both sides the same team.
 * `nba_shot_zones()` puts a two in the `restricted_area` by sportsdataverse-py's shared rim (sportsdataverse-py #1588):
   under 4 ft by the whole-foot `shot_distance` where it reads 3 or under or 5 or over, else by the exact `x_legacy` /
   `y_legacy` distance, and with no location by a dunk, layup, tip-in or finger-roll `sub_type`. In the 2026-27 season so

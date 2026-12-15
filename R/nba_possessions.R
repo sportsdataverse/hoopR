@@ -212,11 +212,10 @@
   }
 
   # ── Resolve home / away team IDs from location column ──────────────────────
-  home_rows <- pbp[!is.na(pbp$location) & pbp$location == "h" &
-                     !is.na(pbp$team_id) & pbp$team_id != 0L, ]
-  away_rows <- pbp[!is.na(pbp$location) & pbp$location == "v" &
-                     !is.na(pbp$team_id) & pbp$team_id != 0L, ]
-  if (nrow(home_rows) == 0L || nrow(away_rows) == 0L) {
+  ids     <- .home_away_team_ids(pbp)
+  home_id <- ids[["home"]]
+  away_id <- ids[["away"]]
+  if (is.na(home_id) || is.na(away_id)) {
     return(
       data.frame(
         game_id = character(), period = integer(),
@@ -229,8 +228,6 @@
       )
     )
   }
-  home_id <- home_rows$team_id[1L]
-  away_id <- away_rows$team_id[1L]
 
   game_id <- as.character(pbp$game_id[1L])
 
@@ -441,26 +438,44 @@
 
 # Determine the home and away team IDs from a hoopR play-by-play frame.
 #
-# Uses the `location` column ("h" = home side, "v" = visitor/away side)
-# combined with `team_id` to identify each side.  Only rows where
-# `team_id > 0` are considered (0 is the "no team" sentinel).
+# Counts the non-zero `team_id` rows filed under each side (`location` "h" =
+# home, "v" = visitor/away) and takes the pair of two different teams with the
+# most rows on their own sides; ties go to the smaller home id, then the
+# smaller away id, so the answer never depends on row order. The feed
+# sometimes files a row under the wrong side (sdv-py cites 0029600879, a Heat
+# steal filed as "h" in MIA @ CHH), so the first row of a side can be the
+# other team. R port of sdv-py `_pick_home_away()` (nba_possession_rules.py).
 #
 # @param pbp A hoopR PBP data frame with `location` and `team_id` columns.
-# @return A named integer vector `c(home = <id>, away = <id>)`.
-#   Returns `c(home = NA_integer_, away = NA_integer_)` if either side
-#   cannot be resolved.
+# @return A named integer vector `c(home = <id>, away = <id>)`. A side with
+#   no rows is `NA_integer_`; with no pair of different teams (both sides carry
+#   only the same team) `away` is `NA_integer_`.
 #' @noRd
 .home_away_team_ids <- function(pbp) {
   locs <- pbp[["location"]]
-  tids <- pbp[["team_id"]]
+  tids <- suppressWarnings(as.integer(pbp[["team_id"]]))
+  keep <- !is.na(locs) & !is.na(tids) & tids != 0L
 
-  home_mask <- !is.na(locs) & locs == "h" & !is.na(tids) & tids > 0L
-  away_mask <- !is.na(locs) & locs == "v" & !is.na(tids) & tids > 0L
+  side <- function(loc) {
+    ids <- tids[keep & locs == loc]
+    if (length(ids) == 0L) return(list(id = 0L, n = 0L))
+    u <- sort(unique(ids))
+    list(id = u, n = tabulate(match(ids, u), length(u)))
+  }
+  h <- side("h")
+  v <- side("v")
 
-  home_id <- if (any(home_mask)) as.integer(tids[home_mask][1L]) else NA_integer_
-  away_id <- if (any(away_mask)) as.integer(tids[away_mask][1L]) else NA_integer_
-
-  c(home = home_id, away = away_id)
+  pairs <- expand.grid(i = seq_along(h$id), j = seq_along(v$id))
+  pairs <- pairs[h$id[pairs$i] != v$id[pairs$j], , drop = FALSE]
+  if (nrow(pairs) == 0L) {
+    ids <- c(home = h$id[1L], away = 0L)
+  } else {
+    score <- h$n[pairs$i] + v$n[pairs$j]
+    best <- pairs[order(-score, h$id[pairs$i], v$id[pairs$j])[1L], ]
+    ids <- c(home = h$id[best$i], away = v$id[best$j])
+  }
+  ids[ids == 0L] <- NA_integer_
+  ids
 }
 
 
