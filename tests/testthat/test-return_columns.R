@@ -62,7 +62,9 @@ test_that("the NCAA RAPM rows state each file's own sign", {
   # The releases compute league-wide rapm_net = orapm + drapm and within-team
   # rapm_net = rapm_off - rapm_def (rapm_def is points allowed).
   rc <- hoopR::return_columns
-  net <- function(fn) rc$description[rc$fn == fn & rc$col_name == "rapm_net"]
-  expect_match(net("load_ncaa_mbb_rapm"), "orapm + drapm", fixed = TRUE)
-  expect_match(net("load_ncaa_mbb_rapm_within_team"), "rapm_off - rapm_def", fixed = TRUE)
+  desc <- function(fn, col) rc$description[rc$fn == fn & rc$col_name == col]
+  expect_match(desc("load_ncaa_mbb_rapm", "rapm_net"), "orapm + drapm", fixed = TRUE)
+  expect_match(desc("load_ncaa_mbb_rapm", "drapm"), "positive is good", fixed = TRUE)
+  expect_match(desc("load_ncaa_mbb_rapm_within_team", "rapm_net"), "rapm_off - rapm_def", fixed = TRUE)
+  expect_match(desc("load_ncaa_mbb_rapm_within_team", "rapm_def"), "lower is better", fixed = TRUE)
 })
