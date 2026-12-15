@@ -6,7 +6,7 @@ Endpoint: GET https://b-league.s3.amazonaws.com/web_json/v2_genius_contexts/{sch
 One row per field-goal attempt (ActionCD1 1-6) with a location, oldest first. x
 is the percent (0-100) of the court LENGTH from the left baseline and y the
 percent of the WIDTH (the baskets sit near x = 5 and 95 at y = 50). Which sideline is
-y = 0 is unverified, and metres (x / 100 x 28, y / 100 x 15) are an inference. side
+y = 0 is unverified, and meters (x / 100 x 28, y / 100 x 15) are an inference. side
 (left / right) names the basket a shot is charted at, from 2025-26 only; teams
 change ends at half-time. in_paint is NA on the B3 feed. Locations exist from
 2022-23 on the v2 feed only: any other game gives a zero-row tibble."><meta property="og:description" content="Field-goal attempts of one B.LEAGUE game with their court position (play-by-play
@@ -16,7 +16,7 @@ Endpoint: GET https://b-league.s3.amazonaws.com/web_json/v2_genius_contexts/{sch
 One row per field-goal attempt (ActionCD1 1-6) with a location, oldest first. x
 is the percent (0-100) of the court LENGTH from the left baseline and y the
 percent of the WIDTH (the baskets sit near x = 5 and 95 at y = 50). Which sideline is
-y = 0 is unverified, and metres (x / 100 x 28, y / 100 x 15) are an inference. side
+y = 0 is unverified, and meters (x / 100 x 28, y / 100 x 15) are an inference. side
 (left / right) names the basket a shot is charted at, from 2025-26 only; teams
 change ends at half-time. in_paint is NA on the B3 feed. Locations exist from
 2022-23 on the v2 feed only: any other game gives a zero-row tibble."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/themes/hoopR_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-rWaW68xCPlDZZOQfwjPGF.js"></script><script>
@@ -145,7 +145,7 @@ rows that carry x / y).</strong></p>
 <p>One row per field-goal attempt (<code>ActionCD1</code> 1-6) with a location, oldest first. <code>x</code>
 is the percent (0-100) of the court LENGTH from the <code>left</code> baseline and <code>y</code> the
 percent of the WIDTH (the baskets sit near x = 5 and 95 at y = 50). Which sideline is
-y = 0 is unverified, and metres (x / 100 x 28, y / 100 x 15) are an inference. <code>side</code>
+y = 0 is unverified, and meters (x / 100 x 28, y / 100 x 15) are an inference. <code>side</code>
 (<code>left</code> / <code>right</code>) names the basket a shot is charted at, from 2025-26 only; teams
 change ends at half-time. <code>in_paint</code> is <code>NA</code> on the B3 feed. Locations exist from
 2022-23 on the v2 feed only: any other game gives a zero-row tibble.</p>
@@ -193,7 +193,7 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">bleague_shots</span><span class="op">(</span>schedule_key <span class="op">=</span> <span class="fl">504734</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── B.LEAGUE shots from b-league.s3.amazonaws.com ──────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-15 10:28:46 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-15 12:02:39 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 134 × 23</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    schedule_key season feed  period event_no team_side team_id player_id </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     </span>

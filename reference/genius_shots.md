@@ -7,7 +7,7 @@ Endpoint:
 `GET https://fibalivestats.dcd.shared.geniussports.com/data/{match_id}/data.json`
 
 `x` and `y` are percentages (0-100) of the full court length and width,
-NOT normalised to one basket (a team attacks one end in periods 1-2 and
+NOT normalized to one basket (a team attacks one end in periods 1-2 and
 the other in 3-4); the origin corner is unverified. `result` is 1 for a
 made shot, 0 for a miss; `action_number` joins the play-by-play row.
 

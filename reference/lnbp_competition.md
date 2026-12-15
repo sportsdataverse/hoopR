@@ -4,7 +4,7 @@
 with COPA VALUE and LNBP FEMENIL) (`website_id = 14`; men's and
 women's).**
 
-Thin bindings of the parameterised `atrium_*()` wrappers to this site,
+Thin bindings of the parameterized `atrium_*()` wrappers to this site,
 minted from the competition registry shared with sportsdataverse-py; the
 full surface stays on the `atrium_*()` wrappers.
 

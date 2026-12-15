@@ -38,13 +38,13 @@ article.
   lists all 15).
 
 - This API has no box-score, play-by-play or shot route. They live in
-  Genius LiveStats (organisation CEBL, see the genius family):
+  Genius LiveStats (organization CEBL, see the genius family):
   cebl_games and cebl_player_gamelog carry the Genius match id as
   genius_match_id, parsed from the stats URLs (derived, not fetched; the
-  match of a cancelled game may have no data). home_team_id is Genius
+  match of a canceled game may have no data). home_team_id is Genius
   team 1 and away_team_id team 2 (checked on match 2600563).
 
-- Some completed schedule rows have null scores (2026), and a cancelled
+- Some completed schedule rows have null scores (2026), and a canceled
   game has status CANELLED (the API's spelling) with null or zero
   scores. The schedule lists unplayed games too, so no wrapper refuses
   an unfinished game. Aggregates are decimal strings upstream and double
@@ -87,7 +87,7 @@ Other CEBL Functions:
 # \donttest{
   try(cebl_seasons())
 #> ── CEBL Seasons from the CEBL Stats API ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:29:13 UTC
+#> ℹ Data updated: 2026-12-15 12:03:10 UTC
 #> # A tibble: 9 × 4
 #>   season_id season is_active is_live
 #>       <int>  <int> <lgl>     <lgl>  

@@ -1,7 +1,7 @@
 # **NBL Rosetta Next Match Team**
 
 Next match; the team segment is ignored by Rosetta (the body is the
-organisation's next match).
+organization's next match).
 
 Endpoint:
 `GET https://prod.rosetta.nbl.com.au/get/next/match/for/team/{team_code}/{org}/{season}`
@@ -29,7 +29,7 @@ nbl_rosetta_next_match_team(team_code, season, org = "nbl")
 
 - org:
 
-  (*character* default `"nbl"`): Organisation: nbl (men's NBL), wnbl
+  (*character* default `"nbl"`): Organization: nbl (men's NBL), wnbl
   (women's) or nbl1 (the second tier, men's and women's conferences).
   One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 

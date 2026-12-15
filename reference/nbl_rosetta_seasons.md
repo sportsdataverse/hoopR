@@ -1,6 +1,6 @@
 # **NBL Rosetta Seasons**
 
-Every season of an organisation: regular, preseason, in-season cups and
+Every season of an organization: regular, preseason, in-season cups and
 test seasons, with dates.
 
 Endpoint: `GET https://prod.rosetta.nbl.com.au/get/{org}/seasons`
@@ -15,7 +15,7 @@ nbl_rosetta_seasons(org = "nbl", limit = NULL)
 
 - org:
 
-  (*character* default `"nbl"`): Organisation: nbl (men's NBL), wnbl
+  (*character* default `"nbl"`): Organization: nbl (men's NBL), wnbl
   (women's) or nbl1 (the second tier, men's and women's conferences).
   One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 
@@ -50,7 +50,7 @@ article.
   event log with shot x/y for 2025-26 and, in the same shape, back to
   2011-12 (WNBL about 2014-15). Matches from 1979 have box scores only.
 
-- One host serves three organisations; pass org='nbl' (default), 'wnbl'
+- One host serves three organizations; pass org='nbl' (default), 'wnbl'
   or 'nbl1'. NBL1 is the second tier (men's and women's conferences,
   calendar-year seasons).
 
@@ -87,7 +87,7 @@ lists every function in this family.
 # \donttest{
   try(nbl_rosetta_seasons(org = "nbl"))
 #> ── NBL Rosetta seasons from prod.rosetta.nbl.com.au ───────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:38:52 UTC
+#> ℹ Data updated: 2026-12-15 12:14:13 UTC
 #> # A tibble: 75 × 11
 #>    org   season_id    rosetta_season_id name  season_year season_type start_date
 #>    <chr> <chr>        <chr>             <chr>       <int> <chr>       <chr>     

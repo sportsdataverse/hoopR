@@ -222,6 +222,23 @@ id.</p>
 <span></span>
 <span><span class="co"># Venues</span></span>
 <span><span class="fu"><a href="../reference/cbbd_venues.html">cbbd_venues</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="../reference/cbbd_teams_directory.html">cbbd_teams_directory()</a></code> returns every team and conference
+for a season in one call, as a list of two tibbles (<code>teams</code>
+and <code>conferences</code>). <code><a href="../reference/cbbd_teams_season_overview.html">cbbd_teams_season_overview()</a></code>
+returns a stored full-season summary of one team as a named list of
+tibbles: <code>team</code>, <code>record</code>, <code>ratings</code>,
+<code>efficiency</code>, <code>shooting</code>, <code>players</code>,
+<code>schedule</code> and <code>sources</code>. It takes the
+CollegeBasketballData <code>team_id</code> from
+<code><a href="../reference/cbbd_teams.html">cbbd_teams()</a></code> or the directory.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">directory</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cbbd_teams_directory.html">cbbd_teams_directory</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span></span>
+<span><span class="va">directory</span><span class="op">$</span><span class="va">teams</span></span>
+<span><span class="va">directory</span><span class="op">$</span><span class="va">conferences</span></span>
+<span></span>
+<span><span class="va">overview</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cbbd_teams_season_overview.html">cbbd_teams_season_overview</a></span><span class="op">(</span>team_id <span class="op">=</span> <span class="fl">72</span>, season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span></span>
+<span><span class="va">overview</span><span class="op">$</span><span class="va">record</span></span>
+<span><span class="va">overview</span><span class="op">$</span><span class="va">players</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="games-and-box-scores">Games and box scores<a class="anchor" aria-label="anchor" href="#games-and-box-scores"></a>
@@ -230,7 +247,7 @@ id.</p>
 <code>*_teams</code> and <code>*_players</code> variants return team-
 and player-level box scores. <code><a href="../reference/cbbd_games_media.html">cbbd_scoreboard()</a></code> returns live
 and same-day games (so it is empty in the off-season).</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">games</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cbbd_games_media.html">cbbd_games</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2024</span>, team <span class="op">=</span> <span class="st">"Duke"</span><span class="op">)</span></span>
 <span><span class="va">games</span></span>
 <span></span>
@@ -239,9 +256,27 @@ and same-day games (so it is empty in the off-season).</p>
 <span><span class="fu"><a href="../reference/cbbd_games_media.html">cbbd_games_players</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2024</span>, team <span class="op">=</span> <span class="st">"Duke"</span><span class="op">)</span>  <span class="co"># player box scores</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/cbbd_games_media.html">cbbd_scoreboard</a></span><span class="op">(</span>conference <span class="op">=</span> <span class="st">"ACC"</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="../reference/cbbd_records.html">cbbd_records()</a></code> returns win-loss records and splits, one
+row per team season. Give it a <code>season</code>, a <code>team</code>
+/ <code>team_id</code>, or both; pass <code>season = NULL</code> with a
+team to get every season that team played.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/cbbd_records.html">cbbd_records</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span>, team <span class="op">=</span> <span class="st">"Duke"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/cbbd_records.html">cbbd_records</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span>, conference <span class="op">=</span> <span class="st">"ACC"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/cbbd_records.html">cbbd_records</a></span><span class="op">(</span>season <span class="op">=</span> <span class="cn">NULL</span>, team <span class="op">=</span> <span class="st">"Duke"</span><span class="op">)</span>    <span class="co"># every season</span></span></code></pre></div>
+<p><code><a href="../reference/cbbd_teams_matchup.html">cbbd_teams_matchup()</a></code> returns the games between two
+teams, one row per game. The series summary (<code>team1_wins</code>,
+<code>team2_wins</code>, the season range and so on) rides along as
+attributes of the tibble.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">matchup</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/cbbd_teams_matchup.html">cbbd_teams_matchup</a></span><span class="op">(</span>team1 <span class="op">=</span> <span class="st">"Duke"</span>, team2 <span class="op">=</span> <span class="st">"North Carolina"</span>,</span>
+<span>                              min_season <span class="op">=</span> <span class="fl">2015</span><span class="op">)</span></span>
+<span><span class="va">matchup</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">matchup</span>, <span class="st">"team1_wins"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">matchup</span>, <span class="st">"team2_wins"</span><span class="op">)</span></span></code></pre></div>
 <p>Most by-id endpoints take a CollegeBasketballData
 <code>game_id</code> from <code><a href="../reference/cbbd_games_media.html">cbbd_games()</a></code>:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">game_id</span> <span class="op">&lt;-</span> <span class="va">games</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -250,7 +285,7 @@ and same-day games (so it is empty in the off-season).</p>
 <p>Pull play-by-play by game, by player, by team, by date, or by
 tournament. Pass <code>shooting_plays_only = TRUE</code> to restrict to
 shot events.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cbbd_play_types.html">cbbd_plays_game</a></span><span class="op">(</span>game_id <span class="op">=</span> <span class="va">game_id</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/cbbd_play_types.html">cbbd_plays_team</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2024</span>, team <span class="op">=</span> <span class="st">"Duke"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/cbbd_play_types.html">cbbd_plays_player</a></span><span class="op">(</span>player_id <span class="op">=</span> <span class="fl">160</span>, season <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span>
@@ -263,7 +298,7 @@ shot events.</p>
 <div class="section level3">
 <h3 id="substitutions">Substitutions<a class="anchor" aria-label="anchor" href="#substitutions"></a>
 </h3>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cbbd_substitutions_game.html">cbbd_substitutions_game</a></span><span class="op">(</span>game_id <span class="op">=</span> <span class="va">game_id</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/cbbd_substitutions_game.html">cbbd_substitutions_team</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2024</span>, team <span class="op">=</span> <span class="st">"Duke"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/cbbd_substitutions_game.html">cbbd_substitutions_player</a></span><span class="op">(</span>player_id <span class="op">=</span> <span class="fl">160</span>, season <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span></code></pre></div>
@@ -275,7 +310,7 @@ shot events.</p>
 splits and a team leaderboard. Nested statistic objects are flattened
 into prefixed columns (e.g. <code>team_stats_*</code>,
 <code>field_goals_*</code>).</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cbbd_stats_team_season.html">cbbd_stats_team_season</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2024</span>, team <span class="op">=</span> <span class="st">"Duke"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/cbbd_stats_team_season.html">cbbd_stats_team_leaderboard</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/cbbd_stats_team_season.html">cbbd_stats_team_shooting_season</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2024</span>, team <span class="op">=</span> <span class="st">"Duke"</span><span class="op">)</span></span>
@@ -287,14 +322,14 @@ into prefixed columns (e.g. <code>team_stats_*</code>,
 <h3 id="lineups">Lineups<a class="anchor" aria-label="anchor" href="#lineups"></a>
 </h3>
 <p>Five-player lineup stats for a team-season or a single game.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cbbd_lineups_game.html">cbbd_lineups_team</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2024</span>, team <span class="op">=</span> <span class="st">"Duke"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/cbbd_lineups_game.html">cbbd_lineups_game</a></span><span class="op">(</span>game_id <span class="op">=</span> <span class="va">game_id</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="ratings-and-rankings">Ratings and rankings<a class="anchor" aria-label="anchor" href="#ratings-and-rankings"></a>
 </h3>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cbbd_ratings_srs.html">cbbd_ratings_srs</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span>        <span class="co"># Simple Rating System</span></span>
 <span><span class="fu"><a href="../reference/cbbd_ratings_srs.html">cbbd_ratings_adjusted</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span>   <span class="co"># adjusted offensive/defensive efficiency</span></span>
 <span><span class="fu"><a href="../reference/cbbd_ratings_srs.html">cbbd_ratings_elo</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span>        <span class="co"># Elo</span></span>
@@ -308,14 +343,18 @@ into prefixed columns (e.g. <code>team_stats_*</code>,
 <div class="section level3">
 <h3 id="betting-lines">Betting lines<a class="anchor" aria-label="anchor" href="#betting-lines"></a>
 </h3>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cbbd_lines.html">cbbd_lines</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2024</span>, team <span class="op">=</span> <span class="st">"Duke"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/cbbd_lines.html">cbbd_lines_providers</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/cbbd_lines.html">cbbd_lines_providers</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Against-the-spread records, one row per team</span></span>
+<span><span class="fu"><a href="../reference/cbbd_teams_ats.html">cbbd_teams_ats</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span>, conference <span class="op">=</span> <span class="st">"ACC"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/cbbd_teams_ats.html">cbbd_teams_ats</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span>, team <span class="op">=</span> <span class="st">"Duke"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="recruiting-and-the-transfer-portal">Recruiting and the transfer portal<a class="anchor" aria-label="anchor" href="#recruiting-and-the-transfer-portal"></a>
 </h3>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cbbd_recruiting_players.html">cbbd_recruiting_players</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/cbbd_recruiting_players.html">cbbd_recruiting_teams</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/cbbd_recruiting_players.html">cbbd_recruiting_portal</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span></code></pre></div>
@@ -323,7 +362,7 @@ into prefixed columns (e.g. <code>team_stats_*</code>,
 <div class="section level3">
 <h3 id="nba-draft">NBA draft<a class="anchor" aria-label="anchor" href="#nba-draft"></a>
 </h3>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cbbd_draft_picks.html">cbbd_draft_teams</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/cbbd_draft_picks.html">cbbd_draft_positions</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/cbbd_draft_picks.html">cbbd_draft_picks</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fl">2024</span><span class="op">)</span></span></code></pre></div>
@@ -383,12 +422,12 @@ API</a>.</li>
 <p>To cite the <a href="https://hoopR.sportsdataverse.org/"><strong><code>hoopR</code></strong></a>
 R package in publications, use:</p>
 <p>BibTeX Citation</p>
-<div class="sourceCode" id="cb15"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">hoopr</span>,</span>
-<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  <span class="dt">author</span> = {Saiem Gilani},</span>
-<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="dt">title</span> = {hoopR: Access Men’s Basketball Play by Play Data.},</span>
-<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>  <span class="dt">url</span> = {https://hoopR.sportsdataverse.org/},</span>
-<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>  <span class="dt">year</span> = {2026}</span>
-<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">hoopr</span>,</span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>  <span class="dt">author</span> = {Saiem Gilani},</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>  <span class="dt">title</span> = {hoopR: Access Men’s Basketball Play by Play Data.},</span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>  <span class="dt">url</span> = {https://hoopR.sportsdataverse.org/},</span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>  <span class="dt">year</span> = {2026}</span>
+<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>}</span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="related-sportsdataverse-packages">

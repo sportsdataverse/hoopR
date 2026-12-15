@@ -1,7 +1,7 @@
 # **Get BBL / DBBL Team Profile**
 
 Club profile: names, code, home page, ticket shop, year joined and
-honours.
+honors.
 
 Endpoint: `GET https://api.basketball-bundesliga.de/teams/{team_id}`
 (DBBL: the same route on `https://api-1.dbbl.scb.world`).

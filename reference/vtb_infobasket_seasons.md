@@ -37,7 +37,7 @@ article.
   backends of vtb-league.com. No terms of use are published; robots.txt
   is a 404 on api.vtb-league.com and org.infobasket.su (no rules;
   vtb-league.com disallows only /wp/wp-admin/). The runtime waits at
-  least 1 s before every request, retries included, and honours
+  least 1 s before every request, retries included, and honors
   Retry-After on 429 / 503. No key, cookie or proxy is used.
 
 - Seasons are END years (2026 = 2025-26) on both backends. Infobasket
@@ -64,15 +64,15 @@ article.
 
 - Coverage: calendars and box scores from 2009-10; play-by-play and shot
   x/y from 2022-23 only (earlier games give an empty pbp frame),
-  officials in the line-ups from 2022-23. Shot x/y are decimetres from
-  the basket centre (orientation unverified). Counting statistics are
+  officials in the line-ups from 2022-23. Shot x/y are decimeters from
+  the basket center (orientation unverified). Counting statistics are
   null instead of 0 on the wire (the parsers fill 0), percentages and
   averages are comma-decimal strings (the parsers return floats), the
   paint statistics are broken and dropped, and dates come in three
   encodings (the parsers return ISO strings; .NET instants as Moscow
   time with its +03:00 offset).
 
-- Personal data: the runtime removes licence numbers, contact and
+- Personal data: the runtime removes license numbers, contact and
   operator-account fields for everyone and the birth dates, birth years
   and ages of coaches, referees and other officials from every body.
   Players' public bio (birth date, height, weight, nationality) is kept.
@@ -105,7 +105,7 @@ lists every function in this family.
 # \donttest{
   try(vtb_infobasket_seasons())
 #> ── VTB Infobasket Seasons from org.infobasket.su ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:42:21 UTC
+#> ℹ Data updated: 2026-12-15 12:18:25 UTC
 #> # A tibble: 18 × 6
 #>    season comp_id name_ru         name_en          db    tag  
 #>     <int>   <int> <chr>           <chr>            <chr> <chr>

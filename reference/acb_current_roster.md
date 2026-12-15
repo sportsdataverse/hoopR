@@ -3,8 +3,8 @@
 A club's players and staff for an edition (default: the current one).
 
 One row per person; `role` is player or staff (head coach and
-assistants). `person_id` is the ACB licence number (a player's
-`player_id`). `height_cm` is the player's height in centimetres (null
+assistants). `person_id` is the ACB license number (a player's
+`player_id`). `height_cm` is the player's height in centimeters (null
 for staff); `age` is the age now; `nationality` is Spanish and
 `nationality_iso` its ISO alpha-2 code. `temporary_roster` is true while
 the roster is provisional. Absence lists are not parsed.
@@ -65,7 +65,7 @@ lists every function in this family.
 # \donttest{
   try(acb_current_roster(club_id = 2, season = 2027))
 #> ── ACB Current Roster from api2.acb.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:28:05 UTC
+#> ℹ Data updated: 2026-12-15 12:01:59 UTC
 #> # A tibble: 21 × 17
 #>    club_id role   person_id person_name      first_name last_name shirt_number
 #>      <int> <chr>      <int> <chr>            <chr>      <chr>     <chr>       

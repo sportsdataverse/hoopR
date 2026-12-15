@@ -138,7 +138,7 @@ id, which is character (college play ids pass 2^53), as in
 | unit | character | Always `points`. |
 | winner_value | double | Winner's points from the edge (`NA` where its box lacks the count). |
 | loser_value | double | Loser's points from the edge. |
-| points_worth | double | The winner's points from the edge less the loser's. Positive favours the winner; `NA` where one side lacks it. |
+| points_worth | double | The winner's points from the edge less the loser's. Positive favors the winner; `NA` where one side lacks it. |
 | rank | integer | Rank of the edge within the game by `points_worth`, 1 = largest (`NA` last); equal worths keep the edge list's order. |
 
 `moment`: the play that swung each game.

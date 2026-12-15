@@ -1,6 +1,6 @@
 # **IBBA Team**
 
-**One team-season: standings line and club profile (colours, sponsors,
+**One team-season: standings line and club profile (colors, sponsors,
 social links, arena id).**
 
 Endpoint: `GET https://basket.co.il/ws/ws.asmx/TeamById`

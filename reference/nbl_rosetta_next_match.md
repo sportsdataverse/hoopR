@@ -1,6 +1,6 @@
 # **NBL Rosetta Next Match**
 
-The organisation's next scheduled match (empty between seasons).
+The organization's next scheduled match (empty between seasons).
 
 Endpoint:
 `GET https://prod.rosetta.nbl.com.au/get/next/match/for/{org}/{season}`
@@ -23,7 +23,7 @@ nbl_rosetta_next_match(season, org = "nbl")
 
 - org:
 
-  (*character* default `"nbl"`): Organisation: nbl (men's NBL), wnbl
+  (*character* default `"nbl"`): Organization: nbl (men's NBL), wnbl
   (women's) or nbl1 (the second tier, men's and women's conferences).
   One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 

@@ -4,7 +4,7 @@ Search players, teams and coaches by name.
 
 One row per hit; `kind` is player, team or coach. The sample holds
 players only (`teams` and `coaches` came back empty), so the team and
-coach row shapes are unverified. `person_id` is the licence number for
+coach row shapes are unverified. `person_id` is the license number for
 players and coaches (a team hit carries its team entry id).
 
 Endpoint: `GET https://api2.acb.com/api/seasondata/Search/search`

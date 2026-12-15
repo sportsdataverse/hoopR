@@ -56,7 +56,7 @@ article.
   (`hoopR_no_data`): the Genius data.json (genius_match_id in
   kzs_matches) is the fallback. Shot x/y are Genius court percent; side
   (LEFT/RIGHT) names the basket end and teams switch ends at half time,
-  so normalise with side before stacking shots. Advanced box-score
+  so normalize with side before stacking shots. Advanced box-score
   fields are 0 in every observed game.
 
 - Errors are classed conditions, all inheriting `hoopR_error`:

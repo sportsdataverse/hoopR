@@ -1,6 +1,6 @@
 # **Get BNXT League Game**
 
-One game: teams, scores, phase, venue and the neighbouring game ids.
+One game: teams, scores, phase, venue and the neighboring game ids.
 
 Endpoint:
 `GET https://bnxt.sportpress.info/api/v1/schedule/find/{game_id}`
@@ -45,7 +45,7 @@ lists every function in this family.
 # \donttest{
   try(sportpress_game_find(game_id = 11295))
 #> ── BNXT League Game from Sportpress ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:41:20 UTC
+#> ℹ Data updated: 2026-12-15 12:17:27 UTC
 #> # A tibble: 1 × 21
 #>   game_id game_time           status   competition_id season phase_id phase_name
 #>     <int> <dttm>              <chr>             <int>  <int>    <int> <chr>     

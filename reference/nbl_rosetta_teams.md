@@ -1,6 +1,6 @@
 # **NBL Rosetta Teams**
 
-Every team record of an organisation: current, defunct, exhibition and
+Every team record of an organization: current, defunct, exhibition and
 development sides.
 
 Endpoint: `GET https://prod.rosetta.nbl.com.au/get/{org}/teams`
@@ -15,7 +15,7 @@ nbl_rosetta_teams(org = "nbl", limit = NULL)
 
 - org:
 
-  (*character* default `"nbl"`): Organisation: nbl (men's NBL), wnbl
+  (*character* default `"nbl"`): Organization: nbl (men's NBL), wnbl
   (women's) or nbl1 (the second tier, men's and women's conferences).
   One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 
@@ -52,7 +52,7 @@ lists every function in this family.
 # \donttest{
   try(nbl_rosetta_teams(org = "nbl"))
 #> ── NBL Rosetta teams from prod.rosetta.nbl.com.au ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:38:55 UTC
+#> ℹ Data updated: 2026-12-15 12:14:17 UTC
 #> # A tibble: 86 × 24
 #>    org   team_id          rosetta_team_id name  team_code established head_coach
 #>    <chr> <chr>            <chr>           <chr> <chr>     <chr>       <chr>     

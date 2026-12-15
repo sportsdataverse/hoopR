@@ -1,6 +1,6 @@
 # **Get CBA Game Info**
 
-Game report header: both teams, score, tip-off time and colours.
+Game report header: both teams, score, tip-off time and colors.
 
 Endpoint:
 `GET https://data-server.cbaleague.com/api/team-match-datas/getMatchDataReport/baseInfo/{schedule_id}`
@@ -45,7 +45,7 @@ lists every function in this family.
 # \donttest{
   try(cba_game_info(schedule_id = 100105799))
 #> ── CBA Game Info from data-server.cbaleague.com ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:28:51 UTC
+#> ℹ Data updated: 2026-12-15 12:02:45 UTC
 #> # A tibble: 1 × 13
 #>   schedule_id count guest_color guest_score guest_team_id guest_team_logo       
 #>         <int> <int> <chr>             <int>         <int> <chr>                 

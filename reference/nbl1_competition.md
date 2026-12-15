@@ -3,7 +3,7 @@
 **Per-competition shortcuts over the Atrium embed API for NBL1
 (Australia) (`website_id = 3`; men's and women's).**
 
-Thin bindings of the parameterised `atrium_*()` wrappers to this site,
+Thin bindings of the parameterized `atrium_*()` wrappers to this site,
 minted from the competition registry shared with sportsdataverse-py; the
 full surface stays on the `atrium_*()` wrappers.
 

@@ -10,7 +10,7 @@ Endpoint:
 One row per field-goal attempt (`ActionCD1` 1-6) with a location, oldest
 first. `x` is the percent (0-100) of the court LENGTH from the `left`
 baseline and `y` the percent of the WIDTH (the baskets sit near x = 5
-and 95 at y = 50). Which sideline is y = 0 is unverified, and metres (x
+and 95 at y = 50). Which sideline is y = 0 is unverified, and meters (x
 / 100 x 28, y / 100 x 15) are an inference. `side` (`left` / `right`)
 names the basket a shot is charted at, from 2025-26 only; teams change
 ends at half-time. `in_paint` is `NA` on the B3 feed. Locations exist
@@ -65,7 +65,7 @@ lists every function in this family.
 # \donttest{
   try(bleague_shots(schedule_key = 504734))
 #> ── B.LEAGUE shots from b-league.s3.amazonaws.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:28:46 UTC
+#> ℹ Data updated: 2026-12-15 12:02:39 UTC
 #> # A tibble: 134 × 23
 #>    schedule_key season feed  period event_no team_side team_id player_id 
 #>           <int>  <int> <chr>  <int>    <int> <chr>     <chr>   <chr>     

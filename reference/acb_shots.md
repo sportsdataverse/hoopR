@@ -5,12 +5,12 @@ its court position.
 
 One row per attempt. Two coordinate systems share `pos_x` / `pos_y`,
 told apart by `coord_system`: `mm` (match ids from 2020-21) is
-millimetres from the centre of the attacked basket, every shot mirrored
+millimeters from the center of the attacked basket, every shot mirrored
 to one basket, `pos_x` towards midcourt and `pos_y` across the court
 (negative = the shooter's left); `x_basket_m` / `y_basket_m` are those
-in metres. `grid` (up to 2019-20) is a 0-100 percent grid over the full
+in meters. `grid` (up to 2019-20) is a 0-100 percent grid over the full
 court, NOT mirrored (teams switch ends at half time), and has no
-basket-relative metres (null). Free throws are (0, 0) with a null
+basket-relative meters (null). Free throws are (0, 0) with a null
 `zone`; legacy zones are unreliable. The inference of units and origin
 is the refs' (arc and sideline fit), not documented by ACB.
 `player_name` comes from the game's shooter list.
@@ -61,7 +61,7 @@ lists every function in this family.
 # \donttest{
   try(acb_shots(match_id = 105401))
 #> ── ACB Shots from api2.acb.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:28:16 UTC
+#> ℹ Data updated: 2026-12-15 12:02:10 UTC
 #> # A tibble: 188 × 24
 #>    match_id edition_id season shot_id pos_x pos_y coord_system x_basket_m
 #>       <int>      <int>  <int>   <int> <int> <int> <chr>             <dbl>

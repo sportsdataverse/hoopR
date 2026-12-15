@@ -4,7 +4,7 @@ One player's advanced statistics in a game against his season and
 win/loss splits.
 
 One row per statistic group and statistic, with the same value columns
-as `acb_match_advanced_stats`. `player_id` is the requested licence (the
+as `acb_match_advanced_stats`. `player_id` is the requested license (the
 body names no player).
 
 Endpoint:
@@ -28,7 +28,7 @@ acb_player_advanced_stats(match_id, player_id)
 
 - player_id:
 
-  (required) ACB licence number (integer): the person id everywhere (box
+  (required) ACB license number (integer): the person id everywhere (box
   score, play-by-play, shots, rosters). 20209407 = Edy Tavares, 20212243
   = Olek Balcerowski. A whole number; a whole double is accepted.
 

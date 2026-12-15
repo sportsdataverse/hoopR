@@ -159,16 +159,16 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>FIBA's terms restrict this source. The GDAP developer-portal terms limit API use to 'Authorized Users'
-(federations, organisers, FIBA partners) and say any broader use 'is not authorised'; the fiba.basketball
+(federations, organizers, FIBA partners) and say any broader use 'is not authorised'; the fiba.basketball
 terms say no portion of the site may be duplicated, redistributed or manipulated. Users who are not
-themselves authorised by FIBA should check the terms before using the wrappers.</p>
+themselves authorized by FIBA should check the terms before using the wrappers.</p>
 <p>The GDAP subscription key is public (fiba.basketball ships it in every page); the runtime reads it from the
 live page at run time and never logs it. Officials' contact details and coaches' and officials' dates of
 birth are dropped from every body.</p>
 <p>Id key spaces: competition_id is one per edition (2023 World Cup = 208182) and game_id is global across
 competitions (the <code>&lt;gameId&gt;</code> of a game-page URL). team_id is per team per competition (Germany is 279569 at
 the 2023 World Cup and 281545 at Paris 2024), while organisation_id is the stable federation or club (64 =
-Germany, every year); the game page's T_<code>&lt;id&gt;</code> and the play-by-play oId are organisation ids, not team ids.</p>
+Germany, every year); the game page's T_<code>&lt;id&gt;</code> and the play-by-play oId are organization ids, not team ids.</p>
 <p>The wrapper takes the game id and its competition (comp) and builds the real page URL from GDAP (the
 competition's marketing name gives the history slug, its schedule gives the two team codes; a competition
 with an event page is tried at its event URL when the archive URL answers the not-found shell, and the
@@ -197,7 +197,7 @@ national-team events, the target tournament year for qualifiers.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">fiba_gamepage_box_players</span><span class="op">(</span>game_id <span class="op">=</span> <span class="fl">100720</span>, comp <span class="op">=</span> <span class="fl">208182</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── FIBA gamepage_box_players from fiba.basketball ─────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-15 10:30:52 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-15 12:05:13 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 24 × 43</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    game_id competition_id team_side organisation_id player_id first_name</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     </span>

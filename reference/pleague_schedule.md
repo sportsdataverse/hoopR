@@ -42,7 +42,7 @@ article.
   pleagueofficial.com (P. LEAGUE+, Taiwan's men's league), keyless. The
   site's /user-policy (members' terms, section 11) reserves all content
   on the site to the service and its rights holders and forbids use,
-  copying, adaptation or distribution without authorisation (it says
+  copying, adaptation or distribution without authorization (it says
   nothing about automated access); robots.txt holds only Cloudflare
   content-signal comment lines with no Allow, Disallow or Crawl-delay
   rule. Use for reference only, and check the terms before you republish
@@ -100,7 +100,7 @@ lists every function in this family.
 # \donttest{
   try(pleague_schedule(season = 2025))
 #> ── P. LEAGUE+ Schedule from pleagueofficial.com ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:40:37 UTC
+#> ℹ Data updated: 2026-12-15 12:16:43 UTC
 #> # A tibble: 48 × 23
 #>    season season_slug stage   gid date       weekday_zh time  starred game_label
 #>     <int> <chr>       <chr> <int> <date>     <chr>      <chr> <lgl>   <chr>     

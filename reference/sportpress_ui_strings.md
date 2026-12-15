@@ -45,7 +45,7 @@ article.
   play-by-play ('film', with court x/y) for 2021-22 and 2026-27 only:
   for 2022-23 to 2025-26 use Genius play-by-play through `genius_id`
   ([`sportpress_game_slider()`](https://hoopR.sportsdataverse.org/reference/sportpress_game_slider.md),
-  organisation BNXT). The game routes (box score, film, overview) refuse
+  organization BNXT). The game routes (box score, film, overview) refuse
   a game that is not finished (AssetFetchError).
 
 - Data notes: a team's box total can differ from the schedule final

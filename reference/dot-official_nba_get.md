@@ -1,4 +1,4 @@
-# GET a URL from official.nba.com, signalling classed conditions on failure
+# GET a URL from official.nba.com, signaling classed conditions on failure
 
 Returns the response body (character) on HTTP 200. Any other status
 raises a classed condition instead of returning: a 404 is always

@@ -585,7 +585,7 @@ BibTeX Citation
 - [**sportyR**](https://sportyR.sportsdataverse.org/) - playing surfaces
   (2.4.5 on CRAN: NBA, NCAA and FIBA courts for plotting shot locations)
 - [**sdvplotR**](https://sdvplotR.sportsdataverse.org/) - team logos and
-  colours for `ggplot2`, and shot charts from the `hoopR` shot loaders
+  colors for `ggplot2`, and shot charts from the `hoopR` shot loaders
   (0.3.0, `pak::pak("sportsdataverse/sdvplotR")`; see its
   [NBA](https://sdvplotR.sportsdataverse.org/articles/nba-viz.html),
   [men’s

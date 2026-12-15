@@ -4,9 +4,9 @@ Player biography: birth, nationality, height, current team and social
 links.
 
 One row. `birth_date` is a date (the API sends DD-MM-YYYY); `height_m`
-is metres (the API sends `'2,20'`, a decimal comma); `birth_country` /
+is meters (the API sends `'2,20'`, a decimal comma); `birth_country` /
 `nationality` are Spanish with ISO alpha-2 in `*_iso`; `licensing` is
-the licence code as sent (for example `EUR` or `JFL`; meanings
+the license code as sent (for example `EUR` or `JFL`; meanings
 unverified). The current team columns are the player's team entry for
 the edition.
 
@@ -23,7 +23,7 @@ acb_player_data(player_id)
 
 - player_id:
 
-  (required) ACB licence number (integer): the person id everywhere (box
+  (required) ACB license number (integer): the person id everywhere (box
   score, play-by-play, shots, rosters). 20209407 = Edy Tavares, 20212243
   = Olek Balcerowski. A whole number; a whole double is accepted.
 
@@ -53,7 +53,7 @@ lists every function in this family.
 # \donttest{
   try(acb_player_data(player_id = 20209407))
 #> ── ACB Player Data from api2.acb.com ──────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:28:11 UTC
+#> ℹ Data updated: 2026-12-15 12:02:05 UTC
 #> # A tibble: 1 × 28
 #>   player_id player_name first_name last_name shirt_number game_role
 #>       <int> <chr>       <chr>      <chr>     <chr>        <chr>    

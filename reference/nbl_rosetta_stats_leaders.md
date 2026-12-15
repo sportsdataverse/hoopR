@@ -22,7 +22,7 @@ nbl_rosetta_stats_leaders(season_id, org = "nbl", limit = NULL)
 
 - org:
 
-  (*character* default `"nbl"`): Organisation: nbl (men's NBL), wnbl
+  (*character* default `"nbl"`): Organization: nbl (men's NBL), wnbl
   (women's) or nbl1 (the second tier, men's and women's conferences).
   One of `"nbl"`, `"wnbl"`, `"nbl1"`.
 

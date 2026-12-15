@@ -45,7 +45,7 @@ lists every function in this family.
 # \donttest{
   try(sportpress_season_roster(season = 2026))
 #> ── BNXT League Season Roster from Sportpress ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:41:30 UTC
+#> ℹ Data updated: 2026-12-15 12:17:38 UTC
 #> # A tibble: 312 × 14
 #>    season roster_id competition_team_id jersey weight height active position_id
 #>     <int>     <int>               <int> <chr>   <int>  <int> <lgl>        <int>

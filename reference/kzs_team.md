@@ -1,6 +1,6 @@
 # **Get KZS Team Profile**
 
-Team profile: club, home hall, colours and the competitions the team
+Team profile: club, home hall, colors and the competitions the team
 entered.
 
 Endpoint: `GET https://api.kzs.si/api/v1/public/teams/{team_id}`

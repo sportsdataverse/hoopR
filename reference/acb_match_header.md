@@ -42,7 +42,7 @@ article.
 
 - Legal notice (the aviso legal of acb.com): ACEB, S.A.U. claims
   intellectual property in the site's databases (the EU sui generis
-  database right) among its other content. It authorises viewing and
+  database right) among its other content. It authorizes viewing and
   private copies for personal or journalistic use with the source
   credited, and requires prior express consent for distribution,
   reproduction or public communication. These wrappers fetch on your
@@ -65,7 +65,7 @@ article.
 - Coverage: box scores from 1983-84 (old seasons carry only the
   whole-game period, quarter 0); play-by-play and shots from 2016-17
   (earlier games answer empty lists, which raise `hoopR_no_data`). Shot
-  coordinates come in two systems, split by match id: millimetres from
+  coordinates come in two systems, split by match id: millimeters from
   the attacked basket from 2020-21 (`coord_system` mm), a 0-100
   full-court percent grid before (grid). A game that is not finished
   (`matchFinished` false) raises `hoopR_asset_fetch` for the routes that
@@ -94,7 +94,7 @@ lists every function in this family.
 # \donttest{
   try(acb_match_header(match_id = 105401))
 #> ── ACB Match Header from api2.acb.com ─────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:28:06 UTC
+#> ℹ Data updated: 2026-12-15 12:02:00 UTC
 #> # A tibble: 1 × 26
 #>   match_id competition_id start               status   is_on_half_time time_left
 #>      <int>          <int> <dttm>              <chr>    <lgl>           <chr>    

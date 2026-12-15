@@ -36,7 +36,7 @@ article.
   Next.js site www.legabasket.it itself calls. Legal notice: the site's
   terms say "Non e' consentito copiare ... dati e informazioni senza
   autorizzazione scritta" (copying data and information without written
-  authorisation is not allowed), except for personal, non-commercial
+  authorization is not allowed), except for personal, non-commercial
   use. Use the data accordingly, and check the terms before you
   republish it.
 
@@ -80,7 +80,7 @@ lists every function in this family.
 # \donttest{
   try(lba_championships(season = 2027))
 #> ── LBA Championships from legabasket.it ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:32:06 UTC
+#> ℹ Data updated: 2026-12-15 12:06:25 UTC
 #> # A tibble: 1 × 14
 #>   season championship_id  year name                  status championship_type_id
 #>    <int>           <int> <int> <chr>                  <int>                <int>

@@ -10,9 +10,8 @@ Played games carry no date or time on this page: use `round_date` or
 [`feb_game_info()`](https://hoopR.sportsdataverse.org/reference/feb_game_info.md)'s
 `start_time`. The page renders only the FIRST phase of the group
 (Segunda FEB shows group A); other phases and the playoffs need an
-ASP.NET postback and are not modelled. A page for another group or
-season is refused (`hoopR_asset_fetch`), an unknown group is
-`hoopR_no_data`.
+ASP.NET postback and are not modeled. A page for another group or season
+is refused (`hoopR_asset_fetch`), an unknown group is `hoopR_no_data`.
 
 ## Usage
 

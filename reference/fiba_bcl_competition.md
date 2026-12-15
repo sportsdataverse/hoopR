@@ -87,7 +87,7 @@ list when `return_parsed = FALSE`) of each function:
 FIBA's terms restrict this source: the GDAP developer-portal terms limit
 API use to 'Authorized Users' and the fiba.basketball terms say no
 portion of the site may be duplicated, redistributed or manipulated.
-Users who are not themselves authorised by FIBA should check the terms
+Users who are not themselves authorized by FIBA should check the terms
 before using the wrappers. See
 [`fiba_gdap_awards()`](https://hoopR.sportsdataverse.org/reference/fiba_gdap_awards.md)
 for the shared notes.

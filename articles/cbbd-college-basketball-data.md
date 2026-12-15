@@ -68,6 +68,28 @@ cbbd_teams_roster(season = 2024, team = "Duke")
 cbbd_venues()
 ```
 
+[`cbbd_teams_directory()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams_directory.md)
+returns every team and conference for a season in one call, as a list of
+two tibbles (`teams` and `conferences`).
+[`cbbd_teams_season_overview()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams_season_overview.md)
+returns a stored full-season summary of one team as a named list of
+tibbles: `team`, `record`, `ratings`, `efficiency`, `shooting`,
+`players`, `schedule` and `sources`. It takes the CollegeBasketballData
+`team_id` from
+[`cbbd_teams()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams.md)
+or the directory.
+
+``` r
+
+directory <- cbbd_teams_directory(season = 2025)
+directory$teams
+directory$conferences
+
+overview <- cbbd_teams_season_overview(team_id = 72, season = 2025)
+overview$record
+overview$players
+```
+
 ### Games and box scores
 
 [`cbbd_games()`](https://hoopR.sportsdataverse.org/reference/cbbd_games_media.md)
@@ -86,6 +108,32 @@ cbbd_games_teams(season = 2024, team = "Duke")    # team box scores
 cbbd_games_players(season = 2024, team = "Duke")  # player box scores
 
 cbbd_scoreboard(conference = "ACC")
+```
+
+[`cbbd_records()`](https://hoopR.sportsdataverse.org/reference/cbbd_records.md)
+returns win-loss records and splits, one row per team season. Give it a
+`season`, a `team` / `team_id`, or both; pass `season = NULL` with a
+team to get every season that team played.
+
+``` r
+
+cbbd_records(season = 2025, team = "Duke")
+cbbd_records(season = 2025, conference = "ACC")
+cbbd_records(season = NULL, team = "Duke")    # every season
+```
+
+[`cbbd_teams_matchup()`](https://hoopR.sportsdataverse.org/reference/cbbd_teams_matchup.md)
+returns the games between two teams, one row per game. The series
+summary (`team1_wins`, `team2_wins`, the season range and so on) rides
+along as attributes of the tibble.
+
+``` r
+
+matchup <- cbbd_teams_matchup(team1 = "Duke", team2 = "North Carolina",
+                              min_season = 2015)
+matchup
+attr(matchup, "team1_wins")
+attr(matchup, "team2_wins")
 ```
 
 Most by-id endpoints take a CollegeBasketballData `game_id` from
@@ -170,6 +218,10 @@ cbbd_rankings(season = 2024, poll_type = "ap")
 
 cbbd_lines(season = 2024, team = "Duke")
 cbbd_lines_providers()
+
+# Against-the-spread records, one row per team
+cbbd_teams_ats(season = 2025, conference = "ACC")
+cbbd_teams_ats(season = 2025, team = "Duke")
 ```
 
 ### Recruiting and the transfer portal

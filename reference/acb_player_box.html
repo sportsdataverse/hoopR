@@ -3,12 +3,12 @@
 One row per team, period and player. quarter 0 is the whole game, 1-4 the periods, 5+ overtime (games
 before about 2010 carry only quarter 0). team_side is home or away (the feed lists the home team first).
 play_time is 'mm:ss' and seconds_played the same in seconds; counts are Int64. player_id is the
-ACB licence number; game_role is the Spanish position.
+ACB license number; game_role is the Spanish position.
 Endpoint: GET https://api2.acb.com/api/matchdata/Result/boxscores"><meta property="og:description" content="Per-player box score of a game, per period (quarter 0 = the whole game).
 One row per team, period and player. quarter 0 is the whole game, 1-4 the periods, 5+ overtime (games
 before about 2010 carry only quarter 0). team_side is home or away (the feed lists the home team first).
 play_time is 'mm:ss' and seconds_played the same in seconds; counts are Int64. player_id is the
-ACB licence number; game_role is the Spanish position.
+ACB license number; game_role is the Spanish position.
 Endpoint: GET https://api2.acb.com/api/matchdata/Result/boxscores"><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/themes/hoopR_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-rWaW68xCPlDZZOQfwjPGF.js"></script><script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
@@ -132,7 +132,7 @@ Endpoint: GET https://api2.acb.com/api/matchdata/Result/boxscores"><meta propert
 <p>One row per team, period and player. <code>quarter</code> 0 is the whole game, 1-4 the periods, 5+ overtime (games
 before about 2010 carry only quarter 0). <code>team_side</code> is home or away (the feed lists the home team first).
 <code>play_time</code> is <code>'mm:ss'</code> and <code>seconds_played</code> the same in seconds; counts are <code>Int64</code>. <code>player_id</code> is the
-ACB licence number; <code>game_role</code> is the Spanish position.</p>
+ACB license number; <code>game_role</code> is the Spanish position.</p>
 <p>Endpoint: <code>GET https://api2.acb.com/api/matchdata/Result/boxscores</code></p>
     </div>
 
@@ -173,7 +173,7 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">acb_player_box</span><span class="op">(</span>match_id <span class="op">=</span> <span class="fl">105401</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ACB Player Box from api2.acb.com ───────────────────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-15 10:28:10 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-15 12:02:04 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 120 × 39</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    match_id edition_id season team_side team_id club_id team  team_abbr quarter</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>

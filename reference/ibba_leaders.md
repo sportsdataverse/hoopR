@@ -57,7 +57,7 @@ lists every function in this family.
 # \donttest{
   try(ibba_leaders(season = 2026, stat_type = "pts"))
 #> ── IBBA leaders ───────────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:31:31 UTC
+#> ℹ Data updated: 2026-12-15 12:05:47 UTC
 #> # A tibble: 5 × 8
 #>   value games season team_id jersey player_id player_name_he     photo_path     
 #>   <dbl> <int>  <int>   <int> <chr>      <int> <chr>              <chr>          

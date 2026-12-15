@@ -48,7 +48,7 @@ lists every function in this family.
 # \donttest{
   try(easl_team_box(fixture_id = "10af8fd4-106e-11f1-960b-5798087c7aa3"))
 #> ── EASL Team Box Score from easl.joshricha.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:29:34 UTC
+#> ℹ Data updated: 2026-12-15 12:03:39 UTC
 #> # A tibble: 2 × 105
 #>   fixture_id          team_id team_name team_name_native assists assists_against
 #>   <chr>               <chr>   <chr>     <chr>              <int>           <int>

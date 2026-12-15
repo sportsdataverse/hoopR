@@ -18,7 +18,7 @@ acb_player_totals(player_id, competition_id = NULL, season = NULL)
 
 - player_id:
 
-  (required) ACB licence number (integer): the person id everywhere (box
+  (required) ACB license number (integer): the person id everywhere (box
   score, play-by-play, shots, rosters). 20209407 = Edy Tavares, 20212243
   = Olek Balcerowski. A whole number; a whole double is accepted.
 

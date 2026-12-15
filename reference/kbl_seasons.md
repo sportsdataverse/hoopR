@@ -65,7 +65,7 @@ article.
   included), fgt all field goals, and a made dunk is its own row in the
   play-by-play. Shot x/y are pixels on the site's 726 x 412 full-court
   image; basket names the target end and teams switch at half-time, so
-  normalise with basket before stacking shots.
+  normalize with basket before stacking shots.
 
 - Errors are classed conditions, all inheriting `hoopR_error`:
   `hoopR_no_data` (HTTP 404, or the API has nothing for the request: an
@@ -92,7 +92,7 @@ lists every function in this family.
 # \donttest{
   try(kbl_seasons())
 #> ── KBL Seasons from api.kbl.or.kr ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:31:45 UTC
+#> ℹ Data updated: 2026-12-15 12:06:02 UTC
 #> # A tibble: 31 × 10
 #>    season season_code glkey  season_name season_name_full season_grade
 #>     <int>       <int> <chr>  <chr>       <chr>                   <int>

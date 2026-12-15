@@ -21,7 +21,7 @@ acb_player_matches(player_id, season = NULL)
 
 - player_id:
 
-  (required) ACB licence number (integer): the person id everywhere (box
+  (required) ACB license number (integer): the person id everywhere (box
   score, play-by-play, shots, rosters). 20209407 = Edy Tavares, 20212243
   = Olek Balcerowski. A whole number; a whole double is accepted.
 
@@ -58,7 +58,7 @@ lists every function in this family.
 # \donttest{
   try(acb_player_matches(player_id = 20209407, season = 2027))
 #> ── ACB Player Matches from api2.acb.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 10:28:12 UTC
+#> ℹ Data updated: 2026-12-15 12:02:06 UTC
 #> # A tibble: 12 × 42
 #>    player_id match_id round_type round_number date                home_team_id
 #>        <int>    <int> <chr>             <int> <dttm>                     <int>

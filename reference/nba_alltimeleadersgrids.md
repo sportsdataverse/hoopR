@@ -950,7 +950,7 @@ A named list of `hoopR_data` tibbles: `HandleScore`.
 | hand_switch_count | character | Hand switches. |
 | total_maneuvers | character | Total dribble maneuvers, as published (not the sum of the listed counts). |
 | spin_count | character | Spin moves. |
-| total_distance | character | Distance the handler travelled, as published. |
+| total_distance | character | Distance the handler traveled, as published. |
 | max_speed | character | Handler's top speed, as published. |
 | start_distance_to_basket | character | Handler's distance to the basket at the start, as published. |
 | end_distance_to_basket | character | Handler's distance to the basket at the end, as published. |

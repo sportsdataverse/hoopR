@@ -42,10 +42,10 @@ article.
 ## Details
 
 FIBA's terms restrict this source. The GDAP developer-portal terms limit
-API use to 'Authorized Users' (federations, organisers, FIBA partners)
+API use to 'Authorized Users' (federations, organizers, FIBA partners)
 and say any broader use 'is not authorised'; the fiba.basketball terms
 say no portion of the site may be duplicated, redistributed or
-manipulated. Users who are not themselves authorised by FIBA should
+manipulated. Users who are not themselves authorized by FIBA should
 check the terms before using the wrappers.
 
 The GDAP subscription key is public (fiba.basketball ships it in every
@@ -58,7 +58,7 @@ Id key spaces: competition_id is one per edition (2023 World Cup =
 game-page URL). team_id is per team per competition (Germany is 279569
 at the 2023 World Cup and 281545 at Paris 2024), while organisation_id
 is the stable federation or club (64 = Germany, every year); the game
-page's T\_`<id>` and the play-by-play oId are organisation ids, not team
+page's T\_`<id>` and the play-by-play oId are organization ids, not team
 ids.
 
 Errors are classed conditions (all inherit `hoopR_error`):

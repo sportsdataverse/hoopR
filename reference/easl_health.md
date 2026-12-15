@@ -26,13 +26,13 @@ article.
 - WARNING: UNOFFICIAL THIRD-PARTY INTERMEDIARY. These wrappers read
   easl.joshricha.com/api/v1, an Express server run by an individual. It
   is not EASL's and not Sportradar's: it mirrors Sportradar DataCore
-  (organisation b1e0z) into SQLite and serves it keyless, and it can
+  (organization b1e0z) into SQLite and serves it keyless, and it can
   change or vanish without notice. Its routes, field names (steak,
   facebook_username) and sync freshness are the proxy author's. A
   first-party DataCore feed needs credentials this package does not
   have. The host serves no robots.txt (404) and states no terms; the
   runtime waits at least 1 s before every request, retries included, and
-  honours Retry-After. Payloads are not redistributed as release assets.
+  honors Retry-After. Payloads are not redistributed as release assets.
 
 - Seasons are END years (2026 = EASL 25-26). The server's season key is
   the START year; the runtime reads the season list, maps the END year
