@@ -12,7 +12,7 @@ acb_player_advanced_stats(match_id, player_id)
 100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3). A whole number; a whole double is
 accepted.}
 
-\item{player_id}{(required) ACB licence number (integer): the person id everywhere (box score, play-by-play,
+\item{player_id}{(required) ACB license number (integer): the person id everywhere (box score, play-by-play,
 shots, rosters). 20209407 = Edy Tavares, 20212243 = Olek Balcerowski. A whole number; a whole double is
 accepted.}
 }
@@ -26,7 +26,7 @@ Its columns are listed in \link{return_columns}
 One player's advanced statistics in a game against his season and win/loss splits.
 
 One row per statistic group and statistic, with the same value columns as \code{acb_match_advanced_stats}.
-\code{player_id} is the requested licence (the body names no player).
+\code{player_id} is the requested license (the body names no player).
 
 Endpoint: \verb{GET https://api2.acb.com/api/matchdata/AdvancedStats/player-advanced-stats}
 }

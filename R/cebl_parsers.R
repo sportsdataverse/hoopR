@@ -4,7 +4,7 @@
 # is built from `.cebl_specs` (R/cebl_schema.R), one dtype per column, never sampled. The API sends
 # aggregates as decimal strings ('2256.0', '12.7'): doubles here. Every id is an integer (CEBL's own key
 # space; `genius_match_id` is the Genius LiveStats match id, an integer as in the genius family). Times are
-# POSIXct in UTC. An empty or unrecognised input is a zero-row tibble with the documented columns.
+# POSIXct in UTC. An empty or unrecognized input is a zero-row tibble with the documented columns.
 
 #' @noRd
 .cebl_scalar <- function(v) !is.null(v) && is.atomic(v) && length(v) == 1L && !is.na(v)

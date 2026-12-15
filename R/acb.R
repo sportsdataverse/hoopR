@@ -5,7 +5,7 @@
 # The @details of every acb topic that shares the acb_match_header() notes (roxygen @eval .intl_details()).
 .acb_match_header_details <- c(
   "* Legal notice (the aviso legal of acb.com): ACEB, S.A.U. claims intellectual property in the site's databases",
-  "  (the EU sui generis database right) among its other content. It authorises viewing and private copies for",
+  "  (the EU sui generis database right) among its other content. It authorizes viewing and private copies for",
   "  personal or journalistic use with the source credited, and requires prior express consent for distribution,",
   "  reproduction or public communication. These wrappers fetch on your behalf for your own use; check the notice",
   "  before you republish the data. robots.txt allows the paths.",
@@ -97,7 +97,7 @@ acb_period_scores <- function(match_id) {
 #' One row per team, period and player. `quarter` 0 is the whole game, 1-4 the periods, 5+ overtime (games
 #' before about 2010 carry only quarter 0). `team_side` is home or away (the feed lists the home team first).
 #' `play_time` is `'mm:ss'` and `seconds_played` the same in seconds; counts are `Int64`. `player_id` is the
-#' ACB licence number; `game_role` is the Spanish position.
+#' ACB license number; `game_role` is the Spanish position.
 #'
 #' Endpoint: `GET https://api2.acb.com/api/matchdata/Result/boxscores`
 #' @param match_id (required) ACB match id (integer), one global sequence for every competition: legacy ids
@@ -215,10 +215,10 @@ acb_pbp <- function(match_id) {
 #' Every field-goal and free-throw attempt of a game (2016-17 onward) with its court position.
 #'
 #' One row per attempt. Two coordinate systems share `pos_x` / `pos_y`, told apart by `coord_system`: `mm`
-#' (match ids from 2020-21) is millimetres from the centre of the attacked basket, every shot mirrored to one
+#' (match ids from 2020-21) is millimeters from the center of the attacked basket, every shot mirrored to one
 #' basket, `pos_x` towards midcourt and `pos_y` across the court (negative = the shooter's left); `x_basket_m`
-#' / `y_basket_m` are those in metres. `grid` (up to 2019-20) is a 0-100 percent grid over the full court, NOT
-#' mirrored (teams switch ends at half time), and has no basket-relative metres (null). Free throws are (0, 0)
+#' / `y_basket_m` are those in meters. `grid` (up to 2019-20) is a 0-100 percent grid over the full court, NOT
+#' mirrored (teams switch ends at half time), and has no basket-relative meters (null). Free throws are (0, 0)
 #' with a null `zone`; legacy zones are unreliable. The inference of units and origin is the refs' (arc and
 #' sideline fit), not documented by ACB. `player_name` comes from the game's shooter list.
 #'
@@ -477,14 +477,14 @@ acb_match_advanced_stats <- function(match_id) {
 #' One player's advanced statistics in a game against his season and win/loss splits.
 #'
 #' One row per statistic group and statistic, with the same value columns as `acb_match_advanced_stats`.
-#' `player_id` is the requested licence (the body names no player).
+#' `player_id` is the requested license (the body names no player).
 #'
 #' Endpoint: `GET https://api2.acb.com/api/matchdata/AdvancedStats/player-advanced-stats`
 #' @param match_id (required) ACB match id (integer), one global sequence for every competition: legacy ids
 #'   (seasons up to 2019-20) sit below about 20000 (12559 = the 2005-06 final); ids from 2020-21 start around
 #'   100000 (105401 = Barca 89-86 Valencia Basket, Liga 2026-27 round 3). A whole number; a whole double is
 #'   accepted.
-#' @param player_id (required) ACB licence number (integer): the person id everywhere (box score, play-by-play,
+#' @param player_id (required) ACB license number (integer): the person id everywhere (box score, play-by-play,
 #'   shots, rosters). 20209407 = Edy Tavares, 20212243 = Olek Balcerowski. A whole number; a whole double is
 #'   accepted.
 #' @eval .returns_rd("acb_player_advanced_stats", inline = FALSE, unit = "statistic group and statistic")
@@ -963,8 +963,8 @@ acb_club_data <- function(club_id) {
 #' @description
 #' A club's players and staff for an edition (default: the current one).
 #'
-#' One row per person; `role` is player or staff (head coach and assistants). `person_id` is the ACB licence
-#' number (a player's `player_id`). `height_cm` is the player's height in centimetres (null for staff); `age`
+#' One row per person; `role` is player or staff (head coach and assistants). `person_id` is the ACB license
+#' number (a player's `player_id`). `height_cm` is the player's height in centimeters (null for staff); `age`
 #' is the age now; `nationality` is Spanish and `nationality_iso` its ISO alpha-2 code. `temporary_roster` is
 #' true while the roster is provisional. Absence lists are not parsed.
 #'
@@ -1117,13 +1117,13 @@ acb_team_records <- function(club_id) {
 #' @description
 #' Player biography: birth, nationality, height, current team and social links.
 #'
-#' One row. `birth_date` is a date (the API sends DD-MM-YYYY); `height_m` is metres (the API sends `'2,20'`, a
+#' One row. `birth_date` is a date (the API sends DD-MM-YYYY); `height_m` is meters (the API sends `'2,20'`, a
 #' decimal comma); `birth_country` / `nationality` are Spanish with ISO alpha-2 in `*_iso`; `licensing` is the
-#' licence code as sent (for example `EUR` or `JFL`; meanings unverified). The current team columns are the
+#' license code as sent (for example `EUR` or `JFL`; meanings unverified). The current team columns are the
 #' player's team entry for the edition.
 #'
 #' Endpoint: `GET https://api2.acb.com/api/seasondata/PlayerProfile/player-data`
-#' @param player_id (required) ACB licence number (integer): the person id everywhere (box score, play-by-play,
+#' @param player_id (required) ACB license number (integer): the person id everywhere (box score, play-by-play,
 #'   shots, rosters). 20209407 = Edy Tavares, 20212243 = Olek Balcerowski. A whole number; a whole double is
 #'   accepted.
 #' @eval .returns_rd("acb_player_data", inline = FALSE, unit = "player")
@@ -1150,7 +1150,7 @@ acb_player_data <- function(player_id) {
 #' in `acb_team_stats`. `edition_year` is the label (`'2026-2027'`).
 #'
 #' Endpoint: `GET https://api2.acb.com/api/seasondata/PlayerProfile/player-stats`
-#' @param player_id (required) ACB licence number (integer): the person id everywhere (box score, play-by-play,
+#' @param player_id (required) ACB license number (integer): the person id everywhere (box score, play-by-play,
 #'   shots, rosters). 20209407 = Edy Tavares, 20212243 = Olek Balcerowski. A whole number; a whole double is
 #'   accepted.
 #' @param competition_id (default `NULL`) Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10
@@ -1182,7 +1182,7 @@ acb_player_stats <- function(player_id, competition_id = NULL, season = NULL) {
 #' career.
 #'
 #' Endpoint: `GET https://api2.acb.com/api/seasondata/PlayerProfile/player-stats`
-#' @param player_id (required) ACB licence number (integer): the person id everywhere (box score, play-by-play,
+#' @param player_id (required) ACB license number (integer): the person id everywhere (box score, play-by-play,
 #'   shots, rosters). 20209407 = Edy Tavares, 20212243 = Olek Balcerowski. A whole number; a whole double is
 #'   accepted.
 #' @param competition_id (default `NULL`) Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10
@@ -1210,7 +1210,7 @@ acb_player_totals <- function(player_id, competition_id = NULL, season = NULL) {
 #' (`n_editions`).
 #'
 #' Endpoint: `GET https://api2.acb.com/api/seasondata/PlayerProfile/career`
-#' @param player_id (required) ACB licence number (integer): the person id everywhere (box score, play-by-play,
+#' @param player_id (required) ACB license number (integer): the person id everywhere (box score, play-by-play,
 #'   shots, rosters). 20209407 = Edy Tavares, 20212243 = Olek Balcerowski. A whole number; a whole double is
 #'   accepted.
 #' @eval .returns_rd("acb_career_stints", inline = FALSE, unit = "stint")
@@ -1232,7 +1232,7 @@ acb_career_stints <- function(player_id) {
 #' One row per competition: times champion and times runner-up.
 #'
 #' Endpoint: `GET https://api2.acb.com/api/seasondata/PlayerProfile/career`
-#' @param player_id (required) ACB licence number (integer): the person id everywhere (box score, play-by-play,
+#' @param player_id (required) ACB license number (integer): the person id everywhere (box score, play-by-play,
 #'   shots, rosters). 20209407 = Edy Tavares, 20212243 = Olek Balcerowski. A whole number; a whole double is
 #'   accepted.
 #' @eval .returns_rd("acb_career_trophies", inline = FALSE, unit = "competition")
@@ -1256,7 +1256,7 @@ acb_career_trophies <- function(player_id) {
 #' Names follow the player-route vocabulary (`rebounds`, `shots_rejected`, `fouls_received`).
 #'
 #' Endpoint: `GET https://api2.acb.com/api/seasondata/PlayerProfile/matches`
-#' @param player_id (required) ACB licence number (integer): the person id everywhere (box score, play-by-play,
+#' @param player_id (required) ACB license number (integer): the person id everywhere (box score, play-by-play,
 #'   shots, rosters). 20209407 = Edy Tavares, 20212243 = Olek Balcerowski. A whole number; a whole double is
 #'   accepted.
 #' @param season (default `NULL`) Season END year (2027 = 2026-27; the first ACB season, 1983-84, is 1984).
@@ -1283,7 +1283,7 @@ acb_player_matches <- function(player_id, season = NULL) {
 #' Search players, teams and coaches by name.
 #'
 #' One row per hit; `kind` is player, team or coach. The sample holds players only (`teams` and `coaches` came
-#' back empty), so the team and coach row shapes are unverified. `person_id` is the licence number for players
+#' back empty), so the team and coach row shapes are unverified. `person_id` is the license number for players
 #' and coaches (a team hit carries its team entry id).
 #'
 #' Endpoint: `GET https://api2.acb.com/api/seasondata/Search/search`

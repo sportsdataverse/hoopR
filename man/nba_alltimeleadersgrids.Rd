@@ -925,7 +925,7 @@ A named list of \code{hoopR_data} tibbles: \code{HandleScore}.
   hand_switch_count \tab character \tab Hand switches. \cr
   total_maneuvers \tab character \tab Total dribble maneuvers, as published (not the sum of the listed counts). \cr
   spin_count \tab character \tab Spin moves. \cr
-  total_distance \tab character \tab Distance the handler travelled, as published. \cr
+  total_distance \tab character \tab Distance the handler traveled, as published. \cr
   max_speed \tab character \tab Handler's top speed, as published. \cr
   start_distance_to_basket \tab character \tab Handler's distance to the basket at the start, as published. \cr
   end_distance_to_basket \tab character \tab Handler's distance to the basket at the end, as published. \cr

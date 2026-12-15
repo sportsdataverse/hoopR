@@ -7,7 +7,7 @@
 nbl_rosetta_seasons_current(org = "nbl")
 }
 \arguments{
-\item{org}{(\emph{character} default \code{"nbl"}): Organisation: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
+\item{org}{(\emph{character} default \code{"nbl"}): Organization: nbl (men's NBL), wnbl (women's) or nbl1 (the second tier, men's and women's conferences). One of \code{"nbl"}, \code{"wnbl"}, \code{"nbl1"}.}
 }
 \value{
 A \code{hoopR_data} tibble with one row per season.

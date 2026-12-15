@@ -23,7 +23,7 @@
   "* Coverage: scores from 2007/08; box scores and play-by-play from 2015/16. Some 2020/21 men's games have a box",
   "  score but no play-by-play (`hoopR_no_data`): the Genius data.json (genius_match_id in kzs_matches) is the",
   "  fallback. Shot x/y are Genius court percent; side (LEFT/RIGHT) names the basket end and teams switch ends at half",
-  "  time, so normalise with side before stacking shots. Advanced box-score fields are 0 in every observed game.",
+  "  time, so normalize with side before stacking shots. Advanced box-score fields are 0 in every observed game.",
   "* Errors are classed conditions, all inheriting `hoopR_error`: `hoopR_no_data` (an empty answer or list, a",
   "  competition without standings, a final game with no play-by-play or box score, HTTP 404), `hoopR_asset_fetch`",
   "  (HTTP 400, the API's only error status for an unknown id and a bad parameter alike; any other non-2xx; a non-JSON",
@@ -495,7 +495,7 @@ kzs_teams <- function(competition_id) {
 #' @title
 #' **Get KZS Team Profile**
 #' @description
-#' Team profile: club, home hall, colours and the competitions the team entered.
+#' Team profile: club, home hall, colors and the competitions the team entered.
 #'
 #' Endpoint: `GET https://api.kzs.si/api/v1/public/teams/{team_id}`
 #' @param team_id (required) Team id (team_id in kzs_teams): one club team in one season, e.g. 17551. Not the

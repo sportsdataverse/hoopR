@@ -401,7 +401,7 @@ atrium_team <- function(website_id, entity_id, season = NULL, season_id = NULL, 
 #'
 #' Endpoint: `GET https://embed-api.eui.connect.sportradar.com/v1/embed/{website_id}/persons`
 #'
-#' `height` is an integer where the site gives one (centimetres; unit unverified).
+#' `height` is an integer where the site gives one (centimeters; unit unverified).
 #' `position_code` / `position_name` follow the site locale (the name is translated,
 #' the code is not). `person_id` is stable across seasons and sites.
 #' @inheritParams atrium_fixtures

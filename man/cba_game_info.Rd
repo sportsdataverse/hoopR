@@ -17,7 +17,7 @@ Its columns are listed in \link{return_columns}
 \href{https://hoopR.sportsdataverse.org/articles/return-columns.html}{return columns} article.
 }
 \description{
-Game report header: both teams, score, tip-off time and colours.
+Game report header: both teams, score, tip-off time and colors.
 
 Endpoint: \verb{GET https://data-server.cbaleague.com/api/team-match-datas/getMatchDataReport/baseInfo/\{schedule_id\}}
 }

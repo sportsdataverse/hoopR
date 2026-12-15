@@ -16,7 +16,7 @@ Its columns are listed in \link{return_columns}
 \href{https://hoopR.sportsdataverse.org/articles/return-columns.html}{return columns} article.
 }
 \description{
-One game: teams, scores, phase, venue and the neighbouring game ids.
+One game: teams, scores, phase, venue and the neighboring game ids.
 
 Endpoint: \verb{GET https://bnxt.sportpress.info/api/v1/schedule/find/\{game_id\}}
 }

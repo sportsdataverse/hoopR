@@ -20,7 +20,7 @@ Its columns are listed in \link{return_columns}
 \href{https://hoopR.sportsdataverse.org/articles/return-columns.html}{return columns} article.
 }
 \description{
-Club profile: names, code, home page, ticket shop, year joined and honours.
+Club profile: names, code, home page, ticket shop, year joined and honors.
 
 Endpoint: \verb{GET https://api.basketball-bundesliga.de/teams/\{team_id\}} (DBBL: the same route on
 \verb{https://api-1.dbbl.scb.world}).

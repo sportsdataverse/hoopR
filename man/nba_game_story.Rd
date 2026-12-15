@@ -69,7 +69,7 @@ with a warning. Ids are R integers except the play id, which is character
    unit \tab character \tab Always \code{points}. \cr
    winner_value \tab double \tab Winner's points from the edge (\code{NA} where its box lacks the count). \cr
    loser_value \tab double \tab Loser's points from the edge. \cr
-   points_worth \tab double \tab The winner's points from the edge less the loser's. Positive favours the winner; \code{NA} where one side lacks it. \cr
+   points_worth \tab double \tab The winner's points from the edge less the loser's. Positive favors the winner; \code{NA} where one side lacks it. \cr
    rank \tab integer \tab Rank of the edge within the game by \code{points_worth}, 1 = largest (\code{NA} last); equal worths keep the edge list's order. \cr
 }
 

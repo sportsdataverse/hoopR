@@ -2,7 +2,7 @@
 % Please edit documentation in R/nba_officiating.R
 \name{.official_nba_get}
 \alias{.official_nba_get}
-\title{GET a URL from official.nba.com, signalling classed conditions on failure}
+\title{GET a URL from official.nba.com, signaling classed conditions on failure}
 \usage{
 .official_nba_get(url, params = list(), proxy = NULL)
 }

@@ -207,7 +207,7 @@ cba_schedule_day <- function(day) {
 #' @title
 #' **Get CBA Game Info**
 #' @description
-#' Game report header: both teams, score, tip-off time and colours.
+#' Game report header: both teams, score, tip-off time and colors.
 #'
 #' Endpoint: `GET https://data-server.cbaleague.com/api/team-match-datas/getMatchDataReport/baseInfo/{schedule_id}`
 #' @param schedule_id (required) Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 =

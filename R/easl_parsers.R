@@ -5,7 +5,7 @@
 # DataCore id is a UUID string; `*_row_id` columns are the sync server's own integers. Times stay
 # ISO strings as sent (as in sportsdataverse-py); `dob`, `start_date` and `end_date` are Dates. `received_time`
 # (epoch milliseconds, an Int64 in sportsdataverse-py) is a double: it does not fit an R integer. An empty or
-# unrecognised input is a zero-row tibble with the documented columns.
+# unrecognized input is a zero-row tibble with the documented columns.
 
 #' @noRd
 .easl_scalar <- function(v) !is.null(v) && is.atomic(v) && length(v) == 1L && !is.na(v)

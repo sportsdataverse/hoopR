@@ -239,7 +239,7 @@
 
 #' The response body as text, read as UTF-8 when the server names no charset.
 #'
-#' Mirrors sportsdataverse-py `genius_runtime._body_text`: a declared charset is honoured;
+#' Mirrors sportsdataverse-py `genius_runtime._body_text`: a declared charset is honored;
 #' without one the bytes are read as UTF-8, and bytes that are not valid UTF-8
 #' fall back to ISO-8859-1 (what `requests` would have given). No body is `""`.
 #'
@@ -390,7 +390,7 @@
 #' dots and duplicates), for the 13 families whose sportsdataverse-py parsers name columns with
 #' it: acb, atrium, cba, dbl, easl, fiba_hub, ibba, kbl, kzs, lba, nbl_au, scb, vtb.
 #'
-#' The parsers call it once per JSON field of every row, so a one-name call is memoised: three
+#' The parsers call it once per JSON field of every row, so a one-name call is memoized: three
 #' perl regexes per field were most of a 300-row season table's parse time.
 #'
 #' @param x Character vector of names.

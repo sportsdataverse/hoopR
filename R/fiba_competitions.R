@@ -163,7 +163,7 @@
     "@details",
     paste0("FIBA's terms restrict this source: the GDAP developer-portal terms limit API use to 'Authorized ",
            "Users' and the fiba.basketball terms say no portion of the site may be duplicated, redistributed or ",
-           "manipulated. Users who are not themselves authorised by FIBA should check the terms before using ",
+           "manipulated. Users who are not themselves authorized by FIBA should check the terms before using ",
            "the wrappers. See [fiba_gdap_awards()] for the shared notes."),
     "",
     paste0("A `comp` of another competition family, or one GDAP gives no family, is `hoopR_asset_fetch`; a ",

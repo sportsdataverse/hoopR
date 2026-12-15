@@ -365,7 +365,7 @@ BibTeX Citation
 -   [**fastRhockey**](https://fastRhockey.sportsdataverse.org/) - hockey
 -   [**oddsapiR**](https://oddsapiR.sportsdataverse.org/) - betting odds
 -   [**sportyR**](https://sportyR.sportsdataverse.org/) - playing surfaces (2.4.5 on CRAN: NBA, NCAA and FIBA courts for plotting shot locations)
--   [**sdvplotR**](https://sdvplotR.sportsdataverse.org/) - team logos and colours for `ggplot2`, and shot charts from the `hoopR` shot loaders (0.3.0, `pak::pak("sportsdataverse/sdvplotR")`; see its [NBA](https://sdvplotR.sportsdataverse.org/articles/nba-viz.html), [men's college](https://sdvplotR.sportsdataverse.org/articles/mbb-viz.html) and [shot chart](https://sdvplotR.sportsdataverse.org/articles/cookbook-surfaces-shot-charts.html) articles)
+-   [**sdvplotR**](https://sdvplotR.sportsdataverse.org/) - team logos and colors for `ggplot2`, and shot charts from the `hoopR` shot loaders (0.3.0, `pak::pak("sportsdataverse/sdvplotR")`; see its [NBA](https://sdvplotR.sportsdataverse.org/articles/nba-viz.html), [men's college](https://sdvplotR.sportsdataverse.org/articles/mbb-viz.html) and [shot chart](https://sdvplotR.sportsdataverse.org/articles/cookbook-surfaces-shot-charts.html) articles)
 -   [**sportsdataverse-py**](https://py.sportsdataverse.org/) - the Python package
 -   [**sportsdataverse-R**](https://r.sportsdataverse.org/) - the R meta-package
 

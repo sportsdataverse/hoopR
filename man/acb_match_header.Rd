@@ -31,7 +31,7 @@ Endpoint: \verb{GET https://api2.acb.com/api/matchdata/MatchHeader/match-header}
 \details{
 \itemize{
 \item Legal notice (the aviso legal of acb.com): ACEB, S.A.U. claims intellectual property in the site's databases
-(the EU sui generis database right) among its other content. It authorises viewing and private copies for
+(the EU sui generis database right) among its other content. It authorizes viewing and private copies for
 personal or journalistic use with the source credited, and requires prior express consent for distribution,
 reproduction or public communication. These wrappers fetch on your behalf for your own use; check the notice
 before you republish the data. robots.txt allows the paths.

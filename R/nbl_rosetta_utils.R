@@ -404,7 +404,7 @@
   .nbl_upd(out, .nbl_flatten(rest, paste0(name, "_"), base = parts[[length(parts)]]))
 }
 
-#' One flat row: nested objects as `<parent>_<child>`, lists as JSON, entity ids normalised.
+#' One flat row: nested objects as `<parent>_<child>`, lists as JSON, entity ids normalized.
 #' @noRd
 .nbl_flatten <- function(obj, prefix = "", base = "") {
   out <- list()

@@ -43,7 +43,7 @@ the play-by-play) once; the answer is cached for the process.
 chart is empty: a zero-row tibble); advanced rates are filled from 1997-98 on (the vendor computes them from the
 box); screen assists and deflections are 0 before the recent seasons. fg is TWO-point field goals made (dunks
 included), fgt all field goals, and a made dunk is its own row in the play-by-play. Shot x/y are pixels on the
-site's 726 x 412 full-court image; basket names the target end and teams switch at half-time, so normalise with
+site's 726 x 412 full-court image; basket names the target end and teams switch at half-time, so normalize with
 basket before stacking shots.
 \item Errors are classed conditions, all inheriting \code{hoopR_error}: \code{hoopR_no_data} (HTTP 404, or the API has nothing
 for the request: an empty list, a final game with no box score, no playoff bracket, no rounds, no schedule rows

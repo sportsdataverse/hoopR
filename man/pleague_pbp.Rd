@@ -110,7 +110,7 @@ Each code of \code{action}, its meaning and [the number of plays] in 258,183 pla
 \item \code{tov_other}: turnover: other [51]
 \item \code{tov_out_of_bounds}: turnover: ball out of bounds [441]
 \item \code{tov_shot_clock}: turnover: shot-clock violation [489]
-\item \code{tov_travel}: turnover: travelling [718]
+\item \code{tov_travel}: turnover: traveling [718]
 \item \code{unlabelled}: row has a player but no action text; in the corpus a shot with x/y followed by a rebound, i.e. a missed shot (inferred) [(blank), 169]
 }
 }

@@ -28,8 +28,8 @@ Its columns are listed in \link{return_columns}
 \description{
 A club's players and staff for an edition (default: the current one).
 
-One row per person; \code{role} is player or staff (head coach and assistants). \code{person_id} is the ACB licence
-number (a player's \code{player_id}). \code{height_cm} is the player's height in centimetres (null for staff); \code{age}
+One row per person; \code{role} is player or staff (head coach and assistants). \code{person_id} is the ACB license
+number (a player's \code{player_id}). \code{height_cm} is the player's height in centimeters (null for staff); \code{age}
 is the age now; \code{nationality} is Spanish and \code{nationality_iso} its ISO alpha-2 code. \code{temporary_roster} is
 true while the roster is provisional. Absence lists are not parsed.
 

@@ -31,7 +31,7 @@ Endpoint: \verb{GET https://b-league.s3.amazonaws.com/web_json/v2_genius_context
 One row per field-goal attempt (\code{ActionCD1} 1-6) with a location, oldest first. \code{x}
 is the percent (0-100) of the court LENGTH from the \code{left} baseline and \code{y} the
 percent of the WIDTH (the baskets sit near x = 5 and 95 at y = 50). Which sideline is
-y = 0 is unverified, and metres (x / 100 x 28, y / 100 x 15) are an inference. \code{side}
+y = 0 is unverified, and meters (x / 100 x 28, y / 100 x 15) are an inference. \code{side}
 (\code{left} / \code{right}) names the basket a shot is charted at, from 2025-26 only; teams
 change ends at half-time. \code{in_paint} is \code{NA} on the B3 feed. Locations exist from
 2022-23 on the v2 feed only: any other game gives a zero-row tibble.

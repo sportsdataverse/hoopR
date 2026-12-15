@@ -6,7 +6,7 @@
 #'
 #' One row per team with record, win pct, games back, streak, last-ten, scoring
 #' margin and home/away/division/conference splits. The Eastern and Western
-#' conference tables are stacked and labelled by a `conference` column.
+#' conference tables are stacked and labeled by a `conference` column.
 #'
 #' **Requires a headless browser** (see [realgm_players()]).
 #' @eval .returns_rd("realgm_standings", inline = FALSE, unit = "team")

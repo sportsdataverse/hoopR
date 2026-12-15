@@ -6,7 +6,7 @@
 # record, casts them by type letter, overlays the derived columns and builds the frame with exactly the
 # documented columns and types. Dtypes are pinned by column name, never sampled: ids and counts integer,
 # rates / averages / per-40 / percentages double, flags logical, instants POSIXct UTC, birth dates Date;
-# shirt numbers stay strings ("0" and "00" differ). An empty or unrecognised body is a zero-row frame,
+# shirt numbers stay strings ("0" and "00" differ). An empty or unrecognized body is a zero-row frame,
 # never an error (the runtime refuses bad bodies before parsing).
 
 .ACB_SIDES <- c("home", "away")
@@ -348,7 +348,7 @@
   })
 }
 
-#' Match ids from 2020-21 on (about 100000+) use the millimetre shot grid; older ids a 0-100 grid.
+#' Match ids from 2020-21 on (about 100000+) use the millimeter shot grid; older ids a 0-100 grid.
 #' @noRd
 .ACB_NEW_MATCH_ID <- 50000L
 

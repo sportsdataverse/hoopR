@@ -27,7 +27,7 @@
 #' @noRd
 .TPBL_API <- "https://api.tpbl.basketball/api"
 
-#' Court bounds of a shot, in millimetres (a 28 m x 15 m court).
+#' Court bounds of a shot, in millimeters (a 28 m x 15 m court).
 #' @noRd
 .TPBL_COURT <- c(x = 28000L, y = 15000L)
 
