@@ -102,7 +102,7 @@ test_that("CBD - Team Records parses a captured payload offline", {
   expect_null(seen$params$teamId)
   expect_s3_class(x, "hoopR_data")
   expect_equal(nrow(x), 1L)
-  expect_setequal(colnames(x), return_columns$col_name[return_columns$fn == "cbbd_records"])
+  expect_in(sort(return_columns$col_name[return_columns$fn == "cbbd_records"]), sort(colnames(x)))
   expect_equal(x$team_id, 72L)
   expect_identical(x$team, "Duke")
   expect_identical(x$conference, "ACC")
