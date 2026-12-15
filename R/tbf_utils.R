@@ -878,7 +878,7 @@
   team_games = .tbf_rows_of("maclar")
 )
 
-#' The `short` tibble of an enveloped body; a typed zero-row tibble for anything unrecognised.
+#' The `short` tibble of an enveloped body; a typed zero-row tibble for anything unrecognized.
 #' @noRd
 .tbf_parse <- function(short, raw) {
   builder <- .tbf_row_builders[[short]] %||% .tbf_row_builders[["list"]]

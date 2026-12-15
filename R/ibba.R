@@ -131,7 +131,7 @@ ibba_teams <- function(season, board_id = 5) {
 #' @title
 #' **IBBA Team**
 #' @description
-#' **One team-season: standings line and club profile (colours, sponsors, social links, arena id).**
+#' **One team-season: standings line and club profile (colors, sponsors, social links, arena id).**
 #'
 #' Endpoint: `GET https://basket.co.il/ws/ws.asmx/TeamById`
 #' @param team_id (*integer* required): Team-season id (new every season; Maccabi = 1109 in

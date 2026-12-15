@@ -188,7 +188,7 @@ espn_basketball_player_core <- function(payload, athlete_id) {
 #' R's `as.character()` on the first element; NA for NULL/empty.
 #'
 #' The Python side hand-emulates this (bool -> "TRUE"/"FALSE", R-style float
-#' formatting) precisely because R is the reference behaviour, so here it is
+#' formatting) precisely because R is the reference behavior, so here it is
 #' simply `as.character()`.
 #' @noRd
 .pc_chr <- function(x) {
@@ -236,7 +236,7 @@ espn_basketball_player_core <- function(payload, athlete_id) {
 #' Trailing numeric id from a core-v2 `$ref` URL. Parses, never fetches.
 #'
 #' Returns NA when the node is absent or the URL carries no `/colleges/{id}`
-#' or `/teams/{id}` segment -- an unrecognised ref must not yield a wrong id.
+#' or `/teams/{id}` segment -- an unrecognized ref must not yield a wrong id.
 #' @noRd
 .pc_ref_id <- function(node) {
   if (!is.list(node)) return(NA_integer_)

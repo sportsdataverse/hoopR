@@ -7,7 +7,7 @@
 acb_player_data(player_id)
 }
 \arguments{
-\item{player_id}{(required) ACB licence number (integer): the person id everywhere (box score, play-by-play,
+\item{player_id}{(required) ACB license number (integer): the person id everywhere (box score, play-by-play,
 shots, rosters). 20209407 = Edy Tavares, 20212243 = Olek Balcerowski. A whole number; a whole double is
 accepted.}
 }
@@ -20,9 +20,9 @@ Its columns are listed in \link{return_columns}
 \description{
 Player biography: birth, nationality, height, current team and social links.
 
-One row. \code{birth_date} is a date (the API sends DD-MM-YYYY); \code{height_m} is metres (the API sends \code{'2,20'}, a
+One row. \code{birth_date} is a date (the API sends DD-MM-YYYY); \code{height_m} is meters (the API sends \code{'2,20'}, a
 decimal comma); \code{birth_country} / \code{nationality} are Spanish with ISO alpha-2 in \verb{*_iso}; \code{licensing} is the
-licence code as sent (for example \code{EUR} or \code{JFL}; meanings unverified). The current team columns are the
+license code as sent (for example \code{EUR} or \code{JFL}; meanings unverified). The current team columns are the
 player's team entry for the edition.
 
 Endpoint: \verb{GET https://api2.acb.com/api/seasondata/PlayerProfile/player-data}

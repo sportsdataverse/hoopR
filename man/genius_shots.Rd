@@ -25,7 +25,7 @@ Shot chart of a finished game: court x/y (percent of the full court), result and
 
 Endpoint: \verb{GET https://fibalivestats.dcd.shared.geniussports.com/data/\{match_id\}/data.json}
 
-\code{x} and \code{y} are percentages (0-100) of the full court length and width, NOT normalised to one basket (a team attacks one end in periods 1-2 and the other in 3-4); the origin corner is unverified. \code{result} is 1 for a made shot, 0 for a miss; \code{action_number} joins the play-by-play row.
+\code{x} and \code{y} are percentages (0-100) of the full court length and width, NOT normalized to one basket (a team attacks one end in periods 1-2 and the other in 3-4); the origin corner is unverified. \code{result} is 1 for a made shot, 0 for a miss; \code{action_number} joins the play-by-play row.
 }
 \details{
 \strong{Access.} The Genius hosts publish no robots.txt and no terms. CloudFront refuses

@@ -1020,7 +1020,7 @@ mbb_player_second_chance_season <- function(player_box) {
   x
 }
 
-#' A running sum within each run of equal `g` (runs contiguous; vectorised,
+#' A running sum within each run of equal `g` (runs contiguous; vectorized,
 #' so a season of possessions costs one pass)
 #' @keywords internal
 #' @noRd

@@ -5,7 +5,7 @@
 # integer, f double, s character, b logical, d Date, t POSIXct. Every id is an integer (all fit R's integer),
 # shirt numbers stay character, the percentages (one-decimal strings on the wire, '57.1') are doubles on sportsdataverse-py's
 # 0-100 scale, attendance (a string on the wire) is an integer. `tipoff` is POSIXct in Asia/Taipei: sportsdataverse-py's is a
-# naive Taiwan-local timestamp (the API sends no zone). An empty or unrecognised input is a zero-row tibble with
+# naive Taiwan-local timestamp (the API sends no zone). An empty or unrecognized input is a zero-row tibble with
 # the documented columns.
 #
 # Id key spaces: TPBL ids (season, division, team, game, player, referee) are the ones every route takes;

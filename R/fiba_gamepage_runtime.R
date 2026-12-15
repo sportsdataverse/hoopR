@@ -34,7 +34,7 @@
 # ---------------------------------------------------------------------------
 
 #' End (character index) of the JSON object or array that opens at `start` in `cp` (the text's
-#' code points), or `NA` when it never closes. Strings and escapes are honoured.
+#' code points), or `NA` when it never closes. Strings and escapes are honored.
 #' @noRd
 .fiba_json_end <- function(cp, start) {
   sp <- which(cp %in% c(34L, 92L, 123L, 125L, 91L, 93L))

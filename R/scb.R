@@ -518,7 +518,7 @@ scb_season_player <- function(season_player_id, league = "bbl") {
 #' @title
 #' **Get BBL / DBBL Team Profile**
 #' @description
-#' Club profile: names, code, home page, ticket shop, year joined and honours.
+#' Club profile: names, code, home page, ticket shop, year joined and honors.
 #'
 #' Endpoint: `GET https://api.basketball-bundesliga.de/teams/{team_id}` (DBBL: the same route on
 #'   `https://api-1.dbbl.scb.world`).

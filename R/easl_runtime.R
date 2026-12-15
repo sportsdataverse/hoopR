@@ -3,7 +3,7 @@
 # R mirror of sportsdataverse-py sportsdataverse/basketball/easl/easl_runtime.py (origin/main e3d232ebc9).
 #
 # UNOFFICIAL INTERMEDIARY: https://easl.joshricha.com/api/v1 is an Express server run by an individual.
-# It is not EASL's and not Sportradar's: it mirrors Sportradar DataCore (organisation b1e0z) into SQLite
+# It is not EASL's and not Sportradar's: it mirrors Sportradar DataCore (organization b1e0z) into SQLite
 # and serves it keyless. It can change or vanish without notice.
 #
 # * Seasons: the public argument is the END year (2027 = EASL 26-27). /metadata/seasons[].year is the
@@ -24,7 +24,7 @@
 #' @noRd
 .EASL_BASE <- "https://easl.joshricha.com/api/v1"
 
-#' DataCore organisation id of the EASL on every season, team and player row.
+#' DataCore organization id of the EASL on every season, team and player row.
 #' @noRd
 .EASL_ORG <- "b1e0z"
 

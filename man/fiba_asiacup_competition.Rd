@@ -56,7 +56,7 @@ A \code{hoopR_data} tibble with the columns of the base wrapper (the raw JSON li
 Per-competition aliases of the FIBA wrappers for FIBA Asia Cup (GDAP competition family 195), named as in sportsdataverse-py. Season rule: event year (2025 = 2025).
 }
 \details{
-FIBA's terms restrict this source: the GDAP developer-portal terms limit API use to 'Authorized Users' and the fiba.basketball terms say no portion of the site may be duplicated, redistributed or manipulated. Users who are not themselves authorised by FIBA should check the terms before using the wrappers. See \code{\link[=fiba_gdap_awards]{fiba_gdap_awards()}} for the shared notes.
+FIBA's terms restrict this source: the GDAP developer-portal terms limit API use to 'Authorized Users' and the fiba.basketball terms say no portion of the site may be duplicated, redistributed or manipulated. Users who are not themselves authorized by FIBA should check the terms before using the wrappers. See \code{\link[=fiba_gdap_awards]{fiba_gdap_awards()}} for the shared notes.
 
 A \code{comp} of another competition family, or one GDAP gives no family, is \code{hoopR_asset_fetch}; a season with no edition is \code{hoopR_no_data}; a season listing several editions, or a game function called with neither \code{season} nor \code{comp}, is \code{hoopR_bad_request}.
 

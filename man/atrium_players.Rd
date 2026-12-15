@@ -48,7 +48,7 @@ Its columns are listed in \link{return_columns}
 
 Endpoint: \verb{GET https://embed-api.eui.connect.sportradar.com/v1/embed/\{website_id\}/persons}
 
-\code{height} is an integer where the site gives one (centimetres; unit unverified).
+\code{height} is an integer where the site gives one (centimeters; unit unverified).
 \code{position_code} / \code{position_name} follow the site locale (the name is translated,
 the code is not). \code{person_id} is stable across seasons and sites.
 }

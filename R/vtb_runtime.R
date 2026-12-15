@@ -130,7 +130,7 @@
 .VTB_BETTING <- "bet"
 .VTB_NON_PLAYER_KEY <- "coach|referee|official|commissioner|staff"
 
-#' `body` without contact data, licence numbers and betting blocks, and without coaches' / officials' birth data
+#' `body` without contact data, license numbers and betting blocks, and without coaches' / officials' birth data
 #' (sportsdataverse-py `_scrub`). Players' birth dates stay.
 #'
 #' @param body A parsed Infobasket body.

@@ -18,7 +18,7 @@
 .GENIUS_CACHE_MAX <- 1024L
 .genius_cache <- new.env(parent = emptyenv())
 
-#' `fetch()` memoised per process for an hour, at most 1024 entries (least recently used dropped
+#' `fetch()` memoized per process for an hour, at most 1024 entries (least recently used dropped
 #' first). An empty listing is not remembered.
 #' @noRd
 .genius_cached <- function(key, fetch) {

@@ -4,7 +4,7 @@
 #' **Get the results of a past NBA draft from
 #' RealGM (basketball.realgm.com).**
 #'
-#' One row per selection (rounds 1 and 2, labelled by `round`) plus the listed
+#' One row per selection (rounds 1 and 2, labeled by `round`) plus the listed
 #' undrafted players (`round = NA`), including pre-draft team / international
 #' club, age, years of service and nationality.
 #'
