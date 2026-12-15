@@ -261,3 +261,27 @@ test_that("CBD - Team Matchup passes team ids as team1Id / team2Id", {
   expect_null(seen$params$team1)
   expect_null(seen$params$minSeason)
 })
+
+test_that("CBD - Team ATS Records returns an empty hoopR_data tibble for an empty payload", {
+  skip_on_cran()
+  local_mocked_bindings(.cbbd_get = function(...) jsonlite::fromJSON("[]", flatten = TRUE))
+  x <- cbbd_teams_ats(season = 2025, team = "Nobody")
+  expect_s3_class(x, "hoopR_data")
+  expect_equal(nrow(x), 0L)
+})
+
+test_that("CBD - Team Matchup with no games keeps the summary attributes", {
+  skip_on_cran()
+  local_mocked_bindings(.cbbd_get = function(...) jsonlite::fromJSON(
+    '{"team1":"Duke","team2":"Alaska","team1Id":72,"team2Id":9,"minSeason":2020,
+      "maxSeason":2025,"team1Wins":0,"team2Wins":0,"scoreConflictGames":0,"games":[],
+      "unresolved":0,"unknownEligibilityGames":0}',
+    flatten = TRUE
+  ))
+  x <- cbbd_teams_matchup(team1 = "Duke", team2 = "Alaska")
+  expect_s3_class(x, "hoopR_data")
+  expect_equal(nrow(x), 0L)
+  expect_identical(attr(x, "team1_id"), 72L)
+  expect_identical(attr(x, "team1_wins"), 0L)
+  expect_identical(attr(x, "max_season"), 2025L)
+})

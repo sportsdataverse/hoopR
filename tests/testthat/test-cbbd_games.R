@@ -112,11 +112,19 @@ test_that("CBD - Team Records parses a captured payload offline", {
   expect_equal(x$regular_season_wins + x$postseason_wins, x$total_wins)
 })
 
-test_that("CBD - Team Records passes team_id as teamId and drops a NULL season", {
+test_that("CBD - Team Records passes team_id as teamId and no default season", {
   skip_on_cran()
   seen <- local_cbbd_fixture("records_duke_2025.json.gz")
   cbbd_records(season = NULL, team_id = 72)
   expect_equal(seen$params$teamId, 72)
   expect_null(seen$params$season)
   expect_false("team_id" %in% names(seen$params))
+})
+
+test_that("CBD - Team Records returns an empty hoopR_data tibble for an empty payload", {
+  skip_on_cran()
+  local_mocked_bindings(.cbbd_get = function(...) jsonlite::fromJSON("[]", flatten = TRUE))
+  x <- cbbd_records(season = 2025, team = "Nobody")
+  expect_s3_class(x, "hoopR_data")
+  expect_equal(nrow(x), 0L)
 })
