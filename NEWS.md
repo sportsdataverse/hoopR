@@ -303,6 +303,19 @@ the sections below.
   (`nba_current_impact`, weekly as-of player impact ratings, 2007 on). A
   file missing inside a published season (no playoffs file yet) is skipped
   quietly; a season with no file at all warns.
+* Eight loaders for the NBA model releases of hoopR-nba-stats-data, with the
+  names, columns and season floors of their sportsdataverse-py twins (seasons
+  are END years): `load_nba_shot_value()` (one row per shooter per season:
+  makes and points above the shot-make model, regressed shooting talent,
+  shot-selection quality) and `load_nba_shot_xfg()` (one row per field-goal
+  attempt with `xfg` / `xpoints`), both from `nba_shot_value`, 1997 on;
+  `load_nba_tracking_value()` (`nba_tracking_value`, player-tracking value
+  over a role-bucket expectation, 2014 on); `load_nba_playtype()`
+  (`nba_playtype`, opponent-adjusted team efficiency by Synergy play type,
+  2016 on); and `load_nba_play_context_team()` / `_lineup()` / `_player()` /
+  `_shots()` (`nba_play_context`, regular-season transition and halfcourt
+  splits, 1997 on). The shot-make model's `xfg` is not validated before
+  2018-19.
 
 ### **Game story**
 
