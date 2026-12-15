@@ -218,7 +218,7 @@ plus the blank row):
 
 - `tov_shot_clock`: turnover: shot-clock violation \[489\]
 
-- `tov_travel`: turnover: traveling \[718\]
+- `tov_travel`: turnover: travelling \[718\]
 
 - `unlabelled`: row has a player but no action text; in the corpus a
   shot with x/y followed by a rebound, i.e. a missed shot (inferred)
@@ -235,7 +235,7 @@ lists every function in this family.
 # \donttest{
   try(pleague_pbp(gid = 197))
 #> ── P. LEAGUE+ Play-by-Play from pleagueofficial.com ───────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 12:16:40 UTC
+#> ℹ Data updated: 2026-12-15 12:52:16 UTC
 #> # A tibble: 630 × 26
 #>      gid   seq period period_no clock seconds_left side  jersey player_zh action
 #>    <int> <int> <chr>      <int> <chr>        <int> <chr> <chr>  <chr>     <chr> 

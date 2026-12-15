@@ -51,7 +51,7 @@ lists every function in this family.
 # \donttest{
   try(tpbl_roster(division_id = 2, team_id = 4))
 #> ── TPBL Roster from api.tpbl.basketball ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 12:18:07 UTC
+#> ℹ Data updated: 2026-12-15 12:53:45 UTC
 #> # A tibble: 13 × 20
 #>    division_id team_id team        player_id gohoops_person_id gohoops_roster_id
 #>          <int>   <int> <chr>           <int>             <int>             <int>
