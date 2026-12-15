@@ -24,3 +24,6 @@ Refresh after a producer changes a schema, all in the same change:
    `data/return_columns.rda` (`hoopR::return_columns`, which the offline test
    and the empty-load shape read).
 4. Run `devtools::document()` to re-render the `@return` tables from the CSV.
+5. Update the loader's row and column counts in `.nba_model_releases` at the
+   top of `test-load_nba_model_releases.R`, which the live test
+   (`HOOPR_LOAD_TESTS=1`) checks against the published files.
