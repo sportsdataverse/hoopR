@@ -152,6 +152,27 @@ test_that("stamps never overwrite a column the file carries; all-null columns bi
   expect_identical(out$z, c(NA, 2.5))
 })
 
+test_that("columns come back in the documented order whatever the first file's order", {
+  # The published hustle player `totals` files store box_outs after
+  # box_out_player_rebs; the `pergame` files store it in the documented place.
+  env <- new.env()
+  rows <- function(url) {
+    if (grepl("_totals_", url)) {
+      data.table::data.table(player_id = 1L, box_out_player_rebs = 2L, box_outs = 3L, extra = 1)
+    } else {
+      data.table::data.table(player_id = 1L, box_outs = 3.5, box_out_player_rebs = 2.5, extra = 1)
+    }
+  }
+  .local_release(env, rows = rows)
+  doc <- hoopR::return_columns
+  doc <- doc$col_name[doc$fn == "load_nba_stats_hustle_player" & is.na(doc$component)]
+  for (pm in list("totals", NULL)) {
+    out <- load_nba_stats_hustle_player(2024, season_type = "regular-season", per_mode = pm)
+    expect_identical(names(out), c(intersect(doc, names(out)), "extra"))
+    expect_lt(match("box_outs", names(out)), match("box_out_player_rebs", names(out)))
+  }
+})
+
 test_that("the new loaders return published rows", {
   skip_on_cran()
   skip_on_ci()

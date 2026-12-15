@@ -829,6 +829,10 @@ empty result, mirroring sportsdataverse-py's `NoDataError`/`AssetFetchError` voc
   multi-file release reader (the `load_nba_stats_*()` release tags,
   `load_nba_depthcharts()`, `load_nba_current_impact()`) and every
   `load_ncaa_mbb_*()` loader applies the same cast, to all-`NA` columns only.
+* The multi-file release reader returns columns in the documented order, whichever file
+  it read first: the hustle player `totals` files store `box_outs` after
+  `box_out_player_rebs`, so `load_nba_stats_hustle_player(per_mode = "totals")` returned
+  a different order from a `pergame` read.
 
 ### **Dependencies**
 
@@ -927,7 +931,8 @@ empty result, mirroring sportsdataverse-py's `NoDataError`/`AssetFetchError` voc
   `load_nba_stats_shots()` (`season_type_id`), and the types of the counts in
   `load_nba_stats_matchups()`, `load_nba_stats_matchups_rollup()`,
   `load_nba_stats_hustle_player()`, `load_nba_stats_hustle_team()` and
-  `load_nba_stats_synergy()` (numeric, not integer).
+  `load_nba_stats_synergy()` (numeric, not integer). Their count columns now say they are
+  integer in `totals` files and double per game; reading both per modes gives double.
 * `spotrac_team_cap()`'s return columns follow the table Spotrac now serves
   (`total_cap`, `cap_space`, `cap_status`, `active_cap`, `dead_cap`, `cap_holds`,
   `top_3`, `players`, `age`); `total_cap_allocations` and `cap_space_all` are gone.

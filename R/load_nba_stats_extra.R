@@ -78,6 +78,13 @@
 
   out <- data.table::rbindlist(chunks, use.names = TRUE, fill = TRUE)
   if (!ncol(out)) out <- .empty_as_documented(fn)
+  # rbindlist() keeps the first file's column order, and files of one tag can
+  # differ (the hustle player `totals` files put `box_outs` after
+  # `box_out_player_rebs`), so return the documented order, undocumented
+  # columns last.
+  doc <- hoopR::return_columns
+  doc <- doc$col_name[doc$fn == fn & is.na(doc$component)]
+  data.table::setcolorder(out, intersect(doc, names(out)))
   if (in_db) {
     DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
@@ -224,7 +231,10 @@ NULL
 #'   contested shots, deflections, charges drawn, screen assists, loose balls
 #'   and box-outs. The requested season types and per modes (all of them by
 #'   default) are bound into one frame, with `season_type` and `per_mode`
-#'   columns saying which file a row came from.
+#'   columns saying which file a row came from. Reading both per modes widens
+#'   the counting columns (contested shots, deflections, charges, screen
+#'   assists, loose balls, box-outs), which are integer in `totals` files and
+#'   decimal in `pergame` files, to double.
 #' @param seasons A vector of 4-digit years -- the season's **START** year
 #'   (e.g. `2024` for the 2024-25 season). Published coverage starts at 2015
 #'   (2015-16). Pass `seasons = TRUE` for every published season.
