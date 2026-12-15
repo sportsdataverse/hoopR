@@ -47,7 +47,7 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_team_roster("1"))
 #> ── Fox Sports NBA roster ──────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 02:03:42 UTC
+#> ℹ Data updated: 2026-12-15 08:07:55 UTC
 #> # A tibble: 17 × 9
 #>    team_id position_group player       pos   age   ht    wt    school athlete_id
 #>    <chr>   <chr>          <chr>        <chr> <chr> <chr> <chr> <chr>  <chr>     

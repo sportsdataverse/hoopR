@@ -247,9 +247,19 @@ across teams</td>
 </td>
 </tr>
 <tr class="odd">
+<td>Sign</td>
+<td>A positive <code>drapm</code> is good;
+<code>rapm_net = orapm + drapm</code>
+</td>
+<td>
+<code>rapm_def</code> is points allowed, so a negative value is
+good; <code>rapm_net = rapm_off - rapm_def</code>
+</td>
+</tr>
+<tr class="even">
 <td>Coverage</td>
-<td>Seasons 2011 to 2026</td>
-<td>See the reference page</td>
+<td>Seasons 2011 on (2010 fails the possession gate)</td>
+<td>Seasons 2010 on</td>
 </tr>
 </tbody>
 </table>
@@ -262,10 +272,10 @@ two cannot be silently mixed.</p>
 <p>As described in the model card:</p>
 <ul>
 <li>
-<strong>Design.</strong> Each row is a possession. Each player has a
-column that is +1 when he is on offense and -1 when he is on defense,
-plus an intercept (the league’s points per 100 possessions) and a
-home-court term. Offensive and defensive components are estimated
+<strong>Design.</strong> Each row is a possession. Each player has
+two columns, one set when he is on offense and one when he is on
+defense, plus an intercept (the league’s points per 100 possessions) and
+a home-court term. Offensive and defensive components are estimated
 jointly; <code>rapm_net = orapm + drapm</code>.</li>
 <li>
 <strong>Penalty.</strong> Ridge regression with lambda = 1000, fixed
@@ -399,6 +409,16 @@ agree only partly:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">within</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_ncaa_mbb_lineups.html">load_ncaa_mbb_rapm_within_team</a></span><span class="op">(</span>seasons <span class="op">=</span> <span class="va">season</span><span class="op">)</span></span>
 <span></span>
+<span><span class="co"># The two files use opposite defensive signs (see the table above).</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>  league_net_is_orapm_plus_drapm <span class="op">=</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">rapm</span><span class="op">$</span><span class="va">rapm_net</span>, <span class="va">rapm</span><span class="op">$</span><span class="va">orapm</span> <span class="op">+</span> <span class="va">rapm</span><span class="op">$</span><span class="va">drapm</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  within_net_is_off_minus_def <span class="op">=</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/Logic.html" class="external-link">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">within</span><span class="op">$</span><span class="va">rapm_net</span>, <span class="va">within</span><span class="op">$</span><span class="va">rapm_off</span> <span class="op">-</span> <span class="va">within</span><span class="op">$</span><span class="va">rapm_def</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt; league_net_is_orapm_plus_drapm    within_net_is_off_minus_def </span></span>
+<span><span class="co">#&gt;                           TRUE                           TRUE</span></span>
+<span></span>
 <span><span class="va">both</span> <span class="op">&lt;-</span> <span class="va">rapm</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">player_id</span>, <span class="va">player</span>, <span class="va">team</span>, <span class="va">off_poss</span>, <span class="va">rapm_net</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">inner_join</a></span><span class="op">(</span><span class="va">within</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">player_id</span>, rapm_net_within <span class="op">=</span> <span class="va">rapm_net</span><span class="op">)</span>, by <span class="op">=</span> <span class="st">"player_id"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -497,7 +517,7 @@ starting with <code>002</code> are regular-season games.)
 <span></span>
 <span><span class="va">fit_time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="va">my_rapm</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/nba_rapm.html">nba_rapm</a></span><span class="op">(</span><span class="va">nba_poss</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">fit_time</span><span class="op">[[</span><span class="st">"elapsed"</span><span class="op">]</span><span class="op">]</span>, <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 11.7</span></span>
+<span><span class="co">#&gt; [1] 10.9</span></span>
 <span></span>
 <span><span class="va">my_rapm</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>players <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>

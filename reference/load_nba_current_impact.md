@@ -10,7 +10,7 @@ says what a player did in a season, this says what to expect from him on
 a date. Produced by the sportsdataverse-py `nba_current_impact()` model
 (published by `hoopR-nba-stats-data`'s
 `nba_model_publish current-impact`); `player_id` is the NBA Stats
-`person_id`. Coverage is 2007 (2006-07) to 2026.
+`person_id`. Coverage starts with 2007 (2006-07).
 
 ## Usage
 
@@ -35,7 +35,8 @@ published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
 
   A vector of 4-digit season-ending years (`2026` = 2025-26), like
   [`load_nba_player_impact()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md).
-  Published coverage runs 2007 through 2026, with no gaps; the default
+  Published coverage runs from 2007 (2006-07) to the current season,
+  with no gaps; the default
   [`most_recent_nba_season()`](https://hoopR.sportsdataverse.org/reference/most_recent_nba_season.md)
   falls back to the newest published season with a message. Pass
   `seasons = TRUE` for every published season. (Min: 2007)
@@ -72,11 +73,19 @@ A `hoopR_data` tibble with one row per player per as-of date.
 | off_poss | integer | Offensive possessions the player played this season before `as_of` (0 when he has not played this season). |
 | def_poss | integer | Defensive possessions the player played this season before `as_of` (0 when he has not played this season). |
 | last_game_date | Date | Date of the player's last game before `as_of`. |
+| o_prior_weight | numeric | Prior weight of `o_current_impact` (0-1): the offensive deviation's posterior variance over its variance with no game updates. Near 1 for a player with few games; falls as his games (this season's and carried earlier ones) accumulate, and a season, team-change or drift shock raises it. |
+| d_prior_weight | numeric | Prior weight of `d_current_impact` (0-1): the same variance ratio for the defensive deviation. |
+| prior_weight | numeric | Prior weight of `current_impact` (0-1): the net (offense + defense) deviation's posterior variance over its no-update variance. |
 
 ## See also
 
 Other Model Dataset loader functions:
-[`load_nba_player_impact()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md)
+[`load_nba_play_context`](https://hoopR.sportsdataverse.org/reference/load_nba_play_context.md),
+[`load_nba_player_impact()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md),
+[`load_nba_playtype()`](https://hoopR.sportsdataverse.org/reference/load_nba_playtype.md),
+[`load_nba_shot_value()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_value.md),
+[`load_nba_shot_xfg()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_xfg.md),
+[`load_nba_tracking_value()`](https://hoopR.sportsdataverse.org/reference/load_nba_tracking_value.md)
 
 ## Author
 

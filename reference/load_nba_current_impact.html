@@ -7,7 +7,7 @@ seasons. Where load_nba_player_impact() says what a player did in a
 season, this says what to expect from him on a date. Produced by the
 sportsdataverse-py nba_current_impact() model (published by
 hoopR-nba-stats-data's nba_model_publish current-impact); player_id
-is the NBA Stats person_id. Coverage is 2007 (2006-07) to 2026."><meta property="og:description" content="Loads the nba_current_impact release: each NBA player's
+is the NBA Stats person_id. Coverage starts with 2007 (2006-07)."><meta property="og:description" content="Loads the nba_current_impact release: each NBA player's
 current offensive/defensive impact (points per 100 possessions) as of
 opening night and every 7 days after, from every game before that date
 – a box-score prior plus a Kalman-filtered deviation carried across
@@ -15,7 +15,7 @@ seasons. Where load_nba_player_impact() says what a player did in a
 season, this says what to expect from him on a date. Produced by the
 sportsdataverse-py nba_current_impact() model (published by
 hoopR-nba-stats-data's nba_model_publish current-impact); player_id
-is the NBA Stats person_id. Coverage is 2007 (2006-07) to 2026."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/themes/hoopR_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-rWaW68xCPlDZZOQfwjPGF.js"></script><script>
+is the NBA Stats person_id. Coverage starts with 2007 (2006-07)."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/themes/hoopR_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-rWaW68xCPlDZZOQfwjPGF.js"></script><script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
 </script></head><body>
@@ -142,7 +142,7 @@ seasons. Where <code><a href="load_mbb_player_value.html">load_nba_player_impact
 season, this says what to expect from him on a date. Produced by the
 sportsdataverse-py <code>nba_current_impact()</code> model (published by
 <code>hoopR-nba-stats-data</code>'s <code>nba_model_publish current-impact</code>); <code>player_id</code>
-is the NBA Stats <code>person_id</code>. Coverage is 2007 (2006-07) to 2026.</p>
+is the NBA Stats <code>person_id</code>. Coverage starts with 2007 (2006-07).</p>
     </div>
 
     <div class="section level2">
@@ -165,8 +165,8 @@ is the NBA Stats <code>person_id</code>. Coverage is 2007 (2006-07) to 2026.</p>
 
 <dl><dt id="arg-seasons">seasons<a class="anchor" aria-label="anchor" href="#arg-seasons"></a></dt>
 <dd><p>A vector of 4-digit season-ending years (<code>2026</code> = 2025-26),
-like <code><a href="load_mbb_player_value.html">load_nba_player_impact()</a></code>. Published coverage runs 2007 through
-2026, with no gaps; the default <code><a href="most_recent_nba_season.html">most_recent_nba_season()</a></code> falls back to
+like <code><a href="load_mbb_player_value.html">load_nba_player_impact()</a></code>. Published coverage runs from 2007
+(2006-07) to the current season, with no gaps; the default <code><a href="most_recent_nba_season.html">most_recent_nba_season()</a></code> falls back to
 the newest published season with a message. Pass <code>seasons = TRUE</code> for
 every published season. (Min: 2007)</p></dd>
 
@@ -187,11 +187,16 @@ the season data into a database.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <code>hoopR_data</code> tibble with one row per player per as-of date.</p>
-<p></p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>player_id</td><td>integer</td><td>NBA Stats player identifier (<code>person_id</code>).</td></tr><tr><td>as_of</td><td>Date</td><td>Date the rating is for: opening night, then every 7 days. Only games dated before it are used.</td></tr><tr><td>season</td><td>integer</td><td>Season END year (2026 = 2025-26) of the player's last game before <code>as_of</code>.</td></tr><tr><td>o_current_impact</td><td>numeric</td><td>Expected offensive impact per 100 possessions as of <code>as_of</code>: the box prior in force plus the filtered deviation from it.</td></tr><tr><td>d_current_impact</td><td>numeric</td><td>Expected defensive impact per 100 possessions as of <code>as_of</code> (positive = good defense).</td></tr><tr><td>current_impact</td><td>numeric</td><td>Total expected impact per 100 possessions: <code>o_current_impact + d_current_impact</code>.</td></tr><tr><td>o_prior</td><td>numeric</td><td>Offensive box-score prior per 100 possessions in force on <code>as_of</code>.</td></tr><tr><td>d_prior</td><td>numeric</td><td>Defensive box-score prior per 100 possessions in force on <code>as_of</code> (positive = good defense).</td></tr><tr><td>off_poss</td><td>integer</td><td>Offensive possessions the player played this season before <code>as_of</code> (0 when he has not played this season).</td></tr><tr><td>def_poss</td><td>integer</td><td>Defensive possessions the player played this season before <code>as_of</code> (0 when he has not played this season).</td></tr><tr><td>last_game_date</td><td>Date</td><td>Date of the player's last game before <code>as_of</code>.</td></tr></table></div>
+<p></p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>player_id</td><td>integer</td><td>NBA Stats player identifier (<code>person_id</code>).</td></tr><tr><td>as_of</td><td>Date</td><td>Date the rating is for: opening night, then every 7 days. Only games dated before it are used.</td></tr><tr><td>season</td><td>integer</td><td>Season END year (2026 = 2025-26) of the player's last game before <code>as_of</code>.</td></tr><tr><td>o_current_impact</td><td>numeric</td><td>Expected offensive impact per 100 possessions as of <code>as_of</code>: the box prior in force plus the filtered deviation from it.</td></tr><tr><td>d_current_impact</td><td>numeric</td><td>Expected defensive impact per 100 possessions as of <code>as_of</code> (positive = good defense).</td></tr><tr><td>current_impact</td><td>numeric</td><td>Total expected impact per 100 possessions: <code>o_current_impact + d_current_impact</code>.</td></tr><tr><td>o_prior</td><td>numeric</td><td>Offensive box-score prior per 100 possessions in force on <code>as_of</code>.</td></tr><tr><td>d_prior</td><td>numeric</td><td>Defensive box-score prior per 100 possessions in force on <code>as_of</code> (positive = good defense).</td></tr><tr><td>off_poss</td><td>integer</td><td>Offensive possessions the player played this season before <code>as_of</code> (0 when he has not played this season).</td></tr><tr><td>def_poss</td><td>integer</td><td>Defensive possessions the player played this season before <code>as_of</code> (0 when he has not played this season).</td></tr><tr><td>last_game_date</td><td>Date</td><td>Date of the player's last game before <code>as_of</code>.</td></tr><tr><td>o_prior_weight</td><td>numeric</td><td>Prior weight of <code>o_current_impact</code> (0-1): the offensive deviation's posterior variance over its variance with no game updates. Near 1 for a player with few games; falls as his games (this season's and carried earlier ones) accumulate, and a season, team-change or drift shock raises it.</td></tr><tr><td>d_prior_weight</td><td>numeric</td><td>Prior weight of <code>d_current_impact</code> (0-1): the same variance ratio for the defensive deviation.</td></tr><tr><td>prior_weight</td><td>numeric</td><td>Prior weight of <code>current_impact</code> (0-1): the net (offense + defense) deviation's posterior variance over its no-update variance.</td></tr></table></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other Model Dataset loader functions:
-<code><a href="load_mbb_player_value.html">load_nba_player_impact()</a></code></p></div>
+<code><a href="load_nba_play_context.html">load_nba_play_context</a></code>,
+<code><a href="load_mbb_player_value.html">load_nba_player_impact()</a></code>,
+<code><a href="load_nba_playtype.html">load_nba_playtype()</a></code>,
+<code><a href="load_nba_shot_value.html">load_nba_shot_value()</a></code>,
+<code><a href="load_nba_shot_xfg.html">load_nba_shot_xfg()</a></code>,
+<code><a href="load_nba_tracking_value.html">load_nba_tracking_value()</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

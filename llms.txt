@@ -526,7 +526,8 @@ engine’s published output on sportsdataverse-data
 ### Model Dataset Loaders
 
 Functions exported by hoopR to access model-derived datasets
-(player-impact, ratings, player-value) published to sportsdataverse-data
+(player-impact, shot value, tracking value, play types, play context,
+ratings, player-value) published to sportsdataverse-data
 
 - [`load_nba_player_impact()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md)
   [`load_mbb_player_value()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md)
@@ -540,6 +541,34 @@ Functions exported by hoopR to access model-derived datasets
   :
 
   **Load NBA current-impact ratings**
+
+- [`load_nba_shot_value()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_value.md)
+  :
+
+  **Load NBA shot-value (shooting above expectation) ratings**
+
+- [`load_nba_shot_xfg()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_xfg.md)
+  :
+
+  **Load NBA shot-make (xFG) scores per field-goal attempt**
+
+- [`load_nba_tracking_value()`](https://hoopR.sportsdataverse.org/reference/load_nba_tracking_value.md)
+  :
+
+  **Load NBA player-tracking value ratings**
+
+- [`load_nba_playtype()`](https://hoopR.sportsdataverse.org/reference/load_nba_playtype.md)
+  :
+
+  **Load NBA team play-type ratings**
+
+- [`load_nba_play_context_team()`](https://hoopR.sportsdataverse.org/reference/load_nba_play_context.md)
+  [`load_nba_play_context_lineup()`](https://hoopR.sportsdataverse.org/reference/load_nba_play_context.md)
+  [`load_nba_play_context_player()`](https://hoopR.sportsdataverse.org/reference/load_nba_play_context.md)
+  [`load_nba_play_context_shots()`](https://hoopR.sportsdataverse.org/reference/load_nba_play_context.md)
+  :
+
+  **Load NBA play-context (transition / halfcourt) splits**
 
 ### Conference and Division Group Loaders
 

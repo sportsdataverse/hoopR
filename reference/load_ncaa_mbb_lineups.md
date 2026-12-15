@@ -49,7 +49,11 @@ against teammate lineup variation within that team's own possessions
 lineup/possession data; backed by the `ncaa-mbb-hoops-data` pipeline,
 published to the `ncaa_mbb_rapm_within_team` release tag as
 csv.gz/parquet/rds. The default season falls back to the newest
-published one, with a message, until its file is published.
+published one, with a message, until its file is published. Its sign
+convention differs from `load_ncaa_mbb_rapm()`: `rapm_def` is points
+allowed, so a negative value is good, and
+`rapm_net = rapm_off - rapm_def`; the league-wide file's positive
+`drapm` is good and its `rapm_net = orapm + drapm`.
 
 Loads league-wide regularized adjusted plus-minus (RAPM) ratings for
 NCAA men's college basketball – one row per player-season, fit against
@@ -387,8 +391,8 @@ article.
 League-wide regularized adjusted plus-minus – a single ridge fit over
 all Division I stints per season, distinct from
 `load_ncaa_mbb_rapm_within_team()`'s within-team fit. Published coverage
-runs seasons 2011 through 2026. The default season falls back to the
-newest published one, with a message, until its file is published.
+starts with the 2011 season. The default season falls back to the newest
+published one, with a message, until its file is published.
 
 ## Author
 

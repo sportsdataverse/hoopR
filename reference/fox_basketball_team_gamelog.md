@@ -46,20 +46,20 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_team_gamelog("1"))
 #> ── Fox Sports NBA gamelog ─────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 02:03:42 UTC
+#> ℹ Data updated: 2026-12-15 08:07:54 UTC
 #> # A tibble: 165 × 8
 #>    team_id season_type    category game_id game_date opponent stat         value
 #>    <chr>   <chr>          <chr>    <chr>   <chr>     <chr>    <chr>        <chr>
-#>  1 1       REGULAR SEASON scoring  106865  12/13     @BKN     fgm          38   
-#>  2 1       REGULAR SEASON scoring  106865  12/13     @BKN     fga          82   
-#>  3 1       REGULAR SEASON scoring  106865  12/13     @BKN     fg_percent   46.3 
-#>  4 1       REGULAR SEASON scoring  106865  12/13     @BKN     ftm          18   
-#>  5 1       REGULAR SEASON scoring  106865  12/13     @BKN     fta          21   
-#>  6 1       REGULAR SEASON scoring  106865  12/13     @BKN     ft_percent   85.7 
-#>  7 1       REGULAR SEASON scoring  106865  12/13     @BKN     x3fgm        21   
-#>  8 1       REGULAR SEASON scoring  106865  12/13     @BKN     x3fga        46   
-#>  9 1       REGULAR SEASON scoring  106865  12/13     @BKN     x3fg_percent 45.7 
-#> 10 1       REGULAR SEASON scoring  106865  12/13     @BKN     pts          115  
+#>  1 1       REGULAR SEASON scoring  106874  12/14     WAS      fgm          49   
+#>  2 1       REGULAR SEASON scoring  106874  12/14     WAS      fga          91   
+#>  3 1       REGULAR SEASON scoring  106874  12/14     WAS      fg_percent   53.8 
+#>  4 1       REGULAR SEASON scoring  106874  12/14     WAS      ftm          13   
+#>  5 1       REGULAR SEASON scoring  106874  12/14     WAS      fta          19   
+#>  6 1       REGULAR SEASON scoring  106874  12/14     WAS      ft_percent   68.4 
+#>  7 1       REGULAR SEASON scoring  106874  12/14     WAS      x3fgm        23   
+#>  8 1       REGULAR SEASON scoring  106874  12/14     WAS      x3fga        47   
+#>  9 1       REGULAR SEASON scoring  106874  12/14     WAS      x3fg_percent 48.9 
+#> 10 1       REGULAR SEASON scoring  106874  12/14     WAS      pts          134  
 #> # ℹ 155 more rows
 # }
 ```

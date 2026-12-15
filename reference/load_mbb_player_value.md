@@ -212,7 +212,12 @@ A `hoopR_data` tibble with one row per team-season.
 ## See also
 
 Other Model Dataset loader functions:
-[`load_nba_current_impact()`](https://hoopR.sportsdataverse.org/reference/load_nba_current_impact.md)
+[`load_nba_current_impact()`](https://hoopR.sportsdataverse.org/reference/load_nba_current_impact.md),
+[`load_nba_play_context`](https://hoopR.sportsdataverse.org/reference/load_nba_play_context.md),
+[`load_nba_playtype()`](https://hoopR.sportsdataverse.org/reference/load_nba_playtype.md),
+[`load_nba_shot_value()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_value.md),
+[`load_nba_shot_xfg()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_xfg.md),
+[`load_nba_tracking_value()`](https://hoopR.sportsdataverse.org/reference/load_nba_tracking_value.md)
 
 ## Author
 

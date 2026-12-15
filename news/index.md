@@ -412,6 +412,25 @@ in full in the sections below.
   (`nba_current_impact`, weekly as-of player impact ratings, 2007 on). A
   file missing inside a published season (no playoffs file yet) is
   skipped quietly; a season with no file at all warns.
+- Eight loaders for the NBA model releases of hoopR-nba-stats-data, with
+  the names, columns and season floors of their sportsdataverse-py twins
+  (seasons are END years):
+  [`load_nba_shot_value()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_value.md)
+  (one row per shooter per season: makes and points above the shot-make
+  model, regressed shooting talent, shot-selection quality) and
+  [`load_nba_shot_xfg()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_xfg.md)
+  (one row per field-goal attempt with `xfg` / `xpoints`), both from
+  `nba_shot_value`, 1997 on;
+  [`load_nba_tracking_value()`](https://hoopR.sportsdataverse.org/reference/load_nba_tracking_value.md)
+  (`nba_tracking_value`, player-tracking value over a role-bucket
+  expectation, 2014 on);
+  [`load_nba_playtype()`](https://hoopR.sportsdataverse.org/reference/load_nba_playtype.md)
+  (`nba_playtype`, opponent-adjusted team efficiency by Synergy play
+  type, 2016 on); and
+  [`load_nba_play_context_team()`](https://hoopR.sportsdataverse.org/reference/load_nba_play_context.md)
+  / `_lineup()` / `_player()` / `_shots()` (`nba_play_context`,
+  regular-season transition and halfcourt splits, 1997 on). The
+  shot-make model’s `xfg` is not validated before 2018-19.
 
 #### **Game story**
 
@@ -1249,6 +1268,13 @@ vocabulary.
 
 #### **Documentation**
 
+- [`load_ncaa_mbb_rapm_within_team()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_lineups.md)
+  documents `rapm_net` as `rapm_off - rapm_def`, as the release computes
+  it (it read `rapm_off + rapm_def`), and `rapm_def` as points allowed,
+  so a negative value is good. The league-wide
+  [`load_ncaa_mbb_rapm()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_lineups.md)
+  is unchanged: `rapm_net = orapm + drapm`, with a positive `drapm`
+  good.
 - [`check_status()`](https://hoopR.sportsdataverse.org/reference/check_status.md)
   carries the `internal` keyword; it was `Internal`, which R and pkgdown
   do not read as internal.

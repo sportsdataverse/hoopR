@@ -45,7 +45,8 @@ card and labeled “as reported in the model card”.
 | Fit | One ridge regression over all Division I possessions of a season | One fit per team, over that team’s own possessions |
 | Scale | Points per 100 possessions, comparable across teams | Apportions one team’s performance across its players; not comparable across teams |
 | Columns | `orapm`, `drapm`, `rapm_net`, `off_poss`, `def_poss`, `estimand` | `rapm_off`, `rapm_def`, `rapm_net`, `team_off_poss`, `num_players` |
-| Coverage | Seasons 2011 to 2026 | See the reference page |
+| Sign | A positive `drapm` is good; `rapm_net = orapm + drapm` | `rapm_def` is points allowed, so a negative value is good; `rapm_net = rapm_off - rapm_def` |
+| Coverage | Seasons 2011 on (2010 fails the possession gate) | Seasons 2010 on |
 
 Every league-wide row carries `estimand = "league"` so the two cannot be
 silently mixed.
@@ -54,8 +55,8 @@ silently mixed.
 
 As described in the model card:
 
-- **Design.** Each row is a possession. Each player has a column that is
-  +1 when he is on offense and -1 when he is on defense, plus an
+- **Design.** Each row is a possession. Each player has two columns, one
+  set when he is on offense and one when he is on defense, plus an
   intercept (the league’s points per 100 possessions) and a home-court
   term. Offensive and defensive components are estimated jointly;
   `rapm_net = orapm + drapm`.
@@ -201,6 +202,16 @@ agree only partly:
 
 within <- load_ncaa_mbb_rapm_within_team(seasons = season)
 
+# The two files use opposite defensive signs (see the table above).
+c(
+  league_net_is_orapm_plus_drapm =
+    isTRUE(all.equal(rapm$rapm_net, rapm$orapm + rapm$drapm)),
+  within_net_is_off_minus_def =
+    isTRUE(all.equal(within$rapm_net, within$rapm_off - within$rapm_def))
+)
+#> league_net_is_orapm_plus_drapm    within_net_is_off_minus_def 
+#>                           TRUE                           TRUE
+
 both <- rapm |>
   select(player_id, player, team, off_poss, rapm_net) |>
   inner_join(within |> select(player_id, rapm_net_within = rapm_net), by = "player_id") |>
@@ -301,7 +312,7 @@ c(possessions = nrow(nba_poss), games = n_distinct(nba_poss$game_id))
 
 fit_time <- system.time(my_rapm <- nba_rapm(nba_poss))
 round(fit_time[["elapsed"]], 1)
-#> [1] 11.7
+#> [1] 10.9
 
 my_rapm |>
   summarise(players = n(),
