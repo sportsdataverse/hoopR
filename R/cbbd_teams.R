@@ -236,7 +236,9 @@ cbbd_teams_ats <- function(season = most_recent_mbb_season(), team = NULL, confe
 #' @return The matchup summary rides along as attributes of the tibble:
 #'   `team1`, `team2`, `team1_id`, `team2_id`, `min_season`, `max_season`,
 #'   `team1_wins`, `team2_wins`, `unresolved`, `unknown_eligibility_games` and
-#'   `score_conflict_games`.
+#'   `score_conflict_games` (e.g. `attr(x, "team1_wins")`). An attribute is
+#'   absent if the API sends `null` for it, and most dplyr verbs drop these
+#'   attributes, so read them before transforming the tibble.
 #' @keywords CBD Teams
 #' @importFrom jsonlite fromJSON
 #' @importFrom janitor clean_names
