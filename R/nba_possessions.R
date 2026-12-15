@@ -443,8 +443,9 @@
 # most rows on their own sides; ties go to the smaller home id, then the
 # smaller away id, so the answer never depends on row order. The feed
 # sometimes files a row under the wrong side (sdv-py cites 0029600879, a Heat
-# steal filed as "h" in MIA @ CHH), so the first row of a side can be the
-# other team. R port of sdv-py `_pick_home_away()` (nba_possession_rules.py).
+# steal filed as "h" in MIA @ CHH); taking a side's first row would trust such
+# a row whenever it came first. R port of sdv-py `_pick_home_away()`
+# (nba_possession_rules.py).
 #
 # @param pbp A hoopR PBP data frame with `location` and `team_id` columns.
 # @return A named integer vector `c(home = <id>, away = <id>)`. A side with

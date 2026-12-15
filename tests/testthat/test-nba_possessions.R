@@ -267,8 +267,9 @@ test_that(".home_away_team_ids picks the best-supported pair, ties to the smalle
   # a missing side, or no pair of different teams, is NA (the engine then returns an empty frame)
   expect_identical(.home_away_team_ids(data.frame(location = "h", team_id = 1)),
                    c(home = 1L, away = NA_integer_))
-  expect_identical(.home_away_team_ids(data.frame(location = c("h", "v"), team_id = c(1, 1))),
-                   c(home = 1L, away = NA_integer_))
+  same <- data.frame(game_id = "x", location = c("h", "v"), team_id = c(1, 1))
+  expect_identical(.home_away_team_ids(same), c(home = 1L, away = NA_integer_))
+  expect_identical(nrow(.build_possessions(same)), 0L)
 })
 
 test_that("a wrong first home row does not flip the possession engine (real fixture)", {
