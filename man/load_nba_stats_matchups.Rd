@@ -11,6 +11,7 @@ The \code{nba_stats_matchups} release: \url{https://github.com/sportsdataverse/s
 load_nba_stats_matchups(
   seasons = most_recent_nba_stats_season(),
   per_mode = NULL,
+  season_type = c("regular-season", "playoffs"),
   ...,
   dbConnection = NULL,
   tablename = NULL
@@ -32,18 +33,19 @@ load_nba_stats_matchups_rollup(
 
 \item{per_mode}{\code{"pergame"} and/or \code{"totals"}; \code{NULL} (the default) reads both.}
 
+\item{season_type}{\code{"regular-season"} and/or \code{"playoffs"}; \code{NULL} reads
+both. \code{load_nba_stats_matchups()} reads the regular season when it is left
+out; \code{load_nba_stats_matchups_rollup()} reads both (its default is \code{NULL}).}
+
 \item{...}{Additional arguments passed to an underlying function that writes
 the season data into a database.}
 
 \item{dbConnection}{A \code{DBIConnection} object, as returned by \code{\link[DBI:dbConnect]{DBI::dbConnect()}}}
 
 \item{tablename}{The name of the data table within the database}
-
-\item{season_type}{\code{"regular-season"} and/or \code{"playoffs"}; \code{NULL} (the
-default) reads both.}
 }
 \value{
-A \code{hoopR_data} tibble with one row per matchup pair per per mode (\code{load_nba_stats_matchups()}).
+A \code{hoopR_data} tibble with one row per matchup pair per season type per per mode (\code{load_nba_stats_matchups()}).
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
@@ -114,10 +116,11 @@ A \code{hoopR_data} tibble with one row per defender per position per season typ
 }
 \description{
 \code{load_nba_stats_matchups()} reads the
-\verb{leagueseasonmatchups_regular-season_\{per_mode\}_\{END year\}.parquet} files
+\verb{leagueseasonmatchups_\{season_type\}_\{per_mode\}_\{END year\}.parquet} files
 of the \code{nba_stats_matchups} release: one row per (offensive player,
-defensive player) pair; it reads the regular-season files only (the tag
-also has \verb{leagueseasonmatchups_playoffs_*} files). \code{load_nba_stats_matchups_rollup()} reads the
+defensive player) pair. It reads the regular-season files by default;
+\code{season_type = "playoffs"} reads the playoff files (a season whose playoffs
+have not started has none). \code{load_nba_stats_matchups_rollup()} reads the
 \verb{matchupsrollup_\{season_type\}_\{per_mode\}_\{END year\}.parquet} files: one
 row per defender per offensive position (\code{G}/\code{F}/\code{C}) plus a \code{TOTAL} row.
 
@@ -130,6 +133,8 @@ row per defender per offensive position (\code{G}/\code{F}/\code{C}) plus a \cod
 \donttest{
   try(load_nba_stats_matchups(seasons = most_recent_nba_stats_season() - 1,
                               per_mode = "totals"))
+  try(load_nba_stats_matchups(seasons = most_recent_nba_stats_season() - 1,
+                              per_mode = "totals", season_type = "playoffs"))
 }
 }
 \seealso{
