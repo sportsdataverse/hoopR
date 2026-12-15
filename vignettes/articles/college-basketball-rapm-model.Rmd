@@ -37,6 +37,7 @@ The official model card for the college ratings is [rapm.md](`r card_url`) in th
 | Fit | One ridge regression over all Division I possessions of a season | One fit per team, over that team's own possessions |
 | Scale | Points per 100 possessions, comparable across teams | Apportions one team's performance across its players; not comparable across teams |
 | Columns | `orapm`, `drapm`, `rapm_net`, `off_poss`, `def_poss`, `estimand` | `rapm_off`, `rapm_def`, `rapm_net`, `team_off_poss`, `num_players` |
+| Sign | A positive `drapm` is good; `rapm_net = orapm + drapm` | `rapm_def` is points allowed, so a negative value is good; `rapm_net = rapm_off - rapm_def` |
 | Coverage | Seasons 2011 to 2026 | See the reference page |
 
 Every league-wide row carries `estimand = "league"` so the two cannot be silently mixed.

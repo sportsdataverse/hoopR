@@ -57,3 +57,12 @@ test_that("every exported function with a data return documents its columns", {
   expect_identical(setdiff(undocumented, known), character())
   expect_identical(intersect(known, rc$fn), character())
 })
+
+test_that("the NCAA RAPM rows state each file's own sign", {
+  # The releases compute league-wide rapm_net = orapm + drapm and within-team
+  # rapm_net = rapm_off - rapm_def (rapm_def is points allowed).
+  rc <- hoopR::return_columns
+  net <- function(fn) rc$description[rc$fn == fn & rc$col_name == "rapm_net"]
+  expect_match(net("load_ncaa_mbb_rapm"), "orapm + drapm", fixed = TRUE)
+  expect_match(net("load_ncaa_mbb_rapm_within_team"), "rapm_off - rapm_def", fixed = TRUE)
+})

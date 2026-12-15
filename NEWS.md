@@ -837,6 +837,10 @@ empty result, mirroring sportsdataverse-py's `NoDataError`/`AssetFetchError` voc
 
 ### **Documentation**
 
+* `load_ncaa_mbb_rapm_within_team()` documents `rapm_net` as `rapm_off - rapm_def`, as the
+  release computes it (it read `rapm_off + rapm_def`), and `rapm_def` as points allowed, so a
+  negative value is good. The league-wide `load_ncaa_mbb_rapm()` is unchanged:
+  `rapm_net = orapm + drapm`, with a positive `drapm` good.
 * `check_status()` carries the `internal` keyword; it was `Internal`, which R and
   pkgdown do not read as internal.
 * The package now ships its `CITATION` file, so `citation("hoopR")` gives the curated
