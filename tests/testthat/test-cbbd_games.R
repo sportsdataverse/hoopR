@@ -158,3 +158,19 @@ test_that("CBD - Game Schedule", {
 
   Sys.sleep(1)
 })
+
+test_that("CBD - Game Preview", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_cbbd_test()
+
+  x <- cbbd_games_preview(game_id = 5881)
+  if (!is.list(x) || !length(x) || nrow(x$game) == 0L) skip("CBD rate-limited or returned no rows")
+
+  expect_type(x, "list")
+  expect_in(c("game", "analysis", "teams", "recent_results", "meetings", "shooting",
+              "leaders", "broadcasts", "issues"), names(x))
+  expect_in(c("game_id", "season", "status", "home_school", "away_school"), colnames(x$game))
+
+  Sys.sleep(1)
+})

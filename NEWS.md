@@ -649,6 +649,11 @@ the sections below.
   with the response's `selection`, `next_date`, `coverage` and `next_cursor`
   as attributes of the tibble.
 
+* Added `cbbd_games_preview()` (CBD `/games/{gameId}/preview`, upstream
+  v1.35.0): one game's details and pregame analysis, as a named list of
+  `game`, `analysis`, `teams`, `recent_results`, `meetings`, `shooting`,
+  `leaders`, `broadcasts` and `issues` tibbles. Needs a Patreon Tier 2 key.
+
 * `ncaa_mbb_NET_rankings()` failed on every call with "invalid first
   argument" and returned an empty tibble: it recorded its arguments with
   `mget(setdiff(names(formals()), "..."))`, and for a function with no

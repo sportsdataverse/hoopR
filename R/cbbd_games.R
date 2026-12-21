@@ -359,3 +359,87 @@ cbbd_games_schedule <- function(date = NULL, cursor = NULL) {
   )
   return(df)
 }
+
+#' @title
+#' **CBD Game Preview**
+#' @description
+#' **Get one game's details and pregame analysis from the CollegeBasketballData API.**
+#'
+#' The endpoint needs a Patreon Tier 2 key. When upstream has no analysis for
+#' the game yet, every component but `game` and `issues` is a tibble with no
+#' columns.
+#' @param game_id (*integer* required): CollegeBasketballData game id. See
+#'   [cbbd_games()] or [cbbd_games_schedule()] for valid values.
+#' @eval .returns_rd("cbbd_games_preview", inline = FALSE)
+#' @return `game` and `analysis` (cutoff, provisional flag, market line and
+#'   series summary) have one row; `teams` has one row per side. `teams`,
+#'   `recent_results`, `shooting` and `leaders` carry a `side` column (`home`
+#'   or `away`); `meetings` holds the previous head-to-head games.
+#' @keywords CBD Games
+#' @importFrom jsonlite fromJSON
+#' @importFrom janitor clean_names
+#' @importFrom dplyr as_tibble bind_rows bind_cols tibble
+#' @family CBD Games Functions
+#' @export
+#' @examples
+#' \donttest{
+#'   try(cbbd_games_preview(game_id = 5881))
+#' }
+cbbd_games_preview <- function(game_id) {
+  .args <- .capture_args()
+
+  df <- list()
+
+  tryCatch(
+    expr = .hoopR_with_warnings("cbbd_games_preview", {
+      data <- .cbbd_get(paste0("/games/", game_id, "/preview"))
+      an <- data$analysis
+      sides <- intersect(c("home", "away"), names(an))
+      df <- list(
+        game = .cbbd_record_tbl(c(data[intersect("assembledAt", names(data))], data$game)),
+        analysis = .cbbd_record_tbl(an[setdiff(names(an), c("home", "away"))]),
+        teams = dplyr::bind_rows(lapply(sides, function(s) .cbbd_record_tbl(c(list(side = s), an[[s]])))),
+        recent_results = .cbbd_tagged_rows(lapply(sides, function(s) {
+          list(tags = list(side = s), rows = an[[s]]$recentResults)
+        })),
+        meetings = .cbbd_rows_tbl(an$series$meetings),
+        shooting = .cbbd_tagged_rows(unlist(lapply(sides, function(s) {
+          lapply(c("shooting", "opponentShooting"), function(k) {
+            list(tags = list(side = s, kind = janitor::make_clean_names(k)), rows = an[[s]][[k]]$buckets)
+          })
+        }), recursive = FALSE)),
+        leaders = .cbbd_tagged_rows(unlist(lapply(sides, function(s) {
+          lapply(c("usage", "scorers"), function(k) {
+            list(tags = list(side = s, category = k), rows = an[[s]]$leaders[[k]])
+          })
+        }), recursive = FALSE)),
+        broadcasts = .cbbd_rows_tbl(an$broadcasts),
+        issues = .cbbd_rows_tbl(data$issues)
+      )
+      df <- lapply(df, make_hoopR_data, "CBD Game Preview from collegebasketballdata.com", Sys.time())
+    }),
+    error = function(e) {
+      .report_api_error(e, hint = "Invalid arguments or no game preview available!", args = .args)
+    },
+    finally = {
+    }
+  )
+  return(df)
+}
+
+#' Stack CBD array sections that share a row grain, tagging each with its keys
+#'
+#' @param parts A list of `list(tags = <named list of scalars>, rows = <data.frame>)`.
+#'   Parts whose `rows` is empty or not a data frame are dropped.
+#' @return One tibble with the tag columns first; 0 columns when every part is empty.
+#' @keywords internal
+#' @noRd
+.cbbd_tagged_rows <- function(parts) {
+  out <- lapply(parts, function(p) {
+    tbl <- .cbbd_rows_tbl(p$rows)
+    if (!nrow(tbl)) return(NULL)
+    tags <- dplyr::as_tibble(p$tags)[rep(1L, nrow(tbl)), , drop = FALSE]
+    dplyr::bind_cols(tags, tbl[setdiff(names(tbl), names(tags))])
+  })
+  dplyr::bind_rows(out)
+}
