@@ -664,6 +664,9 @@ the sections below.
   player and team. Pages of 500 rows; the `next_cursor` attribute feeds
   `cursor`. Needs a Patreon Tier 2 key.
 
+* `cbbd_games_players()` and `cbbd_stats_player_season()` gain `athlete_id`
+  (CBD `athleteId`, upstream v1.35.0) to filter to one player.
+
 * `ncaa_mbb_NET_rankings()` failed on every call with "invalid first
   argument" and returned an empty tibble: it recorded its arguments with
   `mget(setdiff(names(formals()), "..."))`, and for a function with no

@@ -134,6 +134,8 @@ cbbd_games_teams <- function(season = most_recent_mbb_season(), season_type = NU
 #' **CBD Player Box Scores**
 #' @description
 #' **Get player box score statistics from the CollegeBasketballData API.**
+#' @param athlete_id (*integer* optional): CollegeBasketballData athlete id
+#'   filter. See [cbbd_players_search()].
 #' @eval .returns_rd("cbbd_games_players", inline = FALSE, unit = "team-game")
 #' @keywords CBD Games
 #' @importFrom jsonlite fromJSON
@@ -147,7 +149,7 @@ cbbd_games_teams <- function(season = most_recent_mbb_season(), season_type = NU
 #' }
 cbbd_games_players <- function(season = most_recent_mbb_season(), season_type = NULL, team = NULL,
                                conference = NULL, start_date_range = NULL, end_date_range = NULL,
-                               tournament = NULL) {
+                               tournament = NULL, athlete_id = NULL) {
   .args <- .capture_args()
 
   df <- data.frame()
@@ -156,7 +158,8 @@ cbbd_games_players <- function(season = most_recent_mbb_season(), season_type = 
     expr = .hoopR_with_warnings("cbbd_games_players", {
       data <- .cbbd_get("/games/players", query = list(
         season = season, seasonType = season_type, team = team, conference = conference,
-        startDateRange = start_date_range, endDateRange = end_date_range, tournament = tournament))
+        startDateRange = start_date_range, endDateRange = end_date_range, tournament = tournament,
+        athleteId = athlete_id))
       df <- janitor::clean_names(dplyr::as_tibble(data))
       df <- make_hoopR_data(df, "CBD Player Box Scores from collegebasketballdata.com", Sys.time())
     }),

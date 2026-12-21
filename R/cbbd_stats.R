@@ -138,6 +138,8 @@ cbbd_stats_team_shooting_season <- function(season = most_recent_mbb_season(), s
 #' @param conference (*character* optional): Conference abbreviation filter.
 #' @param start_date_range (*character* optional): ISO 8601 start of date range.
 #' @param end_date_range (*character* optional): ISO 8601 end of date range.
+#' @param athlete_id (*integer* optional): CollegeBasketballData athlete id
+#'   filter. See [cbbd_players_search()].
 #' @eval .returns_rd("cbbd_stats_player_season", inline = FALSE, unit = "player-season")
 #' @keywords CBD Stats
 #' @importFrom jsonlite fromJSON
@@ -150,7 +152,8 @@ cbbd_stats_team_shooting_season <- function(season = most_recent_mbb_season(), s
 #'   try(cbbd_stats_player_season(season = 2024, team = "Duke"))
 #' }
 cbbd_stats_player_season <- function(season = most_recent_mbb_season(), season_type = NULL, team = NULL,
-                                     conference = NULL, start_date_range = NULL, end_date_range = NULL) {
+                                     conference = NULL, start_date_range = NULL, end_date_range = NULL,
+                                     athlete_id = NULL) {
   .args <- .capture_args()
 
   df <- data.frame()
@@ -159,7 +162,8 @@ cbbd_stats_player_season <- function(season = most_recent_mbb_season(), season_t
     expr = .hoopR_with_warnings("cbbd_stats_player_season", {
       data <- .cbbd_get("/stats/player/season", query = list(
         season = season, seasonType = season_type, team = team, conference = conference,
-        startDateRange = start_date_range, endDateRange = end_date_range))
+        startDateRange = start_date_range, endDateRange = end_date_range,
+        athleteId = athlete_id))
       df <- janitor::clean_names(dplyr::as_tibble(jsonlite::flatten(data)))
       df <- make_hoopR_data(df, "CBD Player Season Stats from collegebasketballdata.com", Sys.time())
     }),

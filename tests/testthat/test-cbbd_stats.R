@@ -87,3 +87,15 @@ test_that("CBD - Player Season Summary", {
 
   Sys.sleep(1)
 })
+
+test_that("CBD - Player Season Stats passes athlete_id as athleteId", {
+  skip_on_cran()
+  seen <- new.env()
+  local_mocked_bindings(.cbbd_get = function(path, query = list()) {
+    seen$query <- query
+    jsonlite::fromJSON("[]", flatten = TRUE)
+  })
+  cbbd_stats_player_season(season = 2025, athlete_id = 123)
+  expect_equal(seen$query$athleteId, 123)
+  expect_false("athlete_id" %in% names(seen$query))
+})
