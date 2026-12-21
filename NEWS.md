@@ -654,6 +654,11 @@ the sections below.
   `game`, `analysis`, `teams`, `recent_results`, `meetings`, `shooting`,
   `leaders`, `broadcasts` and `issues` tibbles. Needs a Patreon Tier 2 key.
 
+* Added `cbbd_players_search()` (CBD `/player/search`, upstream v1.35.0): up to
+  100 players matching a name, with each player's team stints in a nested
+  `team_stints` column. The `id` column is the `athlete_id` other CBD
+  functions take.
+
 * `ncaa_mbb_NET_rankings()` failed on every call with "invalid first
   argument" and returned an empty tibble: it recorded its arguments with
   `mget(setdiff(names(formals()), "..."))`, and for a function with no
