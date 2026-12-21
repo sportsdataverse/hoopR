@@ -639,6 +639,11 @@ the sections below.
   game between two teams, one row per game, with the head-to-head summary
   (`team1_wins`, `team2_wins`, ...) as attributes of the tibble.
 
+* Added `cbbd_games_pregame_features()` (CBD `/games/pregame/features`,
+  upstream v1.35.0): pregame features, one row per team per game (record,
+  four-factor efficiency, rest, ratings, market line). Pages of 500 rows; the
+  `next_cursor` attribute feeds `cursor`. Needs a Patreon Tier 2 key.
+
 * `ncaa_mbb_NET_rankings()` failed on every call with "invalid first
   argument" and returned an empty tibble: it recorded its arguments with
   `mget(setdiff(names(formals()), "..."))`, and for a function with no

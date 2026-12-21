@@ -253,3 +253,58 @@ cbbd_records <- function(season = most_recent_mbb_season(), team = NULL, confere
   )
   return(df)
 }
+
+#' @title
+#' **CBD Pregame Features**
+#' @description
+#' **Get pregame features, one row per team per game, from the CollegeBasketballData API.**
+#'
+#' Returns up to 500 rows per page; pass the `next_cursor` attribute of one page
+#' as `cursor` to get the next. The endpoint needs a Patreon Tier 2 key, and
+#' Tier 3 for earlier seasons.
+#' @param season (*integer* required): Season, 4-digit ending-year (e.g. `2025`).
+#'   Defaults to `most_recent_mbb_season()`.
+#' @param game_id (*integer* optional): CollegeBasketballData game id filter.
+#' @param team_id (*integer* optional): CollegeBasketballData team id filter.
+#' @param date (*character* optional): Eastern date filter (`YYYY-MM-DD`).
+#' @param cursor (*character* optional): The `next_cursor` attribute of the
+#'   previous page.
+#' @eval .returns_rd("cbbd_games_pregame_features", inline = FALSE, unit = "team-game")
+#' @return The page's `season`, `availability`, `reason` and `next_cursor`
+#'   are attributes of the tibble (`attr(x, "next_cursor")` is `NULL` on the
+#'   last page).
+#' @keywords CBD Games
+#' @importFrom jsonlite fromJSON
+#' @importFrom janitor clean_names
+#' @importFrom dplyr as_tibble
+#' @family CBD Games Functions
+#' @export
+#' @examples
+#' \donttest{
+#'   try(cbbd_games_pregame_features(season = 2025, team_id = 72))
+#' }
+cbbd_games_pregame_features <- function(season = most_recent_mbb_season(), game_id = NULL, team_id = NULL,
+                                        date = NULL, cursor = NULL) {
+  .args <- .capture_args()
+
+  df <- data.frame()
+
+  tryCatch(
+    expr = .hoopR_with_warnings("cbbd_games_pregame_features", {
+      data <- .cbbd_get("/games/pregame/features", query = list(
+        season = season, gameId = game_id, teamId = team_id, date = date, cursor = cursor))
+      df <- .cbbd_rows_tbl(data$rows)
+      df <- make_hoopR_data(df, "CBD Pregame Features from collegebasketballdata.com", Sys.time())
+      attr(df, "season") <- data$season
+      attr(df, "availability") <- data$availability
+      attr(df, "reason") <- data$reason
+      attr(df, "next_cursor") <- data$nextCursor
+    }),
+    error = function(e) {
+      .report_api_error(e, hint = "Invalid arguments or no pregame features available!", args = .args)
+    },
+    finally = {
+    }
+  )
+  return(df)
+}

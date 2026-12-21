@@ -128,3 +128,18 @@ test_that("CBD - Team Records returns an empty hoopR_data tibble for an empty pa
   expect_s3_class(x, "hoopR_data")
   expect_equal(nrow(x), 0L)
 })
+
+test_that("CBD - Pregame Features", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_cbbd_test()
+
+  x <- cbbd_games_pregame_features(season = 2025, team_id = 72)
+  if (is.null(x) || !is.data.frame(x) || nrow(x) == 0L) skip("CBD rate-limited or returned no rows")
+
+  cols <- c("game_id", "team_id", "opponent_id", "season", "season_type", "is_home", "team_name")
+  expect_in(cols, colnames(x))
+  expect_s3_class(x, "data.frame")
+
+  Sys.sleep(1)
+})
