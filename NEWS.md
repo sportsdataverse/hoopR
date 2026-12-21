@@ -644,6 +644,11 @@ the sections below.
   four-factor efficiency, rest, ratings, market line). Pages of 500 rows; the
   `next_cursor` attribute feeds `cursor`. Needs a Patreon Tier 2 key.
 
+* Added `cbbd_games_schedule()` (CBD `/games/schedule`, upstream v1.35.0): the
+  games on one Eastern date (today, or the next day with games, by default),
+  with the response's `selection`, `next_date`, `coverage` and `next_cursor`
+  as attributes of the tibble.
+
 * `ncaa_mbb_NET_rankings()` failed on every call with "invalid first
   argument" and returned an empty tibble: it recorded its arguments with
   `mget(setdiff(names(formals()), "..."))`, and for a function with no

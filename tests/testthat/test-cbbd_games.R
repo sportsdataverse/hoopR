@@ -143,3 +143,18 @@ test_that("CBD - Pregame Features", {
 
   Sys.sleep(1)
 })
+
+test_that("CBD - Game Schedule", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_cbbd_test()
+
+  x <- cbbd_games_schedule(date = "2025-03-20")
+  if (is.null(x) || !is.data.frame(x) || nrow(x) == 0L) skip("CBD rate-limited or returned no rows")
+
+  cols <- c("game_id", "season", "season_type", "status", "neutral_site", "home_school", "away_school")
+  expect_in(cols, colnames(x))
+  expect_s3_class(x, "data.frame")
+
+  Sys.sleep(1)
+})

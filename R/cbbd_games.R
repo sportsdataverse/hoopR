@@ -308,3 +308,54 @@ cbbd_games_pregame_features <- function(season = most_recent_mbb_season(), game_
   )
   return(df)
 }
+
+#' @title
+#' **CBD Game Schedule**
+#' @description
+#' **Get the games scheduled on one date from the CollegeBasketballData API.**
+#'
+#' With no `date`, upstream returns today, or the next day with games. Returns
+#' up to 500 games per page; pass the `next_cursor` attribute of one page as
+#' `cursor` to get the next.
+#' @param date (*character* optional): Eastern date (`YYYY-MM-DD`).
+#' @param cursor (*character* optional): The `next_cursor` attribute of the
+#'   previous page.
+#' @eval .returns_rd("cbbd_games_schedule", inline = FALSE, unit = "game")
+#' @return The response's `selection` (`today`, `next`, `explicit` or `none`),
+#'   `date`, `next_date`, `assembled_at`, `coverage` (a named list) and
+#'   `next_cursor` are attributes of the tibble.
+#' @keywords CBD Games
+#' @importFrom jsonlite fromJSON
+#' @importFrom janitor clean_names
+#' @importFrom dplyr as_tibble
+#' @family CBD Games Functions
+#' @export
+#' @examples
+#' \donttest{
+#'   try(cbbd_games_schedule(date = "2025-03-20"))
+#' }
+cbbd_games_schedule <- function(date = NULL, cursor = NULL) {
+  .args <- .capture_args()
+
+  df <- data.frame()
+
+  tryCatch(
+    expr = .hoopR_with_warnings("cbbd_games_schedule", {
+      data <- .cbbd_get("/games/schedule", query = list(date = date, cursor = cursor))
+      df <- .cbbd_rows_tbl(data$games)
+      df <- make_hoopR_data(df, "CBD Game Schedule from collegebasketballdata.com", Sys.time())
+      attr(df, "selection") <- data$selection
+      attr(df, "date") <- data$date
+      attr(df, "next_date") <- data$nextDate
+      attr(df, "assembled_at") <- data$assembledAt
+      attr(df, "coverage") <- data$coverage
+      attr(df, "next_cursor") <- data$nextCursor
+    }),
+    error = function(e) {
+      .report_api_error(e, hint = "Invalid arguments or no game schedule available!", args = .args)
+    },
+    finally = {
+    }
+  )
+  return(df)
+}
