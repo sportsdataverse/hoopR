@@ -210,3 +210,62 @@ cbbd_stats_player_shooting_season <- function(season = most_recent_mbb_season(),
   )
   return(df)
 }
+
+#' @title
+#' **CBD Player Season Summary**
+#' @description
+#' **Get season totals and shooting breakdowns by player and team from the CollegeBasketballData API.**
+#'
+#' Returns up to 500 rows per page; pass the `next_cursor` attribute of one
+#' page as `cursor` to get the next. The endpoint needs a Patreon Tier 2 key.
+#' @param season (*integer* required): Season, 4-digit ending-year (e.g. `2025`).
+#'   Defaults to `most_recent_mbb_season()`.
+#' @param athlete_id (*integer* optional): CollegeBasketballData athlete id
+#'   filter. See [cbbd_players_search()].
+#' @param team (*character* optional): Team name filter.
+#' @param conference (*character* optional): Conference abbreviation filter.
+#' @param position (*character* optional): Position abbreviation filter.
+#' @param min_minutes (*integer* optional): Only players with at least this many
+#'   minutes for the team.
+#' @param min_attempts (*integer* optional): Only players with at least this many
+#'   box-score field goal attempts.
+#' @param cursor (*character* optional): The `next_cursor` attribute of the
+#'   previous page.
+#' @eval .returns_rd("cbbd_stats_player_summary", inline = FALSE, unit = "player-team-season")
+#' @return The page's `season` and `next_cursor` are attributes of the tibble
+#'   (`attr(x, "next_cursor")` is `NULL` on the last page).
+#' @keywords CBD Stats
+#' @importFrom jsonlite fromJSON
+#' @importFrom janitor clean_names
+#' @importFrom dplyr as_tibble
+#' @family CBD Stats Functions
+#' @export
+#' @examples
+#' \donttest{
+#'   try(cbbd_stats_player_summary(season = 2025, team = "Duke"))
+#' }
+cbbd_stats_player_summary <- function(season = most_recent_mbb_season(), athlete_id = NULL, team = NULL,
+                                      conference = NULL, position = NULL, min_minutes = NULL,
+                                      min_attempts = NULL, cursor = NULL) {
+  .args <- .capture_args()
+
+  df <- data.frame()
+
+  tryCatch(
+    expr = .hoopR_with_warnings("cbbd_stats_player_summary", {
+      data <- .cbbd_get("/stats/player/summary", query = list(
+        season = season, athleteId = athlete_id, team = team, conference = conference,
+        position = position, minMinutes = min_minutes, minAttempts = min_attempts, cursor = cursor))
+      df <- .cbbd_rows_tbl(data$rows)
+      df <- make_hoopR_data(df, "CBD Player Season Summary from collegebasketballdata.com", Sys.time())
+      attr(df, "season") <- data$season
+      attr(df, "next_cursor") <- data$nextCursor
+    }),
+    error = function(e) {
+      .report_api_error(e, hint = "Invalid arguments or no player season summary available!", args = .args)
+    },
+    finally = {
+    }
+  )
+  return(df)
+}

@@ -72,3 +72,18 @@ test_that("CBD - Player Shooting Stats", {
 
   Sys.sleep(1)
 })
+
+test_that("CBD - Player Season Summary", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_cbbd_test()
+
+  x <- cbbd_stats_player_summary(season = 2025, team = "Duke")
+  if (is.null(x) || !is.data.frame(x) || nrow(x) == 0L) skip("CBD rate-limited or returned no rows")
+
+  cols <- c("season", "team_id", "team", "athlete_id", "name", "games", "minutes", "points")
+  expect_in(cols, colnames(x))
+  expect_s3_class(x, "data.frame")
+
+  Sys.sleep(1)
+})

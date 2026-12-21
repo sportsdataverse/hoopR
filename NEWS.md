@@ -659,6 +659,11 @@ the sections below.
   `team_stints` column. The `id` column is the `athlete_id` other CBD
   functions take.
 
+* Added `cbbd_stats_player_summary()` (CBD `/stats/player/summary`, upstream
+  v1.35.0): season totals, ratings, win shares and shooting breakdowns by
+  player and team. Pages of 500 rows; the `next_cursor` attribute feeds
+  `cursor`. Needs a Patreon Tier 2 key.
+
 * `ncaa_mbb_NET_rankings()` failed on every call with "invalid first
   argument" and returned an empty tibble: it recorded its arguments with
   `mget(setdiff(names(formals()), "..."))`, and for a function with no
