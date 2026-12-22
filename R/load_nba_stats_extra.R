@@ -651,3 +651,47 @@ load_nba_stats_rolling_windows <- function(seasons = most_recent_nba_stats_seaso
                        id_cols = c("entity_id", "team_id"),
                        dbConnection = dbConnection, tablename = tablename, ...)
 }
+
+
+#' **Load hoopR NBA Stats team strength**
+#' @name load_nba_stats_team_strength
+NULL
+#' @title
+#' **Load NBA adjusted team ratings and four factors from the data repo**
+#' @rdname load_nba_stats_team_strength
+#' @description Loads the `nba_stats_team_strength` release: one row per team
+#'   per season, regular season only, with possession-adjusted offensive,
+#'   defensive and net ratings (a ridge regression with a home-court term),
+#'   strength of schedule (`sos`) and of victory (`sov`), raw ratings, pace and
+#'   the four factors for and against. Every metric has three companions:
+#'   `_rank` (1 = best), `_pct` (percentile) and `_n` (its sample size). Built
+#'   from the NBA Stats possessions and schedules with sportsdataverse-py's
+#'   `nba_team_strength()`; the current season is as of the last nightly
+#'   refresh. `team_id` joins the other NBA Stats loaders.
+#' @param seasons A vector of 4-digit years -- the season's **START** year
+#'   (e.g. `2024` for the 2024-25 season). Published coverage starts at 1996
+#'   (1996-97). Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_nba_stats_team_strength", unit = "team per season")
+#' @source The `nba_stats_team_strength` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_team_strength>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @seealso The publishing pipeline,
+#'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
+#'   twin `sportsdataverse.nba.load_nba_stats_team_strength()`.
+#' @export
+#' @family NBA Stats loader functions
+#' @examples
+#' \donttest{
+#'   try(load_nba_stats_team_strength(seasons = most_recent_nba_stats_season()))
+#' }
+load_nba_stats_team_strength <- function(seasons = most_recent_nba_stats_season(),
+                                         ...,
+                                         dbConnection = NULL, tablename = NULL) {
+  .load_release_assets("load_nba_stats_team_strength", "nba_stats_team_strength",
+                       list(list(stem = "team_strength", stamps = list())), seasons,
+                       first = 1996, last = most_recent_nba_stats_season(),
+                       default = missing(seasons), ext = "rds",
+                       dbConnection = dbConnection, tablename = tablename, ...)
+}

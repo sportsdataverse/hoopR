@@ -108,12 +108,14 @@ test_that("single-file loaders read the rds asset of the right tag and year", {
   load_nba_stats_injury_report(2024)
   load_nba_stats_metric_curves(1996)
   load_nba_stats_rolling_windows(2024)
+  load_nba_stats_team_strength(2026)
   load_nba_current_impact(2026)
   expect_identical(sub(".*/download/", "", env$urls), c(
     "nba_stats_game_matchups/game_matchups_2025.rds",
     "nba_stats_injury_report/injury_report_2025.rds",
     "nba_stats_metric_curves/metric_curves_1997.rds",
     "nba_stats_rolling_windows/rolling_windows_2025.rds",
+    "nba_stats_team_strength/team_strength_2027.rds",
     "nba_current_impact/nba_current_impact_2026.rds"
   ))
   env$urls <- NULL
@@ -133,6 +135,7 @@ test_that("season floors match the first season each tag publishes", {
   expect_error(load_nba_stats_draft_combine_stats(1999), "Published seasons: 2000-")
   expect_error(load_nba_stats_metric_curves(1995), "Published seasons: 1996-")
   expect_error(load_nba_stats_rolling_windows(1995), "Published seasons: 1996-")
+  expect_error(load_nba_stats_team_strength(1995), "Published seasons: 1996-")
   expect_error(load_nba_current_impact(2006), "Published seasons: 2007-")
   expect_error(load_nba_depthcharts(2026), "Published seasons: 2027")
   expect_error(load_nba_stats_synergy(most_recent_nba_stats_season() + 1))
@@ -199,6 +202,26 @@ test_that("columns come back in the documented order whatever the first file's o
     out <- load_nba_stats_hustle_player(2024, season_type = "regular-season", per_mode = pm)
     expect_identical(names(out), pergame)
   }
+})
+
+test_that("load_nba_stats_team_strength() returns the released table, columns as documented", {
+  # nba_stats_team_strength/team_strength_2027.rds as released, read 2026-12-22.
+  released <- readRDS(test_path("fixtures", "nba_stats_team_strength", "team_strength_2027.rds"))
+  local_mocked_bindings(
+    rds_from_url = function(url) data.table::copy(released),
+    .release_asset_exists = function(url) TRUE
+  )
+  out <- load_nba_stats_team_strength(2026)
+  expect_s3_class(out, "hoopR_data")
+  expect_identical(lapply(out, identity), lapply(released, identity))
+  expect_false(anyDuplicated(out$team_id) > 0)
+  expect_equal(out$adj_net_rtg, out$adj_off_rtg - out$adj_def_rtg)
+  best <- which.max(out$adj_net_rtg)
+  expect_identical(out$adj_net_rtg_rank[best], 1)
+  doc <- hoopR::return_columns
+  doc <- doc[doc$fn == "load_nba_stats_team_strength", ]
+  expect_identical(doc$col_name, names(released))
+  expect_identical(doc$type, unname(vapply(released, function(x) class(x)[1], "")))
 })
 
 test_that("the new loaders return published rows", {

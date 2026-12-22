@@ -77,6 +77,7 @@ Other NBA Stats loader functions:
 \code{\link[=load_nba_stats_leaguedash]{load_nba_stats_leaguedash()}},
 \code{\link[=load_nba_stats_matchups]{load_nba_stats_matchups()}},
 \code{\link[=load_nba_stats_rolling_windows]{load_nba_stats_rolling_windows()}},
-\code{\link[=load_nba_stats_synergy]{load_nba_stats_synergy()}}
+\code{\link[=load_nba_stats_synergy]{load_nba_stats_synergy()}},
+\code{\link[=load_nba_stats_team_strength]{load_nba_stats_team_strength()}}
 }
 \concept{NBA Stats loader functions}
