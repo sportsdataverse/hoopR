@@ -1,0 +1,68 @@
+{
+  "https://stats.nba.com/stats/boxscoresummaryv3?GameID=0022300061": {
+    "file": "28cabd7947d09293.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/nba_stats/endpoints/boxscoresummaryv3.json"
+  },
+  "https://stats.nba.com/stats/boxscoretraditionalv3?EndPeriod=14&EndRange=0&GameID=0022200021&RangeType=0&StartPeriod=0&StartRange=0": {
+    "file": "701c53bc50a653d6.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "hoopR-nba-stats-raw/nba_stats/json/boxscoretraditionalv3/2023/0022200021.json"
+  },
+  "https://stats.nba.com/stats/dunkscoreleaders?LeagueID=00&Season=2025-26&SeasonType=Regular%20Season": {
+    "file": "9852e0def2f45a37.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/nba/fixtures/cap_dunkscoreleaders_nba.json"
+  },
+  "https://stats.nba.com/stats/gamerotation?GameID=0022200021&LeagueID=00&RotationStat=PLAYER_PTS": {
+    "file": "51453e91069e9a0a.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "hoopR-nba-stats-raw/nba_stats/json/gamerotation/2023/0022200021.json"
+  },
+  "https://stats.nba.com/stats/playbyplayv2?EndPeriod=0&GameID=2022500137&StartPeriod=0": {
+    "file": "38217e8bc8a77339.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/nbagl_stats/endpoints/playbyplayv2.json"
+  },
+  "https://stats.nba.com/stats/playbyplayv3?EndPeriod=0&GameID=0022200021&StartPeriod=0": {
+    "file": "bf484467f4b01f6e.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "hoopR-nba-stats-raw/nba_stats/json/playbyplayv3/2023/0022200021.json"
+  },
+  "https://stats.nba.com/stats/scheduleleaguev2int?LeagueID=00&Season=2023-24": {
+    "file": "9941f12db4d59123.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/nba_stats/endpoints/scheduleleaguev2int.json"
+  },
+  "https://stats.nba.com/stats/scoreboardv3?LeagueID=00&GameDate=2025-01-15": {
+    "file": "96159ffddcc40fa8.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/nba_stats/endpoints/scoreboardv3.json"
+  },
+  "https://stats.nba.com/stats/videodetailsasset?LeagueID=00&AheadBehind=&ClutchTime=&ContextFilter=&ContextMeasure=FGM&DateFrom=&DateTo=&EndPeriod=&EndRange=&GameID=&GameSegment=&LastNGames=0&Location=&Month=0&OpponentTeamID=0&Outcome=&Period=0&PlayerID=2544&PointDiff=&Position=&RangeType=&RookieYear=&Season=2022-23&SeasonSegment=&SeasonType=Regular%20Season&StartPeriod=&StartRange=&TeamID=1610612747&VsConference=&VsDivision=": {
+    "file": "35bd8b63dd672b77.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/nba/fixtures/cap_videodetailsasset_nba.json"
+  },
+  "https://stats.nba.com/stats/videoevents?GameID=0022201086&GameEventID=7": {
+    "file": "57fdd2bea8174f45.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/nba/fixtures/cap_videoevents_nba.json"
+  },
+  "https://stats.nba.com/stats/videoeventsasset?GameID=0022201086&GameEventID=7": {
+    "file": "70371830b2469926.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "source": "sportsdataverse-py/tests/nba/fixtures/cap_videoeventsasset_nba.json"
+  }
+}

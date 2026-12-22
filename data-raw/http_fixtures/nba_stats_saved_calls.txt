@@ -1,0 +1,12 @@
+# Calls replayed by tests/testthat/test-nba_stats_saved.R, one per line, every id and season
+# explicit so the request matches a response that is already saved (see import_nba_stats.R).
+# nba_stats_calls.txt holds the calls recorded for this package from a residential IP.
+nba_boxscoresummaryv3(game_id = "0022300061")
+nba_dunkscoreleaders(season = "2025-26")
+nba_pbp(game_id = "0022200021")
+nba_pbp(game_id = "2022500137", version = "v2", on_court = FALSE)
+nba_scheduleleaguev2int(season = "2023-24")
+nba_scoreboardv3(game_date = "2025-01-15")
+nba_videodetailsasset(context_measure = "FGM", season = "2022-23")
+nba_videoevents(game_id = "0022201086", game_event_id = "7")
+nba_videoeventsasset(game_id = "0022201086", game_event_id = "7")
