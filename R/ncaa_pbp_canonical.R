@@ -38,6 +38,15 @@ ncaa_pbp_canonical <- function(pbp) {
   if (length(missing) > 0) {
     cli::cli_abort("ncaa_pbp_canonical: missing column(s) {.val {missing}}")
   }
+  added <- .ncaa_canonical_columns(pbp)
+  out <- pbp
+  for (name in names(added)) out[[name]] <- added[[name]]
+  out
+}
+
+## the columns ncaa_pbp_canonical() appends, as a named list; `slots = FALSE` leaves out the ten player slots, which
+## the possession box does not read
+.ncaa_canonical_columns <- function(pbp, slots = TRUE) {
   etype <- as.character(pbp$event_type)
   result <- as.character(pbp$event_result)
   home_off <- as.character(pbp$poss_team) == as.character(pbp$home)
@@ -45,9 +54,13 @@ ncaa_pbp_canonical <- function(pbp) {
   away_ball <- home_off %in% FALSE
   home_id <- suppressWarnings(as.integer(as.character(pbp$home_espn_team_id)))
   away_id <- suppressWarnings(as.integer(as.character(pbp$away_espn_team_id)))
+  # a season repeats a few thousand clocks and a few dozen event types: each distinct string is read once
   clock <- as.character(pbp$clock)
-  mins <- suppressWarnings(as.numeric(stringr::str_match(clock, "^(\\d+):")[, 2]))
-  secs <- suppressWarnings(as.numeric(stringr::str_match(clock, ":(\\d+(?:\\.\\d+)?)$")[, 2]))
+  clocks <- unique(clock)
+  mins <- suppressWarnings(as.numeric(stringr::str_match(clocks, "^(\\d+):")[, 2]))
+  secs <- suppressWarnings(as.numeric(stringr::str_match(clocks, ":(\\d+(?:\\.\\d+)?)$")[, 2]))
+  etypes <- unique(etype)
+  type_has <- function(pattern) (stringr::str_detect(etypes, pattern) %in% TRUE)[match(etype, etypes)]
   is_fg <- result %in% c("made", "missed") & !(etype %in% "Free Throw")
   pick <- function(when_home, when_away) {
     out <- rep(NA, length(home_off))
@@ -58,14 +71,14 @@ ncaa_pbp_canonical <- function(pbp) {
   added <- list(
     order_index = data.table::rowid(as.character(pbp$contest_id)),
     possession_number = as.integer(pbp$poss_num),
-    seconds_remaining = mins * 60 + secs,
+    seconds_remaining = (mins * 60 + secs)[match(clock, clocks)],
     home_team_id = home_id,
     away_team_id = away_id,
     offense_team_id = as.integer(pick(home_id, away_id)),
     defense_team_id = as.integer(pick(away_id, home_id)),
     is_home_offense = home_off
   )
-  for (role in c("off", "def")) {
+  for (role in if (slots) c("off", "def")) {
     own <- if (role == "off") "home" else "away"
     other <- if (role == "off") "away" else "home"
     for (n in .ncaa_canonical_slots) {
@@ -75,7 +88,7 @@ ncaa_pbp_canonical <- function(pbp) {
       ))
     }
   }
-  added <- c(added, list(
+  c(added, list(
     is_field_goal = is_fg,
     is_made_shot = is_fg & result %in% "made",
     is_missed_shot = is_fg & result %in% "missed",
@@ -84,10 +97,7 @@ ncaa_pbp_canonical <- function(pbp) {
     is_turnover = etype %in% "Turnover",
     is_foul = etype %in% "Commits Foul",
     is_substitution = etype %in% .ncaa_canonical_subs,
-    is_jump_ball = stringr::str_detect(etype, stringr::regex("jumpball", ignore_case = TRUE)) %in% TRUE,
-    is_timeout = stringr::str_detect(etype, "Timeout") %in% TRUE
+    is_jump_ball = type_has(stringr::regex("jumpball", ignore_case = TRUE)),
+    is_timeout = type_has("Timeout")
   ))
-  out <- pbp
-  for (name in names(added)) out[[name]] <- added[[name]]
-  out
 }

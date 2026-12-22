@@ -45,11 +45,18 @@
 
 ## per (contest_id, poss_num): the order range, the clock, the score before it and the offense's box
 .ncaa_possession_box <- function(pbp) {
-  rows <- ncaa_pbp_canonical(pbp)
-  contest <- as.character(rows$contest_id)
-  o <- order(contest, rows$order_index)
-  rows <- rows[o, , drop = FALSE]
-  contest <- contest[o]
+  # only the columns read below, not the whole frame (about 140 columns a row)
+  rows <- .ncaa_canonical_columns(pbp, slots = FALSE)
+  own <- intersect(c("event_type", "event_team", "poss_team", "shot_value", "event_result", "home_score", "away_score",
+                     "home", "period", "ft_number", "ft_attempts"), names(pbp))
+  rows[own] <- lapply(own, function(col) pbp[[col]])
+  contest <- as.character(pbp$contest_id)
+  # the C locale's order: which contest comes first does not matter, and collating a season of ids is slow
+  o <- order(contest, rows$order_index, method = "radix")
+  if (is.unsorted(o)) {
+    rows <- lapply(rows, function(x) x[o])
+    contest <- contest[o]
+  }
   et <- as.character(rows$event_type)
   event_team <- as.character(rows$event_team)
   poss_team <- as.character(rows$poss_team)
@@ -120,20 +127,25 @@
     # the offense's own plays, a field goal with no shot_value included: the onward move needs none
     acts = (rows$is_field_goal | rows$is_free_throw | rows$is_turnover) %in% TRUE & offense
   )
-  box <- dt[!is.na(dt$poss_num), list(
+  # every column is one plain first, last or sum of a column, which data.table computes over all groups at once
+  if (anyNA(dt$poss_num)) dt <- dt[!is.na(dt$poss_num)]
+  box <- dt[, list(
     period = period[1],
     start_order_index = order_index[1],
-    end_order_index = order_index[length(order_index)],
+    end_order_index = data.table::last(order_index),
     start_seconds_remaining = seconds_remaining[1],
-    end_seconds_remaining = seconds_remaining[length(seconds_remaining)],
-    start_score_off = as.integer(off_before[1]),
-    start_score_def = as.integer(def_before[1]),
+    end_seconds_remaining = data.table::last(seconds_remaining),
+    start_score_off = off_before[1],
+    start_score_def = def_before[1],
     fg2m = sum(fg2m), fg2a = sum(fg2a), fg3m = sum(fg3m), fg3a = sum(fg3a),
     ftm = sum(ftm), fta = sum(fta), oreb = sum(oreb), dreb = sum(dreb), dreb_next = sum(dreb_next),
     oreb_next = sum(oreb_next), tov = sum(tov), acts = sum(acts),
-    poss_team_first = poss_team_first[1], missed = any(missed), nmiss = sum(live_missed)
+    poss_team_first = poss_team_first[1], missed = sum(missed), nmiss = sum(live_missed)
   ), by = c("contest_id", "poss_num")]
-  box <- box[order(box$contest_id, box$poss_num)]
+  box$start_score_off <- as.integer(box$start_score_off)
+  box$start_score_def <- as.integer(box$start_score_def)
+  box$missed <- box$missed > 0L
+  box <- box[order(box$contest_id, box$poss_num, method = "radix")]
   # both credits read the box before either is added (a possession can have both, each filed late)
   dreb_credit <- .ncaa_filed_next_credit(box)
   # an offensive rebound needs a live miss of this possession left to rebound: at most its unrebounded live misses
@@ -163,7 +175,8 @@
   box$poss_team_first <- NULL
   box$missed <- NULL
   # the possession's place in its period, from the whole contest's play-by-play (not the possessions given)
-  box[, number_in_period := match(poss_num, sort(unique(poss_num))), by = c("contest_id", "period")]
+  # (the box is in possession order, one row each)
+  box$number_in_period <- data.table::rowid(box$contest_id, box$period)
   box
 }
 
