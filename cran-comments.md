@@ -34,8 +34,9 @@ full list of changes is in NEWS.md. The main additions:
 * Corrections: the KenPom functions follow the site's current pages (four failed, and
   `kp_efficiency()`, `kp_teamstats()` and the player tables returned some values in the
   wrong column); `espn_*_injuries()`, `espn_*_team_schedule()`, `espn_*_seasons()` and
-  other ESPN functions fill columns that were `NA`; and `nba_pbp(version = "v2")` computes
-  its clock columns correctly.
+  other ESPN functions fill columns that were `NA`; `nba_pbp()` returns the right players
+  on court when a play and a substitution share a clock time, and with `version = "v2"`
+  computes its clock columns correctly.
 * `nba_game_story()` and `mbb_game_story()`: how the winner won a game, as
   six tibbles from the play-by-play and box scores (no network calls).
 * Canonical play-by-play and possessions columns, so one consumer reads the
