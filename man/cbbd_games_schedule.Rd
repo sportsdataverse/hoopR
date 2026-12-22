@@ -20,7 +20,14 @@ Its columns are listed in \link{return_columns}
 
 The response's \code{selection} (\code{today}, \code{next}, \code{explicit} or \code{none}),
 \code{date}, \code{next_date}, \code{assembled_at}, \code{coverage} (a named list) and
-\code{next_cursor} are attributes of the tibble.
+\code{next_cursor} are attributes of the tibble (\code{attr(x, "next_cursor")} is
+\code{NULL} on the last page).
+
+On a request error (a missing API key, an HTTP error) the error is
+reported and an empty \code{data.frame()} is returned, which has no
+\code{next_cursor} either. A page that was read is a \code{hoopR_data} tibble, so
+check \code{inherits(x, "hoopR_data")} before taking a missing cursor for the
+last page.
 }
 \description{
 \strong{Get the games scheduled on one date from the CollegeBasketballData API.}

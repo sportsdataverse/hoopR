@@ -667,6 +667,11 @@ the sections below.
 * `cbbd_games_players()` and `cbbd_stats_player_season()` gain `athlete_id`
   (CBD `athleteId`, upstream v1.35.0) to filter to one player.
 
+* `cbbd_stats_team_season()`, `cbbd_stats_team_leaderboard()`,
+  `cbbd_stats_team_shooting_season()`, `cbbd_stats_player_season()` and
+  `cbbd_stats_player_shooting_season()` return an empty tibble when the API has
+  no rows, instead of reporting "is.data.frame(x) is not TRUE".
+
 * `ncaa_mbb_NET_rankings()` failed on every call with "invalid first
   argument" and returned an empty tibble: it recorded its arguments with
   `mget(setdiff(names(formals()), "..."))`, and for a function with no

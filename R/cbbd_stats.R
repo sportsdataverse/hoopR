@@ -32,7 +32,7 @@ cbbd_stats_team_season <- function(season = most_recent_mbb_season(), season_typ
       data <- .cbbd_get("/stats/team/season", query = list(
         season = season, seasonType = season_type, team = team, conference = conference,
         startDateRange = start_date_range, endDateRange = end_date_range))
-      df <- janitor::clean_names(dplyr::as_tibble(jsonlite::flatten(data)))
+      df <- janitor::clean_names(dplyr::as_tibble(data))
       df <- make_hoopR_data(df, "CBD Team Season Stats from collegebasketballdata.com", Sys.time())
     }),
     error = function(e) {
@@ -70,7 +70,7 @@ cbbd_stats_team_leaderboard <- function(season = most_recent_mbb_season(), team 
   tryCatch(
     expr = .hoopR_with_warnings("cbbd_stats_team_leaderboard", {
       data <- .cbbd_get("/stats/team/leaderboard", query = list(season = season, team = team, conference = conference))
-      df <- janitor::clean_names(dplyr::as_tibble(jsonlite::flatten(data)))
+      df <- janitor::clean_names(dplyr::as_tibble(data))
       df <- make_hoopR_data(df, "CBD Team Stats Leaderboard from collegebasketballdata.com", Sys.time())
     }),
     error = function(e) {
@@ -115,7 +115,7 @@ cbbd_stats_team_shooting_season <- function(season = most_recent_mbb_season(), s
       data <- .cbbd_get("/stats/team/shooting/season", query = list(
         season = season, seasonType = season_type, team = team, conference = conference,
         startDateRange = start_date_range, endDateRange = end_date_range))
-      df <- janitor::clean_names(dplyr::as_tibble(jsonlite::flatten(data)))
+      df <- janitor::clean_names(dplyr::as_tibble(data))
       df <- make_hoopR_data(df, "CBD Team Shooting Stats from collegebasketballdata.com", Sys.time())
     }),
     error = function(e) {
@@ -164,7 +164,7 @@ cbbd_stats_player_season <- function(season = most_recent_mbb_season(), season_t
         season = season, seasonType = season_type, team = team, conference = conference,
         startDateRange = start_date_range, endDateRange = end_date_range,
         athleteId = athlete_id))
-      df <- janitor::clean_names(dplyr::as_tibble(jsonlite::flatten(data)))
+      df <- janitor::clean_names(dplyr::as_tibble(data))
       df <- make_hoopR_data(df, "CBD Player Season Stats from collegebasketballdata.com", Sys.time())
     }),
     error = function(e) {
@@ -203,7 +203,7 @@ cbbd_stats_player_shooting_season <- function(season = most_recent_mbb_season(),
       data <- .cbbd_get("/stats/player/shooting/season", query = list(
         season = season, seasonType = season_type, team = team, conference = conference,
         startDateRange = start_date_range, endDateRange = end_date_range))
-      df <- janitor::clean_names(dplyr::as_tibble(jsonlite::flatten(data)))
+      df <- janitor::clean_names(dplyr::as_tibble(data))
       df <- make_hoopR_data(df, "CBD Player Shooting Stats from collegebasketballdata.com", Sys.time())
     }),
     error = function(e) {
@@ -238,6 +238,12 @@ cbbd_stats_player_shooting_season <- function(season = most_recent_mbb_season(),
 #' @eval .returns_rd("cbbd_stats_player_summary", inline = FALSE, unit = "player-team-season")
 #' @return The page's `season` and `next_cursor` are attributes of the tibble
 #'   (`attr(x, "next_cursor")` is `NULL` on the last page).
+#'
+#'   On a request error (a missing API key, an HTTP error) the error is
+#'   reported and an empty `data.frame()` is returned, which has no
+#'   `next_cursor` either. A page that was read is a `hoopR_data` tibble, so
+#'   check `inherits(x, "hoopR_data")` before taking a missing cursor for the
+#'   last page.
 #' @keywords CBD Stats
 #' @importFrom jsonlite fromJSON
 #' @importFrom janitor clean_names

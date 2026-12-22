@@ -20,14 +20,19 @@ article.
 \code{game} and \code{analysis} (cutoff, provisional flag, market line and
 series summary) have one row; \code{teams} has one row per side. \code{teams},
 \code{recent_results}, \code{shooting} and \code{leaders} carry a \code{side} column (\code{home}
-or \code{away}); \code{meetings} holds the previous head-to-head games.
+or \code{away}); \code{meetings} holds the previous head-to-head games. When upstream
+sends \code{null} for a whole group (a game with no market line, say), its
+columns are replaced by one \code{NA} column named after the group (\code{market}).
+
+On a request error (a missing API key, an HTTP error) the error is
+reported and an empty \code{list()} is returned.
 }
 \description{
 \strong{Get one game's details and pregame analysis from the CollegeBasketballData API.}
 
-The endpoint needs a Patreon Tier 2 key. When upstream has no analysis for
-the game yet, every component but \code{game} and \code{issues} is a tibble with no
-columns.
+The endpoint needs a Patreon Tier 2 key. When upstream sends no analysis for
+the game (\code{detail_reason} in \code{game} says why, for example \code{final}), every
+component but \code{game} and \code{issues} is a tibble with no columns.
 }
 \examples{
 \donttest{

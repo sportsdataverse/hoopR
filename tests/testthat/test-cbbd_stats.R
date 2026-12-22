@@ -95,7 +95,24 @@ test_that("CBD - Player Season Stats passes athlete_id as athleteId", {
     seen$query <- query
     jsonlite::fromJSON("[]", flatten = TRUE)
   })
-  cbbd_stats_player_season(season = 2025, athlete_id = 123)
+  x <- cbbd_stats_player_season(season = 2025, athlete_id = 123)
+  expect_s3_class(x, "hoopR_data")
+  expect_equal(nrow(x), 0L)
   expect_equal(seen$query$athleteId, 123)
   expect_false("athlete_id" %in% names(seen$query))
+})
+
+# A hand-written fragment, not a capture: it checks the reshaping only.
+test_that("CBD - Player Season Summary flattens rows and carries the cursor", {
+  skip_on_cran()
+  local_mocked_bindings(.cbbd_get = function(...) {
+    jsonlite::fromJSON('{"season": 2025, "nextCursor": "abc", "rows": [
+      {"athleteId": 1, "winShares": {"totalPer40": 0.2}, "shooting": {"dunks": {"assistedPct": 50}}}]}',
+      flatten = TRUE)
+  })
+  x <- cbbd_stats_player_summary(season = 2025)
+  expect_s3_class(x, "hoopR_data")
+  expect_named(x, c("athlete_id", "win_shares_total_per40", "shooting_dunks_assisted_pct"))
+  expect_equal(attr(x, "season"), 2025L)
+  expect_equal(attr(x, "next_cursor"), "abc")
 })

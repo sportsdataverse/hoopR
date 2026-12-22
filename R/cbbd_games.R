@@ -276,6 +276,12 @@ cbbd_records <- function(season = most_recent_mbb_season(), team = NULL, confere
 #' @return The page's `season`, `availability`, `reason` and `next_cursor`
 #'   are attributes of the tibble (`attr(x, "next_cursor")` is `NULL` on the
 #'   last page).
+#'
+#'   On a request error (a missing API key, an HTTP error) the error is
+#'   reported and an empty `data.frame()` is returned, which has no
+#'   `next_cursor` either. A page that was read is a `hoopR_data` tibble, so
+#'   check `inherits(x, "hoopR_data")` before taking a missing cursor for the
+#'   last page.
 #' @keywords CBD Games
 #' @importFrom jsonlite fromJSON
 #' @importFrom janitor clean_names
@@ -326,7 +332,14 @@ cbbd_games_pregame_features <- function(season = most_recent_mbb_season(), game_
 #' @eval .returns_rd("cbbd_games_schedule", inline = FALSE, unit = "game")
 #' @return The response's `selection` (`today`, `next`, `explicit` or `none`),
 #'   `date`, `next_date`, `assembled_at`, `coverage` (a named list) and
-#'   `next_cursor` are attributes of the tibble.
+#'   `next_cursor` are attributes of the tibble (`attr(x, "next_cursor")` is
+#'   `NULL` on the last page).
+#'
+#'   On a request error (a missing API key, an HTTP error) the error is
+#'   reported and an empty `data.frame()` is returned, which has no
+#'   `next_cursor` either. A page that was read is a `hoopR_data` tibble, so
+#'   check `inherits(x, "hoopR_data")` before taking a missing cursor for the
+#'   last page.
 #' @keywords CBD Games
 #' @importFrom jsonlite fromJSON
 #' @importFrom janitor clean_names
@@ -368,16 +381,21 @@ cbbd_games_schedule <- function(date = NULL, cursor = NULL) {
 #' @description
 #' **Get one game's details and pregame analysis from the CollegeBasketballData API.**
 #'
-#' The endpoint needs a Patreon Tier 2 key. When upstream has no analysis for
-#' the game yet, every component but `game` and `issues` is a tibble with no
-#' columns.
+#' The endpoint needs a Patreon Tier 2 key. When upstream sends no analysis for
+#' the game (`detail_reason` in `game` says why, for example `final`), every
+#' component but `game` and `issues` is a tibble with no columns.
 #' @param game_id (*integer* required): CollegeBasketballData game id. See
 #'   [cbbd_games()] or [cbbd_games_schedule()] for valid values.
 #' @eval .returns_rd("cbbd_games_preview", inline = FALSE)
 #' @return `game` and `analysis` (cutoff, provisional flag, market line and
 #'   series summary) have one row; `teams` has one row per side. `teams`,
 #'   `recent_results`, `shooting` and `leaders` carry a `side` column (`home`
-#'   or `away`); `meetings` holds the previous head-to-head games.
+#'   or `away`); `meetings` holds the previous head-to-head games. When upstream
+#'   sends `null` for a whole group (a game with no market line, say), its
+#'   columns are replaced by one `NA` column named after the group (`market`).
+#'
+#'   On a request error (a missing API key, an HTTP error) the error is
+#'   reported and an empty `list()` is returned.
 #' @keywords CBD Games
 #' @importFrom jsonlite fromJSON
 #' @importFrom janitor clean_names
@@ -397,11 +415,12 @@ cbbd_games_preview <- function(game_id) {
     expr = .hoopR_with_warnings("cbbd_games_preview", {
       data <- .cbbd_get(paste0("/games/", game_id, "/preview"))
       an <- data$analysis
+      record <- function(x) .cbbd_record_tbl(.cbbd_drop_empty_arrays(x))
       sides <- intersect(c("home", "away"), names(an))
       df <- list(
-        game = .cbbd_record_tbl(c(data[intersect("assembledAt", names(data))], data$game)),
-        analysis = .cbbd_record_tbl(an[setdiff(names(an), c("home", "away"))]),
-        teams = dplyr::bind_rows(lapply(sides, function(s) .cbbd_record_tbl(c(list(side = s), an[[s]])))),
+        game = record(c(data[intersect("assembledAt", names(data))], data$game)),
+        analysis = record(an[setdiff(names(an), c("home", "away"))]),
+        teams = dplyr::bind_rows(lapply(sides, function(s) record(c(list(side = s), an[[s]])))),
         recent_results = .cbbd_tagged_rows(lapply(sides, function(s) {
           list(tags = list(side = s), rows = an[[s]]$recentResults)
         })),

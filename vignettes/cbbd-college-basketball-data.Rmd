@@ -137,6 +137,32 @@ attr(matchup, "team1_wins")
 attr(matchup, "team2_wins")
 ```
 
+`cbbd_games_schedule()` returns the games on one date (by default today, or the
+next day with games). `cbbd_games_preview()` returns one game's details and
+pregame analysis as a named list of tibbles, and `cbbd_games_pregame_features()`
+has one row of pregame features per team per game. The last two need a Patreon
+Tier 2 key.
+
+```{r}
+upcoming <- cbbd_games_schedule()
+preview <- cbbd_games_preview(game_id = upcoming$game_id[1])
+preview$teams
+```
+
+Long results come in pages of up to 500 rows. Pass the `next_cursor` attribute of
+one page as `cursor` to get the next:
+
+```{r}
+page <- cbbd_games_pregame_features(season = 2025)
+pages <- list(page)
+while (!is.null(attr(page, "next_cursor"))) {
+  page <- cbbd_games_pregame_features(season = 2025, cursor = attr(page, "next_cursor"))
+  if (!inherits(page, "hoopR_data")) stop("A page could not be read")
+  pages <- c(pages, list(page))
+}
+features <- dplyr::bind_rows(pages)
+```
+
 Most by-id endpoints take a CollegeBasketballData `game_id` from `cbbd_games()`:
 
 ```{r}
@@ -180,6 +206,17 @@ cbbd_stats_team_shooting_season(season = 2024, team = "Duke")
 
 cbbd_stats_player_season(season = 2024, team = "Duke")
 cbbd_stats_player_shooting_season(season = 2024, team = "Duke")
+```
+
+`cbbd_players_search()` finds a player's id by name, and both
+`cbbd_stats_player_season()` and `cbbd_games_players()` take it as `athlete_id`.
+`cbbd_stats_player_summary()` has season totals, ratings, win shares and shooting
+breakdowns by player and team, in pages like the ones above (Patreon Tier 2 key).
+
+```{r}
+players <- cbbd_players_search(search_term = "Flagg")
+cbbd_stats_player_season(season = 2025, athlete_id = players$id[1])
+cbbd_stats_player_summary(season = 2025, team = "Duke")
 ```
 
 ## Lineups

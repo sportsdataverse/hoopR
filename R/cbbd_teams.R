@@ -268,11 +268,7 @@ cbbd_teams_matchup <- function(team1 = NULL, team2 = NULL, min_season = NULL, ma
       data <- .cbbd_get("/teams/matchup", query = list(
         team1 = team1, team2 = team2, minSeason = min_season, maxSeason = max_season,
         team1Id = team1_id, team2Id = team2_id))
-      games <- data$games
-      # clean_names() keeps a digit and the capital after it together
-      # (team1Id -> team1id), so split them first: team1Id -> team1_id.
-      if (is.data.frame(games)) names(games) <- gsub("([0-9])([A-Z])", "\\1_\\2", names(games))
-      df <- .cbbd_rows_tbl(games)
+      df <- .cbbd_rows_tbl(data$games)
       df <- make_hoopR_data(df, "CBD Team Matchup from collegebasketballdata.com", Sys.time())
       summary_fields <- c(
         team1 = "team1", team2 = "team2", team1_id = "team1Id", team2_id = "team2Id",
@@ -325,7 +321,7 @@ cbbd_teams_matchup <- function(team1 = NULL, team2 = NULL, min_season = NULL, ma
 .cbbd_record_tbl <- function(x) {
   flat <- .cbbd_flatten_scalars(x)
   if (!length(flat)) return(dplyr::tibble())
-  janitor::clean_names(dplyr::as_tibble(flat))
+  .cbbd_clean_names(dplyr::as_tibble(flat))
 }
 
 #' Tibble from a CBD array of objects; 0 columns when empty
@@ -334,5 +330,30 @@ cbbd_teams_matchup <- function(team1 = NULL, team2 = NULL, min_season = NULL, ma
 .cbbd_rows_tbl <- function(x) {
   if (!is.data.frame(x) || !nrow(x)) return(dplyr::tibble())
   # .cbbd_get() already parses with fromJSON(flatten = TRUE)
-  janitor::clean_names(dplyr::as_tibble(x))
+  .cbbd_clean_names(dplyr::as_tibble(x))
+}
+
+#' clean_names() that also splits a digit from the capital after it
+#'
+#' @description `janitor::clean_names()` keeps the two together
+#'   (`team1Id` -> `team1id`), so split them first: `team1Id` -> `team1_id`.
+#' @keywords internal
+#' @noRd
+.cbbd_clean_names <- function(x) {
+  names(x) <- gsub("([0-9])([A-Z])", "\\1_\\2", names(x))
+  janitor::clean_names(x)
+}
+
+#' Drop every empty array from a nested CBD record
+#'
+#' @description A filled array of objects never becomes a column of the
+#'   record's one-row tibble, but [.cbbd_flatten_scalars()] turns an empty one
+#'   into an `NA` column. Dropping them first keeps the columns the same
+#'   whether or not a section has rows.
+#' @keywords internal
+#' @noRd
+.cbbd_drop_empty_arrays <- function(x) {
+  if (!is.list(x) || is.data.frame(x)) return(x)
+  x <- lapply(x, .cbbd_drop_empty_arrays)
+  x[!vapply(x, function(v) is.list(v) && !is.data.frame(v) && !length(v), logical(1))]
 }
