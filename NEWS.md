@@ -326,6 +326,14 @@ the sections below.
   `_shots()` (`nba_play_context`, regular-season transition and halfcourt
   splits, 1997 on). The shot-make model's `xfg` is not validated before
   2018-19.
+* Four loaders for the season tables hoopR-mbb-data and hoopR-nba-data build
+  from the box scores and the shots, named as in sportsdataverse-py (seasons
+  are END years): `load_mbb_rolling_windows()` (every Division I shooter's
+  field-goal and three-point percentage over his last 50 and 200 attempts,
+  2006 on), `load_ncaa_mbb_metric_curves()` (field-goal percentage by shot
+  distance for the league, each team and each player, 2019 on), and
+  `load_mbb_percentiles()` (2005 on) / `load_nba_percentiles()` (1994 on), the
+  1st to 99th percentile of a season's team-games for 24 box-score rates.
 
 ### **Game story**
 

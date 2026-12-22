@@ -67,6 +67,9 @@ athlete's \code{depth_rank} in it. The tag holds the current season only
 \seealso{
 Other hoopR Loader Functions:
 \code{\link[=load_mbb_pbp]{load_mbb_pbp()}},
-\code{\link[=load_nba_pbp]{load_nba_pbp()}}
+\code{\link[=load_mbb_percentiles]{load_mbb_percentiles()}},
+\code{\link[=load_mbb_rolling_windows]{load_mbb_rolling_windows()}},
+\code{\link[=load_nba_pbp]{load_nba_pbp()}},
+\code{\link[=load_nba_percentiles]{load_nba_percentiles()}}
 }
 \concept{hoopR Loader Functions}

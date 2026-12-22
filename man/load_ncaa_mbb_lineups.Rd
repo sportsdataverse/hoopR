@@ -389,6 +389,10 @@ the newest published one, with a message, until its file is published.
   try(load_ncaa_mbb_team_ids(seasons = most_recent_mbb_season()))
 }
 }
+\seealso{
+Other NCAA MBB loader functions:
+\code{\link[=load_ncaa_mbb_metric_curves]{load_ncaa_mbb_metric_curves()}}
+}
 \author{
 Saiem Gilani
 }

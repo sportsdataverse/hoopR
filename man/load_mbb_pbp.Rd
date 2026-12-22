@@ -598,7 +598,10 @@ load_mbb_shots(seasons = most_recent_mbb_season())
 }
 \seealso{
 Other hoopR Loader Functions:
+\code{\link[=load_mbb_percentiles]{load_mbb_percentiles()}},
+\code{\link[=load_mbb_rolling_windows]{load_mbb_rolling_windows()}},
 \code{\link[=load_nba_depthcharts]{load_nba_depthcharts()}},
-\code{\link[=load_nba_pbp]{load_nba_pbp()}}
+\code{\link[=load_nba_pbp]{load_nba_pbp()}},
+\code{\link[=load_nba_percentiles]{load_nba_percentiles()}}
 }
 \concept{hoopR Loader Functions}
