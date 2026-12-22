@@ -496,6 +496,17 @@ the sections below.
 * `nba_teams()` returns an empty frame when a request fails; it returned the function
   itself. `nba_player_crosswalk()` carries on when one team's NBA Stats or Fox roster is
   missing.
+* `nba_pbp(version = "v3")`, the default, returns the right players on court when a play
+  and a substitution share a clock time. Every play at that time got the lineup after
+  the substitution, so on 12% of fouls in the 66 games checked, the player charged with
+  it was not among the five. The lineups are now those of sportsdataverse-py: a play
+  before the team's substitution has the lineup before it, and the clock's tenths of a
+  second count. A game whose `gamerotation` is missing or does not add up to five
+  players for the whole game (about 1% of them) gets its lineups from the substitutions
+  instead of wrong ones or `NA`.
+* `nba_pbp()` names the right assister, stealer, blocker and incoming player when both
+  teams have a player of that last name. The first one in the box score was taken, an
+  opponent about 1% of the time. A name that still fits several players gives `NA`.
 * `nba_pbp(version = "v2")` returns the right `minute_game` and `time_remaining`. The
   seconds were added with the wrong sign, so `time_remaining` rose as a minute ran, and an
   overtime counted as 12 minutes instead of 5. The two columns now follow the default

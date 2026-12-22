@@ -906,6 +906,7 @@ kp_player_career <- function(player_id){
       players <- players %>%
         dplyr::mutate(
           Hgt = ifelse(.data$Hgt == "", NA_character_, .data$Hgt),
+          Wgt = ifelse(.data$Wgt == "", NA_character_, .data$Wgt),
           Yr = ifelse(.data$Yr == "", NA_character_, .data$Yr),
           Position = ifelse(.data$Position == "", NA_character_, .data$Position),
           Name = player_info$Player,

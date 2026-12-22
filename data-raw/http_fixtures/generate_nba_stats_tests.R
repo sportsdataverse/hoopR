@@ -75,6 +75,7 @@ for (call in calls) {
   head <- c(
     sprintf("test_that(%s, {", dq(paste(gsub('"', "'", call), "parses a recorded stats.nba.com response"))),
     "  skip_on_cran()",
+    if (grepl("player_crosswalk(", call, fixed = TRUE)) "  skip_if_not_installed(\"stringdist\")",
     sprintf("  local_http_fixtures(dir = \"%s\")", set)
   )
   body <- if (inherits(out, "defunctError")) {

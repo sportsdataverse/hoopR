@@ -194,8 +194,9 @@ test_that("a page laid out differently stops the function instead of shifting co
 test_that("a function that reads two pages returns nothing when the second fails", {
   skip_on_cran()
   # KenPom's defensive pages were never saved: they answer 404 here, the offensive ones as saved
+  skip_if_not(file.exists(testthat::test_path("fixtures", "kenpom", "index.json")),
+              "tests/testthat/fixtures/kenpom is not in the built tarball")
   index <- http_fixture_index("kenpom")
-  skip_if_not(length(index) > 0)
   withr::local_envvar(KP_USER = "offline@example.com", KP_PW = "offline")
   local_mocked_bindings(.kp_pause = function() invisible(), .package = "hoopR")
   httr2::local_mocked_responses(function(req) {

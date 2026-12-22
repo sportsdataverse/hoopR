@@ -42,6 +42,7 @@ test_that("nba_team_crosswalk() lines the three sources up by franchise", {
 
 test_that("nba_player_crosswalk() matches a roster's players by name", {
   skip_on_cran()
+  skip_if_not_installed("stringdist")
   local_2026()
   lakers <- data.frame(espn_team_id = 13L, nba_team_id = "1610612747", fox_team_id = NA_character_,
                        espn_abbreviation = "LAL")

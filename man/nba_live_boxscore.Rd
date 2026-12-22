@@ -34,7 +34,9 @@ nba_live_boxscore(game_id, ...)
 \item{...}{Additional arguments passed to an underlying function like httr.}
 
 \item{on_court}{If TRUE (default), on-court player IDs are added for each play event.
-V3 uses \code{nba_gamerotation()} stint data; V2 infers lineups from substitution events.}
+V3 uses \code{nba_gamerotation()} stint data, or the substitutions of a game it does not cover;
+V2 infers lineups from substitution events. A V3 substitution row has the lineup after it. A
+player who cannot be told is \code{NA}, as are all ten without a rotation and a box score.}
 
 \item{version}{Play-by-play version - \code{"v3"} (default) or \code{"v2"}. V3 returns richer data
 with shot coordinates, shot values, and V3 action types. Both versions reach back to

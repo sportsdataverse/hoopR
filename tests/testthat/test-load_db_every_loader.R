@@ -21,6 +21,7 @@ local_release_reader <- function(env = parent.frame()) {
     data.table::as.data.table(table)
   }
   testthat::local_mocked_bindings(rds_from_url = read, parquet_from_url = read, csv_from_url = read,
+                                  .release_asset_exists = function(...) TRUE,
                                   .package = "hoopR", .env = env)
   log
 }
