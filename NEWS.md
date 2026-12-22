@@ -300,7 +300,9 @@ the sections below.
   `load_nba_stats_draft_combine_stats()` / `_anthro()` / `_drills()` /
   `_spot_shooting()` / `_nonstationary_shooting()` (`nba_stats_draft_combine`,
   2000 on), `load_nba_stats_metric_curves()` (FG% by shot distance) and
-  `load_nba_stats_rolling_windows()` (rolling shooting form), both 1996 on.
+  `load_nba_stats_rolling_windows()` (rolling shooting form), both 1996 on, and
+  `load_nba_stats_team_strength()` (adjusted team ratings, strength of schedule,
+  pace and the four factors, each with its rank, percentile and sample), 1996 on.
   Like every `load_nba_stats_*()` loader they take the season's START year.
   Two more take END years: `load_nba_depthcharts()` (`espn_nba_depthcharts`,
   daily ESPN depth-chart snapshots, 2027 on) and `load_nba_current_impact()`
