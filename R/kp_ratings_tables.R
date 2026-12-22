@@ -35,7 +35,7 @@ kp_pomeroy_ratings <- function(min_year, max_year = most_recent_mbb_season()) {
         ### Pull Data
         url <- paste0("https://kenpom.com/index.php?y=", year)
         page <- .kp_get_page(browser, url)
-        Sys.sleep(5)
+        .kp_pause()
         header_cols <- c(
           "Rk", "Team", "Conf", "W-L",
           "AdjEM", "AdjO", "AdjO.Rk", "AdjD", "AdjD.Rk",
@@ -138,106 +138,44 @@ kp_efficiency <- function(min_year, max_year = most_recent_mbb_season()) {
         ### Pull Data
         url <- paste0("https://kenpom.com/summary.php?y=", year)
         page <- .kp_get_page(browser, url)
-        Sys.sleep(5)
-        if (year < 2010) {
-          header_cols <- c(
-            "Team", "Conf", "AdjT", "AdjT.Rk", "RawT", "RawT.Rk",
-            "AdjO", "AdjO.Rk", "RawO", "RawO.Rk",
-            "AdjD", "AdjD.Rk", "RawD", "RawD.Rk"
-          )
-          x <- (page %>%
-            rvest::html_elements("#ratings-table"))[[1]] %>%
-            rvest::html_table()
-
-          x <- x[, 1:14]
-          colnames(x) <- header_cols
-          suppressWarnings(
-            x <- x %>%
-              dplyr::filter(!is.na(as.numeric(.data$AdjO)))
-          )
-          x <- x %>%
-            dplyr::mutate(
-              AvgPossLengthOff = 0.0,
-              AvgPossLengthOff.Rk = 0,
-              AvgPossLengthDef = 0.0,
-              AvgPossLengthDef.Rk = 0
-            )
-
-
-
-          x <- x[, c(
-            "Team", "Conf", "AdjT", "AdjT.Rk", "RawT", "RawT.Rk",
-            "AvgPossLengthOff", "AvgPossLengthOff.Rk",
-            "AvgPossLengthDef", "AvgPossLengthDef.Rk",
-            "AdjO", "AdjO.Rk", "RawO", "RawO.Rk",
-            "AdjD", "AdjD.Rk", "RawD", "RawD.Rk"
-          )]
-
-          x <- dplyr::mutate(x,
-            "NCAA_Seed" = NA_integer_,
-            "NCAA_Seed" = sapply(.data$Team, function(arg) {
-              as.numeric(gsub("[^0-9]", "", arg))
-            }),
-            "Team" = sapply(.data$Team, function(arg) {
-              stringr::str_trim(str_replace(stringr::str_remove(arg, "\\d+| \\*| \\*+"), "\\*+", ""))
-            }),
-            "Year" = year
-          ) %>%
-            dplyr::mutate_at(
-              c(
-                "AdjT", "AdjT.Rk", "RawT", "RawT.Rk",
-                "AvgPossLengthOff", "AvgPossLengthOff.Rk",
-                "AvgPossLengthDef", "AvgPossLengthDef.Rk",
-                "AdjO", "AdjO.Rk", "RawO", "RawO.Rk",
-                "AdjD", "AdjD.Rk", "RawD", "RawD.Rk", "Year"
-              ),
-              as.numeric
-            ) %>%
-            as.data.frame()
-        } else {
-          header_cols <- c(
-            "Team", "Conf", "AdjT", "AdjT.Rk", "RawT", "RawT.Rk",
-            "AvgPossLengthOff", "AvgPossLengthOff.Rk",
-            "AvgPossLengthDef", "AvgPossLengthDef.Rk",
-            "AdjO", "AdjO.Rk", "RawO", "RawO.Rk",
-            "AdjD", "AdjD.Rk", "RawD", "RawD.Rk"
-          )
-          x <- (page %>%
-            rvest::html_elements("#ratings-table"))[[1]] %>%
-            rvest::html_table()
-
-
-          x <- x[, 1:18]
-
-          colnames(x) <- header_cols
-          suppressWarnings(
-            x <- x %>%
-              dplyr::filter(!is.na(as.numeric(.data$AdjO)))
-          )
-
-
-          x <- dplyr::mutate(x,
-            "NCAA_Seed" = NA_integer_,
-            "NCAA_Seed" = sapply(.data$Team, function(arg) {
-              as.numeric(gsub("[^0-9]", "", arg))
-            }),
-            "Team" = sapply(.data$Team, function(arg) {
-              stringr::str_trim(stringr::str_replace(stringr::str_remove(arg, "\\d+| \\*| \\*+"), "\\*+", ""))
-            }),
-            "Year" = year
-          ) %>%
-            dplyr::mutate_at(
-              c(
-                "AdjT", "AdjT.Rk", "RawT", "RawT.Rk",
-                "AvgPossLengthOff", "AvgPossLengthOff.Rk",
-                "AvgPossLengthDef", "AvgPossLengthDef.Rk",
-                "AdjO", "AdjO.Rk", "RawO", "RawO.Rk",
-                "AdjD", "AdjD.Rk", "RawD", "RawD.Rk", "Year"
-              ),
-              as.numeric
-            ) %>%
-            as.data.frame()
+        .kp_pause()
+        x <- (page %>%
+          rvest::html_elements("#ratings-table"))[[1]] %>%
+          rvest::html_table(convert = FALSE)
+        # Two header rows: a group ("Off. Rating") over a statistic ("Adjusted", "Raw"). A
+        # statistic is its value, for the adjusted ones the margin over the average, and its
+        # rank last. Read by label: KenPom has moved these columns before.
+        labels <- paste(names(x), unlist(x[1, ], use.names = FALSE))
+        value <- function(label) {
+          at <- which(labels == label)
+          if (length(at)) .kp_cell_value(x[[at[[1]]]]) else NA_real_
         }
+        rank <- function(label) {
+          at <- which(labels == label)
+          if (length(at)) suppressWarnings(as.numeric(x[[at[[length(at)]]]])) else NA_real_
+        }
+        if (!all(c("Off. Rating Adjusted", "Def. Rating Raw", "Tempo Adjusted") %in% labels)) {
+          cli::cli_abort("KenPom's efficiency table is not laid out as expected: the page layout has changed.")
+        }
+        x <- data.frame(
+          Team = x[[1]],
+          Conf = x[[2]],
+          AdjT = value("Tempo Adjusted"), AdjT.Rk = rank("Tempo Adjusted"),
+          RawT = value("Tempo Raw"), RawT.Rk = rank("Tempo Raw"),
+          # possession lengths start in 2010
+          AvgPossLengthOff = value("Avg. Poss Length Off."), AvgPossLengthOff.Rk = rank("Avg. Poss Length Off."),
+          AvgPossLengthDef = value("Avg. Poss Length Def."), AvgPossLengthDef.Rk = rank("Avg. Poss Length Def."),
+          AdjO = value("Off. Rating Adjusted"), AdjO.Rk = rank("Off. Rating Adjusted"),
+          RawO = value("Off. Rating Raw"), RawO.Rk = rank("Off. Rating Raw"),
+          AdjD = value("Def. Rating Adjusted"), AdjD.Rk = rank("Def. Rating Adjusted"),
+          RawD = value("Def. Rating Raw"), RawD.Rk = rank("Def. Rating Raw")
+        ) %>%
+          dplyr::filter(!is.na(.data$AdjO)) %>%
+          dplyr::mutate(
+            "NCAA_Seed" = .kp_team_seed(.data$Team),
+            "Team" = .kp_team_name(.data$Team),
+            "Year" = year
+          )
 
         ### Store Data
         if (year == min_year) {
@@ -303,7 +241,7 @@ kp_fourfactors <- function(min_year, max_year = most_recent_mbb_season()) {
           "y=", year
         )
         page <- .kp_get_page(browser, url)
-        Sys.sleep(5)
+        .kp_pause()
         header_cols <- c(
           "Team", "Conf", "AdjT", "AdjT.Rk",
           "AdjO", "AdjO.Rk", "Off.eFG.Pct", "Off.eFG.Pct.Rk",
@@ -413,7 +351,7 @@ kp_pointdist <- function(min_year, max_year = most_recent_mbb_season()) {
         )
 
         page <- .kp_get_page(browser, url)
-        Sys.sleep(5)
+        .kp_pause()
         header_cols <- c(
           "Team", "Conf",
           "Off.FT.Pct", "Off.FT.Pct.Rk",
@@ -522,7 +460,7 @@ kp_height <- function(min_year, max_year = most_recent_mbb_season()) {
         )
 
         page <- .kp_get_page(browser, url)
-        Sys.sleep(5)
+        .kp_pause()
         if (year < 2008) {
           header_cols <- c(
             "Team", "Conf",
@@ -688,7 +626,7 @@ kp_foul_trouble <- function(min_year, max_year = most_recent_mbb_season()) {
         )
 
         page <- .kp_get_page(browser, url)
-        Sys.sleep(5)
+        .kp_pause()
         header_cols <- c(
           "Team", "Conf", "TwoFoulParticpation.Pct",
           "TwoFoulParticpation.Pct.Rk", "Adj2FP", "Adj2FP.Rk",
@@ -793,56 +731,13 @@ kp_teamstats <- function(min_year, max_year = most_recent_mbb_season()) {
         )
 
         page <- .kp_get_page(browser, url)
-        Sys.sleep(5)
-        header_cols <- c(
-          "Team", "Conf",
-          "Off.FG_3.Pct", "Off.FG_3.Pct.Rk",
-          "Off.FG_2.Pct", "Off.FG_2.Pct.Rk",
-          "Off.FT.Pct", "Off.FT.Pct.Rk",
-          "Off.Blk.Pct", "Off.Blk.Pct.Rk",
-          "Off.Stl.Pct", "Off.Stl.Pct.Rk",
-          "Off.NonStl.Pct", "Off.NonStl.Pct.Rk",
-          "Off.A.Pct", "Off.A.Pct.Rk",
-          "Off.FG_3A.Pct", "Off.FG_3A.Pct.Rk",
-          "AdjO", "AdjO.Rk"
-        )
-
-        x <- (page %>%
-          rvest::html_elements(css = "#ratings-table"))[[1]] %>%
-          rvest::html_table()
-
-        x <- x[, 1:20]
-
-        colnames(x) <- header_cols
-
-        suppressWarnings(
-          x <- x %>%
-            dplyr::filter(!is.na(as.numeric(.data$Off.FG_3.Pct)))
-        )
-
-        x <- dplyr::mutate(x,
-          "NCAA_Seed" = NA_integer_,
-          "NCAA_Seed" = sapply(.data$Team, function(arg) {
-            as.numeric(gsub("[^0-9]", "", arg))
-          }),
-          "Team" = sapply(.data$Team, function(arg) {
-            stringr::str_trim(stringr::str_replace(stringr::str_remove(arg, "\\d+| \\*| \\*+"), "\\*+", ""))
-          }),
-          "Year" = year
-        ) %>%
-          dplyr::mutate_at(
-            c(
-              "Off.FG_3.Pct", "Off.FG_3.Pct.Rk",
-              "Off.FG_2.Pct", "Off.FG_2.Pct.Rk",
-              "Off.FT.Pct", "Off.FT.Pct.Rk",
-              "Off.Blk.Pct", "Off.Blk.Pct.Rk",
-              "Off.Stl.Pct", "Off.Stl.Pct.Rk",
-              "Off.NonStl.Pct", "Off.NonStl.Pct.Rk",
-              "Off.A.Pct", "Off.A.Pct.Rk",
-              "Off.FG_3A.Pct", "Off.FG_3A.Pct.Rk", "AdjO", "AdjO.Rk", "Year"
-            ), as.numeric
-          ) %>%
-          as.data.frame()
+        .kp_pause()
+        x <- .kp_teamstats_table(page, "Off", "AdjO") %>%
+          dplyr::mutate(
+            "NCAA_Seed" = .kp_team_seed(.data$Team),
+            "Team" = .kp_team_name(.data$Team),
+            "Year" = year
+          )
         ### Pull Data
         url <- paste0(
           "https://kenpom.com/teamstats.php?",
@@ -850,55 +745,11 @@ kp_teamstats <- function(min_year, max_year = most_recent_mbb_season()) {
         )
 
         page <- .kp_get_page(browser, url)
-        d_header_cols <- c(
-          "Team", "Conf",
-          "Def.FG_3.Pct", "Def.FG_3.Pct.Rk",
-          "Def.FG_2.Pct", "Def.FG_2.Pct.Rk",
-          "Def.FT.Pct", "Def.FT.Pct.Rk",
-          "Def.Blk.Pct", "Def.Blk.Pct.Rk",
-          "Def.Stl.Pct", "Def.Stl.Pct.Rk",
-          "Def.NonStl.Pct", "Def.NonStl.Pct.Rk",
-          "Def.A.Pct", "Def.A.Pct.Rk",
-          "Def.FG_3A.Pct", "Def.FG_3A.Pct.Rk",
-          "AdjD", "AdjD.Rk"
-        )
-
-        y <- (page %>%
-          rvest::html_elements(css = "#ratings-table"))[[1]] %>%
-          rvest::html_table()
-
-        y <- y[, 1:20]
-
-        colnames(y) <- d_header_cols
-
-        suppressWarnings(
-          y <- y %>%
-            dplyr::filter(!is.na(as.numeric(.data$Def.FG_3.Pct)))
-        )
-
-        y <- y %>%
-          dplyr::mutate_at(
-            c(
-              "Def.FG_3.Pct", "Def.FG_3.Pct.Rk",
-              "Def.FG_2.Pct", "Def.FG_2.Pct.Rk",
-              "Def.FT.Pct", "Def.FT.Pct.Rk",
-              "Def.Blk.Pct", "Def.Blk.Pct.Rk",
-              "Def.Stl.Pct", "Def.Stl.Pct.Rk",
-              "Def.NonStl.Pct", "Def.NonStl.Pct.Rk",
-              "Def.A.Pct", "Def.A.Pct.Rk",
-              "Def.FG_3A.Pct", "Def.FG_3A.Pct.Rk",
-              "AdjD", "AdjD.Rk"
-            ), as.numeric
-          ) %>%
+        y <- .kp_teamstats_table(page, "Def", "AdjD") %>%
           dplyr::mutate(
-            "Team" = sapply(.data$Team, function(arg) {
-              stringr::str_trim(stringr::str_replace(stringr::str_remove(arg, "\\d+| \\*| \\*+"), "\\*+", ""))
-            }),
+            "Team" = .kp_team_name(.data$Team),
             "Year" = year
-          ) %>%
-          as.data.frame()
-
-
+          )
 
         ### Store Data
         if (year == min_year) {
@@ -991,18 +842,23 @@ kp_playerstats <- function(metric = "eFG", conf = NULL, conf_only = FALSE, year 
         cli::cli_abort("Enter valid year as a number (YYYY), data only goes back to 2004")
       }
 
+      # each filter goes in the URL only when it is asked for
+      filters <- paste0(
+        if (!is.null(conf)) paste0("&f=", conf),
+        if (isTRUE(conf_only)) "&c=c"
+      )
+
       if (metric == "ORtg") {
         ### Pull Data
         url <- paste0(
           "https://kenpom.com/playerstats.php?",
           "y=", year,
           "&s=", metric_url,
-          "&f=", conf,
-          "&c=", conf_only
+          filters
         )
 
         page <- .kp_get_page(browser, url)
-        Sys.sleep(5)
+        .kp_pause()
         header_cols <- c(
           "Rk", "Player", "Team", metric,
           "Hgt", "Wgt", "Yr"
@@ -1045,12 +901,11 @@ kp_playerstats <- function(metric = "eFG", conf = NULL, conf_only = FALSE, year 
           "https://kenpom.com/playerstats.php?",
           "y=", year,
           "&s=", metric_url,
-          "&f=", conf,
-          "&c=", conf_only
+          filters
         )
 
         page <- .kp_get_page(browser, url)
-        Sys.sleep(5)
+        .kp_pause()
         header_cols <- c(
           "Rk", "Player", "Team", metric,
           "Hgt", "Wgt", "Yr"
@@ -1133,7 +988,7 @@ kp_kpoy <- function(year = most_recent_mbb_season()) {
       )
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       y <- list()
       for (i in 1:2) {
         groups <- c("kPoY Rating", "Game MVP Leaders")

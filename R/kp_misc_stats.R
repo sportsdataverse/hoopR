@@ -27,7 +27,7 @@ kp_trends <- function() {
       ### Pull Data
       url <- "https://kenpom.com/trends.php"
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       header_cols <- c(
         "Season", "Efficiency", "Tempo", "eFG.Pct", "TO.Pct",
         "OR.Pct", "FTRate", "FG_2.Pct", "FG_3.Pct", "FG_3A.Pct", "FT.Pct",
@@ -101,7 +101,7 @@ kp_officials <- function(year = most_recent_mbb_season()) {
       ### Pull Data
       url <- paste0("https://kenpom.com/officials.php?y=", year)
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       header_cols <- c(
         "Rk", "OfficialName", "RefRating", "Gms", "Last.Game",
         "Last.Game.1", "Last.Game.2"
@@ -120,6 +120,8 @@ kp_officials <- function(year = most_recent_mbb_season()) {
             dplyr::filter(!is.na(as.numeric(.data$RefRating)))
         )
       x <- dplyr::mutate(x,
+        # the page prints fouls above average (FAA) after the name
+        "OfficialName" = stringr::str_remove(.data$OfficialName, "\\s*[+-]?\\d+\\.\\d+$"),
         "Year" = year
       )
       suppressWarnings(
@@ -181,7 +183,7 @@ kp_referee <- function(referee, year) {
         "&y=", year
       )
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       header_cols <- c(
         "GameNumber", "Date", "Time (ET)", "Game", "Location",
         "Venue", "Conference", "ThrillScore"
@@ -248,7 +250,7 @@ kp_hca <- function() {
 
       url <- paste0("https://kenpom.com/hca.php")
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       header_cols <- c(
         "Team", "Conf", "HCA", "HCA.Rk", "PF", "PF.Rk", "Pts", "Pts.Rk", "NST", "NST.Rk",
         "Blk", "Blk.Rk", "Elev", "Elev.Rk"
@@ -320,7 +322,7 @@ kp_arenas <- function(year = most_recent_mbb_season()) {
       url <- paste0("https://kenpom.com/arenas.php?y=", year)
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       header_cols <- c(
         "Rk", "Team", "Conf", "Arena",
         "Alternate"
@@ -395,7 +397,7 @@ kp_game_attrs <- function(
         "&s=", attr
       )
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       header_cols <- c(
         "Rk", "Data", "Game",
         "col", "Location", "Conf",
@@ -464,7 +466,7 @@ kp_fanmatch <- function(date) {
         "d=", date
       )
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       header_cols <- c(
         "Game", "Prediction", "Time(ET)",
         "Location", "ThrillScore", "Comeback", "Excitement"
