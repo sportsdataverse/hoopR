@@ -98,7 +98,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_injuries()
 #> ── ESPN NBA Injury Information from ESPN.com ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 08:30:59 UTC
+#> ℹ Data updated: 2026-12-22 09:46:11 UTC
 #> # A tibble: 112 × 12
 #>    team_id athlete_id athlete_name  position status date  type  side  returns_at
 #>    <chr>   <chr>      <chr>         <chr>    <chr>  <chr> <chr> <chr> <chr>     

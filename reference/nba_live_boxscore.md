@@ -65,7 +65,10 @@ nba_live_boxscore(game_id, ...)
   If TRUE (default), on-court player IDs are added for each play event.
   V3 uses
   [`nba_gamerotation()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv3.md)
-  stint data; V2 infers lineups from substitution events.
+  stint data, or the substitutions of a game it does not cover; V2
+  infers lineups from substitution events. A V3 substitution row has the
+  lineup after it. A player who cannot be told is `NA`, as are all ten
+  without a rotation and a box score.
 
 - version:
 

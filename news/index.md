@@ -447,6 +447,20 @@ in full in the sections below.
   / `_lineup()` / `_player()` / `_shots()` (`nba_play_context`,
   regular-season transition and halfcourt splits, 1997 on). The
   shot-make model’s `xfg` is not validated before 2018-19.
+- Four loaders for the season tables hoopR-mbb-data and hoopR-nba-data
+  build from the box scores and the shots, named as in
+  sportsdataverse-py (seasons are END years):
+  [`load_mbb_rolling_windows()`](https://hoopR.sportsdataverse.org/reference/load_mbb_rolling_windows.md)
+  (every Division I shooter’s field-goal and three-point percentage over
+  his last 50 and 200 attempts, 2006 on),
+  [`load_ncaa_mbb_metric_curves()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_metric_curves.md)
+  (field-goal percentage by shot distance for the league, each team and
+  each player, 2019 on), and
+  [`load_mbb_percentiles()`](https://hoopR.sportsdataverse.org/reference/load_mbb_percentiles.md)
+  (2005 on) /
+  [`load_nba_percentiles()`](https://hoopR.sportsdataverse.org/reference/load_nba_percentiles.md)
+  (1994 on), the 1st to 99th percentile of a season’s team-games for 24
+  box-score rates.
 
 #### **Game story**
 
@@ -741,6 +755,22 @@ in full in the sections below.
   itself.
   [`nba_player_crosswalk()`](https://hoopR.sportsdataverse.org/reference/nba_player_crosswalk.md)
   carries on when one team’s NBA Stats or Fox roster is missing.
+
+- `nba_pbp(version = "v3")`, the default, returns the right players on
+  court when a play and a substitution share a clock time. Every play at
+  that time got the lineup after the substitution, so on 12% of fouls in
+  the 66 games checked, the player charged with it was not among the
+  five. The lineups are now those of sportsdataverse-py: a play before
+  the team’s substitution has the lineup before it, and the clock’s
+  tenths of a second count. A game whose `gamerotation` is missing or
+  does not add up to five players for the whole game (about 1% of them)
+  gets its lineups from the substitutions instead of wrong ones or `NA`.
+
+- [`nba_pbp()`](https://hoopR.sportsdataverse.org/reference/nba_live_boxscore.md)
+  names the right assister, stealer, blocker and incoming player when
+  both teams have a player of that last name. The first one in the box
+  score was taken, an opponent about 1% of the time. A name that still
+  fits several players gives `NA`.
 
 - `nba_pbp(version = "v2")` returns the right `minute_game` and
   `time_remaining`. The seconds were added with the wrong sign, so

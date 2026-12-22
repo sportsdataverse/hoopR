@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 08:31:00 UTC
+#> ℹ Data updated: 2026-12-22 09:46:12 UTC
 #> # A tibble: 5 × 8
 #>         id type  headline       description published premium link_web league_id
 #>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50855202 Recap Kent State ra… — Christia… 2026-12-… FALSE   http://… 41       
-#> 2 50855137 Recap Mark Lavrenov… — Mark Lav… 2026-12-… FALSE   http://… 41       
-#> 3 50855014 Recap Montana wins … — Clayton … 2026-12-… FALSE   http://… 41       
-#> 4 50854962 Recap Avery Thomas … — Avery Th… 2026-12-… FALSE   http://… 41       
-#> 5 50854953 Recap Kinziger's 25… — Johnny K… 2026-12-… FALSE   http://… 41       
+#> 1 50856202 Media Rueben Chinye… Chinyelu j… 2026-12-… FALSE   https:/… 41       
+#> 2 50856192 Media 'Tis the Seas… SEC Networ… 2026-12-… FALSE   https:/… 41       
+#> 3 50856086 Media Todd Golden w… Golden joi… 2026-12-… FALSE   https:/… 41       
+#> 4 50855202 Recap Kent State ra… — Christia… 2026-12-… FALSE   http://… 41       
+#> 5 50855137 Recap Mark Lavrenov… — Mark Lav… 2026-12-… FALSE   http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 08:31:00 UTC
+#> ℹ Data updated: 2026-12-22 09:46:12 UTC
 #> # A tibble: 5 × 8
 #>         id type    headline     description published premium link_web league_id
 #>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50855592 Preview Philadelphi… Houston Ro… 2026-12-… FALSE   http://… 46       
-#> 2 50855591 Preview Powell lead… Chicago Bu… 2026-12-… FALSE   http://… 46       
-#> 3 50855590 Preview Orlando tak… Charlotte … 2026-12-… FALSE   http://… 46       
-#> 4 50855588 Preview New York ho… Utah Jazz … 2026-12-… FALSE   http://… 46       
-#> 5 50855587 Preview Booker lead… Indiana Pa… 2026-12-… FALSE   http://… 46       
+#> 1 50856303 Preview Los Angeles… Denver Nug… 2026-12-… FALSE   http://… 46       
+#> 2 50855592 Preview Philadelphi… Houston Ro… 2026-12-… FALSE   http://… 46       
+#> 3 50855591 Preview Powell lead… Chicago Bu… 2026-12-… FALSE   http://… 46       
+#> 4 50855590 Preview Orlando tak… Charlotte … 2026-12-… FALSE   http://… 46       
+#> 5 50855588 Preview New York ho… Utah Jazz … 2026-12-… FALSE   http://… 46       
 # }
 ```

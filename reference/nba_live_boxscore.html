@@ -189,7 +189,9 @@ Get NBA Stats API Live Boxscore"><meta property="og:image" content="https://raw.
 
 <dt id="arg-on-court">on_court<a class="anchor" aria-label="anchor" href="#arg-on-court"></a></dt>
 <dd><p>If TRUE (default), on-court player IDs are added for each play event.
-V3 uses <code><a href="nba_boxscoretraditionalv3.html">nba_gamerotation()</a></code> stint data; V2 infers lineups from substitution events.</p></dd>
+V3 uses <code><a href="nba_boxscoretraditionalv3.html">nba_gamerotation()</a></code> stint data, or the substitutions of a game it does not cover;
+V2 infers lineups from substitution events. A V3 substitution row has the lineup after it. A
+player who cannot be told is <code>NA</code>, as are all ten without a rotation and a box score.</p></dd>
 
 
 <dt id="arg-version">version<a class="anchor" aria-label="anchor" href="#arg-version"></a></dt>

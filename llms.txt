@@ -386,6 +386,11 @@ Data
 
   **Load hoopR NBA depth charts**
 
+- [`load_nba_percentiles()`](https://hoopR.sportsdataverse.org/reference/load_nba_percentiles.md)
+  :
+
+  **Load the NBA team-game percentiles**
+
 - [`update_nba_db()`](https://hoopR.sportsdataverse.org/reference/update_nba_db.md)
   :
 
@@ -500,6 +505,17 @@ College Basketball Data
 
   **Load hoopR men's college basketball play-by-play**
 
+- [`load_mbb_rolling_windows()`](https://hoopR.sportsdataverse.org/reference/load_mbb_rolling_windows.md)
+  :
+
+  **Load men's college basketball shooting form over rolling shot
+  windows**
+
+- [`load_mbb_percentiles()`](https://hoopR.sportsdataverse.org/reference/load_mbb_percentiles.md)
+  :
+
+  **Load men's college basketball team-game percentiles**
+
 - [`update_mbb_db()`](https://hoopR.sportsdataverse.org/reference/update_mbb_db.md)
   :
 
@@ -527,6 +543,12 @@ engine’s published output on sportsdataverse-data
 
   **Load cleaned NCAA men's college basketball play-by-play from the
   data repo**
+
+- [`load_ncaa_mbb_metric_curves()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_metric_curves.md)
+  :
+
+  **Load men's college basketball field-goal percentage by shot
+  distance**
 
 ### Model Dataset Loaders
 

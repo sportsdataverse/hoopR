@@ -394,6 +394,11 @@ all Division I stints per season, distinct from
 starts with the 2011 season. The default season falls back to the newest
 published one, with a message, until its file is published.
 
+## See also
+
+Other NCAA MBB loader functions:
+[`load_ncaa_mbb_metric_curves()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_metric_curves.md)
+
 ## Author
 
 Saiem Gilani
