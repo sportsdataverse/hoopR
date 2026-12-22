@@ -282,7 +282,8 @@
   }
 
   out <- matrix(NA_real_, nrow = nrow(rows), ncol = 5)
-  five <- starters
+  # older WNBA box scores give every player a position, so they name no starters
+  five <- if (length(starters) == 5) starters else numeric(0)
   for (p in unique(rows$period)) {
     in_period <- which(rows$period == p)
     if (p != rows$period[1] || length(five) != 5) {
@@ -294,36 +295,35 @@
       for (id in five) start <- seat(start, id, came_on)
       five <- start[1:5]
     }
-    # 0 is a place left empty on purpose: the gap filling below leaves it alone
+    # Who holds a place can stay unknown (NA) after a substitution whose incoming player fits
+    # two names. The first player to act, or to go off, without a place held it all along.
+    # 0 marks a place that opened because the walk had someone on court who was not.
+    unknown <- function(five) match(TRUE, is.na(five) | five == 0)
     for (i in in_period) {
+      acting <- if (rows$own_sub[i]) rows$id[i] else shown(i)
+      for (id in setdiff(stats::na.omit(acting), five)) {
+        place <- unknown(five)
+        if (is.na(place)) next
+        if (is.na(five[place])) {
+          held <- in_period[in_period < i]
+          held <- held[held > max(0, held[!is.na(out[held, place])])]
+          out[held[rowSums(out[held, , drop = FALSE] == id, na.rm = TRUE) == 0], place] <- id
+        }
+        five[place] <- id
+      }
       if (rows$own_sub[i]) {
         coming <- incoming(i, five)
         place <- match(rows$id[i], five)
         if (!is.na(place)) {
-          five[place] <- if (coming %in% five & !is.na(coming)) 0 else coming
+          five[place] <- if (!is.na(coming) && coming %in% five) 0 else coming
         } else if (!is.na(coming) && !coming %in% five) {
-          five[match(TRUE, is.na(five) | five == 0)] <- coming
-        }
-      } else {
-        for (id in setdiff(shown(i), five)) {
-          empty <- match(TRUE, is.na(five) | five == 0)
-          if (!is.na(empty)) five[empty] <- id
+          five[unknown(five)] <- coming
         }
       }
       out[i, ] <- five[1:5]
     }
   }
 
-  # A place whose player could not be named keeps its last player (else its next one),
-  # unless he is on court in another place by then
-  for (k in seq_len(5)) {
-    known <- which(!is.na(out[, k]))
-    gaps <- which(is.na(out[, k]))
-    if (length(known) == 0 || length(gaps) == 0) next
-    fill <- out[known[pmax(findInterval(gaps, known), 1)], k]
-    taken <- rowSums(out[gaps, -k, drop = FALSE] == fill, na.rm = TRUE) > 0
-    out[gaps[!taken], k] <- fill[!taken]
-  }
   out[out %in% 0] <- NA_real_
   t(apply(out, 1, sort, na.last = TRUE))
 }

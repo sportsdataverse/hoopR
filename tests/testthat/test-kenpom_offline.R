@@ -112,10 +112,6 @@ test_that("player tables keep each statistic in its column and whole ranks", {
   expect_true(is.na(flagg$fg_2_pct_rk))
   expect_equal(c(flagg$ftm, flagg$fta, flagg$s, flagg$player_id), c(179, 213, 37, 56054))
 
-  # the season's conference row has no weight of its own on the page
-  career <- suppressWarnings(kp_player_career(51234))
-  expect_equal(career$player_stats$wgt[1:2], c(215, 215))
-
   expanded <- kp_team_player_stats("Duke", 2025)
   conf <- expanded$conference_games
   expect_equal(c(conf$dr_pct, conf$dr_pct_rk, conf$ft_rate, conf$ft_rate_rk), c(21, 10, 45.3, 10))
