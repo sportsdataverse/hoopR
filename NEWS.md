@@ -72,6 +72,10 @@ the sections below.
 * `nba_shot_zones()` classes more shots as `restricted_area` (sportsdataverse-py's
   shared rim; see "Behavior changes"); none leave it.
 * `nba_playerprofilev2()` defaults `league_id` to `"00"`, not an empty string.
+* `kp_opptracker()` returns `off_ft_pct` and `off_ft_pct_rk` where it returned
+  `off_blk_pct` and `off_blk_pct_rk`: KenPom's page shows free throws there, not blocks.
+* `espn_nba_injuries()` and `espn_mbb_injuries()` return a row per injured player, not a
+  row per team.
 * The `SeasonHighs` and `CareerHighs` sets of `nba_playerprofilev2()` and
   `nba_playercareerstats()` always name the value column `STAT_VALUE`, also where the
   API sends `STATS_VALUE`.
