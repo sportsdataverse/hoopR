@@ -22,12 +22,19 @@
   # the shared rim (R/shot_rim.R): the type text decides a shot with no location. A whole-frame vector, so the
   # frame is ungrouped first (a grouped frame would recycle it per group)
   pbp <- dplyr::ungroup(pbp)
-  rim <-.is_rim(.rim_distance_ft(pbp), if ("sub_type" %in% names(pbp)) pbp$sub_type)
+  rim <- .is_rim(.rim_distance_ft(pbp), if ("sub_type" %in% names(pbp)) pbp$sub_type)
+  # a field goal by the V3 `is_field_goal` flag, which the release rows carry too: their `event_type` is a name
+  # ("made_shot"), not nba_pbp()'s V2 code, the fallback where the flag is absent
+  field_goal <- if ("is_field_goal" %in% names(pbp)) {
+    as.numeric(pbp$is_field_goal) %in% 1
+  } else {
+    pbp$event_type %in% c("1", "2")
+  }
   pbp <- dplyr::mutate(
     pbp,
     shot_zone = dplyr::case_when(
       # Rule 1: non-FG rows → NA
-      !(.data$event_type %in% c("1", "2")) ~ NA_character_,
+      !.env$field_goal ~ NA_character_,
       # Rule 2: corner 3 — abs(x) >= 220 AND y <= 87.5
       .data$shot_value == 3L & abs(.data$x_legacy) >= 220 & .data$y_legacy <= 87.5 ~ "corner_3",
       # Rule 3: any other 3-pointer

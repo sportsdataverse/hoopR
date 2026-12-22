@@ -5,7 +5,7 @@
 ## smoke test for nba_shot_zones().
 ##
 ## Classification contract mirrors sdv-py add_shot_zones() (Phase 6d port):
-##   FG rows: event_type %in% c("1", "2")
+##   FG rows: is_field_goal == 1 (no such column: event_type %in% c("1", "2"))
 ##   Rule 1: NOT FG → NA
 ##   Rule 2: shot_value == 3 & abs(x_legacy) >= 220 & y_legacy <= 87.5 → "corner_3"
 ##   Rule 3: shot_value == 3 (other) → "above_the_break_3"
@@ -233,4 +233,18 @@ test_that("nba_shot_zones() returns a valid shot-zone frame (live)", {
   expect_true(length(nonna_zones) > 0,
               label = "nba_shot_zones classifies at least one FG in a real game")
   Sys.sleep(3)
+})
+
+test_that(".add_shot_zones() gives sportsdataverse-py's zones on release rows", {
+  skip_if_not_installed("arrow")
+  # fixtures/pbp_canonical/README.md; the release's event_type is a name ("made_shot"), so only is_field_goal
+  # marks its shots
+  for (league in c("nba", "wnba")) {
+    pbp <- .read_pbp_canonical(paste0(league, "_pbp"))
+    want <- .read_pbp_canonical(paste0("expected_nba_shot_zones_", league))
+    expect_false(any(pbp$event_type %in% c("1", "2")))
+    expect_identical(as.character(pbp$game_id), as.character(want$game_id))
+    expect_identical(as.numeric(pbp$order_index), as.numeric(want$order_index))
+    expect_identical(.add_shot_zones(pbp)$shot_zone, want$shot_zone, label = league)
+  }
 })
