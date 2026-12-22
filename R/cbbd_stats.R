@@ -226,7 +226,8 @@ cbbd_stats_player_shooting_season <- function(season = most_recent_mbb_season(),
 #' Upstream does not serve every season: it answers HTTP 422, "Player summaries
 #' are unavailable for this season", for the others, and the function reports
 #' that and returns an empty `data.frame()`. On 2026-12-22 it gave that answer
-#' for 2024 through 2027.
+#' for 2024 through 2027, so the columns below follow the API specification and
+#' have not been checked against a response.
 #' @param season (*integer* required): Season, 4-digit ending-year (e.g. `2025`).
 #'   Defaults to `most_recent_mbb_season()`.
 #' @param athlete_id (*integer* optional): CollegeBasketballData athlete id

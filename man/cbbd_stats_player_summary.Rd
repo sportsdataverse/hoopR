@@ -61,7 +61,8 @@ page as \code{cursor} to get the next. The endpoint needs a Patreon Tier 2 key.
 Upstream does not serve every season: it answers HTTP 422, "Player summaries
 are unavailable for this season", for the others, and the function reports
 that and returns an empty \code{data.frame()}. On 2026-12-22 it gave that answer
-for 2024 through 2027.
+for 2024 through 2027, so the columns below follow the API specification and
+have not been checked against a response.
 }
 \examples{
 \donttest{
