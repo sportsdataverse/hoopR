@@ -136,7 +136,15 @@ pl_query <- function(q) if (length(q)) lapply(q, as.character)[order(names(q))] 
 
 # ------------------------------------------------------------------ parity
 
+# .PLEAGUE_PARSERS holds copies made while the package was built, which covr does not trace; look
+# the parsers up again so the lines a test runs are the lines it is credited with.
+pl_parsers_now <- function() {
+  shorts <- names(.PLEAGUE_PARSERS)
+  stats::setNames(lapply(shorts, function(short) get(paste0(".pleague_parse_", short), asNamespace("hoopR"))), shorts)
+}
+
 test_that("every wrapper matches sdv-py's frame on the same fixtures (columns, dtypes, cells, requests)", {
+  local_mocked_bindings(.PLEAGUE_PARSERS = pl_parsers_now(), .package = "hoopR")
   wrappers <- grep("^pleague_", getNamespaceExports("hoopR"), value = TRUE)
   expect_setequal(unique(vapply(pl_cases, `[[`, "", "fn")), wrappers)
   expect_length(wrappers, 19L)
@@ -207,6 +215,7 @@ test_that("an empty or malformed payload parses to a typed zero-row tibble", {
 })
 
 test_that("the play-by-play vocabulary is the 82 observed phrases plus the unlabelled row", {
+  expect_identical(.pleague_actions(), .PLEAGUE_ACTIONS)
   tab <- .pleague_action_table()
   expect_identical(nrow(tab), 83L)
   expect_identical(sum(tab$events), 258183L)

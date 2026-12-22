@@ -70,7 +70,26 @@ nbl_expect_parity <- function(df, key) {
   testthat::expect_identical(bad, character(), label = paste(key, "cell mismatches"))
 }
 
+# .NBL_SHAPES rebuilt from the package's own definition, with the functions as they are now
+nbl_shapes_now <- function() {
+  shapes <- .NBL_SHAPES
+  now <- list(
+    parse_nbl_rosetta_seasons = .nbl_list_shape("season", c(year = "season_year")),
+    parse_nbl_rosetta_matches = .nbl_matches_shape,
+    parse_nbl_rosetta_next_matches = .nbl_next_matches_shape,
+    parse_nbl_rosetta_match = .nbl_match_shape,
+    parse_nbl_rosetta_match_player_box = .nbl_block_shape("player_match_statistics", .nbl_stat_line),
+    parse_nbl_rosetta_match_team_box = .nbl_block_shape("team_match_statistics", .nbl_stat_line),
+    parse_nbl_rosetta_match_pbp = .nbl_pbp_shape
+  )
+  shapes[names(now)] <- now
+  shapes
+}
+
 test_that("every wrapper matches the sdv-py frame on every fixture (parity)", {
+  # .NBL_SHAPES holds copies made while the package was built, which covr does not trace; look the
+  # row builders up again so the lines this test runs are the lines it is credited with
+  testthat::local_mocked_bindings(.NBL_SHAPES = nbl_shapes_now())
   for (key in names(nbl_parity)) {
     meta <- nbl_parity[[key]]
     short <- strsplit(key, "--", fixed = TRUE)[[1]][[1]]
