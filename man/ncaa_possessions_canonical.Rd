@@ -20,27 +20,27 @@ A data frame.
   game_id \tab character \tab The contest id (\code{contest_id}), under the NBA name. \cr
   possession_number \tab integer \tab The possession's number in the contest (\code{poss_num}), under the NBA name. \cr
   number_in_period \tab integer \tab The possession's place in its period, 1 for the first. \cr
-  home_team_id \tab integer \tab The home team's ESPN id, Int64; null for a non-Division I team, which has none. \cr
-  away_team_id \tab integer \tab The away team's ESPN id, Int64; null for a non-Division I team, which has none. \cr
-  offense_team_id \tab integer \tab The ESPN id of the team with the ball (\code{poss_team}), Int64; null for a non-Division I team. \cr
-  defense_team_id \tab integer \tab The ESPN id of the team without the ball, Int64; null for a non-Division I team. \cr
-  is_home_offense \tab logical \tab True when the home team has the ball (\code{poss_team} is \code{home}). \cr
-  off_player_1_id \tab character \tab The offense's on-floor player 1 of 5, a stats.ncaa.org player id (String, as in \code{\{home,away\}_1_player_id}); null where the release has none. \cr
-  off_player_2_id \tab character \tab The offense's on-floor player 2 of 5, a stats.ncaa.org player id (String, as in \code{\{home,away\}_2_player_id}); null where the release has none. \cr
-  off_player_3_id \tab character \tab The offense's on-floor player 3 of 5, a stats.ncaa.org player id (String, as in \code{\{home,away\}_3_player_id}); null where the release has none. \cr
-  off_player_4_id \tab character \tab The offense's on-floor player 4 of 5, a stats.ncaa.org player id (String, as in \code{\{home,away\}_4_player_id}); null where the release has none. \cr
-  off_player_5_id \tab character \tab The offense's on-floor player 5 of 5, a stats.ncaa.org player id (String, as in \code{\{home,away\}_5_player_id}); null where the release has none. \cr
-  def_player_1_id \tab character \tab The defense's on-floor player 1 of 5, a stats.ncaa.org player id (String, as in \code{\{home,away\}_1_player_id}); null where the release has none. \cr
-  def_player_2_id \tab character \tab The defense's on-floor player 2 of 5, a stats.ncaa.org player id (String, as in \code{\{home,away\}_2_player_id}); null where the release has none. \cr
-  def_player_3_id \tab character \tab The defense's on-floor player 3 of 5, a stats.ncaa.org player id (String, as in \code{\{home,away\}_3_player_id}); null where the release has none. \cr
-  def_player_4_id \tab character \tab The defense's on-floor player 4 of 5, a stats.ncaa.org player id (String, as in \code{\{home,away\}_4_player_id}); null where the release has none. \cr
-  def_player_5_id \tab character \tab The defense's on-floor player 5 of 5, a stats.ncaa.org player id (String, as in \code{\{home,away\}_5_player_id}); null where the release has none. \cr
+  home_team_id \tab integer \tab The home team's ESPN id, integer; \code{NA} for a non-Division I team, which has none. \cr
+  away_team_id \tab integer \tab The away team's ESPN id, integer; \code{NA} for a non-Division I team, which has none. \cr
+  offense_team_id \tab integer \tab The ESPN id of the team with the ball (\code{poss_team}), integer; \code{NA} for a non-Division I team. \cr
+  defense_team_id \tab integer \tab The ESPN id of the team without the ball, integer; \code{NA} for a non-Division I team. \cr
+  is_home_offense \tab logical \tab \code{TRUE} when the home team has the ball (\code{poss_team} is \code{home}). \cr
+  off_player_1_id \tab character \tab The offense's on-floor player 1 of 5, a stats.ncaa.org player id (character, as in \code{\{home,away\}_1_player_id}); \code{NA} where the release has none. \cr
+  off_player_2_id \tab character \tab The offense's on-floor player 2 of 5, a stats.ncaa.org player id (character, as in \code{\{home,away\}_2_player_id}); \code{NA} where the release has none. \cr
+  off_player_3_id \tab character \tab The offense's on-floor player 3 of 5, a stats.ncaa.org player id (character, as in \code{\{home,away\}_3_player_id}); \code{NA} where the release has none. \cr
+  off_player_4_id \tab character \tab The offense's on-floor player 4 of 5, a stats.ncaa.org player id (character, as in \code{\{home,away\}_4_player_id}); \code{NA} where the release has none. \cr
+  off_player_5_id \tab character \tab The offense's on-floor player 5 of 5, a stats.ncaa.org player id (character, as in \code{\{home,away\}_5_player_id}); \code{NA} where the release has none. \cr
+  def_player_1_id \tab character \tab The defense's on-floor player 1 of 5, a stats.ncaa.org player id (character, as in \code{\{home,away\}_1_player_id}); \code{NA} where the release has none. \cr
+  def_player_2_id \tab character \tab The defense's on-floor player 2 of 5, a stats.ncaa.org player id (character, as in \code{\{home,away\}_2_player_id}); \code{NA} where the release has none. \cr
+  def_player_3_id \tab character \tab The defense's on-floor player 3 of 5, a stats.ncaa.org player id (character, as in \code{\{home,away\}_3_player_id}); \code{NA} where the release has none. \cr
+  def_player_4_id \tab character \tab The defense's on-floor player 4 of 5, a stats.ncaa.org player id (character, as in \code{\{home,away\}_4_player_id}); \code{NA} where the release has none. \cr
+  def_player_5_id \tab character \tab The defense's on-floor player 5 of 5, a stats.ncaa.org player id (character, as in \code{\{home,away\}_5_player_id}); \code{NA} where the release has none. \cr
   start_order_index \tab integer \tab \code{order_index} (\code{ncaa_pbp_canonical}) of the possession's first play-by-play row. \cr
   end_order_index \tab integer \tab \code{order_index} (\code{ncaa_pbp_canonical}) of the possession's last play-by-play row. \cr
   start_seconds_remaining \tab numeric \tab Seconds left in the period at the possession's first play-by-play row (which can come after the change of possession: use \code{duration_seconds} for the length). \cr
   end_seconds_remaining \tab numeric \tab Seconds left in the period at the possession's last play-by-play row. \cr
-  duration_seconds \tab numeric \tab The possession's length in seconds from the change of possession (the release's \code{last_event_time}), Float64. \cr
-  seconds_to_first_shot \tab numeric \tab Seconds from the possession's start to its first field-goal attempt (\code{first_shot_time}), Float64; null with no field-goal attempt. \cr
+  duration_seconds \tab numeric \tab The possession's length in seconds from the change of possession (the release's \code{last_event_time}), double. \cr
+  seconds_to_first_shot \tab numeric \tab Seconds from the possession's start to its first field-goal attempt (\code{first_shot_time}), double; \code{NA} with no field-goal attempt. \cr
   start_score_off \tab integer \tab The offense's score before the possession's first row. \cr
   start_score_def \tab integer \tab The defense's score before the possession's first row. \cr
   points \tab integer \tab The offense's own points in the possession: \code{2 * fg2m + 3 * fg3m + ftm}. The release's \code{pts} also counts the few defense points its play-by-play files under the possession. \cr
@@ -53,10 +53,10 @@ A data frame.
   oreb \tab integer \tab The offense's offensive rebounds in the possession. A team rebound the shooting team takes after its own missed shot (logged Deadball Rebound) counts, looking past a block, foul, steal, substitution or timeout in between; not one at the period's buzzer or after a free throw. An Offensive Rebound row (not a Deadball Rebound) filed under the other team's next possession in the same period counts in the rebounder's possession just before it, when that one has a miss and no defensive rebound of its own and the last live miss (not a free throw with another to come; with no free-throw numbers, as before 2016, every miss is live) was the rebounder's, at most one per live miss it has left unrebounded; when the next possession has no shot, free throw or turnover of its own (a foul or substitution there does not count) and the one after it is the rebounder's (same period, numbered next), it counts in that one instead. \cr
   dreb \tab integer \tab The defense's defensive rebounds in the possession, with its team rebounds (\code{Deadball Rebound}) after the offense's missed field goal, as the offense's own count in \code{oreb}; a defensive rebound the play-by-play files under the rebounder's own next possession counts here when this possession is the other team's, just before it in the same period, with a miss and no defensive rebound of its own. \cr
   tov \tab integer \tab The offense's turnovers in the possession. \cr
-  is_second_chance \tab logical \tab True when the possession has an offensive rebound (\code{oreb > 0}), so a filed-next Offensive Rebound row flags the possession its \code{oreb} goes to under the conditions there: the rebounder's possession after a next possession with no shot, free throw or turnover of its own, where the second chance is played. The NBA possessions release's own flag also requires the rebound to extend the possession. \cr
-  is_transition \tab logical \tab The release's transition flag as a Boolean: the possession's first event comes within 10 seconds of the previous one, after a possession that ended on a terminal event (8 seconds and a field-goal attempt for the NBA). \cr
-  is_garbage_time \tab logical \tab The release's garbage-time flag as a Boolean. \cr
-  is_assisted \tab logical \tab True when an assisted shot falls in the possession (the release counts them, 0 to 2). \cr
+  is_second_chance \tab logical \tab \code{TRUE} when the possession has an offensive rebound (\code{oreb > 0}), so a filed-next Offensive Rebound row flags the possession its \code{oreb} goes to under the conditions there: the rebounder's possession after a next possession with no shot, free throw or turnover of its own, where the second chance is played. The NBA possessions release's own flag also requires the rebound to extend the possession. \cr
+  is_transition \tab logical \tab The release's transition flag as a logical: the possession's first event comes within 10 seconds of the previous one, after a possession that ended on a terminal event (8 seconds and a field-goal attempt for the NBA). \cr
+  is_garbage_time \tab logical \tab The release's garbage-time flag as a logical. \cr
+  is_assisted \tab logical \tab \code{TRUE} when an assisted shot falls in the possession (the release counts them, 0 to 2). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "ncaa_possessions_canonical")} for the column table.}
 

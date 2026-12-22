@@ -28,8 +28,8 @@ Its columns are listed in \link{return_columns}
 \description{
 A club's player season statistics for an edition: totals, averages and per-40 side by side.
 
-One row per player. \verb{total_*} are season counts (\code{Int64}; \code{total_time_played} is seconds, \verb{*_percentage} are
-Float64), \verb{avg_*} per-game averages and \verb{per40_*} per-40-minute rates (Float64). \code{num_games} is games played
+One row per player. \verb{total_*} are season counts (integer; \code{total_time_played} is seconds, \verb{*_percentage} are
+double), \verb{avg_*} per-game averages and \verb{per40_*} per-40-minute rates (double). \code{num_games} is games played
 and \code{starter} games started.
 
 Endpoint: \verb{GET https://api2.acb.com/api/seasondata/TeamProfile/team-stats}

@@ -38,13 +38,13 @@ A \code{hoopR_data} tibble with one row per entity per metric per bin.
   team_id \tab integer \tab stats.nba.com team id (e.g. 1610612737 = Atlanta Hawks). \cr
   id_source \tab character \tab Namespace of \code{entity_id} / \code{team_id} on this row -- "nba_stats" here; the cross-league contract carries "espn", "gsis" and "wnba_stats" elsewhere. \cr
   metric \tab character \tab What the row measures: "fg_pct_by_shot_distance" on metric_curves (field-goal percentage by shot distance in feet); "fg_pct" (window_unit "fga") or "fg3_pct" (window_unit "fg3a") on rolling_windows. \cr
-  down \tab integer \tab Null on every row: the second axis of the football-only success_by_down_distance curve, carried for the cross-league contract. \cr
+  down \tab integer \tab \code{NA} on every row: the second axis of the football-only success_by_down_distance curve, carried for the cross-league contract. \cr
   x_lo \tab numeric \tab Bucket lower edge in feet, inclusive: 1-ft bins from 0 to 35, then 35 and 50. \cr
   x_hi \tab numeric \tab Bucket upper edge in feet, exclusive: x_lo + 1 below 35 ft, then 50 and 95. \cr
   attempts \tab integer \tab Field-goal attempts in the bucket -- regular-season and playoff shots only (season_type_id 2 and 4; play-in and NBA Cup final games are not counted). An empty bucket is absent, never a zero row. \cr
   successes \tab integer \tab Made field goals in the bucket. \cr
   rate \tab numeric \tab successes / attempts, one exact division (no smoothing or prior). \cr
-  epa_per_att \tab numeric \tab Null on every row: shots carry no EPA. Populated on the football twins of this contract. \cr
+  epa_per_att \tab numeric \tab \code{NA} on every row: shots carry no EPA. Populated on the football twins of this contract. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "load_nba_stats_metric_curves")} for the column table.}
 }

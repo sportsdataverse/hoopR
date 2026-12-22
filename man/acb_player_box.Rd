@@ -23,7 +23,7 @@ Per-player box score of a game, per period (quarter 0 = the whole game).
 
 One row per team, period and player. \code{quarter} 0 is the whole game, 1-4 the periods, 5+ overtime (games
 before about 2010 carry only quarter 0). \code{team_side} is home or away (the feed lists the home team first).
-\code{play_time} is \code{'mm:ss'} and \code{seconds_played} the same in seconds; counts are \code{Int64}. \code{player_id} is the
+\code{play_time} is \code{'mm:ss'} and \code{seconds_played} the same in seconds; counts are integers. \code{player_id} is the
 ACB license number; \code{game_role} is the Spanish position.
 
 Endpoint: \verb{GET https://api2.acb.com/api/matchdata/Result/boxscores}

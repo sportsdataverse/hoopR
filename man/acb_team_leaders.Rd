@@ -38,7 +38,7 @@ A club's statistical leaders for an edition and all-time.
 
 One row per scope, metric and rank. \code{scope} is \code{all_time} (club record holders, the API's \code{leaders}) or
 \code{edition} (the selected season, \code{seasonLeaders}); \code{metric} is the API's category (\code{points}, \code{avg_points},
-\code{played_matches}...); \code{value} is a total or an average depending on the metric (Float64). The scope
+\code{played_matches}...); \code{value} is a total or an average depending on the metric (double). The scope
 assignment is inferred from the values.
 
 Endpoint: \verb{GET https://api2.acb.com/api/seasondata/TeamProfile/team-leaders}

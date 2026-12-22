@@ -67,7 +67,7 @@ A \code{hoopR_data} tibble with one row per offense per season (\code{load_nba_p
   halfcourt_poss \tab integer \tab Non-transition possessions (poss - transition_poss). \cr
   pts_per_100 \tab numeric \tab Points per 100 possessions. \cr
   transition_freq \tab numeric \tab Share (0-1) of possessions that were transition. \cr
-  transition_pts_per_100 \tab numeric \tab Points per 100 transition possessions; null when there are none. \cr
+  transition_pts_per_100 \tab numeric \tab Points per 100 transition possessions; \code{NA} when there are none. \cr
   non_transition_pts_per_100 \tab numeric \tab Points per 100 non-transition possessions (same value as halfcourt_pts_per_100). \cr
   freq_off_steal \tab numeric \tab Share (0-1) of all possessions that were transition starting from a steal. \cr
   freq_off_live_rebound \tab numeric \tab Share (0-1) of all possessions that were transition starting from a live defensive rebound. \cr
@@ -94,7 +94,7 @@ A \code{hoopR_data} tibble with one row per offensive lineup per season (\code{l
   transition_poss \tab integer \tab Transition possessions: the first shot, free-throw trip or turnover comes within 6.0 seconds of the possession start (not after a timeout, not a period's first possession). \cr
   transition_points \tab integer \tab Points on transition possessions. \cr
   transition_freq \tab numeric \tab Share (0-1) of possessions that were transition. \cr
-  transition_pts_per_100 \tab numeric \tab Points per 100 transition possessions; null when there are none. \cr
+  transition_pts_per_100 \tab numeric \tab Points per 100 transition possessions; \code{NA} when there are none. \cr
   non_transition_pts_per_100 \tab numeric \tab Points per 100 non-transition possessions (same value as halfcourt_pts_per_100). \cr
   transition_pts_added_per_100 \tab numeric \tab CTG's Pts+/Poss: (transition_pts_per_100 - the league's non-transition points per 100) x transition_freq, points per 100 possessions. Positive = transition adds scoring. One season-wide league baseline for every table. \cr
   halfcourt_poss \tab integer \tab Non-transition possessions (poss - transition_poss). \cr
@@ -121,13 +121,13 @@ A \code{hoopR_data} tibble with one row per player per offense per season (\code
   on_transition_freq \tab numeric \tab Share (0-1) of team possessions that were transition, with the player on the floor. \cr
   off_transition_freq \tab numeric \tab Share (0-1) of team possessions that were transition, with the player off the floor (team total minus on). \cr
   diff_transition_freq \tab numeric \tab on_transition_freq minus off_transition_freq. Positive = the team runs more with the player on. \cr
-  on_transition_pts_per_100 \tab numeric \tab Team points per 100 transition possessions with the player on the floor; null when there were none. \cr
+  on_transition_pts_per_100 \tab numeric \tab Team points per 100 transition possessions with the player on the floor; \code{NA} when there were none. \cr
   off_transition_pts_per_100 \tab numeric \tab Team points per 100 transition possessions with the player off the floor (team total minus on). \cr
-  diff_transition_pts_per_100 \tab numeric \tab on_transition_pts_per_100 minus off_transition_pts_per_100; null when the on side has no transition possessions. \cr
+  diff_transition_pts_per_100 \tab numeric \tab on_transition_pts_per_100 minus off_transition_pts_per_100; \code{NA} when the on side has no transition possessions. \cr
   on_halfcourt_pts_per_100 \tab numeric \tab Team points per 100 non-transition possessions with the player on the floor. \cr
   off_halfcourt_pts_per_100 \tab numeric \tab Team points per 100 non-transition possessions with the player off the floor (team total minus on). \cr
   diff_halfcourt_pts_per_100 \tab numeric \tab on_halfcourt_pts_per_100 minus off_halfcourt_pts_per_100. \cr
-  on_transition_pts_added_per_100 \tab numeric \tab CTG's Pts+/Poss with the player on the floor: (transition points per 100 - the league's non-transition points per 100) x transition frequency; null when there were no transition possessions. \cr
+  on_transition_pts_added_per_100 \tab numeric \tab CTG's Pts+/Poss with the player on the floor: (transition points per 100 - the league's non-transition points per 100) x transition frequency; \code{NA} when there were no transition possessions. \cr
   off_transition_pts_added_per_100 \tab numeric \tab CTG's Pts+/Poss with the player off the floor (team total minus on). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "load_nba_play_context_player")} for the column table.}
@@ -144,11 +144,11 @@ A \code{hoopR_data} tibble with one row per shot (\code{load_nba_play_context_sh
   team_id \tab integer \tab NBA stats id of the shooting team. \cr
   person_id \tab integer \tab NBA stats person id of the shooter. \cr
   shot_value \tab integer \tab Points the shot is worth if made (2 or 3). \cr
-  shot_made \tab logical \tab True if the shot went in. \cr
+  shot_made \tab logical \tab \code{TRUE} if the shot went in. \cr
   ctg_shot_zone \tab character \tab CTG zone: at_rim (under 4 ft), short_mid (4-14 ft), long_mid (14 ft to the arc), corner_3 or arc_3. \cr
-  is_assisted \tab logical \tab True for a made shot the play-by-play credits with an assist. \cr
+  is_assisted \tab logical \tab \code{TRUE} for a made shot the play-by-play credits with an assist. \cr
   is_putback \tab logical \tab Unassisted two by the player who got the offensive rebound, within 2 seconds of it. \cr
-  is_second_chance_shot \tab logical \tab The shooting team rebounded earlier in the same possession. About 2.6\% of 2026 putbacks read false, where the rebound falls outside the possession window. \cr
+  is_second_chance_shot \tab logical \tab The shooting team rebounded earlier in the same possession. About 2.6\% of 2026 putbacks read \code{FALSE}, where the rebound falls outside the possession window. \cr
   shot_context \tab character \tab transition, putback or halfcourt. Transition wins over putback (CTG's rule). Every shot is kept, garbage time included. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "load_nba_play_context_shots")} for the column table.}

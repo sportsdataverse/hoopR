@@ -19,11 +19,11 @@ A data frame.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  shot_x \tab numeric \tab Shot location across the court, in feet from the basket, in the shot chart's frame (\code{shot_x} of the \code{ncaa_\{mbb,wbb\}_shots} release); null on a non-field-goal row and on a field goal not paired with a charted shot. \cr
-  shot_y \tab numeric \tab Shot location along the court, in feet from the basket, in the shot chart's frame (\code{shot_y} of the shots release); null where \code{shot_x} is. \cr
-  shot_distance \tab numeric \tab Shot distance in feet (the shots release's \code{dist_ft}, under the NBA release's name); null where \code{shot_x} is. \cr
-  shot_zone \tab character \tab Shot zone from the shots release, a distance band: \code{rim}, \code{paint}, \code{mid}, \code{corner3} or \code{abovebreak3} (\code{paint} is a distance, not the painted lane); null where \code{shot_x} is. \cr
-  shot_match \tab character \tab How the field goal was paired with its charted shot: \code{time} (contest, period, whole seconds left, result and point value, shooter ids not disagreeing) or \code{sequence} (contest, shooter, result and point value, in the order the shots are given: game order in the release, the only order untimed shots have); null when unpaired or not a field goal. \cr
+  shot_x \tab numeric \tab Shot location across the court, in feet from the basket, in the shot chart's frame (\code{shot_x} of the \code{ncaa_\{mbb,wbb\}_shots} release); \code{NA} on a non-field-goal row and on a field goal not paired with a charted shot. \cr
+  shot_y \tab numeric \tab Shot location along the court, in feet from the basket, in the shot chart's frame (\code{shot_y} of the shots release); \code{NA} where \code{shot_x} is. \cr
+  shot_distance \tab numeric \tab Shot distance in feet (the shots release's \code{dist_ft}, under the NBA release's name); \code{NA} where \code{shot_x} is. \cr
+  shot_zone \tab character \tab Shot zone from the shots release, a distance band: \code{rim}, \code{paint}, \code{mid}, \code{corner3} or \code{abovebreak3} (\code{paint} is a distance, not the painted lane); \code{NA} where \code{shot_x} is. \cr
+  shot_match \tab character \tab How the field goal was paired with its charted shot: \code{time} (contest, period, whole seconds left, result and point value, shooter ids not disagreeing) or \code{sequence} (contest, shooter, result and point value, in the order the shots are given: game order in the release, the only order untimed shots have); \code{NA} when unpaired or not a field goal. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "ncaa_pbp_shot_locations")} for the column table.}
 

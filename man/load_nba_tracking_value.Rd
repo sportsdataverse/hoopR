@@ -40,7 +40,7 @@ A \code{hoopR_data} tibble with one row per player per season. When both \code{d
   position_bucket \tab character \tab Role bucket (guard, wing or big) from the season's stats.nba player positions; every baseline below is computed within it. \cr
   gp \tab integer \tab Regular-season games played (stats.nba tracking tables). \cr
   min \tab numeric \tab Minutes played (season total); the per-36 columns divide by it. \cr
-  reb \tab numeric \tab Rebounds (null when the Rebounding tracking table does not list the player, as for every reb_* and *reb_oe column). \cr
+  reb \tab numeric \tab Rebounds (\code{NA} when the Rebounding tracking table does not list the player, as for every reb_* and *reb_oe column). \cr
   reb_chances \tab numeric \tab Rebound chances, stats.nba tracking. \cr
   reb_baseline_rate \tab numeric \tab Rebounds per chance in the player's bucket this season (bucket rebounds / bucket chances). \cr
   reb_expected \tab numeric \tab reb_chances x reb_baseline_rate. \cr
@@ -62,7 +62,7 @@ A \code{hoopR_data} tibble with one row per player per season. When both \code{d
   drive_pts_oe \tab numeric \tab Drive points over expected: drive_pts - drive_expected. Positive = more points per drive than their bucket. \cr
   drive_pts_oe_per_36 \tab numeric \tab drive_pts_oe per 36 minutes played. \cr
   drive_fta \tab numeric \tab Free-throw attempts drawn on drives. \cr
-  rim_pressure \tab numeric \tab Z-score of drive_fta / drives within the bucket (foul drawing on drives). Null when drives is 0. \cr
+  rim_pressure \tab numeric \tab Z-score of drive_fta / drives within the bucket (foul drawing on drives). \code{NA} when drives is 0. \cr
   drive_ast \tab numeric \tab Assists on drives. \cr
   drive_tov \tab numeric \tab Turnovers on drives. \cr
   cs_fga \tab numeric \tab Catch-and-shoot field-goal attempts. \cr
@@ -71,7 +71,7 @@ A \code{hoopR_data} tibble with one row per player per season. When both \code{d
   pu_fga \tab numeric \tab Pull-up field-goal attempts. \cr
   pu_pts \tab numeric \tab Points on pull-up attempts. \cr
   pu_pts_oe \tab numeric \tab Pull-up points over expected: pu_pts - pu_fga x the bucket's points per pull-up attempt. \cr
-  shot_diet_delta \tab numeric \tab cs_pts_oe / cs_fga minus pu_pts_oe / pu_fga, points per attempt. Positive = their edge comes from catch-and-shoot, negative = off the dribble. Null when either attempt count is 0. \cr
+  shot_diet_delta \tab numeric \tab cs_pts_oe / cs_fga minus pu_pts_oe / pu_fga, points per attempt. Positive = their edge comes from catch-and-shoot, negative = off the dribble. \code{NA} when either attempt count is 0. \cr
   touches \tab numeric \tab Touches, stats.nba tracking. \cr
   touch_pts \tab numeric \tab Points scored (stats.nba Possessions table). \cr
   touch_baseline_rate \tab numeric \tab Points per touch in the player's bucket this season. \cr

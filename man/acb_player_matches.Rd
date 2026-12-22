@@ -25,7 +25,7 @@ Its columns are listed in \link{return_columns}
 A player's game log for an edition (default: the current one).
 
 One row per game. \code{has_won} is true when the player's team won; \code{is_selected_local} is true when it played
-at home. \code{play_time} is \code{'mm:ss'} (\code{seconds_played} in seconds). Percentages are Float64, the rest counts.
+at home. \code{play_time} is \code{'mm:ss'} (\code{seconds_played} in seconds). Percentages are doubles, the rest counts.
 Names follow the player-route vocabulary (\code{rebounds}, \code{shots_rejected}, \code{fouls_received}).
 
 Endpoint: \verb{GET https://api2.acb.com/api/seasondata/PlayerProfile/matches}

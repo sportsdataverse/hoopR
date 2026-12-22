@@ -29,7 +29,7 @@ Endpoint: \verb{GET https://www.basketligaen.dk/api/sports-v2/game-schedule}
 series code DBL). The site runs on the Sportality platform (the vendor behind the SHL and HockeyAllsvenskan
 wrappers). The terms page was not read; check it before you republish the data.
 \item Stats provider: genius-basketball, a relay of Genius Sports LiveStats. The Genius match, team and person ids
-in play-by-play, box scores and stats tables (game_id, team_id, player_id, all Int64) join the genius
+in play-by-play, box scores and stats tables (game_id, team_id, player_id, all integer) join the genius
 family; the platform uuids (game, team, athlete, ssgt) are not Genius ids and exist only on this site. The
 Genius ORG code of Denmark is not exposed.
 \item Season = the END year (2026 = 2025/26) everywhere; the runtime maps it, with game_type ('regular' or
