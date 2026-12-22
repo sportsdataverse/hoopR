@@ -89,3 +89,16 @@ test_that("without a rotation or a box score the on-court columns are there and 
   expect_gt(nrow(x), 300)
   expect_true(all(is.na(x[unlist(on_court_sides)])))
 })
+
+test_that("the version 2 inference gives the same players away from a substitution", {
+  x <- on_court_game("0021801162")
+  y <- as.data.frame(suppressMessages(.players_on_court(x[!names(x) %in% unlist(on_court_sides)])))
+  expect_identical(y$event_num, x$event_num)
+  expect_false(anyNA(y[unlist(on_court_sides)]))
+  # it changes the lineup row by row; the rotation changes it at one clock time
+  time <- paste(x$period, x$clock)
+  apart <- which(!time %in% time[x$action_type == "Substitution"])
+  expect_gt(length(apart), 200)
+  same <- vapply(apart, function(i) setequal(unlist(y[i, unlist(on_court_sides)]), unlist(x[i, unlist(on_court_sides)])), NA)
+  expect_true(all(same))
+})
