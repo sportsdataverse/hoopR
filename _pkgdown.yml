@@ -252,6 +252,7 @@ reference:
       - '`load_nba_player_core`'
       - '`load_nba_shots`'
       - '`load_nba_depthcharts`'
+      - '`load_nba_percentiles`'
       - '`update_nba_db`'
   - subtitle: NBA Stats API Data Loaders
     desc: Functions exported by hoopR to access hoopR-nba-stats-data NBA Stats API artifacts
@@ -306,12 +307,15 @@ reference:
       - '`load_mbb_officials`'
       - '`load_mbb_player_core`'
       - '`load_mbb_shots`'
+      - '`load_mbb_rolling_windows`'
+      - '`load_mbb_percentiles`'
       - '`update_mbb_db`'
   - subtitle: NCAA Men's College Basketball Play-by-Play Engine Data Loaders
     desc: Functions exported by hoopR to access the sportsdataverse-py `ncaa_mbb` engine's published output on sportsdataverse-data
     contents:
       - '`load_ncaa_mbb_pbp`'
       - '`load_ncaa_mbb_shots`'
+      - '`load_ncaa_mbb_metric_curves`'
       - '`load_ncaa_mbb_lineups`'
       - '`load_ncaa_mbb_matchup_stints`'
       - '`load_ncaa_mbb_possessions`'
