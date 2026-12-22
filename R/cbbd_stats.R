@@ -222,6 +222,11 @@ cbbd_stats_player_shooting_season <- function(season = most_recent_mbb_season(),
 #'
 #' Returns up to 500 rows per page; pass the `next_cursor` attribute of one
 #' page as `cursor` to get the next. The endpoint needs a Patreon Tier 2 key.
+#'
+#' Upstream does not serve every season: it answers HTTP 422, "Player summaries
+#' are unavailable for this season", for the others, and the function reports
+#' that and returns an empty `data.frame()`. On 2026-12-22 it gave that answer
+#' for 2024 through 2027.
 #' @param season (*integer* required): Season, 4-digit ending-year (e.g. `2025`).
 #'   Defaults to `most_recent_mbb_season()`.
 #' @param athlete_id (*integer* optional): CollegeBasketballData athlete id
@@ -266,7 +271,7 @@ cbbd_stats_player_summary <- function(season = most_recent_mbb_season(), athlete
       data <- .cbbd_get("/stats/player/summary", query = list(
         season = season, athleteId = athlete_id, team = team, conference = conference,
         position = position, minMinutes = min_minutes, minAttempts = min_attempts, cursor = cursor))
-      df <- .cbbd_rows_tbl(data$rows)
+      df <- .cbbd_fill_null_groups(.cbbd_rows_tbl(data$rows), "cbbd_stats_player_summary")
       df <- make_hoopR_data(df, "CBD Player Season Summary from collegebasketballdata.com", Sys.time())
       attr(df, "season") <- data$season
       attr(df, "next_cursor") <- data$nextCursor

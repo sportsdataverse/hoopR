@@ -215,6 +215,8 @@ cbbd_stats_player_shooting_season(season = 2024, team = "Duke")
 `cbbd_stats_player_season()` and `cbbd_games_players()` take it as `athlete_id`.
 `cbbd_stats_player_summary()` has season totals, ratings, win shares and shooting
 breakdowns by player and team, in pages like the ones above (Patreon Tier 2 key).
+The API does not serve every season; for the others the call reports HTTP 422 and
+returns an empty `data.frame()`.
 
 ```{r}
 players <- cbbd_players_search(search_term = "Flagg")

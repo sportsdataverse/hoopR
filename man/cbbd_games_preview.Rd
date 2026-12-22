@@ -22,7 +22,7 @@ series summary) have one row; \code{teams} has one row per side. \code{teams},
 \code{recent_results}, \code{shooting} and \code{leaders} carry a \code{side} column (\code{home}
 or \code{away}); \code{meetings} holds the previous head-to-head games. When upstream
 sends \code{null} for a whole group (a game with no market line, say), its
-columns are replaced by one \code{NA} column named after the group (\code{market}).
+columns (\verb{market_*}) are \code{NA}.
 
 On a request error (a missing API key, an HTTP error) the error is
 reported and an empty \code{list()} is returned.

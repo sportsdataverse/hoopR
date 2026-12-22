@@ -282,3 +282,19 @@ test_that("CBD - a failed page is told apart from the last page", {
   expect_message(x <- cbbd_games_pregame_features(season = 2025, cursor = "abc"), "HTTP 500")
   expect_false(inherits(x, "hoopR_data"))
 })
+
+test_that("CBD - a null market group keeps its documented columns, in place", {
+  skip_on_cran()
+  market <- c("market_quote_at", "market_away_moneyline", "market_home_moneyline", "market_total",
+              "market_home_spread", "market_provider", "market_provider_id")
+  local_cbbd_json('{"games": [{"gameId": 1, "tournament": null, "market": null, "status": "final"},
+                              {"gameId": 2, "tournament": null, "market": null, "status": "final"}]}')
+  x <- cbbd_games_schedule()
+  expect_named(x, c("game_id", "tournament", market, "status"))
+  expect_equal(nrow(x), 2L)
+
+  local_cbbd_json('{"game": {"gameId": 1}, "analysis": {"provisional": true, "market": null}}')
+  x <- cbbd_games_preview(1)
+  expect_named(x$analysis, c("provisional", market))
+  expect_s3_class(x$analysis, "hoopR_data")
+})

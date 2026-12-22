@@ -302,7 +302,7 @@ cbbd_games_pregame_features <- function(season = most_recent_mbb_season(), game_
     expr = .hoopR_with_warnings("cbbd_games_pregame_features", {
       data <- .cbbd_get("/games/pregame/features", query = list(
         season = season, gameId = game_id, teamId = team_id, date = date, cursor = cursor))
-      df <- .cbbd_rows_tbl(data$rows)
+      df <- .cbbd_fill_null_groups(.cbbd_rows_tbl(data$rows), "cbbd_games_pregame_features")
       df <- make_hoopR_data(df, "CBD Pregame Features from collegebasketballdata.com", Sys.time())
       attr(df, "season") <- data$season
       attr(df, "availability") <- data$availability
@@ -358,7 +358,7 @@ cbbd_games_schedule <- function(date = NULL, cursor = NULL) {
   tryCatch(
     expr = .hoopR_with_warnings("cbbd_games_schedule", {
       data <- .cbbd_get("/games/schedule", query = list(date = date, cursor = cursor))
-      df <- .cbbd_rows_tbl(data$games)
+      df <- .cbbd_fill_null_groups(.cbbd_rows_tbl(data$games), "cbbd_games_schedule")
       df <- make_hoopR_data(df, "CBD Game Schedule from collegebasketballdata.com", Sys.time())
       attr(df, "selection") <- data$selection
       attr(df, "date") <- data$date
@@ -392,7 +392,7 @@ cbbd_games_schedule <- function(date = NULL, cursor = NULL) {
 #'   `recent_results`, `shooting` and `leaders` carry a `side` column (`home`
 #'   or `away`); `meetings` holds the previous head-to-head games. When upstream
 #'   sends `null` for a whole group (a game with no market line, say), its
-#'   columns are replaced by one `NA` column named after the group (`market`).
+#'   columns (`market_*`) are `NA`.
 #'
 #'   On a request error (a missing API key, an HTTP error) the error is
 #'   reported and an empty `list()` is returned.
@@ -438,6 +438,7 @@ cbbd_games_preview <- function(game_id) {
         broadcasts = .cbbd_rows_tbl(an$broadcasts),
         issues = .cbbd_rows_tbl(data$issues)
       )
+      df <- Map(function(x, component) .cbbd_fill_null_groups(x, "cbbd_games_preview", component), df, names(df))
       df <- lapply(df, make_hoopR_data, "CBD Game Preview from collegebasketballdata.com", Sys.time())
     }),
     error = function(e) {

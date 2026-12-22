@@ -357,3 +357,31 @@ cbbd_teams_matchup <- function(team1 = NULL, team2 = NULL, min_season = NULL, ma
   x <- lapply(x, .cbbd_drop_empty_arrays)
   x[!vapply(x, function(v) is.list(v) && !is.data.frame(v) && !length(v), logical(1))]
 }
+
+#' Give a group that upstream sent as `null` its documented columns
+#'
+#' @description When a whole nested object is `null` (`market`, on a date with
+#'   no betting lines), the response has nothing to flatten and the table gets
+#'   one `NA` column named after the object. Replace it, in place, with the
+#'   `<group>_*` columns that `return_columns` lists, as typed `NA`s, so a
+#'   table has the same columns whether or not the object was sent.
+#' @param df A tibble from [.cbbd_record_tbl()] or [.cbbd_rows_tbl()].
+#' @param fn,component The function and component names in `return_columns`.
+#' @keywords internal
+#' @noRd
+.cbbd_fill_null_groups <- function(df, fn, component = NA_character_) {
+  doc <- hoopR::return_columns
+  doc <- doc[doc$fn == fn & doc$component %in% component, c("col_name", "type")]
+  empty <- list(character = NA_character_, integer = NA_integer_, double = NA_real_, logical = NA)
+  for (group in setdiff(names(df), doc$col_name)) {
+    if (!is.logical(df[[group]]) || !all(is.na(df[[group]]))) next
+    new <- doc[startsWith(doc$col_name, paste0(group, "_")) & doc$type %in% names(empty), ]
+    new <- new[!new$col_name %in% names(df), ]
+    if (!nrow(new)) next
+    cols <- lapply(new$type, function(type) rep(empty[[type]], nrow(df)))
+    names(cols) <- new$col_name
+    at <- match(group, names(df))
+    df <- dplyr::bind_cols(df[seq_len(at - 1L)], dplyr::as_tibble(cols), df[-seq_len(at)])
+  }
+  df
+}
