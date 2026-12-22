@@ -66,3 +66,17 @@ test_that("espn_nba_player_overview() finds the next game", {
   expect_identical(x$name, "Boston Celtics at Philadelphia 76ers")
   expect_identical(x$id, "401909961")
 })
+
+test_that("a game without a pickcenter gets its odds from ESPN's odds list", {
+  skip_on_cran()
+  local_http_fixtures(dir = "nba_stats_saved")
+  odds <- suppressMessages(espn_nba_game_odds(event_id = "401584793"))
+  # Betfair: home opened at -1000 and closed at -700; the live book has no close
+  expect_identical(c(odds$home_team_odds_open[1], odds$home_team_odds_close[1]), c(-1000, -700))
+  live <- grepl("Live Odds", odds$provider_name)
+  expect_identical(is.na(odds$home_team_odds_close), live)
+  x <- .espn_basketball_pickcenter_fallback("nba", "401584793")
+  expect_identical(nrow(x), nrow(odds))
+  expect_identical(as.numeric(x$home_team_odds_money_line), as.numeric(odds$home_money_line))
+  expect_identical(x$provider_name, odds$provider_name)
+})

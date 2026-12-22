@@ -170,3 +170,91 @@ test_that("nba_videoeventsasset(game_id = '0022201086', game_event_id = '7') par
   expect_equal(vapply(x[["playlist"]][c("gi", "ei", "y", "m", "d", "gc", "p", "dsc", "ha", "hid", "va", "vid")], function(v) class(v)[1], ""),
     c(`gi` = "character", `ei` = "integer", `y` = "integer", `m` = "character", `d` = "character", `gc` = "character", `p` = "integer", `dsc` = "character", `ha` = "character", `hid` = "integer", `va` = "character", `vid` = "integer"))
 })
+
+test_that("nba_player_dict(season = '2025-26') parses a recorded stats.nba.com response", {
+  skip_on_cran()
+  local_http_fixtures(dir = "nba_stats_saved")
+  x <- suppressMessages(nba_player_dict(season = "2025-26"))
+  expect_s3_class(x, "data.frame")
+  expect_equal(nrow(x), 5242L)
+  expect_gte(ncol(x), 16L)
+  expect_equal(vapply(x[c("player_id", "player_name", "player_slug", "team_id", "team_abbreviation", "team_name", "position", "jersey_number", "height", "weight", "country", "draft_year")], function(v) class(v)[1], ""),
+    c(`player_id` = "character", `player_name` = "character", `player_slug` = "character", `team_id` = "character", `team_abbreviation` = "character", `team_name` = "character", `position` = "character", `jersey_number` = "character", `height` = "character", `weight` = "character", `country` = "character", `draft_year` = "character"))
+})
+
+test_that("nba_tracking_aggregate(seasons = '2025-26', pt_measure_type = 'Drives', player_or_team = 'Player') parses a recorded stats.nba.com response", {
+  skip_on_cran()
+  local_http_fixtures(dir = "nba_stats_saved")
+  x <- suppressMessages(nba_tracking_aggregate(seasons = "2025-26", pt_measure_type = "Drives", player_or_team = "Player"))
+  expect_s3_class(x, "data.frame")
+  expect_equal(nrow(x), 582L)
+  expect_gte(ncol(x), 20L)
+  expect_equal(vapply(x[c("player_id", "player_name", "team_id", "team_abbreviation", "gp", "w", "l", "min", "drives", "drive_fgm", "drive_fga", "drive_ftm")], function(v) class(v)[1], ""),
+    c(`player_id` = "character", `player_name` = "character", `team_id` = "character", `team_abbreviation` = "character", `gp` = "numeric", `w` = "numeric", `l` = "numeric", `min` = "numeric", `drives` = "numeric", `drive_fgm` = "numeric", `drive_fga` = "numeric", `drive_ftm` = "numeric"))
+})
+
+test_that("nbagl_schedule(season = '2023-24') parses a recorded stats.nba.com response", {
+  skip_on_cran()
+  local_http_fixtures(dir = "nba_stats_saved")
+  x <- suppressMessages(nbagl_schedule(season = "2023-24"))
+  expect_s3_class(x, "data.frame")
+  expect_equal(nrow(x), 5L)
+  expect_gte(ncol(x), 52L)
+  expect_equal(vapply(x[c("game_date", "game_id", "game_code", "game_status", "game_status_text", "game_sequence", "game_date_est", "game_time_est", "game_date_time_est", "game_date_utc", "game_time_utc", "game_date_time_utc")], function(v) class(v)[1], ""),
+    c(`game_date` = "Date", `game_id` = "character", `game_code` = "character", `game_status` = "integer", `game_status_text` = "character", `game_sequence` = "integer", `game_date_est` = "character", `game_time_est` = "character", `game_date_time_est` = "character", `game_date_utc` = "character", `game_time_utc` = "character", `game_date_time_utc` = "character"))
+})
+
+test_that("testthat::with_mocked_bindings(nba_teams(), most_recent_nba_season = function() 2026, .package = 'hoopR') parses a recorded stats.nba.com response", {
+  skip_on_cran()
+  local_http_fixtures(dir = "nba_stats_saved")
+  x <- suppressMessages(testthat::with_mocked_bindings(nba_teams(), most_recent_nba_season = function() 2026, .package = "hoopR"))
+  expect_s3_class(x, "data.frame")
+  expect_equal(nrow(x), 30L)
+  expect_gte(ncol(x), 36L)
+  expect_equal(vapply(x[c("league_id", "season_id", "team_id", "team_city", "team_name", "team_slug", "conference", "division", "team_abbreviation", "team_name_full", "season", "abbreviation")], function(v) class(v)[1], ""),
+    c(`league_id` = "character", `season_id` = "character", `team_id` = "character", `team_city` = "character", `team_name` = "character", `team_slug` = "character", `conference` = "character", `division` = "character", `team_abbreviation` = "character", `team_name_full` = "character", `season` = "character", `abbreviation` = "character"))
+})
+
+test_that("testthat::with_mocked_bindings(nba_team_crosswalk(season = 2026), most_recent_nba_season = function() 2026, .package = 'hoopR') parses a recorded stats.nba.com response", {
+  skip_on_cran()
+  local_http_fixtures(dir = "nba_stats_saved")
+  x <- suppressMessages(testthat::with_mocked_bindings(nba_team_crosswalk(season = 2026), most_recent_nba_season = function() 2026, .package = "hoopR"))
+  expect_s3_class(x, "data.frame")
+  expect_equal(nrow(x), 30L)
+  expect_gte(ncol(x), 21L)
+  expect_equal(vapply(x[c("season", "espn_team_id", "espn_abbreviation", "espn_display_name", "espn_short_name", "espn_location", "espn_mascot", "nba_team_id", "nba_team_abbreviation", "nba_team_name", "nba_team_city", "nba_team_slug")], function(v) class(v)[1], ""),
+    c(`season` = "integer", `espn_team_id` = "integer", `espn_abbreviation` = "character", `espn_display_name` = "character", `espn_short_name` = "character", `espn_location` = "character", `espn_mascot` = "character", `nba_team_id` = "character", `nba_team_abbreviation` = "character", `nba_team_name` = "character", `nba_team_city` = "character", `nba_team_slug` = "character"))
+})
+
+test_that("testthat::with_mocked_bindings(nba_player_crosswalk(season = 2026), nba_team_crosswalk = function(season) data.frame(espn_team_id = 13L, nba_team_id = '1610612747', fox_team_id = NA_character_, espn_abbreviation = 'LAL'), most_recent_nba_season = function() 2026, .package = 'hoopR') parses a recorded stats.nba.com response", {
+  skip_on_cran()
+  local_http_fixtures(dir = "nba_stats_saved")
+  x <- suppressMessages(testthat::with_mocked_bindings(nba_player_crosswalk(season = 2026), nba_team_crosswalk = function(season) data.frame(espn_team_id = 13L, nba_team_id = "1610612747", fox_team_id = NA_character_, espn_abbreviation = "LAL"), most_recent_nba_season = function() 2026, .package = "hoopR"))
+  expect_s3_class(x, "data.frame")
+  expect_equal(nrow(x), 17L)
+  expect_gte(ncol(x), 21L)
+  expect_equal(vapply(x[c("season", "espn_team_id", "team_abbreviation", "player_name", "espn_athlete_id", "espn_full_name", "espn_jersey", "espn_position", "nba_player_id", "nba_player_name", "nba_jersey_num", "nba_position")], function(v) class(v)[1], ""),
+    c(`season` = "integer", `espn_team_id` = "integer", `team_abbreviation` = "character", `player_name` = "character", `espn_athlete_id` = "character", `espn_full_name` = "character", `espn_jersey` = "character", `espn_position` = "character", `nba_player_id` = "character", `nba_player_name` = "character", `nba_jersey_num` = "character", `nba_position` = "character"))
+})
+
+test_that("espn_nba_game_odds(event_id = '401584793') parses a recorded stats.nba.com response", {
+  skip_on_cran()
+  local_http_fixtures(dir = "nba_stats_saved")
+  x <- suppressMessages(espn_nba_game_odds(event_id = "401584793"))
+  expect_s3_class(x, "data.frame")
+  expect_equal(nrow(x), 13L)
+  expect_gte(ncol(x), 12L)
+  expect_equal(vapply(x[c("event_id", "provider_id", "provider_name", "details", "over_under", "spread", "home_money_line", "away_money_line", "home_team_odds_open", "home_team_odds_close", "away_team_odds_open", "away_team_odds_close")], function(v) class(v)[1], ""),
+    c(`event_id` = "character", `provider_id` = "character", `provider_name` = "character", `details` = "character", `over_under` = "numeric", `spread` = "numeric", `home_money_line` = "integer", `away_money_line` = "integer", `home_team_odds_open` = "numeric", `home_team_odds_close` = "numeric", `away_team_odds_open` = "numeric", `away_team_odds_close` = "numeric"))
+})
+
+test_that("nba_team_dict(season = '2023-24') parses a recorded stats.nba.com response", {
+  skip_on_cran()
+  local_http_fixtures(dir = "nba_stats_saved")
+  x <- suppressMessages(nba_team_dict(season = "2023-24"))
+  expect_s3_class(x, "data.frame")
+  expect_equal(nrow(x), 2L)
+  expect_gte(ncol(x), 8L)
+  expect_equal(vapply(x[c("team_id", "team_abbreviation", "team_city", "team_name", "team_full", "conference", "division", "logo_url")], function(v) class(v)[1], ""),
+    c(`team_id` = "character", `team_abbreviation` = "character", `team_city` = "character", `team_name` = "character", `team_full` = "character", `conference` = "character", `division` = "character", `logo_url` = "character"))
+})

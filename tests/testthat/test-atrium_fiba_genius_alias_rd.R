@@ -78,8 +78,9 @@ competition_prefixes <- function(family) {
   vapply(hoopR:::.intl_basketball_competitions[[family]], `[[`, "", "prefix")
 }
 
-# Letters and digits only, so markdown and its Rd rendering compare equal.
-plain <- function(x) gsub("[^A-Za-z0-9]", "", paste(x, collapse = ""))
+# Markup, quotes and spacing dropped, so markdown and its Rd rendering compare equal. Signs,
+# decimal points and `=` stay: they change what a default means.
+plain <- function(x) gsub("[^A-Za-z0-9.=-]", "", paste(x, collapse = ""))
 
 rd_section <- function(rd, tag) Filter(function(x) rd_tag(x) == tag, rd)
 

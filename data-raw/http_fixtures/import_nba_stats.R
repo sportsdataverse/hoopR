@@ -56,9 +56,49 @@ py_captures <- c(
   playbyplayv2           = "tests/fixtures/nbagl_stats/endpoints/playbyplayv2.json"
 )
 
+# hoopR-nba-stats-raw's file for a whole-season request, or NULL. The directory is the
+# season's end year ("2025-26" -> 2026).
+season_file <- function(ep, query) {
+  if (!length(query$Season) || !grepl("^\\d{4}-\\d{2}$", query$Season)) return(NULL)
+  dir <- sprintf("nba_stats/json/%s/%d", ep, as.integer(substr(query$Season, 1, 4)) + 1L)
+  type <- tolower(gsub(" ", "-", query$SeasonType %||% ""))
+  switch(ep,
+    playerindex = paste0(dir, ".json"),
+    leaguestandingsv3 = sprintf("%s/%s.json", dir, type),
+    leaguegamelog = sprintf("%s/%s%s.json", dir, type, if (query$PlayerOrTeam == "P") "_p" else ""),
+    leaguedashptstats = sprintf("%s/%s_%s_%s.json", dir, type, tolower(query$PtMeasureType), tolower(query$PerMode)),
+    commonteamroster = sprintf("%s/%s.json", dir, query$TeamID)
+  )
+}
+
+# Responses from the other hosts: ESPN's team list, a roster and a game's odds as
+# sportsdataverse-py saved them, and what record_fixtures.R recorded for this package.
+own_dir <- file.path("tests", "testthat", "fixtures", "http")
+own_index <- jsonlite::read_json(file.path(own_dir, "index.json"))
+other_host <- function(url) {
+  saved <- c(
+    "://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams?limit=1000" = "teams_nba.json",
+    "://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/13/roster" = "team_roster_nba.json",
+    "://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/401584793/competitions/401584793/odds" =
+      "event_odds_nba.json"
+  )
+  asked <- sub("^https?", "", url)
+  if (asked %in% names(saved)) {
+    rel <- paste0("tests/fixtures/espn/", saved[[asked]])
+    path <- file.path(py_dir, rel)
+    return(list(body = readBin(path, "raw", file.size(path)), query = list(), source = paste0("sportsdataverse-py/", rel)))
+  }
+  hit <- own_index[[url]]
+  if (is.null(hit)) return(NULL)
+  path <- file.path(own_dir, hit$file)
+  list(body = memDecompress(readBin(path, "raw", file.size(path)), "gzip"), query = list(),
+       source = paste0("tests/testthat/fixtures/http/", hit$file))
+}
+
 find_response <- function(url) {
   parsed <- httr2::url_parse(url)
   ep <- sub("^/stats/", "", parsed$path)
+  if (!identical(parsed$hostname, "stats.nba.com")) return(other_host(url))
   if (!identical(parsed$hostname, "stats.nba.com") || !startsWith(parsed$path, "/stats/")) return(NULL)
   gid <- parsed$query$GameID
   if (length(gid) == 1 && nzchar(gid)) {
@@ -69,6 +109,16 @@ find_response <- function(url) {
       return(list(body = read_raw_repo(path), query = parsed$query,
                   source = paste0("hoopR-nba-stats-raw/", path)))
     }
+  }
+  path <- season_file(ep, parsed$query)
+  # its player lists were all asked for with Historical = 1
+  if (ep == "playerindex" && identical(parsed$query$Historical, "0")) path <- NULL
+  if (length(path) && path %in% raw_files) {
+    return(list(body = read_raw_repo(path), query = parsed$query,
+                source = paste0("hoopR-nba-stats-raw/", path)))
+  }
+  if (ep == "scheduleleaguev2" && identical(parsed$query$LeagueID, "20")) {
+    py_captures[[ep]] <- "tests/fixtures/nbagl_stats/endpoints/scheduleleaguev2.json"
   }
   rel <- if (ep %in% names(py_captures)) py_captures[[ep]] else {
     sprintf("tests/fixtures/nba_stats/endpoints/%s.json", ep)
@@ -103,11 +153,13 @@ as_date <- function(x) {
 differences <- function(query, stated) {
   out <- character()
   # some payloads echo the request's Season as SeasonYear
-  if (is.null(query$SeasonYear) && is.null(stated$Season) && !is.null(stated$SeasonYear)) stated$Season <- stated$SeasonYear
+  if (blank(query$SeasonYear) && is.null(stated$Season) && !is.null(stated$SeasonYear)) names(stated)[names(stated) == "SeasonYear"] <- "Season"
   for (n in intersect(names(query), names(stated))) {
     asked <- as.character(query[[n]])
     has <- paste(as.character(unlist(stated[[n]])), collapse = ",")
     if (blank(asked) && blank(has)) next
+    # commonteamroster echoes "2025-26" as its start year
+    if (n == "Season" && grepl("^\\d{4}$", has)) asked <- sub("^(\\d{4})-\\d{2}$", "\\1", asked)
     if (grepl("Date", n)) { asked <- as_date(asked); has <- as_date(has) }
     if (!identical(asked, has)) out <- c(out, sprintf("%s: asked '%s', response is for '%s'", n, asked, has))
   }

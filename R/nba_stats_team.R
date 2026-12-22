@@ -19,6 +19,10 @@ NULL
 #' ```
 nba_teams <- function(...) {
   .args <- mget(setdiff(names(formals()), "..."))
+
+  # without this a failed request returned the function `nba_teams` itself
+  nba_teams <- data.frame()
+
   tryCatch(
     expr = .hoopR_with_warnings("nba_teams", {
       standings <- nba_leaguestandingsv3(season = year_to_season(most_recent_nba_season() - 1), ...) %>%

@@ -2,7 +2,8 @@
 # generated from it (data-raw/return_columns.csv -> .returns_rd()).
 
 .rc_rd_db <- function() {
-  root <- testthat::test_path("..", "..")
+  # the coverage job runs the installed tests and names the checkout here
+  root <- Sys.getenv("HOOPR_SOURCE_DIR", testthat::test_path("..", ".."))
   if (dir.exists(file.path(root, "man")) && file.exists(file.path(root, "DESCRIPTION"))) {
     tools::Rd_db(dir = root)
   } else {
@@ -80,7 +81,8 @@ test_that("the column descriptions speak R, not polars", {
 })
 
 test_that("every inline return table on disk is what return_columns.csv gives today", {
-  root <- testthat::test_path("..", "..")
+  # the coverage job runs the installed tests and names the checkout here
+  root <- Sys.getenv("HOOPR_SOURCE_DIR", testthat::test_path("..", ".."))
   skip_if_not(file.exists(file.path(root, "data-raw", "return_columns.csv")), "package sources not available")
   tags <- unlist(lapply(list.files(file.path(root, "R"), "[.]R$", full.names = TRUE), function(f) {
     grep("^#' @eval [.]returns_rd[(].*[)]$", readLines(f, warn = FALSE), value = TRUE)

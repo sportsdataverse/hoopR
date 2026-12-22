@@ -154,8 +154,13 @@ kp_efficiency <- function(min_year, max_year = most_recent_mbb_season()) {
           at <- which(labels == label)
           if (length(at)) suppressWarnings(as.numeric(x[[at[[length(at)]]]])) else NA_real_
         }
-        if (!all(c("Off. Rating Adjusted", "Def. Rating Raw", "Tempo Adjusted") %in% labels)) {
-          cli::cli_abort("KenPom's efficiency table is not laid out as expected: the page layout has changed.")
+        needed <- c(
+          paste(rep(c("Off. Rating", "Def. Rating", "Tempo"), each = 2), c("Adjusted", "Raw")),
+          if (year >= 2010) c("Avg. Poss Length Off.", "Avg. Poss Length Def.")
+        )
+        missing <- setdiff(needed, labels)
+        if (length(missing)) {
+          cli::cli_abort("KenPom's efficiency table has no {.val {missing}} column: the page layout has changed.")
         }
         x <- data.frame(
           Team = x[[1]],

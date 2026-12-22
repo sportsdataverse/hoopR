@@ -157,6 +157,17 @@ test_that("percentages, seeds and names are read whole", {
   expect_false(any(grepl("[0-9]", kp_officials(2025)$official_name)))
 })
 
+test_that("kp_minutes_matrix() has a column of minutes per player", {
+  skip_on_cran()
+  local_kenpom()
+  x <- kp_minutes_matrix("Duke", 2025)
+  expect_equal(x$opponent[[1]], "Maine")
+  expect_equal(as.numeric(c(x$caleb_foster[[1]], x$cooper_flagg[[1]], x$khaman_maluach[[1]])), c(23, 30, 18))
+  notes <- c("date", "opponent_rk", "opponent", "result", "starting_lineup_number", "team", "year")
+  # each man's minutes are rounded, so five men for 40 minutes add up to 198 here
+  expect_equal(sum(as.numeric(unlist(x[1, setdiff(names(x), notes)])), na.rm = TRUE), 198)
+})
+
 test_that("kp_teamstats() reads the offensive page by label", {
   skip_on_cran()
   local_kenpom()
@@ -178,4 +189,99 @@ test_that("a page laid out differently stops the function instead of shifting co
   expect_error(.kp_history_table(page, "Coach"), "page\\s+layout\\s+has\\s+changed")
   expect_error(.kp_column(data.frame(a = 1), "3P%", "A%"), "page\\s+layout\\s+has\\s+changed")
   expect_error(.kp_page_json(page, "lineups"), "layout\\s+has\\s+changed")
+})
+
+test_that("a function that reads two pages returns nothing when the second fails", {
+  skip_on_cran()
+  # KenPom's defensive pages were never saved: they answer 404 here, the offensive ones as saved
+  index <- http_fixture_index("kenpom")
+  skip_if_not(length(index) > 0)
+  withr::local_envvar(KP_USER = "offline@example.com", KP_PW = "offline")
+  local_mocked_bindings(.kp_pause = function() invisible(), .package = "hoopR")
+  httr2::local_mocked_responses(function(req) {
+    hit <- index[[req$url]]
+    if (is.null(hit)) return(httr2::response(status_code = 404L, url = req$url))
+    path <- testthat::test_path("fixtures", "kenpom", hit$file)
+    httr2::response(status_code = 200L, url = req$url, headers = list(`Content-Type` = hit$type),
+                    body = memDecompress(readBin(path, "raw", file.size(path)), "gzip"))
+  })
+  expect_message(x <- kp_opptracker("Duke", 2025), "404")
+  expect_null(x)
+  expect_message(x <- kp_teamstats(2025, 2025), "404")
+  expect_null(x)
+})
+
+# Every KenPom call below stops before it asks for a page.
+kp_calls <- function(year = 2025, team = "Duke", conf = "ACC") {
+  list(
+    kp_arenas = list(year), kp_box = list(1097, year), kp_coach_history = list("Jon Scheyer"),
+    kp_conf = list(year, conf), kp_confhistory = list(conf), kp_confstats = list(year),
+    kp_efficiency = list(year, year), kp_fanmatch = list("2025-02-01"),
+    kp_foul_trouble = list(year, year), kp_fourfactors = list(year, year),
+    kp_game_attrs = list(year, "Excitement"), kp_gameplan = list(team, year), kp_hca = list(),
+    kp_height = list(year, year), kp_kpoy = list(year), kp_minutes_matrix = list(team, year),
+    kp_officials = list(year), kp_opptracker = list(team, year), kp_player_career = list(51234),
+    kp_playerstats = list("eFG", year = year), kp_pointdist = list(year, year),
+    kp_pomeroy_archive_ratings = list("2025-02-01"), kp_pomeroy_ratings = list(year, year),
+    kp_program_ratings = list(), kp_referee = list(714294, year),
+    kp_team_depth_chart = list(team, year), kp_team_history = list(team),
+    kp_team_lineups = list(team, year), kp_team_player_stats = list(team, year),
+    kp_team_players = list(team, year), kp_team_schedule = list(team, year),
+    kp_teamstats = list(year, year), kp_trends = list(), kp_winprob = list(3577, year)
+  )
+}
+
+# The reported reason when `call` stops, and what it asked for.
+kp_refusal <- function(fn, args) {
+  asked <- character()
+  said <- character()
+  out <- withCallingHandlers(
+    httr2::with_mocked_responses(
+      function(req) {
+        asked <<- c(asked, req$url)
+        httr2::response(status_code = 404L, url = req$url)
+      },
+      do.call(fn, args)
+    ),
+    message = function(m) {
+      said <<- c(said, conditionMessage(m))
+      invokeRestart("muffleMessage")
+    }
+  )
+  list(rows = NROW(out), said = gsub("\\s+", " ", paste(said, collapse = " ")), asked = asked)
+}
+
+test_that("without a login every KenPom function says so and asks for nothing", {
+  withr::local_envvar(KP_USER = "", KP_PW = "")
+  calls <- kp_calls()
+  expect_setequal(names(calls), grep("^kp_", getNamespaceExports("hoopR"), value = TRUE) |>
+                    setdiff(c("kp_user_email", "kp_password", "kp_user_pw")))
+  for (fn in names(calls)) {
+    r <- kp_refusal(fn, calls[[fn]])
+    expect_match(r$said, "KenPom subscription", label = fn)
+    expect_identical(r$asked, character(), label = fn)
+    expect_identical(r$rows, 0L, label = fn)
+  }
+})
+
+test_that("a year, team or conference KenPom does not have is refused before its page is asked for", {
+  local_mocked_bindings(login = function(...) tempfile(), .kp_pause = function() invisible(), .package = "hoopR")
+  withr::local_envvar(KP_USER = "offline@example.com", KP_PW = "offline")
+  uses <- function(value, calls) names(Filter(function(args) any(vapply(args, identical, TRUE, value)), calls))
+  # these two have no first season of their own and ask for whatever year is given
+  for (fn in setdiff(uses(1990, kp_calls(year = 1990)), c("kp_conf", "kp_confstats"))) {
+    r <- kp_refusal(fn, kp_calls(year = 1990)[[fn]])
+    expect_match(r$said, "data only goes back to", label = fn)
+    expect_identical(r$asked, character(), label = fn)
+  }
+  for (fn in uses("Dook", kp_calls(team = "Dook"))) {
+    r <- kp_refusal(fn, kp_calls(team = "Dook")[[fn]])
+    expect_match(r$said, "Incorrect team name", label = fn)
+    expect_identical(r$asked, character(), label = fn)
+  }
+  for (fn in uses("ZZZ", kp_calls(conf = "ZZZ"))) {
+    r <- kp_refusal(fn, kp_calls(conf = "ZZZ")[[fn]])
+    expect_match(r$said, "Incorrect conference name", label = fn)
+    expect_identical(r$asked, character(), label = fn)
+  }
 })

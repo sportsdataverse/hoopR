@@ -2,7 +2,8 @@
 # `@concept` tags in R/. It reads the sources, so this runs from a source checkout only.
 
 test_that("each family index page lists the functions its concept tags name today", {
-  root <- testthat::test_path("..", "..")
+  # the coverage job runs the installed tests and names the checkout here
+  root <- Sys.getenv("HOOPR_SOURCE_DIR", testthat::test_path("..", ".."))
   src <- file.path(root, "R", "families.R")
   skip_if_not(file.exists(src), "package sources not available")
   l <- readLines(src, warn = FALSE)

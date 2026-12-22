@@ -32,6 +32,8 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       NOT_CRAN: true
+      # the help-page generators read the sources, which the installed tests cannot find
+      HOOPR_SOURCE_DIR: ${{ github.workspace }}
 
     steps:
       - uses: actions/checkout@v7
