@@ -89,11 +89,11 @@ test_that("every inline return table on disk is what return_columns.csv gives to
   }))
   calls <- unique(sub("^#' @eval ", "", tags))
   expect_gt(length(calls), 500L)
-  # the text of an Rd node's tables, letters and digits only
+  # the text of an Rd node's tables, without white space
   tag <- function(x) if (is.null(attr(x, "Rd_tag"))) "" else attr(x, "Rd_tag")
   tables <- function(node) {
     if (!is.list(node)) return(character())
-    if (tag(node) == "\\tabular") return(gsub("[^A-Za-z0-9]", "", paste(unlist(node[[2]]), collapse = "")))
+    if (tag(node) == "\\tabular") return(gsub("[[:space:]]+", "", paste(unlist(node[[2]]), collapse = "")))
     unlist(lapply(node, tables))
   }
   rds <- list.files(file.path(root, "man"), "[.]Rd$", full.names = TRUE)

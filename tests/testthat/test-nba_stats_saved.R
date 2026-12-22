@@ -228,6 +228,7 @@ test_that("testthat::with_mocked_bindings(nba_team_crosswalk(season = 2026), mos
 
 test_that("testthat::with_mocked_bindings(nba_player_crosswalk(season = 2026), nba_team_crosswalk = function(season) data.frame(espn_team_id = 13L, nba_team_id = '1610612747', fox_team_id = NA_character_, espn_abbreviation = 'LAL'), most_recent_nba_season = function() 2026, .package = 'hoopR') parses a recorded stats.nba.com response", {
   skip_on_cran()
+  skip_if_not_installed("stringdist")
   local_http_fixtures(dir = "nba_stats_saved")
   x <- suppressMessages(testthat::with_mocked_bindings(nba_player_crosswalk(season = 2026), nba_team_crosswalk = function(season) data.frame(espn_team_id = 13L, nba_team_id = "1610612747", fox_team_id = NA_character_, espn_abbreviation = "LAL"), most_recent_nba_season = function() 2026, .package = "hoopR"))
   expect_s3_class(x, "data.frame")
