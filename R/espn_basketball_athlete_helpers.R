@@ -235,6 +235,8 @@
       # ---------- NextGame ----------
       next_df <- data.frame(stringsAsFactors = FALSE)
       ng_raw <- raw[["nextOpponent"]] %||% raw[["nextGame"]] %||% raw[["nextEvent"]]
+      # the game itself sits under the league it belongs to
+      if (is.list(ng_raw) && is.data.frame(ng_raw[["league"]][["events"]])) ng_raw <- ng_raw[["league"]][["events"]]
       if (!is.null(ng_raw) && is.data.frame(ng_raw) && nrow(ng_raw) > 0) {
         ng_keep <- c("id", "date", "name", "shortName")
         ng_data <- ng_raw[intersect(ng_keep, colnames(ng_raw))]
@@ -966,8 +968,8 @@
           rep(NA_character_, n)
         }
         canonical <- data.frame(
-          season      = if ("season" %in% colnames(award_df)) as.character(award_df[["season"]]) else rep(NA_character_, n),
-          award_id    = if ("award_id" %in% colnames(award_df)) as.character(award_df[["award_id"]]) else rep(NA_character_, n),
+          season      = if ("season" %in% colnames(award_df)) as.character(award_df[["season"]]) else .espn_ref_id(ref_url, "seasons"),
+          award_id    = if ("award_id" %in% colnames(award_df)) as.character(award_df[["award_id"]]) else .espn_ref_id(ref_url, "awards"),
           name        = if ("name" %in% colnames(award_df)) as.character(award_df[["name"]]) else rep(NA_character_, n),
           description = if ("description" %in% colnames(award_df)) as.character(award_df[["description"]]) else rep(NA_character_, n),
           date        = if ("date" %in% colnames(award_df)) as.character(award_df[["date"]]) else rep(NA_character_, n),

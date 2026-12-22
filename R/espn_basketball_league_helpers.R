@@ -238,7 +238,7 @@
 
         if (!is.null(items) && is.data.frame(items) && nrow(items) > 0) {
           n_rows      <- nrow(items)
-          venue_id    <- as.character(items[["id"]] %||% NA_character_)
+          venue_id    <- as.character(items[["id"]] %||% .espn_ref_id(items[["$ref"]], "venues"))
           name        <- as.character(items[["name"]] %||% NA_character_)
           full_name   <- as.character(items[["fullName"]] %||% NA_character_)
           capacity    <- as.integer(items[["capacity"]] %||% NA_integer_)
@@ -354,7 +354,7 @@
 
         if (!is.null(items) && is.data.frame(items) && nrow(items) > 0) {
           n_rows     <- nrow(items)
-          coach_id   <- as.character(items[["id"]] %||% NA_character_)
+          coach_id   <- as.character(items[["id"]] %||% .espn_ref_id(items[["$ref"]], "coaches"))
           first_name <- as.character(items[["firstName"]] %||% NA_character_)
           last_name  <- as.character(items[["lastName"]] %||% NA_character_)
           full_name  <- as.character(items[["fullName"]] %||% NA_character_)
@@ -629,7 +629,8 @@
         return(result)
       }
 
-      season_year    <- as.integer(items[["year"]] %||% NA_integer_)
+      # ESPN lists the seasons as links only; the year is in the link
+      season_year    <- as.integer(items[["year"]] %||% .espn_ref_id(items[["$ref"]], "seasons"))
       start_date     <- as.character(items[["startDate"]] %||% NA_character_)
       end_date       <- as.character(items[["endDate"]] %||% NA_character_)
       display_name   <- as.character(items[["displayName"]] %||% NA_character_)
@@ -768,4 +769,17 @@
     finally = {}
   )
   return(result)
+}
+
+
+# ESPN's core API lists many things as links only ({"$ref": ".../venues/14?lang=en"}).
+# The number after `part` in each link, as text; NA where there is none.
+.espn_ref_id <- function(ref, part) {
+  if (is.null(ref)) return(NA_character_)
+  stringr::str_match(ref, paste0("/", part, "/(\\d+)"))[, 2]
+}
+
+# jsonlite reads a one-element array of objects as a list holding a data frame.
+.espn_first_frame <- function(x) {
+  if (is.list(x) && !is.data.frame(x) && length(x) == 1L) x[[1]] else x
 }

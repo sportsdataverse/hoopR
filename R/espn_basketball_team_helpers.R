@@ -444,7 +444,7 @@
         seas_type <- NA_integer_
         if (!is.null(ev[["season"]]) && is.data.frame(ev[["season"]])) {
           seas_year <- as.integer(ev[["season"]][["year"]] %||% NA_integer_)
-          seas_type <- as.integer(ev[["season"]][["type"]] %||% NA_integer_)
+          seas_type <- as.integer(ev[["season"]][["type"]] %||% ev[["seasonType"]][["type"]] %||% NA_integer_)
         }
 
         # week
@@ -501,9 +501,11 @@
           }
 
           # broadcast
-          if (!is.null(comp1[["broadcasts"]]) && is.data.frame(comp1[["broadcasts"]])) {
-            bc <- comp1[["broadcasts"]]
-            if (!is.null(bc[["names"]]) && length(bc[["names"]]) > 0) {
+          bc <- .espn_first_frame(comp1[["broadcasts"]])
+          if (is.data.frame(bc) && nrow(bc) > 0) {
+            if (is.data.frame(bc[["media"]])) {
+              broadcast[i] <- paste(bc[["media"]][["shortName"]], collapse = ", ")
+            } else if (!is.null(bc[["names"]]) && length(bc[["names"]]) > 0) {
               broadcast[i] <- paste(unlist(bc[["names"]]), collapse = ", ")
             } else if ("market" %in% colnames(bc)) {
               broadcast[i] <- as.character(bc[["market"]][[1]] %||% NA_character_)
@@ -511,7 +513,7 @@
           }
 
           # competitors
-          competitors <- comp1[["competitors"]]
+          competitors <- .espn_first_frame(comp1[["competitors"]])
           if (is.null(competitors)) next
           if (is.data.frame(competitors) && nrow(competitors) >= 1) {
             # figure out which row is the focal team vs opponent
@@ -536,11 +538,14 @@
               home_away[i] <- as.character(competitors[["homeAway"]][[team_row]] %||% NA_character_)
             }
 
-            if (!is.na(team_row) && "score" %in% colnames(competitors)) {
-              team_score_col[i]     <- as.character(competitors[["score"]][[team_row]] %||% NA_character_)
+            # a played game's score is an object (value, displayValue)
+            score <- competitors[["score"]]
+            if (is.data.frame(score)) score <- score[["displayValue"]]
+            if (!is.na(team_row) && !is.null(score)) {
+              team_score_col[i]     <- as.character(score[[team_row]] %||% NA_character_)
             }
-            if (!is.na(opp_row) && "score" %in% colnames(competitors)) {
-              opponent_score_col[i] <- as.character(competitors[["score"]][[opp_row]] %||% NA_character_)
+            if (!is.na(opp_row) && !is.null(score)) {
+              opponent_score_col[i] <- as.character(score[[opp_row]] %||% NA_character_)
             }
 
             if (!is.na(team_row) && "winner" %in% colnames(competitors)) {

@@ -58,12 +58,12 @@ A \code{hoopR_data} tibble with one row per odds provider.
   details \tab character \tab Details. \cr
   over_under \tab numeric \tab Over under. \cr
   spread \tab numeric \tab Spread. \cr
-  home_money_line \tab integer \tab  \cr
-  away_money_line \tab integer \tab  \cr
-  home_team_odds_open \tab numeric \tab  \cr
-  home_team_odds_close \tab numeric \tab  \cr
-  away_team_odds_open \tab numeric \tab  \cr
-  away_team_odds_close \tab numeric \tab  \cr
+  home_money_line \tab integer \tab Home team's money line (American odds). \cr
+  away_money_line \tab integer \tab Away team's money line (American odds). \cr
+  home_team_odds_open \tab numeric \tab Home team's opening money line (American odds). \cr
+  home_team_odds_close \tab numeric \tab Home team's closing money line (American odds). \cr
+  away_team_odds_open \tab numeric \tab Away team's opening money line (American odds). \cr
+  away_team_odds_close \tab numeric \tab Away team's closing money line (American odds). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_game_odds")} for the column table.}
 
@@ -115,12 +115,12 @@ A \code{hoopR_data} tibble with one row per odds provider.
   details \tab character \tab Details. \cr
   over_under \tab numeric \tab Over under. \cr
   spread \tab numeric \tab Spread. \cr
-  home_money_line \tab integer \tab  \cr
-  away_money_line \tab integer \tab  \cr
-  home_team_odds_open \tab numeric \tab  \cr
-  home_team_odds_close \tab numeric \tab  \cr
-  away_team_odds_open \tab numeric \tab  \cr
-  away_team_odds_close \tab numeric \tab  \cr
+  home_money_line \tab integer \tab Home team's money line (American odds). \cr
+  away_money_line \tab integer \tab Away team's money line (American odds). \cr
+  home_team_odds_open \tab numeric \tab Home team's opening money line (American odds). \cr
+  home_team_odds_close \tab numeric \tab Home team's closing money line (American odds). \cr
+  away_team_odds_open \tab numeric \tab Away team's opening money line (American odds). \cr
+  away_team_odds_close \tab numeric \tab Away team's closing money line (American odds). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_game_odds")} for the column table.}
 

@@ -74,7 +74,7 @@
         n <- nrow(items)
 
         sequence_number <- as.character(items[["sequenceNumber"]] %||% NA_character_)
-        play_id         <- as.character(items[["playId"]] %||% NA_character_)
+        play_id         <- as.character(items[["playId"]] %||% .espn_ref_id(items[["play"]][["$ref"]], "plays"))
 
         # period -- nested under period.number or period block
         period <- rep(NA_integer_, n)
