@@ -58,7 +58,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gamepage_period_scores(game_id = 100720, comp = 208182))
 #> ── FIBA gamepage_period_scores from fiba.basketball ───────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 17:51:41 UTC
+#> ℹ Data updated: 2026-12-22 01:44:39 UTC
 #> # A tibble: 8 × 8
 #>   game_id competition_id team_side organisation_id period period_number points
 #>     <int>          <int> <chr>               <int> <chr>          <int>  <int>
@@ -66,10 +66,10 @@ lists every function in this family.
 #> 2  100720         208182 A                      64 Q2                 2     24
 #> 3  100720         208182 A                      64 Q3                 3     22
 #> 4  100720         208182 A                      64 Q4                 4     14
-#> 5  100720         208182 B                    8323 Q2                 1     21
-#> 6  100720         208182 B                    8323 Q3                 2     10
-#> 7  100720         208182 B                    8323 Q4                 3     20
-#> 8  100720         208182 B                    8323 Q1                 4     26
+#> 5  100720         208182 B                    8323 Q1                 1     26
+#> 6  100720         208182 B                    8323 Q2                 2     21
+#> 7  100720         208182 B                    8323 Q3                 3     10
+#> 8  100720         208182 B                    8323 Q4                 4     20
 #> # ℹ 1 more variable: points_first_five_min <int>
 # }
 ```

@@ -47,7 +47,7 @@ lists every function in this family.
 # \donttest{
   try(lba_shots(game_id = 25602))
 #> ── LBA Shots from legabasket.it ───────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 17:53:00 UTC
+#> ℹ Data updated: 2026-12-22 01:46:00 UTC
 #> # A tibble: 20 × 11
 #>    game_id season side    team_id  zone  made attempts  perc precision num  
 #>      <int>  <int> <chr>     <int> <int> <int>    <int> <dbl>     <int> <chr>

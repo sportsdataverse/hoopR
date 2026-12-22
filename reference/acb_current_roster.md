@@ -65,8 +65,8 @@ lists every function in this family.
 # \donttest{
   try(acb_current_roster(club_id = 2, season = 2027))
 #> ── ACB Current Roster from api2.acb.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 17:48:09 UTC
-#> # A tibble: 21 × 17
+#> ℹ Data updated: 2026-12-22 01:41:40 UTC
+#> # A tibble: 22 × 17
 #>    club_id role   person_id person_name      first_name last_name shirt_number
 #>      <int> <chr>      <int> <chr>            <chr>      <chr>     <chr>       
 #>  1       2 player  30003361 Kevin Punter     Kevin      Punter    0           
@@ -79,7 +79,7 @@ lists every function in this family.
 #>  8       2 player  30001332 Agustín Ubal     Agustín    Ubal      10          
 #>  9       2 player  30005357 Olivier Nkamhoua Olivier    Nkamhoua  13          
 #> 10       2 player  30000093 Juan Núñez       Juan       Núñez     17          
-#> # ℹ 11 more rows
+#> # ℹ 12 more rows
 #> # ℹ 10 more variables: game_role <chr>, licensing <chr>, age <int>,
 #> #   nationality <chr>, nationality_iso <chr>, height_cm <int>,
 #> #   is_license_active <lgl>, edition_id <int>, season <int>,

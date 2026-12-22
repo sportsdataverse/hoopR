@@ -52,7 +52,8 @@ cbbd_games_players(
   conference = NULL,
   start_date_range = NULL,
   end_date_range = NULL,
-  tournament = NULL
+  tournament = NULL,
+  athlete_id = NULL
 )
 
 cbbd_scoreboard(conference = NULL)
@@ -94,6 +95,11 @@ cbbd_scoreboard(conference = NULL)
 - tournament:
 
   (*character* optional): Tournament filter.
+
+- athlete_id:
+
+  (*integer* optional): CollegeBasketballData athlete id filter. See
+  [`cbbd_players_search()`](https://hoopR.sportsdataverse.org/reference/cbbd_players_search.md).
 
 ## Value
 
@@ -137,6 +143,9 @@ article.
 ## See also
 
 Other CBD Games Functions:
+[`cbbd_games_pregame_features()`](https://hoopR.sportsdataverse.org/reference/cbbd_games_pregame_features.md),
+[`cbbd_games_preview()`](https://hoopR.sportsdataverse.org/reference/cbbd_games_preview.md),
+[`cbbd_games_schedule()`](https://hoopR.sportsdataverse.org/reference/cbbd_games_schedule.md),
 [`cbbd_records()`](https://hoopR.sportsdataverse.org/reference/cbbd_records.md)
 
 ## Examples
@@ -144,35 +153,35 @@ Other CBD Games Functions:
 ``` r
 # \donttest{
   try(cbbd_games(season = 2024, team = "Duke"))
-#> ✖ 2026-12-15 17:49:21.890441: Invalid arguments or no games data available!
+#> ✖ 2026-12-22 01:42:44.96806: Invalid arguments or no games data available!
 #> ✖ Args: season = 2024, season_type = NULL, team = "Duke", conference = NULL, start_date_range = NULL, end_date_range = NULL, status = NULL, tournament = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(cbbd_games_media(season = 2024, team = "Duke"))
-#> ✖ 2026-12-15 17:49:21.901248: Invalid arguments or no game media available!
+#> ✖ 2026-12-22 01:42:44.976496: Invalid arguments or no game media available!
 #> ✖ Args: season = 2024, season_type = NULL, team = "Duke", conference = NULL, start_date_range = NULL, end_date_range = NULL, tournament = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(cbbd_games_teams(season = 2024, team = "Duke"))
-#> ✖ 2026-12-15 17:49:21.911652: Invalid arguments or no team box score data available!
+#> ✖ 2026-12-22 01:42:44.984758: Invalid arguments or no team box score data available!
 #> ✖ Args: season = 2024, season_type = NULL, team = "Duke", conference = NULL, start_date_range = NULL, end_date_range = NULL, tournament = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(cbbd_games_players(season = 2024, team = "Duke"))
-#> ✖ 2026-12-15 17:49:21.922082: Invalid arguments or no player box score data available!
-#> ✖ Args: season = 2024, season_type = NULL, team = "Duke", conference = NULL, start_date_range = NULL, end_date_range = NULL, tournament = NULL
+#> ✖ 2026-12-22 01:42:44.993467: Invalid arguments or no player box score data available!
+#> ✖ Args: season = 2024, season_type = NULL, team = "Duke", conference = NULL, start_date_range = NULL, end_date_range = NULL, tournament = NULL, athlete_id = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(cbbd_scoreboard(conference = "ACC"))
-#> ✖ 2026-12-15 17:49:21.932553: Invalid arguments or no scoreboard data available!
+#> ✖ 2026-12-22 01:42:45.002125: Invalid arguments or no scoreboard data available!
 #> ✖ Args: conference = "ACC"
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows

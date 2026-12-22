@@ -64,27 +64,8 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(cba_team_basic(team_id = 29128))
-#> ── CBA Team Basic from data-server.cbaleague.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 17:49:19 UTC
-#> # A tibble: 21 × 30
-#>    assists blocked cba_rank field_goals field_goals_attempted
-#>      <dbl>   <dbl> <chr>          <dbl>                 <dbl>
-#>  1    22.6     4.4 NA              37.3                  81.1
-#>  2    23.7     3.9 NA              37.7                  78.7
-#>  3    19.9     3.2 NA              32.1                  68  
-#>  4    21.1     2.2 NA              43.7                  87.4
-#>  5    24.3     3.7 NA              40.4                  85.1
-#>  6    26.1     4.4 NA              39                    76.7
-#>  7    17.3     3.8 NA              41.3                  86.8
-#>  8    20.3     4   NA              39.3                  83  
-#>  9    25.8     3.7 NA              38.6                  79.4
-#> 10    13.7     2.7 NA              41                    76.1
-#> # ℹ 11 more rows
-#> # ℹ 25 more variables: field_goals_percentage_rate <dbl>, fouls <dbl>,
-#> #   free_throws <dbl>, free_throws_attempted <dbl>,
-#> #   free_throws_percentage_rate <dbl>, losses_number <int>, points <dbl>,
-#> #   real_player_times <int>, rebounds <dbl>, rebounds_defensive <dbl>,
-#> #   rebounds_offensive <dbl>, round <dbl>, schedule_number <int>,
-#> #   schedule_season <int>, season <chr>, steals <dbl>, team_id <int>, …
+#> Error in cba_team_basic(team_id = 29128) : 
+#>   data-server.cbaleague.com/api/teams/basic-data answered HTTP 500 (the
+#> API refuses a body it dislikes; not retried).
 # }
 ```

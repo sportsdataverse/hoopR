@@ -47,7 +47,7 @@ lists every function in this family.
 # \donttest{
   try(kbl_period_scores(gmkey = "S47G01N49"))
 #> ── KBL Period Scores from api.kbl.or.kr ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 17:52:24 UTC
+#> ℹ Data updated: 2026-12-22 01:45:22 UTC
 #> # A tibble: 8 × 10
 #>   gmkey season_code season game_code game_no side  team_code period period_label
 #>   <chr>       <int>  <int> <chr>       <int> <chr> <chr>      <int> <chr>       

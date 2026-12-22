@@ -2343,6 +2343,21 @@ Functions exported by hoopR to access the CollegeBasketballData API
 
   **CBD Games**
 
+- [`cbbd_games_pregame_features()`](https://hoopR.sportsdataverse.org/reference/cbbd_games_pregame_features.md)
+  :
+
+  **CBD Pregame Features**
+
+- [`cbbd_games_preview()`](https://hoopR.sportsdataverse.org/reference/cbbd_games_preview.md)
+  :
+
+  **CBD Game Preview**
+
+- [`cbbd_games_schedule()`](https://hoopR.sportsdataverse.org/reference/cbbd_games_schedule.md)
+  :
+
+  **CBD Game Schedule**
+
 - [`cbbd_lines()`](https://hoopR.sportsdataverse.org/reference/cbbd_lines.md)
   [`cbbd_lines_providers()`](https://hoopR.sportsdataverse.org/reference/cbbd_lines.md)
   :
@@ -2364,6 +2379,11 @@ Functions exported by hoopR to access the CollegeBasketballData API
   :
 
   **CBD Plays by Game**
+
+- [`cbbd_players_search()`](https://hoopR.sportsdataverse.org/reference/cbbd_players_search.md)
+  :
+
+  **CBD Player Search**
 
 - [`cbbd_rankings()`](https://hoopR.sportsdataverse.org/reference/cbbd_rankings.md)
   :
@@ -2393,6 +2413,11 @@ Functions exported by hoopR to access the CollegeBasketballData API
   :
 
   **CBD Recruiting Players**
+
+- [`cbbd_stats_player_summary()`](https://hoopR.sportsdataverse.org/reference/cbbd_stats_player_summary.md)
+  :
+
+  **CBD Player Season Summary**
 
 - [`cbbd_stats_team_season()`](https://hoopR.sportsdataverse.org/reference/cbbd_stats_team_season.md)
   [`cbbd_stats_team_leaderboard()`](https://hoopR.sportsdataverse.org/reference/cbbd_stats_team_season.md)

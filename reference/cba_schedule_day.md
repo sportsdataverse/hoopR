@@ -45,17 +45,17 @@ lists every function in this family.
 # \donttest{
   try(cba_schedule_day(day = "2025-12-12"))
 #> ── CBA Schedule Day from data-server.cbaleague.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 17:49:16 UTC
-#> # A tibble: 1 × 27
+#> ℹ Data updated: 2026-12-22 01:42:39 UTC
+#> # A tibble: 1 × 28
 #>   home_team_id home_team_logo      home_team_lose home_team_name home_team_score
 #>          <int> <chr>                        <int> <chr>                    <int>
 #> 1        29128 https://image.cbal…              0 浙江浙商证券                88
-#> # ℹ 22 more variables: home_team_win <int>, is_events <int>, is_report <int>,
+#> # ℹ 23 more variables: home_team_win <int>, is_events <int>, is_report <int>,
 #> #   match_order <int>, match_type_id <int>, minutes <int>, quarter <int>,
 #> #   round <int>, round_desc <chr>, schedule_id <int>, schedule_num <int>,
 #> #   schedule_time <chr>, schedule_type_name <chr>, season <int>, seconds <dbl>,
 #> #   status <int>, visiting_team_id <int>, visiting_team_logo <chr>,
 #> #   visiting_team_lose <int>, visiting_team_name <chr>,
-#> #   visiting_team_score <int>, visiting_team_win <int>
+#> #   visiting_team_score <int>, visiting_team_win <int>, group_name <chr>
 # }
 ```

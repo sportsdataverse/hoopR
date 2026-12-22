@@ -164,26 +164,9 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="co"># First quarter only; omit quarter_num for the whole game.</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">cba_pbp</span><span class="op">(</span>schedule_id <span class="op">=</span> <span class="fl">100105799</span>, quarter_num <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> ── CBA Play-by-Play from data-server.cbaleague.com ────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-15 17:49:10 UTC</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 74 × 19</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    schedule_id bt_textual_format    color distance home_color home_score minutes</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   100<span style="text-decoration: underline;">105</span>799 刘传兴和卡尔顿跳球，山西汾酒队得到球权… #7E0… <span style="color: #BB0000;">NA</span>       #E0B71B             0      10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>   100<span style="text-decoration: underline;">105</span>799 刘传兴勾手投篮不中，卡尔顿获得防守篮板… #7E0… <span style="color: #BB0000;">NA</span>       #E0B71B             0       9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>   100<span style="text-decoration: underline;">105</span>799 布朗三分跳投不中，刘传兴获得防守篮板…… #E0B… <span style="color: #BB0000;">NA</span>       #E0B71B             0       9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>   100<span style="text-decoration: underline;">105</span>799 焦海龙接到迪亚洛的助攻，跳投，三分入网… #7E0… <span style="color: #BB0000;">NA</span>       #E0B71B             0       9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>   100<span style="text-decoration: underline;">105</span>799 卡尔顿接到布朗的助攻，带球上篮得分…… #E0B… <span style="color: #BB0000;">NA</span>       #E0B71B             2       9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>   100<span style="text-decoration: underline;">105</span>799 刘传兴在对方投篮时犯规 (卡尔顿造成了… #7E0… <span style="color: #BB0000;">NA</span>       #E0B71B             2       9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>   100<span style="text-decoration: underline;">105</span>799 卡尔顿罚球不中，刘传兴获得防守篮板…… #E0B… <span style="color: #BB0000;">NA</span>       #E0B71B             2       9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   100<span style="text-decoration: underline;">105</span>799 黑根斯失误，被卡尔顿断下…… #7E0… <span style="color: #BB0000;">NA</span>       #E0B71B             2       8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   100<span style="text-decoration: underline;">105</span>799 卡尔顿跳投，被刘传兴盖掉，刘传兴获得防… #E0B… <span style="color: #BB0000;">NA</span>       #E0B71B             2       8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   100<span style="text-decoration: underline;">105</span>799 迪亚洛失误，被布朗断下…… #7E0… <span style="color: #BB0000;">NA</span>       #E0B71B             2       8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 64 more rows</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 12 more variables: player_cn_names &lt;chr&gt;, player_fouls &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   player_score &lt;chr&gt;, quarter_num &lt;int&gt;, seconds &lt;int&gt;, team_cn_alias1 &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   team_cn_alias2 &lt;chr&gt;, team_cn_alias3 &lt;chr&gt;, textual_format &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   type &lt;int&gt;, visiting_color &lt;chr&gt;, visitor_score &lt;int&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Error in cba_pbp(schedule_id = 100105799, quarter_num = 1) : </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   data-server.cbaleague.com/api/schedule-eventses/filterPage answered HTTP</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 500 (the API refuses a body it dislikes; not retried).</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

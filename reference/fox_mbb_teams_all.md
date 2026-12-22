@@ -47,15 +47,15 @@ Other Fox Basketball Functions:
   # A 3-call sample; the defaults walk every conference.
   try(fox_mbb_teams_all(max_calls = 3))
 #> ── Fox Sports MBB full team directory ─────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 17:52:02 UTC
+#> ℹ Data updated: 2026-12-22 01:45:02 UTC
 #> # A tibble: 33 × 3
 #>    fox_team_id fox_team_name              fox_section   
 #>    <chr>       <chr>                      <chr>         
 #>  1 1           Boston University Terriers Patriot League
-#>  2 235         Lehigh Mountain Hawks      Patriot League
-#>  3 104         American Eagles            Patriot League
+#>  2 104         American Eagles            Patriot League
+#>  3 232         Colgate Raiders            Patriot League
 #>  4 236         Navy Midshipmen            Patriot League
-#>  5 232         Colgate Raiders            Patriot League
+#>  5 235         Lehigh Mountain Hawks      Patriot League
 #>  6 230         Army Black Knights         Patriot League
 #>  7 234         Lafayette Leopards         Patriot League
 #>  8 150         Loyola Maryland Greyhounds Patriot League

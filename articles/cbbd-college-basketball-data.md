@@ -136,6 +136,42 @@ attr(matchup, "team1_wins")
 attr(matchup, "team2_wins")
 ```
 
+[`cbbd_games_schedule()`](https://hoopR.sportsdataverse.org/reference/cbbd_games_schedule.md)
+returns the games on one date (by default today, or the next day with
+games).
+[`cbbd_games_preview()`](https://hoopR.sportsdataverse.org/reference/cbbd_games_preview.md)
+returns one game’s details and pregame analysis as a named list of
+tibbles, and
+[`cbbd_games_pregame_features()`](https://hoopR.sportsdataverse.org/reference/cbbd_games_pregame_features.md)
+has one row of pregame features per team per game. The last two need a
+Patreon Tier 2 key, and pregame features need Tier 3 for earlier
+seasons.
+
+``` r
+
+upcoming <- cbbd_games_schedule()
+preview <- cbbd_games_preview(game_id = upcoming$game_id[1])
+preview$teams
+```
+
+Long results come in pages of up to 500 rows. Pass the `next_cursor`
+attribute of one page as `cursor` to get the next:
+
+``` r
+
+pages <- list()
+cursor <- NULL
+repeat {
+  page <- cbbd_games_pregame_features(cursor = cursor)
+  # A page that could not be read is a plain, empty data.frame
+  if (!inherits(page, "hoopR_data")) stop("A page could not be read")
+  pages <- c(pages, list(page))
+  cursor <- attr(page, "next_cursor")
+  if (is.null(cursor)) break
+}
+features <- dplyr::bind_rows(pages)
+```
+
 Most by-id endpoints take a CollegeBasketballData `game_id` from
 [`cbbd_games()`](https://hoopR.sportsdataverse.org/reference/cbbd_games_media.md):
 
@@ -185,6 +221,26 @@ cbbd_stats_team_shooting_season(season = 2024, team = "Duke")
 
 cbbd_stats_player_season(season = 2024, team = "Duke")
 cbbd_stats_player_shooting_season(season = 2024, team = "Duke")
+```
+
+[`cbbd_players_search()`](https://hoopR.sportsdataverse.org/reference/cbbd_players_search.md)
+finds a player’s id by name, and both
+[`cbbd_stats_player_season()`](https://hoopR.sportsdataverse.org/reference/cbbd_stats_team_season.md)
+and
+[`cbbd_games_players()`](https://hoopR.sportsdataverse.org/reference/cbbd_games_media.md)
+take it as `athlete_id`.
+[`cbbd_stats_player_summary()`](https://hoopR.sportsdataverse.org/reference/cbbd_stats_player_summary.md)
+has season totals, ratings, win shares and shooting breakdowns by player
+and team, in pages like the ones above (Patreon Tier 2 key). The API
+does not serve every season; for the others the call reports HTTP 422
+and returns an empty
+[`data.frame()`](https://rdrr.io/r/base/data.frame.html).
+
+``` r
+
+players <- cbbd_players_search(search_term = "Flagg")
+cbbd_stats_player_season(season = 2025, athlete_id = players$id[1])
+cbbd_stats_player_summary(season = 2025, team = "Duke")
 ```
 
 ### Lineups

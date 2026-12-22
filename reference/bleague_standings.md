@@ -56,7 +56,7 @@ lists every function in this family.
 # \donttest{
   try(bleague_standings(season = 2026, tab = 1))
 #> ── B.LEAGUE standings from www.bleague.jp ─────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 17:49:02 UTC
+#> ℹ Data updated: 2026-12-22 01:42:26 UTC
 #> # A tibble: 48 × 22
 #>    season   tab season_label section section_en  rank team_id team    team_short
 #>     <int> <int> <chr>        <chr>   <chr>      <int> <chr>   <chr>   <chr>     

@@ -47,18 +47,8 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(cba_period_scores(schedule_id = 100105799))
-#> ── CBA Period Scores from data-server.cbaleague.com ───────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 17:49:11 UTC
-#> # A tibble: 8 × 4
-#>   schedule_id side  period points
-#>         <int> <chr>  <int>  <int>
-#> 1   100105799 home       1     25
-#> 2   100105799 home       2     26
-#> 3   100105799 home       3     23
-#> 4   100105799 home       4     14
-#> 5   100105799 away       1     19
-#> 6   100105799 away       2     22
-#> 7   100105799 away       3     12
-#> 8   100105799 away       4     21
+#> Error in cba_period_scores(schedule_id = 100105799) : 
+#>   data-server.cbaleague.com/api/schedule-quarters/getQuarterInfo answered
+#> HTTP 500 (the API refuses a body it dislikes; not retried).
 # }
 ```

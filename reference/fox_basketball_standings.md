@@ -46,20 +46,20 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_standings("1"))
 #> ── Fox Sports NBA standings ───────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 17:52:00 UTC
+#> ℹ Data updated: 2026-12-22 01:44:59 UTC
 #> # A tibble: 90 × 23
 #>    team_id section  eastern_conference v2    w_l   pct   gb    pf    pa    home 
 #>    <chr>   <chr>    <chr>              <chr> <chr> <chr> <chr> <chr> <chr> <chr>
-#>  1 1       CONFERE… 1                  Celt… 18-8  .692  -     112.3 102.8 8-2  
-#>  2 1       CONFERE… 2                  Heat  17-8  .680  0.5   119.0 116.5 10-3 
-#>  3 1       CONFERE… 3                  76ers 18-9  .667  0.5   111.3 112.3 10-5 
-#>  4 1       CONFERE… 4                  Hawks 15-10 .600  2.5   114.1 112.2 6-5  
-#>  5 1       CONFERE… 5                  Pist… 15-10 .600  2.5   110.7 106.3 6-6  
-#>  6 1       CONFERE… 6                  Magic 13-11 .542  4.0   109.3 108.8 2-7  
-#>  7 1       CONFERE… 7                  Knic… 14-12 .538  4.0   109.3 106.3 7-6  
-#>  8 1       CONFERE… 8                  Rapt… 10-15 .400  7.5   112.7 111.9 5-7  
-#>  9 1       CONFERE… 9                  Cava… 10-15 .400  7.5   114.9 117.9 7-7  
-#> 10 1       CONFERE… 10                 Bulls 10-15 .400  7.5   114.5 119.9 5-9  
+#>  1 1       CONFERE… 1                  Celt… 21-8  .724  -     113.8 104.5 11-2 
+#>  2 1       CONFERE… 2                  76ers 19-9  .679  1.5   111.2 112.1 11-5 
+#>  3 1       CONFERE… 3                  Heat  19-9  .679  1.5   118.5 115.6 12-3 
+#>  4 1       CONFERE… 4                  Hawks 17-11 .607  3.5   113.7 111.8 7-6  
+#>  5 1       CONFERE… 5                  Pist… 16-12 .571  4.5   111.0 107.3 7-7  
+#>  6 1       CONFERE… 6                  Knic… 15-13 .536  5.5   109.4 106.6 7-6  
+#>  7 1       CONFERE… 7                  Magic 14-13 .519  6.0   108.4 108.7 2-8  
+#>  8 1       CONFERE… 8                  Bulls 12-16 .429  8.5   114.7 118.9 6-9  
+#>  9 1       CONFERE… 9                  Rapt… 12-16 .429  8.5   111.9 111.5 7-8  
+#> 10 1       CONFERE… 10                 Pace… 12-16 .429  8.5   114.1 113.9 6-7  
 #> # ℹ 80 more rows
 #> # ℹ 13 more variables: away <chr>, conf <chr>, div <chr>, l10 <chr>,
 #> #   strk <chr>, entity_id <chr>, western_conference <chr>, atlantic <chr>,

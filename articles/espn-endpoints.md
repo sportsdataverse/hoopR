@@ -171,14 +171,14 @@ library(hoopR)
 mbb_news <- espn_mbb_news(limit = 10)
 head(mbb_news[, c("headline", "published")])
 #> # A tibble: 6 × 2
-#>   headline                                                            published 
-#>   <chr>                                                               <chr>     
-#> 1 NCAA Bracketology: Predicting the 2027 men's March Madness field    2026-12-1…
-#> 2 Norfolk State plays Columbia on 8-game road skid                    2026-12-1…
-#> 3 Bilal leads Texas Southern against Minnesota after 25-point outing  2026-12-1…
-#> 4 Holloway leads Alabama against South Florida after 30-point game    2026-12-1…
-#> 5 Fenner, Louisiana Tech Bulldogs square off against the Troy Trojans 2026-12-1…
-#> 6 Queens Royals to host UNC Asheville Bulldogs Wednesday              2026-12-1…
+#>   headline                                                             published
+#>   <chr>                                                                <chr>    
+#> 1 Grace Christian Tigers vs. Eastern Michigan Eagles: Game Highlights  2026-12-…
+#> 2 Butta Johnson scores 18 to help Virginia Tech beat VMI for 10th str… 2026-12-…
+#> 3 Jamarion Batemon tallies season-high 25 points, Iowa State cruises … 2026-12-…
+#> 4 Northern Arizona Lumberjacks vs. Iowa State Cyclones: Game Highligh… 2026-12-…
+#> 5 Purdue puts up record-breaking performance in 108-70 win over Calif… 2026-12-…
+#> 6 California Baptist Lancers vs. Purdue Boilermakers: Game Highlights  2026-12-…
 
 # 2025 MBB season calendar
 mbb_cal <- espn_mbb_calendar(season = 2025)
@@ -312,11 +312,11 @@ glimpse(bio)
 #>   ..$ birth_city    : chr "New Castle"
 #>   ..$ birth_state   : chr "IN"
 #>   ..$ birth_country : chr "USA"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 18:04:01"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-22 01:56:59"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
 #>  $ Team    : hoopR_dt [1 × 1] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&region=us"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 18:04:01"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-22 01:56:59"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
 #>  $ Position: hoopR_dt [1 × 5] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
@@ -324,22 +324,22 @@ glimpse(bio)
 #>   ..$ display_name: chr "Forward"
 #>   ..$ abbreviation: chr "F"
 #>   ..$ leaf        : logi FALSE
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 18:04:01"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-22 01:56:59"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
 #>  $ Status  : hoopR_dt [1 × 4] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
 #>   ..$ name        : chr "Inactive"
 #>   ..$ type        : chr "inactive"
 #>   ..$ abbreviation: chr "Inactive"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 18:04:01"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-22 01:56:59"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
 #>  $ College : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 18:04:01"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-22 01:56:59"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
 #>  $ Draft   : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-15 18:04:01"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-22 01:56:59"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)
@@ -537,7 +537,7 @@ nba_athletes <- espn_nba_athletes_index(
   season = 2025, active = TRUE, limit = 5000
 )
 nrow(nba_athletes)
-#> [1] 769
+#> [1] 770
 head(nba_athletes[, c("display_name", "position_name", "team_name")])
 #> Error in `nba_athletes[, c("display_name", "position_name", "team_name")]`:
 #> ! Can't subset columns that don't exist.

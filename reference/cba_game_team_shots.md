@@ -46,19 +46,8 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(cba_game_team_shots(schedule_id = 100105799))
-#> ── CBA Game Team Shots from data-server.cbaleague.com ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-15 17:49:08 UTC
-#> # A tibble: 2 × 50
-#>   bout_no_points_sort bout_point_sort bout_subtract_points_sort
-#>                 <dbl>           <dbl>                     <dbl>
-#> 1                  NA              NA                        NA
-#> 2                  NA              NA                        NA
-#> # ℹ 47 more variables: guard_field_goals_at_rim <dbl>,
-#> #   guard_field_goals_at_rim_rank <dbl>, guard_field_goals_at_rim_sort <dbl>,
-#> #   guard_hit_at_rim_made_rate <dbl>, guard_hit_at_rim_made_rate_rank <dbl>,
-#> #   guard_hit_at_rim_made_rate_sort <dbl>, guard_hit_middle_rate <dbl>,
-#> #   guard_hit_middle_rate_rank <dbl>, guard_hit_middle_rate_sort <dbl>,
-#> #   guard_middle_rate <dbl>, guard_middle_rate_rank <dbl>,
-#> #   guard_middle_rate_sort <dbl>, guard_real_point <dbl>, …
+#> Error in cba_game_team_shots(schedule_id = 100105799) : 
+#>   data-server.cbaleague.com/api/team-match-datas/schedule-shoot-list
+#> answered HTTP 500 (the API refuses a body it dislikes; not retried).
 # }
 ```
