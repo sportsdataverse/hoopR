@@ -180,6 +180,7 @@ the same names.
 }
 \seealso{
 Other Model Dataset loader functions:
+\code{\link[=load_mbb_team_adjustment_ledger]{load_mbb_team_adjustment_ledger()}},
 \code{\link[=load_nba_current_impact]{load_nba_current_impact()}},
 \code{\link[=load_nba_player_impact]{load_nba_player_impact()}},
 \code{\link[=load_nba_playtype]{load_nba_playtype()}},

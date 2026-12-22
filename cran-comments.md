@@ -23,6 +23,8 @@ full list of changes is in NEWS.md. The main additions:
   loaders read the static stats.ncaa.org to ESPN team crosswalk tables
   (`load_mbb_ncaa_espn_*()`), and the MBB schedule and player crosswalks
   carry stats.ncaa.org ids (player crosswalk from 2004).
+  `load_mbb_team_adjustment_ledger()` (needs arrow) breaks the men's college
+  team ratings down by game.
 * `mbb_team_crosswalk()` lists the teams that were Division I in the
   requested season instead of today's teams, and
   `espn_mbb_season_group_teams()` / `espn_nba_season_group_teams()` read
