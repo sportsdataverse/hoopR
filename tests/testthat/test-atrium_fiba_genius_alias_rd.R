@@ -137,7 +137,7 @@ test_that("minting the aliases again gives the functions the package exports", {
     expect_identical(sort(mint[[family]]$exports), paste0("export(", fns, ")"), label = paste(family, "exports"))
     for (fn in fns) {
       expect_identical(formals(env[[fn]]), formals(getExportedValue("hoopR", fn)), label = fn)
-      expect_true(identical(body(env[[fn]]), body(getExportedValue("hoopR", fn)), ignore.srcref = TRUE), label = fn)
+      expect_identical(deparse(body(env[[fn]])), deparse(body(getExportedValue("hoopR", fn))), label = fn)
     }
   }
 })

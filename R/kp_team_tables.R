@@ -1177,14 +1177,15 @@ kp_team_player_stats <- function(team, year = 2021){
       page <- .kp_get_page(browser, url)
       .kp_pause()
       players <- rvest::html_elements(page, "#player-table")
-      kenpom <- lapply(1:2, function(i) {
+      # the conference table appears once conference play starts
+      kenpom <- lapply(seq_len(min(2L, length(players))), function(i) {
         .kp_player_table(
           players[[i]],
           team = team, year = year, rank_col = "GroupRank",
           category = c("All Games", "Conference Games")[[i]]
         )
       })
-      names(kenpom) <- c("all_games", "conference_games")
+      names(kenpom) <- c("all_games", "conference_games")[seq_along(kenpom)]
     }),
     error = function(e) .report_api_error(
       e,

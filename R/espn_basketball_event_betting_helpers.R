@@ -84,7 +84,10 @@
       side_odds <- function(side, ...) {
         value <- items[[side]]
         for (key in c(...)) value <- if (is.data.frame(value)) value[[key]]
-        suppressWarnings(as.numeric(value %||% rep(NA_real_, n)))
+        value <- value %||% rep(NA_character_, n)
+        # an even money line is printed as a word
+        value[value %in% "EVEN"] <- "100"
+        suppressWarnings(as.numeric(value))
       }
       home_money_line <- as.integer(side_odds("homeTeamOdds", "moneyLine"))
       away_money_line <- as.integer(side_odds("awayTeamOdds", "moneyLine"))
