@@ -74,7 +74,7 @@ test_that("the NCAA RAPM rows state each file's own sign", {
 test_that("the column descriptions speak R, not polars", {
   # the rows ported from sportsdataverse-py came with its type names and null. "The wire's null" is the JSON one
   d <- hoopR::return_columns$description
-  d <- gsub("(wire's|sent|sends 1 /|string or) null|null counts", "", d)
-  polars <- "\\b(Int64|Int32|Float64|Utf8|dtype|null|Null)\\b|\\b(True|False) (when|while|for|on|once)\\b"
+  d <- gsub("(wire's|sent|sends 1 /|echo it as a string or) null|null counts", "", d)
+  polars <- "\\b(Int64|Int32|Float64|Utf8|dtype|float|null|Null)\\b|\\b(True|False) (when|while|for|on|once)\\b"
   expect_identical(grep(polars, d, value = TRUE, perl = TRUE), character())
 })
