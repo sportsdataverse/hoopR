@@ -119,20 +119,20 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_schedule(team_id = "150", season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team Schedule from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:45:29 UTC
+#> ℹ Data updated: 2026-12-22 08:31:29 UTC
 #> # A tibble: 34 × 21
 #>    event_id  season season_type  week date          name  short_name opponent_id
 #>    <chr>      <int>       <int> <int> <chr>         <chr> <chr>      <chr>      
-#>  1 401706881   2025          NA     1 2024-11-05T0… Main… ME @ DUKE  NA         
-#>  2 401706882   2025          NA     1 2024-11-08T2… Army… ARMY @ DU… NA         
-#>  3 401706883   2025          NA     2 2024-11-13T0… Duke… DUKE VS UK NA         
-#>  4 401706884   2025          NA     2 2024-11-16T1… Woff… WOF @ DUKE NA         
-#>  5 401706885   2025          NA     3 2024-11-23T0… Duke… DUKE @ AR… NA         
-#>  6 401706886   2025          NA     4 2024-11-27T0… Kans… KU VS DUKE NA         
-#>  7 401706887   2025          NA     4 2024-11-30T0… Seat… SEA @ DUKE NA         
-#>  8 401706888   2025          NA     5 2024-12-05T0… Aubu… AUB @ DUKE NA         
-#>  9 401724775   2025          NA     5 2024-12-08T2… Duke… DUKE @ LOU NA         
-#> 10 401706889   2025          NA     6 2024-12-11T0… Inca… UIW @ DUKE NA         
+#>  1 401706881   2025           2     1 2024-11-05T0… Main… ME @ DUKE  311        
+#>  2 401706882   2025           2     1 2024-11-08T2… Army… ARMY @ DU… 349        
+#>  3 401706883   2025           2     2 2024-11-13T0… Duke… DUKE VS UK 96         
+#>  4 401706884   2025           2     2 2024-11-16T1… Woff… WOF @ DUKE 2747       
+#>  5 401706885   2025           2     3 2024-11-23T0… Duke… DUKE @ AR… 12         
+#>  6 401706886   2025           2     4 2024-11-27T0… Kans… KU VS DUKE 2305       
+#>  7 401706887   2025           2     4 2024-11-30T0… Seat… SEA @ DUKE 2547       
+#>  8 401706888   2025           2     5 2024-12-05T0… Aubu… AUB @ DUKE 2          
+#>  9 401724775   2025           2     5 2024-12-08T2… Duke… DUKE @ LOU 97         
+#> 10 401706889   2025           2     6 2024-12-11T0… Inca… UIW @ DUKE 2916       
 #> # ℹ 24 more rows
 #> # ℹ 13 more variables: opponent_abbrev <chr>, home_away <chr>,
 #> #   neutral_site <lgl>, conference_competition <lgl>, venue_id <chr>,
@@ -142,20 +142,20 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_schedule(team_id = "13", season = 2025)
 #> ── ESPN NBA Team Schedule from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:45:30 UTC
+#> ℹ Data updated: 2026-12-22 08:31:29 UTC
 #> # A tibble: 84 × 21
 #>    event_id  season season_type  week date          name  short_name opponent_id
 #>    <chr>      <int>       <int> <int> <chr>         <chr> <chr>      <chr>      
-#>  1 401704628   2025          NA    NA 2024-10-23T0… Minn… MIN @ LAL  NA         
-#>  2 401704651   2025          NA    NA 2024-10-26T0… Phoe… PHX @ LAL  NA         
-#>  3 401704662   2025          NA    NA 2024-10-27T0… Sacr… SAC @ LAL  NA         
-#>  4 401704677   2025          NA    NA 2024-10-29T0… Los … LAL @ PHX  NA         
-#>  5 401704684   2025          NA    NA 2024-10-30T2… Los … LAL @ CLE  NA         
-#>  6 401704703   2025          NA    NA 2024-11-01T2… Los … LAL @ TOR  NA         
-#>  7 401704722   2025          NA    NA 2024-11-05T0… Los … LAL @ DET  NA         
-#>  8 401704740   2025          NA    NA 2024-11-07T0… Los … LAL @ MEM  NA         
-#>  9 401704761   2025          NA    NA 2024-11-09T0… Phil… PHI @ LAL  NA         
-#> 10 401704777   2025          NA    NA 2024-11-11T0… Toro… TOR @ LAL  NA         
+#>  1 401704628   2025           2    NA 2024-10-23T0… Minn… MIN @ LAL  16         
+#>  2 401704651   2025           2    NA 2024-10-26T0… Phoe… PHX @ LAL  21         
+#>  3 401704662   2025           2    NA 2024-10-27T0… Sacr… SAC @ LAL  23         
+#>  4 401704677   2025           2    NA 2024-10-29T0… Los … LAL @ PHX  21         
+#>  5 401704684   2025           2    NA 2024-10-30T2… Los … LAL @ CLE  5          
+#>  6 401704703   2025           2    NA 2024-11-01T2… Los … LAL @ TOR  28         
+#>  7 401704722   2025           2    NA 2024-11-05T0… Los … LAL @ DET  8          
+#>  8 401704740   2025           2    NA 2024-11-07T0… Los … LAL @ MEM  29         
+#>  9 401704761   2025           2    NA 2024-11-09T0… Phil… PHI @ LAL  20         
+#> 10 401704777   2025           2    NA 2024-11-11T0… Toro… TOR @ LAL  28         
 #> # ℹ 74 more rows
 #> # ℹ 13 more variables: opponent_abbrev <chr>, home_away <chr>,
 #> #   neutral_site <lgl>, conference_competition <lgl>, venue_id <chr>,

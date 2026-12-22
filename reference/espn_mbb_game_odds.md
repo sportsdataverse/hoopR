@@ -74,21 +74,21 @@ espn_nba_game_powerindex(event_id, ...)
 
 A `hoopR_data` tibble with one row per odds provider.
 
-|                      |           |                                        |
-|----------------------|-----------|----------------------------------------|
-| col_name             | types     | description                            |
-| event_id             | character | Unique event / game identifier (ESPN). |
-| provider_id          | character | Unique identifier for provider.        |
-| provider_name        | character | Provider name.                         |
-| details              | character | Details.                               |
-| over_under           | numeric   | Over under.                            |
-| spread               | numeric   | Spread.                                |
-| home_money_line      | integer   |                                        |
-| away_money_line      | integer   |                                        |
-| home_team_odds_open  | numeric   |                                        |
-| home_team_odds_close | numeric   |                                        |
-| away_team_odds_open  | numeric   |                                        |
-| away_team_odds_close | numeric   |                                        |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| event_id | character | Unique event / game identifier (ESPN). |
+| provider_id | character | Unique identifier for provider. |
+| provider_name | character | Provider name. |
+| details | character | Details. |
+| over_under | numeric | Over under. |
+| spread | numeric | Spread. |
+| home_money_line | integer | Home team's money line (American odds). |
+| away_money_line | integer | Away team's money line (American odds). |
+| home_team_odds_open | numeric | Home team's opening money line (American odds). |
+| home_team_odds_close | numeric | Home team's closing money line (American odds). |
+| away_team_odds_open | numeric | Away team's opening money line (American odds). |
+| away_team_odds_close | numeric | Away team's closing money line (American odds). |
 
 A `hoopR_data` tibble with one row per official assigned to the game.
 
@@ -128,21 +128,21 @@ A tibble with one row per team-game power-index entry.
 
 A `hoopR_data` tibble with one row per odds provider.
 
-|                      |           |                                        |
-|----------------------|-----------|----------------------------------------|
-| col_name             | types     | description                            |
-| event_id             | character | Unique event / game identifier (ESPN). |
-| provider_id          | character | Unique identifier for provider.        |
-| provider_name        | character | Provider name.                         |
-| details              | character | Details.                               |
-| over_under           | numeric   | Over under.                            |
-| spread               | numeric   | Spread.                                |
-| home_money_line      | integer   |                                        |
-| away_money_line      | integer   |                                        |
-| home_team_odds_open  | numeric   |                                        |
-| home_team_odds_close | numeric   |                                        |
-| away_team_odds_open  | numeric   |                                        |
-| away_team_odds_close | numeric   |                                        |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| event_id | character | Unique event / game identifier (ESPN). |
+| provider_id | character | Unique identifier for provider. |
+| provider_name | character | Provider name. |
+| details | character | Details. |
+| over_under | numeric | Over under. |
+| spread | numeric | Spread. |
+| home_money_line | integer | Home team's money line (American odds). |
+| away_money_line | integer | Away team's money line (American odds). |
+| home_team_odds_open | numeric | Home team's opening money line (American odds). |
+| home_team_odds_close | numeric | Home team's closing money line (American odds). |
+| away_team_odds_open | numeric | Away team's opening money line (American odds). |
+| away_team_odds_close | numeric | Away team's closing money line (American odds). |
 
 A `hoopR_data` tibble with one row per official assigned to the game.
 
@@ -208,19 +208,19 @@ Saiem Gilani
 # \donttest{
   espn_mbb_game_odds(event_id = "401256760")
 #> ── ESPN MENS-COLLEGE-BASKETBALL Event Odds (event_id=401256760) from ESPN.com ──
-#> ℹ Data updated: 2026-12-22 06:44:59 UTC
+#> ℹ Data updated: 2026-12-22 08:30:54 UTC
 #> # A tibble: 9 × 12
 #>   event_id  provider_id provider_name  details over_under spread home_money_line
 #>   <chr>     <chr>       <chr>          <chr>        <dbl>  <dbl>           <int>
-#> 1 401256760 38          Caesars (New … FSU -1…       136.   -1.5              NA
-#> 2 401256760 45          Caesars Sport… FSU -1…       134.   -1.5              NA
-#> 3 401256760 43          Caesars Sport… FSU -1…       136.   -1.5              NA
-#> 4 401256760 36          Unibet         FSU -1…       136.   -1.5              NA
-#> 5 401256760 25          Westgate       FSU -1…       135    -1.5              NA
-#> 6 401256760 1001        accuscore      FSU -1…       135    -1.5              NA
-#> 7 401256760 1004        consensus      FSU -1…       136.   -1.5              NA
-#> 8 401256760 1003        numberfire     FSU -1…       134.   -1.5              NA
-#> 9 401256760 1002        teamrankings   FSU -1        134.   -1                NA
+#> 1 401256760 38          Caesars (New … FSU -1…       136.   -1.5            -125
+#> 2 401256760 45          Caesars Sport… FSU -1…       134.   -1.5            -120
+#> 3 401256760 43          Caesars Sport… FSU -1…       136.   -1.5            -125
+#> 4 401256760 36          Unibet         FSU -1…       136.   -1.5            -116
+#> 5 401256760 25          Westgate       FSU -1…       135    -1.5            -125
+#> 6 401256760 1001        accuscore      FSU -1…       135    -1.5            -125
+#> 7 401256760 1004        consensus      FSU -1…       136.   -1.5            -123
+#> 8 401256760 1003        numberfire     FSU -1…       134.   -1.5            -120
+#> 9 401256760 1002        teamrankings   FSU -1        134.   -1              -117
 #> # ℹ 5 more variables: away_money_line <int>, home_team_odds_open <dbl>,
 #> #   home_team_odds_close <dbl>, away_team_odds_open <dbl>,
 #> #   away_team_odds_close <dbl>
@@ -228,7 +228,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_game_officials(event_id = "401256760")
 #> ── ESPN MENS-COLLEGE-BASKETBALL Event Officials (event_id=401256760) from ESPN.c
-#> ℹ Data updated: 2026-12-22 06:44:59 UTC
+#> ℹ Data updated: 2026-12-22 08:30:54 UTC
 #> # A tibble: 3 × 8
 #>   event_id  official_id full_name     display_name  position_id position_name
 #>   <chr>     <chr>       <chr>         <chr>         <chr>       <chr>        
@@ -240,7 +240,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_game_broadcasts(event_id = "401256760")
 #> ── ESPN MENS-COLLEGE-BASKETBALL Event Broadcasts (event_id=401256760) from ESPN.
-#> ℹ Data updated: 2026-12-22 06:44:59 UTC
+#> ℹ Data updated: 2026-12-22 08:30:55 UTC
 #> # A tibble: 1 × 10
 #>   event_id  broadcast_id type_id type_short_name type_long_name market_id
 #>   <chr>     <chr>        <chr>   <chr>           <chr>          <chr>    
@@ -250,7 +250,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_game_situation(event_id = 401256760)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Event Situation ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:44:59 UTC
+#> ℹ Data updated: 2026-12-22 08:30:55 UTC
 #> # A tibble: 1 × 15
 #>   league                  event_id  home_timeouts_current home_timeouts_remain…¹
 #>   <chr>                   <chr>                     <int>                  <int>
@@ -266,7 +266,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_game_predictor(event_id = 401256760)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Event Predictor ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:44:59 UTC
+#> ℹ Data updated: 2026-12-22 08:30:55 UTC
 #> # A tibble: 16 × 13
 #>    league        event_id name  short_name last_modified side  team_id stat_name
 #>    <chr>         <chr>    <chr> <chr>      <chr>         <chr> <chr>   <chr>    
@@ -292,7 +292,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_game_powerindex(event_id = 401256760)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Event Power Index ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:44:59 UTC
+#> ℹ Data updated: 2026-12-22 08:30:55 UTC
 #> # A tibble: 2 × 4
 #>   league                  event_id  team_id ref                                 
 #>   <chr>                   <chr>     <chr>   <chr>                               
@@ -302,26 +302,26 @@ Saiem Gilani
 # \donttest{
   espn_nba_game_odds(event_id = "401283399")
 #> ── ESPN NBA Event Odds (event_id=401283399) from ESPN.com ─────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:44:59 UTC
+#> ℹ Data updated: 2026-12-22 08:30:55 UTC
 #> # A tibble: 16 × 12
 #>    event_id  provider_id provider_name details over_under spread home_money_line
 #>    <chr>     <chr>       <chr>         <chr>        <dbl>  <dbl>           <int>
-#>  1 401283399 50          BetfairSport… MEM -7…       227    -7.5              NA
-#>  2 401283399 38          Caesars       MEM -7        227    -7                NA
-#>  3 401283399 44          Caesars (New… MEM -10        NA   -10                NA
-#>  4 401283399 31          Caesars Spor… MEM -7        227    -7                NA
-#>  5 401283399 45          Caesars Spor… MEM -7        227    -7                NA
+#>  1 401283399 50          BetfairSport… MEM -7…       227    -7.5            -300
+#>  2 401283399 38          Caesars       MEM -7        227    -7              -270
+#>  3 401283399 44          Caesars (New… MEM -10        NA   -10              -900
+#>  4 401283399 31          Caesars Spor… MEM -7        227    -7              -270
+#>  5 401283399 45          Caesars Spor… MEM -7        227    -7              -275
 #>  6 401283399 46          Caesars Spor… NA            236.   NA                NA
-#>  7 401283399 43          Caesars Spor… MEM -7        227    -7                NA
-#>  8 401283399 47          MGM           MEM -6…       228.   -6.5              NA
-#>  9 401283399 48          PointsBet     MEM -7        226.   -7                NA
-#> 10 401283399 41          SugarHouse    MEM -7…       226.   -7.5              NA
-#> 11 401283399 36          Unibet        MEM -7…       226.   -7.5              NA
-#> 12 401283399 25          Westgate      MEM -7        227    -7                NA
-#> 13 401283399 1001        accuscore     MEM -7        227    -7                NA
-#> 14 401283399 1004        consensus     MEM -7        227    -7                NA
-#> 15 401283399 1003        numberfire    MEM -7        228    -7                NA
-#> 16 401283399 1002        teamrankings  MEM -7        228    -7                NA
+#>  7 401283399 43          Caesars Spor… MEM -7        227    -7              -270
+#>  8 401283399 47          MGM           MEM -6…       228.   -6.5            -238
+#>  9 401283399 48          PointsBet     MEM -7        226.   -7              -285
+#> 10 401283399 41          SugarHouse    MEM -7…       226.   -7.5            -270
+#> 11 401283399 36          Unibet        MEM -7…       226.   -7.5            -275
+#> 12 401283399 25          Westgate      MEM -7        227    -7              -270
+#> 13 401283399 1001        accuscore     MEM -7        227    -7              -280
+#> 14 401283399 1004        consensus     MEM -7        227    -7              -276
+#> 15 401283399 1003        numberfire    MEM -7        228    -7              -270
+#> 16 401283399 1002        teamrankings  MEM -7        228    -7              -270
 #> # ℹ 5 more variables: away_money_line <int>, home_team_odds_open <dbl>,
 #> #   home_team_odds_close <dbl>, away_team_odds_open <dbl>,
 #> #   away_team_odds_close <dbl>
@@ -329,7 +329,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_game_officials(event_id = "401283399")
 #> ── ESPN NBA Event Officials (event_id=401283399) from ESPN.com ── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:44:59 UTC
+#> ℹ Data updated: 2026-12-22 08:30:55 UTC
 #> # A tibble: 3 × 8
 #>   event_id  official_id full_name   display_name position_id position_name
 #>   <chr>     <chr>       <chr>       <chr>        <chr>       <chr>        
@@ -341,7 +341,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_game_broadcasts(event_id = "401283399")
 #> ── ESPN NBA Event Broadcasts (event_id=401283399) from ESPN.com ────────────────
-#> ℹ Data updated: 2026-12-22 06:44:59 UTC
+#> ℹ Data updated: 2026-12-22 08:30:55 UTC
 #> # A tibble: 0 × 10
 #> # ℹ 10 variables: event_id <chr>, broadcast_id <chr>, type_id <chr>,
 #> #   type_short_name <chr>, type_long_name <chr>, market_id <chr>,
@@ -350,7 +350,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_game_situation(event_id = 401283399)
 #> ── ESPN NBA Event Situation ───────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:44:59 UTC
+#> ℹ Data updated: 2026-12-22 08:30:55 UTC
 #> # A tibble: 1 × 15
 #>   league event_id  home_timeouts_current home_timeouts_remaining
 #>   <chr>  <chr>                     <int>                   <int>
@@ -365,7 +365,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_game_predictor(event_id = 401283399)
 #> ── ESPN NBA Event Predictor ───────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:44:59 UTC
+#> ℹ Data updated: 2026-12-22 08:30:55 UTC
 #> # A tibble: 6 × 13
 #>   league event_id  name         short_name last_modified side  team_id stat_name
 #>   <chr>  <chr>     <chr>        <chr>      <chr>         <chr> <chr>   <chr>    
@@ -381,7 +381,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_game_powerindex(event_id = 401283399)
 #> ── ESPN NBA Event Power Index ─────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:44:59 UTC
+#> ℹ Data updated: 2026-12-22 08:30:55 UTC
 #> # A tibble: 2 × 4
 #>   league event_id  team_id ref                                                  
 #>   <chr>  <chr>     <chr>   <chr>                                                

@@ -83,7 +83,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:45:04 UTC
+#> ℹ Data updated: 2026-12-22 08:31:00 UTC
 #> # A tibble: 5 × 8
 #>         id type  headline       description published premium link_web league_id
 #>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
@@ -96,14 +96,14 @@ Saiem Gilani
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:45:04 UTC
-#> # A tibble: 5 × 9
-#>        id type  headline description published premium byline link_web league_id
-#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  4.80e7 Story Which N… Russell We… 2026-12-… FALSE   Keith… https:/… 46       
-#> 2  5.09e7 Recap Rui Hac… — Rui Hach… 2026-12-… FALSE   NA     http://… 46       
-#> 3  5.09e7 Media Denver … Denver Nug… 2026-12-… FALSE   NA     https:/… 46       
-#> 4  5.09e7 Recap Luka Do… — Luka Don… 2026-12-… FALSE   NA     http://… 46       
-#> 5  5.09e7 Media Josh Gi… With 14 po… 2026-12-… FALSE   NA     https:/… 46       
+#> ℹ Data updated: 2026-12-22 08:31:00 UTC
+#> # A tibble: 5 × 8
+#>         id type    headline     description published premium link_web league_id
+#>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50855592 Preview Philadelphi… Houston Ro… 2026-12-… FALSE   http://… 46       
+#> 2 50855591 Preview Powell lead… Chicago Bu… 2026-12-… FALSE   http://… 46       
+#> 3 50855590 Preview Orlando tak… Charlotte … 2026-12-… FALSE   http://… 46       
+#> 4 50855588 Preview New York ho… Utah Jazz … 2026-12-… FALSE   http://… 46       
+#> 5 50855587 Preview Booker lead… Indiana Pa… 2026-12-… FALSE   http://… 46       
 # }
 ```

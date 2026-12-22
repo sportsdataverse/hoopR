@@ -136,27 +136,10 @@ Other MBB Crosswalk Functions:
 # \donttest{
   # Builds from ESPN, Torvik and one Fox request per conference (about 30).
   try(mbb_team_crosswalk(season = 2025))
-#> ── MBB team crosswalk (ESPN / Fox / Torvik / KenPom) ──────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:50:20 UTC
-#> # A tibble: 364 × 27
-#>    season espn_team_id espn_abbreviation espn_display_name    espn_short_name
-#>     <int>        <int> <chr>             <chr>                <chr>          
-#>  1   2025          248 HOU               Houston Cougars      Houston        
-#>  2   2025         2116 UCF               UCF Knights          UCF            
-#>  3   2025          150 DUKE              Duke Blue Devils     Duke           
-#>  4   2025            2 AUB               Auburn Tigers        Auburn         
-#>  5   2025          222 VILL              Villanova Wildcats   Villanova      
-#>  6   2025          158 NEB               Nebraska Cornhuskers Nebraska       
-#>  7   2025           30 USC               USC Trojans          USC            
-#>  8   2025          300 UCI               UC Irvine Anteaters  UC Irvine      
-#>  9   2025         2132 CIN               Cincinnati Bearcats  Cincinnati     
-#> 10   2025           46 GTWN              Georgetown Hoyas     Georgetown     
-#> # ℹ 354 more rows
-#> # ℹ 22 more variables: espn_location <chr>, espn_mascot <chr>,
-#> #   espn_conference <chr>, fox_team_id <chr>, fox_team_name <chr>,
-#> #   fox_section <chr>, bart_team <chr>, bart_conf <chr>, kp_team <chr>,
-#> #   kp_conf <chr>, ncaa_team <chr>, espn_pbp_name <chr>,
-#> #   warren_nolan_team <chr>, team_247 <chr>, sref_slug <chr>, sref_team <chr>,
-#> #   yahoo_team_id <chr>, yahoo_team_name <chr>, fox_match_confidence <dbl>, …
+#> ✖ 2026-12-22 08:34:52.277964: Invalid arguments or no T-Rank ratings available for 2025!
+#> ✖ Args: year = 2025L
+#> ✖ Error: HTTP 403 Forbidden from https://barttorvik.com/2025_team_results.csv
+#> Error in .bb_source_error(sprintf("Torvik %d: no team rows (%d rows, columns %s); a blocked or empty response must not ship as NA bart_* columns",  : 
+#>   Torvik 2025: no team rows (0 rows, columns ); a blocked or empty response must not ship as NA bart_* columns
 # }
 ```

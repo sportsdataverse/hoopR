@@ -258,16 +258,16 @@ espn_nba_team_schedule(team_id = team_id, season = season)
 #> # A tibble: 82 × 21
 #>    event_id  season season_type  week date          name  short_name opponent_id
 #>    <chr>      <int>       <int> <int> <chr>         <chr> <chr>      <chr>      
-#>  1 401909092   2027          NA    NA 2026-10-22T0… Gold… GS @ LAL   NA         
-#>  2 401909851   2027          NA    NA 2026-10-24T0… LA C… LAC @ LAL  NA         
-#>  3 401909861   2027          NA    NA 2026-10-25T2… Los … LAL @ UTAH NA         
-#>  4 401909880   2027          NA    NA 2026-10-28T0… Port… POR @ LAL  NA         
-#>  5 401909892   2027          NA    NA 2026-10-29T0… Los … LAL @ LAC  NA         
-#>  6 401909285   2027          NA    NA 2026-10-31T0… Los … LAL @ GS   NA         
-#>  7 401909906   2027          NA    NA 2026-11-02T0… Toro… TOR @ LAL  NA         
-#>  8 401909921   2027          NA    NA 2026-11-03T0… Miam… MIA @ LAL  NA         
-#>  9 401909934   2027          NA    NA 2026-11-05T0… Los … LAL @ SAC  NA         
-#> 10 401909294   2027          NA    NA 2026-11-07T0… Port… POR @ LAL  NA         
+#>  1 401909092   2027           2    NA 2026-10-22T0… Gold… GS @ LAL   9          
+#>  2 401909851   2027           2    NA 2026-10-24T0… LA C… LAC @ LAL  12         
+#>  3 401909861   2027           2    NA 2026-10-25T2… Los … LAL @ UTAH 26         
+#>  4 401909880   2027           2    NA 2026-10-28T0… Port… POR @ LAL  22         
+#>  5 401909892   2027           2    NA 2026-10-29T0… Los … LAL @ LAC  12         
+#>  6 401909285   2027           2    NA 2026-10-31T0… Los … LAL @ GS   9          
+#>  7 401909906   2027           2    NA 2026-11-02T0… Toro… TOR @ LAL  28         
+#>  8 401909921   2027           2    NA 2026-11-03T0… Miam… MIA @ LAL  14         
+#>  9 401909934   2027           2    NA 2026-11-05T0… Los … LAL @ SAC  23         
+#> 10 401909294   2027           2    NA 2026-11-07T0… Port… POR @ LAL  22         
 #> # ℹ 72 more rows
 #> # ℹ 13 more variables: opponent_abbrev <chr>, home_away <chr>,
 #> #   neutral_site <lgl>, conference_competition <lgl>, venue_id <chr>,

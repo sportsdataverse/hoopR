@@ -76,40 +76,40 @@ Saiem Gilani
 # \donttest{
   espn_mbb_venues()
 #> ── ESPN MENS-COLLEGE-BASKETBALL Venues from ESPN.com ──────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:45:34 UTC
+#> ℹ Data updated: 2026-12-22 08:31:34 UTC
 #> # A tibble: 1,004 × 9
 #>    venue_id name  full_name address_city address_state capacity indoor grass
 #>    <chr>    <chr> <chr>     <chr>        <chr>            <int> <lgl>  <lgl>
-#>  1 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  2 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  3 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  4 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  5 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  6 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  7 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  8 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  9 NA       NA    NA        NA           NA                  NA NA     NA   
-#> 10 NA       NA    NA        NA           NA                  NA NA     NA   
+#>  1 14       NA    NA        NA           NA                  NA NA     NA   
+#>  2 20       NA    NA        NA           NA                  NA NA     NA   
+#>  3 21       NA    NA        NA           NA                  NA NA     NA   
+#>  4 26       NA    NA        NA           NA                  NA NA     NA   
+#>  5 45       NA    NA        NA           NA                  NA NA     NA   
+#>  6 64       NA    NA        NA           NA                  NA NA     NA   
+#>  7 83       NA    NA        NA           NA                  NA NA     NA   
+#>  8 112      NA    NA        NA           NA                  NA NA     NA   
+#>  9 117      NA    NA        NA           NA                  NA NA     NA   
+#> 10 135      NA    NA        NA           NA                  NA NA     NA   
 #> # ℹ 994 more rows
 #> # ℹ 1 more variable: images_url <chr>
 # }
 # \donttest{
   espn_nba_venues()
 #> ── ESPN NBA Venues from ESPN.com ──────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:45:34 UTC
+#> ℹ Data updated: 2026-12-22 08:31:35 UTC
 #> # A tibble: 648 × 9
 #>    venue_id name  full_name address_city address_state capacity indoor grass
 #>    <chr>    <chr> <chr>     <chr>        <chr>            <int> <lgl>  <lgl>
-#>  1 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  2 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  3 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  4 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  5 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  6 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  7 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  8 NA       NA    NA        NA           NA                  NA NA     NA   
-#>  9 NA       NA    NA        NA           NA                  NA NA     NA   
-#> 10 NA       NA    NA        NA           NA                  NA NA     NA   
+#>  1 14       NA    NA        NA           NA                  NA NA     NA   
+#>  2 20       NA    NA        NA           NA                  NA NA     NA   
+#>  3 26       NA    NA        NA           NA                  NA NA     NA   
+#>  4 45       NA    NA        NA           NA                  NA NA     NA   
+#>  5 64       NA    NA        NA           NA                  NA NA     NA   
+#>  6 83       NA    NA        NA           NA                  NA NA     NA   
+#>  7 112      NA    NA        NA           NA                  NA NA     NA   
+#>  8 117      NA    NA        NA           NA                  NA NA     NA   
+#>  9 135      NA    NA        NA           NA                  NA NA     NA   
+#> 10 137      NA    NA        NA           NA                  NA NA     NA   
 #> # ℹ 638 more rows
 #> # ℹ 1 more variable: images_url <chr>
 # }

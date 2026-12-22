@@ -20,9 +20,9 @@ espn_nba_injuries(season = most_recent_nba_season(), ...)
 
 - season:
 
-  Numeric or character season year (e.g. `2025`). The ESPN injury
-  endpoint does not filter by season server-side; the value is attached
-  as a constant column on the returned tibble for downstream joins.
+  Numeric or character season year (e.g. `2025`). ESPN serves today's
+  report whatever season is asked for, so the `season` column is that
+  report's own season; this value is used only if ESPN names none.
   Defaults to
   [`most_recent_mbb_season()`](https://hoopR.sportsdataverse.org/reference/most_recent_mbb_season.md).
 
@@ -98,21 +98,21 @@ Saiem Gilani
 # \donttest{
   espn_nba_injuries()
 #> ── ESPN NBA Injury Information from ESPN.com ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:45:02 UTC
-#> # A tibble: 29 × 12
-#>    team_id athlete_id athlete_name position status date  type  side  returns_at
-#>    <chr>   <chr>      <chr>        <chr>    <chr>  <chr> <chr> <chr> <chr>     
-#>  1 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  2 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  3 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  4 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  5 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  6 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  7 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  8 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#>  9 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#> 10 NA      NA         NA           NA       NA     NA    NA    NA    NA        
-#> # ℹ 19 more rows
+#> ℹ Data updated: 2026-12-22 08:30:59 UTC
+#> # A tibble: 112 × 12
+#>    team_id athlete_id athlete_name  position status date  type  side  returns_at
+#>    <chr>   <chr>      <chr>         <chr>    <chr>  <chr> <chr> <chr> <chr>     
+#>  1 1       4397183    Aaron Wiggins G        Out    2026… Achi… Left  2027-01-10
+#>  2 1       4712863    Mouhamed Gue… F        Out    2026… Foot  Left  2027-01-07
+#>  3 1       2490149    CJ McCollum   G        Out    2026… Calf  Left  2026-12-26
+#>  4 1       4701230    Jalen Johnson F        Out    2026… Ankle Left  2026-12-26
+#>  5 1       4873201    Asa Newell    F        Out    2026… Toe   Left  2027-03-17
+#>  6 1       5105571    Henri Veesaar C        Out    2026… Knee  Right 2027-07-01
+#>  7 2       4397424    Neemias Queta C        Day-T… 2026… Knee  Right 2026-12-23
+#>  8 17      4432194    Day'Ron Shar… C        Out    2026… Hip   Right 2026-12-23
+#>  9 17      5101761    Mikel Brown … G        Out    2026… Rest  NA    2026-12-23
+#> 10 17      4397688    Trey Murphy … F        Out    2026… Rest  NA    2026-12-23
+#> # ℹ 102 more rows
 #> # ℹ 3 more variables: short_comment <chr>, long_comment <chr>, season <int>
 # }
 ```

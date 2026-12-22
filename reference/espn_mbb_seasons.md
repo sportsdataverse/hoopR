@@ -68,19 +68,39 @@ Saiem Gilani
 # \donttest{
   espn_mbb_seasons()
 #> ── ESPN MENS-COLLEGE-BASKETBALL Seasons from ESPN.com ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:45:21 UTC
-#> # A tibble: 1 × 5
-#>   season start_date end_date display_name season_type_count
-#>    <int> <chr>      <chr>    <chr>                    <int>
-#> 1     NA NA         NA       NA                          NA
+#> ℹ Data updated: 2026-12-22 08:31:20 UTC
+#> # A tibble: 89 × 5
+#>    season start_date end_date display_name season_type_count
+#>     <int> <chr>      <chr>    <chr>                    <int>
+#>  1   2027 NA         NA       NA                          NA
+#>  2   2026 NA         NA       NA                          NA
+#>  3   2025 NA         NA       NA                          NA
+#>  4   2024 NA         NA       NA                          NA
+#>  5   2023 NA         NA       NA                          NA
+#>  6   2022 NA         NA       NA                          NA
+#>  7   2021 NA         NA       NA                          NA
+#>  8   2020 NA         NA       NA                          NA
+#>  9   2019 NA         NA       NA                          NA
+#> 10   2018 NA         NA       NA                          NA
+#> # ℹ 79 more rows
 # }
 # \donttest{
   espn_nba_seasons()
 #> ── ESPN NBA Seasons from ESPN.com ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 06:45:21 UTC
-#> # A tibble: 1 × 5
-#>   season start_date end_date display_name season_type_count
-#>    <int> <chr>      <chr>    <chr>                    <int>
-#> 1     NA NA         NA       NA                          NA
+#> ℹ Data updated: 2026-12-22 08:31:20 UTC
+#> # A tibble: 81 × 5
+#>    season start_date end_date display_name season_type_count
+#>     <int> <chr>      <chr>    <chr>                    <int>
+#>  1   2027 NA         NA       NA                          NA
+#>  2   2026 NA         NA       NA                          NA
+#>  3   2025 NA         NA       NA                          NA
+#>  4   2024 NA         NA       NA                          NA
+#>  5   2023 NA         NA       NA                          NA
+#>  6   2022 NA         NA       NA                          NA
+#>  7   2021 NA         NA       NA                          NA
+#>  8   2020 NA         NA       NA                          NA
+#>  9   2019 NA         NA       NA                          NA
+#> 10   2018 NA         NA       NA                          NA
+#> # ℹ 71 more rows
 # }
 ```
