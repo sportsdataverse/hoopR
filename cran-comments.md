@@ -12,8 +12,11 @@ full list of changes is in NEWS.md. The main additions:
   raises `hoopR_no_data`, `hoopR_invalid_request` and `hoopR_fetch_error`).
 * NBA officiating reports from official.nba.com (`nba_l2m()`,
   `nba_l2m_games()`, `nba_referee_assignments()`), new `load_*()` loaders
-  and new CollegeBasketballData endpoints. After the data releases'
-  2026-11 backfill the MBB and NBA loaders accept the newly published
+  and new CollegeBasketballData endpoints. `cbbd_games_players()` and
+  `cbbd_stats_player_season()` gain an `athlete_id` filter, and the five
+  `cbbd_stats_*_season()` / `cbbd_stats_team_leaderboard()` functions return
+  an empty tibble, not a reported error, when the API has no rows. After
+  the data releases' 2026-11 backfill the MBB and NBA loaders accept the newly published
   seasons (MBB player season stats from 2003, NBA game rosters and
   officials and team season stats from 1994), each published as `.rds`,
   so these backfilled loaders do not need arrow for an older season. New
@@ -97,11 +100,10 @@ full list of changes is in NEWS.md. The main additions:
   `rlang::check_installed()`, to read 64-bit integer columns).
 * The package now ships its `inst/CITATION` file, and three new datasets:
   `parameter_descriptions` (10 KB), `mbb_team_names` (6 KB) and
-  `return_columns` (249 KB, xz): the returned columns of 993 functions.
+  `return_columns` (257 KB, xz): the returned columns of 1,009 functions.
   The NBA and ESPN/NCAA men's college basketball help pages keep their
-  column tables; the pages of the other 649 functions (647 whose tables
-  moved there, and the two new CollegeBasketballData wrappers) point to
-  `return_columns` instead.
+  column tables; the pages of the other 657 functions (647 whose tables
+  moved there, and ten new wrappers) point to `return_columns` instead.
 * `ByteCompile: false`: the package is no longer byte-compiled at install
   (the byte code was 2.5 MB of the installed size); R's JIT compiles each
   function on first use.

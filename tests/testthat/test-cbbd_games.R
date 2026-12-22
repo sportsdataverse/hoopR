@@ -128,3 +128,173 @@ test_that("CBD - Team Records returns an empty hoopR_data tibble for an empty pa
   expect_s3_class(x, "hoopR_data")
   expect_equal(nrow(x), 0L)
 })
+
+test_that("CBD - Pregame Features", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_cbbd_test()
+
+  x <- cbbd_games_pregame_features(season = 2025, team_id = 72)
+  if (is.null(x) || !is.data.frame(x) || nrow(x) == 0L) skip("CBD rate-limited or returned no rows")
+
+  cols <- c("game_id", "team_id", "opponent_id", "season", "season_type", "is_home", "team_name")
+  expect_in(cols, colnames(x))
+  expect_s3_class(x, "data.frame")
+
+  Sys.sleep(1)
+})
+
+test_that("CBD - Game Schedule", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_cbbd_test()
+
+  x <- cbbd_games_schedule(date = "2025-03-20")
+  if (is.null(x) || !is.data.frame(x) || nrow(x) == 0L) skip("CBD rate-limited or returned no rows")
+
+  cols <- c("game_id", "season", "season_type", "status", "neutral_site", "home_school", "away_school")
+  expect_in(cols, colnames(x))
+  expect_s3_class(x, "data.frame")
+
+  Sys.sleep(1)
+})
+
+test_that("CBD - Game Preview", {
+  skip_on_cran()
+  skip_on_ci()
+  skip_cbbd_test()
+
+  # An upcoming game, because a finished one can come without an analysis
+  games <- cbbd_games_schedule()
+  if (!is.data.frame(games) || !"status" %in% names(games)) skip("CBD rate-limited or returned no rows")
+  games <- games[games$status == "scheduled", ]
+  if (nrow(games) == 0L) skip("No upcoming games at test time")
+  x <- cbbd_games_preview(game_id = games$game_id[[1]])
+  if (!is.list(x) || !length(x) || nrow(x$game) == 0L) skip("CBD rate-limited or returned no rows")
+
+  expect_type(x, "list")
+  expect_in(c("game", "analysis", "teams", "recent_results", "meetings", "shooting",
+              "leaders", "broadcasts", "issues"), names(x))
+  expect_in(c("game_id", "season", "status", "home_school", "away_school"), colnames(x$game))
+  if (nrow(x$teams) > 0L) {
+    expect_setequal(x$teams$side, c("home", "away"))
+    expect_in(c("cutoff_at", "provisional", "series_team1_wins"), colnames(x$analysis))
+  }
+
+  Sys.sleep(1)
+})
+
+test_that("CBD - Player Box Scores passes athlete_id as athleteId", {
+  skip_on_cran()
+  seen <- new.env()
+  local_mocked_bindings(.cbbd_get = function(path, query = list()) {
+    seen$query <- query
+    jsonlite::fromJSON("[]", flatten = TRUE)
+  })
+  cbbd_games_players(season = 2025, athlete_id = 123)
+  expect_equal(seen$query$athleteId, 123)
+  expect_false("athlete_id" %in% names(seen$query))
+})
+
+# The payloads below are hand-written fragments that check how the wrappers reshape
+# a response. They are not captures and say nothing about what the API returns.
+local_cbbd_json <- function(json, env = parent.frame()) {
+  local_mocked_bindings(.cbbd_get = function(...) jsonlite::fromJSON(json, flatten = TRUE), .env = env)
+}
+
+test_that("CBD - Game Preview splits the sections and keeps their columns when a side has no rows", {
+  skip_on_cran()
+  local_cbbd_json('{
+    "assembledAt": "2025-01-01T00:00:00Z",
+    "game": {"gameId": 1, "status": "scheduled", "home": {"teamId": 10}, "away": {"teamId": 20}},
+    "analysis": {
+      "provisional": true,
+      "series": {"team1Wins": 3, "team2Wins": 1, "meetings": []},
+      "broadcasts": [],
+      "home": {
+        "recentResults": [{"gameId": 9, "team1Id": 10, "team2Id": 30, "team1Score": 70, "team2Score": 60}],
+        "shooting": {"trackedAttempts": 5, "buckets": [{"bucket": "dunks", "attempts": 5}]},
+        "opponentShooting": {"trackedAttempts": 4, "buckets": [{"bucket": "layups", "attempts": 4}]},
+        "leaders": {"usage": [{"athleteId": 1}], "scorers": [{"athleteId": 2}]}
+      },
+      "away": {
+        "recentResults": [],
+        "shooting": {"trackedAttempts": 0, "buckets": []},
+        "opponentShooting": {"trackedAttempts": 0, "buckets": []},
+        "leaders": {"usage": [], "scorers": []}
+      }
+    },
+    "issues": []
+  }')
+  x <- cbbd_games_preview(game_id = 1)
+
+  for (nm in names(x)) expect_s3_class(x[[nm]], "hoopR_data")
+  expect_named(x$game, c("assembled_at", "game_id", "status", "home_team_id", "away_team_id"))
+  expect_named(x$analysis, c("provisional", "series_team1_wins", "series_team2_wins"))
+  expect_named(x$teams, c("side", "shooting_tracked_attempts", "opponent_shooting_tracked_attempts"))
+  expect_equal(x$teams$side, c("home", "away"))
+  expect_named(x$recent_results, c("side", "game_id", "team1_id", "team2_id", "team1_score", "team2_score"))
+  expect_equal(x$recent_results$side, "home")
+  expect_equal(x$shooting$kind, c("shooting", "opponent_shooting"))
+  expect_equal(x$leaders$category, c("usage", "scorers"))
+  expect_equal(x$leaders$athlete_id, c(1L, 2L))
+  expect_equal(c(nrow(x$meetings), nrow(x$broadcasts), nrow(x$issues)), c(0L, 0L, 0L))
+})
+
+test_that("CBD - Game Preview without an analysis returns empty tibbles", {
+  skip_on_cran()
+  local_cbbd_json('{"game": {"gameId": 1, "detailReason": "final"}, "analysis": null, "issues": []}')
+  x <- cbbd_games_preview(game_id = 1)
+
+  expect_equal(x$game$detail_reason, "final")
+  for (nm in setdiff(names(x), "game")) {
+    expect_s3_class(x[[nm]], "hoopR_data")
+    expect_equal(dim(x[[nm]]), c(0L, 0L))
+  }
+})
+
+test_that("CBD - Pregame Features and Game Schedule carry the page fields as attributes", {
+  skip_on_cran()
+  local_cbbd_json('{"season": 2025, "availability": "available", "reason": null, "nextCursor": "abc",
+                    "rows": [{"gameId": 1, "teamId": 10, "record": {"games": 2}}]}')
+  x <- cbbd_games_pregame_features(season = 2025)
+  expect_s3_class(x, "hoopR_data")
+  expect_named(x, c("game_id", "team_id", "record_games"))
+  expect_equal(attr(x, "season"), 2025L)
+  expect_equal(attr(x, "availability"), "available")
+  expect_equal(attr(x, "next_cursor"), "abc")
+
+  local_cbbd_json('{"selection": "next", "date": "2025-01-02", "nextDate": "2025-01-03",
+                    "assembledAt": "2025-01-01T00:00:00Z", "coverage": {"state": "available"},
+                    "nextCursor": null, "games": [{"gameId": 1, "home": {"school": "Duke"}}]}')
+  x <- cbbd_games_schedule()
+  expect_s3_class(x, "hoopR_data")
+  expect_named(x, c("game_id", "home_school"))
+  expect_equal(attr(x, "selection"), "next")
+  expect_equal(attr(x, "next_date"), "2025-01-03")
+  expect_equal(attr(x, "coverage"), list(state = "available"))
+  expect_null(attr(x, "next_cursor"))
+})
+
+test_that("CBD - a failed page is told apart from the last page", {
+  skip_on_cran()
+  local_mocked_bindings(.cbbd_get = function(...) stop("HTTP 500"))
+  expect_message(x <- cbbd_games_pregame_features(season = 2025, cursor = "abc"), "HTTP 500")
+  expect_false(inherits(x, "hoopR_data"))
+})
+
+test_that("CBD - a null market group keeps its documented columns, in place", {
+  skip_on_cran()
+  market <- c("market_quote_at", "market_away_moneyline", "market_home_moneyline", "market_total",
+              "market_home_spread", "market_provider", "market_provider_id")
+  local_cbbd_json('{"games": [{"gameId": 1, "tournament": null, "market": null, "status": "final"},
+                              {"gameId": 2, "tournament": null, "market": null, "status": "final"}]}')
+  x <- cbbd_games_schedule()
+  expect_named(x, c("game_id", "tournament", market, "status"))
+  expect_equal(nrow(x), 2L)
+
+  local_cbbd_json('{"game": {"gameId": 1}, "analysis": {"provisional": true, "market": null}}')
+  x <- cbbd_games_preview(1)
+  expect_named(x$analysis, c("provisional", market))
+  expect_s3_class(x$analysis, "hoopR_data")
+})

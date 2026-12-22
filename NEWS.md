@@ -639,6 +639,41 @@ the sections below.
   game between two teams, one row per game, with the head-to-head summary
   (`team1_wins`, `team2_wins`, ...) as attributes of the tibble.
 
+* Added `cbbd_games_pregame_features()` (CBD `/games/pregame/features`,
+  upstream v1.35.0): pregame features, one row per team per game (record,
+  four-factor efficiency, rest, ratings, market line). Pages of 500 rows; the
+  `next_cursor` attribute feeds `cursor`. Needs a Patreon Tier 2 key.
+
+* Added `cbbd_games_schedule()` (CBD `/games/schedule`, upstream v1.35.0): the
+  games on one Eastern date (today, or the next day with games, by default),
+  with the response's `selection`, `next_date`, `coverage` and `next_cursor`
+  as attributes of the tibble. On a date with no betting lines the
+  `market_*` columns are `NA`.
+
+* Added `cbbd_games_preview()` (CBD `/games/{gameId}/preview`, upstream
+  v1.35.0): one game's details and pregame analysis, as a named list of
+  `game`, `analysis`, `teams`, `recent_results`, `meetings`, `shooting`,
+  `leaders`, `broadcasts` and `issues` tibbles. Needs a Patreon Tier 2 key.
+
+* Added `cbbd_players_search()` (CBD `/player/search`, upstream v1.35.0): up to
+  100 players matching a name, with each player's team stints in a nested
+  `team_stints` column. The `id` column is the `athlete_id` other CBD
+  functions take.
+
+* Added `cbbd_stats_player_summary()` (CBD `/stats/player/summary`, upstream
+  v1.35.0): season totals, ratings, win shares and shooting breakdowns by
+  player and team. Pages of 500 rows; the `next_cursor` attribute feeds
+  `cursor`. Needs a Patreon Tier 2 key. Upstream does not serve every season
+  yet (HTTP 422 for 2024 to 2027 on 2026-12-22).
+
+* `cbbd_games_players()` and `cbbd_stats_player_season()` gain `athlete_id`
+  (CBD `athleteId`, upstream v1.35.0) to filter to one player.
+
+* `cbbd_stats_team_season()`, `cbbd_stats_team_leaderboard()`,
+  `cbbd_stats_team_shooting_season()`, `cbbd_stats_player_season()` and
+  `cbbd_stats_player_shooting_season()` return an empty tibble when the API has
+  no rows, instead of reporting "is.data.frame(x) is not TRUE".
+
 * `ncaa_mbb_NET_rankings()` failed on every call with "invalid first
   argument" and returned an empty tibble: it recorded its arguments with
   `mget(setdiff(names(formals()), "..."))`, and for a function with no

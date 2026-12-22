@@ -268,11 +268,7 @@ cbbd_teams_matchup <- function(team1 = NULL, team2 = NULL, min_season = NULL, ma
       data <- .cbbd_get("/teams/matchup", query = list(
         team1 = team1, team2 = team2, minSeason = min_season, maxSeason = max_season,
         team1Id = team1_id, team2Id = team2_id))
-      games <- data$games
-      # clean_names() keeps a digit and the capital after it together
-      # (team1Id -> team1id), so split them first: team1Id -> team1_id.
-      if (is.data.frame(games)) names(games) <- gsub("([0-9])([A-Z])", "\\1_\\2", names(games))
-      df <- .cbbd_rows_tbl(games)
+      df <- .cbbd_rows_tbl(data$games)
       df <- make_hoopR_data(df, "CBD Team Matchup from collegebasketballdata.com", Sys.time())
       summary_fields <- c(
         team1 = "team1", team2 = "team2", team1_id = "team1Id", team2_id = "team2Id",
@@ -325,7 +321,7 @@ cbbd_teams_matchup <- function(team1 = NULL, team2 = NULL, min_season = NULL, ma
 .cbbd_record_tbl <- function(x) {
   flat <- .cbbd_flatten_scalars(x)
   if (!length(flat)) return(dplyr::tibble())
-  janitor::clean_names(dplyr::as_tibble(flat))
+  .cbbd_clean_names(dplyr::as_tibble(flat))
 }
 
 #' Tibble from a CBD array of objects; 0 columns when empty
@@ -334,5 +330,58 @@ cbbd_teams_matchup <- function(team1 = NULL, team2 = NULL, min_season = NULL, ma
 .cbbd_rows_tbl <- function(x) {
   if (!is.data.frame(x) || !nrow(x)) return(dplyr::tibble())
   # .cbbd_get() already parses with fromJSON(flatten = TRUE)
-  janitor::clean_names(dplyr::as_tibble(x))
+  .cbbd_clean_names(dplyr::as_tibble(x))
+}
+
+#' clean_names() that also splits a digit from the capital after it
+#'
+#' @description `janitor::clean_names()` keeps the two together
+#'   (`team1Id` -> `team1id`), so split them first: `team1Id` -> `team1_id`.
+#' @keywords internal
+#' @noRd
+.cbbd_clean_names <- function(x) {
+  names(x) <- gsub("([0-9])([A-Z])", "\\1_\\2", names(x))
+  janitor::clean_names(x)
+}
+
+#' Drop every empty array from a nested CBD record
+#'
+#' @description A filled array of objects never becomes a column of the
+#'   record's one-row tibble, but [.cbbd_flatten_scalars()] turns an empty one
+#'   into an `NA` column. Dropping them first keeps the columns the same
+#'   whether or not a section has rows.
+#' @keywords internal
+#' @noRd
+.cbbd_drop_empty_arrays <- function(x) {
+  if (!is.list(x) || is.data.frame(x)) return(x)
+  x <- lapply(x, .cbbd_drop_empty_arrays)
+  x[!vapply(x, function(v) is.list(v) && !is.data.frame(v) && !length(v), logical(1))]
+}
+
+#' Give a group that upstream sent as `null` its documented columns
+#'
+#' @description When a whole nested object is `null` (`market`, on a date with
+#'   no betting lines), the response has nothing to flatten and the table gets
+#'   one `NA` column named after the object. Replace it, in place, with the
+#'   `<group>_*` columns that `return_columns` lists, as typed `NA`s, so a
+#'   table has the same columns whether or not the object was sent.
+#' @param df A tibble from [.cbbd_record_tbl()] or [.cbbd_rows_tbl()].
+#' @param fn,component The function and component names in `return_columns`.
+#' @keywords internal
+#' @noRd
+.cbbd_fill_null_groups <- function(df, fn, component = NA_character_) {
+  doc <- hoopR::return_columns
+  doc <- doc[doc$fn == fn & doc$component %in% component, c("col_name", "type")]
+  empty <- list(character = NA_character_, integer = NA_integer_, double = NA_real_, logical = NA)
+  for (group in setdiff(names(df), doc$col_name)) {
+    if (!is.logical(df[[group]]) || !all(is.na(df[[group]]))) next
+    new <- doc[startsWith(doc$col_name, paste0(group, "_")) & doc$type %in% names(empty), ]
+    new <- new[!new$col_name %in% names(df), ]
+    if (!nrow(new)) next
+    cols <- lapply(new$type, function(type) rep(empty[[type]], nrow(df)))
+    names(cols) <- new$col_name
+    at <- match(group, names(df))
+    df <- dplyr::bind_cols(df[seq_len(at - 1L)], dplyr::as_tibble(cols), df[-seq_len(at)])
+  }
+  df
 }
