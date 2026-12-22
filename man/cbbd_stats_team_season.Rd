@@ -38,7 +38,8 @@ cbbd_stats_player_season(
   team = NULL,
   conference = NULL,
   start_date_range = NULL,
-  end_date_range = NULL
+  end_date_range = NULL,
+  athlete_id = NULL
 )
 
 cbbd_stats_player_shooting_season(
@@ -64,6 +65,9 @@ Defaults to \code{most_recent_mbb_season()}.}
 \item{start_date_range}{(\emph{character} optional): ISO 8601 start of date range.}
 
 \item{end_date_range}{(\emph{character} optional): ISO 8601 end of date range.}
+
+\item{athlete_id}{(\emph{integer} optional): CollegeBasketballData athlete id
+filter. See \code{\link[=cbbd_players_search]{cbbd_players_search()}}.}
 }
 \value{
 A \code{hoopR_data} tibble with one row per team-season.
@@ -118,6 +122,10 @@ Its columns are listed in \link{return_columns}
 \donttest{
   try(cbbd_stats_player_shooting_season(season = 2024, team = "Duke"))
 }
+}
+\seealso{
+Other CBD Stats Functions:
+\code{\link[=cbbd_stats_player_summary]{cbbd_stats_player_summary()}}
 }
 \concept{CBD Stats Functions}
 \keyword{CBD}

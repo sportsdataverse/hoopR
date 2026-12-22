@@ -46,7 +46,8 @@ cbbd_games_players(
   conference = NULL,
   start_date_range = NULL,
   end_date_range = NULL,
-  tournament = NULL
+  tournament = NULL,
+  athlete_id = NULL
 )
 
 cbbd_scoreboard(conference = NULL)
@@ -70,6 +71,9 @@ Defaults to \code{most_recent_mbb_season()}.}
 \code{final}, \code{postponed}, \code{cancelled}.}
 
 \item{tournament}{(\emph{character} optional): Tournament filter.}
+
+\item{athlete_id}{(\emph{integer} optional): CollegeBasketballData athlete id
+filter. See \code{\link[=cbbd_players_search]{cbbd_players_search()}}.}
 }
 \value{
 A \code{hoopR_data} tibble with one row per game.
@@ -127,6 +131,9 @@ Its columns are listed in \link{return_columns}
 }
 \seealso{
 Other CBD Games Functions:
+\code{\link[=cbbd_games_pregame_features]{cbbd_games_pregame_features()}},
+\code{\link[=cbbd_games_preview]{cbbd_games_preview()}},
+\code{\link[=cbbd_games_schedule]{cbbd_games_schedule()}},
 \code{\link[=cbbd_records]{cbbd_records()}}
 }
 \concept{CBD Games Functions}

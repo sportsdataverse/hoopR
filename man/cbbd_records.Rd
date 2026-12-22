@@ -44,7 +44,10 @@ Provide at least a \code{season} or a \code{team} / \code{team_id}.
 }
 \seealso{
 Other CBD Games Functions:
-\code{\link[=cbbd_games]{cbbd_games()}}
+\code{\link[=cbbd_games]{cbbd_games()}},
+\code{\link[=cbbd_games_pregame_features]{cbbd_games_pregame_features()}},
+\code{\link[=cbbd_games_preview]{cbbd_games_preview()}},
+\code{\link[=cbbd_games_schedule]{cbbd_games_schedule()}}
 }
 \concept{CBD Games Functions}
 \keyword{CBD}
