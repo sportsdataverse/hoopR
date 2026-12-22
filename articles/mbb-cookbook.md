@@ -67,7 +67,7 @@ espn_mbb_team(team_id = team_id)                              # identity + recor
 #> # A tibble: 1 × 4
 #>   description    stats         summary type 
 #>   <chr>          <list>        <chr>   <chr>
-#> 1 Overall Record <df [30 × 2]> 10-2    total
+#> 1 Overall Record <df [30 × 2]> 11-2    total
 #> 
 #> $NextEvent
 #> # A tibble: 1 × 4

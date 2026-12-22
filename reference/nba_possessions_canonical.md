@@ -73,27 +73,27 @@ A data frame.
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| seconds_to_first_shot | numeric | Seconds from the change of possession (the previous possession's end, or the period's start) to the first field-goal attempt, Float64; null with none. The WNBA release has no such column: null. |
+| seconds_to_first_shot | numeric | Seconds from the change of possession (the previous possession's end, or the period's start) to the first field-goal attempt, double; `NA` with none. The WNBA release has no such column: `NA`. |
 | is_transition | logical | The possessions release's transition flag: the possession starts off a made shot, a missed shot or a live-ball turnover, is not its period's first, and gets its first field-goal attempt within 8 seconds. |
 | is_garbage_time | logical | The possessions release's garbage-time flag (margin-by-time bands, sticky to the game's end). |
-| home_team_id | integer | The home team's stats id, Int64 (from the play-by-play's `location`, as in `nba_pbp_canonical`). |
-| away_team_id | integer | The away team's stats id, Int64. |
-| is_home_offense | logical | True when the home team has the ball (`offense_team_id` is `home_team_id`). |
+| home_team_id | integer | The home team's stats id, integer (from the play-by-play's `location`, as in `nba_pbp_canonical`). |
+| away_team_id | integer | The away team's stats id, integer. |
+| is_home_offense | logical | `TRUE` when the home team has the ball (`offense_team_id` is `home_team_id`). |
 | start_score_off | integer | The offense's score before the possession's first row (the release's running score, carried forward). |
 | start_score_def | integer | The defense's score before the possession's first row. |
-| duration_seconds | numeric | Seconds from the change of possession (the previous possession's end, or the period's start for its first) to the possession's end, Float64, as the NCAA's `last_event_time`. |
-| is_assisted | logical | True when the offense makes a basket with an assister (`(X n AST)` in the description) in the possession. |
+| duration_seconds | numeric | Seconds from the change of possession (the previous possession's end, or the period's start for its first) to the possession's end, double, as the NCAA's `last_event_time`. |
+| is_assisted | logical | `TRUE` when the offense makes a basket with an assister (`(X n AST)` in the description) in the possession. |
 | first_shot_type | character | The offense's first field-goal attempt of the possession, in the classes the current (2025+) NCAA release gives `first_shot_type`: `Three Point Jumper`, `Two Point Jumper`, `Layup`, `Dunk` or `Hook` (from `sub_type`; every alley-oop and tip dunk is a `Dunk`, a tip-in a `Layup`; a `Heave`, the team attempt from 2025-26, is not counted, as in the release's `fg3a`, nor an attempt with no class, a jumper without a `shot_value`, 7 in all NBA seasons: the next attempt is then the first); NA when the offense has no counted attempt. |
-| off_player_1_id | integer | The offense's on-floor player 1 of 5 (`off_player_1`) under the NCAA canonical name, Int64. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
-| off_player_2_id | integer | The offense's on-floor player 2 of 5 (`off_player_2`) under the NCAA canonical name, Int64. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
-| off_player_3_id | integer | The offense's on-floor player 3 of 5 (`off_player_3`) under the NCAA canonical name, Int64. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
-| off_player_4_id | integer | The offense's on-floor player 4 of 5 (`off_player_4`) under the NCAA canonical name, Int64. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
-| off_player_5_id | integer | The offense's on-floor player 5 of 5 (`off_player_5`) under the NCAA canonical name, Int64. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
-| def_player_1_id | integer | The defense's on-floor player 1 of 5 (`def_player_1`) under the NCAA canonical name, Int64. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
-| def_player_2_id | integer | The defense's on-floor player 2 of 5 (`def_player_2`) under the NCAA canonical name, Int64. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
-| def_player_3_id | integer | The defense's on-floor player 3 of 5 (`def_player_3`) under the NCAA canonical name, Int64. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
-| def_player_4_id | integer | The defense's on-floor player 4 of 5 (`def_player_4`) under the NCAA canonical name, Int64. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
-| def_player_5_id | integer | The defense's on-floor player 5 of 5 (`def_player_5`) under the NCAA canonical name, Int64. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
+| off_player_1_id | integer | The offense's on-floor player 1 of 5 (`off_player_1`) under the NCAA canonical name, integer. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
+| off_player_2_id | integer | The offense's on-floor player 2 of 5 (`off_player_2`) under the NCAA canonical name, integer. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
+| off_player_3_id | integer | The offense's on-floor player 3 of 5 (`off_player_3`) under the NCAA canonical name, integer. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
+| off_player_4_id | integer | The offense's on-floor player 4 of 5 (`off_player_4`) under the NCAA canonical name, integer. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
+| off_player_5_id | integer | The offense's on-floor player 5 of 5 (`off_player_5`) under the NCAA canonical name, integer. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
+| def_player_1_id | integer | The defense's on-floor player 1 of 5 (`def_player_1`) under the NCAA canonical name, integer. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
+| def_player_2_id | integer | The defense's on-floor player 2 of 5 (`def_player_2`) under the NCAA canonical name, integer. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
+| def_player_3_id | integer | The defense's on-floor player 3 of 5 (`def_player_3`) under the NCAA canonical name, integer. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
+| def_player_4_id | integer | The defense's on-floor player 4 of 5 (`def_player_4`) under the NCAA canonical name, integer. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
+| def_player_5_id | integer | The defense's on-floor player 5 of 5 (`def_player_5`) under the NCAA canonical name, integer. Only when the possessions carry the release's `off_player_n` / `def_player_n` slots. |
 
 The input's own columns come first, in its row order; the table lists
 the columns appended after them (a column of the same name is replaced).

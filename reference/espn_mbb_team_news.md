@@ -88,20 +88,20 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_news(team_id = "150", limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team News (team_id=150) from ESPN.com ──────────
-#> ℹ Data updated: 2026-12-22 01:44:04 UTC
+#> ℹ Data updated: 2026-12-22 02:58:36 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.08e7 Story Breakin… Kentucky i… 2026-12-… FALSE   ESPN   https:/… 41       
-#> 2  5.08e7 Head… Kentuck… Kentucky b… 2026-12-… FALSE   NA     https:/… 41       
-#> 3  5.08e7 Story The bes… Arizona's … 2026-12-… FALSE   Jeff … https:/… 41       
-#> 4  5.08e7 Prev… No. 6 D… Texas Tech… 2026-12-… FALSE   NA     http://… 41       
-#> 5  5.08e7 Story The mos… Of the 25 … 2026-12-… FALSE   Paul … https:/… 41       
+#> 1  5.09e7 Recap Cayden … — Cayden B… 2026-12-… FALSE   NA     http://… 41       
+#> 2  5.08e7 Story Breakin… Kentucky i… 2026-12-… FALSE   ESPN   https:/… 41       
+#> 3  5.08e7 Head… Kentuck… Kentucky b… 2026-12-… FALSE   NA     https:/… 41       
+#> 4  5.08e7 Story The bes… Arizona's … 2026-12-… FALSE   Jeff … https:/… 41       
+#> 5  5.08e7 Prev… No. 6 D… Texas Tech… 2026-12-… FALSE   NA     http://… 41       
 # }
 # \donttest{
   espn_nba_team_news(team_id = "13", limit = 5)
 #> ── ESPN NBA Team News (team_id=13) from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 01:44:04 UTC
+#> ℹ Data updated: 2026-12-22 02:58:36 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    

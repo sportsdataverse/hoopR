@@ -46,7 +46,7 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_standings("1"))
 #> ── Fox Sports NBA standings ───────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 01:44:59 UTC
+#> ℹ Data updated: 2026-12-22 02:59:24 UTC
 #> # A tibble: 90 × 23
 #>    team_id section  eastern_conference v2    w_l   pct   gb    pf    pa    home 
 #>    <chr>   <chr>    <chr>              <chr> <chr> <chr> <chr> <chr> <chr> <chr>
@@ -55,7 +55,7 @@ Saiem Gilani
 #>  3 1       CONFERE… 3                  Heat  19-9  .679  1.5   118.5 115.6 12-3 
 #>  4 1       CONFERE… 4                  Hawks 17-11 .607  3.5   113.7 111.8 7-6  
 #>  5 1       CONFERE… 5                  Pist… 16-12 .571  4.5   111.0 107.3 7-7  
-#>  6 1       CONFERE… 6                  Knic… 15-13 .536  5.5   109.4 106.6 7-6  
+#>  6 1       CONFERE… 6                  Knic… 15-14 .517  6.0   109.0 106.6 7-6  
 #>  7 1       CONFERE… 7                  Magic 14-13 .519  6.0   108.4 108.7 2-8  
 #>  8 1       CONFERE… 8                  Bulls 12-16 .429  8.5   114.7 118.9 6-9  
 #>  9 1       CONFERE… 9                  Rapt… 12-16 .429  8.5   111.9 111.5 7-8  

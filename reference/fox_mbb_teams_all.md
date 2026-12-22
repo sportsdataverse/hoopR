@@ -47,7 +47,7 @@ Other Fox Basketball Functions:
   # A 3-call sample; the defaults walk every conference.
   try(fox_mbb_teams_all(max_calls = 3))
 #> ── Fox Sports MBB full team directory ─────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 01:45:02 UTC
+#> ℹ Data updated: 2026-12-22 02:59:26 UTC
 #> # A tibble: 33 × 3
 #>    fox_team_id fox_team_name              fox_section   
 #>    <chr>       <chr>                      <chr>         
@@ -58,8 +58,8 @@ Other Fox Basketball Functions:
 #>  5 235         Lehigh Mountain Hawks      Patriot League
 #>  6 230         Army Black Knights         Patriot League
 #>  7 234         Lafayette Leopards         Patriot League
-#>  8 150         Loyola Maryland Greyhounds Patriot League
-#>  9 231         Bucknell Bison             Patriot League
+#>  8 231         Bucknell Bison             Patriot League
+#>  9 150         Loyola Maryland Greyhounds Patriot League
 #> 10 233         Holy Cross Crusaders       Patriot League
 #> # ℹ 23 more rows
 # }

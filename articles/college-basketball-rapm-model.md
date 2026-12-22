@@ -390,8 +390,8 @@ offensive possessions in
 
 The two agree closely for regulars. To control the penalty yourself,
 build the design and call
-[`glmnet::glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html)
-with your own `lambda`.
+[`glmnet::glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) with
+your own `lambda`.
 
 For a single game you can build the possession frame from live NBA Stats
 play-by-play with

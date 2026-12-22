@@ -65,13 +65,13 @@ A `hoopR_data` tibble with one row per entity per metric per bin.
 | team_id | integer | stats.nba.com team id (e.g. 1610612737 = Atlanta Hawks). |
 | id_source | character | Namespace of `entity_id` / `team_id` on this row – "nba_stats" here; the cross-league contract carries "espn", "gsis" and "wnba_stats" elsewhere. |
 | metric | character | What the row measures: "fg_pct_by_shot_distance" on metric_curves (field-goal percentage by shot distance in feet); "fg_pct" (window_unit "fga") or "fg3_pct" (window_unit "fg3a") on rolling_windows. |
-| down | integer | Null on every row: the second axis of the football-only success_by_down_distance curve, carried for the cross-league contract. |
+| down | integer | `NA` on every row: the second axis of the football-only success_by_down_distance curve, carried for the cross-league contract. |
 | x_lo | numeric | Bucket lower edge in feet, inclusive: 1-ft bins from 0 to 35, then 35 and 50. |
 | x_hi | numeric | Bucket upper edge in feet, exclusive: x_lo + 1 below 35 ft, then 50 and 95. |
 | attempts | integer | Field-goal attempts in the bucket – regular-season and playoff shots only (season_type_id 2 and 4; play-in and NBA Cup final games are not counted). An empty bucket is absent, never a zero row. |
 | successes | integer | Made field goals in the bucket. |
 | rate | numeric | successes / attempts, one exact division (no smoothing or prior). |
-| epa_per_att | numeric | Null on every row: shots carry no EPA. Populated on the football twins of this contract. |
+| epa_per_att | numeric | `NA` on every row: shots carry no EPA. Populated on the football twins of this contract. |
 
 ## See also
 

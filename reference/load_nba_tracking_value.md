@@ -64,7 +64,7 @@ that table and `NULL` is returned instead.
 | position_bucket | character | Role bucket (guard, wing or big) from the season's stats.nba player positions; every baseline below is computed within it. |
 | gp | integer | Regular-season games played (stats.nba tracking tables). |
 | min | numeric | Minutes played (season total); the per-36 columns divide by it. |
-| reb | numeric | Rebounds (null when the Rebounding tracking table does not list the player, as for every reb\_\* and \*reb_oe column). |
+| reb | numeric | Rebounds (`NA` when the Rebounding tracking table does not list the player, as for every reb\_\* and \*reb_oe column). |
 | reb_chances | numeric | Rebound chances, stats.nba tracking. |
 | reb_baseline_rate | numeric | Rebounds per chance in the player's bucket this season (bucket rebounds / bucket chances). |
 | reb_expected | numeric | reb_chances x reb_baseline_rate. |
@@ -86,7 +86,7 @@ that table and `NULL` is returned instead.
 | drive_pts_oe | numeric | Drive points over expected: drive_pts - drive_expected. Positive = more points per drive than their bucket. |
 | drive_pts_oe_per_36 | numeric | drive_pts_oe per 36 minutes played. |
 | drive_fta | numeric | Free-throw attempts drawn on drives. |
-| rim_pressure | numeric | Z-score of drive_fta / drives within the bucket (foul drawing on drives). Null when drives is 0. |
+| rim_pressure | numeric | Z-score of drive_fta / drives within the bucket (foul drawing on drives). `NA` when drives is 0. |
 | drive_ast | numeric | Assists on drives. |
 | drive_tov | numeric | Turnovers on drives. |
 | cs_fga | numeric | Catch-and-shoot field-goal attempts. |
@@ -95,7 +95,7 @@ that table and `NULL` is returned instead.
 | pu_fga | numeric | Pull-up field-goal attempts. |
 | pu_pts | numeric | Points on pull-up attempts. |
 | pu_pts_oe | numeric | Pull-up points over expected: pu_pts - pu_fga x the bucket's points per pull-up attempt. |
-| shot_diet_delta | numeric | cs_pts_oe / cs_fga minus pu_pts_oe / pu_fga, points per attempt. Positive = their edge comes from catch-and-shoot, negative = off the dribble. Null when either attempt count is 0. |
+| shot_diet_delta | numeric | cs_pts_oe / cs_fga minus pu_pts_oe / pu_fga, points per attempt. Positive = their edge comes from catch-and-shoot, negative = off the dribble. `NA` when either attempt count is 0. |
 | touches | numeric | Touches, stats.nba tracking. |
 | touch_pts | numeric | Points scored (stats.nba Possessions table). |
 | touch_baseline_rate | numeric | Points per touch in the player's bucket this season. |

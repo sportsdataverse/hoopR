@@ -103,7 +103,7 @@ is returned instead.
 | halfcourt_poss | integer | Non-transition possessions (poss - transition_poss). |
 | pts_per_100 | numeric | Points per 100 possessions. |
 | transition_freq | numeric | Share (0-1) of possessions that were transition. |
-| transition_pts_per_100 | numeric | Points per 100 transition possessions; null when there are none. |
+| transition_pts_per_100 | numeric | Points per 100 transition possessions; `NA` when there are none. |
 | non_transition_pts_per_100 | numeric | Points per 100 non-transition possessions (same value as halfcourt_pts_per_100). |
 | freq_off_steal | numeric | Share (0-1) of all possessions that were transition starting from a steal. |
 | freq_off_live_rebound | numeric | Share (0-1) of all possessions that were transition starting from a live defensive rebound. |
@@ -132,7 +132,7 @@ is returned instead.
 | transition_poss | integer | Transition possessions: the first shot, free-throw trip or turnover comes within 6.0 seconds of the possession start (not after a timeout, not a period's first possession). |
 | transition_points | integer | Points on transition possessions. |
 | transition_freq | numeric | Share (0-1) of possessions that were transition. |
-| transition_pts_per_100 | numeric | Points per 100 transition possessions; null when there are none. |
+| transition_pts_per_100 | numeric | Points per 100 transition possessions; `NA` when there are none. |
 | non_transition_pts_per_100 | numeric | Points per 100 non-transition possessions (same value as halfcourt_pts_per_100). |
 | transition_pts_added_per_100 | numeric | CTG's Pts+/Poss: (transition_pts_per_100 - the league's non-transition points per 100) x transition_freq, points per 100 possessions. Positive = transition adds scoring. One season-wide league baseline for every table. |
 | halfcourt_poss | integer | Non-transition possessions (poss - transition_poss). |
@@ -161,13 +161,13 @@ is returned instead.
 | on_transition_freq | numeric | Share (0-1) of team possessions that were transition, with the player on the floor. |
 | off_transition_freq | numeric | Share (0-1) of team possessions that were transition, with the player off the floor (team total minus on). |
 | diff_transition_freq | numeric | on_transition_freq minus off_transition_freq. Positive = the team runs more with the player on. |
-| on_transition_pts_per_100 | numeric | Team points per 100 transition possessions with the player on the floor; null when there were none. |
+| on_transition_pts_per_100 | numeric | Team points per 100 transition possessions with the player on the floor; `NA` when there were none. |
 | off_transition_pts_per_100 | numeric | Team points per 100 transition possessions with the player off the floor (team total minus on). |
-| diff_transition_pts_per_100 | numeric | on_transition_pts_per_100 minus off_transition_pts_per_100; null when the on side has no transition possessions. |
+| diff_transition_pts_per_100 | numeric | on_transition_pts_per_100 minus off_transition_pts_per_100; `NA` when the on side has no transition possessions. |
 | on_halfcourt_pts_per_100 | numeric | Team points per 100 non-transition possessions with the player on the floor. |
 | off_halfcourt_pts_per_100 | numeric | Team points per 100 non-transition possessions with the player off the floor (team total minus on). |
 | diff_halfcourt_pts_per_100 | numeric | on_halfcourt_pts_per_100 minus off_halfcourt_pts_per_100. |
-| on_transition_pts_added_per_100 | numeric | CTG's Pts+/Poss with the player on the floor: (transition points per 100 - the league's non-transition points per 100) x transition frequency; null when there were no transition possessions. |
+| on_transition_pts_added_per_100 | numeric | CTG's Pts+/Poss with the player on the floor: (transition points per 100 - the league's non-transition points per 100) x transition frequency; `NA` when there were no transition possessions. |
 | off_transition_pts_added_per_100 | numeric | CTG's Pts+/Poss with the player off the floor (team total minus on). |
 
 A `hoopR_data` tibble with one row per shot
@@ -186,11 +186,11 @@ is returned instead.
 | team_id | integer | NBA stats id of the shooting team. |
 | person_id | integer | NBA stats person id of the shooter. |
 | shot_value | integer | Points the shot is worth if made (2 or 3). |
-| shot_made | logical | True if the shot went in. |
+| shot_made | logical | `TRUE` if the shot went in. |
 | ctg_shot_zone | character | CTG zone: at_rim (under 4 ft), short_mid (4-14 ft), long_mid (14 ft to the arc), corner_3 or arc_3. |
-| is_assisted | logical | True for a made shot the play-by-play credits with an assist. |
+| is_assisted | logical | `TRUE` for a made shot the play-by-play credits with an assist. |
 | is_putback | logical | Unassisted two by the player who got the offensive rebound, within 2 seconds of it. |
-| is_second_chance_shot | logical | The shooting team rebounded earlier in the same possession. About 2.6% of 2026 putbacks read false, where the rebound falls outside the possession window. |
+| is_second_chance_shot | logical | The shooting team rebounded earlier in the same possession. About 2.6% of 2026 putbacks read `FALSE`, where the rebound falls outside the possession window. |
 | shot_context | character | transition, putback or halfcourt. Transition wins over putback (CTG's rule). Every shot is kept, garbage time included. |
 
 ## See also

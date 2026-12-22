@@ -7,7 +7,7 @@ One row per team (`team_side`), statistic group and statistic:
 `match_value` is this game, `season_value` the team's season value,
 `win_value` / `loss_value` its values in wins / losses, `*_diff` the
 game minus that split. Groups: four_factors, game_rhythm, ball_handling,
-shooting, points, ratings, rebounds. All are `Float64` (rates are
+shooting, points, ratings, rebounds. All are double (rates are
 percentages 0-100 unless the stat is a ratio, such as
 `pointsPerPossession`).
 

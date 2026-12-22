@@ -86,27 +86,27 @@ Saiem Gilani
 # \donttest{
   try(load_mbb_player_aliases())
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 228,176 × 12
+#> # A tibble: 264,075 × 12
 #>    league athlete_id athlete_id_source source source_player_id team_id
 #>    <chr>  <chr>      <chr>             <chr>  <chr>            <chr>  
-#>  1 mbb    1015       espn              torvik 49958            338    
-#>  2 mbb    10888      espn              torvik 49957            288    
-#>  3 mbb    11137      espn              torvik 1109             2086   
-#>  4 mbb    11145      espn              ncaa   3356339          77     
-#>  5 mbb    11145      espn              ncaa   3606159          77     
-#>  6 mbb    11145      espn              torvik 2159             77     
-#>  7 mbb    11145      espn              torvik 2159             77     
-#>  8 mbb    11202      espn              torvik 3595             2440   
-#>  9 mbb    11671      espn              torvik 1884             198    
-#> 10 mbb    11770      espn              torvik 1316             2066   
-#> # ℹ 228,166 more rows
+#>  1 mbb    10021      espn              kenpom 117              2542   
+#>  2 mbb    1009       espn              kenpom 722              2628   
+#>  3 mbb    1012       espn              kenpom 16841            2641   
+#>  4 mbb    1015       espn              kenpom 8815             338    
+#>  5 mbb    1015       espn              torvik 49958            338    
+#>  6 mbb    10308      espn              kenpom 3747             2454   
+#>  7 mbb    1044       espn              kenpom 1970             2539   
+#>  8 mbb    1056       espn              kenpom 451              2197   
+#>  9 mbb    1060       espn              kenpom 796              2050   
+#> 10 mbb    1076       espn              kenpom 392              249    
+#> # ℹ 264,065 more rows
 #> # ℹ 6 more variables: source_team_id <chr>, valid_from <int>, valid_to <int>,
 #> #   match_method <chr>, match_confidence <dbl>, evidence <chr>
 # }
 # \donttest{
   try(load_nba_player_aliases())
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 20,007 × 12
+#> # A tibble: 20,234 × 12
 #>    league athlete_id athlete_id_source source    source_player_id team_id
 #>    <chr>  <chr>      <chr>             <chr>     <chr>            <chr>  
 #>  1 nba    10         espn              fox       1010             14     
@@ -119,7 +119,7 @@ Saiem Gilani
 #>  8 nba    10         espn              fox       1010             19     
 #>  9 nba    10         espn              nba_stats 2124             14     
 #> 10 nba    10         espn              nba_stats 2124             30     
-#> # ℹ 19,997 more rows
+#> # ℹ 20,224 more rows
 #> # ℹ 6 more variables: source_team_id <chr>, valid_from <int>, valid_to <int>,
 #> #   match_method <chr>, match_confidence <dbl>, evidence <chr>
 # }

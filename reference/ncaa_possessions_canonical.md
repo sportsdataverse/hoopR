@@ -72,27 +72,27 @@ A data frame.
 | game_id | character | The contest id (`contest_id`), under the NBA name. |
 | possession_number | integer | The possession's number in the contest (`poss_num`), under the NBA name. |
 | number_in_period | integer | The possession's place in its period, 1 for the first. |
-| home_team_id | integer | The home team's ESPN id, Int64; null for a non-Division I team, which has none. |
-| away_team_id | integer | The away team's ESPN id, Int64; null for a non-Division I team, which has none. |
-| offense_team_id | integer | The ESPN id of the team with the ball (`poss_team`), Int64; null for a non-Division I team. |
-| defense_team_id | integer | The ESPN id of the team without the ball, Int64; null for a non-Division I team. |
-| is_home_offense | logical | True when the home team has the ball (`poss_team` is `home`). |
-| off_player_1_id | character | The offense's on-floor player 1 of 5, a stats.ncaa.org player id (String, as in `{home,away}_1_player_id`); null where the release has none. |
-| off_player_2_id | character | The offense's on-floor player 2 of 5, a stats.ncaa.org player id (String, as in `{home,away}_2_player_id`); null where the release has none. |
-| off_player_3_id | character | The offense's on-floor player 3 of 5, a stats.ncaa.org player id (String, as in `{home,away}_3_player_id`); null where the release has none. |
-| off_player_4_id | character | The offense's on-floor player 4 of 5, a stats.ncaa.org player id (String, as in `{home,away}_4_player_id`); null where the release has none. |
-| off_player_5_id | character | The offense's on-floor player 5 of 5, a stats.ncaa.org player id (String, as in `{home,away}_5_player_id`); null where the release has none. |
-| def_player_1_id | character | The defense's on-floor player 1 of 5, a stats.ncaa.org player id (String, as in `{home,away}_1_player_id`); null where the release has none. |
-| def_player_2_id | character | The defense's on-floor player 2 of 5, a stats.ncaa.org player id (String, as in `{home,away}_2_player_id`); null where the release has none. |
-| def_player_3_id | character | The defense's on-floor player 3 of 5, a stats.ncaa.org player id (String, as in `{home,away}_3_player_id`); null where the release has none. |
-| def_player_4_id | character | The defense's on-floor player 4 of 5, a stats.ncaa.org player id (String, as in `{home,away}_4_player_id`); null where the release has none. |
-| def_player_5_id | character | The defense's on-floor player 5 of 5, a stats.ncaa.org player id (String, as in `{home,away}_5_player_id`); null where the release has none. |
+| home_team_id | integer | The home team's ESPN id, integer; `NA` for a non-Division I team, which has none. |
+| away_team_id | integer | The away team's ESPN id, integer; `NA` for a non-Division I team, which has none. |
+| offense_team_id | integer | The ESPN id of the team with the ball (`poss_team`), integer; `NA` for a non-Division I team. |
+| defense_team_id | integer | The ESPN id of the team without the ball, integer; `NA` for a non-Division I team. |
+| is_home_offense | logical | `TRUE` when the home team has the ball (`poss_team` is `home`). |
+| off_player_1_id | character | The offense's on-floor player 1 of 5, a stats.ncaa.org player id (character, as in `{home,away}_1_player_id`); `NA` where the release has none. |
+| off_player_2_id | character | The offense's on-floor player 2 of 5, a stats.ncaa.org player id (character, as in `{home,away}_2_player_id`); `NA` where the release has none. |
+| off_player_3_id | character | The offense's on-floor player 3 of 5, a stats.ncaa.org player id (character, as in `{home,away}_3_player_id`); `NA` where the release has none. |
+| off_player_4_id | character | The offense's on-floor player 4 of 5, a stats.ncaa.org player id (character, as in `{home,away}_4_player_id`); `NA` where the release has none. |
+| off_player_5_id | character | The offense's on-floor player 5 of 5, a stats.ncaa.org player id (character, as in `{home,away}_5_player_id`); `NA` where the release has none. |
+| def_player_1_id | character | The defense's on-floor player 1 of 5, a stats.ncaa.org player id (character, as in `{home,away}_1_player_id`); `NA` where the release has none. |
+| def_player_2_id | character | The defense's on-floor player 2 of 5, a stats.ncaa.org player id (character, as in `{home,away}_2_player_id`); `NA` where the release has none. |
+| def_player_3_id | character | The defense's on-floor player 3 of 5, a stats.ncaa.org player id (character, as in `{home,away}_3_player_id`); `NA` where the release has none. |
+| def_player_4_id | character | The defense's on-floor player 4 of 5, a stats.ncaa.org player id (character, as in `{home,away}_4_player_id`); `NA` where the release has none. |
+| def_player_5_id | character | The defense's on-floor player 5 of 5, a stats.ncaa.org player id (character, as in `{home,away}_5_player_id`); `NA` where the release has none. |
 | start_order_index | integer | `order_index` (`ncaa_pbp_canonical`) of the possession's first play-by-play row. |
 | end_order_index | integer | `order_index` (`ncaa_pbp_canonical`) of the possession's last play-by-play row. |
 | start_seconds_remaining | numeric | Seconds left in the period at the possession's first play-by-play row (which can come after the change of possession: use `duration_seconds` for the length). |
 | end_seconds_remaining | numeric | Seconds left in the period at the possession's last play-by-play row. |
-| duration_seconds | numeric | The possession's length in seconds from the change of possession (the release's `last_event_time`), Float64. |
-| seconds_to_first_shot | numeric | Seconds from the possession's start to its first field-goal attempt (`first_shot_time`), Float64; null with no field-goal attempt. |
+| duration_seconds | numeric | The possession's length in seconds from the change of possession (the release's `last_event_time`), double. |
+| seconds_to_first_shot | numeric | Seconds from the possession's start to its first field-goal attempt (`first_shot_time`), double; `NA` with no field-goal attempt. |
 | start_score_off | integer | The offense's score before the possession's first row. |
 | start_score_def | integer | The defense's score before the possession's first row. |
 | points | integer | The offense's own points in the possession: `2 * fg2m + 3 * fg3m + ftm`. The release's `pts` also counts the few defense points its play-by-play files under the possession. |
@@ -105,10 +105,10 @@ A data frame.
 | oreb | integer | The offense's offensive rebounds in the possession. A team rebound the shooting team takes after its own missed shot (logged Deadball Rebound) counts, looking past a block, foul, steal, substitution or timeout in between; not one at the period's buzzer or after a free throw. An Offensive Rebound row (not a Deadball Rebound) filed under the other team's next possession in the same period counts in the rebounder's possession just before it, when that one has a miss and no defensive rebound of its own and the last live miss (not a free throw with another to come; with no free-throw numbers, as before 2016, every miss is live) was the rebounder's, at most one per live miss it has left unrebounded; when the next possession has no shot, free throw or turnover of its own (a foul or substitution there does not count) and the one after it is the rebounder's (same period, numbered next), it counts in that one instead. |
 | dreb | integer | The defense's defensive rebounds in the possession, with its team rebounds (`Deadball Rebound`) after the offense's missed field goal, as the offense's own count in `oreb`; a defensive rebound the play-by-play files under the rebounder's own next possession counts here when this possession is the other team's, just before it in the same period, with a miss and no defensive rebound of its own. |
 | tov | integer | The offense's turnovers in the possession. |
-| is_second_chance | logical | True when the possession has an offensive rebound (`oreb > 0`), so a filed-next Offensive Rebound row flags the possession its `oreb` goes to under the conditions there: the rebounder's possession after a next possession with no shot, free throw or turnover of its own, where the second chance is played. The NBA possessions release's own flag also requires the rebound to extend the possession. |
-| is_transition | logical | The release's transition flag as a Boolean: the possession's first event comes within 10 seconds of the previous one, after a possession that ended on a terminal event (8 seconds and a field-goal attempt for the NBA). |
-| is_garbage_time | logical | The release's garbage-time flag as a Boolean. |
-| is_assisted | logical | True when an assisted shot falls in the possession (the release counts them, 0 to 2). |
+| is_second_chance | logical | `TRUE` when the possession has an offensive rebound (`oreb > 0`), so a filed-next Offensive Rebound row flags the possession its `oreb` goes to under the conditions there: the rebounder's possession after a next possession with no shot, free throw or turnover of its own, where the second chance is played. The NBA possessions release's own flag also requires the rebound to extend the possession. |
+| is_transition | logical | The release's transition flag as a logical: the possession's first event comes within 10 seconds of the previous one, after a possession that ended on a terminal event (8 seconds and a field-goal attempt for the NBA). |
+| is_garbage_time | logical | The release's garbage-time flag as a logical. |
+| is_assisted | logical | `TRUE` when an assisted shot falls in the possession (the release counts them, 0 to 2). |
 
 The input's own columns come first, unchanged (the 0/1 flags move to the
 end as logicals); the table lists the columns appended after them.

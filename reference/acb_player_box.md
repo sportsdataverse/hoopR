@@ -6,7 +6,7 @@ One row per team, period and player. `quarter` 0 is the whole game, 1-4
 the periods, 5+ overtime (games before about 2010 carry only quarter 0).
 `team_side` is home or away (the feed lists the home team first).
 `play_time` is `'mm:ss'` and `seconds_played` the same in seconds;
-counts are `Int64`. `player_id` is the ACB license number; `game_role`
+counts are integers. `player_id` is the ACB license number; `game_role`
 is the Spanish position.
 
 Endpoint: `GET https://api2.acb.com/api/matchdata/Result/boxscores`
@@ -54,7 +54,7 @@ lists every function in this family.
 # \donttest{
   try(acb_player_box(match_id = 105401))
 #> ── ACB Player Box from api2.acb.com ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 01:41:45 UTC
+#> ℹ Data updated: 2026-12-22 02:56:18 UTC
 #> # A tibble: 120 × 39
 #>    match_id edition_id season team_side team_id club_id team  team_abbr quarter
 #>       <int>      <int>  <int> <chr>       <int>   <int> <chr> <chr>       <int>

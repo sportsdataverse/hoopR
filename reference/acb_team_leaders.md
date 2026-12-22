@@ -6,7 +6,7 @@ One row per scope, metric and rank. `scope` is `all_time` (club record
 holders, the API's `leaders`) or `edition` (the selected season,
 `seasonLeaders`); `metric` is the API's category (`points`,
 `avg_points`, `played_matches`...); `value` is a total or an average
-depending on the metric (Float64). The scope assignment is inferred from
+depending on the metric (double). The scope assignment is inferred from
 the values.
 
 Endpoint:

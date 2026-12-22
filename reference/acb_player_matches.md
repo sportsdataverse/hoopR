@@ -4,7 +4,7 @@ A player's game log for an edition (default: the current one).
 
 One row per game. `has_won` is true when the player's team won;
 `is_selected_local` is true when it played at home. `play_time` is
-`'mm:ss'` (`seconds_played` in seconds). Percentages are Float64, the
+`'mm:ss'` (`seconds_played` in seconds). Percentages are doubles, the
 rest counts. Names follow the player-route vocabulary (`rebounds`,
 `shots_rejected`, `fouls_received`).
 
@@ -58,7 +58,7 @@ lists every function in this family.
 # \donttest{
   try(acb_player_matches(player_id = 20209407, season = 2027))
 #> ── ACB Player Matches from api2.acb.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 01:41:47 UTC
+#> ℹ Data updated: 2026-12-22 02:56:20 UTC
 #> # A tibble: 13 × 42
 #>    player_id match_id round_type round_number date                home_team_id
 #>        <int>    <int> <chr>             <int> <dttm>                     <int>

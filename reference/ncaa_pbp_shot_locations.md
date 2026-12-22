@@ -53,11 +53,11 @@ A data frame.
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| shot_x | numeric | Shot location across the court, in feet from the basket, in the shot chart's frame (`shot_x` of the `ncaa_{mbb,wbb}_shots` release); null on a non-field-goal row and on a field goal not paired with a charted shot. |
-| shot_y | numeric | Shot location along the court, in feet from the basket, in the shot chart's frame (`shot_y` of the shots release); null where `shot_x` is. |
-| shot_distance | numeric | Shot distance in feet (the shots release's `dist_ft`, under the NBA release's name); null where `shot_x` is. |
-| shot_zone | character | Shot zone from the shots release, a distance band: `rim`, `paint`, `mid`, `corner3` or `abovebreak3` (`paint` is a distance, not the painted lane); null where `shot_x` is. |
-| shot_match | character | How the field goal was paired with its charted shot: `time` (contest, period, whole seconds left, result and point value, shooter ids not disagreeing) or `sequence` (contest, shooter, result and point value, in the order the shots are given: game order in the release, the only order untimed shots have); null when unpaired or not a field goal. |
+| shot_x | numeric | Shot location across the court, in feet from the basket, in the shot chart's frame (`shot_x` of the `ncaa_{mbb,wbb}_shots` release); `NA` on a non-field-goal row and on a field goal not paired with a charted shot. |
+| shot_y | numeric | Shot location along the court, in feet from the basket, in the shot chart's frame (`shot_y` of the shots release); `NA` where `shot_x` is. |
+| shot_distance | numeric | Shot distance in feet (the shots release's `dist_ft`, under the NBA release's name); `NA` where `shot_x` is. |
+| shot_zone | character | Shot zone from the shots release, a distance band: `rim`, `paint`, `mid`, `corner3` or `abovebreak3` (`paint` is a distance, not the painted lane); `NA` where `shot_x` is. |
+| shot_match | character | How the field goal was paired with its charted shot: `time` (contest, period, whole seconds left, result and point value, shooter ids not disagreeing) or `sequence` (contest, shooter, result and point value, in the order the shots are given: game order in the release, the only order untimed shots have); `NA` when unpaired or not a field goal. |
 
 The input's own columns come first, in its row order; the table lists
 the columns appended after them (a column of the same name is replaced,

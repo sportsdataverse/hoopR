@@ -3,9 +3,9 @@
 A club's player season statistics for an edition: totals, averages and
 per-40 side by side.
 
-One row per player. `total_*` are season counts (`Int64`;
-`total_time_played` is seconds, `*_percentage` are Float64), `avg_*`
-per-game averages and `per40_*` per-40-minute rates (Float64).
+One row per player. `total_*` are season counts (integer;
+`total_time_played` is seconds, `*_percentage` are double), `avg_*`
+per-game averages and `per40_*` per-40-minute rates (double).
 `num_games` is games played and `starter` games started.
 
 Endpoint:
@@ -65,7 +65,7 @@ lists every function in this family.
 # \donttest{
   try(acb_team_stats(club_id = 2, season = 2027))
 #> ── ACB Team Stats from api2.acb.com ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 01:41:55 UTC
+#> ℹ Data updated: 2026-12-22 02:56:28 UTC
 #> # A tibble: 17 × 97
 #>    club_id team_id edition_id season player_id player_name  first_name last_name
 #>      <int>   <int>      <int>  <int>     <int> <chr>        <chr>      <chr>    

@@ -534,7 +534,9 @@ in full in the sections below.
   in `oreb` of the rebounder’s possession before it, or after it when
   the next one has no shot, free throw or turnover of its own
   (sportsdataverse-py
-  [\#1580](https://github.com/sportsdataverse/hoopR/issues/1580)).
+  [\#1580](https://github.com/sportsdataverse/hoopR/issues/1580)). A
+  season takes about a third of the time it did (2025-26, 878,168
+  possessions: 35 s to 12 s on the same machine), with identical output.
 - [`nba_possessions_canonical()`](https://hoopR.sportsdataverse.org/reference/nba_possessions_canonical.md)
   adds the rest to the NBA and WNBA possessions: `home_team_id` /
   `away_team_id`, `is_home_offense`, `start_score_off` /
@@ -1370,7 +1372,9 @@ vocabulary.
   column of every data frame 983 hoopR functions return (function, list
   element, column name, type and description), searchable on the site;
   `subset(return_columns, fn == "nba_pbp")` gives one function’s columns
-  in R. The NBA and men’s college basketball functions (`load_nba_*`,
+  in R. The descriptions name R types and `NA`, not the polars types
+  (`Int64`, `Utf8`) and `null` of the sportsdataverse-py docs they came
+  from. The NBA and men’s college basketball functions (`load_nba_*`,
   `load_mbb_*`, `espn_nba_*`, `espn_mbb_*`, `nba_*`) keep their column
   tables in the help page; the other 649 functions (the international
   families, `cbbd_*`, `fox_*`, `kp_*`, `torvik_*`, `realgm_*`,
