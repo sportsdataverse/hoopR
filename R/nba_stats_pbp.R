@@ -1195,12 +1195,12 @@ nba_pbp <- function(
             period = as.numeric(.data$period)
           ) %>%
           dplyr::mutate(
-            minute_game = round(((.data$period - 1) * 12) + (12 - .data$minute_remaining_quarter) +
-              (((
-                60 - .data$seconds_remaining_quarter
-              ) / 60) - 1), 2),
-            time_remaining = 48 - round(((.data$period - 1) * 12) - (12 - .data$minute_remaining_quarter) -
-              ((60 - .data$seconds_remaining_quarter) / 60 - 1), 2)
+            # minutes left in the period; an overtime lasts 5 minutes, a quarter 12
+            time_remaining = .data$minute_remaining_quarter + .data$seconds_remaining_quarter / 60,
+            minute_game = round(ifelse(.data$period <= 4, .data$period * 12 - .data$time_remaining,
+                                       48 + (.data$period - 4) * 5 - .data$time_remaining), 2),
+            time_remaining = round(ifelse(.data$period <= 4, (4 - .data$period) * 12 + .data$time_remaining,
+                                          .data$time_remaining), 2)
           ) %>%
           dplyr::select(
             "game_id":"period",

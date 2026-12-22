@@ -6158,12 +6158,12 @@
 "espn_mbb_game_odds",,"details","character","Details."
 "espn_mbb_game_odds",,"over_under","numeric","Over under."
 "espn_mbb_game_odds",,"spread","numeric","Spread."
-"espn_mbb_game_odds",,"home_money_line","integer",
-"espn_mbb_game_odds",,"away_money_line","integer",
-"espn_mbb_game_odds",,"home_team_odds_open","numeric",
-"espn_mbb_game_odds",,"home_team_odds_close","numeric",
-"espn_mbb_game_odds",,"away_team_odds_open","numeric",
-"espn_mbb_game_odds",,"away_team_odds_close","numeric",
+"espn_mbb_game_odds",,"home_money_line","integer","Home team's money line (American odds)."
+"espn_mbb_game_odds",,"away_money_line","integer","Away team's money line (American odds)."
+"espn_mbb_game_odds",,"home_team_odds_open","numeric","Home team's opening money line (American odds)."
+"espn_mbb_game_odds",,"home_team_odds_close","numeric","Home team's closing money line (American odds)."
+"espn_mbb_game_odds",,"away_team_odds_open","numeric","Away team's opening money line (American odds)."
+"espn_mbb_game_odds",,"away_team_odds_close","numeric","Away team's closing money line (American odds)."
 "espn_mbb_game_probabilities",,"event_id","character","Unique event / game identifier (ESPN)."
 "espn_mbb_game_probabilities",,"sequence_number","character","Sequence number representing a shot-possession (V3 PBP)."
 "espn_mbb_game_probabilities",,"play_id","character","Unique play identifier within a game."
@@ -7694,12 +7694,12 @@
 "espn_nba_game_odds",,"details","character","Details."
 "espn_nba_game_odds",,"over_under","numeric","Over under."
 "espn_nba_game_odds",,"spread","numeric","Spread."
-"espn_nba_game_odds",,"home_money_line","integer",
-"espn_nba_game_odds",,"away_money_line","integer",
-"espn_nba_game_odds",,"home_team_odds_open","numeric",
-"espn_nba_game_odds",,"home_team_odds_close","numeric",
-"espn_nba_game_odds",,"away_team_odds_open","numeric",
-"espn_nba_game_odds",,"away_team_odds_close","numeric",
+"espn_nba_game_odds",,"home_money_line","integer","Home team's money line (American odds)."
+"espn_nba_game_odds",,"away_money_line","integer","Away team's money line (American odds)."
+"espn_nba_game_odds",,"home_team_odds_open","numeric","Home team's opening money line (American odds)."
+"espn_nba_game_odds",,"home_team_odds_close","numeric","Home team's closing money line (American odds)."
+"espn_nba_game_odds",,"away_team_odds_open","numeric","Away team's opening money line (American odds)."
+"espn_nba_game_odds",,"away_team_odds_close","numeric","Away team's closing money line (American odds)."
 "espn_nba_game_probabilities",,"event_id","character","Unique event / game identifier (ESPN)."
 "espn_nba_game_probabilities",,"sequence_number","character","Sequence number representing a shot-possession (V3 PBP)."
 "espn_nba_game_probabilities",,"play_id","character","Unique play identifier within a game."
@@ -12205,8 +12205,8 @@
 "kp_opptracker",,"off_fg_2_pct_rk","integer","Off fg 2 pct rk."
 "kp_opptracker",,"off_fg_3_pct","numeric","Off field goals 3 percentage (0-1 decimal)."
 "kp_opptracker",,"off_fg_3_pct_rk","integer","Off fg 3 pct rk."
-"kp_opptracker",,"off_blk_pct","numeric","Off blocks percentage (0-1 decimal)."
-"kp_opptracker",,"off_blk_pct_rk","integer","Off blk pct rk."
+"kp_opptracker",,"off_ft_pct","numeric","Off free throw percentage."
+"kp_opptracker",,"off_ft_pct_rk","integer","Off ft pct rk."
 "kp_opptracker",,"off_fg_3a_pct","numeric","Off field goals 3a percentage (0-1 decimal)."
 "kp_opptracker",,"off_fg_3a_pct_rk","integer","Off fg 3a pct rk."
 "kp_opptracker",,"off_apl","numeric","Off apl."

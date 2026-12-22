@@ -42,7 +42,7 @@ kp_team_schedule <- function(team, year = 2022){
                     "&y=", year)
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       if (year >= 2011) {
         sched_header_cols <- c("Day.Date","Team.Rk","Opponent.Rk","Opponent","Result",
                               "Poss","OT","Location","Record","Conference", "Postseason")
@@ -407,7 +407,7 @@ kp_gameplan <- function(team, year=2021){
                     "&y=", year)
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       header_cols <- c("Date","Opponent.Rk",	"Opponent","Result","Location","Pace",
                        "Off.Eff", "Off.Eff.Rk", "Off.eFG.Pct",	"Off.TO.Pct",	"Off.OR.Pct", "Off.FTR",
                        "Off.FGM_2-A", "Off.FG_2.Pct", "Off.FGM_3-A",	"Off.FG_3.Pct",	"Off.FG_3A.Pct",
@@ -514,37 +514,13 @@ kp_gameplan <- function(team, year=2021){
           header_cols <- c("Team","C.Pct","PF.Pct","SF.Pct","SG.Pct","PG.Pct")
           d <- (page %>%
                   rvest::html_elements(css = '.dist-table'))[[i]] %>%
-            rvest::html_table() %>%
+            rvest::html_table(convert = FALSE) %>%
             as.data.frame()
           category <- colnames(d)[1]
           colnames(d) <- header_cols
 
           d$Category <- category
-
-          d$C.Pct.Rk <- NA_real_
-          d$PF.Pct.Rk <- NA_real_
-          d$SF.Pct.Rk <- NA_real_
-          d$SG.Pct.Rk <- NA_real_
-          d$PG.Pct.Rk <- NA_real_
-          suppressWarnings(
-            d <- d %>%
-              dplyr::mutate(
-                C.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$C.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-                PF.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$PF.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-                SF.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$SF.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-                SG.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$SG.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-                PG.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$PG.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-                C.Pct = as.numeric(substr(sprintf("%.*f", 4, as.numeric(.data$C.Pct)), 1,
-                                          nchar(sprintf("%.*f", 4, as.numeric(.data$C.Pct))) - 3)),
-                PF.Pct = as.numeric(substr(sprintf("%.*f", 4, as.numeric(.data$PF.Pct)), 1,
-                                           nchar(sprintf("%.*f", 4, as.numeric(.data$PF.Pct))) - 3)),
-                SF.Pct = as.numeric(substr(sprintf("%.*f", 4, as.numeric(.data$SF.Pct)), 1,
-                                           nchar(sprintf("%.*f", 4, as.numeric(.data$SF.Pct))) - 3)),
-                SG.Pct = as.numeric(substr(sprintf("%.*f", 4, as.numeric(.data$SG.Pct)), 1,
-                                           nchar(sprintf("%.*f", 4, as.numeric(.data$SG.Pct))) - 3)),
-                PG.Pct = as.numeric(substr(sprintf("%.*f", 4, as.numeric(.data$PG.Pct)), 1,
-                                           nchar(sprintf("%.*f", 4, as.numeric(.data$PG.Pct))) - 3)))
-          )
+          d <- .kp_split_ranks(d, stats::setNames(rep(1, 5), header_cols[-1]))
           d$C.Pct.D1.Avg = as.numeric(d[3, "C.Pct"])
           d$PF.Pct.D1.Avg = as.numeric(d[3, "PF.Pct"])
           d$SF.Pct.D1.Avg = as.numeric(d[3, "SF.Pct"])
@@ -626,12 +602,12 @@ kp_opptracker <- function(team, year = 2021){
                     "&t=o")
 
       page_o <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       header_cols <- c("Date","Opponent","Result","AdjOE","AdjOE.Rk",
                        "Off.eFG.Pct","Off.eFG.Pct.Rk","Off.TO.Pct","Off.TO.Pct.Rk",
                        "Off.OR.Pct","Off.OR.Pct.Rk","Off.FTRate","Off.FTRate.Rk",
                        "Off.FG_2.Pct","Off.FG_2.Pct.Rk","Off.FG_3.Pct","Off.FG_3.Pct.Rk",
-                       "Off.Blk.Pct","Off.Blk.Pct.Rk","Off.FG_3A.Pct","Off.FG_3A.Pct.Rk")
+                       "Off.FT.Pct","Off.FT.Pct.Rk","Off.FG_3A.Pct","Off.FG_3A.Pct.Rk")
       if (year >= 2010) {
         header_cols <- c(header_cols, "Off.APL","Off.APL.Rk")
       }
@@ -712,7 +688,7 @@ kp_opptracker <- function(team, year = 2021){
                     "&t=d")
 
       page_d <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       opptracker_d <- (page_d %>%
                          rvest::html_elements(css = '#conf-table'))[[1]] %>%
         rvest::html_table() %>%
@@ -780,6 +756,7 @@ kp_team_players <- function(team, year = 2021){
 
   tryCatch(
     expr = .hoopR_with_warnings("kp_team_players", {
+      if (!has_kp_user_and_pw()) stop("This function requires a KenPom subscription e-mail and password combination,\n      set as the system environment variables KP_USER and KP_PW.", "\n       See ?kp_user_pw for details.", call. = FALSE)
       browser <- login()
       if (!(is.numeric(year) && nchar(year) == 4 && year >= 2002)) {
         # Check if year is numeric, if not NULL
@@ -798,184 +775,10 @@ kp_team_players <- function(team, year = 2021){
                     "&y=", year)
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
-      player_links <- page %>%
-        rvest::html_elements(css = '#player-table') %>%
-        rvest::html_elements("td:nth-child(2) > a")
-
-
-      pid <- dplyr::bind_rows(lapply(xml2::xml_attrs(player_links),
-                                     function(x){
-                                       if (!stringr::str_detect(x,"kpoy")) {
-                                         data.frame(as.list(x), stringsAsFactors = FALSE)
-                                       }
-                                     }))
-
-      pid <- pid %>%
-        dplyr::mutate(PlayerId = stringr::str_remove(stringr::str_extract(.data$href,"=(.+)"),"=")) %>%
-        dplyr::select("PlayerId")
-
-      if (year >= 2014) { # "S" - starts only available from 2014 onwards
-        players_header_cols <- c("Number", "Player", "Ht", "Wt", "Yr", "G", "S",
-                                 "Min.Pct", "ORtg", "Poss.Pct","Shots.Pct",
-                                 "eFG.Pct", "TS.Pct", "OR.Pct", "DR.Pct",
-                                 "ARate", "TORate", "Blk.Pct","Stl.Pct","FCper40","FDper40",
-                                 "FTRate", "FTM-A", "FT.Pct",
-                                 "FGM_2-A", "FG_2.Pct", "FGM_3-A", "FG_3.Pct")
-      } else {
-        players_header_cols <- c("Number", "Player", "Ht", "Wt", "Yr", "G",
-                                 "Min.Pct", "ORtg", "Poss.Pct","Shots.Pct",
-                                 "eFG.Pct", "TS.Pct", "OR.Pct", "DR.Pct",
-                                 "ARate", "TORate", "Blk.Pct","Stl.Pct","FCper40","FDper40",
-                                 "FTRate", "FTM-A", "FT.Pct",
-                                 "FGM_2-A", "FG_2.Pct", "FGM_3-A", "FG_3.Pct")
-      }
-
-      players <- (page %>%
-                    rvest::html_elements(css = '#player-table'))[[1]]
-
-      players <- players %>%
-        rvest::html_table()
-
-      colnames(players) <- players_header_cols
-
-      suppressWarnings(
-        players <- players %>%
-          dplyr::filter(!is.na(as.numeric(.data$G)))
-      )
-      players$Min.Pct.Rk <- NA_real_
-      players$ORtg.Rk <- NA_real_
-      players$Poss.Pct.Rk <- NA_real_
-      players$Shots.Pct.Rk <- NA_real_
-      players$eFG.Pct.Rk <- NA_real_
-      players$TS.Pct.Rk <- NA_real_
-      players$OR.Pct.Rk <- NA_real_
-      players$DR.Pct.Rk <- NA_real_
-      players$ARate.Rk <- NA_real_
-      players$TORate.Rk <- NA_real_
-      players$Blk.Pct.Rk <- NA_real_
-      players$Stl.Pct.Rk <- NA_real_
-      players$FCper40.Rk <- NA_real_
-      players$FDper40.Rk <- NA_real_
-      players$FTRate.Rk <- NA_real_
-      players$FT.Pct.Rk <- NA_real_
-      players$FG_2.Pct.Rk <- NA_real_
-      players$FG_3.Pct.Rk <- NA_real_
-
-      players <- players %>%
-        dplyr::mutate(
-          Min.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Min.Pct,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',"")),
-          ORtg.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$ORtg,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',"")),
-          Poss.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Poss.Pct,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',"")),
-          Shots.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Shots.Pct,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',"")),
-          eFG.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$eFG.Pct,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',"")),
-          TS.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$TS.Pct,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',"")),
-          OR.Pct.Rk = stringr::str_replace(stringr::str_extract(.data$OR.Pct,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',""),
-          DR.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$DR.Pct,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',"")),
-          ARate.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$ARate,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',"")),
-          TORate.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$TORate,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',"")),
-          Blk.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Blk.Pct,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',"")),
-          Stl.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Stl.Pct,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',"")),
-          FCper40.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$FCper40,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',"")),
-          FDper40.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$FDper40,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',"")),
-          FTRate.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$FTRate,'\\d{1,3}\\.\\d(.+)'),'(.+)\\.\\d',"")),
-          FT.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$FT.Pct,'\\.\\d{3}(.+)'),'\\.\\d{3}',"")),
-          FG_2.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$FG_2.Pct,'\\.\\d{3}(.+)'),'\\.\\d{3}',"")),
-          FG_3.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$FG_3.Pct,'\\.\\d{3}(.+)'),'\\.\\d{3}',"")),
-          NationalRank = stringr::str_extract(.data$Player, "National Rank"),
-
-          Player = stringr::str_replace(.data$Player, "National Rank",""),
-
-          Min.Pct = substr(sprintf("%.*f",4, as.numeric(.data$Min.Pct)), 1,
-                           nchar(sprintf("%.*f",4, as.numeric(.data$Min.Pct))) - 3),
-          ORtg = substr(sprintf("%.*f",4, as.numeric(.data$ORtg)), 1,
-                        nchar(sprintf("%.*f",4, as.numeric(.data$ORtg))) - 3),
-          Poss.Pct = substr(sprintf("%.*f",4, as.numeric(.data$Poss.Pct)), 1,
-                            nchar(sprintf("%.*f",4, as.numeric(.data$Poss.Pct))) - 3),
-          Shots.Pct = substr(sprintf("%.*f",4, as.numeric(.data$Shots.Pct)), 1,
-                             nchar(sprintf("%.*f",4, as.numeric(.data$Shots.Pct))) - 3),
-          eFG.Pct = substr(sprintf("%.*f",4, as.numeric(.data$eFG.Pct)), 1,
-                           nchar(sprintf("%.*f",4, as.numeric(.data$eFG.Pct))) - 3),
-          TS.Pct = substr(sprintf("%.*f",4, as.numeric(.data$TS.Pct)), 1,
-                          nchar(sprintf("%.*f",4, as.numeric(.data$TS.Pct))) - 3),
-          OR.Pct = substr(sprintf("%.*f",4, as.numeric(.data$OR.Pct)), 1,
-                          nchar(sprintf("%.*f",4, as.numeric(.data$OR.Pct))) - 3),
-          DR.Pct = substr(sprintf("%.*f",4, as.numeric(.data$ARate)), 1,
-                          nchar(sprintf("%.*f",4, as.numeric(.data$DR.Pct))) - 3),
-          ARate = substr(sprintf("%.*f",4, as.numeric(.data$ARate)), 1,
-                         nchar(sprintf("%.*f",4, as.numeric(.data$ARate))) - 3),
-          TORate = substr(sprintf("%.*f",4, as.numeric(.data$TORate)), 1,
-                          nchar(sprintf("%.*f",4, as.numeric(.data$TORate))) - 3),
-          Blk.Pct = substr(sprintf("%.*f",4, as.numeric(.data$Blk.Pct)), 1,
-                           nchar(sprintf("%.*f",4, as.numeric(.data$Blk.Pct))) - 3),
-          Stl.Pct = substr(sprintf("%.*f",4, as.numeric(.data$Stl.Pct)), 1,
-                           nchar(sprintf("%.*f",4, as.numeric(.data$Stl.Pct))) - 3),
-          FCper40 = substr(sprintf("%.*f",4, as.numeric(.data$FCper40)), 1,
-                           nchar(sprintf("%.*f",4, as.numeric(.data$FCper40))) - 3),
-          FDper40 = substr(sprintf("%.*f",4, as.numeric(.data$FDper40)), 1,
-                           nchar(sprintf("%.*f",4, as.numeric(.data$FDper40))) - 3),
-          FTRate = substr(sprintf("%.*f",4, as.numeric(.data$FTRate)), 1,
-                          nchar(sprintf("%.*f",4, as.numeric(.data$FTRate))) - 3),
-          FT.Pct = substr(sprintf("%.*f",6, as.numeric(.data$FT.Pct)), 1,
-                          nchar(sprintf("%.*f",6, as.numeric(.data$FT.Pct))) - 3),
-          FG_2.Pct = substr(sprintf("%.*f",6, as.numeric(.data$FG_2.Pct)), 1,
-                            nchar(sprintf("%.*f",6, as.numeric(.data$FG_2.Pct))) - 3),
-          FG_3.Pct = substr(sprintf("%.*f",6, as.numeric(.data$FG_3.Pct)), 1,
-                            nchar(sprintf("%.*f",6, as.numeric(.data$FG_3.Pct))) - 3))
-      if (year >= 2014) {
-        suppressWarnings(
-          players <- players %>%
-            tidyr::separate("FTM-A", into = c("FTM", "FTA"), sep = "-") %>%
-            tidyr::separate("FGM_2-A", into = c("FGM_2", "FGA_2"), sep = "-") %>%
-            tidyr::separate("FGM_3-A", into = c("FGM_3", "FGA_3"), sep = "-") %>%
-            dplyr::mutate_at(c("Number", "Wt", "G", "S",
-                               "Min.Pct", "ORtg", "Poss.Pct","Shots.Pct",
-                               "eFG.Pct", "TS.Pct", "OR.Pct", "DR.Pct",
-                               "ARate", "TORate", "Blk.Pct","Stl.Pct","FCper40","FDper40",
-                               "FTRate", "FTM", "FTA", "FT.Pct",
-                               "FGM_2", "FGA_2", "FG_2.Pct", "FGM_3", "FGA_3", "FG_3.Pct",
-                               "Min.Pct.Rk", "ORtg.Rk", "Poss.Pct.Rk", "Shots.Pct.Rk",
-                               "eFG.Pct.Rk", "TS.Pct.Rk", "OR.Pct.Rk", "DR.Pct.Rk",
-                               "ARate.Rk", "TORate.Rk", "Blk.Pct.Rk","Stl.Pct.Rk", "FCper40.Rk", "FDper40.Rk",
-                               "FTRate.Rk", "FT.Pct.Rk", "FG_2.Pct.Rk", "FG_3.Pct.Rk"), as.numeric)
-        )
-      } else {
-        suppressWarnings(
-          players <- players %>%
-            tidyr::separate("FTM-A", into = c("FTM", "FTA"), sep = "-") %>%
-            tidyr::separate("FGM_2-A", into = c("FGM_2", "FGA_2"), sep = "-") %>%
-            tidyr::separate("FGM_3-A", into = c("FGM_3", "FGA_3"), sep = "-") %>%
-            dplyr::mutate_at(c("Number", "Wt", "G",
-                               "Min.Pct", "ORtg", "Poss.Pct","Shots.Pct",
-                               "eFG.Pct", "TS.Pct", "OR.Pct", "DR.Pct",
-                               "ARate", "TORate", "Blk.Pct","Stl.Pct","FCper40","FDper40",
-                               "FTRate", "FTM", "FTA", "FT.Pct",
-                               "FGM_2", "FGA_2", "FG_2.Pct", "FGM_3", "FGA_3", "FG_3.Pct",
-                               "Min.Pct.Rk", "ORtg.Rk", "Poss.Pct.Rk", "Shots.Pct.Rk",
-                               "eFG.Pct.Rk", "TS.Pct.Rk", "OR.Pct.Rk", "DR.Pct.Rk",
-                               "ARate.Rk", "TORate.Rk", "Blk.Pct.Rk","Stl.Pct.Rk", "FCper40.Rk", "FDper40.Rk",
-                               "FTRate.Rk", "FT.Pct.Rk", "FG_2.Pct.Rk", "FG_3.Pct.Rk"), as.numeric)
-        )
-      }
-
-      players <- players %>%
-        dplyr::mutate(Team = team,
-                      Year = year,
-                      Role = dplyr::case_when(.data$Min.Pct < 10.0 ~ "Benchwarmer",
-                                              .data$Poss.Pct < 12.0 ~ "Nearly Invisible",
-                                              .data$Poss.Pct >= 12.0 & .data$Poss.Pct < 16.0 ~ "Limited Role",
-                                              .data$Poss.Pct >= 16.0 & .data$Poss.Pct < 20.0 ~ "Role Player",
-                                              .data$Poss.Pct >= 20.0 & .data$Poss.Pct < 24.0 ~ "Significant Contributor",
-                                              .data$Poss.Pct >= 24.0 & .data$Poss.Pct < 28.0 ~ "Major Contributor",
-                                              .data$Poss.Pct >= 28.0 ~ "Go-to Guys")) %>%
-        dplyr::select(
-          "Role",
-          tidyr::everything()) %>%
-        dplyr::bind_cols(lapply(pid, as.numeric))
-
-      ### Store Data
-      kenpom <- players %>%
-        janitor::clean_names()
+      .kp_pause()
+      kenpom <- page %>%
+        rvest::html_element("#player-table") %>%
+        .kp_player_table(team = team, year = year, rank_col = "NationalRank")
     }),
     error = function(e) .report_api_error(
       e,
@@ -1027,7 +830,7 @@ kp_player_career <- function(player_id){
                     "p=",player_id)
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       #--- Player Info ----
       player_info <- (page %>%
                         rvest::html_elements(css = 'span.name')) %>%
@@ -1052,7 +855,7 @@ kp_player_career <- function(player_id){
                                "FG_3.Pct")
       players <- (page %>%
                     rvest::html_elements(css = '#player-table'))[[1]] %>%
-        rvest::html_table()
+        rvest::html_table(convert = FALSE)
 
       colnames(players) <- players_header_cols
 
@@ -1126,6 +929,11 @@ kp_player_career <- function(player_id){
           tidyr::separate("FTM-A", into = c("FTM", "FTA")) %>%
           tidyr::separate("FG_2M-A", into = c("FGM_2", "FGA_2")) %>%
           tidyr::separate("FG_3M-A", into = c("FGM_3", "FGA_3")) %>%
+          # a ranked statistic carries its rank in the cell, which is not returned
+          dplyr::mutate_at(c("Min.Pct", "ORtg", "Poss.Pct", "Shots.Pct", "eFG.Pct",
+                             "TS.Pct", "OR.Pct", "DR.Pct", "ARate", "TORate", "Blk.Pct",
+                             "Stl.Pct", "FCper40", "FDper40", "FTRate"), .kp_cell_value) %>%
+          dplyr::mutate_at(c("FT.Pct", "FG_2.Pct", "FG_3.Pct"), .kp_cell_value, digits = 3) %>%
           dplyr::mutate_at(c("Year", "Wgt", "G", "Min.Pct",
                              "ORtg", "Poss.Pct", "Shots.Pct", "eFG.Pct",
                              "TS.Pct", "OR.Pct", "DR.Pct", "ARate",
@@ -1279,7 +1087,7 @@ kp_minutes_matrix <- function(team, year = 2021){
                     "&y=", year)
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       header_cols <- c("Date","Opponent.Rk","Opponent","Result")
 
       x <- (page %>%
@@ -1368,167 +1176,17 @@ kp_team_player_stats <- function(team, year = 2021){
                     "&y=", year)
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
-      players <- (page %>%
-                    rvest::html_elements(css = '#player-table'))
-      y <- list()
-
-      for (i in 1:length(players)) {
-        player_links <- (page %>%
-                           rvest::html_elements(css = '#player-table'))[[i]] %>%
-          rvest::html_elements("td:nth-child(2) > a")
-
-
-        pid <- dplyr::bind_rows(lapply(xml2::xml_attrs(player_links),
-                                       function(x){
-                                         if (!stringr::str_detect(x,"kpoy")) {
-                                           data.frame(as.list(x), stringsAsFactors = FALSE)
-                                         }
-                                       }))
-        # pid <- dplyr::bind_rows(lapply(player_links, extractor))
-
-        pid <- pid %>%
-          dplyr::mutate(PlayerId = stringr::str_remove(stringr::str_extract(.data$href,"=(.+)"),"=")) %>%
-          dplyr::select("PlayerId")
-
-        players_header_cols <- c("Number", "Player", "Ht", "Wt", "Yr", "G",
-                                 "Min.Pct", "ORtg", "Poss.Pct","Shots.Pct",
-                                 "eFG.Pct", "TS.Pct", "OR.Pct", "DR.Pct",
-                                 "ARate", "TORate", "Blk.Pct","Stl.Pct","FCper40","FDper40",
-                                 "FTRate", "FTM-A", "FT.Pct",
-                                 "FGM_2-A", "FG_2.Pct", "FGM_3-A", "FG_3.Pct")
-
-        players <- (page %>%
-                      rvest::html_elements(css = '#player-table'))[[i]]
-
-        players <- players %>%
-          rvest::html_table()
-
-        colnames(players) <- players_header_cols
-        suppressWarnings(
-          players <- players %>%
-            dplyr::filter(!is.na(as.numeric(.data$G)))
+      .kp_pause()
+      players <- rvest::html_elements(page, "#player-table")
+      # the conference table appears once conference play starts
+      kenpom <- lapply(seq_len(min(2L, length(players))), function(i) {
+        .kp_player_table(
+          players[[i]],
+          team = team, year = year, rank_col = "GroupRank",
+          category = c("All Games", "Conference Games")[[i]]
         )
-        if (i == 1) {
-          players$Category <- "All Games"
-        } else {
-          players$Category <- "Conference Games"
-        }
-        players$Min.Pct.Rk <- NA_real_
-        players$ORtg.Rk <- NA_real_
-        players$Poss.Pct.Rk <- NA_real_
-        players$Shots.Pct.Rk <- NA_real_
-        players$eFG.Pct.Rk <- NA_real_
-        players$TS.Pct.Rk <- NA_real_
-        players$OR.Pct.Rk <- NA_real_
-        players$DR.Pct.Rk <- NA_real_
-        players$ARate.Rk <- NA_real_
-        players$TORate.Rk <- NA_real_
-        players$Blk.Pct.Rk <- NA_real_
-        players$Stl.Pct.Rk <- NA_real_
-        players$FCper40.Rk <- NA_real_
-        players$FDper40.Rk <- NA_real_
-        players$FTRate.Rk <- NA_real_
-        players$FT.Pct.Rk <- NA_real_
-        players$FG_2.Pct.Rk <- NA_real_
-        players$FG_3.Pct.Rk <- NA_real_
-
-        players <- players %>%
-          dplyr::mutate(
-            Min.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Min.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-            ORtg.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$ORtg, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-            Poss.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Poss.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-            Shots.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Shots.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-            eFG.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$eFG.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-            TS.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$TS.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-            OR.Pct.Rk = stringr::str_replace(stringr::str_extract(.data$OR.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', ""),
-            DR.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$DR.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-            ARate.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$ARate, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-            TORate.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$TORate, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-            Blk.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Blk.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-            Stl.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Stl.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-            FCper40.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$FCper40, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-            FDper40.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$FDper40, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-            FTRate.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$FTRate, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-            FT.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$FT.Pct, '\\.\\d{3}(.+)'), '\\.\\d{3}', "")),
-            FG_2.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$FG_2.Pct, '\\.\\d{3}(.+)'), '\\.\\d{3}', "")),
-            FG_3.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$FG_3.Pct, '\\.\\d{3}(.+)'), '\\.\\d{3}', "")),
-            GroupRank = stringr::str_extract(.data$Player, "National Rank|Conference Rank"),
-            Player = stringr::str_replace(.data$Player, "National Rank|Conference Rank",""),
-            Min.Pct = substr(sprintf("%.*f", 4, as.numeric(.data$Min.Pct)), 1,
-                             nchar(sprintf("%.*f", 4, as.numeric(.data$Min.Pct))) - 3),
-            ORtg = substr(sprintf("%.*f", 4, as.numeric(.data$ORtg)), 1,
-                          nchar(sprintf("%.*f", 4, as.numeric(.data$ORtg))) - 3),
-            Poss.Pct = substr(sprintf("%.*f", 4, as.numeric(.data$Poss.Pct)), 1,
-                              nchar(sprintf("%.*f",4, as.numeric(.data$Poss.Pct))) - 3),
-            Shots.Pct = substr(sprintf("%.*f",4, as.numeric(.data$Shots.Pct)), 1,
-                               nchar(sprintf("%.*f",4, as.numeric(.data$Shots.Pct))) - 3),
-            eFG.Pct = substr(sprintf("%.*f",4, as.numeric(.data$eFG.Pct)), 1,
-                             nchar(sprintf("%.*f",4, as.numeric(.data$eFG.Pct))) - 3),
-            TS.Pct = substr(sprintf("%.*f", 4, as.numeric(.data$TS.Pct)), 1,
-                            nchar(sprintf("%.*f", 4, as.numeric(.data$TS.Pct))) - 3),
-            OR.Pct = substr(sprintf("%.*f", 4, as.numeric(.data$OR.Pct)), 1,
-                            nchar(sprintf("%.*f", 4, as.numeric(.data$OR.Pct))) - 3),
-            DR.Pct = substr(sprintf("%.*f", 4, as.numeric(.data$ARate)), 1,
-                            nchar(sprintf("%.*f", 4, as.numeric(.data$DR.Pct))) - 3),
-            ARate = substr(sprintf("%.*f", 4, as.numeric(.data$ARate)), 1,
-                           nchar(sprintf("%.*f", 4, as.numeric(.data$ARate))) - 3),
-            TORate = substr(sprintf("%.*f", 4, as.numeric(.data$TORate)), 1,
-                            nchar(sprintf("%.*f", 4, as.numeric(.data$TORate))) - 3),
-            Blk.Pct = substr(sprintf("%.*f", 4, as.numeric(.data$Blk.Pct)), 1,
-                             nchar(sprintf("%.*f", 4, as.numeric(.data$Blk.Pct))) - 3),
-            Stl.Pct = substr(sprintf("%.*f", 4, as.numeric(.data$Stl.Pct)), 1,
-                             nchar(sprintf("%.*f", 4, as.numeric(.data$Stl.Pct))) - 3),
-            FCper40 = substr(sprintf("%.*f",4, as.numeric(.data$FCper40)), 1,
-                             nchar(sprintf("%.*f", 4, as.numeric(.data$FCper40))) - 3),
-            FDper40 = substr(sprintf("%.*f", 4, as.numeric(.data$FDper40)), 1,
-                             nchar(sprintf("%.*f", 4, as.numeric(.data$FDper40))) - 3),
-            FTRate = substr(sprintf("%.*f", 4, as.numeric(.data$FTRate)), 1,
-                            nchar(sprintf("%.*f", 4, as.numeric(.data$FTRate))) - 3),
-            FT.Pct = substr(sprintf("%.*f", 6, as.numeric(.data$FT.Pct)), 1,
-                            nchar(sprintf("%.*f", 6, as.numeric(.data$FT.Pct))) - 3),
-            FG_2.Pct = substr(sprintf("%.*f", 6, as.numeric(.data$FG_2.Pct)), 1,
-                              nchar(sprintf("%.*f", 6, as.numeric(.data$FG_2.Pct))) - 3),
-            FG_3.Pct = substr(sprintf("%.*f", 6, as.numeric(.data$FG_3.Pct)), 1,
-                              nchar(sprintf("%.*f", 6, as.numeric(.data$FG_3.Pct))) - 3))
-
-        suppressWarnings(
-          players <- players %>%
-            tidyr::separate("FTM-A", into = c("FTM", "FTA"), sep = "-") %>%
-            tidyr::separate("FGM_2-A", into = c("FGM_2", "FGA_2"), sep = "-") %>%
-            tidyr::separate("FGM_3-A", into = c("FGM_3", "FGA_3"), sep = "-") %>%
-            dplyr::mutate_at(c("Number", "Wt", "G",
-                               "Min.Pct", "ORtg", "Poss.Pct","Shots.Pct",
-                               "eFG.Pct", "TS.Pct", "OR.Pct", "DR.Pct",
-                               "ARate", "TORate", "Blk.Pct","Stl.Pct","FCper40","FDper40",
-                               "FTRate", "FTM", "FTA", "FT.Pct",
-                               "FGM_2", "FGA_2", "FG_2.Pct", "FGM_3", "FGA_3", "FG_3.Pct",
-                               "Min.Pct.Rk", "ORtg.Rk", "Poss.Pct.Rk", "Shots.Pct.Rk",
-                               "eFG.Pct.Rk", "TS.Pct.Rk", "OR.Pct.Rk", "DR.Pct.Rk",
-                               "ARate.Rk", "TORate.Rk", "Blk.Pct.Rk","Stl.Pct.Rk", "FCper40.Rk", "FDper40.Rk",
-                               "FTRate.Rk", "FT.Pct.Rk", "FG_2.Pct.Rk", "FG_3.Pct.Rk"), as.numeric)
-        )
-
-        players <- players %>%
-          dplyr::mutate(Team = team,
-                        Year = year,
-                        Role = dplyr::case_when(.data$Min.Pct < 10.0 ~ "Benchwarmer",
-                                                .data$Poss.Pct < 12.0 ~ "Nearly Invisible",
-                                                .data$Poss.Pct >= 12.0 & .data$Poss.Pct < 16.0 ~ "Limited Role",
-                                                .data$Poss.Pct >= 16.0 & .data$Poss.Pct < 20.0 ~ "Role Player",
-                                                .data$Poss.Pct >= 20.0 & .data$Poss.Pct < 24.0 ~ "Significant Contributor",
-                                                .data$Poss.Pct >= 24.0 & .data$Poss.Pct < 28.0 ~ "Major Contributor",
-                                                .data$Poss.Pct >= 28.0 ~ "Go-to Guys")) %>%
-          dplyr::select("Role", tidyr::everything()) %>%
-          dplyr::bind_cols(lapply(pid, as.numeric)) %>%
-          janitor::clean_names()
-
-        y <- c(y, list(players))
-
-      }
-      ### Store Data
-      kenpom <- y
-      names(kenpom) <- c("all_games", "conference_games")
+      })
+      names(kenpom) <- c("all_games", "conference_games")[seq_along(kenpom)]
     }),
     error = function(e) .report_api_error(
       e,
@@ -1592,18 +1250,13 @@ kp_team_depth_chart <- function(team, year= 2021){
                     "&y=", year)
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
 
       # KenPom removed the `#dc-table` depth chart table (#152); team.php
       # now renders an empty `<div id="depth-chart">` client-side from a
       # `const players = [...]` JSON array embedded in an inline <script>
       # tag. Extract that JSON directly rather than scraping rendered HTML.
-      scripts <- page %>% rvest::html_elements("script") %>% rvest::html_text()
-      players_script <- scripts[stringr::str_detect(scripts, "const players = ")]
-      if (length(players_script) == 0) {
-        cli::cli_abort("Could not find the depth chart player data on KenPom's team page -- the site layout may have changed again.")
-      }
-      players_json <- stringr::str_extract(players_script[[1]], "const players = (\\[.*?\\]);", group = 1)
+      players_json <- .kp_page_json(page, "players")
 
       depth1 <- jsonlite::fromJSON(players_json) %>%
         dplyr::rename(
@@ -1707,123 +1360,34 @@ kp_team_lineups <- function(team, year=2021){
                     "&y=", year)
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
-      depth2_header_cols <- c("Rk","PG", "SG", "SF",
-                             "PF", "C", "Min.Pct")
-
-      depth2 <- (page %>%
-                  rvest::html_elements(css = '#dc-table2'))[[1]] %>%
-        rvest::html_table() %>%
-        as.data.frame()
-
-      colnames(depth2) <- depth2_header_cols
-
-      suppressWarnings(
-        depth2 <- depth2 %>%
-          dplyr::filter(!is.na(as.numeric(.data$Min.Pct)))
-      )
-
-      depth2 <- depth2 %>%
-        dplyr::mutate(
-          PG.Yr = substr(.data$PG, nchar(.data$PG) - 2, nchar(.data$PG)),
-          PG = substr(.data$PG, 1, nchar(.data$PG) - 3),
-          PG.Wgt = stringr::str_extract(.data$PG, '\\d{3}'),
-          PG = stringr::str_trim(stringr::str_remove(.data$PG, '\\d{3}')),
-          PG.Hgt = stringr::str_extract(.data$PG, '\\d{1}-\\d{0,2}'),
-          PG = stringr::str_remove(.data$PG, '\\d{1}-\\d{0,2}'),
-          SG.Yr = substr(.data$SG, nchar(.data$SG) - 2, nchar(.data$SG)),
-          SG = substr(.data$SG, 1, nchar(.data$SG) - 3),
-          SG.Wgt = stringr::str_extract(.data$SG, '\\d{3}'),
-          SG = stringr::str_trim(stringr::str_remove(.data$SG, '\\d{3}')),
-          SG.Hgt = stringr::str_extract(.data$SG, '\\d{1}-\\d{0,2}'),
-          SG = stringr::str_remove(.data$SG, '\\d{1}-\\d{0,2}'),
-          SF.Yr = substr(.data$SF, nchar(.data$SF) - 2, nchar(.data$SF)),
-          SF = substr(.data$SF, 1, nchar(.data$SF) - 3),
-          SF.Wgt = stringr::str_extract(.data$SF, '\\d{3}'),
-          SF = stringr::str_trim(stringr::str_remove(.data$SF, '\\d{3}')),
-          SF.Hgt = stringr::str_extract(.data$SF, '\\d{1}-\\d{0,2}'),
-          SF = stringr::str_remove(.data$SF, '\\d{1}-\\d{0,2}'),
-          PF.Yr = substr(.data$PF, nchar(.data$PF) - 2, nchar(.data$PF)),
-          PF = substr(.data$PF, 1, nchar(.data$PF) - 3),
-          PF.Wgt = stringr::str_extract(.data$PF, '\\d{3}'),
-          PF = stringr::str_trim(stringr::str_remove(.data$PF, '\\d{3}')),
-          PF.Hgt = stringr::str_extract(.data$PF, '\\d{1}-\\d{0,2}'),
-          PF = stringr::str_remove(.data$PF, '\\d{1}-\\d{0,2}'),
-          C.Yr = substr(.data$C, nchar(.data$C) - 2, nchar(.data$C)),
-          C = substr(.data$C, 1, nchar(.data$C) - 3),
-          C.Wgt = stringr::str_extract(.data$C, '\\d{3}'),
-          C = stringr::str_trim(stringr::str_remove(.data$C, '\\d{3}')),
-          C.Hgt = stringr::str_extract(.data$C, '\\d{1}-\\d{0,2}'),
-          C = stringr::str_remove(.data$C, '\\d{1}-\\d{0,2}')
-        )
-      suppressWarnings(
-        depth2 <- depth2 %>%
-          tidyr::separate("PG", into = c("PG.Number", "PG.PlayerFirstName", "PG.PlayerLastName"), sep = "[^\\w']") %>%
-          tidyr::separate("SG", into = c("SG.Number", "SG.PlayerFirstName", "SG.PlayerLastName"), sep = "[^\\w']") %>%
-          tidyr::separate("SF", into = c("SF.Number", "SF.PlayerFirstName", "SF.PlayerLastName"), sep = "[^\\w']") %>%
-          tidyr::separate("PF", into = c("PF.Number", "PF.PlayerFirstName", "PF.PlayerLastName"), sep = "[^\\w']") %>%
-          tidyr::separate("C", into = c("C.Number", "C.PlayerFirstName", "C.PlayerLastName"), sep = "[^\\w']")
-      )
-      suppressWarnings(
-        depth2 <- depth2 %>%
-          dplyr::mutate(
-            Min.Pct = as.numeric(stringr::str_replace(.data$Min.Pct, '%', ''))/100,
-            PG.Number = as.numeric(.data$PG.Number),
-            SG.Number = as.numeric(.data$SG.Number),
-            SF.Number = as.numeric(.data$SF.Number),
-            PF.Number = as.numeric(.data$PF.Number),
-            C.Number = as.numeric(.data$C.Number),
-            PG.Wgt = as.numeric(.data$PG.Wgt),
-            SG.Wgt = as.numeric(.data$SG.Wgt),
-            SF.Wgt = as.numeric(.data$SF.Wgt),
-            PF.Wgt = as.numeric(.data$PF.Wgt),
-            C.Wgt = as.numeric(.data$C.Wgt))
-      )
-      depth2 <- depth2 %>%
-        dplyr::mutate(Team = team,
-                      Year = year) %>%
-        dplyr::select(
-          "Year",
-          "Team",
-          "Min.Pct",
-          "PG.Number",
-          "PG.PlayerFirstName",
-          "PG.PlayerLastName",
-          "PG.Hgt",
-          "PG.Wgt",
-          "PG.Yr",
-          "SG.Number",
-          "SG.PlayerFirstName",
-          "SG.PlayerLastName",
-          "SG.Hgt",
-          "SG.Wgt",
-          "SG.Yr",
-          "SF.Number",
-          "SF.PlayerFirstName",
-          "SF.PlayerLastName",
-          "SF.Hgt",
-          "SF.Wgt",
-          "SF.Yr",
-          "PF.Number",
-          "PF.PlayerFirstName",
-          "PF.PlayerLastName",
-          "PF.Hgt",
-          "PF.Wgt",
-          "PF.Yr",
-          "C.Number",
-          "C.PlayerFirstName",
-          "C.PlayerLastName",
-          "C.Hgt",
-          "C.Wgt",
-          "C.Yr")
-
-      ### Store Data
-      depth2[nrow(depth2),"PG.PlayerFirstName"] <- "UNKNOWN"
-      depth2[nrow(depth2),"C.Number"] <- NA_real_
-      depth2[nrow(depth2),"C.Yr"] <- NA_real_
-      kenpom <- depth2 %>%
+      .kp_pause()
+      # the page draws the lineups from this data; the `#dc-table2` table is gone
+      lineups <- jsonlite::fromJSON(.kp_page_json(page, "lineups"), simplifyVector = FALSE)
+      positions <- c("PG", "SG", "SF", "PF", "C")
+      kenpom <- lapply(lineups, function(lineup) {
+        players <- lapply(seq_along(positions), function(i) {
+          player <- lineup[[paste0("Player", i, "_data")]]
+          name <- lineup[[paste0("Player", i)]]
+          name <- if (nzchar(name %||% "")) stringr::str_split_fixed(name, " ", 2)[1, ] else c(NA, "")
+          cols <- list(
+            Number = as.numeric(player$Number %||% NA),
+            PlayerFirstName = as.character(name[[1]]),
+            PlayerLastName = dplyr::na_if(name[[2]], ""),
+            Hgt = player$Height %||% NA_character_,
+            Wgt = as.numeric(player$Weight %||% NA),
+            Yr = player$Year %||% NA_character_
+          )
+          names(cols) <- paste0(positions[[i]], ".", names(cols))
+          cols
+        })
+        dplyr::as_tibble(c(
+          list(Year = year, Team = team, Min.Pct = lineup$PctPT / 100),
+          do.call(c, players)
+        ))
+      }) %>%
+        dplyr::bind_rows() %>%
+        as.data.frame() %>%
         janitor::clean_names()
-
     }),
     error = function(e) .report_api_error(
       e,

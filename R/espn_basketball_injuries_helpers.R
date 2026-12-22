@@ -58,29 +58,32 @@
         return(invisible(injuries_df))
       }
 
-      rows <- lapply(injuries_raw, function(entry) {
-        team     <- entry[["team"]] %||% list()
-        athlete  <- entry[["athlete"]] %||% list()
-        injury   <- entry[["injury"]] %||% list()
+      # one entry per team, each with its own list of injured players
+      rows <- lapply(injuries_raw, function(team) {
+        dplyr::bind_rows(lapply(team[["injuries"]], function(entry) {
+          athlete <- entry[["athlete"]] %||% list()
+          details <- entry[["details"]] %||% list()
+          # the athlete carries no id; the player-card link does
+          href <- unlist(lapply(athlete[["links"]], `[[`, "href"))
 
-        data.frame(
-          team_id       = team[["id"]]          %||% NA_character_,
-          athlete_id    = athlete[["id"]]        %||% NA_character_,
-          athlete_name  = athlete[["displayName"]] %||% NA_character_,
-          position      = {
-            pos <- athlete[["position"]] %||% list()
-            pos[["abbreviation"]] %||% NA_character_
-          },
-          status        = entry[["status"]]      %||% NA_character_,
-          date          = entry[["date"]]         %||% NA_character_,
-          type          = injury[["type"]]        %||% NA_character_,
-          side          = injury[["location"]]    %||% NA_character_,
-          returns_at    = entry[["returnDate"]]   %||% NA_character_,
-          short_comment = entry[["shortComment"]] %||% NA_character_,
-          long_comment  = entry[["longComment"]]  %||% NA_character_,
-          stringsAsFactors = FALSE
-        )
+          data.frame(
+            team_id       = team[["id"]]                          %||% NA_character_,
+            athlete_id    = stringr::str_match(href[1] %||% NA_character_, "/id/(\\d+)")[, 2],
+            athlete_name  = athlete[["displayName"]]              %||% NA_character_,
+            position      = athlete[["position"]][["abbreviation"]] %||% NA_character_,
+            status        = entry[["status"]]                     %||% NA_character_,
+            date          = entry[["date"]]                       %||% NA_character_,
+            type          = details[["type"]]                     %||% NA_character_,
+            side          = details[["side"]]                     %||% NA_character_,
+            returns_at    = details[["returnDate"]]               %||% NA_character_,
+            short_comment = entry[["shortComment"]]               %||% NA_character_,
+            long_comment  = entry[["longComment"]]                %||% NA_character_,
+            stringsAsFactors = FALSE
+          )
+        }))
       })
+      # ESPN serves the current report only, whatever season was asked for
+      season <- raw[["season"]][["year"]] %||% season
 
       injuries_df <- dplyr::bind_rows(rows) %>%
         dplyr::as_tibble() %>%

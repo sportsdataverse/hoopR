@@ -72,6 +72,10 @@ the sections below.
 * `nba_shot_zones()` classes more shots as `restricted_area` (sportsdataverse-py's
   shared rim; see "Behavior changes"); none leave it.
 * `nba_playerprofilev2()` defaults `league_id` to `"00"`, not an empty string.
+* `kp_opptracker()` returns `off_ft_pct` and `off_ft_pct_rk` where it returned
+  `off_blk_pct` and `off_blk_pct_rk`: KenPom's page shows free throws there, not blocks.
+* `espn_nba_injuries()` and `espn_mbb_injuries()` return a row per injured player, not a
+  row per team.
 * The `SeasonHighs` and `CareerHighs` sets of `nba_playerprofilev2()` and
   `nba_playercareerstats()` always name the value column `STAT_VALUE`, also where the
   API sends `STATS_VALUE`.
@@ -403,6 +407,18 @@ the sections below.
 
 ### **ESPN**
 
+* `espn_nba_injuries()` and `espn_mbb_injuries()` return a row per injured player. They
+  returned one row of `NA` per team, because ESPN nests the players under the team.
+  `athlete_id` comes from the player's page link, and `season` is the season of ESPN's
+  report, which is always the current one.
+* `espn_nba_team_schedule()` / `espn_mbb_team_schedule()` fill the opponent, home or away,
+  score, winner, season type and broadcast columns, and `espn_nba_game_odds()` /
+  `espn_mbb_game_odds()` the money lines (with the opening and closing ones where ESPN has
+  them). All of these were `NA`.
+* Where ESPN lists links only, the id in the link is read: `season` in `espn_*_seasons()`
+  (which returned one row in all), `venue_id` in `espn_*_venues()`, `coach_id` in
+  `espn_*_coaches()`, `season` and `award_id` in `espn_*_player_awards()`, and `play_id`
+  in `espn_*_game_probabilities()`. `espn_*_player_overview()` finds the next game again.
 * Every ESPN play-by-play result carries `play_id`, a character copy of the play `id`,
   right after it: `espn_mbb_pbp()`, `espn_nba_pbp()`, the `Plays` frame of
   `espn_mbb_game_all()` / `espn_nba_game_all()`, and `load_mbb_pbp()` / `load_nba_pbp()`.
@@ -477,6 +493,13 @@ the sections below.
 
 ### **NBA Stats, CDN and G League**
 
+* `nba_teams()` returns an empty frame when a request fails; it returned the function
+  itself. `nba_player_crosswalk()` carries on when one team's NBA Stats or Fox roster is
+  missing.
+* `nba_pbp(version = "v2")` returns the right `minute_game` and `time_remaining`. The
+  seconds were added with the wrong sign, so `time_remaining` rose as a minute ran, and an
+  overtime counted as 12 minutes instead of 5. The two columns now follow the default
+  `version = "v3"` path.
 * nba.com's "Inside the Game" stats get wrappers: `nba_shotqualityleaders()`
   (shot difficulty, with a `team_id` filter), `nba_leverageleaders()`,
   `nba_zonedefenseteamleaders()` (`type = "defense"` or `"offense"`) and
@@ -588,6 +611,26 @@ the sections below.
 
 ### **College basketball (CBD, NCAA, Torvik, crosswalks)**
 
+* KenPom functions read the pages KenPom serves today. All but the defensive half of
+  `kp_teamstats()` and `kp_opptracker()` are now tested on saved pages.
+  * `kp_box()`, `kp_team_history()`, `kp_coach_history()` and `kp_team_lineups()` failed on
+    the current layout and work again.
+  * `kp_efficiency()` returned offensive and defensive ratings in the tempo and possession
+    length columns, and `kp_teamstats()` shifted `off_a_pct`, `off_fg_3a_pct`, `adj_o` and
+    their defensive twins by one statistic. Both now read KenPom's column labels, and stop
+    if a column they need is gone. Possession lengths before 2010 are `NA`, not 0.
+  * `kp_team_players()` and `kp_team_player_stats()` returned the assist rate as `dr_pct`,
+    and cut a rank that ends in zero (140 became 14). `player` is the name alone, without
+    the player's KenPom Player of the Year rank.
+  * `kp_team_players()` says that a KenPom login is needed when none is set.
+  * `kp_opptracker()`'s `off_blk_pct` and `off_blk_pct_rk` held free throw percentage and
+    are now `off_ft_pct` and `off_ft_pct_rk`.
+  * `kp_playerstats(conf_only = TRUE)` limits the leaders to conference games; it sent a
+    value KenPom ignores.
+  * `ncaa_seed` in `kp_pomeroy_archive_ratings()` is the seed alone (1, not 12 for a
+    one seed that finished second), `kp_confstats()` fills `close` and `blowouts`,
+    `kp_conf()` fills the winning trends' `value`, and `kp_officials()` returns the
+    official's name without the fouls-above-average figure.
 * New `load_mbb_ncaa_espn_team_crosswalk()`, `load_mbb_ncaa_espn_schools()`
   and `load_mbb_ncaa_espn_school_seasons()` read the static (all-seasons)
   stats.ncaa.org to ESPN tables on the `mbb_crosswalk` release: one row per

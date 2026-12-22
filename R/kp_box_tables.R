@@ -39,7 +39,7 @@ kp_box <- function(game_id, year) {
 
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       teams <- page %>%
         rvest::html_elements(".teamnav") %>%
         rvest::html_elements("b > a")
@@ -109,24 +109,28 @@ kp_box <- function(game_id, year) {
 
         box_stat <- x %>%
           rvest::html_elements(".box-stat")
-        xml2::xml_remove(box_stat)
+        if (length(box_stat)) xml2::xml_remove(box_stat)
 
         x <- x %>%
-          rvest::html_table()
-        x$Team <- teams[i, ]
-        x$WP.Note <- NA_character_
-        x$WP.Note <- x[nrow(x), 1][[1]]
-        x <- x[1:(nrow(x) - 1), ]
+          rvest::html_table(convert = FALSE)
         header_cols <- c(
           "Hgt-Wgt-Yr", "Number", "Player", "Min",
           "ORtg", "%Ps", "Pts", "FGM2-A", "FGM3-A",
           "FTM-A", "OR", "DR", "A",
-          "TO", "Blk", "Stl", "PF", "Team", "WP.Note"
+          "TO", "Blk", "Stl", "PF"
         )
-
+        # the page has since added fouls drawn (FD-S) at the end, which is not returned
+        x <- x[, seq_along(header_cols)]
         colnames(x) <- header_cols
 
-        # box <- xml2::xml_text(box_stat)
+        # a row without minutes is a note under the box, not a player
+        is_player <- !is.na(suppressWarnings(as.numeric(x$Min)))
+        note <- x[["Hgt-Wgt-Yr"]][!is_player]
+        x <- x[is_player, ]
+        x$Player <- stringr::str_remove(x$Player, "\\s*MVP$")
+        x$Team <- teams[i, ]
+        x$WP.Note <- if (length(note)) note[[length(note)]] else NA_character_
+
         suppressWarnings(
           x <- x %>%
             tidyr::separate(
@@ -221,7 +225,7 @@ kp_winprob <- function(game_id, year) {
       )
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       q <- (page %>%
         rvest::html_elements("#content-header") %>%
         rvest::html_elements("script")) %>%

@@ -345,7 +345,7 @@ nba_player_crosswalk <- function(season = most_recent_nba_season(), min_confiden
       tryCatch(nba_commonteamroster(season = stats_season, team_id = nba_id),
                error = function(e) NULL) else NULL
     sr_tbl <- if (is.list(sr) && !is.data.frame(sr) && "CommonTeamRoster" %in% names(sr)) sr[["CommonTeamRoster"]] else sr
-    stats <- if (!is.null(sr_tbl) && nrow(sr_tbl)) dplyr::transmute(sr_tbl,
+    stats <- if (is.data.frame(sr_tbl) && nrow(sr_tbl) > 0) dplyr::transmute(sr_tbl,
       espn_team_id = as.integer(espn_id), nba_player_id = as.character(.data$PLAYER_ID),
       nba_player_name = .data$PLAYER, nba_jersey_num = .data$NUM,
       nba_position = .data$POSITION, nba_birth_date = .data$BIRTH_DATE)
@@ -355,7 +355,7 @@ nba_player_crosswalk <- function(season = most_recent_nba_season(), min_confiden
 
     fr <- if (!is.na(fox_id))
       tryCatch(fox_nba_team_roster(team_id = fox_id), error = function(e) NULL) else NULL
-    fox <- if (!is.null(fr) && nrow(fr)) dplyr::transmute(fr,
+    fox <- if (is.data.frame(fr) && nrow(fr) > 0) dplyr::transmute(fr,
       espn_team_id = as.integer(espn_id), fox_athlete_id = as.character(.data$athlete_id),
       fox_player = .data$player,
       fox_jersey = if ("jersey" %in% names(fr)) .data$jersey else NA_character_,

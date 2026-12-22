@@ -1,0 +1,22 @@
+# Calls replayed by tests/testthat/test-nba_stats_saved.R, one per line, every id and season
+# explicit so the request matches a response that is already saved (see import_nba_stats.R).
+# nba_stats_calls.txt holds the calls recorded for this package from a residential IP.
+nba_boxscoresummaryv3(game_id = "0022300061")
+nba_dunkscoreleaders(season = "2025-26")
+nba_pbp(game_id = "0022200021")
+nba_pbp(game_id = "2022500137", version = "v2", on_court = FALSE)
+nba_scheduleleaguev2int(season = "2023-24")
+nba_scoreboardv3(game_date = "2025-01-15")
+nba_videodetailsasset(context_measure = "FGM", season = "2022-23")
+nba_videoevents(game_id = "0022201086", game_event_id = "7")
+nba_videoeventsasset(game_id = "0022201086", game_event_id = "7")
+nba_player_dict(season = "2025-26")
+nba_tracking_aggregate(seasons = "2025-26", pt_measure_type = "Drives", player_or_team = "Player")
+nbagl_schedule(season = "2023-24")
+# nba_teams() reads the latest season, so the season is held at 2025-26
+testthat::with_mocked_bindings(nba_teams(), most_recent_nba_season = function() 2026, .package = "hoopR")
+testthat::with_mocked_bindings(nba_team_crosswalk(season = 2026), most_recent_nba_season = function() 2026, .package = "hoopR")
+# one team (the Lakers) of nba_player_crosswalk(), which reads every roster
+testthat::with_mocked_bindings(nba_player_crosswalk(season = 2026), nba_team_crosswalk = function(season) data.frame(espn_team_id = 13L, nba_team_id = "1610612747", fox_team_id = NA_character_, espn_abbreviation = "LAL"), most_recent_nba_season = function() 2026, .package = "hoopR")
+espn_nba_game_odds(event_id = "401584793")
+nba_team_dict(season = "2023-24")

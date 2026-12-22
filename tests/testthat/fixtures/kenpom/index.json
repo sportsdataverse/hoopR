@@ -1,0 +1,194 @@
+{
+  "https://kenpom.com/archive.php?d=2025-02-01": {
+    "file": "0f9ff4ee1a63814f.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/archive_ratings.json"
+  },
+  "https://kenpom.com/arenas.php?y=2025": {
+    "file": "bc8f7dfd19f715bb.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/arenas.json"
+  },
+  "https://kenpom.com/box.php?g=1097&y=2025": {
+    "file": "c0133424975e9976.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/box.json"
+  },
+  "https://kenpom.com/conf.php?c=ACC&y=2025": {
+    "file": "a16bfd556372a961.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/conference.json"
+  },
+  "https://kenpom.com/confhistory.php?c=ACC": {
+    "file": "b5f5d973b43b7598.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/conference_history.json"
+  },
+  "https://kenpom.com/confstats.php?y=2025": {
+    "file": "71064ba3fddd45df.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/conference_stats.json"
+  },
+  "https://kenpom.com/fanmatch.php?d=2025-02-01": {
+    "file": "e9452ac7ba2e1285.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/fan_match.json"
+  },
+  "https://kenpom.com/foul_trouble.php?y=2025": {
+    "file": "6265cda53f2fb43e.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/foul_trouble.json"
+  },
+  "https://kenpom.com/game_attrs.php?y=2025&s=Excitement": {
+    "file": "19dce10df8dc1de8.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/game_attributes.json"
+  },
+  "https://kenpom.com/gameplan.php?team=Duke&y=2025": {
+    "file": "d5dc82496a120f34.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/game_plan.json"
+  },
+  "https://kenpom.com/handlers/login_handler.php": {
+    "file": "5190bab94934bffe.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/summary_logged_out.html"
+  },
+  "https://kenpom.com/hca.php": {
+    "file": "d015e49fcf9b4faf.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/home_court_advantage.json"
+  },
+  "https://kenpom.com/height.php?y=2025": {
+    "file": "09358c4a74e5e808.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/height.json"
+  },
+  "https://kenpom.com/history.php?c=Jon+Scheyer": {
+    "file": "65626a97b098e78b.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/coach_history.json"
+  },
+  "https://kenpom.com/history.php?t=Duke": {
+    "file": "87c829b0c646d740.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/team_history.json"
+  },
+  "https://kenpom.com/index.php": {
+    "file": "6dd88c22c923a43c.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/summary_logged_out.html"
+  },
+  "https://kenpom.com/index.php?y=2025": {
+    "file": "9af6f23452ec2a40.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/ratings.json"
+  },
+  "https://kenpom.com/kpoy.php?y=2025": {
+    "file": "02170665e29e73a4.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/kpoy.json"
+  },
+  "https://kenpom.com/officials.php?y=2025": {
+    "file": "769a66095181e91b.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/officials.json"
+  },
+  "https://kenpom.com/opptracker.php?team=Duke&y=2025&t=o": {
+    "file": "99365fda1d2e0606.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/opponent_tracker.json"
+  },
+  "https://kenpom.com/player-expanded.php?team=Duke&y=2025": {
+    "file": "5c7a63a8c9f695e5.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/team_players_expanded.json"
+  },
+  "https://kenpom.com/player.php?p=51234": {
+    "file": "189b92528e28c9d5.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/player_career.json"
+  },
+  "https://kenpom.com/playerstats.php?y=2025&s=eFG": {
+    "file": "07fd2cfa52e2b4c0.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/player_stats.json"
+  },
+  "https://kenpom.com/pointdist.php?y=2025": {
+    "file": "fd73dbb29a27973d.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/point_distribution.json"
+  },
+  "https://kenpom.com/programs.php": {
+    "file": "14333e648b359ce1.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/program_ratings.json"
+  },
+  "https://kenpom.com/referee.php?r=714294&y=2025": {
+    "file": "7291bfa5e6c20c5b.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/referee.json"
+  },
+  "https://kenpom.com/stats.php?y=2025": {
+    "file": "8964bb1450ff75d7.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/four_factors.json"
+  },
+  "https://kenpom.com/summary.php?y=2025": {
+    "file": "1e118290cd64ac38.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/efficiency.json"
+  },
+  "https://kenpom.com/team.php?team=Duke&y=2025": {
+    "file": "efa33d1c09bdf47a.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/team.json"
+  },
+  "https://kenpom.com/teamstats.php?y=2025&od=o": {
+    "file": "fd53be5f2d57aeb8.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/team_stats.json"
+  },
+  "https://kenpom.com/trends.php": {
+    "file": "88626404dcdf2aa7.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/trends.json"
+  },
+  "https://kenpom.com/winprob.php?g=3577&y=2025": {
+    "file": "897758032ba2227a.gz",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "source": "sportsdataverse-py/tests/fixtures/kenpom/win_probability.json"
+  }
+}

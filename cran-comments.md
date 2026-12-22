@@ -31,6 +31,11 @@ full list of changes is in NEWS.md. The main additions:
   `nba_leverageleaders()`, `nba_zonedefenseteamleaders()` and
   `nba_handlescore()` (2025-26 onward), and a `team_id` filter for
   `nba_gravityleaders()`.
+* Corrections: the KenPom functions follow the site's current pages (four failed, and
+  `kp_efficiency()`, `kp_teamstats()` and the player tables returned some values in the
+  wrong column); `espn_*_injuries()`, `espn_*_team_schedule()`, `espn_*_seasons()` and
+  other ESPN functions fill columns that were `NA`; and `nba_pbp(version = "v2")` computes
+  its clock columns correctly.
 * `nba_game_story()` and `mbb_game_story()`: how the winner won a game, as
   six tibbles from the play-by-play and box scores (no network calls).
 * Canonical play-by-play and possessions columns, so one consumer reads the

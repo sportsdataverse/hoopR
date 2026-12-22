@@ -41,191 +41,11 @@ kp_team_history <- function(team){
                     "t=",team_name)
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
-      header_cols <- c('Year','Team.Rk','Coach',	'Conf','WL',	'AdjT', 'AdjO',	'AdjD',
-                       'Off.eFG.Pct',	'Off.TO.Pct',	'Off.OR.Pct','Off.FTRate',
-                       'Off.FG_2.Pct',	'Off.FG_3.Pct',	'Off.FT.Pct',	'Off.FG_3A.Pct',
-                       'Off.A.Pct',	'Off.APL',
-                       'Def.eFG.Pct', 'Def.TO.Pct',	'Def.OR.Pct',	'Def.FTRate',
-                       'Def.FG_2.Pct',	'Def.FG_3.Pct',
-                       'Def.Blk.Pct',	'Def.FG_3A.Pct',	'Def.A.Pct',
-                       'Def.APL',	'Foul2Partic.Pct')
-
-      x <- (page %>%
-              rvest::html_elements("table#player-table"))[[1]]
-
-      ## removing national rankings for easier manipulation
-      ## TODO: Add these rankings back as columns
-      conf <- (page %>%
-                 rvest::html_elements(css = '#player-table'))[[1]]
-
-      conf_record <- (page %>%
-                        rvest::html_elements("td:nth-child(5) > span"))
-      conf_record <- dplyr::bind_rows(lapply(rvest::html_text(conf_record),
-                                             function(x){
-                                               data.frame(x)
-                                             }))
-      conf_record <- conf_record %>%
-        dplyr::rename("WL.Conf" = "x")
-      tmrank <- conf %>%
-        rvest::html_elements(".tmrank")
-
-      # xml2::xml_remove(tmrank)
-
-      conf <- conf %>% rvest::html_table()
-
-      colnames(conf) <- header_cols
-
-      x <- x %>% rvest::html_table()
-
-      colnames(x) <- header_cols
-
-      suppressWarnings(
-        x <- x %>%
-          dplyr::filter(!is.na(as.numeric(.data$AdjT))) %>%
-          dplyr::mutate_at(c('Year','Team.Rk','AdjT', 'AdjO',	'AdjD',
-                             'Off.eFG.Pct',	'Off.TO.Pct',	'Off.OR.Pct','Off.FTRate',
-                             'Off.FG_2.Pct',	'Off.FG_3.Pct',	'Off.FT.Pct',	'Off.FG_3A.Pct',
-                             'Off.A.Pct',	'Off.APL',
-                             'Def.eFG.Pct', 'Def.TO.Pct',	'Def.OR.Pct',	'Def.FTRate',
-                             'Def.FG_2.Pct',	'Def.FG_3.Pct',
-                             'Def.Blk.Pct',	'Def.FG_3A.Pct',	'Def.A.Pct',
-                             'Def.APL',	'Foul2Partic.Pct'
-                             # 'Off.eFG.Pct.Rk',	'Off.TO.Pct.Rk',	'Off.OR.Pct.Rk','Off.FTRate.Rk',
-                             # 'Off.FG_2.Pct.Rk',	'Off.FG_3.Pct.Rk',	'Off.FT.Pct.Rk',	'Off.FG_3A.Pct.Rk',
-                             # 'Off.A.Pct.Rk',	'Off.APL.Rk',
-                             # 'Def.eFG.Pct.Rk', 'Def.TO.Pct.Rk',	'Def.OR.Pct.Rk',	'Def.FTRate.Rk',
-                             # 'Def.FG_2.Pct.Rk',	'Def.FG_3.Pct.Rk',
-                             # 'Def.Blk.Pct.Rk',	'Def.FG_3A.Pct.Rk',	'Def.A.Pct.Rk',
-                             # 'Def.APL.Rk',	'Foul2Partic.Pct.Rk'
-          ), as.numeric)
-      )
-      suppressWarnings(
-        conf <- conf %>% dplyr::filter(!is.na(as.numeric(.data$AdjT)))
-      )
-      x <- x %>% dplyr::select(-"WL")
-      x <- dplyr::bind_cols(x, WL = conf$WL, WL.Conf = conf_record$WL.Conf)
-      x <- x %>%
-        dplyr::filter(!is.na(.data$Year)) %>%
-        dplyr::mutate(
-          AdjT.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$AdjT, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          AdjO.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$AdjO, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          AdjD.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$AdjD, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.eFG.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.eFG.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.TO.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.TO.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.OR.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.OR.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.FTRate.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.FTRate, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.FG_2.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.FG_2.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.FG_3.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.FG_3.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.FT.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.FT.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.FG_3A.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.FG_3A.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.A.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.A.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.APL.Rk =  as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.APL, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.eFG.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.eFG.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.TO.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.TO.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.OR.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.OR.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.FTRate.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.FTRate, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.FG_2.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.FG_2.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.FG_3.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.FG_3.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.Blk.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.Blk.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.FG_3A.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.FG_3A.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.A.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.A.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.APL.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.APL, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Foul2Partic.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Foul2Partic.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-
-          AdjT = substr(sprintf("%.*f",2, as.numeric(.data$AdjT)), 1,
-                        nchar(sprintf("%.*f",2, as.numeric(.data$AdjT))) - 1),
-          AdjO = substr(sprintf("%.*f",2, as.numeric(.data$AdjO)), 1,
-                        nchar(sprintf("%.*f",2, as.numeric(.data$AdjO))) - 1),
-          AdjD = substr(sprintf("%.*f",2, as.numeric(.data$AdjD)), 1,
-                        nchar(sprintf("%.*f",2, as.numeric(.data$AdjD))) - 1),
-          Off.eFG.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.eFG.Pct)), 1,
-                               nchar(sprintf("%.*f",2, as.numeric(.data$Off.eFG.Pct))) - 1),
-          Off.TO.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.TO.Pct)), 1,
-                              nchar(sprintf("%.*f",2, as.numeric(.data$Off.TO.Pct))) - 1),
-          Off.OR.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.OR.Pct)), 1,
-                              nchar(sprintf("%.*f",2, as.numeric(.data$Off.OR.Pct))) - 1),
-
-          Off.FTRate = substr(sprintf("%.*f",2, as.numeric(.data$Off.FTRate)), 1,
-                              nchar(sprintf("%.*f",2, as.numeric(.data$Off.FTRate))) - 1),
-          Off.FG_2.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.FG_2.Pct)), 1,
-                                nchar(sprintf("%.*f",2, as.numeric(.data$Off.FG_2.Pct))) - 1),
-          Off.FG_3.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.FG_3.Pct)), 1,
-                                nchar(sprintf("%.*f",2, as.numeric(.data$Off.FG_3.Pct))) - 1),
-          Off.FT.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.FT.Pct)), 1,
-                              nchar(sprintf("%.*f",2, as.numeric(.data$Off.FT.Pct))) - 1),
-          Off.FG_3A.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.FG_3A.Pct)), 1,
-                                 nchar(sprintf("%.*f",2, as.numeric(.data$Off.FG_3A.Pct))) - 1),
-          Off.A.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.A.Pct)), 1,
-                             nchar(sprintf("%.*f",2, as.numeric(.data$Off.A.Pct))) - 1),
-          Off.APL = substr(sprintf("%.*f",2, as.numeric(.data$Off.APL)), 1,
-                           nchar(sprintf("%.*f",2, as.numeric(.data$Off.APL))) - 1),
-
-          Def.eFG.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.eFG.Pct)), 1,
-                               nchar(sprintf("%.*f",2, as.numeric(.data$Def.eFG.Pct))) - 1),
-          Def.TO.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.TO.Pct)), 1,
-                              nchar(sprintf("%.*f",2, as.numeric(.data$Def.TO.Pct))) - 1),
-          Def.OR.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.OR.Pct)), 1,
-                              nchar(sprintf("%.*f",2, as.numeric(.data$Def.OR.Pct))) - 1),
-          Def.FTRate = substr(sprintf("%.*f",2, as.numeric(.data$Def.FTRate)), 1,
-                              nchar(sprintf("%.*f",2, as.numeric(.data$Def.FTRate))) - 1),
-          Def.FG_2.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.FG_2.Pct)), 1,
-                                nchar(sprintf("%.*f",2, as.numeric(.data$Def.FG_2.Pct))) - 1),
-          Def.FG_3.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.FG_3.Pct)), 1,
-                                nchar(sprintf("%.*f",2, as.numeric(.data$Def.FG_3.Pct))) - 1),
-          Def.Blk.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.Blk.Pct)), 1,
-                               nchar(sprintf("%.*f",2, as.numeric(.data$Def.Blk.Pct))) - 1),
-
-          Def.FG_3A.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.FG_3A.Pct)), 1,
-                                 nchar(sprintf("%.*f",2, as.numeric(.data$Def.FG_3A.Pct))) - 1),
-          Def.A.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.A.Pct)), 1,
-                             nchar(sprintf("%.*f",2, as.numeric(.data$Def.A.Pct))) - 1),
-          Def.APL = substr(sprintf("%.*f",2, as.numeric(.data$Def.APL)), 1,
-                           nchar(sprintf("%.*f",2, as.numeric(.data$Def.APL))) - 1),
-          Foul2Partic.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Foul2Partic.Pct)), 1,
-                                   nchar(sprintf("%.*f",2, as.numeric(.data$Foul2Partic.Pct))) - 1),
-
-          Team.Finish = stringr::str_extract(.data$Coach, stringr::regex("R1|R2|S16|E8|F4|2nd|CH",ignore_case = FALSE)),
-          Coach = stringr::str_replace(.data$Coach, stringr::regex("R1|R2|S16|E8|F4|2nd|CH",ignore_case = FALSE),""),
-          NCAA_Seed = NA_integer_)
-      x <- dplyr::mutate(x,
-                         "NCAA_Seed" = sapply(.data$Coach, function(arg) { as.numeric(gsub("[^0-9]", "", arg)) }),
-                         "Coach" = sapply(.data$Coach, function(arg) {
-                           stringr::str_trim(stringr::str_replace(stringr::str_remove(arg,'\\d+| \\*| \\*+'),'\\*+','')) }))
-      x <- x %>%
+      .kp_pause()
+      kenpom <- .kp_history_table(page, "Coach") %>%
         dplyr::mutate(Team = team) %>%
-        dplyr::select(
-          "Year",
-          "Team.Rk",
-          "Team",
-          tidyr::everything())
-
-
-
-      suppressWarnings(
-        x <- x %>%
-          dplyr::mutate_at(c('Year','Team.Rk','AdjT', 'AdjO',	'AdjD',
-                             'Off.eFG.Pct',	'Off.TO.Pct',	'Off.OR.Pct','Off.FTRate',
-                             'Off.FG_2.Pct',	'Off.FG_3.Pct',	'Off.FT.Pct',	'Off.FG_3A.Pct',
-                             'Off.A.Pct',	'Off.APL',
-                             'Def.eFG.Pct', 'Def.TO.Pct',	'Def.OR.Pct',	'Def.FTRate',
-                             'Def.FG_2.Pct',	'Def.FG_3.Pct',
-                             'Def.Blk.Pct',	'Def.FG_3A.Pct',	'Def.A.Pct',
-                             'Def.APL',	'Foul2Partic.Pct'
-                             # 'Off.eFG.Pct.Rk',	'Off.TO.Pct.Rk',	'Off.OR.Pct.Rk','Off.FTRate.Rk',
-                             # 'Off.FG_2.Pct.Rk',	'Off.FG_3.Pct.Rk',	'Off.FT.Pct.Rk',	'Off.FG_3A.Pct.Rk',
-                             # 'Off.A.Pct.Rk',	'Off.APL.Rk',
-                             # 'Def.eFG.Pct.Rk', 'Def.TO.Pct.Rk',	'Def.OR.Pct.Rk',	'Def.FTRate.Rk',
-                             # 'Def.FG_2.Pct.Rk',	'Def.FG_3.Pct.Rk',
-                             # 'Def.Blk.Pct.Rk',	'Def.FG_3A.Pct.Rk',	'Def.A.Pct.Rk',
-                             # 'Def.APL.Rk',	'Foul2Partic.Pct.Rk'
-          ), as.numeric)
-      )
-
-      ### Store Data
-      kenpom <- x %>%
+        dplyr::select("Year", "Team.Rk", "Team", tidyr::everything()) %>%
         janitor::clean_names()
-
     }),
     error = function(e) .report_api_error(
       e,
@@ -275,182 +95,11 @@ kp_coach_history <- function(coach){
                     "c=",coach_name)
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
-      header_cols <- c('Year','Team.Rk','Team',	'Conf','WL',	'AdjT', 'AdjO',	'AdjD',
-                       'Off.eFG.Pct',	'Off.TO.Pct',	'Off.OR.Pct','Off.FTRate',
-                       'Off.FG_2.Pct',	'Off.FG_3.Pct',	'Off.FT.Pct',	'Off.FG_3A.Pct',
-                       'Off.A.Pct',	'Off.APL',
-                       'Def.eFG.Pct', 'Def.TO.Pct',	'Def.OR.Pct',	'Def.FTRate',
-                       'Def.FG_2.Pct',	'Def.FG_3.Pct',
-                       'Def.Blk.Pct',	'Def.FG_3A.Pct',	'Def.A.Pct',
-                       'Def.APL',	'Foul2Partic.Pct')
-
-      x <- (page %>%
-             rvest::html_elements(css = '#player-table'))[[1]]
-
-      ## removing national rankings for easier manipulation
-      ## TODO: Add these rankings back as columns
-      conf <- (page %>%
-                 rvest::html_elements(css = '#player-table'))[[1]]
-
-      conf_record <- (page %>%
-                        rvest::html_elements("td:nth-child(5) > span"))
-      conf_record_wl <- dplyr::bind_rows(lapply(rvest::html_text(conf_record),
-                                                function(x){
-                                                  data.frame(x, stringsAsFactors = FALSE)
-                                                }))
-      conf_record_wl <- conf_record_wl %>%
-        dplyr::rename("WL.Conf" = "x")
-      tmrank <- conf %>%
-        rvest::html_elements(".tmrank")
-      xml2::xml_remove(conf_record)
-      conf <- conf %>%
-        rvest::html_table()
-
-      colnames(conf) <- header_cols
-
-      x <- x %>%
-        rvest::html_table()
-
-      colnames(x) <- header_cols
-
-      suppressWarnings(
-        x <- x %>%
-          dplyr::filter(!is.na(as.numeric(.data$AdjT))) %>%
-          dplyr::mutate_at(c('Year','Team.Rk','AdjT', 'AdjO',	'AdjD',
-                             'Off.eFG.Pct',	'Off.TO.Pct',	'Off.OR.Pct','Off.FTRate',
-                             'Off.FG_2.Pct',	'Off.FG_3.Pct',	'Off.FT.Pct',	'Off.FG_3A.Pct',
-                             'Off.A.Pct',	'Off.APL',
-                             'Def.eFG.Pct', 'Def.TO.Pct',	'Def.OR.Pct',	'Def.FTRate',
-                             'Def.FG_2.Pct',	'Def.FG_3.Pct',
-                             'Def.Blk.Pct',	'Def.FG_3A.Pct',	'Def.A.Pct',
-                             'Def.APL',	'Foul2Partic.Pct'
-                             # 'Off.eFG.Pct.Rk',	'Off.TO.Pct.Rk',	'Off.OR.Pct.Rk','Off.FTRate.Rk',
-                             # 'Off.FG_2.Pct.Rk',	'Off.FG_3.Pct.Rk',	'Off.FT.Pct.Rk',	'Off.FG_3A.Pct.Rk',
-                             # 'Off.A.Pct.Rk',	'Off.APL.Rk',
-                             # 'Def.eFG.Pct.Rk', 'Def.TO.Pct.Rk',	'Def.OR.Pct.Rk',	'Def.FTRate.Rk',
-                             # 'Def.FG_2.Pct.Rk',	'Def.FG_3.Pct.Rk',
-                             # 'Def.Blk.Pct.Rk',	'Def.FG_3A.Pct.Rk',	'Def.A.Pct.Rk',
-                             # 'Def.APL.Rk',	'Foul2Partic.Pct.Rk'
-          ), as.numeric)
-      )
-      suppressWarnings(
-        conf <- conf %>% dplyr::filter(!is.na(as.numeric(.data$AdjT)))
-      )
-
-      x <- dplyr::bind_cols(x %>% dplyr::select(-"WL"), WL = conf$WL,  WL.Conf = conf_record_wl$WL.Conf)
-      x <- x %>%
-        dplyr::filter(!is.na(.data$Year)) %>%
-        dplyr::mutate(
-          AdjT.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$AdjT, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          AdjO.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$AdjO, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          AdjD.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$AdjD, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.eFG.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.eFG.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.TO.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.TO.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.OR.Pct.Rk = stringr::str_replace(stringr::str_extract(.data$Off.OR.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', ""),
-          Off.FTRate.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.FTRate, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.FG_2.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.FG_2.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.FG_3.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.FG_3.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.FT.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.FT.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.FG_3A.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.FG_3A.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.A.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.A.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Off.APL.Rk =  as.numeric(stringr::str_replace(stringr::str_extract(.data$Off.APL, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.eFG.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.eFG.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.TO.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.TO.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.OR.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.OR.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.FTRate.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.FTRate, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.FG_2.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.FG_2.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.FG_3.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.FG_3.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.Blk.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.Blk.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.FG_3A.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.FG_3A.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.A.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.A.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Def.APL.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Def.APL, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-          Foul2Partic.Pct.Rk = as.numeric(stringr::str_replace(stringr::str_extract(.data$Foul2Partic.Pct, '\\d{1,3}\\.\\d(.+)'), '(.+)\\.\\d', "")),
-
-          AdjT = substr(sprintf("%.*f",2, as.numeric(.data$AdjT)), 1,
-                        nchar(sprintf("%.*f",2, as.numeric(.data$AdjT))) - 1),
-          AdjO = substr(sprintf("%.*f",2, as.numeric(.data$AdjO)), 1,
-                        nchar(sprintf("%.*f",2, as.numeric(.data$AdjO))) - 1),
-          AdjD = substr(sprintf("%.*f",2, as.numeric(.data$AdjD)), 1,
-                        nchar(sprintf("%.*f",2, as.numeric(.data$AdjD))) - 1),
-          Off.eFG.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.eFG.Pct)), 1,
-                               nchar(sprintf("%.*f",2, as.numeric(.data$Off.eFG.Pct))) - 1),
-          Off.TO.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.TO.Pct)), 1,
-                              nchar(sprintf("%.*f",2, as.numeric(.data$Off.TO.Pct))) - 1),
-          Off.OR.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.OR.Pct)), 1,
-                              nchar(sprintf("%.*f",2, as.numeric(.data$Off.OR.Pct))) - 1),
-
-          Off.FTRate = substr(sprintf("%.*f",2, as.numeric(.data$Off.FTRate)), 1,
-                              nchar(sprintf("%.*f",2, as.numeric(.data$Off.FTRate))) - 1),
-          Off.FG_2.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.FG_2.Pct)), 1,
-                                nchar(sprintf("%.*f",2, as.numeric(.data$Off.FG_2.Pct))) - 1),
-          Off.FG_3.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.FG_3.Pct)), 1,
-                                nchar(sprintf("%.*f",2, as.numeric(.data$Off.FG_3.Pct))) - 1),
-          Off.FT.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.FT.Pct)), 1,
-                              nchar(sprintf("%.*f",2, as.numeric(.data$Off.FT.Pct))) - 1),
-          Off.FG_3A.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.FG_3A.Pct)), 1,
-                                 nchar(sprintf("%.*f",2, as.numeric(.data$Off.FG_3A.Pct))) - 1),
-          Off.A.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Off.A.Pct)), 1,
-                             nchar(sprintf("%.*f",2, as.numeric(.data$Off.A.Pct))) - 1),
-          Off.APL = substr(sprintf("%.*f",2, as.numeric(.data$Off.APL)), 1,
-                           nchar(sprintf("%.*f",2, as.numeric(.data$Off.APL))) - 1),
-
-          Def.eFG.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.eFG.Pct)), 1,
-                               nchar(sprintf("%.*f",2, as.numeric(.data$Def.eFG.Pct))) - 1),
-          Def.TO.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.TO.Pct)), 1,
-                              nchar(sprintf("%.*f",2, as.numeric(.data$Def.TO.Pct))) - 1),
-          Def.OR.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.OR.Pct)), 1,
-                              nchar(sprintf("%.*f",2, as.numeric(.data$Def.OR.Pct))) - 1),
-          Def.FTRate = substr(sprintf("%.*f",2, as.numeric(.data$Def.FTRate)), 1,
-                              nchar(sprintf("%.*f",2, as.numeric(.data$Def.FTRate))) - 1),
-          Def.FG_2.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.FG_2.Pct)), 1,
-                                nchar(sprintf("%.*f",2, as.numeric(.data$Def.FG_2.Pct))) - 1),
-          Def.FG_3.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.FG_3.Pct)), 1,
-                                nchar(sprintf("%.*f",2, as.numeric(.data$Def.FG_3.Pct))) - 1),
-          Def.Blk.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.Blk.Pct)), 1,
-                               nchar(sprintf("%.*f",2, as.numeric(.data$Def.Blk.Pct))) - 1),
-
-          Def.FG_3A.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.FG_3A.Pct)), 1,
-                                 nchar(sprintf("%.*f",2, as.numeric(.data$Def.FG_3A.Pct))) - 1),
-          Def.A.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Def.A.Pct)), 1,
-                             nchar(sprintf("%.*f",2, as.numeric(.data$Def.A.Pct))) - 1),
-          Def.APL = substr(sprintf("%.*f",2, as.numeric(.data$Def.APL)), 1,
-                           nchar(sprintf("%.*f",2, as.numeric(.data$Def.APL))) - 1),
-          Foul2Partic.Pct = substr(sprintf("%.*f",2, as.numeric(.data$Foul2Partic.Pct)), 1,
-                                   nchar(sprintf("%.*f",2, as.numeric(.data$Foul2Partic.Pct))) - 1),
-
-          Team.Finish = stringr::str_extract(.data$Team, stringr::regex("R1|R2|S16|E8|F4|2nd|CH",ignore_case = FALSE)),
-          Team = stringr::str_replace(.data$Team, stringr::regex("R1|R2|S16|E8|F4|2nd|CH",ignore_case = FALSE),""),
-          NCAA_Seed = NA_integer_)
-      suppressWarnings(
-        x <- x %>%
-          dplyr::filter(!is.na(as.numeric(.data$AdjT))) %>%
-          dplyr::mutate_at(c('Off.eFG.Pct.Rk',	'Off.TO.Pct.Rk',	'Off.OR.Pct.Rk','Off.FTRate.Rk',
-                             'Off.FG_2.Pct.Rk',	'Off.FG_3.Pct.Rk',	'Off.FT.Pct.Rk',	'Off.FG_3A.Pct.Rk',
-                             'Off.A.Pct.Rk',	'Off.APL.Rk',
-                             'Def.eFG.Pct.Rk', 'Def.TO.Pct.Rk',	'Def.OR.Pct.Rk',	'Def.FTRate.Rk',
-                             'Def.FG_2.Pct.Rk',	'Def.FG_3.Pct.Rk',
-                             'Def.Blk.Pct.Rk',	'Def.FG_3A.Pct.Rk',	'Def.A.Pct.Rk',
-                             'Def.APL.Rk',	'Foul2Partic.Pct.Rk'
-          ), as.numeric)
-      )
-      x <- dplyr::mutate(x,
-                         "NCAA_Seed" = as.numeric(gsub("[^0-9]", "", .data$Team)),
-                         "Team" = stringr::str_trim(stringr::str_replace(stringr::str_remove(.data$Team,'\\d+| \\*| \\*+'),'\\*+','')))
-
-      x <- x %>%
+      .kp_pause()
+      kenpom <- .kp_history_table(page, "Team") %>%
         dplyr::mutate(Coach = coach) %>%
-        dplyr::select(
-          "Year",
-          "Team.Rk",
-          "Team",
-          "Coach",
-          tidyr::everything())
-      ### Store Data
-      kenpom <- x %>%
+        dplyr::select("Year", "Team.Rk", "Team", "Coach", tidyr::everything()) %>%
         janitor::clean_names()
-
-
     }),
     error = function(e) .report_api_error(
       e,
@@ -490,10 +139,10 @@ kp_program_ratings <- function(){
       browser <- login()
 
       ### Pull Data
-      url <- "https://kenpom.com/programs.php?"
+      url <- "https://kenpom.com/programs.php"
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       header_cols <- c('Rk',	'Team',	'Conf','Rtg',
                       'Best.Rk','Best.Yr',
                       'Worst.Rk','Worst.Yr', 'KP.Median',
@@ -567,7 +216,7 @@ kp_pomeroy_archive_ratings <- function(date){
       ### Pull Data
       url <- paste0("https://kenpom.com/archive.php?d=", date)
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
 
       x <- (page %>%
               rvest::html_elements("table"))[[1]] %>%
@@ -585,12 +234,10 @@ kp_pomeroy_archive_ratings <- function(date){
                              'Rk.Chg',	'EM.Chg',	'AdjT.Chg'),as.numeric)
       )
 
+      # "Houston 1 2nd": the seed and the tournament finish follow the name
       x <- dplyr::mutate(x,
-                         "NCAA_Seed" = NA_integer_,
-                         "NCAA_Seed" = sapply(.data$Team, function(arg) { as.numeric(gsub("[^0-9]", "", arg)) }),
-                         "Team" = sapply(.data$Team, function(arg) {
-                           stringr::str_trim(stringr::str_replace(stringr::str_remove(arg,'\\d+| \\*| \\*+'),'\\*+','')) }))
-
+                         "NCAA_Seed" = .kp_team_seed(.data$Team),
+                         "Team" = .kp_team_name(.data$Team))
 
       kenpom <- x %>%
         janitor::clean_names()
@@ -669,7 +316,7 @@ kp_conf <- function(year, conf){
                     "&y=", year)
 
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       y <- list()
       for (i in 1:7) {
 
@@ -725,6 +372,7 @@ kp_conf <- function(year, conf){
           colnames(x) <- header_cols6
           suppressWarnings(
             x <- x %>%
+              dplyr::mutate(Value = stringr::str_remove(.data$Value, "%")) %>%
               dplyr::mutate_at(c('Value','Rk'),as.numeric)
           )
         } else if (i == 7) {
@@ -807,7 +455,7 @@ kp_confstats <- function(year = most_recent_mbb_season()){
       ### Pull Data
       url <- paste0("https://kenpom.com/confstats.php?y=", year)
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       x <- (page %>%
               rvest::html_elements(css = "#confrank-table"))[[1]] %>%
         rvest::html_table() %>%
@@ -823,6 +471,8 @@ kp_confstats <- function(year = most_recent_mbb_season()){
                          "Year" = year)
       suppressWarnings(
         x <- x %>%
+          # printed as "20.0%"
+          dplyr::mutate_at(c('Close', 'Blowouts'), function(v) stringr::str_remove(v, "%")) %>%
           dplyr::mutate_at(c('Eff','Eff.Rk','Tempo','Tempo.Rk','eFG.Pct',
                              'eFG.Pct.Rk','TO.Pct','TO.Pct.Rk',
                              'OR.Pct','OR.Pct.Rk','FTRate',	'FTRate.Rk',
@@ -905,7 +555,7 @@ kp_confhistory <- function(conf){
       url <- paste0("https://kenpom.com/confhistory.php?",
                     "c=", conf_name)
       page <- .kp_get_page(browser, url)
-      Sys.sleep(5)
+      .kp_pause()
       x <- page %>%
         rvest::html_elements(css = "#player-table")
 

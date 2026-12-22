@@ -10,9 +10,9 @@ espn_mbb_injuries(season = most_recent_mbb_season(), ...)
 espn_nba_injuries(season = most_recent_nba_season(), ...)
 }
 \arguments{
-\item{season}{Numeric or character season year (e.g. \code{2025}). The ESPN
-injury endpoint does not filter by season server-side; the value is
-attached as a constant column on the returned tibble for downstream joins.
+\item{season}{Numeric or character season year (e.g. \code{2025}). ESPN serves
+today's report whatever season is asked for, so the \code{season} column is that
+report's own season; this value is used only if ESPN names none.
 Defaults to \code{most_recent_mbb_season()}.}
 
 \item{...}{Currently unused; reserved for future argument threading.}

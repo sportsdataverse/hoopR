@@ -2,7 +2,8 @@
 # generated from it (data-raw/return_columns.csv -> .returns_rd()).
 
 .rc_rd_db <- function() {
-  root <- testthat::test_path("..", "..")
+  # the coverage job runs the installed tests and names the checkout here
+  root <- Sys.getenv("HOOPR_SOURCE_DIR", testthat::test_path("..", ".."))
   if (dir.exists(file.path(root, "man")) && file.exists(file.path(root, "DESCRIPTION"))) {
     tools::Rd_db(dir = root)
   } else {
@@ -77,4 +78,48 @@ test_that("the column descriptions speak R, not polars", {
   d <- gsub("(wire's|sent|sends 1 /|echo it as a string or) null|null counts", "", d)
   polars <- "\\b(Int64|Int32|Float64|Utf8|dtype|float|null|Null)\\b|\\b(True|False) (when|while|for|on|once)\\b"
   expect_identical(grep(polars, d, value = TRUE, perl = TRUE), character())
+})
+
+test_that("every inline return table on disk is what return_columns.csv gives today", {
+  # the coverage job runs the installed tests and names the checkout here
+  root <- Sys.getenv("HOOPR_SOURCE_DIR", testthat::test_path("..", ".."))
+  skip_if_not(file.exists(file.path(root, "data-raw", "return_columns.csv")), "package sources not available")
+  tags <- unlist(lapply(list.files(file.path(root, "R"), "[.]R$", full.names = TRUE), function(f) {
+    grep("^#' @eval [.]returns_rd[(].*[)]$", readLines(f, warn = FALSE), value = TRUE)
+  }))
+  calls <- unique(sub("^#' @eval ", "", tags))
+  expect_gt(length(calls), 500L)
+  # the text of an Rd node's tables, letters and digits only
+  tag <- function(x) if (is.null(attr(x, "Rd_tag"))) "" else attr(x, "Rd_tag")
+  tables <- function(node) {
+    if (!is.list(node)) return(character())
+    if (tag(node) == "\\tabular") return(gsub("[^A-Za-z0-9]", "", paste(unlist(node[[2]]), collapse = "")))
+    unlist(lapply(node, tables))
+  }
+  rds <- list.files(file.path(root, "man"), "[.]Rd$", full.names = TRUE)
+  topics <- new.env()
+  for (f in rds) {
+    aliases <- grep("^\\\\alias[{]", readLines(f, warn = FALSE), value = TRUE)
+    for (a in gsub("^\\\\alias[{]|[}]$", "", aliases)) assign(a, f, envir = topics)
+  }
+  old <- setwd(root)
+  on.exit(setwd(old))
+  rm(list = ls(.returns_cache), envir = .returns_cache)
+  stale <- character()
+  for (call in calls) {
+    lines <- eval(parse(text = call))
+    expect_match(lines[[1]], "^@return ")
+    fn <- sub('^[.]returns_rd[(]"([^"]+)".*$', "\\1", call)
+    if (!any(grepl("tabular", lines, fixed = TRUE))) {
+      expect_true(any(grepl("return_columns", lines, fixed = TRUE)), label = call)
+      next
+    }
+    want <- tables(tools::parse_Rd(textConnection(lines[-1]), fragment = TRUE))
+    if (is.null(topics[[fn]])) next   # an internal function has no page
+    page <- tools::parse_Rd(file.path("man", basename(topics[[fn]])))
+    value <- Filter(function(x) tag(x) == "\\value", page)
+    if (!all(want %in% tables(value))) stale <- c(stale, fn)
+  }
+  expect_identical(stale, character())
+  expect_error(.returns_rd("no_such_function"), "no return_columns rows")
 })

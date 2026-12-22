@@ -121,7 +121,34 @@ r_type <- function(x) {
   if (is.double(x)) "numeric" else class(x)[[1]]
 }
 
+# The tables below hold copies made while the package was built, which covr does not trace; look
+# the functions up again so the lines a test runs are the lines it is credited with.
+sp_now <- function(name) get(name, asNamespace("hoopR"))
+sp_cast_now <- function() {
+  kinds <- names(.SPORTPRESS_CAST)
+  stats::setNames(lapply(paste0(".sportpress_cast_", kinds), sp_now), kinds)
+}
+sp_items_now <- function() {
+  items <- .SPORTPRESS_ITEMS
+  own <- names(items)[paste0(".sportpress_it_", names(items)) %in% ls(asNamespace("hoopR"), all.names = TRUE)]
+  items[own] <- lapply(paste0(".sportpress_it_", own), sp_now)
+  shared <- c(game_slider = "schedule", team_rankings = "rankings", player_rankings = "rankings",
+              team_find = "obj", roster_find = "obj")
+  items[names(shared)] <- lapply(paste0(".sportpress_it_", shared), sp_now)
+  plain <- names(items)[vapply(items, function(f) identical(f, .SPORTPRESS_ITEMS$referees), TRUE)]
+  items[plain] <- list(sp_now(".sportpress_it_plain"))
+  items
+}
+
+test_that("the column specs are what their builders give", {
+  expect_identical(.SPORTPRESS_SPECS$schedule, .sportpress_game_cols())
+  expect_identical(.SPORTPRESS_SPECS$standings[1:2], .sportpress_ctx_cols("competition_id", "phase_id"))
+  team <- .sportpress_team_cols("team.")
+  expect_identical(.SPORTPRESS_SPECS$standings[names(team)], team)
+})
+
 test_that("every wrapper matches sdv-py's frame on the same fixture (columns, order, types, cells, requests)", {
+  local_mocked_bindings(.SPORTPRESS_CAST = sp_cast_now(), .SPORTPRESS_ITEMS = sp_items_now(), .package = "hoopR")
   manifest <- jsonlite::read_json(sp_fixture("parity", "manifest.json"))
   expect_setequal(paste0("sportpress_", names(SP_CASES)), names(manifest$dtypes))
   expect_setequal(names(SP_CASES), names(.SPORTPRESS_SPECS))
