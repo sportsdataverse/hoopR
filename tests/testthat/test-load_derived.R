@@ -68,3 +68,15 @@ test_that("season floors match the first season each tag publishes", {
                  paste0("Published seasons: ", floor, "-"), info = fn)
   }
 })
+
+test_that("the first published season is accepted", {
+  for (fn in names(.derived_floor)) {
+    released <- .released(fn)
+    local_mocked_bindings(
+      rds_from_url = function(url) data.table::copy(released),
+      .release_asset_exists = function(url) TRUE
+    )
+    out <- getFromNamespace(fn, "hoopR")(.derived_floor[[fn]])
+    expect_identical(nrow(out), nrow(released), info = fn)
+  }
+})
