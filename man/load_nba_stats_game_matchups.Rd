@@ -53,7 +53,7 @@ A \code{hoopR_data} tibble with one row per matchup pair per game.
   def_player_slug \tab character \tab URL slug of the defender ("jarrett-allen"). \cr
   def_jersey_num \tab character \tab Jersey number of the defender, as a string (it can carry a leading zero). \cr
   matchup_minutes \tab character \tab Time the pair were matched up, as the payload's MM:SS string; use \code{matchup_minutes_sort} for arithmetic. \cr
-  matchup_minutes_sort \tab numeric \tab The same matchup time in seconds, as a float -- the sortable/summable form. \cr
+  matchup_minutes_sort \tab numeric \tab The same matchup time in seconds, as a double -- the sortable/summable form. \cr
   partial_possessions \tab numeric \tab Possessions credited to the matchup. Fractional because a possession is split across every defender who guarded the ball-handler during it, which is why matchup counting stats do not sum exactly to a player's game totals. \cr
   percentage_defender_total_time \tab numeric \tab Share of the defender's floor time spent guarding this offensive player. \cr
   percentage_offensive_total_time \tab numeric \tab Share of the offensive player's floor time spent guarded by this defender. \cr

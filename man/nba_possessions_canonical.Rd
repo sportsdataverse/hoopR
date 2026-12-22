@@ -17,27 +17,27 @@ A data frame.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  seconds_to_first_shot \tab numeric \tab Seconds from the change of possession (the previous possession's end, or the period's start) to the first field-goal attempt, Float64; null with none. The WNBA release has no such column: null. \cr
+  seconds_to_first_shot \tab numeric \tab Seconds from the change of possession (the previous possession's end, or the period's start) to the first field-goal attempt, double; \code{NA} with none. The WNBA release has no such column: \code{NA}. \cr
   is_transition \tab logical \tab The possessions release's transition flag: the possession starts off a made shot, a missed shot or a live-ball turnover, is not its period's first, and gets its first field-goal attempt within 8 seconds. \cr
   is_garbage_time \tab logical \tab The possessions release's garbage-time flag (margin-by-time bands, sticky to the game's end). \cr
-  home_team_id \tab integer \tab The home team's stats id, Int64 (from the play-by-play's \code{location}, as in \code{nba_pbp_canonical}). \cr
-  away_team_id \tab integer \tab The away team's stats id, Int64. \cr
-  is_home_offense \tab logical \tab True when the home team has the ball (\code{offense_team_id} is \code{home_team_id}). \cr
+  home_team_id \tab integer \tab The home team's stats id, integer (from the play-by-play's \code{location}, as in \code{nba_pbp_canonical}). \cr
+  away_team_id \tab integer \tab The away team's stats id, integer. \cr
+  is_home_offense \tab logical \tab \code{TRUE} when the home team has the ball (\code{offense_team_id} is \code{home_team_id}). \cr
   start_score_off \tab integer \tab The offense's score before the possession's first row (the release's running score, carried forward). \cr
   start_score_def \tab integer \tab The defense's score before the possession's first row. \cr
-  duration_seconds \tab numeric \tab Seconds from the change of possession (the previous possession's end, or the period's start for its first) to the possession's end, Float64, as the NCAA's \code{last_event_time}. \cr
-  is_assisted \tab logical \tab True when the offense makes a basket with an assister (\code{(X n AST)} in the description) in the possession. \cr
+  duration_seconds \tab numeric \tab Seconds from the change of possession (the previous possession's end, or the period's start for its first) to the possession's end, double, as the NCAA's \code{last_event_time}. \cr
+  is_assisted \tab logical \tab \code{TRUE} when the offense makes a basket with an assister (\code{(X n AST)} in the description) in the possession. \cr
   first_shot_type \tab character \tab The offense's first field-goal attempt of the possession, in the classes the current (2025+) NCAA release gives \code{first_shot_type}: \code{Three Point Jumper}, \code{Two Point Jumper}, \code{Layup}, \code{Dunk} or \code{Hook} (from \code{sub_type}; every alley-oop and tip dunk is a \code{Dunk}, a tip-in a \code{Layup}; a \code{Heave}, the team attempt from 2025-26, is not counted, as in the release's \code{fg3a}, nor an attempt with no class, a jumper without a \code{shot_value}, 7 in all NBA seasons: the next attempt is then the first); NA when the offense has no counted attempt. \cr
-  off_player_1_id \tab integer \tab The offense's on-floor player 1 of 5 (\code{off_player_1}) under the NCAA canonical name, Int64. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
-  off_player_2_id \tab integer \tab The offense's on-floor player 2 of 5 (\code{off_player_2}) under the NCAA canonical name, Int64. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
-  off_player_3_id \tab integer \tab The offense's on-floor player 3 of 5 (\code{off_player_3}) under the NCAA canonical name, Int64. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
-  off_player_4_id \tab integer \tab The offense's on-floor player 4 of 5 (\code{off_player_4}) under the NCAA canonical name, Int64. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
-  off_player_5_id \tab integer \tab The offense's on-floor player 5 of 5 (\code{off_player_5}) under the NCAA canonical name, Int64. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
-  def_player_1_id \tab integer \tab The defense's on-floor player 1 of 5 (\code{def_player_1}) under the NCAA canonical name, Int64. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
-  def_player_2_id \tab integer \tab The defense's on-floor player 2 of 5 (\code{def_player_2}) under the NCAA canonical name, Int64. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
-  def_player_3_id \tab integer \tab The defense's on-floor player 3 of 5 (\code{def_player_3}) under the NCAA canonical name, Int64. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
-  def_player_4_id \tab integer \tab The defense's on-floor player 4 of 5 (\code{def_player_4}) under the NCAA canonical name, Int64. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
-  def_player_5_id \tab integer \tab The defense's on-floor player 5 of 5 (\code{def_player_5}) under the NCAA canonical name, Int64. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
+  off_player_1_id \tab integer \tab The offense's on-floor player 1 of 5 (\code{off_player_1}) under the NCAA canonical name, integer. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
+  off_player_2_id \tab integer \tab The offense's on-floor player 2 of 5 (\code{off_player_2}) under the NCAA canonical name, integer. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
+  off_player_3_id \tab integer \tab The offense's on-floor player 3 of 5 (\code{off_player_3}) under the NCAA canonical name, integer. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
+  off_player_4_id \tab integer \tab The offense's on-floor player 4 of 5 (\code{off_player_4}) under the NCAA canonical name, integer. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
+  off_player_5_id \tab integer \tab The offense's on-floor player 5 of 5 (\code{off_player_5}) under the NCAA canonical name, integer. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
+  def_player_1_id \tab integer \tab The defense's on-floor player 1 of 5 (\code{def_player_1}) under the NCAA canonical name, integer. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
+  def_player_2_id \tab integer \tab The defense's on-floor player 2 of 5 (\code{def_player_2}) under the NCAA canonical name, integer. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
+  def_player_3_id \tab integer \tab The defense's on-floor player 3 of 5 (\code{def_player_3}) under the NCAA canonical name, integer. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
+  def_player_4_id \tab integer \tab The defense's on-floor player 4 of 5 (\code{def_player_4}) under the NCAA canonical name, integer. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
+  def_player_5_id \tab integer \tab The defense's on-floor player 5 of 5 (\code{def_player_5}) under the NCAA canonical name, integer. Only when the possessions carry the release's \code{off_player_n} / \code{def_player_n} slots. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_possessions_canonical")} for the column table.}
 

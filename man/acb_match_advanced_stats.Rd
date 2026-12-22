@@ -24,7 +24,7 @@ Team advanced statistics of a game against the team's season and win/loss splits
 One row per team (\code{team_side}), statistic group and statistic: \code{match_value} is this game, \code{season_value}
 the team's season value, \code{win_value} / \code{loss_value} its values in wins / losses, \verb{*_diff} the game minus
 that split. Groups: four_factors, game_rhythm, ball_handling, shooting, points, ratings, rebounds. All are
-\code{Float64} (rates are percentages 0-100 unless the stat is a ratio, such as \code{pointsPerPossession}).
+double (rates are percentages 0-100 unless the stat is a ratio, such as \code{pointsPerPossession}).
 
 Endpoint: \verb{GET https://api2.acb.com/api/matchdata/AdvancedStats/match-advanced-stats}
 }

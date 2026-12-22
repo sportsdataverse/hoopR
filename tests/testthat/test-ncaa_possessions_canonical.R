@@ -188,6 +188,31 @@ test_that("ncaa_possessions_canonical() moves a filed-next offensive rebound onw
   expect_identical(.pbox_oreb(p[-at(441), ], 108), 1L)
 })
 
+test_that("ncaa_possessions_canonical() moves two rebounds onward in a row as sportsdataverse-py does", {
+  skip_if_not_installed("arrow")
+  # the season's two chains: a possession that hands its rebound on two places also takes one from two before.
+  # 6484063 (2026): 60 to 62 to 64; 6647039 (2027): 120 to 122 to 124
+  poss <- .read_pbp_canonical("possessions_chain")
+  want <- .read_pbp_canonical("expected_ncaa_possessions_canonical_chain")
+  got <- ncaa_possessions_canonical(poss, .read_pbp_canonical("possessions_chain_pbp"))
+  expect_identical(as.character(got$contest_id), as.character(want$contest_id))
+  expect_identical(as.numeric(got$poss_num), as.numeric(want$poss_num))
+  .expect_like_py(got, want, setdiff(names(want), c("contest_id", "poss_num")), "chain")
+  oreb <- function(contest, at) got$oreb[got$contest_id == contest & got$poss_num %in% at]
+  expect_identical(oreb("6484063", c(62, 64)), c(1L, 4L))
+  expect_identical(oreb("6647039", c(122, 124)), c(1L, 1L))
+})
+
+test_that("ncaa_possessions_canonical() does not depend on the contests being together or first", {
+  skip_if_not_installed("arrow")
+  # the box orders the rows only when they need it: contests interleaved give the values of contests in turn
+  poss <- .read_pbp_canonical("possessions_mbb")
+  pbp <- .read_pbp_canonical("possessions_mbb_pbp")
+  mixed <- pbp[order(stats::ave(seq_len(nrow(pbp)), pbp$contest_id, FUN = seq_along)), ]
+  expect_false(identical(mixed$contest_id, pbp$contest_id))
+  expect_identical(ncaa_possessions_canonical(poss, mixed), ncaa_possessions_canonical(poss, pbp))
+})
+
 test_that("ncaa_possessions_canonical() floors the offensive rebound cap at zero", {
   skip_if_not_installed("arrow")
   # 108 with two offensive rebounds of its own and one live miss: nothing left to rebound, so the credit is 0 (not -1)

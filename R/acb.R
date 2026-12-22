@@ -96,7 +96,7 @@ acb_period_scores <- function(match_id) {
 #'
 #' One row per team, period and player. `quarter` 0 is the whole game, 1-4 the periods, 5+ overtime (games
 #' before about 2010 carry only quarter 0). `team_side` is home or away (the feed lists the home team first).
-#' `play_time` is `'mm:ss'` and `seconds_played` the same in seconds; counts are `Int64`. `player_id` is the
+#' `play_time` is `'mm:ss'` and `seconds_played` the same in seconds; counts are integers. `player_id` is the
 #' ACB license number; `game_role` is the Spanish position.
 #'
 #' Endpoint: `GET https://api2.acb.com/api/matchdata/Result/boxscores`
@@ -453,7 +453,7 @@ acb_season_leaders <- function(match_id) {
 #' One row per team (`team_side`), statistic group and statistic: `match_value` is this game, `season_value`
 #' the team's season value, `win_value` / `loss_value` its values in wins / losses, `*_diff` the game minus
 #' that split. Groups: four_factors, game_rhythm, ball_handling, shooting, points, ratings, rebounds. All are
-#' `Float64` (rates are percentages 0-100 unless the stat is a ratio, such as `pointsPerPossession`).
+#' double (rates are percentages 0-100 unless the stat is a ratio, such as `pointsPerPossession`).
 #'
 #' Endpoint: `GET https://api2.acb.com/api/matchdata/AdvancedStats/match-advanced-stats`
 #' @param match_id (required) ACB match id (integer), one global sequence for every competition: legacy ids
@@ -1000,7 +1000,7 @@ acb_current_roster <- function(club_id, competition_id = NULL, season = NULL) {
 #'
 #' One row per scope, metric and rank. `scope` is `all_time` (club record holders, the API's `leaders`) or
 #' `edition` (the selected season, `seasonLeaders`); `metric` is the API's category (`points`, `avg_points`,
-#' `played_matches`...); `value` is a total or an average depending on the metric (Float64). The scope
+#' `played_matches`...); `value` is a total or an average depending on the metric (double). The scope
 #' assignment is inferred from the values.
 #'
 #' Endpoint: `GET https://api2.acb.com/api/seasondata/TeamProfile/team-leaders`
@@ -1031,8 +1031,8 @@ acb_team_leaders <- function(club_id, number_of_players, competition_id = NULL, 
 #' @description
 #' A club's player season statistics for an edition: totals, averages and per-40 side by side.
 #'
-#' One row per player. `total_*` are season counts (`Int64`; `total_time_played` is seconds, `*_percentage` are
-#' Float64), `avg_*` per-game averages and `per40_*` per-40-minute rates (Float64). `num_games` is games played
+#' One row per player. `total_*` are season counts (integer; `total_time_played` is seconds, `*_percentage` are
+#' double), `avg_*` per-game averages and `per40_*` per-40-minute rates (double). `num_games` is games played
 #' and `starter` games started.
 #'
 #' Endpoint: `GET https://api2.acb.com/api/seasondata/TeamProfile/team-stats`
@@ -1252,7 +1252,7 @@ acb_career_trophies <- function(player_id) {
 #' A player's game log for an edition (default: the current one).
 #'
 #' One row per game. `has_won` is true when the player's team won; `is_selected_local` is true when it played
-#' at home. `play_time` is `'mm:ss'` (`seconds_played` in seconds). Percentages are Float64, the rest counts.
+#' at home. `play_time` is `'mm:ss'` (`seconds_played` in seconds). Percentages are doubles, the rest counts.
 #' Names follow the player-route vocabulary (`rebounds`, `shots_rejected`, `fouls_received`).
 #'
 #' Endpoint: `GET https://api2.acb.com/api/seasondata/PlayerProfile/matches`

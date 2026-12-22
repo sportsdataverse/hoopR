@@ -388,7 +388,8 @@ the sections below.
   goal, and a defensive rebound filed under the rebounder's next possession, count in `dreb` (sportsdataverse-py #1578);
   an offensive rebound filed under the other team's next possession counts in `oreb` of the rebounder's possession
   before it, or after it when the next one has no shot, free throw or turnover of its own
-  (sportsdataverse-py #1580).
+  (sportsdataverse-py #1580). A season takes about a third of the time it did (2025-26, 878,168
+  possessions: 35 s to 12 s on the same machine), with identical output.
 * `nba_possessions_canonical()` adds the rest to the NBA and WNBA possessions: `home_team_id` / `away_team_id`,
   `is_home_offense`, `start_score_off` / `start_score_def`, `duration_seconds` from the change of possession,
   `is_assisted`, `first_shot_type` (the offense's first field-goal attempt, in the NCAA release's classes) and
@@ -921,7 +922,8 @@ empty result, mirroring sportsdataverse-py's `NoDataError`/`AssetFetchError` voc
 * New dataset `return_columns` and article "Return Columns": one row per column of every
   data frame 983 hoopR functions return (function, list element, column name, type and
   description), searchable on the site; `subset(return_columns, fn == "nba_pbp")` gives
-  one function's columns in R. The NBA and men's college basketball functions (`load_nba_*`,
+  one function's columns in R. The descriptions name R types and `NA`, not the polars types
+  (`Int64`, `Utf8`) and `null` of the sportsdataverse-py docs they came from. The NBA and men's college basketball functions (`load_nba_*`,
   `load_mbb_*`, `espn_nba_*`, `espn_mbb_*`, `nba_*`) keep their column tables in the help
   page; the other 649 functions (the international families, `cbbd_*`, `fox_*`, `kp_*`,
   `torvik_*`, `realgm_*`, `ncaa_mbb_*`, `nbagl_*`, `bref_*`, `euroleague_*`) now say what
