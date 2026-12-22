@@ -465,3 +465,57 @@ load_mbb_ratings <- function(seasons = most_recent_mbb_season(),
   }
   out
 }
+
+
+#' **Load men's college basketball game-by-game opponent adjustments**
+#' @name load_mbb_team_adjustment_ledger
+NULL
+#' @title
+#' **Load men's college basketball game-by-game opponent adjustments from the data repo**
+#' @rdname load_mbb_team_adjustment_ledger
+#' @description Loads the `mbb_team_adjustment_ledger` release: how each game adds
+#'   up to a team's season rating in [load_mbb_ratings()]. One row per team per
+#'   game, with the game's efficiency, the opponent's season rating, the home
+#'   edge and the game's own opponent-adjusted offense, defense and margin
+#'   (`game_adj_em`). A team's `adj_em` is the mean of its `game_adj_em`.
+#'
+#'   Two columns answer different questions. `contribution_em` is the game's
+#'   share of `adj_em` (a team's shares add up to it). `loo_influence` is how
+#'   far the game moved `adj_em`: the rating minus what it would be without
+#'   that game.
+#'
+#'   The season ratings here (`adj_o`, `adj_d`, `adj_em`) leave out the
+#'   preseason prior, like the same columns of [load_mbb_ratings()]. The two
+#'   agree to about 0.001, except in 2021, when few games linked some
+#'   conferences to the rest and they differ by up to 0.03. In the current season
+#'   they can also differ when one file was rebuilt after the other. A team with
+#'   no schedule link to the other teams is left out of its season. Ids are
+#'   integer: `game_id` and `team_id` join [load_mbb_team_box()].
+#'   `load_mbb_ratings()` has `team_id` as character.
+#'
+#'   The files are Parquet, so this function needs the `arrow` package.
+#' @param seasons A vector of 4-digit years, the season's **END** year (2026 = 2025-26).
+#'   Published coverage starts at 2005 (2004-05).
+#'   Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_mbb_team_adjustment_ledger", unit = "team per game")
+#' @source The `mbb_team_adjustment_ledger` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_team_adjustment_ledger>, published by <https://github.com/sportsdataverse/hoopR-mbb-data>.
+#' @export
+#' @family Model Dataset loader functions
+#' @examples
+#' \donttest{
+#'   try(load_mbb_team_adjustment_ledger(seasons = most_recent_mbb_season()))
+#' }
+load_mbb_team_adjustment_ledger <- function(seasons = most_recent_mbb_season(), ...,
+                                            dbConnection = NULL, tablename = NULL) {
+  .load_release_assets(
+    "load_mbb_team_adjustment_ledger", "mbb_team_adjustment_ledger",
+    list(list(stem = "mbb_team_adjustment_ledger", stamps = list())), seasons,
+    first = 2005, last = most_recent_mbb_season(), default = missing(seasons),
+    offset = 0L, id_cols = c("game_id", "team_id", "opp_team_id"),
+    dbConnection = dbConnection, tablename = tablename, ...
+  )
+}

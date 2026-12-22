@@ -68,6 +68,7 @@ is the NBA Stats \code{person_id}. Coverage starts with 2007 (2006-07).
 }
 \seealso{
 Other Model Dataset loader functions:
+\code{\link[=load_mbb_team_adjustment_ledger]{load_mbb_team_adjustment_ledger()}},
 \code{\link{load_nba_play_context}},
 \code{\link[=load_nba_player_impact]{load_nba_player_impact()}},
 \code{\link[=load_nba_playtype]{load_nba_playtype()}},

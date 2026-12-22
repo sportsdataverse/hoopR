@@ -342,6 +342,7 @@ reference:
       - '`load_nba_play_context_shots`'
       - '`load_mbb_player_value`'
       - '`load_mbb_ratings`'
+      - '`load_mbb_team_adjustment_ledger`'
   - subtitle: Conference and Division Group Loaders
     desc: Season-by-season conference and division lineages, names, aliases, and team membership published to sportsdataverse-data
     contents:

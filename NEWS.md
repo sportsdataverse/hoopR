@@ -334,6 +334,12 @@ the sections below.
   distance for the league, each team and each player, 2019 on), and
   `load_mbb_percentiles()` (2005 on) / `load_nba_percentiles()` (1994 on), the
   1st to 99th percentile of a season's team-games for 24 box-score rates.
+* `load_mbb_team_adjustment_ledger()` shows how each game adds up to a men's
+  college team's opponent-adjusted rating in `load_mbb_ratings()`: one row per
+  team per game with the game's efficiency, the opponent's rating, the home
+  edge, the game's own adjusted margin, its share of the season `adj_em`
+  (`contribution_em`) and how far it moved it (`loo_influence`). Seasons 2005
+  on (END years), the same table as in sportsdataverse-py; needs `arrow`.
 
 ### **Game story**
 

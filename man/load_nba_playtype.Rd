@@ -89,6 +89,7 @@ reads the raw Synergy splits. Matches the sportsdataverse-py
 }
 \seealso{
 Other Model Dataset loader functions:
+\code{\link[=load_mbb_team_adjustment_ledger]{load_mbb_team_adjustment_ledger()}},
 \code{\link[=load_nba_current_impact]{load_nba_current_impact()}},
 \code{\link{load_nba_play_context}},
 \code{\link[=load_nba_player_impact]{load_nba_player_impact()}},
