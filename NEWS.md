@@ -493,6 +493,9 @@ the sections below.
 
 ### **NBA Stats, CDN and G League**
 
+* `nba_teams()` returns an empty frame when a request fails; it returned the function
+  itself. `nba_player_crosswalk()` carries on when one team's NBA Stats or Fox roster is
+  missing.
 * `nba_pbp(version = "v2")` returns the right `minute_game` and `time_remaining`. The
   seconds were added with the wrong sign, so `time_remaining` rose as a minute ran, and an
   overtime counted as 12 minutes instead of 5. The two columns now follow the default
@@ -619,6 +622,7 @@ the sections below.
   * `kp_team_players()` and `kp_team_player_stats()` returned the assist rate as `dr_pct`,
     and cut a rank that ends in zero (140 became 14). `player` is the name alone, without
     the player's KenPom Player of the Year rank.
+  * `kp_team_players()` says that a KenPom login is needed when none is set.
   * `kp_opptracker()`'s `off_blk_pct` and `off_blk_pct_rk` held free throw percentage and
     are now `off_ft_pct` and `off_ft_pct_rk`.
   * `kp_playerstats(conf_only = TRUE)` limits the leaders to conference games; it sent a
