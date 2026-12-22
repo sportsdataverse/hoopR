@@ -62,3 +62,33 @@ test_that("nba_tracking_aggregate() keeps one row per player for one season", {
   raw <- raw[["LeagueDashPtStats"]]
   expect_identical(nrow(x), length(unique(raw$PLAYER_ID)))
 })
+
+test_that("nba_schedule_crosswalk() keeps every NBA game when ESPN has none to match", {
+  skip_on_cran()
+  local_2026()
+  # the 2023-24 schedule as saved, read by the parser of the same feed on stats.nba.com
+  games <- suppressMessages(nba_scheduleleaguev2int(season = "2023-24"))
+  games <- games[["SeasonGames"]] %||% games
+  testthat::local_mocked_bindings(
+    nba_schedule = function(season) games,
+    espn_nba_scoreboard = function(season) stop("no ESPN scoreboard is saved for these dates"),
+    .package = "hoopR"
+  )
+  x <- suppressMessages(nba_schedule_crosswalk(season = 2024))
+  expect_setequal(x$nba_game_id, games$game_id)
+  expect_true(all(is.na(x$espn_game_id)))
+  expect_identical(unique(x$season), 2024L)
+})
+
+test_that("mbb_player_crosswalk() lists a roster's ESPN players when Fox has no such team", {
+  skip_on_cran()
+  skip_if_not_installed("stringdist")
+  local_http_fixtures()
+  duke <- data.frame(espn_team_id = 150L, fox_team_id = NA_character_, espn_abbreviation = "DUKE")
+  testthat::local_mocked_bindings(mbb_team_crosswalk = function(season) duke, .package = "hoopR")
+  x <- suppressMessages(mbb_player_crosswalk())
+  roster <- suppressMessages(espn_mbb_team_roster(team_id = "150"))
+  expect_gt(nrow(x), 0L)
+  expect_setequal(x$espn_athlete_id, as.character(roster$athlete_id))
+  expect_true(all(is.na(x$fox_athlete_id)))
+})
