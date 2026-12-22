@@ -767,6 +767,12 @@
     "type": "application/json; charset=utf-8",
     "trimmed": true
   },
+  "https://api.collegebasketballdata.com/games/373256/preview": {
+    "file": "fef32733229c1617.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
   "https://api.collegebasketballdata.com/games/media?season=2024&team=Duke": {
     "file": "010ba91d9ee81f60.gz",
     "status": 200,
@@ -775,6 +781,18 @@
   },
   "https://api.collegebasketballdata.com/games/players?season=2024&team=Duke": {
     "file": "f0a0044dc5e3f51f.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://api.collegebasketballdata.com/games/pregame/features?season=2025&teamId=72": {
+    "file": "e16e759442e3286e.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://api.collegebasketballdata.com/games/schedule?date=2025-03-20": {
+    "file": "25f8e46a8a39a285.gz",
     "status": 200,
     "type": "application/json; charset=utf-8",
     "trimmed": true
@@ -817,6 +835,12 @@
   },
   "https://api.collegebasketballdata.com/lineups/team?season=2024&team=Duke": {
     "file": "177d8cb8edd43e83.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
+  "https://api.collegebasketballdata.com/player/search?searchTerm=Flagg": {
+    "file": "9bca599b1ad7f542.gz",
     "status": 200,
     "type": "application/json; charset=utf-8",
     "trimmed": true

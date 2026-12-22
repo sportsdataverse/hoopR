@@ -289,3 +289,31 @@ test_that("cbbd_venues() parses a recorded response", {
   expect_recorded_data(x)
 })
 
+test_that("cbbd_games_pregame_features(season = 2025, team_id = 72) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(cbbd_games_pregame_features(season = 2025, team_id = 72))
+  expect_recorded_data(x)
+})
+
+test_that("cbbd_games_schedule(date = '2025-03-20') parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(cbbd_games_schedule(date = "2025-03-20"))
+  expect_recorded_data(x)
+})
+
+test_that("cbbd_games_preview(game_id = 373256) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(cbbd_games_preview(game_id = 373256))
+  expect_recorded_data(x)
+})
+
+test_that("cbbd_players_search(search_term = 'Flagg') parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(cbbd_players_search(search_term = "Flagg"))
+  expect_recorded_data(x)
+})
+
