@@ -141,7 +141,7 @@ attr(matchup, "team2_wins")
 next day with games). `cbbd_games_preview()` returns one game's details and
 pregame analysis as a named list of tibbles, and `cbbd_games_pregame_features()`
 has one row of pregame features per team per game. The last two need a Patreon
-Tier 2 key.
+Tier 2 key, and pregame features need Tier 3 for earlier seasons.
 
 ```{r}
 upcoming <- cbbd_games_schedule()
@@ -153,12 +153,15 @@ Long results come in pages of up to 500 rows. Pass the `next_cursor` attribute o
 one page as `cursor` to get the next:
 
 ```{r}
-page <- cbbd_games_pregame_features(season = 2025)
-pages <- list(page)
-while (!is.null(attr(page, "next_cursor"))) {
-  page <- cbbd_games_pregame_features(season = 2025, cursor = attr(page, "next_cursor"))
+pages <- list()
+cursor <- NULL
+repeat {
+  page <- cbbd_games_pregame_features(cursor = cursor)
+  # A page that could not be read is a plain, empty data.frame
   if (!inherits(page, "hoopR_data")) stop("A page could not be read")
   pages <- c(pages, list(page))
+  cursor <- attr(page, "next_cursor")
+  if (is.null(cursor)) break
 }
 features <- dplyr::bind_rows(pages)
 ```

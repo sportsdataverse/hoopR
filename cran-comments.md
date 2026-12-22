@@ -12,8 +12,11 @@ full list of changes is in NEWS.md. The main additions:
   raises `hoopR_no_data`, `hoopR_invalid_request` and `hoopR_fetch_error`).
 * NBA officiating reports from official.nba.com (`nba_l2m()`,
   `nba_l2m_games()`, `nba_referee_assignments()`), new `load_*()` loaders
-  and new CollegeBasketballData endpoints. After the data releases'
-  2026-11 backfill the MBB and NBA loaders accept the newly published
+  and new CollegeBasketballData endpoints. `cbbd_games_players()` and
+  `cbbd_stats_player_season()` gain an `athlete_id` filter, and the five
+  `cbbd_stats_*_season()` / `cbbd_stats_team_leaderboard()` functions return
+  an empty tibble, not a reported error, when the API has no rows. After
+  the data releases' 2026-11 backfill the MBB and NBA loaders accept the newly published
   seasons (MBB player season stats from 2003, NBA game rosters and
   officials and team season stats from 1994), each published as `.rds`,
   so these backfilled loaders do not need arrow for an older season. New
