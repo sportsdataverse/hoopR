@@ -501,7 +501,7 @@ NULL
 #'   the season data into a database.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
-#' @eval .returns_rd("load_mbb_team_adjustment_ledger", unit = "team per game")
+#' @eval .returns_rd("load_mbb_team_adjustment_ledger", unit = "team per game", db = TRUE)
 #' @source The `mbb_team_adjustment_ledger` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_team_adjustment_ledger>, published by <https://github.com/sportsdataverse/hoopR-mbb-data>.
 #' @export
 #' @family Model Dataset loader functions

@@ -212,5 +212,5 @@ ratings |>
 - [College basketball win probability model](college-basketball-win-probability-model.html): the pregame prior in `load_mbb_pbp()` is a team-rating model.
 - [College basketball RAPM model](college-basketball-rapm-model.html) and [player value model](college-basketball-player-value-model.html) for player-level ratings.
 - [KenPom example functions](kenpom-example-functions.html) and [CollegeBasketballData (CBD) endpoints](cbbd-college-basketball-data.html) for other rating sources.
-- `load_mbb_team_adjustment_ledger()` lists every game behind a team's rating: its opponent-adjusted margin, its share of `adj_em` and how far it moved it.
+- `load_mbb_team_adjustment_ledger()` lists every game behind a team's rating: its opponent-adjusted margin, its share of `adj_em` and how far it moved it. Its ratings match `load_mbb_ratings()` to about 0.001, except in 2021 (up to 0.03) and when one file of the current season was rebuilt after the other.
 - Reference: `load_mbb_ratings()` in the [Model Dataset Loaders](../reference/index.html#model-dataset-loaders) section.

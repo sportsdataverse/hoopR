@@ -27,7 +27,7 @@ the season data into a database.}
 \item{tablename}{The name of the data table within the database}
 }
 \value{
-A \code{hoopR_data} tibble with one row per team per game.
+A \code{hoopR_data} tibble with one row per team per game. When both \code{dbConnection} and \code{tablename} are supplied, the rows are appended to that table and \code{NULL} is returned instead.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
