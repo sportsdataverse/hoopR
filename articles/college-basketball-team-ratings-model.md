@@ -368,6 +368,12 @@ ratings |>
   and [CollegeBasketballData (CBD)
   endpoints](https://hoopR.sportsdataverse.org/articles/cbbd-college-basketball-data.md)
   for other rating sources.
+- [`load_mbb_team_adjustment_ledger()`](https://hoopR.sportsdataverse.org/reference/load_mbb_team_adjustment_ledger.md)
+  lists every game behind a team’s rating: its opponent-adjusted margin,
+  its share of `adj_em` and how far it moved it. Its ratings match
+  [`load_mbb_ratings()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md)
+  to about 0.001, except in 2021 (up to 0.03) and when one file of the
+  current season was rebuilt after the other.
 - Reference:
   [`load_mbb_ratings()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md)
   in the [Model Dataset

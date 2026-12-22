@@ -32,7 +32,7 @@ for saving the key.
 ``` r
 # \donttest{
   try(cbbd_api_key_info())
-#> ✖ 2026-12-22 09:45:02.035088: Invalid API key or no API key info available!
+#> ✖ 2026-12-22 10:55:43.97809: Invalid API key or no API key info available!
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }

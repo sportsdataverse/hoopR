@@ -461,6 +461,17 @@ in full in the sections below.
   [`load_nba_percentiles()`](https://hoopR.sportsdataverse.org/reference/load_nba_percentiles.md)
   (1994 on), the 1st to 99th percentile of a season’s team-games for 24
   box-score rates.
+- [`load_mbb_team_adjustment_ledger()`](https://hoopR.sportsdataverse.org/reference/load_mbb_team_adjustment_ledger.md)
+  shows how each game adds up to a men’s college team’s
+  opponent-adjusted rating in
+  [`load_mbb_ratings()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md):
+  one row per team per game with the game’s efficiency, the opponent’s
+  rating, the home edge, the game’s own adjusted margin, its share of
+  the season `adj_em` (`contribution_em`) and how far it moved it
+  (`loo_influence`). The two tables agree to about 0.001, except in 2021
+  (up to 0.03) and when one file of the current season was rebuilt after
+  the other. Seasons 2005 on (END years), the same table as in
+  sportsdataverse-py; needs `arrow`.
 
 #### **Game story**
 

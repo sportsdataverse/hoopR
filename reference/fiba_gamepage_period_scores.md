@@ -58,7 +58,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gamepage_period_scores(game_id = 100720, comp = 208182))
 #> ── FIBA gamepage_period_scores from fiba.basketball ───────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 09:47:32 UTC
+#> ℹ Data updated: 2026-12-22 10:57:42 UTC
 #> # A tibble: 8 × 8
 #>   game_id competition_id team_side organisation_id period period_number points
 #>     <int>          <int> <chr>               <int> <chr>          <int>  <int>

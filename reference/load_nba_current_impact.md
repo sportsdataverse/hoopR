@@ -80,6 +80,7 @@ A `hoopR_data` tibble with one row per player per as-of date.
 ## See also
 
 Other Model Dataset loader functions:
+[`load_mbb_team_adjustment_ledger()`](https://hoopR.sportsdataverse.org/reference/load_mbb_team_adjustment_ledger.md),
 [`load_nba_play_context`](https://hoopR.sportsdataverse.org/reference/load_nba_play_context.md),
 [`load_nba_player_impact()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md),
 [`load_nba_playtype()`](https://hoopR.sportsdataverse.org/reference/load_nba_playtype.md),

@@ -251,6 +251,11 @@ ratings, player-value) published to sportsdataverse-data
 
   **Load NBA play-context (transition / halfcourt) splits**
 
+- [`load_mbb_team_adjustment_ledger()`](https://hoopR.sportsdataverse.org/reference/load_mbb_team_adjustment_ledger.md)
+  :
+
+  **Load men's college basketball game-by-game opponent adjustments**
+
 ### Conference and Division Group Loaders
 
 Season-by-season conference and division lineages, names, aliases, and

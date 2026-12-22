@@ -68,7 +68,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_seasons()
 #> ── ESPN MENS-COLLEGE-BASKETBALL Seasons from ESPN.com ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 09:46:37 UTC
+#> ℹ Data updated: 2026-12-22 10:57:02 UTC
 #> # A tibble: 89 × 5
 #>    season start_date end_date display_name season_type_count
 #>     <int> <chr>      <chr>    <chr>                    <int>
@@ -87,7 +87,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_seasons()
 #> ── ESPN NBA Seasons from ESPN.com ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 09:46:37 UTC
+#> ℹ Data updated: 2026-12-22 10:57:02 UTC
 #> # A tibble: 81 × 5
 #>    season start_date end_date display_name season_type_count
 #>     <int> <chr>      <chr>    <chr>                    <int>

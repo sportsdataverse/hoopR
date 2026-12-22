@@ -382,7 +382,7 @@ espn_nba_leaders(season = most_recent_nba_season())
 #>  7   2027           2 pointsPerGame PTS          4065648    NA           2      
 #>  8   2027           2 pointsPerGame PTS          3032977    NA           14     
 #>  9   2027           2 pointsPerGame PTS          5041939    NA           6      
-#> 10   2027           2 pointsPerGame PTS          3936299    NA           7      
+#> 10   2027           2 pointsPerGame PTS          3136193    NA           21     
 #> # ℹ 390 more rows
 #> # ℹ 4 more variables: team_abbrev <chr>, value <dbl>, rank <int>,
 #> #   display_value <chr>

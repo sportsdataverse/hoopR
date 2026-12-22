@@ -83,20 +83,20 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 09:46:12 UTC
+#> ℹ Data updated: 2026-12-22 10:56:44 UTC
 #> # A tibble: 5 × 8
-#>         id type  headline       description published premium link_web league_id
-#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50856202 Media Rueben Chinye… Chinyelu j… 2026-12-… FALSE   https:/… 41       
-#> 2 50856192 Media 'Tis the Seas… SEC Networ… 2026-12-… FALSE   https:/… 41       
-#> 3 50856086 Media Todd Golden w… Golden joi… 2026-12-… FALSE   https:/… 41       
-#> 4 50855202 Recap Kent State ra… — Christia… 2026-12-… FALSE   http://… 41       
-#> 5 50855137 Recap Mark Lavrenov… — Mark Lav… 2026-12-… FALSE   http://… 41       
+#>         id type    headline     description published premium link_web league_id
+#>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50856305 Preview Joseph and … SE Louisia… 2026-12-… FALSE   http://… 41       
+#> 2 50856304 Preview Marquette f… Marquette … 2026-12-… FALSE   http://… 41       
+#> 3 50856301 Preview New Mexico … Boise Stat… 2026-12-… FALSE   http://… 41       
+#> 4 50856300 Preview Wagner and … NJIT Highl… 2026-12-… FALSE   http://… 41       
+#> 5 50856299 Preview Oregon Stat… Santa Clar… 2026-12-… FALSE   http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 09:46:12 UTC
+#> ℹ Data updated: 2026-12-22 10:56:44 UTC
 #> # A tibble: 5 × 8
 #>         id type    headline     description published premium link_web league_id
 #>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
