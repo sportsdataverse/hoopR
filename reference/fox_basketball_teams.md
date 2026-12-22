@@ -44,19 +44,19 @@ Other Fox Basketball Functions:
 # \donttest{
   try(fox_nba_teams())
 #> ── Fox Sports NBA teams ───────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-22 02:59:25 UTC
+#> ℹ Data updated: 2026-12-22 06:46:16 UTC
 #> # A tibble: 30 × 3
 #>    fox_team_id fox_team_name      fox_section   
 #>    <chr>       <chr>              <chr>         
 #>  1 1           Boston Celtics     Boston Celtics
-#>  2 6           Philadelphia 76ers Boston Celtics
-#>  3 2           Miami Heat         Boston Celtics
+#>  2 2           Miami Heat         Boston Celtics
+#>  3 6           Philadelphia 76ers Boston Celtics
 #>  4 8           Atlanta Hawks      Boston Celtics
 #>  5 12          Detroit Pistons    Boston Celtics
-#>  6 4           New York Knicks    Boston Celtics
-#>  7 5           Orlando Magic      Boston Celtics
-#>  8 10          Chicago Bulls      Boston Celtics
-#>  9 30          Toronto Raptors    Boston Celtics
+#>  6 5           Orlando Magic      Boston Celtics
+#>  7 4           New York Knicks    Boston Celtics
+#>  8 30          Toronto Raptors    Boston Celtics
+#>  9 10          Chicago Bulls      Boston Celtics
 #> 10 13          Indiana Pacers     Boston Celtics
 #> # ℹ 20 more rows
 # }

@@ -407,8 +407,12 @@ in full in the sections below.
   [`load_nba_stats_metric_curves()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_metric_curves.md)
   (FG% by shot distance) and
   [`load_nba_stats_rolling_windows()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_rolling_windows.md)
-  (rolling shooting form), both 1996 on. Like every `load_nba_stats_*()`
-  loader they take the season’s START year. Two more take END years:
+  (rolling shooting form), both 1996 on, and
+  [`load_nba_stats_team_strength()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_team_strength.md)
+  (adjusted team ratings, strength of schedule, pace and the four
+  factors, each with its rank, percentile and sample), 1996 on. Like
+  every `load_nba_stats_*()` loader they take the season’s START year.
+  Two more take END years:
   [`load_nba_depthcharts()`](https://hoopR.sportsdataverse.org/reference/load_nba_depthcharts.md)
   (`espn_nba_depthcharts`, daily ESPN depth-chart snapshots, 2027 on)
   and

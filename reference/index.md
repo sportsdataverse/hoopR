@@ -123,6 +123,11 @@ artifacts
 
   **Load hoopR NBA Stats Synergy play-type stats**
 
+- [`load_nba_stats_team_strength()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_team_strength.md)
+  :
+
+  **Load hoopR NBA Stats team strength**
+
 - [`update_nba_stats_db()`](https://hoopR.sportsdataverse.org/reference/update_nba_stats_db.md)
   :
 

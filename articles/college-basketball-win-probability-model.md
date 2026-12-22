@@ -199,10 +199,10 @@ if (nrow(old_wp) > 0) {
 }
 #>                           era   plays  brier skill_vs_baseline
 #> 1               2026 (in era) 2915210 0.1194            0.4600
-#> 2 2012 (35-second shot clock) 1118161 0.1182            0.4507
+#> 2 2012 (35-second shot clock) 1118161 0.1138            0.4713
 #>   calibration_mae_20bin
 #> 1                0.0088
-#> 2                0.0315
+#> 2                0.0161
 ```
 
 As reported in the model card (computed on its own render), 2012 scored
