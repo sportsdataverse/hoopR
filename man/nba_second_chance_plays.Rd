@@ -18,7 +18,9 @@ or \code{\link[=load_mbb_pbp]{load_mbb_pbp()}} (a \code{data.frame}, tibble or \
 \code{home_score}, \code{away_score}, \code{home_team_id} and \code{away_team_id};
 \code{points_attempted} is used where present (otherwise the text, and
 \code{x_legacy} / \code{y_legacy} where present, mark a three). Each game's plays
-are read in \code{game_play_number} order.}
+are read in \code{order_index} order (the corrected play order the releases
+carry) where every play of the game has a distinct one, else in
+\code{game_play_number} order.}
 }
 \value{
 \code{pbp} as a tibble, rows in their input order, plus these columns.

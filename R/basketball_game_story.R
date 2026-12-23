@@ -49,6 +49,9 @@
 #'   `clock_display_value`, `team_id`, `text`, `home_score` and `away_score`;
 #'   `wp_delta` (the home win probability after the play less before it) and
 #'   `season` are used where present.
+#'   Each game's plays are read in `order_index` order (the corrected play
+#'   order the releases carry) where every play of the game has a distinct
+#'   one, else in `game_play_number` order.
 #' @param team_box The games' team box scores, as returned by
 #'   [load_nba_team_box()] or [load_mbb_team_box()]. Needs `game_id`,
 #'   `team_id`, `team_home_away` and `team_score`; a game needs both rows. The
@@ -109,7 +112,7 @@
 #'    |:----------|:---------|:-----------|
 #'    |game_id    |integer   |The game's ESPN game id. |
 #'    |play_id    |character |ESPN play id. |
-#'    |order      |integer   |The play's `game_play_number`. |
+#'    |order      |integer   |The play's place in its game: its `game_play_number`, or in a game whose play order the release corrected (`order_index`), the `game_play_number` of that place. |
 #'    |period     |integer   |Period of the play (after regulation: overtime). |
 #'    |clock      |character |Game clock of the play as ESPN shows it. |
 #'    |team_id    |integer   |Team credited with the play. |
@@ -379,16 +382,46 @@ mbb_game_story <- function(pbp, team_box, player_box, regulation_periods = NULL)
   )
 }
 
-#' The games' plays in the core's play columns; `wp_delta` as given (NA without it)
+#' Each play's repaired-order key: `order_index` in a game where every play has
+#' a distinct one, `NA` in any other game (and without the column)
+#'
+#' ESPN's feed writes some plays late (a putback after the next possession), so
+#' its running score steps back in `game_play_number` order; the releases carry
+#' the corrected order in `order_index`. A partial or repeated index cannot
+#' place the rest of its game, so that game keeps `game_play_number`
+#' (sportsdataverse-py's rule).
+#' @param x The `order_index` column, or `NULL`.
+#' @param gid The plays' game ids (none missing).
+#' @keywords internal
+#' @noRd
+.bb_index_key <- function(x, gid) {
+  if (is.null(x)) return(rep(NA_real_, length(gid)))
+  idx <- trunc(suppressWarnings(.sc_num(x)))
+  o <- order(gid, idx)
+  repeated <- logical(length(gid))
+  repeated[o[-1]] <- diff(idx[o]) == 0 & diff(gid[o]) == 0
+  idx[gid %in% unique(gid[is.na(idx) | repeated])] <- NA_real_
+  idx
+}
+
+#' The games' plays in the core's play columns, in play order; `wp_delta` as
+#' given (NA without it)
+#'
+#' The k-th play of a game takes the game's k-th `game_play_number` as `order`,
+#' so `order` is `game_play_number` itself in a game whose order was not
+#' corrected.
 #' @keywords internal
 #' @noRd
 .bb_plays <- function(pbp, games) {
   gid <- .gs_int(pbp$game_id)
   p <- pbp[gid %in% games$game_id, , drop = FALSE]
+  gid <- .gs_int(p$game_id)
+  pn <- .gs_int(p$game_play_number)
+  p <- p[order(gid, .bb_index_key(p[["order_index"]], gid), pn, na.last = FALSE), , drop = FALSE]
   data.frame(
     game_id = .gs_int(p$game_id),
     play_id = .play_id_chr(p$id),
-    order = .gs_int(p$game_play_number),
+    order = pn[order(gid, pn, na.last = FALSE)],
     period = .gs_int(p$period_number),
     clock = as.character(p$clock_display_value),
     team_id = .gs_int(p$team_id),
