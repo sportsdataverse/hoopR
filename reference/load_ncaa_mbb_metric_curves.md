@@ -85,7 +85,7 @@ Other NCAA MBB loader functions:
 # \donttest{
   try(load_ncaa_mbb_metric_curves(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 84,917 × 14
+#> # A tibble: 85,632 × 14
 #>    season entity_type entity_id entity_name team_id id_source metric  down  x_lo
 #>     <int> <chr>           <int> <chr>         <int> <chr>     <chr>  <int> <dbl>
 #>  1   2027 league             NA NA               NA ncaa      fg_pc…    NA     0
@@ -98,7 +98,7 @@ Other NCAA MBB loader functions:
 #>  8   2027 league             NA NA               NA ncaa      fg_pc…    NA     7
 #>  9   2027 league             NA NA               NA ncaa      fg_pc…    NA     8
 #> 10   2027 league             NA NA               NA ncaa      fg_pc…    NA     9
-#> # ℹ 84,907 more rows
+#> # ℹ 85,622 more rows
 #> # ℹ 5 more variables: x_hi <dbl>, attempts <int>, successes <int>, rate <dbl>,
 #> #   epa_per_att <dbl>
 # }

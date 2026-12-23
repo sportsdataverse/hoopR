@@ -133,6 +133,41 @@ artifacts
 
   **Load hoopR NBA Stats team strength**
 
+- [`load_nba_stats_dunk_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_dunk_scores.md)
+  :
+
+  **Load hoopR NBA dunk scores**
+
+- [`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md)
+  :
+
+  **Load hoopR NBA handle scores**
+
+- [`load_nba_stats_shot_quality()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shot_quality.md)
+  :
+
+  **Load hoopR NBA shot quality**
+
+- [`load_nba_stats_zone_defense()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_zone_defense.md)
+  :
+
+  **Load hoopR NBA zone defense**
+
+- [`load_nba_stats_game_report_moments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_moments.md)
+  :
+
+  **Load hoopR NBA postgame report moments**
+
+- [`load_nba_stats_game_report_shots()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_shots.md)
+  :
+
+  **Load hoopR NBA postgame report shots**
+
+- [`load_nba_stats_game_report_spotlights()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_spotlights.md)
+  :
+
+  **Load hoopR NBA postgame report spotlights**
+
 - [`update_nba_stats_db()`](https://hoopR.sportsdataverse.org/reference/update_nba_stats_db.md)
   :
 
@@ -208,7 +243,7 @@ engine’s published output on sportsdataverse-data
 
 Functions exported by hoopR to access model-derived datasets
 (player-impact, shot value, tracking value, play types, play context,
-ratings, player-value) published to sportsdataverse-data
+power index, ratings, player-value) published to sportsdataverse-data
 
 - [`load_nba_player_impact()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md)
   [`load_mbb_player_value()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md)
@@ -250,6 +285,11 @@ ratings, player-value) published to sportsdataverse-data
   :
 
   **Load NBA play-context (transition / halfcourt) splits**
+
+- [`load_nba_team_power_index()`](https://hoopR.sportsdataverse.org/reference/load_nba_team_power_index.md)
+  :
+
+  **Load NBA team power index**
 
 - [`load_mbb_team_adjustment_ledger()`](https://hoopR.sportsdataverse.org/reference/load_mbb_team_adjustment_ledger.md)
   :

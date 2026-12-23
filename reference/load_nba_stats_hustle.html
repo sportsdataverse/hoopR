@@ -219,14 +219,21 @@ twins <code>sportsdataverse.nba.load_nba_stats_hustle_player()</code> /
 <p>Other NBA Stats loader functions:
 <code><a href="load_nba_stats_coaches.html">load_nba_stats_coaches()</a></code>,
 <code><a href="load_nba_stats_draft_combine.html">load_nba_stats_draft_combine</a></code>,
+<code><a href="load_nba_stats_dunk_scores.html">load_nba_stats_dunk_scores()</a></code>,
 <code><a href="load_nba_stats_game_matchups.html">load_nba_stats_game_matchups()</a></code>,
+<code><a href="load_nba_stats_game_report_moments.html">load_nba_stats_game_report_moments()</a></code>,
+<code><a href="load_nba_stats_game_report_shots.html">load_nba_stats_game_report_shots()</a></code>,
+<code><a href="load_nba_stats_game_report_spotlights.html">load_nba_stats_game_report_spotlights()</a></code>,
+<code><a href="load_nba_stats_handle_scores.html">load_nba_stats_handle_scores()</a></code>,
 <code><a href="load_nba_stats_injury_report.html">load_nba_stats_injury_report()</a></code>,
 <code><a href="load_nba_stats_leaguedash.html">load_nba_stats_leaguedash()</a></code>,
 <code><a href="load_nba_stats_matchups.html">load_nba_stats_matchups()</a></code>,
 <code><a href="load_nba_stats_metric_curves.html">load_nba_stats_metric_curves()</a></code>,
 <code><a href="load_nba_stats_rolling_windows.html">load_nba_stats_rolling_windows()</a></code>,
+<code><a href="load_nba_stats_shot_quality.html">load_nba_stats_shot_quality()</a></code>,
 <code><a href="load_nba_stats_synergy.html">load_nba_stats_synergy()</a></code>,
-<code><a href="load_nba_stats_team_strength.html">load_nba_stats_team_strength()</a></code></p></div>
+<code><a href="load_nba_stats_team_strength.html">load_nba_stats_team_strength()</a></code>,
+<code><a href="load_nba_stats_zone_defense.html">load_nba_stats_zone_defense()</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -238,14 +245,14 @@ twins <code>sportsdataverse.nba.load_nba_stats_hustle_player()</code> /
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 496 × 31</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    player_id player_name      team_id team_abbreviation   age     g   min</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   1<span style="text-decoration: underline;">643</span>407 AJ Dybantsa   <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>764 WAS                  19    25   864</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   1<span style="text-decoration: underline;">643</span>407 AJ Dybantsa   <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>764 WAS                  19    26   899</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>   1<span style="text-decoration: underline;">631</span>260 AJ Green      <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>749 MIL                  27    29   491</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>   1<span style="text-decoration: underline;">642</span>358 AJ Johnson    <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>740 NOP                  22     4    25</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>    <span style="text-decoration: underline;">203</span>932 Aaron Gordon  <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>746 LAC                  31    24   672</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>   1<span style="text-decoration: underline;">630</span>174 Aaron Nesmith <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>754 IND                  27    26   753</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>   1<span style="text-decoration: underline;">630</span>598 Aaron Wiggins <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>737 ATL                  27    26   667</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>   1<span style="text-decoration: underline;">642</span>846 Ace Bailey    <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>762 UTA                  20    30   920</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   1<span style="text-decoration: underline;">643</span>530 Aday Mara     <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>760 OKC                  21    23   544</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   1<span style="text-decoration: underline;">643</span>530 Aday Mara     <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>760 OKC                  21    24   574</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   1<span style="text-decoration: underline;">641</span>737 Adem Bona     <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>755 PHI                  23    21   301</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   1<span style="text-decoration: underline;">642</span>876 Adou Thiero   <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>747 LAL                  22    12   107</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 486 more rows</span></span>

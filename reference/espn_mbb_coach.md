@@ -66,7 +66,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_coach(coach_id = 32116)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Coach Detail ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-23 03:28:53 UTC
+#> ℹ Data updated: 2026-12-23 18:13:50 UTC
 #> # A tibble: 1 × 12
 #>   coach_id uid         first_name last_name date_of_birth birth_city birth_state
 #>   <chr>    <chr>       <chr>      <chr>     <chr>         <chr>      <chr>      
@@ -77,7 +77,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_coach(coach_id = 52120)
 #> ── ESPN NBA Coach Detail ──────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-23 03:28:54 UTC
+#> ℹ Data updated: 2026-12-23 18:13:50 UTC
 #> # A tibble: 1 × 12
 #>   coach_id uid         first_name last_name date_of_birth birth_city birth_state
 #>   <chr>    <chr>       <chr>      <chr>     <chr>         <chr>      <chr>      

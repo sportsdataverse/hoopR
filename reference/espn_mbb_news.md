@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-23 03:29:18 UTC
-#> # A tibble: 5 × 8
-#>         id type  headline       description published premium link_web league_id
-#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50864113 Recap Tiller's doub… — Bryson T… 2026-12-… FALSE   http://… 41       
-#> 2 50864111 Media Chicago State… Chicago St… 2026-12-… FALSE   https:/… 41       
-#> 3 50864094 Media Purdue Fort W… Purdue For… 2026-12-… FALSE   https:/… 41       
-#> 4 50864060 Recap Skaljac score… — Luke Ska… 2026-12-… FALSE   http://… 41       
-#> 5 50864052 Media St. Thomas (M… St. Thomas… 2026-12-… FALSE   https:/… 41       
+#> ℹ Data updated: 2026-12-23 18:14:06 UTC
+#> # A tibble: 5 × 9
+#>        id type  headline description published premium byline link_web league_id
+#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
+#> 1  5.09e7 Head… Villano… "Villanova… 2026-12-… FALSE   Myron… https:/… 41       
+#> 2  5.09e7 Head… UCLA co… "UCLA men'… 2026-12-… FALSE   NA     https:/… 41       
+#> 3  5.09e7 Head… UConn's… "UConn gua… 2026-12-… FALSE   NA     https:/… 41       
+#> 4  5.09e7 Recap Zack Da… "— Zack Da… 2026-12-… FALSE   NA     http://… 41       
+#> 5  5.09e7 Recap Washing… "— Jamari … 2026-12-… FALSE   NA     http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-23 03:29:18 UTC
+#> ℹ Data updated: 2026-12-23 18:14:06 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Recap Dybants… — AJ Dyban… 2026-12-… FALSE   NA     http://… 46       
-#> 2  5.09e7 Media Toronto… Toronto Ra… 2026-12-… FALSE   NA     https:/… 46       
-#> 3  5.09e7 Media Dunk th… Dunk the H… 2026-12-… FALSE   NA     https:/… 46       
-#> 4  5.09e7 Head… Bucks f… The Milwau… 2026-12-… FALSE   Jamal… https:/… 46       
-#> 5  5.09e7 Head… 76ers, … The 76ers,… 2026-12-… FALSE   Kris … https:/… 46       
+#> 1  5.09e7 Head… 76ers' … As the 76e… 2026-12-… FALSE   Kris … https:/… 46       
+#> 2  5.00e7 Story NBA buz… We have th… 2026-12-… FALSE   ESPN … https:/… 46       
+#> 3  5.09e7 Story LA Clip… The LA Cli… 2026-12-… FALSE   Antho… https:/… 46       
+#> 4  5.09e7 Story NBA Pow… What does … 2026-12-… FALSE   NBA I… https:/… 46       
+#> 5  5.09e7 Story Why Phi… Philly's e… 2026-12-… FALSE   Dave … https:/… 46       
 # }
 ```

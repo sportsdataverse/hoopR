@@ -119,14 +119,21 @@ Python twin `sportsdataverse.nba.load_nba_stats_synergy()`.
 Other NBA Stats loader functions:
 [`load_nba_stats_coaches()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_coaches.md),
 [`load_nba_stats_draft_combine`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_draft_combine.md),
+[`load_nba_stats_dunk_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_dunk_scores.md),
 [`load_nba_stats_game_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_matchups.md),
+[`load_nba_stats_game_report_moments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_moments.md),
+[`load_nba_stats_game_report_shots()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_shots.md),
+[`load_nba_stats_game_report_spotlights()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_spotlights.md),
+[`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
 [`load_nba_stats_leaguedash()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_leaguedash.md),
 [`load_nba_stats_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.md),
 [`load_nba_stats_metric_curves()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_metric_curves.md),
 [`load_nba_stats_rolling_windows()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_rolling_windows.md),
-[`load_nba_stats_team_strength()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_team_strength.md)
+[`load_nba_stats_shot_quality()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shot_quality.md),
+[`load_nba_stats_team_strength()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_team_strength.md),
+[`load_nba_stats_zone_defense()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_zone_defense.md)
 
 ## Examples
 
@@ -135,7 +142,7 @@ Other NBA Stats loader functions:
   try(load_nba_stats_synergy(seasons = most_recent_nba_stats_season(),
                              play_type = "isolation", per_mode = "totals"))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 396 × 27
+#> # A tibble: 398 × 27
 #>    season_id player_id player_name team_id team_abbreviation team_name play_type
 #>    <chr>         <int> <chr>         <int> <chr>             <chr>     <chr>    
 #>  1 22026        201935 James Hard…  1.61e9 CLE               Clevelan… Isolation
@@ -147,8 +154,8 @@ Other NBA Stats loader functions:
 #>  7 22026       1630559 Austin Rea…  1.61e9 LAL               Los Ange… Isolation
 #>  8 22026        203507 Giannis An…  1.61e9 MIA               Miami He… Isolation
 #>  9 22026       1628973 Jalen Brun…  1.61e9 NYK               New York… Isolation
-#> 10 22026        203944 Julius Ran…  1.61e9 BKN               Brooklyn… Isolation
-#> # ℹ 386 more rows
+#> 10 22026       1642843 Cooper Fla…  1.61e9 DAL               Dallas M… Isolation
+#> # ℹ 388 more rows
 #> # ℹ 20 more variables: type_grouping <chr>, percentile <dbl>, gp <int>,
 #> #   poss_pct <dbl>, ppp <dbl>, fg_pct <dbl>, ft_poss_pct <dbl>,
 #> #   tov_poss_pct <dbl>, sf_poss_pct <dbl>, plusone_poss_pct <dbl>,

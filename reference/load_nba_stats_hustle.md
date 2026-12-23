@@ -150,14 +150,21 @@ Python twins `sportsdataverse.nba.load_nba_stats_hustle_player()` /
 Other NBA Stats loader functions:
 [`load_nba_stats_coaches()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_coaches.md),
 [`load_nba_stats_draft_combine`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_draft_combine.md),
+[`load_nba_stats_dunk_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_dunk_scores.md),
 [`load_nba_stats_game_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_matchups.md),
+[`load_nba_stats_game_report_moments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_moments.md),
+[`load_nba_stats_game_report_shots()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_shots.md),
+[`load_nba_stats_game_report_spotlights()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_spotlights.md),
+[`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
 [`load_nba_stats_leaguedash()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_leaguedash.md),
 [`load_nba_stats_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.md),
 [`load_nba_stats_metric_curves()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_metric_curves.md),
 [`load_nba_stats_rolling_windows()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_rolling_windows.md),
+[`load_nba_stats_shot_quality()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shot_quality.md),
 [`load_nba_stats_synergy()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_synergy.md),
-[`load_nba_stats_team_strength()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_team_strength.md)
+[`load_nba_stats_team_strength()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_team_strength.md),
+[`load_nba_stats_zone_defense()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_zone_defense.md)
 
 ## Examples
 
@@ -169,14 +176,14 @@ Other NBA Stats loader functions:
 #> # A tibble: 496 × 31
 #>    player_id player_name      team_id team_abbreviation   age     g   min
 #>        <int> <chr>              <int> <chr>             <dbl> <int> <dbl>
-#>  1   1643407 AJ Dybantsa   1610612764 WAS                  19    25   864
+#>  1   1643407 AJ Dybantsa   1610612764 WAS                  19    26   899
 #>  2   1631260 AJ Green      1610612749 MIL                  27    29   491
 #>  3   1642358 AJ Johnson    1610612740 NOP                  22     4    25
 #>  4    203932 Aaron Gordon  1610612746 LAC                  31    24   672
 #>  5   1630174 Aaron Nesmith 1610612754 IND                  27    26   753
 #>  6   1630598 Aaron Wiggins 1610612737 ATL                  27    26   667
 #>  7   1642846 Ace Bailey    1610612762 UTA                  20    30   920
-#>  8   1643530 Aday Mara     1610612760 OKC                  21    23   544
+#>  8   1643530 Aday Mara     1610612760 OKC                  21    24   574
 #>  9   1641737 Adem Bona     1610612755 PHI                  23    21   301
 #> 10   1642876 Adou Thiero   1610612747 LAL                  22    12   107
 #> # ℹ 486 more rows

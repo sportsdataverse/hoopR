@@ -218,6 +218,7 @@ Other Model Dataset loader functions:
 [`load_nba_playtype()`](https://hoopR.sportsdataverse.org/reference/load_nba_playtype.md),
 [`load_nba_shot_value()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_value.md),
 [`load_nba_shot_xfg()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_xfg.md),
+[`load_nba_team_power_index()`](https://hoopR.sportsdataverse.org/reference/load_nba_team_power_index.md),
 [`load_nba_tracking_value()`](https://hoopR.sportsdataverse.org/reference/load_nba_tracking_value.md)
 
 ## Author

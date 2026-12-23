@@ -53,7 +53,7 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_league_leaders("scoring"))
 #> ── Fox Sports NBA league_leaders ──────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-23 03:30:45 UTC
+#> ℹ Data updated: 2026-12-23 18:15:15 UTC
 #> # A tibble: 75 × 6
 #>    players v2            gp    entity_id min   mpg  
 #>    <chr>   <chr>         <chr> <chr>     <chr> <chr>
@@ -66,7 +66,7 @@ Saiem Gilani
 #>  7 7       D. Queen      31    4154      NA    NA   
 #>  8 8       B. Burries    31    6329      NA    NA   
 #>  9 9       T. Lyles      30    2061      NA    NA   
-#> 10 10      A. Dosunmu    30    3554      NA    NA   
+#> 10 10      T. Young      30    2490      NA    NA   
 #> # ℹ 65 more rows
 # }
 ```

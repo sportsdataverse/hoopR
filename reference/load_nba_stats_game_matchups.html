@@ -185,14 +185,21 @@ twin <code>sportsdataverse.nba.load_nba_stats_game_matchups()</code>.</p>
 <p>Other NBA Stats loader functions:
 <code><a href="load_nba_stats_coaches.html">load_nba_stats_coaches()</a></code>,
 <code><a href="load_nba_stats_draft_combine.html">load_nba_stats_draft_combine</a></code>,
+<code><a href="load_nba_stats_dunk_scores.html">load_nba_stats_dunk_scores()</a></code>,
+<code><a href="load_nba_stats_game_report_moments.html">load_nba_stats_game_report_moments()</a></code>,
+<code><a href="load_nba_stats_game_report_shots.html">load_nba_stats_game_report_shots()</a></code>,
+<code><a href="load_nba_stats_game_report_spotlights.html">load_nba_stats_game_report_spotlights()</a></code>,
+<code><a href="load_nba_stats_handle_scores.html">load_nba_stats_handle_scores()</a></code>,
 <code><a href="load_nba_stats_hustle.html">load_nba_stats_hustle</a></code>,
 <code><a href="load_nba_stats_injury_report.html">load_nba_stats_injury_report()</a></code>,
 <code><a href="load_nba_stats_leaguedash.html">load_nba_stats_leaguedash()</a></code>,
 <code><a href="load_nba_stats_matchups.html">load_nba_stats_matchups()</a></code>,
 <code><a href="load_nba_stats_metric_curves.html">load_nba_stats_metric_curves()</a></code>,
 <code><a href="load_nba_stats_rolling_windows.html">load_nba_stats_rolling_windows()</a></code>,
+<code><a href="load_nba_stats_shot_quality.html">load_nba_stats_shot_quality()</a></code>,
 <code><a href="load_nba_stats_synergy.html">load_nba_stats_synergy()</a></code>,
-<code><a href="load_nba_stats_team_strength.html">load_nba_stats_team_strength()</a></code></p></div>
+<code><a href="load_nba_stats_team_strength.html">load_nba_stats_team_strength()</a></code>,
+<code><a href="load_nba_stats_zone_defense.html">load_nba_stats_zone_defense()</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -201,7 +208,7 @@ twin <code>sportsdataverse.nba.load_nba_stats_game_matchups()</code>.</p>
 <span class="r-in"><span>  <span class="co"># Interactive only: a 5.6 MB file of about 260,000 rows per season.</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">load_nba_stats_game_matchups</span><span class="op">(</span>seasons <span class="op">=</span> <span class="fu"><a href="most_recent_nba_stats_season.html">most_recent_nba_stats_season</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ───────────────────────────────────────────────────────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 84,952 × 50</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 86,991 × 50</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    off_team_id off_team_city off_team_name off_team_tricode off_team_slug</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>  <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>765 Detroit       Pistons       DET              pistons      </span>
@@ -214,7 +221,7 @@ twin <code>sportsdataverse.nba.load_nba_stats_game_matchups()</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>  <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>765 Detroit       Pistons       DET              pistons      </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>  <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>765 Detroit       Pistons       DET              pistons      </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>  <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>765 Detroit       Pistons       DET              pistons      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 84,942 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 86,981 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 45 more variables: def_team_id &lt;int&gt;, side &lt;chr&gt;, off_person_id &lt;int&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   off_first_name &lt;chr&gt;, off_family_name &lt;chr&gt;, off_name_i &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   off_player_slug &lt;chr&gt;, off_position &lt;chr&gt;, off_comment &lt;chr&gt;,</span></span>

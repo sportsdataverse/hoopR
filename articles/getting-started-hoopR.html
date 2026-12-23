@@ -258,7 +258,7 @@ GitHub. Either works for this guide.</p>
 <div class="section level3">
 <h3 id="how-is-hoopr-organized-function-prefixes-and-data-sources">How is hoopR organized? Function prefixes and data sources<a class="anchor" aria-label="anchor" href="#how-is-hoopr-organized-function-prefixes-and-data-sources"></a>
 </h3>
-<p><code>hoopR</code> version 3.2.0 exports 1386 functions. That sounds
+<p><code>hoopR</code> version 3.2.0 exports 1394 functions. That sounds
 like a lot, but the <strong>prefix</strong> of a function name tells you
 where its data comes from, so you only need to learn a dozen
 patterns.</p>
@@ -291,7 +291,7 @@ onward.</td>
 <td><code>load_nba_stats_*()</code></td>
 <td>Data releases built from the NBA Stats API</td>
 <td>Possessions with lineups, shots in the NBA Stats frame, lineups,
-game logs, season stats</td>
+game logs, season stats, dunk, handle and shot-quality scores</td>
 <td>Takes the season <strong>start</strong> year (see below).</td>
 </tr>
 <tr class="odd">
@@ -304,13 +304,14 @@ RAPM</td>
 <tr class="even">
 <td>
 <code><a href="../reference/load_mbb_player_value.html">load_nba_player_impact()</a></code>,
+<code><a href="../reference/load_nba_team_power_index.html">load_nba_team_power_index()</a></code>,
 <code><a href="../reference/load_mbb_player_value.html">load_mbb_ratings()</a></code>,
 <code><a href="../reference/load_mbb_team_adjustment_ledger.html">load_mbb_team_adjustment_ledger()</a></code>,
 <code><a href="../reference/load_mbb_player_value.html">load_mbb_player_value()</a></code>
 </td>
 <td>Model datasets published by the SportsDataverse</td>
-<td>Player impact (RAPM, BPM, WAR), team ratings and the games behind
-them, player box plus-minus</td>
+<td>Player impact (RAPM, BPM, WAR), ESPN’s power index, team ratings and
+the games behind them, player box plus-minus</td>
 <td>See the model articles below.</td>
 </tr>
 <tr class="odd">

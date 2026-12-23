@@ -143,14 +143,21 @@ Python twin `sportsdataverse.nba.load_nba_stats_team_strength()`.
 Other NBA Stats loader functions:
 [`load_nba_stats_coaches()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_coaches.md),
 [`load_nba_stats_draft_combine`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_draft_combine.md),
+[`load_nba_stats_dunk_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_dunk_scores.md),
 [`load_nba_stats_game_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_matchups.md),
+[`load_nba_stats_game_report_moments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_moments.md),
+[`load_nba_stats_game_report_shots()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_shots.md),
+[`load_nba_stats_game_report_spotlights()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_spotlights.md),
+[`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
 [`load_nba_stats_leaguedash()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_leaguedash.md),
 [`load_nba_stats_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.md),
 [`load_nba_stats_metric_curves()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_metric_curves.md),
 [`load_nba_stats_rolling_windows()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_rolling_windows.md),
-[`load_nba_stats_synergy()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_synergy.md)
+[`load_nba_stats_shot_quality()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shot_quality.md),
+[`load_nba_stats_synergy()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_synergy.md),
+[`load_nba_stats_zone_defense()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_zone_defense.md)
 
 ## Examples
 
@@ -166,9 +173,9 @@ Other NBA Stats loader functions:
 #>  3   2027 1610612739    30    13     17  2966     2962  3450    3510        116.
 #>  4   2027 1610612740    31     8     23  3149     3144  3497    3688        112.
 #>  5   2027 1610612741    29    12     17  2936     2928  3333    3456        114.
-#>  6   2027 1610612742    27    16     11  2651     2657  3071    3015        115.
+#>  6   2027 1610612742    28    17     11  2746     2752  3199    3133        116.
 #>  7   2027 1610612743    27    15     12  2684     2691  3119    3106        116.
-#>  8   2027 1610612744    28    15     13  2760     2755  3170    3170        115.
+#>  8   2027 1610612744    29    15     14  2855     2850  3288    3298        115.
 #>  9   2027 1610612745    29    21      8  2804     2810  3423    3174        119.
 #> 10   2027 1610612746    28     5     23  2778     2777  3028    3250        111.
 #> # ℹ 20 more rows

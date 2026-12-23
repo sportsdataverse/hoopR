@@ -36,7 +36,7 @@ lists every function in this family.
 # \donttest{
   try(cba_teams())
 #> ── CBA Teams from data-server.cbaleague.com ───────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-23 03:28:10 UTC
+#> ℹ Data updated: 2026-12-23 18:13:17 UTC
 #> # A tibble: 20 × 4
 #>    club  team_cn_alias   team_id team_logo                                      
 #>    <chr> <chr>             <int> <chr>                                          

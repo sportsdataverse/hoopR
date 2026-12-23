@@ -472,6 +472,25 @@ in full in the sections below.
   (up to 0.03) and when one file of the current season was rebuilt after
   the other. Seasons 2005 on (END years), the same table as in
   sportsdataverse-py; needs `arrow`.
+- Eight loaders for published releases that only sportsdataverse-py
+  could read, with the same names and columns. Seven load the tracking
+  data behind nba.com’s “Inside the Game” (seasons are START years):
+  [`load_nba_stats_dunk_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_dunk_scores.md)
+  (every scored dunk, 2024-25 on),
+  [`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md)
+  (ball-handling segments scored 60 or higher, 2025-26 on),
+  [`load_nba_stats_shot_quality()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shot_quality.md)
+  (expected and actual shooting per qualified shooter, 2025-26 on),
+  [`load_nba_stats_zone_defense()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_zone_defense.md)
+  (zone use and results per team, 2025-26 on), and the postgame reports’
+  [`load_nba_stats_game_report_moments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_moments.md),
+  [`load_nba_stats_game_report_shots()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_shots.md)
+  and
+  [`load_nba_stats_game_report_spotlights()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_spotlights.md)
+  (2026-27 on).
+  [`load_nba_team_power_index()`](https://hoopR.sportsdataverse.org/reference/load_nba_team_power_index.md)
+  loads ESPN’s Basketball Power Index with its projections (END years,
+  2017 on, no 2021; needs `arrow`).
 
 #### **Game story**
 

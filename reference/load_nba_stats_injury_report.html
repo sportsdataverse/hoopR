@@ -185,14 +185,21 @@ twin <code>sportsdataverse.nba.load_nba_stats_injury_report()</code>.</p>
 <p>Other NBA Stats loader functions:
 <code><a href="load_nba_stats_coaches.html">load_nba_stats_coaches()</a></code>,
 <code><a href="load_nba_stats_draft_combine.html">load_nba_stats_draft_combine</a></code>,
+<code><a href="load_nba_stats_dunk_scores.html">load_nba_stats_dunk_scores()</a></code>,
 <code><a href="load_nba_stats_game_matchups.html">load_nba_stats_game_matchups()</a></code>,
+<code><a href="load_nba_stats_game_report_moments.html">load_nba_stats_game_report_moments()</a></code>,
+<code><a href="load_nba_stats_game_report_shots.html">load_nba_stats_game_report_shots()</a></code>,
+<code><a href="load_nba_stats_game_report_spotlights.html">load_nba_stats_game_report_spotlights()</a></code>,
+<code><a href="load_nba_stats_handle_scores.html">load_nba_stats_handle_scores()</a></code>,
 <code><a href="load_nba_stats_hustle.html">load_nba_stats_hustle</a></code>,
 <code><a href="load_nba_stats_leaguedash.html">load_nba_stats_leaguedash()</a></code>,
 <code><a href="load_nba_stats_matchups.html">load_nba_stats_matchups()</a></code>,
 <code><a href="load_nba_stats_metric_curves.html">load_nba_stats_metric_curves()</a></code>,
 <code><a href="load_nba_stats_rolling_windows.html">load_nba_stats_rolling_windows()</a></code>,
+<code><a href="load_nba_stats_shot_quality.html">load_nba_stats_shot_quality()</a></code>,
 <code><a href="load_nba_stats_synergy.html">load_nba_stats_synergy()</a></code>,
-<code><a href="load_nba_stats_team_strength.html">load_nba_stats_team_strength()</a></code></p></div>
+<code><a href="load_nba_stats_team_strength.html">load_nba_stats_team_strength()</a></code>,
+<code><a href="load_nba_stats_zone_defense.html">load_nba_stats_zone_defense()</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -200,7 +207,7 @@ twin <code>sportsdataverse.nba.load_nba_stats_injury_report()</code>.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">load_nba_stats_injury_report</span><span class="op">(</span>seasons <span class="op">=</span> <span class="fu"><a href="most_recent_nba_stats_season.html">most_recent_nba_stats_season</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ───────────────────────────────────────────────────────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 122,284 × 17</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 124,836 × 17</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    season report_datetime     game_date  game_time report_matchup away_team_abbr</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   <span style="text-decoration: underline;">2</span>027 2026-10-19 <span style="color: #949494;">00:00:00</span> 2026-10-20 03:00 (E… BOS@DET        BOS           </span>
@@ -213,7 +220,7 @@ twin <code>sportsdataverse.nba.load_nba_stats_injury_report()</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   <span style="text-decoration: underline;">2</span>027 2026-10-19 <span style="color: #949494;">15:45:00</span> 2026-10-20 03:00 (E… BOS@DET        BOS           </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   <span style="text-decoration: underline;">2</span>027 2026-10-19 <span style="color: #949494;">15:45:00</span> 2026-10-20 09:30 (E… OKC@SAS        OKC           </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   <span style="text-decoration: underline;">2</span>027 2026-10-19 <span style="color: #949494;">15:45:00</span> 2026-10-20 09:30 (E… OKC@SAS        OKC           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 122,274 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 124,826 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 11 more variables: home_team_abbr &lt;chr&gt;, team &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   report_player_name &lt;chr&gt;, current_status &lt;chr&gt;, reason &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   category &lt;chr&gt;, previous_status &lt;chr&gt;, game_id &lt;chr&gt;, team_id &lt;int&gt;,</span></span>
