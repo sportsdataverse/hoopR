@@ -42,7 +42,7 @@ library(ggplot2)
 
 season <- 2026
 pbp <- load_mbb_pbp(seasons = season) |>
-  select(game_id, period_number, start_period_seconds_remaining, home_score, away_score,
+  select(game_id, order_index, period_number, start_period_seconds_remaining, home_score, away_score,
          home_team_abbrev, away_team_abbrev, home_win_prob, pregame_home_prob)
 
 # realized outcome for each game, from the team box scores
@@ -178,6 +178,7 @@ comeback
 # elapsed time from the period clock: two 20-minute halves, then 5-minute overtimes
 game <- wp |>
   filter(game_id == comeback$game_id) |>
+  arrange(order_index) |> # the corrected play order: ESPN writes some plays late
   mutate(elapsed_min = if_else(
     period_number <= 2,
     (period_number - 1) * 20 + (1200 - start_period_seconds_remaining) / 60,
@@ -198,7 +199,7 @@ ggplot(game, aes(elapsed_min, home_win_prob)) +
   theme_minimal()
 ```
 
-The change in `home_win_prob` from one play to the next is **win probability added (WPA)**, a natural way to rank the most important plays of a game: `mutate(wpa = home_win_prob - lag(home_win_prob))` within a game.
+The change in `home_win_prob` from one play to the next is **win probability added (WPA)**, a natural way to rank the most important plays of a game: `arrange(order_index) |> mutate(wpa = home_win_prob - lag(home_win_prob))` within a game.
 
 ## Limitations
 
