@@ -71,13 +71,20 @@ The publishing pipeline,
 Other NBA Stats loader functions:
 \code{\link[=load_nba_stats_coaches]{load_nba_stats_coaches()}},
 \code{\link{load_nba_stats_draft_combine}},
+\code{\link[=load_nba_stats_dunk_scores]{load_nba_stats_dunk_scores()}},
 \code{\link[=load_nba_stats_game_matchups]{load_nba_stats_game_matchups()}},
+\code{\link[=load_nba_stats_game_report_moments]{load_nba_stats_game_report_moments()}},
+\code{\link[=load_nba_stats_game_report_shots]{load_nba_stats_game_report_shots()}},
+\code{\link[=load_nba_stats_game_report_spotlights]{load_nba_stats_game_report_spotlights()}},
+\code{\link[=load_nba_stats_handle_scores]{load_nba_stats_handle_scores()}},
 \code{\link{load_nba_stats_hustle}},
 \code{\link[=load_nba_stats_injury_report]{load_nba_stats_injury_report()}},
 \code{\link[=load_nba_stats_leaguedash]{load_nba_stats_leaguedash()}},
 \code{\link[=load_nba_stats_matchups]{load_nba_stats_matchups()}},
 \code{\link[=load_nba_stats_rolling_windows]{load_nba_stats_rolling_windows()}},
+\code{\link[=load_nba_stats_shot_quality]{load_nba_stats_shot_quality()}},
 \code{\link[=load_nba_stats_synergy]{load_nba_stats_synergy()}},
-\code{\link[=load_nba_stats_team_strength]{load_nba_stats_team_strength()}}
+\code{\link[=load_nba_stats_team_strength]{load_nba_stats_team_strength()}},
+\code{\link[=load_nba_stats_zone_defense]{load_nba_stats_zone_defense()}}
 }
 \concept{NBA Stats loader functions}

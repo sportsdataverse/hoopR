@@ -291,6 +291,13 @@ reference:
       - '`load_nba_stats_rolling_windows`'
       - '`load_nba_stats_synergy`'
       - '`load_nba_stats_team_strength`'
+      - '`load_nba_stats_dunk_scores`'
+      - '`load_nba_stats_handle_scores`'
+      - '`load_nba_stats_shot_quality`'
+      - '`load_nba_stats_zone_defense`'
+      - '`load_nba_stats_game_report_moments`'
+      - '`load_nba_stats_game_report_shots`'
+      - '`load_nba_stats_game_report_spotlights`'
       - '`update_nba_stats_db`'
   - subtitle: Men's College Basketball Data Functions
     desc: Functions exported by hoopR to access the hoopR-data repository's Men's College Basketball Data
@@ -328,7 +335,7 @@ reference:
       - '`load_ncaa_mbb_schedule`'
       - '`load_ncaa_mbb_team_ids`'
   - subtitle: Model Dataset Loaders
-    desc: Functions exported by hoopR to access model-derived datasets (player-impact, shot value, tracking value, play types, play context, ratings, player-value) published to sportsdataverse-data
+    desc: Functions exported by hoopR to access model-derived datasets (player-impact, shot value, tracking value, play types, play context, power index, ratings, player-value) published to sportsdataverse-data
     contents:
       - '`load_nba_player_impact`'
       - '`load_nba_current_impact`'
@@ -340,6 +347,7 @@ reference:
       - '`load_nba_play_context_lineup`'
       - '`load_nba_play_context_player`'
       - '`load_nba_play_context_shots`'
+      - '`load_nba_team_power_index`'
       - '`load_mbb_player_value`'
       - '`load_mbb_ratings`'
       - '`load_mbb_team_adjustment_ledger`'

@@ -26,7 +26,7 @@
 # read that is not a 404 still warns, as in rds_from_url(). `id_cols` are cast
 # to integer with .ids_as_integer() in each file before the bind.
 .load_release_assets <- function(fn, tag, assets, seasons, first, last, default = FALSE,
-                                 offset = 1L, ext = "parquet", id_cols = NULL,
+                                 offset = 1L, ext = "parquet", id_cols = NULL, gaps = NULL,
                                  dbConnection = NULL, tablename = NULL, ...) {
   # arrow.int64_downcast = TRUE: an int64 column whose values fit is read as
   # integer, as `return_columns` documents, even when the caller set it FALSE.
@@ -37,7 +37,7 @@
   url_of <- function(s, stem) paste0(.sdv_release_base, tag, "/", stem, "_", s + offset, ".", ext)
   # A season counts as published when any requested file is (the newest
   # season can have its regular-season files before its playoffs files).
-  seasons <- .loader_seasons(seasons, first, last, fn = fn,
+  seasons <- .loader_seasons(seasons, first, last, gaps = gaps, fn = fn,
                              url_for = function(s) {
                                vapply(assets, function(a) url_of(s, a$stem), "")
                              },
@@ -693,5 +693,319 @@ load_nba_stats_team_strength <- function(seasons = most_recent_nba_stats_season(
                        list(list(stem = "team_strength", stamps = list())), seasons,
                        first = 1996, last = most_recent_nba_stats_season(),
                        default = missing(seasons), ext = "rds",
+                       dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+#' **Load hoopR NBA dunk scores**
+#' @name load_nba_stats_dunk_scores
+NULL
+#' @title
+#' **Load NBA dunk scores from the data repo**
+#' @rdname load_nba_stats_dunk_scores
+#' @description Loads the `nba_stats_dunk_scores` release: one row per dunk
+#'   with nba.com's dunk score, its four subscores, the ball and player
+#'   tracking behind them, the alley-oop passer or the shooter whose miss was
+#'   tipped in, and how hard the dunk was contested, from the
+#'   `dunkscoreleaders` endpoint of nba.com's "Inside the Game". Every dunk is
+#'   listed, not a leaderboard. The current season is refreshed nightly.
+#'
+#'   `event_num` does not identify a row: a few `(game_id, event_num)` pairs
+#'   carry two different dunks by the same player, and a few dunks appear twice
+#'   as identical rows (`unique()` drops those). Physical measurements with no
+#'   published unit are passed through as nba.com sends them.
+#' @param seasons A vector of 4-digit years -- the season's **START** year
+#'   (e.g. `2026` for the 2026-27 season). Published coverage starts at
+#'   2024 (2024-25). Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_nba_stats_dunk_scores", unit = "dunk", db = TRUE)
+#' @source The `nba_stats_dunk_scores` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_dunk_scores>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @seealso The publishing pipeline,
+#'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
+#'   twin `sportsdataverse.nba.load_nba_stats_dunk_scores()`.
+#' @export
+#' @family NBA Stats loader functions
+#' @examples
+#' \donttest{
+#'   try(load_nba_stats_dunk_scores(seasons = most_recent_nba_stats_season()))
+#' }
+load_nba_stats_dunk_scores <- function(seasons = most_recent_nba_stats_season(),
+                                       ...,
+                                       dbConnection = NULL, tablename = NULL) {
+  .load_release_assets("load_nba_stats_dunk_scores", "nba_stats_dunk_scores",
+                       list(list(stem = "dunk_scores", stamps = list())), seasons,
+                       first = 2024, last = most_recent_nba_stats_season(),
+                       default = missing(seasons), ext = "rds",
+                       id_cols = c("player_id", "team_id", "passer_id", "shooter_id"),
+                       dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+#' **Load hoopR NBA handle scores**
+#' @name load_nba_stats_handle_scores
+NULL
+#' @title
+#' **Load NBA handle scores from the data repo**
+#' @rdname load_nba_stats_handle_scores
+#' @description Loads the `nba_stats_handle_scores` release: one row per ball
+#'   handler's possession segment that nba.com scored 60 or higher, with the
+#'   score, dribble moves, distance, speed, defender distance and links to the
+#'   clip (`video_*`), from the `handlescore` endpoint of nba.com's "Inside the
+#'   Game". The current season is refreshed nightly.
+#'
+#'   Only handles scoring 60 or more are published, so the rows are highlights:
+#'   averages over them do not describe a player's usual handle.
+#' @param seasons A vector of 4-digit years -- the season's **START** year
+#'   (e.g. `2026` for the 2026-27 season). Published coverage starts at
+#'   2025 (2025-26). Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_nba_stats_handle_scores", unit = "ball handler's possession segment", db = TRUE)
+#' @source The `nba_stats_handle_scores` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_handle_scores>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @seealso The publishing pipeline,
+#'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
+#'   twin `sportsdataverse.nba.load_nba_stats_handle_scores()`.
+#' @export
+#' @family NBA Stats loader functions
+#' @examples
+#' \donttest{
+#'   try(load_nba_stats_handle_scores(seasons = most_recent_nba_stats_season()))
+#' }
+load_nba_stats_handle_scores <- function(seasons = most_recent_nba_stats_season(),
+                                         ...,
+                                         dbConnection = NULL, tablename = NULL) {
+  .load_release_assets("load_nba_stats_handle_scores", "nba_stats_handle_scores",
+                       list(list(stem = "handle_scores", stamps = list())), seasons,
+                       first = 2025, last = most_recent_nba_stats_season(),
+                       default = missing(seasons), ext = "rds",
+                       id_cols = c("player_id", "team_id", "home_team_id",
+                                   "away_team_id"),
+                       dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+#' **Load hoopR NBA shot quality**
+#' @name load_nba_stats_shot_quality
+NULL
+#' @title
+#' **Load NBA shot quality from the data repo**
+#' @rdname load_nba_stats_shot_quality
+#' @description Loads the `nba_stats_shot_quality` release: one row per
+#'   qualified shooter per season type with nba.com's average shot quality (the
+#'   expected field-goal percentage of his shots) overall, on makes and on
+#'   misses, for two- and three-pointers, his shooting above it, and the ranks
+#'   of each, from the `shotqualityleaders` endpoint of nba.com's "Inside the
+#'   Game". The current season is refreshed nightly.
+#'
+#'   The endpoint lists only players above its own volume bar, so a missing
+#'   player was below the bar, not untracked.
+#' @param seasons A vector of 4-digit years -- the season's **START** year
+#'   (e.g. `2026` for the 2026-27 season). Published coverage starts at
+#'   2025 (2025-26). Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_nba_stats_shot_quality", unit = "qualified shooter per season type", db = TRUE)
+#' @source The `nba_stats_shot_quality` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_shot_quality>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @seealso The publishing pipeline,
+#'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
+#'   twin `sportsdataverse.nba.load_nba_stats_shot_quality()`.
+#' @export
+#' @family NBA Stats loader functions
+#' @examples
+#' \donttest{
+#'   try(load_nba_stats_shot_quality(seasons = most_recent_nba_stats_season()))
+#' }
+load_nba_stats_shot_quality <- function(seasons = most_recent_nba_stats_season(),
+                                        ...,
+                                        dbConnection = NULL, tablename = NULL) {
+  .load_release_assets("load_nba_stats_shot_quality", "nba_stats_shot_quality",
+                       list(list(stem = "shot_quality", stamps = list())), seasons,
+                       first = 2025, last = most_recent_nba_stats_season(),
+                       default = missing(seasons), ext = "rds",
+                       id_cols = c("player_id", "team_id"),
+                       dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+#' **Load hoopR NBA zone defense**
+#' @name load_nba_stats_zone_defense
+NULL
+#' @title
+#' **Load NBA zone defense from the data repo**
+#' @rdname load_nba_stats_zone_defense
+#' @description Loads the `nba_stats_zone_defense` release: how often each team
+#'   played or faced a zone, and points per possession, shot mix, turnovers and
+#'   rebounding with and without one, from the `zonedefenseteamleaders`
+#'   endpoint of nba.com's "Inside the Game". `type` says which side a row
+#'   measures: `defense` is the team playing zone, `offense` is the team facing
+#'   one. The current season is refreshed nightly.
+#'
+#'   Ranks are within a season type and `type`, and 1 is always the highest
+#'   value, including for turnover rates and points per possession.
+#' @param seasons A vector of 4-digit years -- the season's **START** year
+#'   (e.g. `2026` for the 2026-27 season). Published coverage starts at
+#'   2025 (2025-26). Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_nba_stats_zone_defense", unit = "team per season type per `type`", db = TRUE)
+#' @source The `nba_stats_zone_defense` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_zone_defense>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @seealso The publishing pipeline,
+#'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
+#'   twin `sportsdataverse.nba.load_nba_stats_zone_defense()`.
+#' @export
+#' @family NBA Stats loader functions
+#' @examples
+#' \donttest{
+#'   try(load_nba_stats_zone_defense(seasons = most_recent_nba_stats_season()))
+#' }
+load_nba_stats_zone_defense <- function(seasons = most_recent_nba_stats_season(),
+                                        ...,
+                                        dbConnection = NULL, tablename = NULL) {
+  .load_release_assets("load_nba_stats_zone_defense", "nba_stats_zone_defense",
+                       list(list(stem = "zone_defense", stamps = list())), seasons,
+                       first = 2025, last = most_recent_nba_stats_season(),
+                       default = missing(seasons), ext = "rds",
+                       id_cols = c("team_id"),
+                       dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+#' **Load hoopR NBA postgame report moments**
+#' @name load_nba_stats_game_report_moments
+NULL
+#' @title
+#' **Load NBA postgame report moments from the data repo**
+#' @rdname load_nba_stats_game_report_moments
+#' @description Loads the `nba_stats_game_report_moments` release: the key
+#'   moments of nba.com's "Inside the Game" postgame reports, five per game
+#'   (four on a few), each with its headline, write-up, category, player and
+#'   clip links. The reports start with 2026-27 and cover preseason,
+#'   regular-season and NBA Cup final games. The current season is refreshed
+#'   nightly.
+#'
+#'   `event_num` is the play-by-play event number of the moment's play.
+#' @param seasons A vector of 4-digit years -- the season's **START** year
+#'   (e.g. `2026` for the 2026-27 season). Published coverage starts at
+#'   2026 (2026-27). Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_nba_stats_game_report_moments", unit = "moment per game", db = TRUE)
+#' @source The `nba_stats_game_report_moments` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_game_report_moments>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @seealso The publishing pipeline,
+#'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
+#'   twin `sportsdataverse.nba.load_nba_stats_game_report_moments()`.
+#' @export
+#' @family NBA Stats loader functions
+#' @examples
+#' \donttest{
+#'   try(load_nba_stats_game_report_moments(seasons = most_recent_nba_stats_season()))
+#' }
+load_nba_stats_game_report_moments <- function(seasons = most_recent_nba_stats_season(),
+                                               ...,
+                                               dbConnection = NULL, tablename = NULL) {
+  .load_release_assets("load_nba_stats_game_report_moments", "nba_stats_game_report_moments",
+                       list(list(stem = "game_report_moments", stamps = list())), seasons,
+                       first = 2026, last = most_recent_nba_stats_season(),
+                       default = missing(seasons), ext = "rds",
+                       id_cols = c("player_id"),
+                       dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+#' **Load hoopR NBA postgame report shots**
+#' @name load_nba_stats_game_report_shots
+NULL
+#' @title
+#' **Load NBA postgame report shots from the data repo**
+#' @rdname load_nba_stats_game_report_shots
+#' @description Loads the `nba_stats_game_report_shots` release: every
+#'   field-goal attempt of nba.com's "Inside the Game" postgame reports with
+#'   the shooter, the closest defender, tracking attributes of the shot and
+#'   contest, and nba.com's expected field-goal percentage. The reports start
+#'   with 2026-27 and include preseason games. The current season is refreshed
+#'   nightly.
+#'
+#'   A few shots appear twice as identical rows (`unique()` drops them).
+#'   Preseason games against clubs outside the NBA carry those clubs' own team
+#'   and player ids.
+#' @param seasons A vector of 4-digit years -- the season's **START** year
+#'   (e.g. `2026` for the 2026-27 season). Published coverage starts at
+#'   2026 (2026-27). Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_nba_stats_game_report_shots", unit = "field-goal attempt", db = TRUE)
+#' @source The `nba_stats_game_report_shots` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_game_report_shots>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @seealso The publishing pipeline,
+#'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
+#'   twin `sportsdataverse.nba.load_nba_stats_game_report_shots()`.
+#' @export
+#' @family NBA Stats loader functions
+#' @examples
+#' \donttest{
+#'   try(load_nba_stats_game_report_shots(seasons = most_recent_nba_stats_season()))
+#' }
+load_nba_stats_game_report_shots <- function(seasons = most_recent_nba_stats_season(),
+                                             ...,
+                                             dbConnection = NULL, tablename = NULL) {
+  .load_release_assets("load_nba_stats_game_report_shots", "nba_stats_game_report_shots",
+                       list(list(stem = "game_report_shots", stamps = list())), seasons,
+                       first = 2026, last = most_recent_nba_stats_season(),
+                       default = missing(seasons), ext = "rds",
+                       id_cols = c("shooter_player_id", "shooter_team_id",
+                                   "defender_player_id",
+                                   "defender_team_id"),
+                       dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+#' **Load hoopR NBA postgame report spotlights**
+#' @name load_nba_stats_game_report_spotlights
+NULL
+#' @title
+#' **Load NBA postgame report spotlights from the data repo**
+#' @rdname load_nba_stats_game_report_spotlights
+#' @description Loads the `nba_stats_game_report_spotlights` release: the
+#'   player spotlights of nba.com's "Inside the Game" postgame reports, one row
+#'   per game, module and side. `module` is `gravity`, `leverage` or
+#'   `defensive`, and only that module's columns are filled. The reports start
+#'   with 2026-27 and include preseason games. The current season is refreshed
+#'   nightly.
+#'
+#'   `leverage_overall` is on two scales: most rows are a tenth of the figure
+#'   nba.com's write-up quotes, and some early preseason rows carry the quoted
+#'   figure. A few games have no gravity rows.
+#' @param seasons A vector of 4-digit years -- the season's **START** year
+#'   (e.g. `2026` for the 2026-27 season). Published coverage starts at
+#'   2026 (2026-27). Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_nba_stats_game_report_spotlights", unit = "game per spotlight module per side", db = TRUE)
+#' @source The `nba_stats_game_report_spotlights` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_game_report_spotlights>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @seealso The publishing pipeline,
+#'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
+#'   twin `sportsdataverse.nba.load_nba_stats_game_report_spotlights()`.
+#' @export
+#' @family NBA Stats loader functions
+#' @examples
+#' \donttest{
+#'   try(load_nba_stats_game_report_spotlights(seasons = most_recent_nba_stats_season()))
+#' }
+load_nba_stats_game_report_spotlights <- function(seasons = most_recent_nba_stats_season(),
+                                                  ...,
+                                                  dbConnection = NULL, tablename = NULL) {
+  .load_release_assets("load_nba_stats_game_report_spotlights", "nba_stats_game_report_spotlights",
+                       list(list(stem = "game_report_spotlights", stamps = list())), seasons,
+                       first = 2026, last = most_recent_nba_stats_season(),
+                       default = missing(seasons), ext = "rds",
+                       id_cols = c("player_id", "team_id", "matchup_player_id",
+                                   "matchup_team_id"),
                        dbConnection = dbConnection, tablename = tablename, ...)
 }

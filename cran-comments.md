@@ -69,6 +69,8 @@ full list of changes is in NEWS.md. The main additions:
   the error body. A stats.nba.com result set with headers and no rows keeps
   its columns. `nba_defensehub()` and the two box score similarity wrappers
   are defunct: their endpoints answer HTTP 500 or 400 for every parameter set.
+* Eight more release loaders: seven `load_nba_stats_*()` for nba.com's
+  "Inside the Game" tracking data and `load_nba_team_power_index()`.
 * The NBA crosswalk loaders, and the new `load_nba_stats_metric_curves()`
   and `load_nba_stats_rolling_windows()`, return the NBA Stats team and
   player ids as integer, like the other `load_nba_stats_*()` loaders, and
