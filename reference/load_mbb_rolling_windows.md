@@ -97,7 +97,7 @@ Other hoopR Loader Functions:
 # \donttest{
   try(load_mbb_rolling_windows(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 19,266 × 21
+#> # A tibble: 19,318 × 21
 #>    season entity_type entity_id entity_name  team_id metric window_unit window_n
 #>     <int> <chr>           <int> <chr>          <int> <chr>  <chr>          <int>
 #>  1   2027 player        4398147 John Carter…    2166 fg3_p… fg3a              50
@@ -110,7 +110,7 @@ Other hoopR Loader Functions:
 #>  8   2027 player        4432741 Dior Johnson    2116 fg3_p… fg3a              50
 #>  9   2027 player        4433038 Liam McChes…    2363 fg3_p… fg3a              50
 #> 10   2027 player        4433257 Quincy Allen    2545 fg3_p… fg3a              50
-#> # ℹ 19,256 more rows
+#> # ℹ 19,308 more rows
 #> # ℹ 13 more variables: cur <dbl>, prev <dbl>, season_start <dbl>,
 #> #   career_baseline <dbl>, delta_prev <dbl>, delta_season <dbl>,
 #> #   delta_career <dbl>, delta_prev_rank <int>, n <int>, qualified <lgl>,

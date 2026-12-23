@@ -61,8 +61,9 @@ mbb_second_chance_plays(pbp)
   `shooting_play`, `scoring_play`, `home_score`, `away_score`,
   `home_team_id` and `away_team_id`; `points_attempted` is used where
   present (otherwise the text, and `x_legacy` / `y_legacy` where
-  present, mark a three). Each game's plays are read in
-  `game_play_number` order.
+  present, mark a three). Each game's plays are read in `order_index`
+  order (the corrected play order the releases carry) where every play
+  of the game has a distinct one, else in `game_play_number` order.
 
 ## Value
 
@@ -103,7 +104,7 @@ Other second-chance stats:
 pbp <- load_nba_pbp(2025)
 sc <- nba_second_chance_plays(pbp[pbp$game_id == 401705034, ])
 sc[sc$is_second_chance_play %in% TRUE, c("text", "chance_number", "sc_play_pts")]
-#> # A tibble: 56 × 3
+#> # A tibble: 57 × 3
 #>    text                                                chance_number sc_play_pts
 #>    <chr>                                                       <int>       <int>
 #>  1 Deni Avdija misses 14-foot jumper                               2           0
@@ -116,7 +117,7 @@ sc[sc$is_second_chance_play %in% TRUE, c("text", "chance_number", "sc_play_pts")
 #>  8 Rui Hachimura loose ball foul                                   2           0
 #>  9 Dalton Knecht enters the game for Rui Hachimura                 2           0
 #> 10 Shaedon Sharpe makes driving layup (Scoot Henderso…             2           2
-#> # ℹ 46 more rows
+#> # ℹ 47 more rows
 pbp <- load_mbb_pbp(2025)
 mbb_second_chance_plays(pbp[pbp$game_id == 401721104, ])
 #> # A tibble: 447 × 166

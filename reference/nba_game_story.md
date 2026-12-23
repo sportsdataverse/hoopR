@@ -66,7 +66,9 @@ mbb_game_story(pbp, team_box, player_box, regulation_periods = NULL)
   `game_play_number`, `period_number`, `clock_display_value`, `team_id`,
   `text`, `home_score` and `away_score`; `wp_delta` (the home win
   probability after the play less before it) and `season` are used where
-  present.
+  present. Each game's plays are read in `order_index` order (the
+  corrected play order the releases carry) where every play of the game
+  has a distinct one, else in `game_play_number` order.
 
 - team_box:
 
@@ -148,7 +150,7 @@ id, which is character (college play ids pass 2^53), as in
 | col_name | type | description |
 | game_id | integer | The game's ESPN game id. |
 | play_id | character | ESPN play id. |
-| order | integer | The play's `game_play_number`. |
+| order | integer | The play's place in its game: its `game_play_number`, or in a game whose play order the release corrected (`order_index`), the `game_play_number` of that place. Join to the plays by `play_id`, not by this. |
 | period | integer | Period of the play (after regulation: overtime). |
 | clock | character | Game clock of the play as ESPN shows it. |
 | team_id | integer | Team credited with the play. |

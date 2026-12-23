@@ -166,20 +166,20 @@ Other NBA Stats loader functions:
   try(load_nba_stats_hustle_player(seasons = most_recent_nba_stats_season(),
                                    season_type = "regular-season", per_mode = "totals"))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 495 × 31
+#> # A tibble: 496 × 31
 #>    player_id player_name      team_id team_abbreviation   age     g   min
 #>        <int> <chr>              <int> <chr>             <dbl> <int> <dbl>
 #>  1   1643407 AJ Dybantsa   1610612764 WAS                  19    25   864
-#>  2   1631260 AJ Green      1610612749 MIL                  27    28   459
+#>  2   1631260 AJ Green      1610612749 MIL                  27    29   491
 #>  3   1642358 AJ Johnson    1610612740 NOP                  22     4    25
-#>  4    203932 Aaron Gordon  1610612746 LAC                  31    23   649
-#>  5   1630174 Aaron Nesmith 1610612754 IND                  27    25   720
+#>  4    203932 Aaron Gordon  1610612746 LAC                  31    24   672
+#>  5   1630174 Aaron Nesmith 1610612754 IND                  27    26   753
 #>  6   1630598 Aaron Wiggins 1610612737 ATL                  27    26   667
 #>  7   1642846 Ace Bailey    1610612762 UTA                  20    30   920
 #>  8   1643530 Aday Mara     1610612760 OKC                  21    23   544
-#>  9   1641737 Adem Bona     1610612755 PHI                  23    20   277
+#>  9   1641737 Adem Bona     1610612755 PHI                  23    21   301
 #> 10   1642876 Adou Thiero   1610612747 LAL                  22    12   107
-#> # ℹ 485 more rows
+#> # ℹ 486 more rows
 #> # ℹ 24 more variables: contested_shots <int>, contested_shots_2_pt <int>,
 #> #   contested_shots_3_pt <int>, deflections <int>, charges_drawn <int>,
 #> #   screen_assists <int>, screen_ast_pts <int>,

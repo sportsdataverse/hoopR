@@ -76,8 +76,8 @@ lists every function in this family.
   try(tbf_pbp(match_id = 346279))
 #> Error in tbf_pbp(match_id = 346279) : 
 #>   miniappapi.tbf.org.tr/webapi-service/api/Match/mac-header answered HTTP
-#> 403: <!DOCTYPE html><html lang="en-US"><head><title>Just a
-#> moment...</title><meta http-equiv="Content-Type" content="text/html;
-#> charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta nam
+#> 403: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie"
+#> lang="en-US"> <![endif]--> <!--[if IE 7]> <html class="no-js ie7 oldie"
+#> lang="en-US"> <![endif]--> <!--[if IE 8]> <html class="no-js ie8
 # }
 ```

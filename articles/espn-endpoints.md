@@ -173,12 +173,12 @@ head(mbb_news[, c("headline", "published")])
 #> # A tibble: 6 × 2
 #>   headline                                                             published
 #>   <chr>                                                                <chr>    
-#> 1 Joseph and Dayton host SE Louisiana                                  2026-12-…
-#> 2 Marquette faces Butler after Stevens' 20-point performance           2026-12-…
-#> 3 New Mexico Lobos square off against the Boise State Broncos          2026-12-…
-#> 4 Wagner and NJIT meet for out-of-conference matchup                   2026-12-…
-#> 5 Oregon State Beavers and the Santa Clara Broncos square off in San … 2026-12-…
-#> 6 Arizona State hosts Idaho following Kennison's 20-point showing      2026-12-…
+#> 1 Little Rock vs. Memphis Tigers: Game Highlights                      2026-12-…
+#> 2 Nolan Winter scores 14 points, Wisconsin beats Purdue Fort Wayne 71… 2026-12-…
+#> 3 Houston Christian vs. TCU Horned Frogs: Game Highlights              2026-12-…
+#> 4 Tiller's double-double helps Missouri snap 5-game skid with 71-48 w… 2026-12-…
+#> 5 Chicago State Cougars vs. Missouri Tigers: Game Highlights           2026-12-…
+#> 6 Purdue Fort Wayne Mastodons vs. Wisconsin Badgers: Game Highlights   2026-12-…
 
 # 2025 MBB season calendar
 mbb_cal <- espn_mbb_calendar(season = 2025)
@@ -312,11 +312,11 @@ glimpse(bio)
 #>   ..$ birth_city    : chr "New Castle"
 #>   ..$ birth_state   : chr "IN"
 #>   ..$ birth_country : chr "USA"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-22 11:07:30"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-23 03:42:52"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
 #>  $ Team    : hoopR_dt [1 × 1] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&region=us"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-22 11:07:30"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-23 03:42:52"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
 #>  $ Position: hoopR_dt [1 × 5] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
@@ -324,22 +324,22 @@ glimpse(bio)
 #>   ..$ display_name: chr "Forward"
 #>   ..$ abbreviation: chr "F"
 #>   ..$ leaf        : logi FALSE
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-22 11:07:30"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-23 03:42:52"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
 #>  $ Status  : hoopR_dt [1 × 4] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
 #>   ..$ name        : chr "Inactive"
 #>   ..$ type        : chr "inactive"
 #>   ..$ abbreviation: chr "Inactive"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-22 11:07:30"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-23 03:42:52"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
 #>  $ College : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-22 11:07:30"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-23 03:42:52"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
 #>  $ Draft   : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-22 11:07:30"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-23 03:42:52"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)

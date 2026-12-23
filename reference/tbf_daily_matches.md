@@ -90,8 +90,8 @@ lists every function in this family.
   try(tbf_daily_matches(match_date = "2026-10-11"))
 #> Error in tbf_daily_matches(match_date = "2026-10-11") : 
 #>   miniappapi.tbf.org.tr/webapi-service/api/Match/get-daily-matches
-#> answered HTTP 403: <!DOCTYPE html><html lang="en-US"><head><title>Just a
-#> moment...</title><meta http-equiv="Content-Type" content="text/html;
-#> charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta nam
+#> answered HTTP 403: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6
+#> oldie" lang="en-US"> <![endif]--> <!--[if IE 7]> <html class="no-js ie7 oldie"
+#> lang="en-US"> <![endif]--> <!--[if IE 8]> <html class="no-js ie8
 # }
 ```

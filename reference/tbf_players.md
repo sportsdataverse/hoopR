@@ -83,8 +83,8 @@ lists every function in this family.
   try(tbf_players(competition = "bsl", season = 2027))
 #> Error in tbf_players(competition = "bsl", season = 2027) : 
 #> miniappapi.tbf.org.tr/webapi-service/api/League/get-leagues-and-seasons-by-prefix
-#> answered HTTP 403: <!DOCTYPE html><html lang="en-US"><head><title>Just a
-#> moment...</title><meta http-equiv="Content-Type" content="text/html;
-#> charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta nam
+#> answered HTTP 403: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6
+#> oldie" lang="en-US"> <![endif]--> <!--[if IE 7]> <html class="no-js ie7 oldie"
+#> lang="en-US"> <![endif]--> <!--[if IE 8]> <html class="no-js ie8
 # }
 ```

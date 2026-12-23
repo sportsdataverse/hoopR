@@ -228,7 +228,9 @@ or <code><a href="load_mbb_pbp.html">load_mbb_pbp()</a></code> (a <code>data.fra
 <code>home_score</code>, <code>away_score</code>, <code>home_team_id</code> and <code>away_team_id</code>;
 <code>points_attempted</code> is used where present (otherwise the text, and
 <code>x_legacy</code> / <code>y_legacy</code> where present, mark a three). Each game's plays
-are read in <code>game_play_number</code> order.</p></dd>
+are read in <code>order_index</code> order (the corrected play order the releases
+carry) where every play of the game has a distinct one, else in
+<code>game_play_number</code> order.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -255,7 +257,7 @@ for the per-game counts.</p>
 <span class="r-in"><span><span class="va">pbp</span> <span class="op">&lt;-</span> <span class="fu"><a href="load_nba_pbp.html">load_nba_pbp</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">sc</span> <span class="op">&lt;-</span> <span class="fu">nba_second_chance_plays</span><span class="op">(</span><span class="va">pbp</span><span class="op">[</span><span class="va">pbp</span><span class="op">$</span><span class="va">game_id</span> <span class="op">==</span> <span class="fl">401705034</span>, <span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">sc</span><span class="op">[</span><span class="va">sc</span><span class="op">$</span><span class="va">is_second_chance_play</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="cn">TRUE</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"text"</span>, <span class="st">"chance_number"</span>, <span class="st">"sc_play_pts"</span><span class="op">)</span><span class="op">]</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 56 × 3</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 57 × 3</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    text                                                chance_number sc_play_pts</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> Deni Avdija misses 14-foot jumper                               2           0</span>
@@ -268,7 +270,7 @@ for the per-game counts.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> Rui Hachimura loose ball foul                                   2           0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> Dalton Knecht enters the game for Rui Hachimura                 2           0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> Shaedon Sharpe makes driving layup (Scoot Henderso…             2           2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 46 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 47 more rows</span></span>
 <span class="r-in"><span><span class="va">pbp</span> <span class="op">&lt;-</span> <span class="fu"><a href="load_mbb_pbp.html">load_mbb_pbp</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">mbb_second_chance_plays</span><span class="op">(</span><span class="va">pbp</span><span class="op">[</span><span class="va">pbp</span><span class="op">$</span><span class="va">game_id</span> <span class="op">==</span> <span class="fl">401721104</span>, <span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 447 × 166</span></span>

@@ -217,7 +217,7 @@ three-point line moved) is tested below.</p>
 <span></span>
 <span><span class="va">season</span> <span class="op">&lt;-</span> <span class="fl">2026</span></span>
 <span><span class="va">pbp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_mbb_pbp.html">load_mbb_pbp</a></span><span class="op">(</span>seasons <span class="op">=</span> <span class="va">season</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">game_id</span>, <span class="va">period_number</span>, <span class="va">start_period_seconds_remaining</span>, <span class="va">home_score</span>, <span class="va">away_score</span>,</span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">game_id</span>, <span class="va">order_index</span>, <span class="va">period_number</span>, <span class="va">start_period_seconds_remaining</span>, <span class="va">home_score</span>, <span class="va">away_score</span>,</span>
 <span>         <span class="va">home_team_abbrev</span>, <span class="va">away_team_abbrev</span>, <span class="va">home_win_prob</span>, <span class="va">pregame_home_prob</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># realized outcome for each game, from the team box scores</span></span>
@@ -384,6 +384,7 @@ team came back to win:</p>
 <code class="sourceCode R"><span><span class="co"># elapsed time from the period clock: two 20-minute halves, then 5-minute overtimes</span></span>
 <span><span class="va">game</span> <span class="op">&lt;-</span> <span class="va">wp</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">game_id</span> <span class="op">==</span> <span class="va">comeback</span><span class="op">$</span><span class="va">game_id</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">order_index</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="co"># the corrected play order: ESPN writes some plays late</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>elapsed_min <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html" class="external-link">if_else</a></span><span class="op">(</span></span>
 <span>    <span class="va">period_number</span> <span class="op">&lt;=</span> <span class="fl">2</span>,</span>
 <span>    <span class="op">(</span><span class="va">period_number</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">*</span> <span class="fl">20</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1200</span> <span class="op">-</span> <span class="va">start_period_seconds_remaining</span><span class="op">)</span> <span class="op">/</span> <span class="fl">60</span>,</span>
@@ -406,8 +407,8 @@ team came back to win:</p>
 <p>The change in <code>home_win_prob</code> from one play to the next is
 <strong>win probability added (WPA)</strong>, a natural way to rank the
 most important plays of a game:
-<code>mutate(wpa = home_win_prob - lag(home_win_prob))</code> within a
-game.</p>
+<code>arrange(order_index) |&gt; mutate(wpa = home_win_prob - lag(home_win_prob))</code>
+within a game.</p>
 </div>
 <div class="section level2">
 <h2 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
