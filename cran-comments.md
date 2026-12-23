@@ -110,7 +110,7 @@ full list of changes is in NEWS.md. The main additions:
   `rlang::check_installed()`, to read 64-bit integer columns).
 * The package now ships its `inst/CITATION` file, and three new datasets:
   `parameter_descriptions` (10 KB), `mbb_team_names` (6 KB) and
-  `return_columns` (257 KB, xz): the returned columns of 1,009 functions.
+  `return_columns` (266 KB, xz): the returned columns of 1,023 functions.
   The NBA and ESPN/NCAA men's college basketball help pages keep their
   column tables; the pages of the other 657 functions (647 whose tables
   moved there, and ten new wrappers) point to `return_columns` instead.

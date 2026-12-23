@@ -979,7 +979,8 @@ NULL
 #'
 #'   `leverage_overall` is on two scales: most rows are a tenth of the figure
 #'   nba.com's write-up quotes, and some early preseason rows carry the quoted
-#'   figure. A few games have no gravity rows.
+#'   figure. Some games, nearly all of them preseason, lack the rows of one or
+#'   more modules.
 #' @param seasons A vector of 4-digit years -- the season's **START** year
 #'   (e.g. `2026` for the 2026-27 season). Published coverage starts at
 #'   2026 (2026-27). Pass `seasons = TRUE` for every published season.

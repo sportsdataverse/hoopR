@@ -74,25 +74,25 @@ A \code{hoopR_data} tibble with one row per qualified shooter per season type. W
   avg_shooter_speed \tab numeric \tab nba.com's AVGSHOOTERSPEED, passed through: the shooter's mean speed at the shot; unit not published. \cr
   avg_rotation_degrees \tab numeric \tab Mean shooter body rotation at the shot, in degrees. nba.com does not fill it (0 on every row published so far), so \code{avg_rotation_degrees_rank} is 1 for everyone. \cr
   avg_defender_pressure_score \tab numeric \tab Mean defender pressure score on the player's attempts, nba.com's own composite (unpublished formula). \cr
-  avg_shot_quality_rank \tab integer \tab Rank of \code{avg_shot_quality} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  avg_made_shot_quality_rank \tab integer \tab Rank of \code{avg_made_shot_quality} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  avg_missed_shot_quality_rank \tab integer \tab Rank of \code{avg_missed_shot_quality} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
+  avg_shot_quality_rank \tab integer \tab Rank of \code{avg_shot_quality} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  avg_made_shot_quality_rank \tab integer \tab Rank of \code{avg_made_shot_quality} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  avg_missed_shot_quality_rank \tab integer \tab Rank of \code{avg_missed_shot_quality} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
   min_shot_quality_on_make_rank \tab integer \tab Rank of \code{min_shot_quality_on_make} among the season type's rows (1 = the lowest value; tied values share a rank), as nba.com ranks it. \cr
-  avg_shot_quality_2pt_rank \tab integer \tab Rank of \code{avg_shot_quality_2pt} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  avg_made_shot_quality_2pt_rank \tab integer \tab Rank of \code{avg_made_shot_quality_2pt} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  avg_missed_shot_quality_2pt_rank \tab integer \tab Rank of \code{avg_missed_shot_quality_2pt} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  avg_shot_quality_3pt_rank \tab integer \tab Rank of \code{avg_shot_quality_3pt} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  avg_made_shot_quality_3pt_rank \tab integer \tab Rank of \code{avg_made_shot_quality_3pt} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  avg_missed_shot_quality_3pt_rank \tab integer \tab Rank of \code{avg_missed_shot_quality_3pt} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
+  avg_shot_quality_2pt_rank \tab integer \tab Rank of \code{avg_shot_quality_2pt} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  avg_made_shot_quality_2pt_rank \tab integer \tab Rank of \code{avg_made_shot_quality_2pt} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  avg_missed_shot_quality_2pt_rank \tab integer \tab Rank of \code{avg_missed_shot_quality_2pt} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  avg_shot_quality_3pt_rank \tab integer \tab Rank of \code{avg_shot_quality_3pt} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  avg_made_shot_quality_3pt_rank \tab integer \tab Rank of \code{avg_made_shot_quality_3pt} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  avg_missed_shot_quality_3pt_rank \tab integer \tab Rank of \code{avg_missed_shot_quality_3pt} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
   fg_pct_rank \tab integer \tab Rank of \code{fg_pct} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  fg_pct_above_expected_rank \tab integer \tab Rank of \code{fg_pct_above_expected} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
+  fg_pct_above_expected_rank \tab integer \tab Rank of \code{fg_pct_above_expected} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
   fg3_pct_rank \tab integer \tab Rank of \code{fg3_pct} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  fg3_pct_above_expected_rank \tab integer \tab Rank of \code{fg3_pct_above_expected} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  avg_defensive_hand_height_rank \tab integer \tab Rank of \code{avg_defensive_hand_height} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  avg_defender_ball_distance_rank \tab integer \tab Rank of \code{avg_defender_ball_distance} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  avg_shooter_speed_rank \tab integer \tab Rank of \code{avg_shooter_speed} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
+  fg3_pct_above_expected_rank \tab integer \tab Rank of \code{fg3_pct_above_expected} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. Players with no three-point attempts (value 0) come last. \cr
+  avg_defensive_hand_height_rank \tab integer \tab Rank of \code{avg_defensive_hand_height} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  avg_defender_ball_distance_rank \tab integer \tab Rank of \code{avg_defender_ball_distance} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  avg_shooter_speed_rank \tab integer \tab Rank of \code{avg_shooter_speed} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
   avg_rotation_degrees_rank \tab integer \tab Rank of \code{avg_rotation_degrees} among the season type's rows; 1 on every row while that column is all 0. \cr
-  avg_defender_pressure_score_rank \tab integer \tab Rank of \code{avg_defender_pressure_score} among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
+  avg_defender_pressure_score_rank \tab integer \tab Rank of \code{avg_defender_pressure_score} among the season type's rows (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "load_nba_stats_shot_quality")} for the column table.}
 }

@@ -47,7 +47,7 @@ A \code{hoopR_data} tibble with one row per team per season type per \code{type}
   pct_fga_2pt_zone \tab numeric \tab Two-point field-goal attempts as a share of zone possessions, as a decimal; with the three-point share and the turnover share it sums to less than 1. \cr
   pct_fga_3pt_zone \tab numeric \tab Three-point field-goal attempts as a share of zone possessions, as a decimal. \cr
   pct_tov_zone \tab numeric \tab Turnovers per zone possession, as a decimal. \cr
-  dreb_pct_zone \tab numeric \tab Defensive rebound percentage on zone possessions, as a decimal (1 - \code{oreb_pct_zone}). \cr
+  dreb_pct_zone \tab numeric \tab Defensive rebound percentage on zone possessions, as a decimal (1 - \code{oreb_pct_zone}; both are 0 when \code{poss_zone} is 0). \cr
   oreb_pct_zone \tab numeric \tab Offensive rebound percentage on zone possessions, as a decimal. \cr
   fg_pct_zone \tab numeric \tab Field-goal percentage on zone possessions, as a decimal. \cr
   fg3_pct_zone \tab numeric \tab Three-point percentage on zone possessions, as a decimal. \cr
@@ -61,24 +61,24 @@ A \code{hoopR_data} tibble with one row per team per season type per \code{type}
   fg_pct_no_zone \tab numeric \tab Field-goal percentage on no-zone (man-to-man or other) possessions, as a decimal. \cr
   fg3_pct_no_zone \tab numeric \tab Three-point percentage on no-zone (man-to-man or other) possessions, as a decimal. \cr
   gp_rank \tab integer \tab Rank of \code{gp} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  pct_poss_zone_rank \tab integer \tab Rank of \code{pct_poss_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  pts_per_poss_zone_rank \tab integer \tab Rank of \code{pts_per_poss_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  pct_fga_2pt_zone_rank \tab integer \tab Rank of \code{pct_fga_2pt_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  pct_fga_3pt_zone_rank \tab integer \tab Rank of \code{pct_fga_3pt_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  pct_tov_zone_rank \tab integer \tab Rank of \code{pct_tov_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  dreb_pct_zone_rank \tab integer \tab Rank of \code{dreb_pct_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  oreb_pct_zone_rank \tab integer \tab Rank of \code{oreb_pct_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  fg_pct_zone_rank \tab integer \tab Rank of \code{fg_pct_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  fg3_pct_zone_rank \tab integer \tab Rank of \code{fg3_pct_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  pct_poss_no_zone_rank \tab integer \tab Rank of \code{pct_poss_no_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  pts_per_poss_no_zone_rank \tab integer \tab Rank of \code{pts_per_poss_no_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  pct_fga_2pt_no_zone_rank \tab integer \tab Rank of \code{pct_fga_2pt_no_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  pct_fga_3pt_no_zone_rank \tab integer \tab Rank of \code{pct_fga_3pt_no_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  pct_tov_no_zone_rank \tab integer \tab Rank of \code{pct_tov_no_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  dreb_pct_no_zone_rank \tab integer \tab Rank of \code{dreb_pct_no_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  oreb_pct_no_zone_rank \tab integer \tab Rank of \code{oreb_pct_no_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  fg_pct_no_zone_rank \tab integer \tab Rank of \code{fg_pct_no_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
-  fg3_pct_no_zone_rank \tab integer \tab Rank of \code{fg3_pct_no_zone} among the rows of the same season type and \code{type} (1 = the highest value; tied values share a rank), as nba.com ranks it. \cr
+  pct_poss_zone_rank \tab integer \tab Rank of \code{pct_poss_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  pts_per_poss_zone_rank \tab integer \tab Rank of \code{pts_per_poss_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  pct_fga_2pt_zone_rank \tab integer \tab Rank of \code{pct_fga_2pt_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  pct_fga_3pt_zone_rank \tab integer \tab Rank of \code{pct_fga_3pt_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  pct_tov_zone_rank \tab integer \tab Rank of \code{pct_tov_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  dreb_pct_zone_rank \tab integer \tab Rank of \code{dreb_pct_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  oreb_pct_zone_rank \tab integer \tab Rank of \code{oreb_pct_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  fg_pct_zone_rank \tab integer \tab Rank of \code{fg_pct_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  fg3_pct_zone_rank \tab integer \tab Rank of \code{fg3_pct_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  pct_poss_no_zone_rank \tab integer \tab Rank of \code{pct_poss_no_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  pts_per_poss_no_zone_rank \tab integer \tab Rank of \code{pts_per_poss_no_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  pct_fga_2pt_no_zone_rank \tab integer \tab Rank of \code{pct_fga_2pt_no_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  pct_fga_3pt_no_zone_rank \tab integer \tab Rank of \code{pct_fga_3pt_no_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  pct_tov_no_zone_rank \tab integer \tab Rank of \code{pct_tov_no_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  dreb_pct_no_zone_rank \tab integer \tab Rank of \code{dreb_pct_no_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  oreb_pct_no_zone_rank \tab integer \tab Rank of \code{oreb_pct_no_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  fg_pct_no_zone_rank \tab integer \tab Rank of \code{fg_pct_no_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
+  fg3_pct_no_zone_rank \tab integer \tab Rank of \code{fg3_pct_no_zone} among the rows of the same season type and \code{type} (1 = the highest value), as nba.com ranks it before rounding: equal published values can have different ranks. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "load_nba_stats_zone_defense")} for the column table.}
 }

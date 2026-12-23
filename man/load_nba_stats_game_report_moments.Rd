@@ -34,7 +34,7 @@ A \code{hoopR_data} tibble with one row per moment per game. When both \code{dbC
   game_id \tab character \tab stats.nba.com game id as the zero-padded 10-character text ("0022600001"); the reports cover preseason (001...), regular-season (002...) and NBA Cup final (006...) games. \cr
   season \tab integer \tab Season as its END year (2027 = the 2026-27 season); the loader's \code{seasons} argument is the START year, so \code{seasons = 2026} returns 2027. \cr
   rank \tab integer \tab Order of the moment in the report, 1-5 (a few games have only four moments). \cr
-  guid \tab character \tab nba.com's video id (UUID) of the moment's clip; unique per row. \cr
+  guid \tab character \tab nba.com's video id (UUID) of the moment's clip; unique, except that it is an empty string on the few rows with no clip (durations 0). \cr
   title \tab character \tab Headline of the moment ("Saddiq Bey Finds the Mark from Three"). \cr
   summary \tab character \tab nba.com's generated one-sentence write-up of the play. \cr
   category \tab character \tab nba.com's label for the moment: Scoring (most of them), Highlight, Momentum, Clutch, Defense, Creation or Milestone. \cr

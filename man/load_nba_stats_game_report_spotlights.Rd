@@ -84,7 +84,8 @@ nightly.
 
 \code{leverage_overall} is on two scales: most rows are a tenth of the figure
 nba.com's write-up quotes, and some early preseason rows carry the quoted
-figure. A few games have no gravity rows.
+figure. Some games, nearly all of them preseason, lack the rows of one or
+more modules.
 }
 \examples{
 \donttest{

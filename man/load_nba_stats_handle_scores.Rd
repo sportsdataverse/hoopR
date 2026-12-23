@@ -67,7 +67,7 @@ A \code{hoopR_data} tibble with one row per ball handler's possession segment. W
   net_distance_change \tab numeric \tab \code{end_distance_to_basket} minus \code{start_distance_to_basket}; negative = the handler moved toward the basket. \cr
   avg_primary_defender_distance \tab numeric \tab Mean distance of the primary defender during the handle (consistent with feet). \cr
   defender_on_ground \tab logical \tab \code{TRUE} when nba.com flags that a defender ended up on the floor during the handle. \cr
-  video_guid \tab character \tab nba.com clip id (UUID) of the handle; unique per row. \cr
+  video_guid \tab character \tab nba.com clip id (UUID) of the handle; unique, except that it is an empty string on the few rows with no clip. \cr
   video_small_url \tab character \tab MP4 URL of the clip's small rendition (320x180) on videos.nba.com. \cr
   video_med_url \tab character \tab MP4 URL of the clip's medium rendition. \cr
   video_large_url \tab character \tab MP4 URL of the clip's large rendition. \cr
