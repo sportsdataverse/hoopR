@@ -46,6 +46,9 @@ test_that("every loader appends what it read to the table it is given and return
 test_that("seasons = TRUE asks for every season, once each and up to the latest", {
   # one file holds every season of these
   whole <- c("load_mbb_team_group_seasons", "load_nba_team_group_seasons")
+  # published for one season so far, so there is no second file to ask for
+  one_season <- c("load_nba_depthcharts", "load_nba_stats_game_report_moments",
+                  "load_nba_stats_game_report_shots", "load_nba_stats_game_report_spotlights")
   by_season <- Filter(function(fn) "seasons" %in% names(formals(fn)), db_loaders())
   for (fn in setdiff(by_season, whole)) {
     log <- local_release_reader()
@@ -54,8 +57,7 @@ test_that("seasons = TRUE asks for every season, once each and up to the latest"
     log$urls <- character()
     out <- suppressMessages(suppressWarnings(do.call(fn, c(needs(fn), seasons = TRUE))))
     expect_s3_class(out, "data.frame")
-    # depth charts have been published for one season so far
-    if (fn != "load_nba_depthcharts") expect_gt(length(log$urls), length(latest), label = fn)
+    if (!fn %in% one_season) expect_gt(length(log$urls), length(latest), label = fn)
     expect_identical(anyDuplicated(log$urls), 0L, label = fn)
     expect_true(all(latest %in% log$urls), label = fn)
   }
