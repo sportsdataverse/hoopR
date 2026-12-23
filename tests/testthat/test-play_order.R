@@ -53,7 +53,10 @@ po_case <- function(case, pbp) {
   pbp <- pbp[, setdiff(names(pbp), c("order_index_one_null", "order_index_repeated")), drop = FALSE]
   if (startsWith(case, "no_wp")) pbp$wp_delta <- NA_real_
   if (endsWith(case, "no_index")) pbp$order_index <- NULL
-  if (case == "shuffled") pbp <- pbp[rev(seq_len(nrow(pbp))), , drop = FALSE]
+  if (case == "shuffled") {
+    pbp$order_index <- as.character(pbp$order_index)
+    pbp <- pbp[rev(seq_len(nrow(pbp))), , drop = FALSE]
+  }
   pbp
 }
 
