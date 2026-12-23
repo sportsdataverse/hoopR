@@ -69,6 +69,8 @@ full list of changes is in NEWS.md. The main additions:
   the error body. A stats.nba.com result set with headers and no rows keeps
   its columns. `nba_defensehub()` and the two box score similarity wrappers
   are defunct: their endpoints answer HTTP 500 or 400 for every parameter set.
+* Eight more release loaders: seven `load_nba_stats_*()` for nba.com's
+  "Inside the Game" tracking data and `load_nba_team_power_index()`.
 * The NBA crosswalk loaders, and the new `load_nba_stats_metric_curves()`
   and `load_nba_stats_rolling_windows()`, return the NBA Stats team and
   player ids as integer, like the other `load_nba_stats_*()` loaders, and
@@ -108,7 +110,7 @@ full list of changes is in NEWS.md. The main additions:
   `rlang::check_installed()`, to read 64-bit integer columns).
 * The package now ships its `inst/CITATION` file, and three new datasets:
   `parameter_descriptions` (10 KB), `mbb_team_names` (6 KB) and
-  `return_columns` (257 KB, xz): the returned columns of 1,009 functions.
+  `return_columns` (266 KB, xz): the returned columns of 1,023 functions.
   The NBA and ESPN/NCAA men's college basketball help pages keep their
   column tables; the pages of the other 657 functions (647 whose tables
   moved there, and ten new wrappers) point to `return_columns` instead.

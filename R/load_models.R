@@ -519,3 +519,52 @@ load_mbb_team_adjustment_ledger <- function(seasons = most_recent_mbb_season(), 
     dbConnection = dbConnection, tablename = tablename, ...
   )
 }
+
+
+#' **Load NBA team power index**
+#' @name load_nba_team_power_index
+NULL
+#' @title
+#' **Load ESPN's NBA team power index (BPI) from the data repo**
+#' @rdname load_nba_team_power_index
+#' @description Loads the `espn_nba_team_power_index` release: ESPN's
+#'   Basketball Power Index (BPI), one row per team and read date, with the
+#'   rating and its offensive and defensive parts, the projected record,
+#'   playoff, conference and title chances, and draft-slot projections.
+#'   `team_id` is the ESPN team id, the one [load_nba_schedule()] and
+#'   [load_nba_team_box()] use.
+#'
+#'   Seasons through 2026 were read once. From 2027 the file gains a row per
+#'   team each day (`as_of_date`), so keep the latest `as_of_date` for one row
+#'   per team. `last_updated` is when ESPN computed the table. ESPN computed
+#'   2017 to 2020 together in October 2020, and those ratings follow
+#'   regular-season results much more closely than later ones do, so don't read
+#'   the two groups as one series.
+#'
+#'   The files are Parquet, so this function needs the `arrow` package.
+#' @param seasons A vector of 4-digit years, the season's **END** year (2026 = 2025-26).
+#'   Published coverage starts at 2017 (2016-17) and has no 2021, which ESPN
+#'   lists for three teams only. Pass `seasons = TRUE` for every published
+#'   season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_nba_team_power_index", unit = "team per read date", db = TRUE)
+#' @source The `espn_nba_team_power_index` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_team_power_index>, published by <https://github.com/sportsdataverse/cfbfastR-cfb-data>.
+#' @export
+#' @family Model Dataset loader functions
+#' @examples
+#' \donttest{
+#'   try(load_nba_team_power_index(seasons = most_recent_nba_season()))
+#' }
+load_nba_team_power_index <- function(seasons = most_recent_nba_season(), ...,
+                                      dbConnection = NULL, tablename = NULL) {
+  .load_release_assets(
+    "load_nba_team_power_index", "espn_nba_team_power_index",
+    list(list(stem = "team_power_index", stamps = list())), seasons,
+    first = 2017, last = most_recent_nba_season(), gaps = 2021,
+    default = missing(seasons), offset = 0L, id_cols = "team_id",
+    dbConnection = dbConnection, tablename = tablename, ...
+  )
+}

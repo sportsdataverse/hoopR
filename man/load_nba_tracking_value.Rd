@@ -108,7 +108,8 @@ Other Model Dataset loader functions:
 \code{\link[=load_nba_player_impact]{load_nba_player_impact()}},
 \code{\link[=load_nba_playtype]{load_nba_playtype()}},
 \code{\link[=load_nba_shot_value]{load_nba_shot_value()}},
-\code{\link[=load_nba_shot_xfg]{load_nba_shot_xfg()}}
+\code{\link[=load_nba_shot_xfg]{load_nba_shot_xfg()}},
+\code{\link[=load_nba_team_power_index]{load_nba_team_power_index()}}
 }
 \author{
 Saiem Gilani

@@ -84,9 +84,9 @@ n_fn <- function(prefix) sum(startsWith(exports, prefix))
 | Prefix | Source | What you get | Notes |
 |---|---|---|---|
 | `load_nba_*()`, `load_mbb_*()` | SportsDataverse data releases built from ESPN | Season files: play-by-play, team and player box scores, schedules, shots, rosters, standings | Fast, no rate limits. NBA play-by-play from 2002 (box scores and schedules from 1994); men's college play-by-play 2003 and 2006 onward. |
-| `load_nba_stats_*()` | Data releases built from the NBA Stats API | Possessions with lineups, shots in the NBA Stats frame, lineups, game logs, season stats | Takes the season **start** year (see below). |
+| `load_nba_stats_*()` | Data releases built from the NBA Stats API | Possessions with lineups, shots in the NBA Stats frame, lineups, game logs, season stats, dunk, handle and shot-quality scores | Takes the season **start** year (see below). |
 | `load_ncaa_mbb_*()` | Data releases built from stats.ncaa.org | NCAA play-by-play, shots, lineups, 10-man stints, possessions, RAPM | Uses stats.ncaa.org ids. |
-| `load_nba_player_impact()`, `load_mbb_ratings()`, `load_mbb_team_adjustment_ledger()`, `load_mbb_player_value()` | Model datasets published by the SportsDataverse | Player impact (RAPM, BPM, WAR), team ratings and the games behind them, player box plus-minus | See the model articles below. |
+| `load_nba_player_impact()`, `load_nba_team_power_index()`, `load_mbb_ratings()`, `load_mbb_team_adjustment_ledger()`, `load_mbb_player_value()` | Model datasets published by the SportsDataverse | Player impact (RAPM, BPM, WAR), ESPN's power index, team ratings and the games behind them, player box plus-minus | See the model articles below. |
 | `espn_nba_*()`, `espn_mbb_*()` | ESPN's live APIs | Scoreboards, game summaries, play-by-play, rankings, standings, team and player stats | `r n_fn("espn_nba_")` NBA and `r n_fn("espn_mbb_")` college functions. |
 | `nba_*()` | The NBA Stats API (stats.nba.com) and other NBA.com sources | Every NBA Stats endpoint: box scores, tracking, shot charts, lineups, draft, play-by-play | `r n_fn("nba_")` functions; slow and sometimes blocked from cloud servers. |
 | `nbagl_*()` | NBA G League Stats API | G League schedules and stats | `r n_fn("nbagl_")` functions. |
