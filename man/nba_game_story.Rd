@@ -15,7 +15,10 @@ or \code{\link[=load_mbb_pbp]{load_mbb_pbp()}} (a \code{data.frame}, tibble or \
 \code{game_id}, \code{id}, \code{game_play_number}, \code{period_number},
 \code{clock_display_value}, \code{team_id}, \code{text}, \code{home_score} and \code{away_score};
 \code{wp_delta} (the home win probability after the play less before it) and
-\code{season} are used where present.}
+\code{season} are used where present.
+Each game's plays are read in \code{order_index} order (the corrected play
+order the releases carry) where every play of the game has a distinct
+one, else in \code{game_play_number} order.}
 
 \item{team_box}{The games' team box scores, as returned by
 \code{\link[=load_nba_team_box]{load_nba_team_box()}} or \code{\link[=load_mbb_team_box]{load_mbb_team_box()}}. Needs \code{game_id},
@@ -78,7 +81,7 @@ with a warning. Ids are R integers except the play id, which is character
    col_name \tab type \tab description \cr
    game_id \tab integer \tab The game's ESPN game id. \cr
    play_id \tab character \tab ESPN play id. \cr
-   order \tab integer \tab The play's \code{game_play_number}. \cr
+   order \tab integer \tab The play's place in its game: its \code{game_play_number}, or in a game whose play order the release corrected (\code{order_index}), the \code{game_play_number} of that place. Join to the plays by \code{play_id}, not by this. \cr
    period \tab integer \tab Period of the play (after regulation: overtime). \cr
    clock \tab character \tab Game clock of the play as ESPN shows it. \cr
    team_id \tab integer \tab Team credited with the play. \cr

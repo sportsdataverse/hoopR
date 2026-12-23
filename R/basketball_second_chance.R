@@ -44,7 +44,9 @@
 #'   `home_score`, `away_score`, `home_team_id` and `away_team_id`;
 #'   `points_attempted` is used where present (otherwise the text, and
 #'   `x_legacy` / `y_legacy` where present, mark a three). Each game's plays
-#'   are read in `game_play_number` order.
+#'   are read in `order_index` order (the corrected play order the releases
+#'   carry) where every play of the game has a distinct one, else in
+#'   `game_play_number` order.
 #'
 #' @return `pbp` as a tibble, rows in their input order, plus these columns.
 #'   They are `NA` on a play before its period's first play that names an
@@ -428,7 +430,7 @@ mbb_player_second_chance_season <- function(player_box) {
 #' The plays of every game with a play that names an offense, tagged
 #'
 #' A list of vectors, one element per tagged play (games sorted by `game_id`,
-#' plays by `game_play_number`), with `row` the play's row in `pbp`; `NULL`
+#' plays in play order), with `row` the play's row in `pbp`; `NULL`
 #' when no game has a play that names an offense. Rows without a `game_id` are
 #' left out with a warning.
 #' @keywords internal
@@ -441,11 +443,15 @@ mbb_player_second_chance_season <- function(player_box) {
     n <- sum(miss)
     cli::cli_warn("second-chance count: left out {n} play{?s} without a numeric {.field game_id}.")
   }
-  pn <- .sc_num(pbp$game_play_number)
+  rows <- which(!miss)
+  gid <- gid[rows]
+  idx <- .bb_index_key(pbp[["order_index"]][rows], gid)
+  pn <- .sc_num(pbp$game_play_number)[rows]
   # play order within each game; a missing play number sorts first, as in sdv-py
-  ord <- which(!miss)[order(gid[!miss], pn[!miss], method = "radix", na.last = FALSE)]
+  o <- order(gid, idx, pn, method = "radix", na.last = FALSE)
+  ord <- rows[o]
   if (!length(ord)) return(NULL)
-  p <- .sc_flags(pbp, ord, gid[ord])
+  p <- .sc_flags(pbp, ord, gid[o])
   p <- .sc_split_events(p)
   keep <- p$game %in% unique(p$game[p$new])
   if (!any(keep)) return(NULL)
