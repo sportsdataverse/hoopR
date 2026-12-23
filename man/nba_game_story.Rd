@@ -81,7 +81,7 @@ with a warning. Ids are R integers except the play id, which is character
    col_name \tab type \tab description \cr
    game_id \tab integer \tab The game's ESPN game id. \cr
    play_id \tab character \tab ESPN play id. \cr
-   order \tab integer \tab The play's place in its game: its \code{game_play_number}, or in a game whose play order the release corrected (\code{order_index}), the \code{game_play_number} of that place. \cr
+   order \tab integer \tab The play's place in its game: its \code{game_play_number}, or in a game whose play order the release corrected (\code{order_index}), the \code{game_play_number} of that place. Join to the plays by \code{play_id}, not by this. \cr
    period \tab integer \tab Period of the play (after regulation: overtime). \cr
    clock \tab character \tab Game clock of the play as ESPN shows it. \cr
    team_id \tab integer \tab Team credited with the play. \cr

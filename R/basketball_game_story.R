@@ -112,7 +112,7 @@
 #'    |:----------|:---------|:-----------|
 #'    |game_id    |integer   |The game's ESPN game id. |
 #'    |play_id    |character |ESPN play id. |
-#'    |order      |integer   |The play's place in its game: its `game_play_number`, or in a game whose play order the release corrected (`order_index`), the `game_play_number` of that place. |
+#'    |order      |integer   |The play's place in its game: its `game_play_number`, or in a game whose play order the release corrected (`order_index`), the `game_play_number` of that place. Join to the plays by `play_id`, not by this. |
 #'    |period     |integer   |Period of the play (after regulation: overtime). |
 #'    |clock      |character |Game clock of the play as ESPN shows it. |
 #'    |team_id    |integer   |Team credited with the play. |
