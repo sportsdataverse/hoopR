@@ -46,25 +46,25 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_team_stats("1"))
 #> ── Fox Sports NBA team_stats ──────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 03:24:54 UTC
+#> ℹ Data updated: 2026-12-24 11:48:55 UTC
 #> # A tibble: 16 × 6
 #>    team_id category     stat       stat_abbreviation player        value
 #>    <chr>   <chr>        <chr>      <chr>             <chr>         <chr>
 #>  1 1       PLAYER STATS SCORING    PPG               Jayson Tatum  27.7 
-#>  2 1       PLAYER STATS REBOUNDING RPG               Neemias Queta 7.3  
-#>  3 1       PLAYER STATS SHOOTING   FG%               Neemias Queta 61.5 
-#>  4 1       PLAYER STATS ASSISTS    APG               Jayson Tatum  6.9  
-#>  5 1       PLAYER STATS DEFENSE    STL               Paul George   44   
-#>  6 1       PLAYER STATS DEFENSE    BLK               Neemias Queta 28   
+#>  2 1       PLAYER STATS REBOUNDING RPG               Neemias Queta 7.6  
+#>  3 1       PLAYER STATS SHOOTING   FG%               Neemias Queta 60.6 
+#>  4 1       PLAYER STATS ASSISTS    APG               Jayson Tatum  6.8  
+#>  5 1       PLAYER STATS DEFENSE    STL               Paul George   46   
+#>  6 1       PLAYER STATS DEFENSE    BLK               Neemias Queta 29   
 #>  7 1       PLAYER STATS MISC       DBL DBL           Jayson Tatum  8    
-#>  8 1       PLAYER STATS ADVANCED   MPG               Jayson Tatum  35.0 
-#>  9 1       TEAM STATS   SCORING    PPG               NA            113.8
-#> 10 1       TEAM STATS   REBOUNDING RPG               NA            44.6 
-#> 11 1       TEAM STATS   SHOOTING   FG%               NA            45.8 
-#> 12 1       TEAM STATS   ASSISTS    APG               NA            27.4 
-#> 13 1       TEAM STATS   DEFENSE    STL               NA            243  
-#> 14 1       TEAM STATS   DEFENSE    BLK               NA            131  
-#> 15 1       TEAM STATS   MISC       DBL DBL           NA            15   
+#>  8 1       PLAYER STATS ADVANCED   MPG               Jayson Tatum  35.3 
+#>  9 1       TEAM STATS   SCORING    PPG               NA            113.6
+#> 10 1       TEAM STATS   REBOUNDING RPG               NA            45.1 
+#> 11 1       TEAM STATS   SHOOTING   FG%               NA            45.3 
+#> 12 1       TEAM STATS   ASSISTS    APG               NA            27.2 
+#> 13 1       TEAM STATS   DEFENSE    STL               NA            256  
+#> 14 1       TEAM STATS   DEFENSE    BLK               NA            134  
+#> 15 1       TEAM STATS   MISC       DBL DBL           NA            16   
 #> 16 1       TEAM STATS   ADVANCED   NET RTG           NA            -    
 # }
 ```

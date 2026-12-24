@@ -51,7 +51,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_schedule(comp = 208182))
 #> ── FIBA gdap_schedule from fiba.basketball ────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 03:24:47 UTC
+#> ℹ Data updated: 2026-12-24 11:48:48 UTC
 #> # A tibble: 92 × 88
 #>    game_id game_name game_number status_code team_a_team_id
 #>      <int> <chr>     <chr>       <chr>                <int>

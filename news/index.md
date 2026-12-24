@@ -620,6 +620,18 @@ in full in the sections below.
 
 #### **ESPN**
 
+- [`espn_nba_pbp()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md)
+  and
+  [`espn_mbb_pbp()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md)
+  return a game whose plays name fewer players than usual. They stopped
+  with “‘names’ attribute \[3\] must be the same length as the vector
+  \[2\]” (mostly men’s college games through 2008).
+
+- `score_value` is 1 on a play ESPN labels a made free throw in
+  [`espn_nba_pbp()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md).
+  ESPN ships 0 on them from 2013 to 2019 and on some in 2020, so summing
+  the column missed those points.
+
 - [`espn_nba_injuries()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_injuries.md)
   and
   [`espn_mbb_injuries()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_injuries.md)
