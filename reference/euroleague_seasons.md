@@ -53,7 +53,7 @@ lists every function in this family.
     euroleague_seasons(competition_code = "E")
   })
 #> ── EuroLeague seasons from api-live.euroleague.net ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-23 18:14:43 UTC
+#> ℹ Data updated: 2026-12-24 03:24:19 UTC
 #> # A tibble: 27 × 16
 #>    name   code  alias competition_code  year start_date activation_date end_date
 #>    <chr>  <chr> <chr> <chr>            <int> <chr>      <chr>           <chr>   

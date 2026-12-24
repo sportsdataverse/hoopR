@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-23 18:14:06 UTC
-#> # A tibble: 5 × 9
-#>        id type  headline description published premium byline link_web league_id
-#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Head… Villano… "Villanova… 2026-12-… FALSE   Myron… https:/… 41       
-#> 2  5.09e7 Head… UCLA co… "UCLA men'… 2026-12-… FALSE   NA     https:/… 41       
-#> 3  5.09e7 Head… UConn's… "UConn gua… 2026-12-… FALSE   NA     https:/… 41       
-#> 4  5.09e7 Recap Zack Da… "— Zack Da… 2026-12-… FALSE   NA     http://… 41       
-#> 5  5.09e7 Recap Washing… "— Jamari … 2026-12-… FALSE   NA     http://… 41       
+#> ℹ Data updated: 2026-12-24 03:23:36 UTC
+#> # A tibble: 5 × 8
+#>         id type  headline       description published premium link_web league_id
+#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50870712 Recap Paulius Marau… — Paulius … 2026-12-… FALSE   http://… 41       
+#> 2 50870702 Media Idaho Vandals… Idaho Vand… 2026-12-… FALSE   https:/… 41       
+#> 3 50870554 Recap Cochran score… — K.J. Coc… 2026-12-… FALSE   http://… 41       
+#> 4 50870488 Recap Derkack 's 19… — Aiden De… 2026-12-… FALSE   http://… 41       
+#> 5 50870446 Media W. Virginia T… W. Virgini… 2026-12-… FALSE   https:/… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-23 18:14:06 UTC
-#> # A tibble: 5 × 9
-#>        id type  headline description published premium byline link_web league_id
-#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Head… 76ers' … As the 76e… 2026-12-… FALSE   Kris … https:/… 46       
-#> 2  5.00e7 Story NBA buz… We have th… 2026-12-… FALSE   ESPN … https:/… 46       
-#> 3  5.09e7 Story LA Clip… The LA Cli… 2026-12-… FALSE   Antho… https:/… 46       
-#> 4  5.09e7 Story NBA Pow… What does … 2026-12-… FALSE   NBA I… https:/… 46       
-#> 5  5.09e7 Story Why Phi… Philly's e… 2026-12-… FALSE   Dave … https:/… 46       
+#> ℹ Data updated: 2026-12-24 03:23:36 UTC
+#> # A tibble: 5 × 8
+#>         id type  headline       description published premium link_web league_id
+#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50870726 Recap Spurs tune up… — Victor W… 2026-12-… FALSE   http://… 46       
+#> 2 50870714 Recap Jazz rout the… — Lauri Ma… 2026-12-… FALSE   http://… 46       
+#> 3 50870700 Media Utah Jazz vs.… Utah Jazz … 2026-12-… FALSE   https:/… 46       
+#> 4 50870684 Media Chicago Bulls… Chicago Bu… 2026-12-… FALSE   https:/… 46       
+#> 5 50870679 Recap Bulls go on h… — Buddy Hi… 2026-12-… FALSE   http://… 46       
 # }
 ```

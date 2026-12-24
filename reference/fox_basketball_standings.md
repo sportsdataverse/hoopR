@@ -46,20 +46,20 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_standings("1"))
 #> ── Fox Sports NBA standings ───────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-23 18:15:17 UTC
+#> ℹ Data updated: 2026-12-24 03:24:53 UTC
 #> # A tibble: 90 × 23
 #>    team_id section  eastern_conference v2    w_l   pct   gb    pf    pa    home 
 #>    <chr>   <chr>    <chr>              <chr> <chr> <chr> <chr> <chr> <chr> <chr>
 #>  1 1       CONFERE… 1                  Celt… 21-8  .724  -     113.8 104.5 11-2 
-#>  2 1       CONFERE… 2                  Heat  20-9  .690  1.0   118.8 115.9 13-3 
+#>  2 1       CONFERE… 2                  Heat  20-10 .667  1.5   118.5 116.8 13-4 
 #>  3 1       CONFERE… 3                  76ers 19-10 .655  2.0   110.7 112.0 11-5 
-#>  4 1       CONFERE… 4                  Hawks 17-11 .607  3.5   113.7 111.8 7-6  
-#>  5 1       CONFERE… 5                  Pist… 17-12 .586  4.0   111.6 107.6 7-7  
-#>  6 1       CONFERE… 6                  Magic 15-13 .536  5.5   109.4 108.5 3-8  
+#>  4 1       CONFERE… 4                  Hawks 18-11 .621  3.0   114.2 111.4 8-6  
+#>  5 1       CONFERE… 5                  Pist… 17-13 .567  4.5   111.3 108.3 7-7  
+#>  6 1       CONFERE… 6                  Magic 15-14 .517  6.0   109.6 109.2 3-9  
 #>  7 1       CONFERE… 7                  Knic… 15-14 .517  6.0   109.0 106.6 7-6  
-#>  8 1       CONFERE… 8                  Cava… 13-17 .433  8.5   115.0 117.0 9-8  
+#>  8 1       CONFERE… 8                  Cava… 14-17 .452  8.0   115.3 116.8 9-8  
 #>  9 1       CONFERE… 9                  Rapt… 12-17 .414  9.0   111.6 111.4 7-8  
-#> 10 1       CONFERE… 10                 Bulls 12-17 .414  9.0   114.9 119.2 6-9  
+#> 10 1       CONFERE… 10                 Bulls 13-17 .433  8.5   115.9 118.9 6-9  
 #> # ℹ 80 more rows
 #> # ℹ 13 more variables: away <chr>, conf <chr>, div <chr>, l10 <chr>,
 #> #   strk <chr>, entity_id <chr>, western_conference <chr>, atlantic <chr>,

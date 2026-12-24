@@ -119,7 +119,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_schedule(team_id = "150", season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team Schedule from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-23 18:14:31 UTC
+#> ℹ Data updated: 2026-12-24 03:24:05 UTC
 #> # A tibble: 34 × 21
 #>    event_id  season season_type  week date          name  short_name opponent_id
 #>    <chr>      <int>       <int> <int> <chr>         <chr> <chr>      <chr>      
@@ -142,7 +142,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_schedule(team_id = "13", season = 2025)
 #> ── ESPN NBA Team Schedule from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-23 18:14:32 UTC
+#> ℹ Data updated: 2026-12-24 03:24:05 UTC
 #> # A tibble: 84 × 21
 #>    event_id  season season_type  week date          name  short_name opponent_id
 #>    <chr>      <int>       <int> <int> <chr>         <chr> <chr>      <chr>      

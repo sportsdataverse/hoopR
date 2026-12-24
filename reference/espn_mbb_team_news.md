@@ -88,7 +88,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_news(team_id = "150", limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team News (team_id=150) from ESPN.com ──────────
-#> ℹ Data updated: 2026-12-23 18:14:29 UTC
+#> ℹ Data updated: 2026-12-24 03:24:02 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
@@ -101,14 +101,14 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_news(team_id = "13", limit = 5)
 #> ── ESPN NBA Team News (team_id=13) from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-23 18:14:29 UTC
+#> ℹ Data updated: 2026-12-24 03:24:02 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Story NBA Pow… What does … 2026-12-… FALSE   NBA I… https:/… 46       
-#> 2  5.09e7 Story Why Phi… Philly's e… 2026-12-… FALSE   Dave … https:/… 46       
-#> 3  5.09e7 Story NBA All… Bobby Mark… 2026-12-… FALSE   Bobby… https:/… 46       
-#> 4  5.09e7 Prev… Los Ang… Denver Nug… 2026-12-… FALSE   NA     http://… 46       
-#> 5  5.09e7 Recap Luka Do… — Luka Don… 2026-12-… FALSE   NA     http://… 46       
+#> 1  5.09e7 Media Luka lo… Luka looks… 2026-12-… FALSE   NA     https:/… 46       
+#> 2  4.47e7 Story Updated… The 76ers'… 2026-12-… FALSE   Doug … https:/… 46       
+#> 3  5.09e7 Story NBA Pow… What does … 2026-12-… FALSE   NBA I… https:/… 46       
+#> 4  5.09e7 Story Why Phi… Philly's e… 2026-12-… FALSE   Dave … https:/… 46       
+#> 5  5.09e7 Story NBA All… Bobby Mark… 2026-12-… FALSE   Bobby… https:/… 46       
 # }
 ```

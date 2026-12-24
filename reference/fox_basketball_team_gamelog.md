@@ -46,20 +46,20 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_team_gamelog("1"))
 #> ── Fox Sports NBA gamelog ─────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-23 18:15:17 UTC
+#> ℹ Data updated: 2026-12-24 03:24:53 UTC
 #> # A tibble: 165 × 8
 #>    team_id season_type    category game_id game_date opponent stat         value
 #>    <chr>   <chr>          <chr>    <chr>   <chr>     <chr>    <chr>        <chr>
-#>  1 1       REGULAR SEASON scoring  106924  12/20     DET      fgm          41   
-#>  2 1       REGULAR SEASON scoring  106924  12/20     DET      fga          88   
-#>  3 1       REGULAR SEASON scoring  106924  12/20     DET      fg_percent   46.6 
-#>  4 1       REGULAR SEASON scoring  106924  12/20     DET      ftm          18   
-#>  5 1       REGULAR SEASON scoring  106924  12/20     DET      fta          24   
-#>  6 1       REGULAR SEASON scoring  106924  12/20     DET      ft_percent   75.0 
-#>  7 1       REGULAR SEASON scoring  106924  12/20     DET      x3fgm        18   
-#>  8 1       REGULAR SEASON scoring  106924  12/20     DET      x3fga        43   
-#>  9 1       REGULAR SEASON scoring  106924  12/20     DET      x3fg_percent 41.9 
-#> 10 1       REGULAR SEASON scoring  106924  12/20     DET      pts          118  
+#>  1 1       REGULAR SEASON scoring  106945  12/23     POR      fgm          37   
+#>  2 1       REGULAR SEASON scoring  106945  12/23     POR      fga          107  
+#>  3 1       REGULAR SEASON scoring  106945  12/23     POR      fg_percent   34.6 
+#>  4 1       REGULAR SEASON scoring  106945  12/23     POR      ftm          20   
+#>  5 1       REGULAR SEASON scoring  106945  12/23     POR      fta          23   
+#>  6 1       REGULAR SEASON scoring  106945  12/23     POR      ft_percent   87.0 
+#>  7 1       REGULAR SEASON scoring  106945  12/23     POR      x3fgm        13   
+#>  8 1       REGULAR SEASON scoring  106945  12/23     POR      x3fga        50   
+#>  9 1       REGULAR SEASON scoring  106945  12/23     POR      x3fg_percent 26.0 
+#> 10 1       REGULAR SEASON scoring  106945  12/23     POR      pts          107  
 #> # ℹ 155 more rows
 # }
 ```

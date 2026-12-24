@@ -78,7 +78,7 @@ Other CBD Games Functions:
 ``` r
 # \donttest{
   try(cbbd_games_pregame_features(season = 2025, team_id = 72))
-#> ✖ 2026-12-23 18:13:18.144109: Invalid arguments or no pregame features available!
+#> ✖ 2026-12-24 03:22:42.17323: Invalid arguments or no pregame features available!
 #> ✖ Args: season = 2025, game_id = NULL, team_id = 72, date = NULL, cursor = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows

@@ -496,7 +496,7 @@ espn_mbb_standings(year = season)
 #>  6     311 Maine Black Bea… America E…             73.1         66           3.5
 #>  7     261 Vermont Catamou… America E…             72.3         72.4         3.5
 #>  8     399 UAlbany Great D… America E…             79.3         69.3         4.5
-#>  9    2885 NJIT Highlanders America E…             75.7         60.9         5  
+#>  9    2885 NJIT Highlanders America E…             75.4         61.4         5.5
 #> 10    2429 Charlotte 49ers  American …             67.3         78.3         0  
 #> # ℹ 355 more rows
 #> # ℹ 81 more variables: leaguewinpercent <dbl>, losses <dbl>, playoffseed <dbl>,

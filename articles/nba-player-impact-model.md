@@ -178,17 +178,17 @@ if (!is.null(spm)) {
 #> # A tibble: 11 × 6
 #>    feature o_coef d_coef feature_sd o_importance d_importance
 #>    <chr>    <dbl>  <dbl>      <dbl>        <dbl>        <dbl>
-#>  1 pts      0.109  0.006      7.30         0.798        0.043
+#>  1 pts      0.109  0.006      7.30         0.798        0.044
 #>  2 fga     -0.049 -0.019      4.97         0.243        0.096
 #>  3 ast      0.082  0.024      2.71         0.221        0.065
-#>  4 dreb     0.033  0.067      2.75         0.091        0.184
+#>  4 dreb     0.033  0.067      2.75         0.091        0.185
 #>  5 tov     -0.151 -0.057      1.29         0.194        0.073
 #>  6 blk     -0.067  0.194      0.951        0.063        0.184
 #>  7 stl      0.019  0.206      0.878        0.017        0.181
 #>  8 oreb     0.045  0.047      1.90         0.085        0.089
-#>  9 fg3m     0.012  0.075      1.57         0.02         0.117
+#>  9 fg3m     0.012  0.075      1.57         0.019        0.118
 #> 10 pf      -0.014 -0.042      1.64         0.022        0.069
-#> 11 fta      0.003 -0.013      2.89         0.01         0.037
+#> 11 fta      0.004 -0.013      2.89         0.01         0.037
 ```
 
 Scoring volume drives the offensive side and steals, blocks and
@@ -286,7 +286,7 @@ rs_2026 |>
 #>  3 Derrick White        BOS                  77  2623  4.97     4.97  3.39  19.2
 #>  4 Kawhi Leonard        LAC                  65  2087  6.4      6.19  5.84  18.7
 #>  5 Victor Wembanyama    SAS                  64  1867  7.01     7.69  7.88  18.6
-#>  6 Chet Holmgren        OKC                  69  1997  6.45     6.24  3.7   18.6
+#>  6 Chet Holmgren        OKC                  69  1997  6.41     6.2   3.7   18.5
 #>  7 Nikola Jokić         DEN                  65  2265  5.26     7.5  14.0   18.3
 #>  8 Amen Thompson        HOU                  79  2954  3.77     3.73  3.05  18.1
 #>  9 Bam Adebayo          MIA                  73  2363  4.6      4.9   0.8   17.6
@@ -295,7 +295,7 @@ rs_2026 |>
 #> 12 Donte DiVincenzo     MIN                  82  2497  3.46     3.07  1.31  15.2
 #> 13 Cade Cunningham      DET                  64  2172  4.35     4.49  6.61  15.1
 #> 14 Nickeil Alexander-W… ATL                  78  2603  2.93     2.02  0.67  14.4
-#> 15 OG Anunoby           NYK                  67  2226  3.92     3.41  1.34  14.2
+#> 15 OG Anunoby           NYK                  67  2226  3.93     3.41  1.34  14.2
 ```
 
 Read the leaderboard as tiers, not a strict ranking (see the uncertainty
