@@ -174,3 +174,22 @@ test_that("a game whose plays all name at most one player parses", {
   expect_true(all(is.na(nba$athlete_id_2)) && all(is.na(nba$athlete_id_3)) && all(is.na(mbb$athlete_id_2)))
   expect_identical(names(nba), names(helper_espn_nba_pbp(.fixture("nba_401766458"))))
 })
+
+test_that("a game whose plays all list no players parses", {
+  none <- function(payload) {
+    payload$plays <- lapply(payload$plays, function(p) {
+      p$participants <- list()
+      p
+    })
+    payload
+  }
+  nba <- helper_espn_nba_pbp(.mutated("nba_401766458", none))
+  mbb <- helper_espn_mbb_pbp(.mutated("mbb_401829457", none))
+  expect_identical(names(nba), names(helper_espn_nba_pbp(.fixture("nba_401766458"))))
+  expect_true(nrow(mbb) > 0 && all(is.na(nba$athlete_id_1)) && all(is.na(mbb$athlete_id_1)))
+})
+
+test_that("a clear-path free throw counts one point", {
+  plays <- data.frame(scoring_play = TRUE, score_value = 0L, type_text = "Free_Throw_Clear_Path_1_of_2")
+  expect_identical(.fill_free_throw_value(plays)$score_value, 1L)
+})

@@ -445,10 +445,9 @@ the sections below.
 ### **ESPN**
 
 * `espn_nba_pbp()` and `espn_mbb_pbp()` return a game whose plays name fewer players than usual. They stopped
-  with "'names' attribute [3] must be the same length as the vector [2]" on 11 of 196 games tried, mostly
-  men's college games through 2008.
-* `score_value` is 1 on every made free throw in `espn_nba_pbp()`. ESPN ships 0 on all of them from 2013 to 2019 and on some in 2020, so
-  summing the column missed those points.
+  with "'names' attribute [3] must be the same length as the vector [2]" (mostly men's college games through 2008).
+* `score_value` is 1 on a play ESPN labels a made free throw in `espn_nba_pbp()`. ESPN ships 0 on them from
+  2013 to 2019 and on some in 2020, so summing the column missed those points.
 * `espn_nba_injuries()` and `espn_mbb_injuries()` return a row per injured player. They
   returned one row of `NA` per team, because ESPN nests the players under the team.
   `athlete_id` comes from the player's page link, and `season` is the season of ESPN's

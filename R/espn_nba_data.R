@@ -2293,7 +2293,7 @@ helper_espn_nba_pbp <- function(resp) {
             # is not a free throw.
             is_ft = stringr::str_detect(
               .data$type.text,
-              stringr::regex("free ?throw", ignore_case = TRUE)
+              stringr::regex("free[ _]?throw", ignore_case = TRUE)
             ) %in% TRUE,
             ft_x = dplyr::if_else(.data$is_ft, 25, .data$coordinate.x),
             ft_y = dplyr::if_else(.data$is_ft, 13.75, .data$coordinate.y),
@@ -2320,6 +2320,8 @@ helper_espn_nba_pbp <- function(resp) {
     if ("participants" %in% names(plays)) {
       plays <- plays %>%
         tidyr::unnest_wider("participants")
+      # every play's list can be empty, which leaves no athlete column
+      if (!"athlete.id" %in% names(plays)) plays[["athlete.id"]] <- list(NA_character_)
       suppressWarnings(
         aths <- plays %>%
           dplyr::group_by(.data$id) %>%

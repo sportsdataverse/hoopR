@@ -33,7 +33,7 @@
     !(plays$scoring_play %in% TRUE), 0L,
     ifelse(
       !is.na(value) & value > 0L, value,
-      ifelse(grepl("free ?throw", plays$type_text, ignore.case = TRUE), 1L, 0L)
+      ifelse(grepl("free[ _]?throw", plays$type_text, ignore.case = TRUE), 1L, 0L)
     )
   )
   team <- suppressWarnings(as.integer(plays$team_id))
@@ -56,7 +56,7 @@
   }
   value <- suppressWarnings(as.integer(plays$score_value))
   unset <- plays$scoring_play %in% TRUE & (is.na(value) | value == 0L) &
-    grepl("free ?throw", plays$type_text, ignore.case = TRUE)
+    grepl("free[ _]?throw", plays$type_text, ignore.case = TRUE)
   plays$score_value[unset] <- 1L
   plays
 }
