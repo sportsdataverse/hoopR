@@ -71,7 +71,8 @@ test_that("made free throws shipped with scoreValue 0 count one (NBA 400829116, 
   got <- helper_espn_nba_pbp(.fixture("nba_400829116"))
   ft <- got$scoring_play %in% TRUE & grepl("Free Throw", got$type_text)
   expect_gt(sum(ft), 0)
-  expect_true(all(got$score_value[ft] == 0)) # the 2013-2019 feed shape
+  expect_true(all(got$score_value[ft] == 1)) # ESPN ships 0 on every one, 2013-2019
+  expect_equal(sum(got$score_value[got$scoring_play %in% TRUE]), sum(.last(got)))
   espn <- .espn_scores(.fixture("nba_400829116"))
   expect_identical(unique(got$score_source), "rebuilt")
   expect_identical(.last(got), c(114L, 105L))
@@ -155,4 +156,21 @@ test_that("clean MBB feeds rebuild to ESPN's values exactly (halves, 2OT)", {
     expect_identical(.changed(got, .espn_scores(.fixture(case[[1]]))), 0L, info = case[[1]])
     expect_identical(.last(got), case[[4]], info = case[[1]])
   }
+})
+
+test_that("a game whose plays all name at most one player parses", {
+  one <- function(payload) {
+    payload$plays <- lapply(payload$plays, function(p) {
+      if (length(p$participants) > 1) p$participants <- p$participants[1]
+      p
+    })
+    payload
+  }
+  nba <- helper_espn_nba_pbp(.mutated("nba_401766458", one))
+  mbb <- helper_espn_mbb_pbp(.mutated("mbb_401829457", one))
+  expect_s3_class(nba, "data.frame")
+  expect_s3_class(mbb, "data.frame")
+  expect_true(any(!is.na(nba$athlete_id_1)) && any(!is.na(mbb$athlete_id_1)))
+  expect_true(all(is.na(nba$athlete_id_2)) && all(is.na(nba$athlete_id_3)) && all(is.na(mbb$athlete_id_2)))
+  expect_identical(names(nba), names(helper_espn_nba_pbp(.fixture("nba_401766458"))))
 })
