@@ -52,7 +52,14 @@ torvik_player_stats <- function(year = most_recent_mbb_season()) {
   tryCatch(
     expr = .hoopR_with_warnings("torvik_player_stats", {
       txt <- .torvik_text(paste0("/getadvstats.php?year=", year, "&csv=1"))
-      df <- data.table::fread(text = txt, header = FALSE, fill = TRUE, showProgress = FALSE)
+      # Preserve 00 before fread can turn it into 0. Only the documented
+      # layout identifies this field, so leave shorter files to inference.
+      layout <- data.table::fread(text = txt, header = FALSE, fill = TRUE, nrows = 0L)
+      classes <- if (ncol(layout) >= length(player_cols)) {
+        list(character = match("number", player_cols))
+      }
+      df <- data.table::fread(text = txt, header = FALSE, fill = TRUE,
+                              colClasses = classes, showProgress = FALSE)
       # A shorter file (2008-2009 drop the play-by-play fields) keeps V1, V2, ...
       if (ncol(df) >= length(player_cols)) {
         names(df)[seq_along(player_cols)] <- player_cols

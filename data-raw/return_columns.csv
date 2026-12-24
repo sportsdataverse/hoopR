@@ -28364,6 +28364,7 @@
 "torvik_player_stats",,"ftr","numeric","Free-throw rate."
 "torvik_player_stats",,"class","character","Class (Fr/So/Jr/Sr)."
 "torvik_player_stats",,"height","character","Listed height."
+"torvik_player_stats",,"number","character","Jersey number, preserving 0 and 00."
 "torvik_player_stats",,"porpag","numeric","Points over replacement per adjusted game."
 "torvik_player_stats",,"adj_oe","numeric","Adjusted offensive efficiency."
 "torvik_player_stats",,"year","integer","Season (4-digit ending-year)."

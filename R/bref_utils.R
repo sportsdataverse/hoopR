@@ -88,6 +88,8 @@
     col <- col[!is.na(col) & col != ""]
     length(col) > 0 && !any(is.na(suppressWarnings(as.numeric(col))))
   }, logical(1))
+  # A jersey is a label even when every player wears digits (0 and 00 differ).
+  num[names(num) == "number"] <- FALSE
   for (j in which(num)) df[[j]] <- suppressWarnings(as.numeric(df[[j]]))
   df
 }
