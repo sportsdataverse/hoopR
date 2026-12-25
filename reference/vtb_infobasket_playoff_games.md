@@ -44,7 +44,7 @@ lists every function in this family.
 # \donttest{
   try(vtb_infobasket_playoff_games(comp_id = 54281))
 #> ── VTB Infobasket Playoff Games from org.infobasket.su ────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 11:34:03 UTC
+#> ℹ Data updated: 2026-12-25 13:13:58 UTC
 #> # A tibble: 34 × 17
 #>    comp_id  tree round  sort game_id game_status score  plus_minus game_date 
 #>      <int> <int> <int> <int>   <int>       <int> <chr>       <int> <chr>     

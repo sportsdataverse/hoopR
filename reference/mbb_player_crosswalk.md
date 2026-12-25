@@ -62,26 +62,12 @@ Other MBB Crosswalk Functions:
 ``` r
 # \donttest{
   try(mbb_player_crosswalk(season = 2025))
-#> ── MBB player crosswalk (ESPN / Fox) ──────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 10:52:39 UTC
-#> # A tibble: 5,877 × 17
-#>    season espn_team_id team_abbreviation player_name      espn_athlete_id
-#>     <int>        <int> <chr>             <chr>            <chr>          
-#>  1   2025          248 HOU               mylik wilson     4432902        
-#>  2   2025          248 HOU               jwan roberts     4433068        
-#>  3   2025          248 HOU               l j cryer        4433149        
-#>  4   2025          248 HOU               javier francis   4684301        
-#>  5   2025          248 HOU               ramon walker     4708176        
-#>  6   2025          248 HOU               mercy miller     4873086        
-#>  7   2025          248 HOU               joseph tugler    5060700        
-#>  8   2025          248 HOU               kordel jefferson 5070506        
-#>  9   2025          248 HOU               jacob mcfarland  5095062        
-#> 10   2025          248 HOU               chase mccarty    5101660        
-#> # ℹ 5,867 more rows
-#> # ℹ 12 more variables: espn_full_name <chr>, espn_jersey <chr>,
-#> #   espn_position <chr>, fox_athlete_id <chr>, fox_player <chr>,
-#> #   fox_jersey <chr>, fox_position_group <chr>, yahoo_player_id <chr>,
-#> #   yahoo_player_name <chr>, match_method <chr>, match_confidence <dbl>,
-#> #   match_keys <chr>
+#> ✖ 2026-12-25 13:07:19.314409: Invalid arguments or no T-Rank ratings available for 2025!
+#> ✖ Args: year = 2025L
+#> ✖ Error: HTTP 403 Forbidden from https://barttorvik.com/2025_team_results.csv
+#> ✖ 2026-12-25 13:07:19.33019: Could not build MBB player crosswalk for 2025!
+#> ✖ Args: season = 2025, min_confidence = 0.92
+#> ✖ Error: Torvik 2025: no team rows (0 rows, columns ); a blocked or empty response must not ship as NA bart_* columns
+#> data frame with 0 columns and 0 rows
 # }
 ```

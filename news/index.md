@@ -396,6 +396,19 @@ in full in the sections below.
   map an NCAA, Fox, Yahoo, KenPom or NBA Stats player id to the ESPN
   `athlete_id`. Each row carries the seasons it holds (`valid_from` /
   `valid_to`), how it was matched and where it came from.
+- Four loaders for three new NBA releases.
+  `load_nba_stats_shooting(seasons, table)` (`nba_stats_shooting`) reads
+  one of nine tables: makes and attempts by zone of the floor for
+  players and teams, own and opponent (1996-97 on), and tracked shots
+  and shots defended (2013-14 on).
+  [`load_nba_best_stretches()`](https://hoopR.sportsdataverse.org/reference/load_nba_best_stretches.md)
+  holds every player’s regularized plus-minus over each run of one to
+  five seasons from 1996-97, and
+  [`load_nba_players_from_college()`](https://hoopR.sportsdataverse.org/reference/load_nba_players_from_college.md)
+  /
+  [`load_nba_college_seasons()`](https://hoopR.sportsdataverse.org/reference/load_nba_players_from_college.md)
+  link men’s college seasons to the NBA draft and NBA careers. The
+  Python twins have the same names.
 - Sixteen loaders for the NBA release tags that had none, with the
   names, arguments and season floors of their sportsdataverse-py twins:
   [`load_nba_stats_synergy()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_synergy.md)

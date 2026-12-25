@@ -482,7 +482,7 @@ Saiem Gilani
   # One season is a ~12 MB download.
   try(load_ncaa_mbb_matchup_stints(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 110,221 × 33
+#> # A tibble: 110,222 × 33
 #>    contest_id season game_date  home   away  game_stint_num period start_seconds
 #>    <chr>       <int> <chr>      <chr>  <chr>          <int>  <int>         <int>
 #>  1 6607169      2027 12/05/2026 Linde… Omaha              1      1             1
@@ -495,7 +495,7 @@ Saiem Gilani
 #>  8 6607169      2027 12/05/2026 Linde… Omaha              8      1           377
 #>  9 6607169      2027 12/05/2026 Linde… Omaha              9      1           387
 #> 10 6607169      2027 12/05/2026 Linde… Omaha             10      1           593
-#> # ℹ 110,211 more rows
+#> # ℹ 110,212 more rows
 #> # ℹ 25 more variables: end_seconds <int>, duration_seconds <int>,
 #> #   matchup_key <chr>, home_lineup_key <chr>, away_lineup_key <chr>,
 #> #   home_lineup <chr>, away_lineup <chr>, end_home_score <int>,

@@ -647,7 +647,7 @@ load_mbb_pbp(seasons = most_recent_mbb_season())
 # \donttest{
 load_mbb_team_box(seasons = most_recent_mbb_season())
 #> ── ESPN MBB team_box from hoopR data repository ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:24:45 UTC
+#> ℹ Data updated: 2026-12-25 12:30:32 UTC
 #> # A tibble: 5,512 × 88
 #>      game_id season season_type game_date  game_date_time      team_id team_uid 
 #>        <int>  <int>       <int> <date>     <dttm>                <int> <chr>    
@@ -673,8 +673,8 @@ load_mbb_team_box(seasons = most_recent_mbb_season())
 # One season is a ~7 MB download.
 load_mbb_player_box(seasons = most_recent_mbb_season())
 #> ── ESPN MBB player_box from hoopR data repository ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:25:52 UTC
-#> # A tibble: 86,522 × 66
+#> ℹ Data updated: 2026-12-25 12:31:40 UTC
+#> # A tibble: 86,521 × 66
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
 #>  1 401920577   2027           2 2026-12-23 2026-12-23 20:00:00    5240539
@@ -687,7 +687,7 @@ load_mbb_player_box(seasons = most_recent_mbb_season())
 #>  8 401920577   2027           2 2026-12-23 2026-12-23 20:00:00    5459488
 #>  9 401920577   2027           2 2026-12-23 2026-12-23 20:00:00    5106235
 #> 10 401920577   2027           2 2026-12-23 2026-12-23 20:00:00    5044386
-#> # ℹ 86,512 more rows
+#> # ℹ 86,511 more rows
 #> # ℹ 60 more variables: athlete_display_name <chr>, team_id <int>,
 #> #   team_name <chr>, team_location <chr>, team_short_display_name <chr>,
 #> #   minutes <dbl>, field_goals_made <int>, field_goals_attempted <int>,
@@ -698,7 +698,7 @@ load_mbb_player_box(seasons = most_recent_mbb_season())
 # \donttest{
 load_mbb_schedule(seasons = most_recent_mbb_season())
 #> ── ESPN MBB schedules from hoopR data repository ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:36:17 UTC
+#> ℹ Data updated: 2026-12-25 12:42:49 UTC
 #> # A tibble: 6,154 × 88
 #>         id uid   date  attendance time_valid neutral_site play_by_play_available
 #>      <int> <chr> <chr>      <dbl> <lgl>      <lgl>        <lgl>                 

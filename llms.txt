@@ -391,6 +391,17 @@ Data
 
   **Load the NBA team-game percentiles**
 
+- [`load_nba_best_stretches()`](https://hoopR.sportsdataverse.org/reference/load_nba_best_stretches.md)
+  :
+
+  **Load NBA players' best stretches of one to five seasons**
+
+- [`load_nba_players_from_college()`](https://hoopR.sportsdataverse.org/reference/load_nba_players_from_college.md)
+  [`load_nba_college_seasons()`](https://hoopR.sportsdataverse.org/reference/load_nba_players_from_college.md)
+  :
+
+  **Load men's college seasons linked to the NBA**
+
 - [`update_nba_db()`](https://hoopR.sportsdataverse.org/reference/update_nba_db.md)
   :
 
@@ -468,6 +479,11 @@ artifacts
   :
 
   **Load hoopR NBA Stats rolling windows**
+
+- [`load_nba_stats_shooting()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shooting.md)
+  :
+
+  **Load hoopR NBA Stats shooting and shot defense**
 
 - [`load_nba_stats_synergy()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_synergy.md)
   :

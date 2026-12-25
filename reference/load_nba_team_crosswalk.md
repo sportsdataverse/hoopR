@@ -278,7 +278,7 @@ load_mbb_team_crosswalk(seasons = most_recent_mbb_season())
 # \donttest{
 load_mbb_schedule_crosswalk(seasons = most_recent_mbb_season())
 #> ── MBB schedule crosswalk (ESPN / Torvik) ─────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 16:30:18 UTC
+#> ℹ Data updated: 2026-12-25 13:01:43 UTC
 #> # A tibble: 6,125 × 15
 #>    season game_date  home_espn_team_id away_espn_team_id espn_game_id bart_muid 
 #>     <int> <date>                 <int>             <int>        <int> <chr>     
@@ -300,8 +300,8 @@ load_mbb_schedule_crosswalk(seasons = most_recent_mbb_season())
 # \donttest{
 load_mbb_player_crosswalk(seasons = most_recent_mbb_season())
 #> ── MBB player crosswalk (ESPN / Fox) ──────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 16:30:37 UTC
-#> # A tibble: 5,615 × 19
+#> ℹ Data updated: 2026-12-25 13:04:40 UTC
+#> # A tibble: 5,614 × 19
 #>    season espn_team_id team_abbreviation player_name     espn_athlete_id
 #>     <int>        <int> <chr>             <chr>                     <int>
 #>  1   2027          158 NEB               kadyn betts             5105819
@@ -314,7 +314,7 @@ load_mbb_player_crosswalk(seasons = most_recent_mbb_season())
 #>  8   2027          158 NEB               cale jacobsen           5105827
 #>  9   2027          158 NEB               boden kapke             5103631
 #> 10   2027          158 NEB               jacob lanier            5144502
-#> # ℹ 5,605 more rows
+#> # ℹ 5,604 more rows
 #> # ℹ 14 more variables: espn_full_name <chr>, espn_jersey <chr>,
 #> #   espn_position <chr>, fox_athlete_id <chr>, fox_player <chr>,
 #> #   fox_jersey <chr>, fox_position_group <chr>, yahoo_player_id <chr>,

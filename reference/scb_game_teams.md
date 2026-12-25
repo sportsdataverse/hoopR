@@ -53,14 +53,19 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(scb_game_teams(game_id = "2006920"))
-#> Error in scb_game_teams(game_id = "2006920") : 
-#>   www.easycredit-bbl.de/: fetch failed after 3 attempts: Failed to perform
-#> HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Timeout was
-#> reached [www.easycredit-bbl.de]: Connection timed out after 60001 milliseconds
-#> Caused by error in `httr2::req_perform()`:
-#> ! Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Timeout was reached [www.easycredit-bbl.de]:
-#> Connection timed out after 60001 milliseconds
+#> ── BBL/DBBL Game Team Box Score from the SCB API ──────────────── hoopR 3.2.0 ──
+#> ℹ Data updated: 2026-12-25 13:12:31 UTC
+#> # A tibble: 2 × 63
+#>   league game_id season side  team_id head_coach_name status   scheduled_time   
+#>   <chr>  <chr>    <int> <chr> <chr>   <chr>           <chr>    <chr>            
+#> 1 bbl    2006920   2027 home  413     Pedro Calles    OFFICIAL 2026-09-18T18:00…
+#> 2 bbl    2006920   2027 guest 485     Rodrigo Pastore OFFICIAL 2026-09-18T18:00…
+#> # ℹ 55 more variables: season_team_id <chr>, season_id <int>, team_name <chr>,
+#> #   team_tlc <chr>, competition <chr>, stage <chr>, seconds_played <int>,
+#> #   points <int>, two_point_shots_made <int>, two_point_shots_attempted <int>,
+#> #   two_point_shot_success_percent <dbl>, three_point_shots_made <int>,
+#> #   three_point_shots_attempted <int>, three_point_shot_success_percent <dbl>,
+#> #   field_goals_made <int>, field_goals_attempted <int>,
+#> #   field_goals_success_percent <dbl>, free_throws_made <int>, …
 # }
 ```

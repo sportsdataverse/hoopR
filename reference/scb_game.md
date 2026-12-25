@@ -51,14 +51,18 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(scb_game(game_id = "2006920"))
-#> Error in scb_game(game_id = "2006920") : 
-#>   www.easycredit-bbl.de/: fetch failed after 3 attempts: Failed to perform
-#> HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Timeout was
-#> reached [www.easycredit-bbl.de]: Connection timed out after 60001 milliseconds
-#> Caused by error in `httr2::req_perform()`:
-#> ! Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Timeout was reached [www.easycredit-bbl.de]:
-#> Connection timed out after 60001 milliseconds
+#> ── BBL/DBBL Game from the SCB API ─────────────────────────────── hoopR 3.2.0 ──
+#> ℹ Data updated: 2026-12-25 13:12:29 UTC
+#> # A tibble: 1 × 91
+#>   league season season_id game_id competition stage      status   stat_status
+#>   <chr>   <int>     <int> <chr>   <chr>       <chr>      <chr>    <chr>      
+#> 1 bbl      2027      2026 2006920 BBL         MAIN_ROUND OFFICIAL E          
+#> # ℹ 83 more variables: game_progress <chr>, scheduled_time <chr>,
+#> #   match_day <int>, is_tbd <lgl>, is_hidden <lgl>, home_team_id <chr>,
+#> #   home_season_team_id <chr>, home_team_name <chr>, home_tlc <chr>,
+#> #   home_is_foreign <lgl>, home_rank <int>, home_streak <chr>,
+#> #   home_streak_count <int>, home_last10_victories <int>,
+#> #   home_last10_losses <int>, home_total_games <int>, guest_team_id <chr>,
+#> #   guest_season_team_id <chr>, guest_team_name <chr>, guest_tlc <chr>, …
 # }
 ```

@@ -578,11 +578,13 @@
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_mbb_team_adjustment_ledger.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_mbb_team_aliases.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_mbb_team_group_seasons.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_best_stretches.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_current_impact.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_depthcharts.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_pbp.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_percentiles.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_play_context.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_players_from_college.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_playtype.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_shot_value.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_shot_xfg.html</loc></url>
@@ -600,6 +602,7 @@
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_metric_curves.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_rolling_windows.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_shooting.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_shot_quality.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_synergy.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_team_strength.html</loc></url>

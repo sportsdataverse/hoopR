@@ -83,7 +83,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 10:46:45 UTC
+#> ℹ Data updated: 2026-12-25 13:02:09 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
@@ -96,14 +96,14 @@ Saiem Gilani
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 10:46:45 UTC
-#> # A tibble: 5 × 8
-#>         id type    headline     description published premium link_web league_id
-#>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50877459 Preview New Orleans… New Orlean… 2026-12-… FALSE   http://… 46       
-#> 2 50877458 Preview Dallas face… Phoenix Su… 2026-12-… FALSE   http://… 46       
-#> 3 50877457 Preview Thompson, P… Detroit Pi… 2026-12-… FALSE   http://… 46       
-#> 4 50877456 Preview Toronto fac… Toronto Ra… 2026-12-… FALSE   http://… 46       
-#> 5 50877455 Preview Daniels, Ha… Charlotte … 2026-12-… FALSE   http://… 46       
+#> ℹ Data updated: 2026-12-25 13:02:09 UTC
+#> # A tibble: 5 × 9
+#>        id type  headline description published premium byline link_web league_id
+#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
+#> 1  5.09e7 Story NBA awa… Andre Snel… 2026-12-… FALSE   Andre… https:/… 46       
+#> 2  5.09e7 Prev… New Orl… New Orlean… 2026-12-… FALSE   NA     http://… 46       
+#> 3  5.09e7 Prev… Dallas … Phoenix Su… 2026-12-… FALSE   NA     http://… 46       
+#> 4  5.09e7 Prev… Thompso… Detroit Pi… 2026-12-… FALSE   NA     http://… 46       
+#> 5  5.09e7 Prev… Toronto… Toronto Ra… 2026-12-… FALSE   NA     http://… 46       
 # }
 ```
