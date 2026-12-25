@@ -24,8 +24,8 @@ A \code{hoopR_data} tibble with one row per play-by-play event.
   play_id \tab character \tab ESPN play id, the same value as \code{id}. The game story and win probability frames carry the play under this name. \cr
   sequence_number \tab character \tab Sequence number representing a shot-possession (V3 PBP). \cr
   text \tab character \tab Text description of the play / record. \cr
-  away_score \tab integer \tab Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). \cr
-  home_score \tab integer \tab Home team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). \cr
+  away_score \tab integer \tab Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). \cr
+  home_score \tab integer \tab Home team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). \cr
   scoring_play \tab logical \tab TRUE if the play resulted in points scored. \cr
   score_value \tab integer \tab Point value of the play (2 / 3 / 1). \cr
   wallclock \tab character \tab Wallclock. \cr
@@ -92,14 +92,14 @@ A \code{hoopR_data} tibble with one row per play-by-play event.
   end_half_seconds_remaining \tab numeric \tab Seconds left in the half at the end of the play (the next play's start: Q1's last play ends at 720, Q2's at 0; NA on the game's last). \cr
   end_game_seconds_remaining \tab numeric \tab Seconds left in regulation at the end of the play (NA on the game's last). \cr
   period \tab integer \tab Same as qtr. \cr
-  score_source \tab character \tab Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play) or 'espn' (ESPN's per-play values, kept when the rebuild misses the final or the game has no final). \cr
+  score_source \tab character \tab Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play), 'patched' (the feed is missing scoring plays and ESPN's scores fall somewhere: the same sum plus the missing points, placed where ESPN's scores show them, so it never falls) or 'espn' (ESPN's per-play values, kept for every other game). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "helper_espn_nba_pbp")} for the column table.}
 
 These are the columns of \code{helper_espn_nba_pbp()}, which returns \code{NULL}
 when the game has no play-by-play. \code{home_score} / \code{away_score} are rebuilt from the
 scoring plays when that reproduces the header's official final, otherwise they are
-ESPN's per-play values; the last column, \code{score_source} (\code{"rebuilt"} / \code{"espn"}), says which.
+ESPN's per-play values; the last column, \code{score_source} (\code{"rebuilt"} / \code{"patched"} / \code{"espn"}), says which.
 
 Returns a tibble
 

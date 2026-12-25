@@ -34,7 +34,7 @@ fx <- testthat::test_path("fixtures", "score_repair")
 
 test_that("home_score / away_score / score_source equal sportsdataverse-py row for row", {
   cases <- list(
-    list(helper_espn_nba_pbp, c("nba_401766458", "nba_400829116", "nba_401704638", "summary_nba")),
+    list(helper_espn_nba_pbp, c("nba_401766458", "nba_400829116", "nba_401704638", "nba_400579512", "summary_nba")),
     list(helper_espn_mbb_pbp, c("mbb_401829457", "summary_mbb", "mbb_401830342"))
   )
   for (case in cases) {
@@ -49,6 +49,20 @@ test_that("home_score / away_score / score_source equal sportsdataverse-py row f
       expect_identical(got$score_source, want$score_source, info = name)
     }
   }
+})
+
+test_that("a feed missing scoring plays is patched where ESPN's score dips (NBA 400579512)", {
+  # ESPN drops from 73 to 72 for two substitutions; the plays sum to 91-79 against an official 95-83
+  got <- helper_espn_nba_pbp(.fixture("nba_400579512"))
+  espn <- .espn_scores(.fixture("nba_400579512"))
+  expect_identical(unique(got$score_source), "patched")
+  expect_identical(.last(got), c(95L, 83L)) # official 95-83
+  expect_true(.never_falls(got))
+  expect_false(all(diff(espn$home) >= 0))
+  moved <- which(got$home_score != espn$home)
+  expect_identical(espn$home[moved], c(72L, 72L))
+  expect_identical(got$home_score[moved], c(73L, 73L))
+  expect_identical(got$away_score, espn$away)
 })
 
 test_that("a late-keyed play re-bases every later row (NBA 401766458)", {

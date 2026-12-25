@@ -167,8 +167,8 @@ A \code{hoopR_data} tibble with one row per play-by-play event.
   type_id \tab integer \tab Type identifier (numeric). \cr
   type_text \tab character \tab Display text for the type field. \cr
   text \tab character \tab Text description of the play / record. \cr
-  away_score \tab integer \tab Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). \cr
-  home_score \tab integer \tab Home team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). \cr
+  away_score \tab integer \tab Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). \cr
+  home_score \tab integer \tab Home team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). \cr
   period_number \tab integer \tab Numeric period (1-4 for quarters; 5+ for OT). \cr
   period_display_value \tab character \tab Period display label (e.g. '1st Quarter', 'OT'). \cr
   clock_display_value \tab character \tab Game clock display string (e.g. '8:32'). \cr
@@ -218,7 +218,7 @@ A \code{hoopR_data} tibble with one row per play-by-play event.
   coordinate_y \tab numeric \tab Y coordinate on the court (half-court layout). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
-  score_source \tab character \tab Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play) or 'espn' (ESPN's per-play values, kept when the rebuild misses the final or the game has no final). Absent from seasons published before the repair. \cr
+  score_source \tab character \tab Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play), 'patched' (the feed is missing scoring plays and ESPN's scores fall somewhere: the same sum plus the missing points, placed where ESPN's scores show them, so it never falls) or 'espn' (ESPN's per-play values, kept for every other game). Absent from seasons published before the repair. \cr
   athlete_name_1 \tab character \tab Display name of the primary athlete (e.g. the shooter). \cr
   athlete_name_2 \tab character \tab Display name of the secondary athlete, when present. \cr
   athlete_name_3 \tab character \tab Display name of the third athlete in the ESPN play participants, when present. \cr

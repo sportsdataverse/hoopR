@@ -2122,7 +2122,7 @@ espn_mbb_player_stats <- function(athlete_id, year, season_type = "regular", tot
 #' @return These are the columns of `helper_espn_mbb_pbp()`, which returns `NULL`
 #'   when the game has no play-by-play. `home_score` / `away_score` are rebuilt from the
 #'   scoring plays when that reproduces the header's official final, otherwise they are
-#'   ESPN's per-play values; the last column, `score_source` (`"rebuilt"` / `"espn"`), says which.
+#'   ESPN's per-play values; the last column, `score_source` (`"rebuilt"` / `"patched"` / `"espn"`), says which.
 #' @export
 helper_espn_mbb_pbp <- function(resp) {
   game_json <- resp %>%
