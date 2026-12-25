@@ -468,3 +468,12 @@ test_that("nba_rapm works live end-to-end", {
   expect_true(all(is.finite(out$rapm)))
   Sys.sleep(3)
 })
+
+test_that("nba_rapm says when alpha is too small to matter", {
+  skip_if_not_installed("Matrix")
+  # two possessions, the same ten players with the sides swapped: singular unless the penalty counts
+  poss <- as.data.frame(rbind(c(1:10, 2), c(6:10, 1:5, 0)))
+  names(poss) <- c(paste0("off_player_", 1:5), paste0("def_player_", 1:5), "points")
+  expect_error(nba_rapm(poss, alpha = 1e-20), "too small")
+  expect_equal(nrow(nba_rapm(poss, alpha = 100)), 10L)
+})

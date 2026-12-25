@@ -1,9 +1,9 @@
-r"""Write the nba_rapm() parity fixture with sportsdataverse-py.
+"""Write the nba_rapm() parity fixture with sportsdataverse-py.
 
-    Rscript -e 'devtools::load_all(); d <- "tests/testthat/fixtures/nba_engine"; \
-      p <- lapply(strsplit("0022200001 0022300001", " ")[[1]], function(g) { b <- readRDS(file.path(d, paste0("pbp_", g, ".rds"))); \
-      .attach_possession_lineups(.build_possessions(b), b) }); \
-      write.csv(do.call(rbind, p)[c(paste0("off_player_", 1:5), paste0("def_player_", 1:5), "points")], \
+    Rscript -e 'devtools::load_all(); d <- "tests/testthat/fixtures/nba_engine";
+      p <- lapply(strsplit("0022200001 0022300001", " ")[[1]], function(g) { b <- readRDS(file.path(d, paste0("pbp_", g, ".rds")));
+      .attach_possession_lineups(.build_possessions(b), b) });
+      write.csv(do.call(rbind, p)[c(paste0("off_player_", 1:5), paste0("def_player_", 1:5), "points")],
       "poss.csv", row.names = FALSE)'
     python data-raw/parity_rapm_oracle.py poss.csv
 

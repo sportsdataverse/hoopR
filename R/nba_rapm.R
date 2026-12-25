@@ -32,6 +32,10 @@
   n    <- nrow(X)
   mu   <- Matrix::colSums(X) / n
   gram <- as.matrix(Matrix::crossprod(X)) - n * tcrossprod(mu)
+  # below this the penalty is lost to rounding and the matrix stays singular
+  if (alpha <= max(diag(gram)) * ncol(gram) * .Machine$double.eps) {
+    cli::cli_abort("{.arg alpha} is too small to fit these possessions; try a larger one.")
+  }
   diag(gram) <- diag(gram) + alpha
   rhs  <- as.numeric(Matrix::crossprod(X, y)) - n * mu * mean(y)
   unname(solve(gram, rhs))
