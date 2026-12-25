@@ -127,8 +127,26 @@ test_that("casts mirror sdv-py _i / _f / _s / _clock / _end_year", {
   expect_identical(hoopR:::.tbf_f("-"), NA_real_)
   expect_identical(hoopR:::.tbf_clock("25:19"), 1519L)
   expect_identical(hoopR:::.tbf_clock("01:25:20"), 5120L)
+  expect_identical(hoopR:::.tbf_leader_value("01:51:58"), 6718 / 60)
+  expect_identical(hoopR:::.tbf_leader_value("22.6667"), 22.6667)
+  expect_identical(hoopR:::.tbf_leader_value("-"), NA_real_)
   expect_identical(hoopR:::.tbf_end_year("BSL 2026-2027"), 2027L)
   expect_identical(hoopR:::.tbf_end_year("2027"), NA_integer_)
+})
+
+test_that("every leaders list has a value, the minutes one in minutes", {
+  for (short in grep("^leaders_", names(tbf_manifest), value = TRUE)) {
+    got <- hoopR:::.tbf_parse("leaders", tbf_stamped(short))
+    expect_gt(nrow(got), 0L)
+    expect_false(anyNA(got$value), info = short)
+  }
+  minutes <- hoopR:::.tbf_parse("leaders", tbf_stamped("leaders_minutes"))
+  # TBF's own per-game averages, cut to whole seconds, are the totals over the games
+  total <- minutes[minutes$kind == "total", ]
+  average <- minutes[minutes$kind == "average", ]
+  expect_identical(average$person_id, total$person_id)
+  gap <- total$value / total$games - average$value
+  expect_true(all(gap >= -1e-9 & gap < 1 / 60))
 })
 
 # ------------------------------------------------------------------ runtime

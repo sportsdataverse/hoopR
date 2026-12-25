@@ -28261,7 +28261,7 @@
 "tbf_leaders_minutes",,"team_process_id","integer","Team-season id (takimKodu, sent as a string; key space: TBF team registrations; despite the name NOT the club id)."
 "tbf_leaders_minutes",,"team_name","character","Team name as registered for that season, uppercase with Turkish letters (sponsor name: 'PIZZABULLS BORDO BANDIRMA')."
 "tbf_leaders_minutes",,"games","integer","Games played (macSayisi, sent as a string)."
-"tbf_leaders_minutes",,"value","double","The ranked statistic: the season total for kind total, the per-game average for kind average (the API names the field grup and sends it as a string)."
+"tbf_leaders_minutes",,"value","double","Minutes played, as decimal minutes: the season total for kind total, the per-game average for kind average (the API names the field grup and sends a clock: '01:51:58' is 111.97)."
 "tbf_leaders_threes",,"season","integer","Season END year (2027 = the 2026-2027 season), read from the 'YYYY-YYYY' label or the request; the sdv season key. Not the internal TBF season id (season_id)."
 "tbf_leaders_threes",,"competition","character","TBF league the row belongs to: bsl, tbl or kbsl (the request's competition, or the league prefix the API reports)."
 "tbf_leaders_threes",,"category","character","Statistic of the wrapper: points, assists, blocks, rebounds, steals, minutes, threes, turnovers or efficiency."
