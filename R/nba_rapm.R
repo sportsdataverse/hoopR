@@ -23,6 +23,20 @@
     make_hoopR_data("NBA RAPM", Sys.time())
 }
 
+# Ridge coefficients of y on X at one penalty, solved exactly: minimizes
+# sum((y - b0 - X b)^2) + alpha * sum(b^2) with b0 unpenalized (the X'X is
+# centred instead). The same solve, on the same penalty scale, as
+# sportsdataverse-py's ridge_rapm_coef(); glmnet's lambda is on another scale
+# (it divides by n and by the sd of y).
+.ridge_rapm_coef <- function(X, y, alpha) {
+  n    <- nrow(X)
+  mu   <- Matrix::colSums(X) / n
+  gram <- as.matrix(Matrix::crossprod(X)) - n * tcrossprod(mu)
+  diag(gram) <- diag(gram) + alpha
+  rhs  <- as.numeric(Matrix::crossprod(X, y)) - n * mu * mean(y)
+  unname(solve(gram, rhs))
+}
+
 #' **Fit a Ridge-Regression RAPM Model from Possession Data**
 #' @name nba_rapm
 NULL
@@ -35,6 +49,11 @@ NULL
 #'   \code{off_player_5}, \code{def_player_1} through \code{def_player_5}
 #'   (integer NBA Stats person IDs), and \code{points} (numeric, points scored
 #'   on that possession).
+#' @param alpha Ridge penalty to fit at, a single positive number. `NULL` (the
+#'   default) picks one for these possessions by cross-validation, so the scale
+#'   of the ratings changes from one set of possessions to the next.
+#'   sportsdataverse-py uses one fixed penalty for every season, about `2682.7`
+#'   for the NBA: pass it to compare seasons, or to match its ratings.
 #' @param ... Reserved for future keyword arguments (currently ignored).
 #' @eval .returns_rd("nba_rapm", unit = "player")
 #' @return Returns a 0-row frame with the same schema when input is empty or all
@@ -48,8 +67,9 @@ NULL
 #'   Values are relative to average: an unpenalized intercept absorbs the mean
 #'   points per possession, and the ridge penalty applies equally to the raw
 #'   player indicators (no standardization), the same model as
-#'   sportsdataverse-py. glmnet and sklearn scale and choose the penalty
-#'   differently, so the two agree closely but not exactly. The data do not fix
+#'   sportsdataverse-py. The default penalties differ: this function chooses one
+#'   by cross-validation, sportsdataverse-py uses a fixed one. At the same
+#'   `alpha` the two return the same ratings. The data do not fix
 #'   the overall level of the offensive or defensive block (nor, therefore, of
 #'   `rapm`); the equal penalty sets it so that the plain average of
 #'   `o_rapm` over players, and of `d_rapm`, is 0. Possession-weighted
@@ -68,8 +88,16 @@ NULL
 #'  poss <- nba_possession_lineups(game_id = "0022200001")
 #'  nba_rapm(poss)
 #' ```
-nba_rapm <- function(possessions, ...) {
-  rlang::check_installed(c("glmnet", "Matrix"), reason = "to fit RAPM")
+nba_rapm <- function(possessions, alpha = NULL, ...) {
+  if (!is.null(alpha) &&
+      !(is.numeric(alpha) && length(alpha) == 1L && is.finite(alpha) && alpha > 0)) {
+    cli::cli_abort("{.arg alpha} must be `NULL` or a single positive number.")
+  }
+  # A fixed penalty is solved directly; only the cross-validated fit needs glmnet.
+  rlang::check_installed(
+    c(if (is.null(alpha)) "glmnet", "Matrix"),
+    reason = "to fit RAPM"
+  )
   # Build sparse design (handles empty / all-NA → 0-player sentinel)
   des <- .build_rapm_design(possessions)
 
@@ -116,7 +144,9 @@ nba_rapm <- function(possessions, ...) {
   # A 0/1 column has zero variance when it is all 0 or all 1:
   # n * sum(x^2) == sum(x)^2 holds exactly for the integer counts here.
   flat_x <- all(n * Matrix::colSums(X^2) == cs^2)
-  if (all(y == y[1L]) || flat_x) {
+  if (!is.null(alpha)) {
+    coef <- .ridge_rapm_coef(X, y, alpha)
+  } else if (all(y == y[1L]) || flat_x) {
     # Constant points (incl. a single possession), or the same ten players on
     # every possession: the intercept explains everything. glmnet refuses a
     # constant response, and older glmnet releases (4.1-1) also a design whose

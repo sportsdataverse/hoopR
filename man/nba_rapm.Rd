@@ -4,7 +4,7 @@
 \alias{nba_rapm}
 \title{\strong{Fit a Ridge-Regression RAPM Model from Possession Data}}
 \usage{
-nba_rapm(possessions, ...)
+nba_rapm(possessions, alpha = NULL, ...)
 }
 \arguments{
 \item{possessions}{A possession-level stint matrix as produced by
@@ -12,6 +12,12 @@ nba_rapm(possessions, ...)
 \code{off_player_5}, \code{def_player_1} through \code{def_player_5}
 (integer NBA Stats person IDs), and \code{points} (numeric, points scored
 on that possession).}
+
+\item{alpha}{Ridge penalty to fit at, a single positive number. \code{NULL} (the
+default) picks one for these possessions by cross-validation, so the scale
+of the ratings changes from one set of possessions to the next.
+sportsdataverse-py uses one fixed penalty for every season, about \code{2682.7}
+for the NBA: pass it to compare seasons, or to match its ratings.}
 
 \item{...}{Reserved for future keyword arguments (currently ignored).}
 }
@@ -40,8 +46,9 @@ unstable and are provided here for pipeline illustration only.
 Values are relative to average: an unpenalized intercept absorbs the mean
 points per possession, and the ridge penalty applies equally to the raw
 player indicators (no standardization), the same model as
-sportsdataverse-py. glmnet and sklearn scale and choose the penalty
-differently, so the two agree closely but not exactly. The data do not fix
+sportsdataverse-py. The default penalties differ: this function chooses one
+by cross-validation, sportsdataverse-py uses a fixed one. At the same
+\code{alpha} the two return the same ratings. The data do not fix
 the overall level of the offensive or defensive block (nor, therefore, of
 \code{rapm}); the equal penalty sets it so that the plain average of
 \code{o_rapm} over players, and of \code{d_rapm}, is 0. Possession-weighted

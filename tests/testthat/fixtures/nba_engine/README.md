@@ -32,6 +32,12 @@ Cross-referenced against sdv-py fixture at
 - Home: Indiana Pacers = **121 points**
 - Away: Cleveland Cavaliers = **116 points**
 
+### RAPM parity
+
+`rapm_sdvpy.csv` is sportsdataverse-py's `nba_rapm()` (commit `62bc7df8`, 2026-12-25) on the
+possessions of both games together, as `.attach_possession_lineups()` builds them, at two
+penalties: its NBA one and 100. `data-raw/parity_rapm_oracle.py` writes it.
+
 ## Column Schema Notes
 
 `nba_pbp(..., version="v3")` emits a **V2-FORMATTED** frame (the `.v3_to_v2_format()` conversion pipeline

@@ -258,6 +258,10 @@ the sections below.
   fall back to a fixed `lambda` instead of erroring: silently with fewer than
   3 possessions (too few for cross-validation), and with a warning when
   cross-validation fails on 3 or more.
+* `nba_rapm()` takes `alpha`, a ridge penalty to fit at instead of the one
+  cross-validation picks. At the same `alpha` it returns the same ratings as
+  sportsdataverse-py, whose default is one fixed penalty for every NBA season,
+  about 2682.7.
 * `spotrac_team_cap()` returns 30 team rows and the league average, and reads
   each allocation as one amount. Spotrac's table now carries two advertisement rows
   (they came back as empty rows, 33 in all) and appends each allocation's share of the
