@@ -16,8 +16,11 @@
 # The rebuild sums each scoring play's points in ESPN's array order (never re-sorted:
 # sequence_number is not chronological), crediting the header's home or away team by
 # team_id. A made free throw with scoreValue 0 counts 1. The rebuilt pair replaces
-# ESPN's on every row only when its last row equals the header final; otherwise every
-# row keeps ESPN's value. score_source (appended last) records which: "rebuilt" or "espn".
+# ESPN's on every row when its last row equals the header final ("rebuilt"). When it
+# ends short of the final, the feed is missing scoring plays: if ESPN's score then dips
+# somewhere but still ends on the final, the missing points are added where ESPN's score
+# shows them ("patched", .fill_missing_points()). Every other game keeps ESPN's values
+# ("espn"). score_source (appended last) records which.
 .repair_running_score <- function(plays, home_id, away_id, home_final, away_final) {
   plays <- .fill_free_throw_value(plays)
   plays$score_source <- "espn"
@@ -39,13 +42,48 @@
   team <- suppressWarnings(as.integer(plays$team_id))
   home <- cumsum(ifelse(team %in% ids[[1L]], points, 0L))
   away <- cumsum(ifelse(team %in% ids[[2L]], points, 0L))
-  if (home[[length(home)]] != final[[1L]] || away[[length(away)]] != final[[2L]]) {
+  ends <- c(home[[length(home)]], away[[length(away)]])
+  if (all(ends == final)) {
+    plays$home_score <- home
+    plays$away_score <- away
+    plays$score_source <- "rebuilt"
     return(plays)
   }
-  plays$home_score <- home
-  plays$away_score <- away
-  plays$score_source <- "rebuilt"
+  posted_home <- suppressWarnings(as.integer(plays$home_score))
+  posted_away <- suppressWarnings(as.integer(plays$away_score))
+  if (any(ends > final) || anyNA(posted_home) || anyNA(posted_away) ||
+      posted_home[[length(posted_home)]] != final[[1L]] || posted_away[[length(posted_away)]] != final[[2L]] ||
+      !(any(diff(posted_home) < 0L) || any(diff(posted_away) < 0L))) {
+    return(plays)
+  }
+  plays$home_score <- .fill_missing_points(posted_home, home, final[[1L]])
+  plays$away_score <- .fill_missing_points(posted_away, away, final[[2L]])
+  plays$score_source <- "patched"
   plays
+}
+
+# One side's running score when the feed is missing some of its scoring plays. `summed` ends short of `final`,
+# so the true score is `summed` plus the points missed so far: a count that starts at 0 or more, never falls and
+# ends at that shortfall. The count returned has the smallest total absolute difference from `posted - summed`;
+# on a tie the later, larger count wins. Mirror of sportsdataverse-py's wbb_play_by_play._fill_missing_points.
+.fill_missing_points <- function(posted, summed, final) {
+  rows <- length(summed)
+  levels <- 0:(final - summed[[rows]])
+  gap <- posted - summed
+  best <- numeric(length(levels))
+  cost <- matrix(0, nrow = rows, ncol = length(levels))
+  for (row in seq_len(rows)) {
+    best <- cummin(best) + abs(levels - gap[[row]])
+    cost[row, ] <- best
+  }
+  missed <- integer(rows)
+  level <- length(levels)
+  missed[[rows]] <- levels[[level]]
+  for (row in rev(seq_len(rows - 1L))) {
+    level <- level - which.min(cost[row, level:1]) + 1L
+    missed[[row]] <- levels[[level]]
+  }
+  summed + missed
 }
 
 # score_value 1 on a made free throw ESPN shipped with scoreValue 0: NBA and WNBA 2013-2019, part of WNBA 2012
