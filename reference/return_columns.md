@@ -19,7 +19,7 @@ return_columns
 
 ## Format
 
-A data frame with 30,811 rows (one per returned column) and 5 variables:
+A data frame with 30,838 rows (one per returned column) and 5 variables:
 
 |  |  |  |
 |----|----|----|
@@ -28,7 +28,7 @@ A data frame with 30,811 rows (one per returned column) and 5 variables:
 | `component` | character | Element of the returned named list the column belongs to (`PlayerStats`, `TeamStats`, ...), or the argument value that selects the table (`kind = "streaks"`); `NA` when the function returns a single data frame. |
 | `col_name` | character | Column name. |
 | `type` | character | Column type (`character`, `integer`, `numeric`, ...); `NA` when the source table gave none. |
-| `description` | character | What the column holds; `NA` when the source table gave none. Inline code is in backticks. |
+| `description` | character | What the column holds. Inline code is in backticks. |
 
 ## Source
 

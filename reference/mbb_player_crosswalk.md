@@ -63,7 +63,7 @@ Other MBB Crosswalk Functions:
 # \donttest{
   try(mbb_player_crosswalk(season = 2025))
 #> ── MBB player crosswalk (ESPN / Fox) ──────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:51:07 UTC
+#> ℹ Data updated: 2026-12-25 10:52:39 UTC
 #> # A tibble: 5,877 × 17
 #>    season espn_team_id team_abbreviation player_name      espn_athlete_id
 #>     <int>        <int> <chr>             <chr>            <chr>          

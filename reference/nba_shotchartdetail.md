@@ -341,15 +341,15 @@ A named list of tibbles: `Shot_Chart_Detail`, `LeagueAverages`.
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| GRID_TYPE | character |  |
+| GRID_TYPE | character | Name of the table the row comes from, such as "Shot Chart Detail". |
 | GAME_ID | character | Unique game identifier. |
-| GAME_EVENT_ID | character |  |
+| GAME_EVENT_ID | character | Unique identifier for game event. |
 | PLAYER_ID | character | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
 | PERIOD | character | Period of the game (1-4 quarters; 5+ for OT). |
-| MINUTES_REMAINING | character |  |
+| MINUTES_REMAINING | character | Whole minutes left in the period when the shot was taken. |
 | SECONDS_REMAINING | character | Seconds remaining in the period. |
 | EVENT_TYPE | character | Event / play type code (V2 PBP). |
 | ACTION_TYPE | character | Action type label (e.g. 'Made Shot', 'Substitution'). |
@@ -363,15 +363,15 @@ A named list of tibbles: `Shot_Chart_Detail`, `LeagueAverages`.
 | SHOT_ATTEMPTED_FLAG | character | 1 if a shot was attempted on this event. |
 | SHOT_MADE_FLAG | character | 1 if the shot was made; 0 if missed. |
 | GAME_DATE | character | Game date (YYYY-MM-DD). |
-| HTM | character |  |
-| VTM | character |  |
+| HTM | character | Abbreviation of the home team. |
+| VTM | character | Abbreviation of the visiting team. |
 
 **LeagueAverages**
 
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| GRID_TYPE | character |  |
+| GRID_TYPE | character | Name of the table the row comes from, such as "Shot Chart Detail". |
 | SHOT_ZONE_BASIC | character | Shot zone (e.g. 'Restricted Area', 'Mid-Range', 'Above the Break 3'). |
 | SHOT_ZONE_AREA | character | Shot zone area ('Left Side', 'Right Side', 'Center'). |
 | SHOT_ZONE_RANGE | character | Shot zone range ('Less Than 8 ft.', '8-16 ft.', '16-24 ft.', etc.). |
@@ -386,7 +386,7 @@ A named list of tibbles: `League_Wide`.
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| GRID_TYPE | character |  |
+| GRID_TYPE | character | Name of the table the row comes from, such as "Shot Chart Detail". |
 | SHOT_ZONE_BASIC | character | Shot zone (e.g. 'Restricted Area', 'Mid-Range', 'Above the Break 3'). |
 | SHOT_ZONE_AREA | character | Shot zone area ('Left Side', 'Right Side', 'Center'). |
 | SHOT_ZONE_RANGE | character | Shot zone range ('Less Than 8 ft.', '8-16 ft.', '16-24 ft.', etc.). |
@@ -402,17 +402,17 @@ A named list of tibbles: `ShotChartLineupDetail`,
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| GRID_TYPE | character |  |
+| GRID_TYPE | character | Name of the table the row comes from, such as "Shot Chart Detail". |
 | GAME_ID | character | Unique game identifier. |
-| GAME_EVENT_ID | character |  |
+| GAME_EVENT_ID | character | Unique identifier for game event. |
 | GROUP_ID | character | Group identifier (e.g. conference group_id). |
 | GROUP_NAME | character | Group name. |
 | PLAYER_ID | character | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
 | PERIOD | character | Period of the game (1-4 quarters; 5+ for OT). |
-| MINUTES_REMAINING | character |  |
+| MINUTES_REMAINING | character | Whole minutes left in the period when the shot was taken. |
 | SECONDS_REMAINING | character | Seconds remaining in the period. |
 | EVENT_TYPE | character | Event / play type code (V2 PBP). |
 | ACTION_TYPE | character | Action type label (e.g. 'Made Shot', 'Substitution'). |
@@ -426,15 +426,15 @@ A named list of tibbles: `ShotChartLineupDetail`,
 | SHOT_ATTEMPTED_FLAG | character | 1 if a shot was attempted on this event. |
 | SHOT_MADE_FLAG | character | 1 if the shot was made; 0 if missed. |
 | GAME_DATE | character | Game date (YYYY-MM-DD). |
-| HTM | character |  |
-| VTM | character |  |
+| HTM | character | Abbreviation of the home team. |
+| VTM | character | Abbreviation of the visiting team. |
 
 **ShotChartLineupLeagueAverage**
 
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| GRID_TYPE | character |  |
+| GRID_TYPE | character | Name of the table the row comes from, such as "Shot Chart Detail". |
 | SHOT_ZONE_BASIC | character | Shot zone (e.g. 'Restricted Area', 'Mid-Range', 'Above the Break 3'). |
 | SHOT_ZONE_AREA | character | Shot zone area ('Left Side', 'Right Side', 'Center'). |
 | SHOT_ZONE_RANGE | character | Shot zone range ('Less Than 8 ft.', '8-16 ft.', '16-24 ft.', etc.). |

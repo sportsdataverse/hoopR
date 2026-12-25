@@ -1589,6 +1589,11 @@ vocabulary.
 
 #### **Documentation**
 
+- Every returned column now has a description. 2,204 columns of 130
+  functions had none, most of them `nba_*()` ranks, splits and box score
+  columns; the rank texts say which end is 1, read from real responses.
+  621 descriptions that gave WNBA teams, players or league ids as their
+  example now give NBA or college ones.
 - [`load_ncaa_mbb_rapm_within_team()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_lineups.md)
   documents `rapm_net` as `rapm_off - rapm_def`, as the release computes
   it (it read `rapm_off + rapm_def`), and `rapm_def` as points allowed,

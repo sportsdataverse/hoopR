@@ -37,7 +37,7 @@ A `hoopR_data` tibble with one row per season.
 | start_date | character | Start date (YYYY-MM-DD). |
 | end_date | character | End date (YYYY-MM-DD). |
 | display_name | character | Display name. |
-| season_type_count | integer |  |
+| season_type_count | integer | Number of parts the season has, such as preseason and regular season; empty when ESPN does not send it. |
 
 A `hoopR_data` tibble with one row per season.
 
@@ -48,7 +48,7 @@ A `hoopR_data` tibble with one row per season.
 | start_date | character | Start date (YYYY-MM-DD). |
 | end_date | character | End date (YYYY-MM-DD). |
 | display_name | character | Display name. |
-| season_type_count | integer |  |
+| season_type_count | integer | Number of parts the season has, such as preseason and regular season; empty when ESPN does not send it. |
 
 ## See also
 
@@ -68,7 +68,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_seasons()
 #> ── ESPN MENS-COLLEGE-BASKETBALL Seasons from ESPN.com ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:41 UTC
+#> ℹ Data updated: 2026-12-25 10:47:05 UTC
 #> # A tibble: 89 × 5
 #>    season start_date end_date display_name season_type_count
 #>     <int> <chr>      <chr>    <chr>                    <int>
@@ -87,7 +87,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_seasons()
 #> ── ESPN NBA Seasons from ESPN.com ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:42 UTC
+#> ℹ Data updated: 2026-12-25 10:47:05 UTC
 #> # A tibble: 81 × 5
 #>    season start_date end_date display_name season_type_count
 #>     <int> <chr>      <chr>    <chr>                    <int>

@@ -392,7 +392,8 @@
 </ul></div>
 <div class="section level4">
 <h4 id="documentation-3-2-0"><strong>Documentation</strong><a class="anchor" aria-label="anchor" href="#documentation-3-2-0"></a></h4>
-<ul><li>
+<ul><li>Every returned column now has a description. 2,204 columns of 130 functions had none, most of them <code>nba_*()</code> ranks, splits and box score columns; the rank texts say which end is 1, read from real responses. 621 descriptions that gave WNBA teams, players or league ids as their example now give NBA or college ones.</li>
+<li>
 <code><a href="../reference/load_ncaa_mbb_lineups.html">load_ncaa_mbb_rapm_within_team()</a></code> documents <code>rapm_net</code> as <code>rapm_off - rapm_def</code>, as the release computes it (it read <code>rapm_off + rapm_def</code>), and <code>rapm_def</code> as points allowed, so a negative value is good. The league-wide <code><a href="../reference/load_ncaa_mbb_lineups.html">load_ncaa_mbb_rapm()</a></code> is unchanged: <code>rapm_net = orapm + drapm</code>, with a positive <code>drapm</code> good.</li>
 <li>
 <code><a href="../reference/check_status.html">check_status()</a></code> carries the <code>internal</code> keyword; it was <code>Internal</code>, which R and pkgdown do not read as internal.</li>

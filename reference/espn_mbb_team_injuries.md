@@ -34,20 +34,20 @@ A named list of `hoopR_data` tibbles: `Injuries`.
 
 **Injuries**
 
-|               |           |                                          |
-|---------------|-----------|------------------------------------------|
-| col_name      | types     | description                              |
-| team_id       | character | Unique team identifier.                  |
-| athlete_id    | character | Unique athlete identifier (ESPN).        |
-| athlete_name  | character | Athlete display name (ESPN).             |
-| position      | character | Listed roster position (G, F, C, etc.).  |
-| status        | character | Status label.                            |
-| date          | character | Date in YYYY-MM-DD format.               |
-| type          | character | Record type / category.                  |
-| side          | character | Side of the body, such as Left or Right. |
-| returns_at    | character |                                          |
-| short_comment | character |                                          |
-| long_comment  | character | Long-form play / event comment.          |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| team_id | character | Unique team identifier. |
+| athlete_id | character | Unique athlete identifier (ESPN). |
+| athlete_name | character | Athlete display name (ESPN). |
+| position | character | Listed roster position (G, F, C, etc.). |
+| status | character | Status label. |
+| date | character | Date in YYYY-MM-DD format. |
+| type | character | Record type / category. |
+| side | character | Side of the body, such as Left or Right. |
+| returns_at | character | Date ESPN expects the player back, as "YYYY-MM-DD". |
+| short_comment | character | One-sentence note on the injury. |
+| long_comment | character | Long-form play / event comment. |
 
 An empty tibble (zero rows) when no injuries are reported.
 
@@ -55,20 +55,20 @@ A named list of `hoopR_data` tibbles: `Injuries`.
 
 **Injuries**
 
-|               |           |                                          |
-|---------------|-----------|------------------------------------------|
-| col_name      | types     | description                              |
-| team_id       | character | Unique team identifier.                  |
-| athlete_id    | character | Unique athlete identifier (ESPN).        |
-| athlete_name  | character | Athlete display name (ESPN).             |
-| position      | character | Listed roster position (G, F, C, etc.).  |
-| status        | character | Status label.                            |
-| date          | character | Date in YYYY-MM-DD format.               |
-| type          | character | Record type / category.                  |
-| side          | character | Side of the body, such as Left or Right. |
-| returns_at    | character |                                          |
-| short_comment | character |                                          |
-| long_comment  | character | Long-form play / event comment.          |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| team_id | character | Unique team identifier. |
+| athlete_id | character | Unique athlete identifier (ESPN). |
+| athlete_name | character | Athlete display name (ESPN). |
+| position | character | Listed roster position (G, F, C, etc.). |
+| status | character | Status label. |
+| date | character | Date in YYYY-MM-DD format. |
+| type | character | Record type / category. |
+| side | character | Side of the body, such as Left or Right. |
+| returns_at | character | Date ESPN expects the player back, as "YYYY-MM-DD". |
+| short_comment | character | One-sentence note on the injury. |
+| long_comment | character | Long-form play / event comment. |
 
 An empty tibble (zero rows) when no injuries are reported.
 
@@ -93,7 +93,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_injuries(team_id = "13")
 #> ── ESPN NBA Team Injury Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:47 UTC
+#> ℹ Data updated: 2026-12-25 10:47:11 UTC
 #> # A tibble: 1 × 11
 #>   team_id athlete_id athlete_name position status date    type  side  returns_at
 #>   <chr>   <chr>      <chr>        <chr>    <chr>  <chr>   <chr> <chr> <chr>     

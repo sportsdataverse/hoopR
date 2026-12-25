@@ -81,12 +81,12 @@ A named list of `hoopR_data` tibbles: `Info`, `Record`, `NextEvent`,
 
 **Record**
 
-|          |           |                         |
-|----------|-----------|-------------------------|
-| col_name | types     | description             |
-| type     | character | Record type / category. |
-| summary  | character |                         |
-| stats    | list      |                         |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| type | character | Record type / category. |
+| summary | character | Win-loss record as text, such as "50-32". |
+| stats | list | List of the statistics behind the record, each with a name and a value. |
 
 **NextEvent**
 
@@ -100,10 +100,10 @@ A named list of `hoopR_data` tibbles: `Info`, `Record`, `NextEvent`,
 
 **StandingSummary**
 
-|                  |           |             |
-|------------------|-----------|-------------|
-| col_name         | types     | description |
-| standing_summary | character |             |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| standing_summary | character | Standing as text, such as "1st in Pacific Division". |
 
 **Coaches**
 
@@ -123,7 +123,7 @@ A `hoopR_data` tibble with one row per athlete.
 | athlete_id | character | Unique athlete identifier (ESPN). |
 | full_name | character | Player's full name. |
 | jersey | character | Jersey number worn by the player. |
-| position_abbrev | character |  |
+| position_abbrev | character | Abbreviation of the position, such as "G". |
 | position_name | character | Listed roster position ('Guard', 'Forward', 'Center'). |
 | height | character | Player height (string e.g. '6-2' or inches). |
 | weight | character | Player weight in pounds. |
@@ -209,12 +209,12 @@ A named list of `hoopR_data` tibbles: `Info`, `Record`, `NextEvent`,
 
 **Record**
 
-|          |           |                         |
-|----------|-----------|-------------------------|
-| col_name | types     | description             |
-| type     | character | Record type / category. |
-| summary  | character |                         |
-| stats    | list      |                         |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| type | character | Record type / category. |
+| summary | character | Win-loss record as text, such as "50-32". |
+| stats | list | List of the statistics behind the record, each with a name and a value. |
 
 **NextEvent**
 
@@ -228,10 +228,10 @@ A named list of `hoopR_data` tibbles: `Info`, `Record`, `NextEvent`,
 
 **StandingSummary**
 
-|                  |           |             |
-|------------------|-----------|-------------|
-| col_name         | types     | description |
-| standing_summary | character |             |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| standing_summary | character | Standing as text, such as "1st in Pacific Division". |
 
 **Coaches**
 
@@ -251,7 +251,7 @@ A `hoopR_data` tibble with one row per athlete.
 | athlete_id | character | Unique athlete identifier (ESPN). |
 | full_name | character | Player's full name. |
 | jersey | character | Jersey number worn by the player. |
-| position_abbrev | character |  |
+| position_abbrev | character | Abbreviation of the position, such as "G". |
 | position_name | character | Listed roster position ('Guard', 'Forward', 'Center'). |
 | height | character | Player height (string e.g. '6-2' or inches). |
 | weight | character | Player weight in pounds. |
@@ -334,7 +334,7 @@ Saiem Gilani
   espn_mbb_team(team_id = "150", season = 2025)
 #> $Info
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team Info from ESPN.com ───────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:42 UTC
+#> ℹ Data updated: 2026-12-25 10:47:06 UTC
 #> # A tibble: 1 × 13
 #>   id    uid    slug  abbreviation display_name short_display_name name  nickname
 #>   <chr> <chr>  <chr> <chr>        <chr>        <chr>              <chr> <chr>   
@@ -344,7 +344,7 @@ Saiem Gilani
 #> 
 #> $Record
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team Record from ESPN.com ─────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:43 UTC
+#> ℹ Data updated: 2026-12-25 10:47:06 UTC
 #> # A tibble: 1 × 4
 #>   description    stats         summary type 
 #>   <chr>          <list>        <chr>   <chr>
@@ -355,7 +355,7 @@ Saiem Gilani
 #> 
 #> $StandingSummary
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team Standing Summary from ESPN.com ────────────
-#> ℹ Data updated: 2026-12-25 08:45:43 UTC
+#> ℹ Data updated: 2026-12-25 10:47:06 UTC
 #> # A tibble: 1 × 1
 #>   standing_summary
 #>   <chr>           
@@ -368,7 +368,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_roster(team_id = "150", season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team Roster from ESPN.com player box scores ────
-#> ℹ Data updated: 2026-12-25 08:45:45 UTC
+#> ℹ Data updated: 2026-12-25 10:47:08 UTC
 #> # A tibble: 15 × 15
 #>    athlete_id full_name jersey position_abbrev position_name height weight age  
 #>    <chr>      <chr>     <chr>  <chr>           <chr>         <chr>  <chr>  <chr>
@@ -393,7 +393,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_leaders(team_id = "150", season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team Leaders from ESPN.com ────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:45 UTC
+#> ℹ Data updated: 2026-12-25 10:47:08 UTC
 #> # A tibble: 195 × 8
 #>    team_id season category      display_name athlete_id athlete_name value  rank
 #>    <chr>    <int> <chr>         <chr>        <chr>      <chr>        <dbl> <int>
@@ -412,7 +412,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_season_profile(team_id = "150", season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team Season Profile from ESPN.com ──────────────
-#> ℹ Data updated: 2026-12-25 08:45:45 UTC
+#> ℹ Data updated: 2026-12-25 10:47:09 UTC
 #> # A tibble: 1 × 35
 #>   id    guid       uid   slug  location name  nickname abbreviation display_name
 #>   <chr> <chr>      <chr> <chr> <chr>    <chr> <chr>    <chr>        <chr>       
@@ -429,7 +429,7 @@ Saiem Gilani
   espn_nba_team(team_id = "13", season = 2025)
 #> $Info
 #> ── ESPN NBA Team Info from ESPN.com ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:45 UTC
+#> ℹ Data updated: 2026-12-25 10:47:09 UTC
 #> # A tibble: 1 × 12
 #>   id    uid    slug  abbreviation display_name short_display_name name  location
 #>   <chr> <chr>  <chr> <chr>        <chr>        <chr>              <chr> <chr>   
@@ -439,7 +439,7 @@ Saiem Gilani
 #> 
 #> $Record
 #> ── ESPN NBA Team Record from ESPN.com ─────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:45 UTC
+#> ℹ Data updated: 2026-12-25 10:47:09 UTC
 #> # A tibble: 3 × 4
 #>   description    stats         summary type 
 #>   <chr>          <list>        <chr>   <chr>
@@ -452,7 +452,7 @@ Saiem Gilani
 #> 
 #> $StandingSummary
 #> ── ESPN NBA Team Standing Summary from ESPN.com ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:45 UTC
+#> ℹ Data updated: 2026-12-25 10:47:09 UTC
 #> # A tibble: 1 × 1
 #>   standing_summary       
 #>   <chr>                  
@@ -465,7 +465,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_roster(team_id = "13", season = 2025)
 #> ── ESPN NBA Team Roster from ESPN.com player box scores ───────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:46 UTC
+#> ℹ Data updated: 2026-12-25 10:47:09 UTC
 #> # A tibble: 26 × 15
 #>    athlete_id full_name jersey position_abbrev position_name height weight age  
 #>    <chr>      <chr>     <chr>  <chr>           <chr>         <chr>  <chr>  <chr>
@@ -486,7 +486,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_leaders(team_id = "13", season = 2025)
 #> ── ESPN NBA Team Leaders from ESPN.com ────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:46 UTC
+#> ℹ Data updated: 2026-12-25 10:47:10 UTC
 #> # A tibble: 336 × 8
 #>    team_id season category      display_name athlete_id athlete_name value  rank
 #>    <chr>    <int> <chr>         <chr>        <chr>      <chr>        <dbl> <int>
@@ -505,7 +505,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_season_profile(team_id = "13", season = 2025)
 #> ── ESPN NBA Team Season Profile from ESPN.com ─────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:46 UTC
+#> ℹ Data updated: 2026-12-25 10:47:10 UTC
 #> # A tibble: 1 × 35
 #>   id    guid       uid   slug  location name  nickname abbreviation display_name
 #>   <chr> <chr>      <chr> <chr> <chr>    <chr> <lgl>    <chr>        <chr>       

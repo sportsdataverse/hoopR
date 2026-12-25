@@ -62,11 +62,11 @@ lists every function in this family.
 #> Error in scb_player_statistics(season = 2026) : 
 #>   www.easycredit-bbl.de/: fetch failed after 3 attempts: Failed to perform
 #> HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Timeout was
-#> reached [www.easycredit-bbl.de]: Connection timed out after 60001 milliseconds
+#> reached [www.easycredit-bbl.de]: Connection timed out after 60000 milliseconds
 #> Caused by error in `httr2::req_perform()`:
 #> ! Failed to perform HTTP request.
 #> Caused by error in `curl::curl_fetch_memory()`:
 #> ! Timeout was reached [www.easycredit-bbl.de]:
-#> Connection timed out after 60001 milliseconds
+#> Connection timed out after 60000 milliseconds
 # }
 ```

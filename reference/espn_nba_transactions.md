@@ -36,18 +36,18 @@ espn_nba_transactions(
 
 A `hoopR_data` tibble with one row per transaction.
 
-|                |           |                                   |
-|----------------|-----------|-----------------------------------|
-| col_name       | types     | description                       |
-| transaction_id | character |                                   |
-| date           | character | Date in YYYY-MM-DD format.        |
-| type           | character | Record type / category.           |
-| description    | character | Long-form description text.       |
-| team_id        | character | Unique team identifier.           |
-| athlete_id     | character | Unique athlete identifier (ESPN). |
-| athlete_name   | character | Athlete display name (ESPN).      |
-| from_team_id   | character |                                   |
-| to_team_id     | character |                                   |
+|                |           |                                        |
+|----------------|-----------|----------------------------------------|
+| col_name       | types     | description                            |
+| transaction_id | character | ESPN id of the transaction.            |
+| date           | character | Date in YYYY-MM-DD format.             |
+| type           | character | Record type / category.                |
+| description    | character | Long-form description text.            |
+| team_id        | character | Unique team identifier.                |
+| athlete_id     | character | Unique athlete identifier (ESPN).      |
+| athlete_name   | character | Athlete display name (ESPN).           |
+| from_team_id   | character | ESPN id of the team the player leaves. |
+| to_team_id     | character | ESPN id of the team the player joins.  |
 
 ## Details
 
@@ -71,7 +71,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_transactions(season = 2025, limit = 10)
 #> ── ESPN NBA Transactions from ESPN.com ────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:58 UTC
+#> ℹ Data updated: 2026-12-25 10:47:27 UTC
 #> # A tibble: 10 × 9
 #>    transaction_id date         type  description team_id athlete_id athlete_name
 #>    <chr>          <chr>        <chr> <chr>       <chr>   <chr>      <chr>       

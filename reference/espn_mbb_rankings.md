@@ -32,9 +32,9 @@ A `hoopR_data` tibble with one row per ranked team.
 | team_id | integer | Unique team identifier. |
 | team_uid | character | ESPN universal team identifier (UID format 's:40~l:...~t:...'). |
 | team_location | character | Team city or location string. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
+| team_name | character | Full team display name (e.g. 'Duke Blue Devils'). |
 | team_nickname | character | Team nickname. |
-| team_abbreviation | character | Short team abbreviation (e.g. 'LAS'). |
+| team_abbreviation | character | Short team abbreviation (e.g. 'DUKE'). |
 | team_color | character | Team primary color (hex without leading '#'). |
 | team_logo | character | Team logo image URL. |
 | occurrence_number | integer | Occurrence number. |
@@ -69,7 +69,7 @@ Saiem Gilani
 # \donttest{
 try(espn_mbb_rankings())
 #> ── ESPN MBB Rankings Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:32 UTC
+#> ℹ Data updated: 2026-12-25 10:46:55 UTC
 #> # A tibble: 81 × 38
 #>       id name   short_name type  headline short_headline current previous points
 #>    <int> <chr>  <chr>      <chr> <chr>    <chr>            <int>    <int>  <dbl>

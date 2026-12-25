@@ -48,7 +48,7 @@ Other Torvik Functions:
   # Interactive only: a whole season's schedule, 3-5 s of parsing.
   try(torvik_game_schedule(year = 2024))
 #> ── Bart Torvik season schedule from barttorvik.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 09:32:06 UTC
+#> ℹ Data updated: 2026-12-25 11:33:40 UTC
 #> # A tibble: 6,243 × 56
 #>    muid    date  conmatch matchup prediction   ttq  conf venue team1  t1oe  t1de
 #>    <chr>   <chr> <chr>    <chr>   <chr>      <dbl> <int> <int> <chr> <dbl> <dbl>

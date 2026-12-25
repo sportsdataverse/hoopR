@@ -137,7 +137,7 @@ Other MBB Crosswalk Functions:
   # Builds from ESPN, Torvik and one Fox request per conference (about 30).
   try(mbb_team_crosswalk(season = 2025))
 #> ── MBB team crosswalk (ESPN / Fox / Torvik / KenPom) ──────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:51:12 UTC
+#> ℹ Data updated: 2026-12-25 10:52:44 UTC
 #> # A tibble: 364 × 27
 #>    season espn_team_id espn_abbreviation espn_display_name    espn_short_name
 #>     <int>        <int> <chr>             <chr>                <chr>          

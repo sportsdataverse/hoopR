@@ -106,7 +106,7 @@ A named list of `hoopR_data` tibbles: `PlayByPlay`, `AvailableVideo`.
 | clock | character | Game clock value. |
 | period | integer | Period of the game (1-4 quarters; 5+ for OT). |
 | team_id | integer | Unique team identifier. |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
 | person_id | integer | Unique player identifier (V3 endpoints). |
 | player_name | character | Player name. |
 | player_name_i | character | Player name i. |
@@ -300,7 +300,7 @@ A `hoopR_data` tibble with one row per play-by-play event.
 | description | character | Long-form description text. |
 | person_ids_filter | list | Person ids filter. |
 | team_id | integer | Unique team identifier. |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
 | descriptor | character | Descriptor. |
 | jump_ball_recovered_name | character | Jump ball recovered name. |
 | jump_ball_recoverd_person_id | integer | Unique identifier for jump ball recoverd person. |
@@ -394,7 +394,7 @@ A named list of `hoopR_data` tibbles: `game_details`, `arena`,
 | col_name    | types     | description                              |
 | person_id   | integer   | Unique player identifier (V3 endpoints). |
 | name        | character | Display name.                            |
-| name_i      | character | Initialed name (e.g. 'A. Wilson').       |
+| name_i      | character | Initialed name (e.g. 'J. Tatum').        |
 | first_name  | character | Player's first name.                     |
 | family_name | character | Player's family / last name.             |
 | jersey_num  | character | Jersey number worn by the player.        |
@@ -406,9 +406,9 @@ A named list of `hoopR_data` tibbles: `game_details`, `arena`,
 |----|----|----|
 | col_name | types | description |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
 | team_score | integer | Team's score / final score. |
 | team_in_bonus | character | Team in bonus. |
 | team_timeouts_remaining | integer | Team timeouts remaining. |
@@ -484,9 +484,9 @@ Same columns as the **home_team_boxscore** table above.
 |----|----|----|
 | col_name | types | description |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
 | team_score | integer | Team's score / final score. |
 | team_in_bonus | character | Team in bonus. |
 | team_timeouts_remaining | integer | Team timeouts remaining. |
@@ -532,7 +532,7 @@ Same columns as the **home_team_boxscore** table above.
 | two_pointers_made | integer | Number of two pointers made. |
 | two_pointers_percentage | numeric | Two pointers percentage (0-1 decimal). |
 | name | character | Display name. |
-| name_i | character | Initialed name (e.g. 'A. Wilson'). |
+| name_i | character | Initialed name (e.g. 'J. Tatum'). |
 | first_name | character | Player's first name. |
 | family_name | character | Player's family / last name. |
 | not_playing_reason | character | Not playing reason. |

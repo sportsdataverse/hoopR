@@ -165,7 +165,7 @@ A named list of tibbles: `Picks`, `TeamsWithoutPicks`, `LiveDetails`.
 | permalink | character | Permalink. |
 | app_url | character | URL for app. |
 | trade_details | list | Trade details. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
 | team_abbr | character | Team abbr. |
 | picked_second_round | logical | Picked second round. |
 | picked_first_round | logical | Picked first round. |
@@ -191,47 +191,47 @@ A named list of tibbles: `DraftCombineStats`.
 | LAST_NAME | character | Player's last name. |
 | PLAYER_NAME | character | Player name. |
 | POSITION | character | Listed roster position (G, F, C, etc.). |
-| HEIGHT_WO_SHOES | character |  |
-| HEIGHT_WO_SHOES_FT_IN | character |  |
-| HEIGHT_W_SHOES | character |  |
-| HEIGHT_W_SHOES_FT_IN | character |  |
+| HEIGHT_WO_SHOES | character | Height without shoes, in inches. |
+| HEIGHT_WO_SHOES_FT_IN | character | Height without shoes as text in feet and inches, such as 6' 3.25”. |
+| HEIGHT_W_SHOES | character | Height in shoes, in inches. |
+| HEIGHT_W_SHOES_FT_IN | character | Height in shoes as text in feet and inches, such as 6' 4.50”. |
 | WEIGHT | character | Player weight in pounds. |
-| WINGSPAN | character |  |
-| WINGSPAN_FT_IN | character |  |
-| STANDING_REACH | character |  |
-| STANDING_REACH_FT_IN | character |  |
-| BODY_FAT_PCT | character |  |
-| HAND_LENGTH | character |  |
-| HAND_WIDTH | character |  |
-| STANDING_VERTICAL_LEAP | character |  |
-| MAX_VERTICAL_LEAP | character |  |
-| LANE_AGILITY_TIME | character |  |
-| MODIFIED_LANE_AGILITY_TIME | character |  |
-| THREE_QUARTER_SPRINT | character |  |
-| BENCH_PRESS | character |  |
-| SPOT_FIFTEEN_CORNER_LEFT | character |  |
-| SPOT_FIFTEEN_BREAK_LEFT | character |  |
-| SPOT_FIFTEEN_TOP_KEY | character |  |
-| SPOT_FIFTEEN_BREAK_RIGHT | character |  |
-| SPOT_FIFTEEN_CORNER_RIGHT | character |  |
-| SPOT_COLLEGE_CORNER_LEFT | character |  |
-| SPOT_COLLEGE_BREAK_LEFT | character |  |
-| SPOT_COLLEGE_TOP_KEY | character |  |
-| SPOT_COLLEGE_BREAK_RIGHT | character |  |
-| SPOT_COLLEGE_CORNER_RIGHT | character |  |
-| SPOT_NBA_CORNER_LEFT | character |  |
-| SPOT_NBA_BREAK_LEFT | character |  |
-| SPOT_NBA_TOP_KEY | character |  |
-| SPOT_NBA_BREAK_RIGHT | character |  |
-| SPOT_NBA_CORNER_RIGHT | character |  |
-| OFF_DRIB_FIFTEEN_BREAK_LEFT | character |  |
-| OFF_DRIB_FIFTEEN_TOP_KEY | character |  |
-| OFF_DRIB_FIFTEEN_BREAK_RIGHT | character |  |
-| OFF_DRIB_COLLEGE_BREAK_LEFT | character |  |
-| OFF_DRIB_COLLEGE_TOP_KEY | character |  |
-| OFF_DRIB_COLLEGE_BREAK_RIGHT | character |  |
-| ON_MOVE_FIFTEEN | character |  |
-| ON_MOVE_COLLEGE | character |  |
+| WINGSPAN | character | Wingspan, in inches. |
+| WINGSPAN_FT_IN | character | Wingspan as text in feet and inches, such as 6' 9.25”. |
+| STANDING_REACH | character | Standing reach, in inches. |
+| STANDING_REACH_FT_IN | character | Standing reach as text in feet and inches, such as 8' 5.00”. |
+| BODY_FAT_PCT | character | Body fat percentage. |
+| HAND_LENGTH | character | Hand length, in inches. |
+| HAND_WIDTH | character | Hand width, in inches. |
+| STANDING_VERTICAL_LEAP | character | Vertical leap from a standstill, in inches. |
+| MAX_VERTICAL_LEAP | character | Vertical leap with a running start, in inches. |
+| LANE_AGILITY_TIME | character | Time in the lane agility drill, in seconds. |
+| MODIFIED_LANE_AGILITY_TIME | character | Time in the modified lane agility drill (the shuttle run), in seconds. |
+| THREE_QUARTER_SPRINT | character | Time in the three-quarter-court sprint, in seconds. |
+| BENCH_PRESS | character | Bench press repetitions. |
+| SPOT_FIFTEEN_CORNER_LEFT | character | Spot-up shooting from 15 feet, left corner, as made-attempted. |
+| SPOT_FIFTEEN_BREAK_LEFT | character | Spot-up shooting from 15 feet, left wing, as made-attempted. |
+| SPOT_FIFTEEN_TOP_KEY | character | Spot-up shooting from 15 feet, top of the key, as made-attempted. |
+| SPOT_FIFTEEN_BREAK_RIGHT | character | Spot-up shooting from 15 feet, right wing, as made-attempted. |
+| SPOT_FIFTEEN_CORNER_RIGHT | character | Spot-up shooting from 15 feet, right corner, as made-attempted. |
+| SPOT_COLLEGE_CORNER_LEFT | character | Spot-up shooting from the college three-point line, left corner, as made-attempted. |
+| SPOT_COLLEGE_BREAK_LEFT | character | Spot-up shooting from the college three-point line, left wing, as made-attempted. |
+| SPOT_COLLEGE_TOP_KEY | character | Spot-up shooting from the college three-point line, top of the key, as made-attempted. |
+| SPOT_COLLEGE_BREAK_RIGHT | character | Spot-up shooting from the college three-point line, right wing, as made-attempted. |
+| SPOT_COLLEGE_CORNER_RIGHT | character | Spot-up shooting from the college three-point line, right corner, as made-attempted. |
+| SPOT_NBA_CORNER_LEFT | character | Spot-up shooting from the NBA three-point line, left corner, as made-attempted. |
+| SPOT_NBA_BREAK_LEFT | character | Spot-up shooting from the NBA three-point line, left wing, as made-attempted. |
+| SPOT_NBA_TOP_KEY | character | Spot-up shooting from the NBA three-point line, top of the key, as made-attempted. |
+| SPOT_NBA_BREAK_RIGHT | character | Spot-up shooting from the NBA three-point line, right wing, as made-attempted. |
+| SPOT_NBA_CORNER_RIGHT | character | Spot-up shooting from the NBA three-point line, right corner, as made-attempted. |
+| OFF_DRIB_FIFTEEN_BREAK_LEFT | character | Shooting off the dribble from 15 feet, left wing, as made-attempted. |
+| OFF_DRIB_FIFTEEN_TOP_KEY | character | Shooting off the dribble from 15 feet, top of the key, as made-attempted. |
+| OFF_DRIB_FIFTEEN_BREAK_RIGHT | character | Shooting off the dribble from 15 feet, right wing, as made-attempted. |
+| OFF_DRIB_COLLEGE_BREAK_LEFT | character | Shooting off the dribble from the college three-point line, left wing, as made-attempted. |
+| OFF_DRIB_COLLEGE_TOP_KEY | character | Shooting off the dribble from the college three-point line, top of the key, as made-attempted. |
+| OFF_DRIB_COLLEGE_BREAK_RIGHT | character | Shooting off the dribble from the college three-point line, right wing, as made-attempted. |
+| ON_MOVE_FIFTEEN | character | Shooting on the move from 15 feet, as made-attempted, such as "9-25". |
+| ON_MOVE_COLLEGE | character | Shooting on the move from the college three-point line, as made-attempted, such as "9-25". |
 
 A named list of tibbles: `Results`.
 
@@ -240,18 +240,18 @@ A named list of tibbles: `Results`.
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| TEMP_PLAYER_ID | character |  |
+| TEMP_PLAYER_ID | character | Id the draft combine tables give the player. |
 | PLAYER_ID | character | Unique player identifier. |
 | FIRST_NAME | character | Player's first name. |
 | LAST_NAME | character | Player's last name. |
 | PLAYER_NAME | character | Player name. |
 | POSITION | character | Listed roster position (G, F, C, etc.). |
-| STANDING_VERTICAL_LEAP | character |  |
-| MAX_VERTICAL_LEAP | character |  |
-| LANE_AGILITY_TIME | character |  |
-| MODIFIED_LANE_AGILITY_TIME | character |  |
-| THREE_QUARTER_SPRINT | character |  |
-| BENCH_PRESS | character |  |
+| STANDING_VERTICAL_LEAP | character | Vertical leap from a standstill, in inches. |
+| MAX_VERTICAL_LEAP | character | Vertical leap with a running start, in inches. |
+| LANE_AGILITY_TIME | character | Time in the lane agility drill, in seconds. |
+| MODIFIED_LANE_AGILITY_TIME | character | Time in the modified lane agility drill (the shuttle run), in seconds. |
+| THREE_QUARTER_SPRINT | character | Time in the three-quarter-court sprint, in seconds. |
+| BENCH_PRESS | character | Bench press repetitions. |
 
 A named list of tibbles: `Results`.
 
@@ -260,62 +260,36 @@ A named list of tibbles: `Results`.
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| TEMP_PLAYER_ID | character |  |
+| TEMP_PLAYER_ID | character | Id the draft combine tables give the player. |
 | PLAYER_ID | character | Unique player identifier. |
 | FIRST_NAME | character | Player's first name. |
 | LAST_NAME | character | Player's last name. |
 | PLAYER_NAME | character | Player name. |
 | POSITION | character | Listed roster position (G, F, C, etc.). |
-| OFF_DRIB_FIFTEEN_BREAK_LEFT_MADE | character |  |
-| OFF_DRIB_FIFTEEN_BREAK_LEFT_ATTEMPT | character |  |
-| OFF_DRIB_FIFTEEN_BREAK_LEFT_PCT | character |  |
-| OFF_DRIB_FIFTEEN_TOP_KEY_MADE | character |  |
-| OFF_DRIB_FIFTEEN_TOP_KEY_ATTEMPT | character |  |
-| OFF_DRIB_FIFTEEN_TOP_KEY_PCT | character |  |
-| OFF_DRIB_FIFTEEN_BREAK_RIGHT_MADE | character |  |
-| OFF_DRIB_FIFTEEN_BREAK_RIGHT_ATTEMPT | character |  |
-| OFF_DRIB_FIFTEEN_BREAK_RIGHT_PCT | character |  |
-| OFF_DRIB_COLLEGE_BREAK_LEFT_MADE | character |  |
-| OFF_DRIB_COLLEGE_BREAK_LEFT_ATTEMPT | character |  |
-| OFF_DRIB_COLLEGE_BREAK_LEFT_PCT | character |  |
-| OFF_DRIB_COLLEGE_TOP_KEY_MADE | character |  |
-| OFF_DRIB_COLLEGE_TOP_KEY_ATTEMPT | character |  |
-| OFF_DRIB_COLLEGE_TOP_KEY_PCT | character |  |
-| OFF_DRIB_COLLEGE_BREAK_RIGHT_MADE | character |  |
-| OFF_DRIB_COLLEGE_BREAK_RIGHT_ATTEMPT | character |  |
-| OFF_DRIB_COLLEGE_BREAK_RIGHT_PCT | character |  |
-| ON_MOVE_FIFTEEN_MADE | character |  |
-| ON_MOVE_FIFTEEN_ATTEMPT | character |  |
-| ON_MOVE_FIFTEEN_PCT | character |  |
-| ON_MOVE_COLLEGE_MADE | character |  |
-| ON_MOVE_COLLEGE_ATTEMPT | character |  |
-| ON_MOVE_COLLEGE_PCT | character |  |
-
-A named list of tibbles: `Results`.
-
-**Results**
-
-|                       |           |                                         |
-|-----------------------|-----------|-----------------------------------------|
-| col_name              | types     | description                             |
-| TEMP_PLAYER_ID        | character |                                         |
-| PLAYER_ID             | character | Unique player identifier.               |
-| FIRST_NAME            | character | Player's first name.                    |
-| LAST_NAME             | character | Player's last name.                     |
-| PLAYER_NAME           | character | Player name.                            |
-| POSITION              | character | Listed roster position (G, F, C, etc.). |
-| HEIGHT_WO_SHOES       | character |                                         |
-| HEIGHT_WO_SHOES_FT_IN | character |                                         |
-| HEIGHT_W_SHOES        | character |                                         |
-| HEIGHT_W_SHOES_FT_IN  | character |                                         |
-| WEIGHT                | character | Player weight in pounds.                |
-| WINGSPAN              | character |                                         |
-| WINGSPAN_FT_IN        | character |                                         |
-| STANDING_REACH        | character |                                         |
-| STANDING_REACH_FT_IN  | character |                                         |
-| BODY_FAT_PCT          | character |                                         |
-| HAND_LENGTH           | character |                                         |
-| HAND_WIDTH            | character |                                         |
+| OFF_DRIB_FIFTEEN_BREAK_LEFT_MADE | character | 15-foot shots made off the dribble from the left wing. |
+| OFF_DRIB_FIFTEEN_BREAK_LEFT_ATTEMPT | character | 15-foot shots attempted off the dribble from the left wing. |
+| OFF_DRIB_FIFTEEN_BREAK_LEFT_PCT | character | Percentage of 15-foot shots made off the dribble from the left wing (0-1). |
+| OFF_DRIB_FIFTEEN_TOP_KEY_MADE | character | 15-foot shots made off the dribble from the top of the key. |
+| OFF_DRIB_FIFTEEN_TOP_KEY_ATTEMPT | character | 15-foot shots attempted off the dribble from the top of the key. |
+| OFF_DRIB_FIFTEEN_TOP_KEY_PCT | character | Percentage of 15-foot shots made off the dribble from the top of the key (0-1). |
+| OFF_DRIB_FIFTEEN_BREAK_RIGHT_MADE | character | 15-foot shots made off the dribble from the right wing. |
+| OFF_DRIB_FIFTEEN_BREAK_RIGHT_ATTEMPT | character | 15-foot shots attempted off the dribble from the right wing. |
+| OFF_DRIB_FIFTEEN_BREAK_RIGHT_PCT | character | Percentage of 15-foot shots made off the dribble from the right wing (0-1). |
+| OFF_DRIB_COLLEGE_BREAK_LEFT_MADE | character | College three-point shots made off the dribble from the left wing. |
+| OFF_DRIB_COLLEGE_BREAK_LEFT_ATTEMPT | character | College three-point shots attempted off the dribble from the left wing. |
+| OFF_DRIB_COLLEGE_BREAK_LEFT_PCT | character | Percentage of college three-point shots made off the dribble from the left wing (0-1). |
+| OFF_DRIB_COLLEGE_TOP_KEY_MADE | character | College three-point shots made off the dribble from the top of the key. |
+| OFF_DRIB_COLLEGE_TOP_KEY_ATTEMPT | character | College three-point shots attempted off the dribble from the top of the key. |
+| OFF_DRIB_COLLEGE_TOP_KEY_PCT | character | Percentage of college three-point shots made off the dribble from the top of the key (0-1). |
+| OFF_DRIB_COLLEGE_BREAK_RIGHT_MADE | character | College three-point shots made off the dribble from the right wing. |
+| OFF_DRIB_COLLEGE_BREAK_RIGHT_ATTEMPT | character | College three-point shots attempted off the dribble from the right wing. |
+| OFF_DRIB_COLLEGE_BREAK_RIGHT_PCT | character | Percentage of college three-point shots made off the dribble from the right wing (0-1). |
+| ON_MOVE_FIFTEEN_MADE | character | 15-foot shots made on the move. |
+| ON_MOVE_FIFTEEN_ATTEMPT | character | 15-foot shots attempted on the move. |
+| ON_MOVE_FIFTEEN_PCT | character | Percentage of 15-foot shots made on the move (0-1). |
+| ON_MOVE_COLLEGE_MADE | character | College three-point shots made on the move. |
+| ON_MOVE_COLLEGE_ATTEMPT | character | College three-point shots attempted on the move. |
+| ON_MOVE_COLLEGE_PCT | character | Percentage of college three-point shots made on the move (0-1). |
 
 A named list of tibbles: `Results`.
 
@@ -324,57 +298,83 @@ A named list of tibbles: `Results`.
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| TEMP_PLAYER_ID | character |  |
+| TEMP_PLAYER_ID | character | Id the draft combine tables give the player. |
 | PLAYER_ID | character | Unique player identifier. |
 | FIRST_NAME | character | Player's first name. |
 | LAST_NAME | character | Player's last name. |
 | PLAYER_NAME | character | Player name. |
 | POSITION | character | Listed roster position (G, F, C, etc.). |
-| FIFTEEN_CORNER_LEFT_MADE | character |  |
-| FIFTEEN_CORNER_LEFT_ATTEMPT | character |  |
-| FIFTEEN_CORNER_LEFT_PCT | character |  |
-| FIFTEEN_BREAK_LEFT_MADE | character |  |
-| FIFTEEN_BREAK_LEFT_ATTEMPT | character |  |
-| FIFTEEN_BREAK_LEFT_PCT | character |  |
-| FIFTEEN_TOP_KEY_MADE | character |  |
-| FIFTEEN_TOP_KEY_ATTEMPT | character |  |
-| FIFTEEN_TOP_KEY_PCT | character |  |
-| FIFTEEN_BREAK_RIGHT_MADE | character |  |
-| FIFTEEN_BREAK_RIGHT_ATTEMPT | character |  |
-| FIFTEEN_BREAK_RIGHT_PCT | character |  |
-| FIFTEEN_CORNER_RIGHT_MADE | character |  |
-| FIFTEEN_CORNER_RIGHT_ATTEMPT | character |  |
-| FIFTEEN_CORNER_RIGHT_PCT | character |  |
-| COLLEGE_CORNER_LEFT_MADE | character |  |
-| COLLEGE_CORNER_LEFT_ATTEMPT | character |  |
-| COLLEGE_CORNER_LEFT_PCT | character |  |
-| COLLEGE_BREAK_LEFT_MADE | character |  |
-| COLLEGE_BREAK_LEFT_ATTEMPT | character |  |
-| COLLEGE_BREAK_LEFT_PCT | character |  |
-| COLLEGE_TOP_KEY_MADE | character |  |
-| COLLEGE_TOP_KEY_ATTEMPT | character |  |
-| COLLEGE_TOP_KEY_PCT | character |  |
-| COLLEGE_BREAK_RIGHT_MADE | character |  |
-| COLLEGE_BREAK_RIGHT_ATTEMPT | character |  |
-| COLLEGE_BREAK_RIGHT_PCT | character |  |
-| COLLEGE_CORNER_RIGHT_MADE | character |  |
-| COLLEGE_CORNER_RIGHT_ATTEMPT | character |  |
-| COLLEGE_CORNER_RIGHT_PCT | character |  |
-| NBA_CORNER_LEFT_MADE | character |  |
-| NBA_CORNER_LEFT_ATTEMPT | character |  |
-| NBA_CORNER_LEFT_PCT | character |  |
-| NBA_BREAK_LEFT_MADE | character |  |
-| NBA_BREAK_LEFT_ATTEMPT | character |  |
-| NBA_BREAK_LEFT_PCT | character |  |
-| NBA_TOP_KEY_MADE | character |  |
-| NBA_TOP_KEY_ATTEMPT | character |  |
-| NBA_TOP_KEY_PCT | character |  |
-| NBA_BREAK_RIGHT_MADE | character |  |
-| NBA_BREAK_RIGHT_ATTEMPT | character |  |
-| NBA_BREAK_RIGHT_PCT | character |  |
-| NBA_CORNER_RIGHT_MADE | character |  |
-| NBA_CORNER_RIGHT_ATTEMPT | character |  |
-| NBA_CORNER_RIGHT_PCT | character |  |
+| HEIGHT_WO_SHOES | character | Height without shoes, in inches. |
+| HEIGHT_WO_SHOES_FT_IN | character | Height without shoes as text in feet and inches, such as 6' 3.25”. |
+| HEIGHT_W_SHOES | character | Height in shoes, in inches. |
+| HEIGHT_W_SHOES_FT_IN | character | Height in shoes as text in feet and inches, such as 6' 4.50”. |
+| WEIGHT | character | Player weight in pounds. |
+| WINGSPAN | character | Wingspan, in inches. |
+| WINGSPAN_FT_IN | character | Wingspan as text in feet and inches, such as 6' 9.25”. |
+| STANDING_REACH | character | Standing reach, in inches. |
+| STANDING_REACH_FT_IN | character | Standing reach as text in feet and inches, such as 8' 5.00”. |
+| BODY_FAT_PCT | character | Body fat percentage. |
+| HAND_LENGTH | character | Hand length, in inches. |
+| HAND_WIDTH | character | Hand width, in inches. |
+
+A named list of tibbles: `Results`.
+
+**Results**
+
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| TEMP_PLAYER_ID | character | Id the draft combine tables give the player. |
+| PLAYER_ID | character | Unique player identifier. |
+| FIRST_NAME | character | Player's first name. |
+| LAST_NAME | character | Player's last name. |
+| PLAYER_NAME | character | Player name. |
+| POSITION | character | Listed roster position (G, F, C, etc.). |
+| FIFTEEN_CORNER_LEFT_MADE | character | 15-foot shots made from the left corner in the spot-up shooting drill. |
+| FIFTEEN_CORNER_LEFT_ATTEMPT | character | 15-foot shots attempted from the left corner in the spot-up shooting drill. |
+| FIFTEEN_CORNER_LEFT_PCT | character | Percentage of 15-foot shots made from the left corner in the spot-up shooting drill (0-1). |
+| FIFTEEN_BREAK_LEFT_MADE | character | 15-foot shots made from the left wing in the spot-up shooting drill. |
+| FIFTEEN_BREAK_LEFT_ATTEMPT | character | 15-foot shots attempted from the left wing in the spot-up shooting drill. |
+| FIFTEEN_BREAK_LEFT_PCT | character | Percentage of 15-foot shots made from the left wing in the spot-up shooting drill (0-1). |
+| FIFTEEN_TOP_KEY_MADE | character | 15-foot shots made from the top of the key in the spot-up shooting drill. |
+| FIFTEEN_TOP_KEY_ATTEMPT | character | 15-foot shots attempted from the top of the key in the spot-up shooting drill. |
+| FIFTEEN_TOP_KEY_PCT | character | Percentage of 15-foot shots made from the top of the key in the spot-up shooting drill (0-1). |
+| FIFTEEN_BREAK_RIGHT_MADE | character | 15-foot shots made from the right wing in the spot-up shooting drill. |
+| FIFTEEN_BREAK_RIGHT_ATTEMPT | character | 15-foot shots attempted from the right wing in the spot-up shooting drill. |
+| FIFTEEN_BREAK_RIGHT_PCT | character | Percentage of 15-foot shots made from the right wing in the spot-up shooting drill (0-1). |
+| FIFTEEN_CORNER_RIGHT_MADE | character | 15-foot shots made from the right corner in the spot-up shooting drill. |
+| FIFTEEN_CORNER_RIGHT_ATTEMPT | character | 15-foot shots attempted from the right corner in the spot-up shooting drill. |
+| FIFTEEN_CORNER_RIGHT_PCT | character | Percentage of 15-foot shots made from the right corner in the spot-up shooting drill (0-1). |
+| COLLEGE_CORNER_LEFT_MADE | character | College three-point shots made from the left corner in the spot-up shooting drill. |
+| COLLEGE_CORNER_LEFT_ATTEMPT | character | College three-point shots attempted from the left corner in the spot-up shooting drill. |
+| COLLEGE_CORNER_LEFT_PCT | character | Percentage of college three-point shots made from the left corner in the spot-up shooting drill (0-1). |
+| COLLEGE_BREAK_LEFT_MADE | character | College three-point shots made from the left wing in the spot-up shooting drill. |
+| COLLEGE_BREAK_LEFT_ATTEMPT | character | College three-point shots attempted from the left wing in the spot-up shooting drill. |
+| COLLEGE_BREAK_LEFT_PCT | character | Percentage of college three-point shots made from the left wing in the spot-up shooting drill (0-1). |
+| COLLEGE_TOP_KEY_MADE | character | College three-point shots made from the top of the key in the spot-up shooting drill. |
+| COLLEGE_TOP_KEY_ATTEMPT | character | College three-point shots attempted from the top of the key in the spot-up shooting drill. |
+| COLLEGE_TOP_KEY_PCT | character | Percentage of college three-point shots made from the top of the key in the spot-up shooting drill (0-1). |
+| COLLEGE_BREAK_RIGHT_MADE | character | College three-point shots made from the right wing in the spot-up shooting drill. |
+| COLLEGE_BREAK_RIGHT_ATTEMPT | character | College three-point shots attempted from the right wing in the spot-up shooting drill. |
+| COLLEGE_BREAK_RIGHT_PCT | character | Percentage of college three-point shots made from the right wing in the spot-up shooting drill (0-1). |
+| COLLEGE_CORNER_RIGHT_MADE | character | College three-point shots made from the right corner in the spot-up shooting drill. |
+| COLLEGE_CORNER_RIGHT_ATTEMPT | character | College three-point shots attempted from the right corner in the spot-up shooting drill. |
+| COLLEGE_CORNER_RIGHT_PCT | character | Percentage of college three-point shots made from the right corner in the spot-up shooting drill (0-1). |
+| NBA_CORNER_LEFT_MADE | character | NBA three-point shots made from the left corner in the spot-up shooting drill. |
+| NBA_CORNER_LEFT_ATTEMPT | character | NBA three-point shots attempted from the left corner in the spot-up shooting drill. |
+| NBA_CORNER_LEFT_PCT | character | Percentage of NBA three-point shots made from the left corner in the spot-up shooting drill (0-1). |
+| NBA_BREAK_LEFT_MADE | character | NBA three-point shots made from the left wing in the spot-up shooting drill. |
+| NBA_BREAK_LEFT_ATTEMPT | character | NBA three-point shots attempted from the left wing in the spot-up shooting drill. |
+| NBA_BREAK_LEFT_PCT | character | Percentage of NBA three-point shots made from the left wing in the spot-up shooting drill (0-1). |
+| NBA_TOP_KEY_MADE | character | NBA three-point shots made from the top of the key in the spot-up shooting drill. |
+| NBA_TOP_KEY_ATTEMPT | character | NBA three-point shots attempted from the top of the key in the spot-up shooting drill. |
+| NBA_TOP_KEY_PCT | character | Percentage of NBA three-point shots made from the top of the key in the spot-up shooting drill (0-1). |
+| NBA_BREAK_RIGHT_MADE | character | NBA three-point shots made from the right wing in the spot-up shooting drill. |
+| NBA_BREAK_RIGHT_ATTEMPT | character | NBA three-point shots attempted from the right wing in the spot-up shooting drill. |
+| NBA_BREAK_RIGHT_PCT | character | Percentage of NBA three-point shots made from the right wing in the spot-up shooting drill (0-1). |
+| NBA_CORNER_RIGHT_MADE | character | NBA three-point shots made from the right corner in the spot-up shooting drill. |
+| NBA_CORNER_RIGHT_ATTEMPT | character | NBA three-point shots attempted from the right corner in the spot-up shooting drill. |
+| NBA_CORNER_RIGHT_PCT | character | Percentage of NBA three-point shots made from the right corner in the spot-up shooting drill (0-1). |
 
 A named list of tibbles: `DraftHistory`.
 
@@ -387,16 +387,16 @@ A named list of tibbles: `DraftHistory`.
 | PLAYER_NAME | character | Player name. |
 | SEASON | character | Season identifier (4-digit year or 'YYYY-YY' string). |
 | ROUND_NUMBER | character | Numeric round. |
-| ROUND_PICK | character |  |
-| OVERALL_PICK | character |  |
-| DRAFT_TYPE | character |  |
+| ROUND_PICK | character | Pick within the round. |
+| OVERALL_PICK | character | Pick in the whole draft. |
+| DRAFT_TYPE | character | Kind of draft, such as "Draft". |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| ORGANIZATION | character |  |
-| ORGANIZATION_TYPE | character |  |
-| PLAYER_PROFILE_FLAG | character |  |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| ORGANIZATION | character | College, club or team the player was drafted from. |
+| ORGANIZATION_TYPE | character | Kind of organization the player was drafted from, such as "College/University" or "Other Team/Club". |
+| PLAYER_PROFILE_FLAG | character | 1 when the player has a profile page on the league site, otherwise 0. |
 
 ## Details
 

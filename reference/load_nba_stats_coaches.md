@@ -503,7 +503,7 @@ A `hoopR_data` tibble with one row per athlete-game pair.
 | team_city | character | Team city or region. |
 | team_name | character | Full team display name. |
 | team_tricode | character | Three-letter team code. |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | side | character | Whether the team was 'home' or 'away'. |
 | person_id | integer | Unique player identifier. |
 | first_name | character | Player's first name. |
@@ -752,7 +752,7 @@ A `hoopR_data` tibble with one row per team-game pair.
 | team_city | character | Team city or region. |
 | team_name | character | Full team display name. |
 | team_tricode | character | Three-letter team code. |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | side | character | Whether the team was 'home' or 'away'. |
 | minutes | character | Total minutes played, as an `MM:SS` string. |
 | field_goals_made | integer | Field goals made. |

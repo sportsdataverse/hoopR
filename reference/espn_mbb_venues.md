@@ -30,33 +30,33 @@ espn_nba_venues(...)
 
 A `hoopR_data` tibble with one row per venue.
 
-|               |           |                          |
-|---------------|-----------|--------------------------|
-| col_name      | types     | description              |
-| venue_id      | character | Unique venue identifier. |
-| name          | character | Display name.            |
-| full_name     | character | Player's full name.      |
-| address_city  | character |                          |
-| address_state | character |                          |
-| capacity      | integer   |                          |
-| indoor        | logical   |                          |
-| grass         | logical   |                          |
-| images_url    | character |                          |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| venue_id | character | Unique venue identifier. |
+| name | character | Display name. |
+| full_name | character | Player's full name. |
+| address_city | character | City of the venue; empty when ESPN sends the venue as a link only. |
+| address_state | character | State of the venue; empty when ESPN sends the venue as a link only. |
+| capacity | integer | Seats in the venue; empty when ESPN sends the venue as a link only. |
+| indoor | logical | Whether the venue is indoors; empty when ESPN sends the venue as a link only. |
+| grass | logical | Whether the playing surface is grass; empty when ESPN sends the venue as a link only. |
+| images_url | character | Address of the first image of the venue; empty when ESPN sends none. |
 
 A `hoopR_data` tibble with one row per venue.
 
-|               |           |                          |
-|---------------|-----------|--------------------------|
-| col_name      | types     | description              |
-| venue_id      | character | Unique venue identifier. |
-| name          | character | Display name.            |
-| full_name     | character | Player's full name.      |
-| address_city  | character |                          |
-| address_state | character |                          |
-| capacity      | integer   |                          |
-| indoor        | logical   |                          |
-| grass         | logical   |                          |
-| images_url    | character |                          |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| venue_id | character | Unique venue identifier. |
+| name | character | Display name. |
+| full_name | character | Player's full name. |
+| address_city | character | City of the venue; empty when ESPN sends the venue as a link only. |
+| address_state | character | State of the venue; empty when ESPN sends the venue as a link only. |
+| capacity | integer | Seats in the venue; empty when ESPN sends the venue as a link only. |
+| indoor | logical | Whether the venue is indoors; empty when ESPN sends the venue as a link only. |
+| grass | logical | Whether the playing surface is grass; empty when ESPN sends the venue as a link only. |
+| images_url | character | Address of the first image of the venue; empty when ESPN sends none. |
 
 ## See also
 
@@ -76,7 +76,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_venues()
 #> ── ESPN MENS-COLLEGE-BASKETBALL Venues from ESPN.com ──────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:55 UTC
+#> ℹ Data updated: 2026-12-25 10:47:23 UTC
 #> # A tibble: 1,004 × 9
 #>    venue_id name  full_name address_city address_state capacity indoor grass
 #>    <chr>    <chr> <chr>     <chr>        <chr>            <int> <lgl>  <lgl>
@@ -96,7 +96,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_venues()
 #> ── ESPN NBA Venues from ESPN.com ──────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:55 UTC
+#> ℹ Data updated: 2026-12-25 10:47:23 UTC
 #> # A tibble: 648 × 9
 #>    venue_id name  full_name address_city address_state capacity indoor grass
 #>    <chr>    <chr> <chr>     <chr>        <chr>            <int> <lgl>  <lgl>

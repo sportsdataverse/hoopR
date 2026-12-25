@@ -33,8 +33,8 @@ A `hoopR_data` tibble with one row per play-by-play event.
 | event_num | integer | Sequential event number within the game (V2 PBP). |
 | clock | character | Game clock value. |
 | description | character | Long-form description text. |
-| locX | integer |  |
-| locY | integer |  |
+| locX | integer | Horizontal position of the shot on the court. |
+| locY | integer | Vertical position of the shot on the court. |
 | opt1 | integer | Opt1. |
 | opt2 | integer | Opt2. |
 | event_action_type | integer | Numeric event-action-type code (V2 PBP). |

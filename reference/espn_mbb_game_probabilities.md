@@ -46,8 +46,8 @@ A `hoopR_data` tibble with one row per play-level win-probability entry.
 | home_win_percentage | numeric | Home win percentage (0-1 decimal). |
 | away_win_percentage | numeric | Away win percentage (0-1 decimal). |
 | tie_percentage | numeric | Tie percentage (0-1 decimal). |
-| secs_to_end_of_period | numeric |  |
-| secs_to_end_of_game | numeric |  |
+| secs_to_end_of_period | numeric | Seconds left in the period; empty when ESPN does not send it. |
+| secs_to_end_of_game | numeric | Seconds left in the game; empty when ESPN does not send it. |
 
 A `hoopR_data` tibble with one row per play-level win-probability entry.
 
@@ -62,8 +62,8 @@ A `hoopR_data` tibble with one row per play-level win-probability entry.
 | home_win_percentage | numeric | Home win percentage (0-1 decimal). |
 | away_win_percentage | numeric | Away win percentage (0-1 decimal). |
 | tie_percentage | numeric | Tie percentage (0-1 decimal). |
-| secs_to_end_of_period | numeric |  |
-| secs_to_end_of_game | numeric |  |
+| secs_to_end_of_period | numeric | Seconds left in the period; empty when ESPN does not send it. |
+| secs_to_end_of_game | numeric | Seconds left in the game; empty when ESPN does not send it. |
 
 ## See also
 
@@ -83,7 +83,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_game_probabilities(event_id = "401256760", limit = 50)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Event Probabilities (event_id=401256760) from ES
-#> ℹ Data updated: 2026-12-25 08:45:18 UTC
+#> ℹ Data updated: 2026-12-25 10:46:42 UTC
 #> # A tibble: 50 × 10
 #>    event_id  sequence_number play_id            period clock home_win_percentage
 #>    <chr>     <chr>           <chr>               <int> <chr>               <dbl>
@@ -104,7 +104,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_game_probabilities(event_id = "401283399", limit = 50)
 #> ── ESPN NBA Event Probabilities (event_id=401283399) from ESPN.com ─────────────
-#> ℹ Data updated: 2026-12-25 08:45:18 UTC
+#> ℹ Data updated: 2026-12-25 10:46:42 UTC
 #> # A tibble: 50 × 10
 #>    event_id  sequence_number play_id     period clock home_win_percentage
 #>    <chr>     <chr>           <chr>        <int> <chr>               <dbl>

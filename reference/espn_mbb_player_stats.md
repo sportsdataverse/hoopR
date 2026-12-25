@@ -158,13 +158,13 @@ A `hoopR_data` tibble with one row per player.
 | team_guid | character | ESPN team GUID. |
 | team_uid | character | ESPN universal team identifier (UID format 's:40~l:...~t:...'). |
 | team_sdr | integer | ESPN team SDR identifier. |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_slug | character | URL-safe team identifier (e.g. 'duke-blue-devils'). |
 | team_location | character | Team city or location string. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
+| team_name | character | Full team display name (e.g. 'Duke Blue Devils'). |
 | team_nickname | character | Team nickname. |
-| team_abbreviation | character | Short team abbreviation (e.g. 'LAS'). |
+| team_abbreviation | character | Short team abbreviation (e.g. 'DUKE'). |
 | team_display_name | character | Full team display name. |
-| team_short_display_name | character | Short team display name (e.g. 'Aces'). |
+| team_short_display_name | character | Short team display name (e.g. 'Duke'). |
 | team_color | character | Team primary color (hex without leading '#'). |
 | team_alternate_color | character | Team alternate color (hex without leading '#'). |
 | is_active | logical | Is active. |
@@ -350,12 +350,12 @@ A `hoopR_data` tibble with one row per player.
 | team_id | integer | Unique team identifier. |
 | team_guid | character | ESPN team GUID. |
 | team_uid | character | ESPN universal team identifier (UID format 's:40~l:...~t:...'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | team_location | character | Team city or location string. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_abbreviation | character | Short team abbreviation (e.g. 'LAS'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_abbreviation | character | Short team abbreviation (e.g. 'BOS'). |
 | team_display_name | character | Full team display name. |
-| team_short_display_name | character | Short team display name (e.g. 'Aces'). |
+| team_short_display_name | character | Short team display name (e.g. 'Celtics'). |
 | team_color | character | Team primary color (hex without leading '#'). |
 | team_alternate_color | character | Team alternate color (hex without leading '#'). |
 | team_is_active | logical | TRUE if the team is currently active. |
@@ -383,7 +383,7 @@ Saiem Gilani
 # \donttest{
 try(espn_mbb_player_stats(athlete_id = 4593919, year = 2021))
 #> ── ESPN MBB Player Season Stats from ESPN.com ─────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:27 UTC
+#> ℹ Data updated: 2026-12-25 10:46:51 UTC
 #> # A tibble: 1 × 207
 #>   athlete_id athlete_uid   athlete_guid athlete_type    sdr first_name last_name
 #>        <int> <chr>         <chr>        <chr>         <int> <chr>      <chr>    
@@ -399,7 +399,7 @@ try(espn_mbb_player_stats(athlete_id = 4593919, year = 2021))
 # \donttest{
 try(espn_nba_player_stats(athlete_id = 1966, year = 2022))
 #> ── ESPN NBA Player Season Stats from ESPN.com ─────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:27 UTC
+#> ℹ Data updated: 2026-12-25 10:46:51 UTC
 #> # A tibble: 1 × 272
 #>   athlete_id athlete_uid   athlete_guid athlete_type    sdr first_name last_name
 #>        <int> <chr>         <chr>        <chr>         <int> <chr>      <chr>    

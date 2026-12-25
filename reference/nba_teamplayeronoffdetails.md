@@ -1287,15 +1287,15 @@ A tibble with one row per team.
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| league_id | character | League identifier ('10' = WNBA). |
+| league_id | character | League identifier ('00' = NBA, '20' = G League, '15' = Summer League). |
 | season_id | character | Unique season identifier. |
 | team_id | character | Unique team identifier. |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | conference | character | Conference. |
 | division | character | Team division. |
-| team_abbreviation | character | Short team abbreviation (e.g. 'LAS'). |
+| team_abbreviation | character | Short team abbreviation (e.g. 'BOS'). |
 | team_name_full | character | Team name full. |
 | season | character | Season identifier (4-digit year or 'YYYY-YY' string). |
 | espn_team_id | integer | Unique identifier for espn team. |
@@ -1318,71 +1318,75 @@ A named list of tibbles: `TeamBackground`, `TeamHistory`,
 
 **TeamBackground**
 
-|                    |           |                           |
-|--------------------|-----------|---------------------------|
-| col_name           | types     | description               |
-| TEAM_ID            | character | Unique team identifier.   |
-| ABBREVIATION       | character | Short abbreviation.       |
-| NICKNAME           | character | Team or athlete nickname. |
-| YEARFOUNDED        | character |                           |
-| CITY               | character | City.                     |
-| ARENA              | character | Arena.                    |
-| ARENACAPACITY      | character |                           |
-| OWNER              | character |                           |
-| GENERALMANAGER     | character |                           |
-| HEADCOACH          | character |                           |
-| DLEAGUEAFFILIATION | character |                           |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| TEAM_ID | character | Unique team identifier. |
+| ABBREVIATION | character | Short abbreviation. |
+| NICKNAME | character | Team or athlete nickname. |
+| YEARFOUNDED | character | Year the team was founded. |
+| CITY | character | City. |
+| ARENA | character | Arena. |
+| ARENACAPACITY | character | Seating capacity of the arena. |
+| OWNER | character | Owner of the team. |
+| GENERALMANAGER | character | Team general manager. |
+| HEADCOACH | character | Team head coach. |
+| DLEAGUEAFFILIATION | character | Name of the team's G League affiliate; empty when there is none. |
 
 **TeamHistory**
 
-|                |           |                           |
-|----------------|-----------|---------------------------|
-| col_name       | types     | description               |
-| TEAM_ID        | character | Unique team identifier.   |
-| CITY           | character | City.                     |
-| NICKNAME       | character | Team or athlete nickname. |
-| YEARFOUNDED    | character |                           |
-| YEARACTIVETILL | character |                           |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| TEAM_ID | character | Unique team identifier. |
+| CITY | character | City. |
+| NICKNAME | character | Team or athlete nickname. |
+| YEARFOUNDED | character | First year of the team under this city and nickname. |
+| YEARACTIVETILL | character | Last year of the team under this city and nickname. |
 
 **TeamSocialSites**
 
-|              |           |             |
-|--------------|-----------|-------------|
-| col_name     | types     | description |
-| ACCOUNTTYPE  | character |             |
-| WEBSITE_LINK | character |             |
+|              |           |                                                    |
+|--------------|-----------|----------------------------------------------------|
+| col_name     | types     | description                                        |
+| ACCOUNTTYPE  | character | Social network, such as "Facebook" or "Instagram". |
+| WEBSITE_LINK | character | Address of the team's page on that network.        |
 
 **TeamAwardsChampionships**
 
-|              |           |             |
-|--------------|-----------|-------------|
-| col_name     | types     | description |
-| YEARAWARDED  | character |             |
-| OPPOSITETEAM | character |             |
+|              |           |                                |
+|--------------|-----------|--------------------------------|
+| col_name     | types     | description                    |
+| YEARAWARDED  | character | Year the championship was won. |
+| OPPOSITETEAM | character | Team beaten in the finals.     |
 
 **TeamAwardsConf**
 
-|              |         |             |
-|--------------|---------|-------------|
-| col_name     | types   | description |
-| YEARAWARDED  | integer |             |
-| OPPOSITETEAM | integer |             |
+|              |         |                                                     |
+|--------------|---------|-----------------------------------------------------|
+| col_name     | types   | description                                         |
+| YEARAWARDED  | integer | Year the title was won.                             |
+| OPPOSITETEAM | integer | Opponent; empty for conference and division titles. |
 
 **TeamAwardsDiv**
 
-Same columns as the **TeamAwardsConf** table above.
+|              |         |                                |
+|--------------|---------|--------------------------------|
+| col_name     | types   | description                    |
+| YEARAWARDED  | integer | Year the championship was won. |
+| OPPOSITETEAM | integer | Team beaten in the finals.     |
 
 **TeamHof**
 
-|                 |           |                                         |
-|-----------------|-----------|-----------------------------------------|
-| col_name        | types     | description                             |
-| PLAYERID        | character | Playerid.                               |
-| PLAYER          | character | Player.                                 |
-| POSITION        | character | Listed roster position (G, F, C, etc.). |
-| JERSEY          | character | Jersey number worn by the player.       |
-| SEASONSWITHTEAM | character |                                         |
-| YEAR            | character | 4-digit year.                           |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| PLAYERID | character | Playerid. |
+| PLAYER | character | Player. |
+| POSITION | character | Listed roster position (G, F, C, etc.). |
+| JERSEY | character | Jersey number worn by the player. |
+| SEASONSWITHTEAM | character | Seasons the player spent with the team, such as "2007-2014". |
+| YEAR | character | 4-digit year. |
 
 **TeamRetired**
 
@@ -1395,36 +1399,36 @@ A named list of tibbles: `TeamEstimatedMetrics`.
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
 | TEAM_ID | character | Unique team identifier. |
 | GP | character | Games played. |
 | W | character | Wins. |
 | L | character | Losses. |
-| W_PCT | character |  |
+| W_PCT | character | Winning percentage (0-1). |
 | MIN | character | Minutes played. |
-| E_OFF_RATING | character |  |
-| E_DEF_RATING | character |  |
-| E_NET_RATING | character |  |
-| E_PACE | character |  |
-| E_AST_RATIO | character |  |
-| E_OREB_PCT | character |  |
-| E_DREB_PCT | character |  |
-| E_REB_PCT | character |  |
-| E_TM_TOV_PCT | character |  |
-| GP_RANK | character |  |
-| W_RANK | character |  |
-| L_RANK | character |  |
-| W_PCT_RANK | character |  |
-| MIN_RANK | character |  |
-| E_OFF_RATING_RANK | character |  |
-| E_DEF_RATING_RANK | character |  |
-| E_NET_RATING_RANK | character |  |
-| E_AST_RATIO_RANK | character |  |
-| E_OREB_PCT_RANK | character |  |
-| E_DREB_PCT_RANK | character |  |
-| E_REB_PCT_RANK | character |  |
-| E_TM_TOV_PCT_RANK | character |  |
-| E_PACE_RANK | character |  |
+| E_OFF_RATING | character | Estimated offensive rating: points scored per 100 possessions. |
+| E_DEF_RATING | character | Estimated defensive rating: points allowed per 100 possessions. |
+| E_NET_RATING | character | Estimated net rating: offensive rating minus defensive rating. |
+| E_PACE | character | Estimated pace: possessions per game. |
+| E_AST_RATIO | character | Estimated assists per 100 possessions used. |
+| E_OREB_PCT | character | Estimated share of available offensive rebounds grabbed (0-1). |
+| E_DREB_PCT | character | Estimated share of available defensive rebounds grabbed (0-1). |
+| E_REB_PCT | character | Estimated share of available rebounds grabbed (0-1). |
+| E_TM_TOV_PCT | character | Estimated turnovers as a share of possessions (0-1). |
+| GP_RANK | character | Rank by games played among the rows of this table (1 = most). |
+| W_RANK | character | Rank by wins among the rows of this table (1 = most). |
+| L_RANK | character | Rank by losses among the rows of this table (1 = fewest). |
+| W_PCT_RANK | character | Rank by winning percentage among the rows of this table (1 = highest). |
+| MIN_RANK | character | Rank by minutes among the rows of this table (1 = most). |
+| E_OFF_RATING_RANK | character | Rank by estimated offensive rating among the rows of this table (1 = highest). |
+| E_DEF_RATING_RANK | character | Rank by estimated defensive rating among the rows of this table (1 = lowest). |
+| E_NET_RATING_RANK | character | Rank by estimated net rating among the rows of this table (1 = highest). |
+| E_AST_RATIO_RANK | character | Rank by estimated assist ratio among the rows of this table (1 = highest). |
+| E_OREB_PCT_RANK | character | Rank by estimated offensive rebound percentage among the rows of this table (1 = highest). |
+| E_DREB_PCT_RANK | character | Rank by estimated defensive rebound percentage among the rows of this table (1 = highest). |
+| E_REB_PCT_RANK | character | Rank by estimated rebound percentage among the rows of this table (1 = highest). |
+| E_TM_TOV_PCT_RANK | character | Rank by estimated turnover percentage among the rows of this table (1 = lowest). |
+| E_PACE_RANK | character | Rank by estimated pace among the rows of this table (1 = highest). |
 
 A named list of tibbles: `TeamGameLog`.
 
@@ -1440,7 +1444,7 @@ A named list of tibbles: `TeamGameLog`.
 | WL        | character | Wl.                                      |
 | W         | character | Wins.                                    |
 | L         | character | Losses.                                  |
-| W_PCT     | character |                                          |
+| W_PCT     | character | Winning percentage (0-1).                |
 | MIN       | character | Minutes played.                          |
 | FGM       | character | Field goals made.                        |
 | FGA       | character | Field goal attempts.                     |
@@ -1470,8 +1474,8 @@ A named list of tibbles: `TeamGameLogs`.
 | col_name | types | description |
 | SEASON_YEAR | character | Season year string ('YYYY-YY' format). |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
 | GAME_ID | character | Unique game identifier. |
 | GAME_DATE | character | Game date (YYYY-MM-DD). |
 | MATCHUP | character | Matchup. |
@@ -1493,62 +1497,62 @@ A named list of tibbles: `TeamGameLogs`.
 | TOV | character | Turnovers. |
 | STL | character | Steals. |
 | BLK | character | Blocks. |
-| BLKA | character |  |
+| BLKA | character | Shots by the team that opponents blocked. |
 | PF | character | Personal fouls. |
-| PFD | character |  |
+| PFD | character | Personal fouls drawn. |
 | PTS | character | Points scored. |
 | PLUS_MINUS | character | Plus/minus point differential while on court. |
-| GP_RANK | character |  |
-| W_RANK | character |  |
-| L_RANK | character |  |
-| W_PCT_RANK | character |  |
-| MIN_RANK | character |  |
-| FGM_RANK | character |  |
-| FGA_RANK | character |  |
-| FG_PCT_RANK | character |  |
-| FG3M_RANK | character |  |
-| FG3A_RANK | character |  |
-| FG3_PCT_RANK | character |  |
-| FTM_RANK | character |  |
-| FTA_RANK | character |  |
-| FT_PCT_RANK | character |  |
-| OREB_RANK | character |  |
-| DREB_RANK | character |  |
-| REB_RANK | character |  |
-| AST_RANK | character |  |
-| TOV_RANK | character |  |
-| STL_RANK | character |  |
-| BLK_RANK | character |  |
-| BLKA_RANK | character |  |
-| PF_RANK | character |  |
-| PFD_RANK | character |  |
-| PTS_RANK | character |  |
-| PLUS_MINUS_RANK | character |  |
+| GP_RANK | character | Rank by games played among the rows of this table (1 = most). |
+| W_RANK | character | Rank by wins among the rows of this table (1 = most). |
+| L_RANK | character | Rank by losses among the rows of this table (1 = fewest). |
+| W_PCT_RANK | character | Rank by winning percentage among the rows of this table (1 = highest). |
+| MIN_RANK | character | Rank by minutes among the rows of this table (1 = most). |
+| FGM_RANK | character | Rank by field goals made among the rows of this table (1 = most). |
+| FGA_RANK | character | Rank by field goal attempts among the rows of this table (1 = most). |
+| FG_PCT_RANK | character | Rank by field goal percentage among the rows of this table (1 = highest). |
+| FG3M_RANK | character | Rank by three-point field goals made among the rows of this table (1 = most). |
+| FG3A_RANK | character | Rank by three-point field goal attempts among the rows of this table (1 = most). |
+| FG3_PCT_RANK | character | Rank by three-point percentage among the rows of this table (1 = highest). |
+| FTM_RANK | character | Rank by free throws made among the rows of this table (1 = most). |
+| FTA_RANK | character | Rank by free throw attempts among the rows of this table (1 = most). |
+| FT_PCT_RANK | character | Rank by free throw percentage among the rows of this table (1 = highest). |
+| OREB_RANK | character | Rank by offensive rebounds among the rows of this table (1 = most). |
+| DREB_RANK | character | Rank by defensive rebounds among the rows of this table (1 = most). |
+| REB_RANK | character | Rank by total rebounds among the rows of this table (1 = most). |
+| AST_RANK | character | Rank by assists among the rows of this table (1 = most). |
+| TOV_RANK | character | Rank by turnovers among the rows of this table (1 = fewest). |
+| STL_RANK | character | Rank by steals among the rows of this table (1 = most). |
+| BLK_RANK | character | Rank by blocks among the rows of this table (1 = most). |
+| BLKA_RANK | character | Rank by own shots blocked by opponents among the rows of this table (1 = fewest). |
+| PF_RANK | character | Rank by personal fouls committed among the rows of this table (1 = fewest). |
+| PFD_RANK | character | Rank by personal fouls drawn among the rows of this table (1 = most). |
+| PTS_RANK | character | Rank by points among the rows of this table (1 = most). |
+| PLUS_MINUS_RANK | character | Rank by plus-minus among the rows of this table (1 = highest). |
 
 A named list of tibbles: `CareerLeadersByTeam`.
 
 **CareerLeadersByTeam**
 
-|               |           |                                        |
-|---------------|-----------|----------------------------------------|
-| col_name      | types     | description                            |
-| TEAM_ID       | character | Unique team identifier.                |
-| PTS           | character | Points scored.                         |
-| PTS_PERSON_ID | character |                                        |
-| PTS_PLAYER    | character |                                        |
-| AST           | character | Assists.                               |
-| AST_PERSON_ID | character |                                        |
-| AST_PLAYER    | character |                                        |
-| REB           | character | Total rebounds.                        |
-| REB_PERSON_ID | character |                                        |
-| REB_PLAYER    | character |                                        |
-| BLK           | character | Blocks.                                |
-| BLK_PERSON_ID | character |                                        |
-| BLK_PLAYER    | character |                                        |
-| STL           | character | Steals.                                |
-| STL_PERSON_ID | character |                                        |
-| STL_PLAYER    | character |                                        |
-| SEASON_YEAR   | character | Season year string ('YYYY-YY' format). |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| TEAM_ID | character | Unique team identifier. |
+| PTS | character | Points scored. |
+| PTS_PERSON_ID | character | Player id of the franchise's career leader in points. |
+| PTS_PLAYER | character | Name of the franchise's career leader in points. |
+| AST | character | Assists. |
+| AST_PERSON_ID | character | Player id of the franchise's career leader in assists. |
+| AST_PLAYER | character | Name of the franchise's career leader in assists. |
+| REB | character | Total rebounds. |
+| REB_PERSON_ID | character | Player id of the franchise's career leader in rebounds. |
+| REB_PLAYER | character | Name of the franchise's career leader in rebounds. |
+| BLK | character | Blocks. |
+| BLK_PERSON_ID | character | Player id of the franchise's career leader in blocks. |
+| BLK_PLAYER | character | Name of the franchise's career leader in blocks. |
+| STL | character | Steals. |
+| STL_PERSON_ID | character | Player id of the franchise's career leader in steals. |
+| STL_PLAYER | character | Name of the franchise's career leader in steals. |
+| SEASON_YEAR | character | Season year string ('YYYY-YY' format). |
 
 A named list of tibbles: `TeamInfoCommon`, `TeamSeasonRanks`,
 `AvailableSeasons`.
@@ -1560,37 +1564,37 @@ A named list of tibbles: `TeamInfoCommon`, `TeamSeasonRanks`,
 | col_name | types | description |
 | TEAM_ID | character | Unique team identifier. |
 | SEASON_YEAR | character | Season year string ('YYYY-YY' format). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CONFERENCE | character |  |
-| TEAM_DIVISION | character |  |
-| TEAM_CODE | character |  |
-| TEAM_SLUG | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CONFERENCE | character | Conference the team plays in, such as "West". |
+| TEAM_DIVISION | character | Division the team plays in, such as "Pacific". |
+| TEAM_CODE | character | Team code the site uses, such as "lakers". |
+| TEAM_SLUG | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | W | character | Wins. |
 | L | character | Losses. |
 | PCT | character | Pct. |
-| CONF_RANK | character |  |
-| DIV_RANK | character |  |
-| MIN_YEAR | character |  |
-| MAX_YEAR | character |  |
+| CONF_RANK | character | Team's rank in its conference that season (1 = best record). |
+| DIV_RANK | character | Team's rank in its division that season (1 = best record). |
+| MIN_YEAR | character | First season of the team. |
+| MAX_YEAR | character | Latest season of the team. |
 
 **TeamSeasonRanks**
 
-|              |           |                                  |
-|--------------|-----------|----------------------------------|
-| col_name     | types     | description                      |
-| LEAGUE_ID    | character | League identifier ('10' = WNBA). |
-| SEASON_ID    | character | Unique season identifier.        |
-| TEAM_ID      | character | Unique team identifier.          |
-| PTS_RANK     | character |                                  |
-| PTS_PG       | character |                                  |
-| REB_RANK     | character |                                  |
-| REB_PG       | character |                                  |
-| AST_RANK     | character |                                  |
-| AST_PG       | character |                                  |
-| OPP_PTS_RANK | character |                                  |
-| OPP_PTS_PG   | character |                                  |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| LEAGUE_ID | character | League identifier ('00' = NBA, '20' = G League, '15' = Summer League). |
+| SEASON_ID | character | Unique season identifier. |
+| TEAM_ID | character | Unique team identifier. |
+| PTS_RANK | character | Team's league rank by points per game (1 = most). |
+| PTS_PG | character | Points scored per game. |
+| REB_RANK | character | Team's league rank by rebounds per game (1 = most). |
+| REB_PG | character | Rebounds per game. |
+| AST_RANK | character | Team's league rank by assists per game (1 = most). |
+| AST_PG | character | Assists per game. |
+| OPP_PTS_RANK | character | Team's league rank by points allowed per game (1 = fewest). |
+| OPP_PTS_PG | character | Points allowed per game. |
 
 **AvailableSeasons**
 
@@ -1608,15 +1612,15 @@ A named list of tibbles: `OverallTeamPlayerOnOffDetails`,
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| GROUP_SET | character |  |
-| GROUP_VALUE | character |  |
+| GROUP_SET | character | Name of the split, "Overall". |
+| GROUP_VALUE | character | Season the row covers, such as "2023-24". |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
 | GP | character | Games played. |
 | W | character | Wins. |
 | L | character | Losses. |
-| W_PCT | character |  |
+| W_PCT | character | Winning percentage (0-1). |
 | MIN | character | Minutes played. |
 | FGM | character | Field goals made. |
 | FGA | character | Field goal attempts. |
@@ -1634,54 +1638,54 @@ A named list of tibbles: `OverallTeamPlayerOnOffDetails`,
 | TOV | character | Turnovers. |
 | STL | character | Steals. |
 | BLK | character | Blocks. |
-| BLKA | character |  |
+| BLKA | character | Shots by the player that opponents blocked. |
 | PF | character | Personal fouls. |
-| PFD | character |  |
+| PFD | character | Personal fouls drawn. |
 | PTS | character | Points scored. |
 | PLUS_MINUS | character | Plus/minus point differential while on court. |
-| GP_RANK | character |  |
-| W_RANK | character |  |
-| L_RANK | character |  |
-| W_PCT_RANK | character |  |
-| MIN_RANK | character |  |
-| FGM_RANK | character |  |
-| FGA_RANK | character |  |
-| FG_PCT_RANK | character |  |
-| FG3M_RANK | character |  |
-| FG3A_RANK | character |  |
-| FG3_PCT_RANK | character |  |
-| FTM_RANK | character |  |
-| FTA_RANK | character |  |
-| FT_PCT_RANK | character |  |
-| OREB_RANK | character |  |
-| DREB_RANK | character |  |
-| REB_RANK | character |  |
-| AST_RANK | character |  |
-| TOV_RANK | character |  |
-| STL_RANK | character |  |
-| BLK_RANK | character |  |
-| BLKA_RANK | character |  |
-| PF_RANK | character |  |
-| PFD_RANK | character |  |
-| PTS_RANK | character |  |
-| PLUS_MINUS_RANK | character |  |
+| GP_RANK | character | Rank by games played among the rows of this table (1 = most). |
+| W_RANK | character | Rank by wins among the rows of this table (1 = most). |
+| L_RANK | character | Rank by losses among the rows of this table (1 = fewest). |
+| W_PCT_RANK | character | Rank by winning percentage among the rows of this table (1 = highest). |
+| MIN_RANK | character | Rank by minutes among the rows of this table (1 = most). |
+| FGM_RANK | character | Rank by field goals made among the rows of this table (1 = most). |
+| FGA_RANK | character | Rank by field goal attempts among the rows of this table (1 = most). |
+| FG_PCT_RANK | character | Rank by field goal percentage among the rows of this table (1 = highest). |
+| FG3M_RANK | character | Rank by three-point field goals made among the rows of this table (1 = most). |
+| FG3A_RANK | character | Rank by three-point field goal attempts among the rows of this table (1 = most). |
+| FG3_PCT_RANK | character | Rank by three-point percentage among the rows of this table (1 = highest). |
+| FTM_RANK | character | Rank by free throws made among the rows of this table (1 = most). |
+| FTA_RANK | character | Rank by free throw attempts among the rows of this table (1 = most). |
+| FT_PCT_RANK | character | Rank by free throw percentage among the rows of this table (1 = highest). |
+| OREB_RANK | character | Rank by offensive rebounds among the rows of this table (1 = most). |
+| DREB_RANK | character | Rank by defensive rebounds among the rows of this table (1 = most). |
+| REB_RANK | character | Rank by total rebounds among the rows of this table (1 = most). |
+| AST_RANK | character | Rank by assists among the rows of this table (1 = most). |
+| TOV_RANK | character | Rank by turnovers among the rows of this table (1 = fewest). |
+| STL_RANK | character | Rank by steals among the rows of this table (1 = most). |
+| BLK_RANK | character | Rank by blocks among the rows of this table (1 = most). |
+| BLKA_RANK | character | Rank by own shots blocked by opponents among the rows of this table (1 = fewest). |
+| PF_RANK | character | Rank by personal fouls committed among the rows of this table (1 = fewest). |
+| PFD_RANK | character | Rank by personal fouls drawn among the rows of this table (1 = most). |
+| PTS_RANK | character | Rank by points among the rows of this table (1 = most). |
+| PLUS_MINUS_RANK | character | Rank by plus-minus among the rows of this table (1 = highest). |
 
 **PlayersOnCourtTeamPlayerOnOffDetails**
 
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| GROUP_SET | character |  |
+| GROUP_SET | character | Name of the split, "On/Off Court". |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| VS_PLAYER_ID | character |  |
-| VS_PLAYER_NAME | character |  |
-| COURT_STATUS | character |  |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| VS_PLAYER_ID | character | Id of the player whose time on or off the court the row covers. |
+| VS_PLAYER_NAME | character | Name of that player, last name first. |
+| COURT_STATUS | character | Whether that player was on or off the court, "On" or "Off". |
 | GP | character | Games played. |
 | W | character | Wins. |
 | L | character | Losses. |
-| W_PCT | character |  |
+| W_PCT | character | Winning percentage (0-1). |
 | MIN | character | Minutes played. |
 | FGM | character | Field goals made. |
 | FGA | character | Field goal attempts. |
@@ -1699,37 +1703,37 @@ A named list of tibbles: `OverallTeamPlayerOnOffDetails`,
 | TOV | character | Turnovers. |
 | STL | character | Steals. |
 | BLK | character | Blocks. |
-| BLKA | character |  |
+| BLKA | character | Shots by the player that opponents blocked. |
 | PF | character | Personal fouls. |
-| PFD | character |  |
+| PFD | character | Personal fouls drawn. |
 | PTS | character | Points scored. |
 | PLUS_MINUS | character | Plus/minus point differential while on court. |
-| GP_RANK | character |  |
-| W_RANK | character |  |
-| L_RANK | character |  |
-| W_PCT_RANK | character |  |
-| MIN_RANK | character |  |
-| FGM_RANK | character |  |
-| FGA_RANK | character |  |
-| FG_PCT_RANK | character |  |
-| FG3M_RANK | character |  |
-| FG3A_RANK | character |  |
-| FG3_PCT_RANK | character |  |
-| FTM_RANK | character |  |
-| FTA_RANK | character |  |
-| FT_PCT_RANK | character |  |
-| OREB_RANK | character |  |
-| DREB_RANK | character |  |
-| REB_RANK | character |  |
-| AST_RANK | character |  |
-| TOV_RANK | character |  |
-| STL_RANK | character |  |
-| BLK_RANK | character |  |
-| BLKA_RANK | character |  |
-| PF_RANK | character |  |
-| PFD_RANK | character |  |
-| PTS_RANK | character |  |
-| PLUS_MINUS_RANK | character |  |
+| GP_RANK | character | Rank by games played among the rows of this table (1 = most). |
+| W_RANK | character | Rank by wins among the rows of this table (1 = most). |
+| L_RANK | character | Rank by losses among the rows of this table (1 = fewest). |
+| W_PCT_RANK | character | Rank by winning percentage among the rows of this table (1 = highest). |
+| MIN_RANK | character | Rank by minutes among the rows of this table (1 = most). |
+| FGM_RANK | character | Rank by field goals made among the rows of this table (1 = most). |
+| FGA_RANK | character | Rank by field goal attempts among the rows of this table (1 = most). |
+| FG_PCT_RANK | character | Rank by field goal percentage among the rows of this table (1 = highest). |
+| FG3M_RANK | character | Rank by three-point field goals made among the rows of this table (1 = most). |
+| FG3A_RANK | character | Rank by three-point field goal attempts among the rows of this table (1 = most). |
+| FG3_PCT_RANK | character | Rank by three-point percentage among the rows of this table (1 = highest). |
+| FTM_RANK | character | Rank by free throws made among the rows of this table (1 = most). |
+| FTA_RANK | character | Rank by free throw attempts among the rows of this table (1 = most). |
+| FT_PCT_RANK | character | Rank by free throw percentage among the rows of this table (1 = highest). |
+| OREB_RANK | character | Rank by offensive rebounds among the rows of this table (1 = most). |
+| DREB_RANK | character | Rank by defensive rebounds among the rows of this table (1 = most). |
+| REB_RANK | character | Rank by total rebounds among the rows of this table (1 = most). |
+| AST_RANK | character | Rank by assists among the rows of this table (1 = most). |
+| TOV_RANK | character | Rank by turnovers among the rows of this table (1 = fewest). |
+| STL_RANK | character | Rank by steals among the rows of this table (1 = most). |
+| BLK_RANK | character | Rank by blocks among the rows of this table (1 = most). |
+| BLKA_RANK | character | Rank by own shots blocked by opponents among the rows of this table (1 = fewest). |
+| PF_RANK | character | Rank by personal fouls committed among the rows of this table (1 = fewest). |
+| PFD_RANK | character | Rank by personal fouls drawn among the rows of this table (1 = most). |
+| PTS_RANK | character | Rank by points among the rows of this table (1 = most). |
+| PLUS_MINUS_RANK | character | Rank by plus-minus among the rows of this table (1 = highest). |
 
 **PlayersOffCourtTeamPlayerOnOffDetails**
 
@@ -1745,15 +1749,15 @@ A named list of tibbles: `OverallTeamPlayerOnOffSummary`,
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| GROUP_SET | character |  |
-| GROUP_VALUE | character |  |
+| GROUP_SET | character | Name of the split, "Overall". |
+| GROUP_VALUE | character | Season the row covers, such as "2023-24". |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
 | GP | character | Games played. |
 | W | character | Wins. |
 | L | character | Losses. |
-| W_PCT | character |  |
+| W_PCT | character | Winning percentage (0-1). |
 | MIN | character | Minutes played. |
 | FGM | character | Field goals made. |
 | FGA | character | Field goal attempts. |
@@ -1771,50 +1775,50 @@ A named list of tibbles: `OverallTeamPlayerOnOffSummary`,
 | TOV | character | Turnovers. |
 | STL | character | Steals. |
 | BLK | character | Blocks. |
-| BLKA | character |  |
+| BLKA | character | Shots by the player that opponents blocked. |
 | PF | character | Personal fouls. |
-| PFD | character |  |
+| PFD | character | Personal fouls drawn. |
 | PTS | character | Points scored. |
 | PLUS_MINUS | character | Plus/minus point differential while on court. |
-| GP_RANK | character |  |
-| W_RANK | character |  |
-| L_RANK | character |  |
-| W_PCT_RANK | character |  |
-| MIN_RANK | character |  |
-| FGM_RANK | character |  |
-| FGA_RANK | character |  |
-| FG_PCT_RANK | character |  |
-| FG3M_RANK | character |  |
-| FG3A_RANK | character |  |
-| FG3_PCT_RANK | character |  |
-| FTM_RANK | character |  |
-| FTA_RANK | character |  |
-| FT_PCT_RANK | character |  |
-| OREB_RANK | character |  |
-| DREB_RANK | character |  |
-| REB_RANK | character |  |
-| AST_RANK | character |  |
-| TOV_RANK | character |  |
-| STL_RANK | character |  |
-| BLK_RANK | character |  |
-| BLKA_RANK | character |  |
-| PF_RANK | character |  |
-| PFD_RANK | character |  |
-| PTS_RANK | character |  |
-| PLUS_MINUS_RANK | character |  |
+| GP_RANK | character | Rank by games played among the rows of this table (1 = most). |
+| W_RANK | character | Rank by wins among the rows of this table (1 = most). |
+| L_RANK | character | Rank by losses among the rows of this table (1 = fewest). |
+| W_PCT_RANK | character | Rank by winning percentage among the rows of this table (1 = highest). |
+| MIN_RANK | character | Rank by minutes among the rows of this table (1 = most). |
+| FGM_RANK | character | Rank by field goals made among the rows of this table (1 = most). |
+| FGA_RANK | character | Rank by field goal attempts among the rows of this table (1 = most). |
+| FG_PCT_RANK | character | Rank by field goal percentage among the rows of this table (1 = highest). |
+| FG3M_RANK | character | Rank by three-point field goals made among the rows of this table (1 = most). |
+| FG3A_RANK | character | Rank by three-point field goal attempts among the rows of this table (1 = most). |
+| FG3_PCT_RANK | character | Rank by three-point percentage among the rows of this table (1 = highest). |
+| FTM_RANK | character | Rank by free throws made among the rows of this table (1 = most). |
+| FTA_RANK | character | Rank by free throw attempts among the rows of this table (1 = most). |
+| FT_PCT_RANK | character | Rank by free throw percentage among the rows of this table (1 = highest). |
+| OREB_RANK | character | Rank by offensive rebounds among the rows of this table (1 = most). |
+| DREB_RANK | character | Rank by defensive rebounds among the rows of this table (1 = most). |
+| REB_RANK | character | Rank by total rebounds among the rows of this table (1 = most). |
+| AST_RANK | character | Rank by assists among the rows of this table (1 = most). |
+| TOV_RANK | character | Rank by turnovers among the rows of this table (1 = fewest). |
+| STL_RANK | character | Rank by steals among the rows of this table (1 = most). |
+| BLK_RANK | character | Rank by blocks among the rows of this table (1 = most). |
+| BLKA_RANK | character | Rank by own shots blocked by opponents among the rows of this table (1 = fewest). |
+| PF_RANK | character | Rank by personal fouls committed among the rows of this table (1 = fewest). |
+| PFD_RANK | character | Rank by personal fouls drawn among the rows of this table (1 = most). |
+| PTS_RANK | character | Rank by points among the rows of this table (1 = most). |
+| PLUS_MINUS_RANK | character | Rank by plus-minus among the rows of this table (1 = highest). |
 
 **PlayersOnCourtTeamPlayerOnOffSummary**
 
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| GROUP_SET | character |  |
+| GROUP_SET | character | Name of the split, "On/Off Court". |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| VS_PLAYER_ID | character |  |
-| VS_PLAYER_NAME | character |  |
-| COURT_STATUS | character |  |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| VS_PLAYER_ID | character | Id of the player whose time on or off the court the row covers. |
+| VS_PLAYER_NAME | character | Name of that player, last name first. |
+| COURT_STATUS | character | Whether that player was on or off the court, "On" or "Off". |
 | GP | character | Games played. |
 | MIN | character | Minutes played. |
 | PLUS_MINUS | character | Plus/minus point differential while on court. |
@@ -1831,79 +1835,17 @@ A named list of tibbles: `TeamOverall`, `PlayersSeasonTotals`.
 
 **TeamOverall**
 
-|                 |           |                                                 |
-|-----------------|-----------|-------------------------------------------------|
-| col_name        | types     | description                                     |
-| GROUP_SET       | character |                                                 |
-| TEAM_ID         | character | Unique team identifier.                         |
-| TEAM_NAME       | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| GROUP_VALUE     | character |                                                 |
-| GP              | character | Games played.                                   |
-| W               | character | Wins.                                           |
-| L               | character | Losses.                                         |
-| W_PCT           | character |                                                 |
-| MIN             | character | Minutes played.                                 |
-| FGM             | character | Field goals made.                               |
-| FGA             | character | Field goal attempts.                            |
-| FG_PCT          | character | Field goal percentage (0-1).                    |
-| FG3M            | character | Three-point field goals made.                   |
-| FG3A            | character | Three-point field goal attempts.                |
-| FG3_PCT         | character | Three-point field goal percentage (0-1).        |
-| FTM             | character | Free throws made.                               |
-| FTA             | character | Free throw attempts.                            |
-| FT_PCT          | character | Free throw percentage (0-1).                    |
-| OREB            | character | Offensive rebounds.                             |
-| DREB            | character | Defensive rebounds.                             |
-| REB             | character | Total rebounds.                                 |
-| AST             | character | Assists.                                        |
-| TOV             | character | Turnovers.                                      |
-| STL             | character | Steals.                                         |
-| BLK             | character | Blocks.                                         |
-| BLKA            | character |                                                 |
-| PF              | character | Personal fouls.                                 |
-| PFD             | character |                                                 |
-| PTS             | character | Points scored.                                  |
-| PLUS_MINUS      | character | Plus/minus point differential while on court.   |
-| GP_RANK         | character |                                                 |
-| W_RANK          | character |                                                 |
-| L_RANK          | character |                                                 |
-| W_PCT_RANK      | character |                                                 |
-| MIN_RANK        | character |                                                 |
-| FGM_RANK        | character |                                                 |
-| FGA_RANK        | character |                                                 |
-| FG_PCT_RANK     | character |                                                 |
-| FG3M_RANK       | character |                                                 |
-| FG3A_RANK       | character |                                                 |
-| FG3_PCT_RANK    | character |                                                 |
-| FTM_RANK        | character |                                                 |
-| FTA_RANK        | character |                                                 |
-| FT_PCT_RANK     | character |                                                 |
-| OREB_RANK       | character |                                                 |
-| DREB_RANK       | character |                                                 |
-| REB_RANK        | character |                                                 |
-| AST_RANK        | character |                                                 |
-| TOV_RANK        | character |                                                 |
-| STL_RANK        | character |                                                 |
-| BLK_RANK        | character |                                                 |
-| BLKA_RANK       | character |                                                 |
-| PF_RANK         | character |                                                 |
-| PFD_RANK        | character |                                                 |
-| PTS_RANK        | character |                                                 |
-| PLUS_MINUS_RANK | character |                                                 |
-
-**PlayersSeasonTotals**
-
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| GROUP_SET | character |  |
-| PLAYER_ID | character | Unique player identifier. |
-| PLAYER_NAME | character | Player name. |
-| NICKNAME | character | Team or athlete nickname. |
+| GROUP_SET | character | Name of the split, "Overall". |
+| TEAM_ID | character | Unique team identifier. |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| GROUP_VALUE | character | Season the row covers, such as "2023-24". |
 | GP | character | Games played. |
 | W | character | Wins. |
 | L | character | Losses. |
-| W_PCT | character |  |
+| W_PCT | character | Winning percentage (0-1). |
 | MIN | character | Minutes played. |
 | FGM | character | Field goals made. |
 | FGA | character | Field goal attempts. |
@@ -1921,45 +1863,107 @@ A named list of tibbles: `TeamOverall`, `PlayersSeasonTotals`.
 | TOV | character | Turnovers. |
 | STL | character | Steals. |
 | BLK | character | Blocks. |
-| BLKA | character |  |
+| BLKA | character | Shots by the team that opponents blocked. |
 | PF | character | Personal fouls. |
-| PFD | character |  |
+| PFD | character | Personal fouls drawn. |
 | PTS | character | Points scored. |
 | PLUS_MINUS | character | Plus/minus point differential while on court. |
-| NBA_FANTASY_PTS | character |  |
-| DD2 | character |  |
-| TD3 | character |  |
-| WNBA_FANTASY_PTS | character |  |
-| GP_RANK | character |  |
-| W_RANK | character |  |
-| L_RANK | character |  |
-| W_PCT_RANK | character |  |
-| MIN_RANK | character |  |
-| FGM_RANK | character |  |
-| FGA_RANK | character |  |
-| FG_PCT_RANK | character |  |
-| FG3M_RANK | character |  |
-| FG3A_RANK | character |  |
-| FG3_PCT_RANK | character |  |
-| FTM_RANK | character |  |
-| FTA_RANK | character |  |
-| FT_PCT_RANK | character |  |
-| OREB_RANK | character |  |
-| DREB_RANK | character |  |
-| REB_RANK | character |  |
-| AST_RANK | character |  |
-| TOV_RANK | character |  |
-| STL_RANK | character |  |
-| BLK_RANK | character |  |
-| BLKA_RANK | character |  |
-| PF_RANK | character |  |
-| PFD_RANK | character |  |
-| PTS_RANK | character |  |
-| PLUS_MINUS_RANK | character |  |
-| NBA_FANTASY_PTS_RANK | character |  |
-| DD2_RANK | character |  |
-| TD3_RANK | character |  |
-| WNBA_FANTASY_PTS_RANK | character |  |
+| GP_RANK | character | Rank by games played among the rows of this table (1 = most). |
+| W_RANK | character | Rank by wins among the rows of this table (1 = most). |
+| L_RANK | character | Rank by losses among the rows of this table (1 = fewest). |
+| W_PCT_RANK | character | Rank by winning percentage among the rows of this table (1 = highest). |
+| MIN_RANK | character | Rank by minutes among the rows of this table (1 = most). |
+| FGM_RANK | character | Rank by field goals made among the rows of this table (1 = most). |
+| FGA_RANK | character | Rank by field goal attempts among the rows of this table (1 = most). |
+| FG_PCT_RANK | character | Rank by field goal percentage among the rows of this table (1 = highest). |
+| FG3M_RANK | character | Rank by three-point field goals made among the rows of this table (1 = most). |
+| FG3A_RANK | character | Rank by three-point field goal attempts among the rows of this table (1 = most). |
+| FG3_PCT_RANK | character | Rank by three-point percentage among the rows of this table (1 = highest). |
+| FTM_RANK | character | Rank by free throws made among the rows of this table (1 = most). |
+| FTA_RANK | character | Rank by free throw attempts among the rows of this table (1 = most). |
+| FT_PCT_RANK | character | Rank by free throw percentage among the rows of this table (1 = highest). |
+| OREB_RANK | character | Rank by offensive rebounds among the rows of this table (1 = most). |
+| DREB_RANK | character | Rank by defensive rebounds among the rows of this table (1 = most). |
+| REB_RANK | character | Rank by total rebounds among the rows of this table (1 = most). |
+| AST_RANK | character | Rank by assists among the rows of this table (1 = most). |
+| TOV_RANK | character | Rank by turnovers among the rows of this table (1 = fewest). |
+| STL_RANK | character | Rank by steals among the rows of this table (1 = most). |
+| BLK_RANK | character | Rank by blocks among the rows of this table (1 = most). |
+| BLKA_RANK | character | Rank by own shots blocked by opponents among the rows of this table (1 = fewest). |
+| PF_RANK | character | Rank by personal fouls committed among the rows of this table (1 = fewest). |
+| PFD_RANK | character | Rank by personal fouls drawn among the rows of this table (1 = most). |
+| PTS_RANK | character | Rank by points among the rows of this table (1 = most). |
+| PLUS_MINUS_RANK | character | Rank by plus-minus among the rows of this table (1 = highest). |
+
+**PlayersSeasonTotals**
+
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GROUP_SET | character | Name of the split, "Players". |
+| PLAYER_ID | character | Unique player identifier. |
+| PLAYER_NAME | character | Player name. |
+| NICKNAME | character | Team or athlete nickname. |
+| GP | character | Games played. |
+| W | character | Wins. |
+| L | character | Losses. |
+| W_PCT | character | Winning percentage (0-1). |
+| MIN | character | Minutes played. |
+| FGM | character | Field goals made. |
+| FGA | character | Field goal attempts. |
+| FG_PCT | character | Field goal percentage (0-1). |
+| FG3M | character | Three-point field goals made. |
+| FG3A | character | Three-point field goal attempts. |
+| FG3_PCT | character | Three-point field goal percentage (0-1). |
+| FTM | character | Free throws made. |
+| FTA | character | Free throw attempts. |
+| FT_PCT | character | Free throw percentage (0-1). |
+| OREB | character | Offensive rebounds. |
+| DREB | character | Defensive rebounds. |
+| REB | character | Total rebounds. |
+| AST | character | Assists. |
+| TOV | character | Turnovers. |
+| STL | character | Steals. |
+| BLK | character | Blocks. |
+| BLKA | character | Shots by the player that opponents blocked. |
+| PF | character | Personal fouls. |
+| PFD | character | Personal fouls drawn. |
+| PTS | character | Points scored. |
+| PLUS_MINUS | character | Plus/minus point differential while on court. |
+| NBA_FANTASY_PTS | character | Fantasy points under the NBA's fantasy scoring. |
+| DD2 | character | Number of double-doubles. |
+| TD3 | character | Number of triple-doubles. |
+| WNBA_FANTASY_PTS | character | Fantasy points under the WNBA's fantasy scoring. |
+| GP_RANK | character | Rank by games played among the rows of this table (1 = most). |
+| W_RANK | character | Rank by wins among the rows of this table (1 = most). |
+| L_RANK | character | Rank by losses among the rows of this table (1 = most). |
+| W_PCT_RANK | character | Rank by winning percentage among the rows of this table (1 = highest). |
+| MIN_RANK | character | Rank by minutes among the rows of this table (1 = most). |
+| FGM_RANK | character | Rank by field goals made among the rows of this table (1 = most). |
+| FGA_RANK | character | Rank by field goal attempts among the rows of this table (1 = most). |
+| FG_PCT_RANK | character | Rank by field goal percentage among the rows of this table (1 = highest). |
+| FG3M_RANK | character | Rank by three-point field goals made among the rows of this table (1 = most). |
+| FG3A_RANK | character | Rank by three-point field goal attempts among the rows of this table (1 = most). |
+| FG3_PCT_RANK | character | Rank by three-point percentage among the rows of this table (1 = highest). |
+| FTM_RANK | character | Rank by free throws made among the rows of this table (1 = most). |
+| FTA_RANK | character | Rank by free throw attempts among the rows of this table (1 = most). |
+| FT_PCT_RANK | character | Rank by free throw percentage among the rows of this table (1 = highest). |
+| OREB_RANK | character | Rank by offensive rebounds among the rows of this table (1 = most). |
+| DREB_RANK | character | Rank by defensive rebounds among the rows of this table (1 = most). |
+| REB_RANK | character | Rank by total rebounds among the rows of this table (1 = most). |
+| AST_RANK | character | Rank by assists among the rows of this table (1 = most). |
+| TOV_RANK | character | Rank by turnovers among the rows of this table (1 = most). |
+| STL_RANK | character | Rank by steals among the rows of this table (1 = most). |
+| BLK_RANK | character | Rank by blocks among the rows of this table (1 = most). |
+| BLKA_RANK | character | Rank by own shots blocked by opponents among the rows of this table (1 = most). |
+| PF_RANK | character | Rank by personal fouls committed among the rows of this table (1 = most). |
+| PFD_RANK | character | Rank by personal fouls drawn among the rows of this table (1 = most). |
+| PTS_RANK | character | Rank by points among the rows of this table (1 = most). |
+| PLUS_MINUS_RANK | character | Rank by plus-minus among the rows of this table (1 = highest). |
+| NBA_FANTASY_PTS_RANK | character | Rank by NBA fantasy points among the rows of this table (1 = most). |
+| DD2_RANK | character | Rank by double-doubles among the rows of this table (1 = most). |
+| TD3_RANK | character | Rank by triple-doubles among the rows of this table (1 = most). |
+| WNBA_FANTASY_PTS_RANK | character | Rank by WNBA fantasy points among the rows of this table (1 = most). |
 
 A named list of tibbles: `TeamStats`.
 
@@ -1969,20 +1973,20 @@ A named list of tibbles: `TeamStats`.
 |----|----|----|
 | col_name | types | description |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
 | YEAR | character | 4-digit year. |
 | GP | character | Games played. |
 | WINS | character | Total wins. |
 | LOSSES | character | Total losses. |
-| WIN_PCT | character |  |
-| CONF_RANK | character |  |
-| DIV_RANK | character |  |
-| PO_WINS | character |  |
-| PO_LOSSES | character |  |
-| CONF_COUNT | character |  |
-| DIV_COUNT | character |  |
-| NBA_FINALS_APPEARANCE | character |  |
+| WIN_PCT | character | Win percentage (0-1 decimal). |
+| CONF_RANK | character | Team's rank in its conference that season (1 = best record). |
+| DIV_RANK | character | Team's rank in its division that season (1 = best record). |
+| PO_WINS | character | Playoff games won that season. |
+| PO_LOSSES | character | Playoff losses. |
+| CONF_COUNT | character | Number of teams in the conference that season. |
+| DIV_COUNT | character | Number of teams in the division that season. |
+| NBA_FINALS_APPEARANCE | character | League finals result: "LEAGUE CHAMPION", "FINALS APPEARANCE" or "N/A". |
 | FGM | character | Field goals made. |
 | FGA | character | Field goal attempts. |
 | FG_PCT | character | Field goal percentage (0-1). |
@@ -2001,7 +2005,7 @@ A named list of tibbles: `TeamStats`.
 | TOV | character | Turnovers. |
 | BLK | character | Blocks. |
 | PTS | character | Points scored. |
-| PTS_RANK | character |  |
+| PTS_RANK | character | Team's league rank by points that season (1 = most). |
 
 A named list of tibbles: `Overall`, `vsPlayerOverall`, `OnOffCourt`,
 `ShotDistanceOverall`, `ShotDistanceOnCourt`, `ShotDistanceOffCourt`,
@@ -2009,78 +2013,78 @@ A named list of tibbles: `Overall`, `vsPlayerOverall`, `OnOffCourt`,
 
 **Overall**
 
-|                   |           |                                               |
-|-------------------|-----------|-----------------------------------------------|
-| col_name          | types     | description                                   |
-| GROUP_SET         | character |                                               |
-| GROUP_VALUE       | character |                                               |
-| TEAM_ID           | character | Unique team identifier.                       |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS').         |
-| GP                | character | Games played.                                 |
-| W                 | character | Wins.                                         |
-| L                 | character | Losses.                                       |
-| W_PCT             | character |                                               |
-| MIN               | character | Minutes played.                               |
-| FGM               | character | Field goals made.                             |
-| FGA               | character | Field goal attempts.                          |
-| FG_PCT            | character | Field goal percentage (0-1).                  |
-| FG3M              | character | Three-point field goals made.                 |
-| FG3A              | character | Three-point field goal attempts.              |
-| FG3_PCT           | character | Three-point field goal percentage (0-1).      |
-| FTM               | character | Free throws made.                             |
-| FTA               | character | Free throw attempts.                          |
-| FT_PCT            | character | Free throw percentage (0-1).                  |
-| OREB              | character | Offensive rebounds.                           |
-| DREB              | character | Defensive rebounds.                           |
-| REB               | character | Total rebounds.                               |
-| AST               | character | Assists.                                      |
-| TOV               | character | Turnovers.                                    |
-| STL               | character | Steals.                                       |
-| BLK               | character | Blocks.                                       |
-| BLKA              | character |                                               |
-| PF                | character | Personal fouls.                               |
-| PFD               | character |                                               |
-| PTS               | character | Points scored.                                |
-| PLUS_MINUS        | character | Plus/minus point differential while on court. |
-| GP_RANK           | character |                                               |
-| W_RANK            | character |                                               |
-| L_RANK            | character |                                               |
-| W_PCT_RANK        | character |                                               |
-| MIN_RANK          | character |                                               |
-| FGM_RANK          | character |                                               |
-| FGA_RANK          | character |                                               |
-| FG_PCT_RANK       | character |                                               |
-| FG3M_RANK         | character |                                               |
-| FG3A_RANK         | character |                                               |
-| FG3_PCT_RANK      | character |                                               |
-| FTM_RANK          | character |                                               |
-| FTA_RANK          | character |                                               |
-| FT_PCT_RANK       | character |                                               |
-| OREB_RANK         | character |                                               |
-| DREB_RANK         | character |                                               |
-| REB_RANK          | character |                                               |
-| AST_RANK          | character |                                               |
-| TOV_RANK          | character |                                               |
-| STL_RANK          | character |                                               |
-| BLK_RANK          | character |                                               |
-| BLKA_RANK         | character |                                               |
-| PF_RANK           | character |                                               |
-| PFD_RANK          | character |                                               |
-| PTS_RANK          | character |                                               |
-| PLUS_MINUS_RANK   | character |                                               |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GROUP_SET | character | Name of the split, "Overall". |
+| GROUP_VALUE | character | Name of the team the row covers. |
+| TEAM_ID | character | Unique team identifier. |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| GP | character | Games played. |
+| W | character | Wins. |
+| L | character | Losses. |
+| W_PCT | character | Winning percentage (0-1). |
+| MIN | character | Minutes played. |
+| FGM | character | Field goals made. |
+| FGA | character | Field goal attempts. |
+| FG_PCT | character | Field goal percentage (0-1). |
+| FG3M | character | Three-point field goals made. |
+| FG3A | character | Three-point field goal attempts. |
+| FG3_PCT | character | Three-point field goal percentage (0-1). |
+| FTM | character | Free throws made. |
+| FTA | character | Free throw attempts. |
+| FT_PCT | character | Free throw percentage (0-1). |
+| OREB | character | Offensive rebounds. |
+| DREB | character | Defensive rebounds. |
+| REB | character | Total rebounds. |
+| AST | character | Assists. |
+| TOV | character | Turnovers. |
+| STL | character | Steals. |
+| BLK | character | Blocks. |
+| BLKA | character | Shots by the team that opponents blocked. |
+| PF | character | Personal fouls. |
+| PFD | character | Personal fouls drawn. |
+| PTS | character | Points scored. |
+| PLUS_MINUS | character | Plus/minus point differential while on court. |
+| GP_RANK | character | Rank by games played among the rows of this table (1 = most). |
+| W_RANK | character | Rank by wins among the rows of this table (1 = most). |
+| L_RANK | character | Rank by losses among the rows of this table (1 = fewest). |
+| W_PCT_RANK | character | Rank by winning percentage among the rows of this table (1 = highest). |
+| MIN_RANK | character | Rank by minutes among the rows of this table (1 = most). |
+| FGM_RANK | character | Rank by field goals made among the rows of this table (1 = most). |
+| FGA_RANK | character | Rank by field goal attempts among the rows of this table (1 = most). |
+| FG_PCT_RANK | character | Rank by field goal percentage among the rows of this table (1 = highest). |
+| FG3M_RANK | character | Rank by three-point field goals made among the rows of this table (1 = most). |
+| FG3A_RANK | character | Rank by three-point field goal attempts among the rows of this table (1 = most). |
+| FG3_PCT_RANK | character | Rank by three-point percentage among the rows of this table (1 = highest). |
+| FTM_RANK | character | Rank by free throws made among the rows of this table (1 = most). |
+| FTA_RANK | character | Rank by free throw attempts among the rows of this table (1 = most). |
+| FT_PCT_RANK | character | Rank by free throw percentage among the rows of this table (1 = highest). |
+| OREB_RANK | character | Rank by offensive rebounds among the rows of this table (1 = most). |
+| DREB_RANK | character | Rank by defensive rebounds among the rows of this table (1 = most). |
+| REB_RANK | character | Rank by total rebounds among the rows of this table (1 = most). |
+| AST_RANK | character | Rank by assists among the rows of this table (1 = most). |
+| TOV_RANK | character | Rank by turnovers among the rows of this table (1 = fewest). |
+| STL_RANK | character | Rank by steals among the rows of this table (1 = most). |
+| BLK_RANK | character | Rank by blocks among the rows of this table (1 = most). |
+| BLKA_RANK | character | Rank by own shots blocked by opponents among the rows of this table (1 = fewest). |
+| PF_RANK | character | Rank by personal fouls committed among the rows of this table (1 = fewest). |
+| PFD_RANK | character | Rank by personal fouls drawn among the rows of this table (1 = most). |
+| PTS_RANK | character | Rank by points among the rows of this table (1 = most). |
+| PLUS_MINUS_RANK | character | Rank by plus-minus among the rows of this table (1 = highest). |
 
 **vsPlayerOverall**
 
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| GROUP_SET | character |  |
-| GROUP_VALUE | character |  |
+| GROUP_SET | character | Name of the split, "Overall". |
+| GROUP_VALUE | character | Name of the opposing player. |
 | PLAYER_ID | character | Unique player identifier. |
 | GP | character | Games played. |
 | W | character | Wins. |
 | L | character | Losses. |
-| W_PCT | character |  |
+| W_PCT | character | Winning percentage (0-1). |
 | MIN | character | Minutes played. |
 | FGM | character | Field goals made. |
 | FGA | character | Field goal attempts. |
@@ -2098,62 +2102,62 @@ A named list of tibbles: `Overall`, `vsPlayerOverall`, `OnOffCourt`,
 | TOV | character | Turnovers. |
 | STL | character | Steals. |
 | BLK | character | Blocks. |
-| BLKA | character |  |
+| BLKA | character | Shots by the player that opponents blocked. |
 | PF | character | Personal fouls. |
-| PFD | character |  |
+| PFD | character | Personal fouls drawn. |
 | PTS | character | Points scored. |
 | PLUS_MINUS | character | Plus/minus point differential while on court. |
-| NBA_FANTASY_PTS | character |  |
-| DD2 | character |  |
-| TD3 | character |  |
-| WNBA_FANTASY_PTS | character |  |
-| GP_RANK | character |  |
-| W_RANK | character |  |
-| L_RANK | character |  |
-| W_PCT_RANK | character |  |
-| MIN_RANK | character |  |
-| FGM_RANK | character |  |
-| FGA_RANK | character |  |
-| FG_PCT_RANK | character |  |
-| FG3M_RANK | character |  |
-| FG3A_RANK | character |  |
-| FG3_PCT_RANK | character |  |
-| FTM_RANK | character |  |
-| FTA_RANK | character |  |
-| FT_PCT_RANK | character |  |
-| OREB_RANK | character |  |
-| DREB_RANK | character |  |
-| REB_RANK | character |  |
-| AST_RANK | character |  |
-| TOV_RANK | character |  |
-| STL_RANK | character |  |
-| BLK_RANK | character |  |
-| BLKA_RANK | character |  |
-| PF_RANK | character |  |
-| PFD_RANK | character |  |
-| PTS_RANK | character |  |
-| PLUS_MINUS_RANK | character |  |
-| NBA_FANTASY_PTS_RANK | character |  |
-| DD2_RANK | character |  |
-| TD3_RANK | character |  |
-| WNBA_FANTASY_PTS_RANK | character |  |
+| NBA_FANTASY_PTS | character | Fantasy points under the NBA's fantasy scoring. |
+| DD2 | character | Number of double-doubles. |
+| TD3 | character | Number of triple-doubles. |
+| WNBA_FANTASY_PTS | character | Fantasy points under the WNBA's fantasy scoring. |
+| GP_RANK | character | Rank by games played among the rows of this table (1 = most). |
+| W_RANK | character | Rank by wins among the rows of this table (1 = most). |
+| L_RANK | character | Rank by losses among the rows of this table. |
+| W_PCT_RANK | character | Rank by winning percentage among the rows of this table (1 = highest). |
+| MIN_RANK | character | Rank by minutes among the rows of this table (1 = most). |
+| FGM_RANK | character | Rank by field goals made among the rows of this table (1 = most). |
+| FGA_RANK | character | Rank by field goal attempts among the rows of this table (1 = most). |
+| FG_PCT_RANK | character | Rank by field goal percentage among the rows of this table (1 = highest). |
+| FG3M_RANK | character | Rank by three-point field goals made among the rows of this table (1 = most). |
+| FG3A_RANK | character | Rank by three-point field goal attempts among the rows of this table (1 = most). |
+| FG3_PCT_RANK | character | Rank by three-point percentage among the rows of this table (1 = highest). |
+| FTM_RANK | character | Rank by free throws made among the rows of this table (1 = most). |
+| FTA_RANK | character | Rank by free throw attempts among the rows of this table (1 = most). |
+| FT_PCT_RANK | character | Rank by free throw percentage among the rows of this table (1 = highest). |
+| OREB_RANK | character | Rank by offensive rebounds among the rows of this table (1 = most). |
+| DREB_RANK | character | Rank by defensive rebounds among the rows of this table (1 = most). |
+| REB_RANK | character | Rank by total rebounds among the rows of this table (1 = most). |
+| AST_RANK | character | Rank by assists among the rows of this table (1 = most). |
+| TOV_RANK | character | Rank by turnovers among the rows of this table. |
+| STL_RANK | character | Rank by steals among the rows of this table (1 = most). |
+| BLK_RANK | character | Rank by blocks among the rows of this table (1 = most). |
+| BLKA_RANK | character | Rank by own shots blocked by opponents among the rows of this table. |
+| PF_RANK | character | Rank by personal fouls committed among the rows of this table. |
+| PFD_RANK | character | Rank by personal fouls drawn among the rows of this table (1 = most). |
+| PTS_RANK | character | Rank by points among the rows of this table (1 = most). |
+| PLUS_MINUS_RANK | character | Rank by plus-minus among the rows of this table (1 = highest). |
+| NBA_FANTASY_PTS_RANK | character | Rank by NBA fantasy points among the rows of this table (1 = most). |
+| DD2_RANK | character | Rank by double-doubles among the rows of this table (1 = most). |
+| TD3_RANK | character | Rank by triple-doubles among the rows of this table (1 = most). |
+| WNBA_FANTASY_PTS_RANK | character | Rank by WNBA fantasy points among the rows of this table (1 = most). |
 
 **OnOffCourt**
 
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| GROUP_SET | character |  |
+| GROUP_SET | character | Name of the split the table holds. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| VS_PLAYER_ID | character |  |
-| VS_PLAYER_NAME | character |  |
-| COURT_STATUS | character |  |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| VS_PLAYER_ID | character | Id of the opposing player the split is measured against. |
+| VS_PLAYER_NAME | character | Name of the opposing player the split is measured against. |
+| COURT_STATUS | character | Whether the opposing player was on or off the court for the row. |
 | GP | character | Games played. |
 | W | character | Wins. |
 | L | character | Losses. |
-| W_PCT | character |  |
+| W_PCT | character | Winning percentage (0-1). |
 | MIN | character | Minutes played. |
 | FGM | character | Field goals made. |
 | FGA | character | Field goal attempts. |
@@ -2171,48 +2175,48 @@ A named list of tibbles: `Overall`, `vsPlayerOverall`, `OnOffCourt`,
 | TOV | character | Turnovers. |
 | STL | character | Steals. |
 | BLK | character | Blocks. |
-| BLKA | character |  |
+| BLKA | character | Shots by the team that opponents blocked. |
 | PF | character | Personal fouls. |
-| PFD | character |  |
+| PFD | character | Personal fouls drawn. |
 | PTS | character | Points scored. |
 | PLUS_MINUS | character | Plus/minus point differential while on court. |
-| GP_RANK | character |  |
-| W_RANK | character |  |
-| L_RANK | character |  |
-| W_PCT_RANK | character |  |
-| MIN_RANK | character |  |
-| FGM_RANK | character |  |
-| FGA_RANK | character |  |
-| FG_PCT_RANK | character |  |
-| FG3M_RANK | character |  |
-| FG3A_RANK | character |  |
-| FG3_PCT_RANK | character |  |
-| FTM_RANK | character |  |
-| FTA_RANK | character |  |
-| FT_PCT_RANK | character |  |
-| OREB_RANK | character |  |
-| DREB_RANK | character |  |
-| REB_RANK | character |  |
-| AST_RANK | character |  |
-| TOV_RANK | character |  |
-| STL_RANK | character |  |
-| BLK_RANK | character |  |
-| BLKA_RANK | character |  |
-| PF_RANK | character |  |
-| PFD_RANK | character |  |
-| PTS_RANK | character |  |
-| PLUS_MINUS_RANK | character |  |
+| GP_RANK | character | Rank by games played among the rows of this table (1 = most). |
+| W_RANK | character | Rank by wins among the rows of this table (1 = most). |
+| L_RANK | character | Rank by losses among the rows of this table (1 = fewest). |
+| W_PCT_RANK | character | Rank by winning percentage among the rows of this table (1 = highest). |
+| MIN_RANK | character | Rank by minutes among the rows of this table (1 = most). |
+| FGM_RANK | character | Rank by field goals made among the rows of this table (1 = most). |
+| FGA_RANK | character | Rank by field goal attempts among the rows of this table (1 = most). |
+| FG_PCT_RANK | character | Rank by field goal percentage among the rows of this table (1 = highest). |
+| FG3M_RANK | character | Rank by three-point field goals made among the rows of this table (1 = most). |
+| FG3A_RANK | character | Rank by three-point field goal attempts among the rows of this table (1 = most). |
+| FG3_PCT_RANK | character | Rank by three-point percentage among the rows of this table (1 = highest). |
+| FTM_RANK | character | Rank by free throws made among the rows of this table (1 = most). |
+| FTA_RANK | character | Rank by free throw attempts among the rows of this table (1 = most). |
+| FT_PCT_RANK | character | Rank by free throw percentage among the rows of this table (1 = highest). |
+| OREB_RANK | character | Rank by offensive rebounds among the rows of this table (1 = most). |
+| DREB_RANK | character | Rank by defensive rebounds among the rows of this table (1 = most). |
+| REB_RANK | character | Rank by total rebounds among the rows of this table (1 = most). |
+| AST_RANK | character | Rank by assists among the rows of this table (1 = most). |
+| TOV_RANK | character | Rank by turnovers among the rows of this table (1 = fewest). |
+| STL_RANK | character | Rank by steals among the rows of this table (1 = most). |
+| BLK_RANK | character | Rank by blocks among the rows of this table (1 = most). |
+| BLKA_RANK | character | Rank by own shots blocked by opponents among the rows of this table (1 = fewest). |
+| PF_RANK | character | Rank by personal fouls committed among the rows of this table (1 = fewest). |
+| PFD_RANK | character | Rank by personal fouls drawn among the rows of this table (1 = most). |
+| PTS_RANK | character | Rank by points among the rows of this table (1 = most). |
+| PLUS_MINUS_RANK | character | Rank by plus-minus among the rows of this table (1 = highest). |
 
 **ShotDistanceOverall**
 
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| GROUP_SET | character |  |
-| GROUP_VALUE | character |  |
+| GROUP_SET | character | Name of the split, "Shot Distance (5ft)". |
+| GROUP_VALUE | character | Shot distance range, such as "Less Than 5 ft." or "5-9 ft.". |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
 | FGM | character | Field goals made. |
 | FGA | character | Field goal attempts. |
 | FG_PCT | character | Field goal percentage (0-1). |
@@ -2222,14 +2226,14 @@ A named list of tibbles: `Overall`, `vsPlayerOverall`, `OnOffCourt`,
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| GROUP_SET | character |  |
+| GROUP_SET | character | Name of the split the table holds. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| VS_PLAYER_ID | character |  |
-| VS_PLAYER_NAME | character |  |
-| COURT_STATUS | character |  |
-| GROUP_VALUE | character |  |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| VS_PLAYER_ID | character | Id of the opposing player the split is measured against. |
+| VS_PLAYER_NAME | character | Name of the opposing player the split is measured against. |
+| COURT_STATUS | character | Whether the opposing player was on or off the court for the row. |
+| GROUP_VALUE | character | Shot distance range, such as "Less Than 5 ft." or "5-9 ft.". |
 | FGM | character | Field goals made. |
 | FGA | character | Field goal attempts. |
 | FG_PCT | character | Field goal percentage (0-1). |
@@ -2240,81 +2244,104 @@ Same columns as the **ShotDistanceOnCourt** table above.
 
 **ShotAreaOverall**
 
-Same columns as the **ShotDistanceOverall** table above.
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GROUP_SET | character | Name of the split, "Shot Area". |
+| GROUP_VALUE | character | Shot area, such as "Restricted Area" or "Mid-Range". |
+| TEAM_ID | character | Unique team identifier. |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| FGM | character | Field goals made. |
+| FGA | character | Field goal attempts. |
+| FG_PCT | character | Field goal percentage (0-1). |
 
 **ShotAreaOnCourt**
 
-Same columns as the **ShotDistanceOnCourt** table above.
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GROUP_SET | character | Name of the split the table holds. |
+| TEAM_ID | character | Unique team identifier. |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| VS_PLAYER_ID | character | Id of the opposing player the split is measured against. |
+| VS_PLAYER_NAME | character | Name of the opposing player the split is measured against. |
+| COURT_STATUS | character | Whether the opposing player was on or off the court for the row. |
+| GROUP_VALUE | character | Shot area, such as "Restricted Area" or "Mid-Range". |
+| FGM | character | Field goals made. |
+| FGA | character | Field goal attempts. |
+| FG_PCT | character | Field goal percentage (0-1). |
 
 **ShotAreaOffCourt**
 
-Same columns as the **ShotDistanceOnCourt** table above.
+Same columns as the **ShotAreaOnCourt** table above.
 
 A named list of tibbles: `PlayersVsPlayers`, `TeamPlayersVsPlayersOn`,
 `TeamPlayersVsPlayersOff`, `TeamVsPlayers`, `TeamVsPlayersOff`.
 
 **PlayersVsPlayers**
 
-|                   |           |                                               |
-|-------------------|-----------|-----------------------------------------------|
-| col_name          | types     | description                                   |
-| GROUP_SET         | character |                                               |
-| TITLE_DESCRIPTION | character |                                               |
-| DESCRIPTION       | character | Long-form description text.                   |
-| MIN               | character | Minutes played.                               |
-| FGM               | character | Field goals made.                             |
-| FGA               | character | Field goal attempts.                          |
-| FG_PCT            | character | Field goal percentage (0-1).                  |
-| FG3M              | character | Three-point field goals made.                 |
-| FG3A              | character | Three-point field goal attempts.              |
-| FG3_PCT           | character | Three-point field goal percentage (0-1).      |
-| FTM               | character | Free throws made.                             |
-| FTA               | character | Free throw attempts.                          |
-| FT_PCT            | character | Free throw percentage (0-1).                  |
-| OREB              | character | Offensive rebounds.                           |
-| DREB              | character | Defensive rebounds.                           |
-| REB               | character | Total rebounds.                               |
-| AST               | character | Assists.                                      |
-| TOV               | character | Turnovers.                                    |
-| STL               | character | Steals.                                       |
-| BLK               | character | Blocks.                                       |
-| BLKA              | character |                                               |
-| PF                | character | Personal fouls.                               |
-| PFD               | character |                                               |
-| PTS               | character | Points scored.                                |
-| PLUS_MINUS        | character | Plus/minus point differential while on court. |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GROUP_SET | character | Name of the split the table holds. |
+| TITLE_DESCRIPTION | character | Heading the league site gives the table's rows. |
+| DESCRIPTION | character | Long-form description text. |
+| MIN | character | Minutes played. |
+| FGM | character | Field goals made. |
+| FGA | character | Field goal attempts. |
+| FG_PCT | character | Field goal percentage (0-1). |
+| FG3M | character | Three-point field goals made. |
+| FG3A | character | Three-point field goal attempts. |
+| FG3_PCT | character | Three-point field goal percentage (0-1). |
+| FTM | character | Free throws made. |
+| FTA | character | Free throw attempts. |
+| FT_PCT | character | Free throw percentage (0-1). |
+| OREB | character | Offensive rebounds. |
+| DREB | character | Defensive rebounds. |
+| REB | character | Total rebounds. |
+| AST | character | Assists. |
+| TOV | character | Turnovers. |
+| STL | character | Steals. |
+| BLK | character | Blocks. |
+| BLKA | character | Shots by the player that opponents blocked. |
+| PF | character | Personal fouls. |
+| PFD | character | Personal fouls drawn. |
+| PTS | character | Points scored. |
+| PLUS_MINUS | character | Plus/minus point differential while on court. |
 
 **TeamPlayersVsPlayersOn**
 
-|                   |           |                                               |
-|-------------------|-----------|-----------------------------------------------|
-| col_name          | types     | description                                   |
-| GROUP_SET         | character |                                               |
-| TITLE_DESCRIPTION | character |                                               |
-| PLAYER_ID         | character | Unique player identifier.                     |
-| PLAYER_NAME       | character | Player name.                                  |
-| MIN               | character | Minutes played.                               |
-| FGM               | character | Field goals made.                             |
-| FGA               | character | Field goal attempts.                          |
-| FG_PCT            | character | Field goal percentage (0-1).                  |
-| FG3M              | character | Three-point field goals made.                 |
-| FG3A              | character | Three-point field goal attempts.              |
-| FG3_PCT           | character | Three-point field goal percentage (0-1).      |
-| FTM               | character | Free throws made.                             |
-| FTA               | character | Free throw attempts.                          |
-| FT_PCT            | character | Free throw percentage (0-1).                  |
-| OREB              | character | Offensive rebounds.                           |
-| DREB              | character | Defensive rebounds.                           |
-| REB               | character | Total rebounds.                               |
-| AST               | character | Assists.                                      |
-| TOV               | character | Turnovers.                                    |
-| STL               | character | Steals.                                       |
-| BLK               | character | Blocks.                                       |
-| BLKA              | character |                                               |
-| PF                | character | Personal fouls.                               |
-| PFD               | character |                                               |
-| PTS               | character | Points scored.                                |
-| PLUS_MINUS        | character | Plus/minus point differential while on court. |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GROUP_SET | character | Name of the split the table holds. |
+| TITLE_DESCRIPTION | character | Heading the league site gives the table's rows. |
+| PLAYER_ID | character | Unique player identifier. |
+| PLAYER_NAME | character | Player name. |
+| MIN | character | Minutes played. |
+| FGM | character | Field goals made. |
+| FGA | character | Field goal attempts. |
+| FG_PCT | character | Field goal percentage (0-1). |
+| FG3M | character | Three-point field goals made. |
+| FG3A | character | Three-point field goal attempts. |
+| FG3_PCT | character | Three-point field goal percentage (0-1). |
+| FTM | character | Free throws made. |
+| FTA | character | Free throw attempts. |
+| FT_PCT | character | Free throw percentage (0-1). |
+| OREB | character | Offensive rebounds. |
+| DREB | character | Defensive rebounds. |
+| REB | character | Total rebounds. |
+| AST | character | Assists. |
+| TOV | character | Turnovers. |
+| STL | character | Steals. |
+| BLK | character | Blocks. |
+| BLKA | character | Shots by the player that opponents blocked. |
+| PF | character | Personal fouls. |
+| PFD | character | Personal fouls drawn. |
+| PTS | character | Points scored. |
+| PLUS_MINUS | character | Plus/minus point differential while on court. |
 
 **TeamPlayersVsPlayersOff**
 
@@ -2335,15 +2362,15 @@ A named list of tibbles: `TeamGameStreakFinderParametersResults`.
 |              |           |                                                 |
 |--------------|-----------|-------------------------------------------------|
 | col_name     | types     | description                                     |
-| TEAM_NAME    | character | Full team display name (e.g. 'Las Vegas Aces'). |
+| TEAM_NAME    | character | Full team display name (e.g. 'Boston Celtics'). |
 | TEAM_ID      | character | Unique team identifier.                         |
-| GAMESTREAK   | character |                                                 |
-| STARTDATE    | character |                                                 |
-| ENDDATE      | character |                                                 |
-| ACTIVESTREAK | character |                                                 |
-| NUMSEASONS   | character |                                                 |
-| LASTSEASON   | character |                                                 |
-| FIRSTSEASON  | character |                                                 |
+| GAMESTREAK   | character | Length of the streak, in games.                 |
+| STARTDATE    | character | Date the streak began.                          |
+| ENDDATE      | character | Date of the last game in the streak.            |
+| ACTIVESTREAK | character | 1 when the streak is still active, otherwise 0. |
+| NUMSEASONS   | character | Number of seasons the streak spans.             |
+| LASTSEASON   | character | Season of the last game in the streak.          |
+| FIRSTSEASON  | character | Season the streak began.                        |
 | ABBREVIATION | character | Short abbreviation.                             |
 
 ## Details

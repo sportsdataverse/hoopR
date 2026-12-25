@@ -34,12 +34,12 @@ A `hoopR_data` tibble with one row per free agent.
 | athlete_id | character | Unique athlete identifier (ESPN). |
 | athlete_name | character | Athlete display name (ESPN). |
 | position | character | Listed roster position (G, F, C, etc.). |
-| prior_team_id | character |  |
+| prior_team_id | character | ESPN id of the team the player leaves. |
 | status | character | Status label. |
-| signed_team_id | character |  |
-| signed_date | character |  |
-| contract_value | character |  |
-| contract_term_years | character |  |
+| signed_team_id | character | ESPN id of the team the player signed with. |
+| signed_date | character | Date the player signed. |
+| contract_value | character | Value of the new contract, as ESPN sends it. |
+| contract_term_years | character | Length of the new contract, in years. |
 
 ## Details
 
@@ -65,7 +65,7 @@ Saiem Gilani
 ``` r
 # \donttest{
   espn_nba_freeagents(season = 2025)
-#> ✖ 2026-12-25 08:45:57.333272: Failed to retrieve ESPN NBA free agents for season 2025
+#> ✖ 2026-12-25 10:47:26.523237: Failed to retrieve ESPN NBA free agents for season 2025
 #> ✖ Args: season = 2025
 #> ✖ Error: HTTP 400 Bad Request from https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/freeagents
 #> data frame with 0 columns and 0 rows

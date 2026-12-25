@@ -223,12 +223,12 @@ A named list of tibbles: `PlayerStats`, `TeamStats`,
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | PLAYER_ID | character | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
 | NICKNAME | character | Team or athlete nickname. |
-| START_POSITION | character |  |
+| START_POSITION | character | Starting position: "G", "F" or "C"; blank for a player who did not start. |
 | COMMENT | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
 | MIN | character | Minutes played. |
 | FGM | character | Field goals made. |
@@ -258,9 +258,9 @@ A named list of tibbles: `PlayerStats`, `TeamStats`,
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | MIN | character | Minutes played. |
 | FGM | character | Field goals made. |
 | FGA | character | Field goal attempts. |
@@ -289,10 +289,10 @@ A named list of tibbles: `PlayerStats`, `TeamStats`,
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
-| STARTERS_BENCH | character |  |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
+| STARTERS_BENCH | character | Group of players the row covers, "Starters" or "Bench". |
 | MIN | character | Minutes played. |
 | FGM | character | Field goals made. |
 | FGA | character | Field goal attempts. |
@@ -322,32 +322,32 @@ A named list of tibbles: `PlayerStats`, `TeamStats`.
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | PLAYER_ID | character | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
 | NICKNAME | character | Team or athlete nickname. |
-| START_POSITION | character |  |
+| START_POSITION | character | Starting position: "G", "F" or "C"; blank for a player who did not start. |
 | COMMENT | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
 | MIN | character | Minutes played. |
-| E_OFF_RATING | character |  |
+| E_OFF_RATING | character | Estimated points the team scored per 100 possessions with the player on the court. |
 | OFF_RATING | character | Offensive rating (points produced per 100 possessions). |
-| E_DEF_RATING | character |  |
+| E_DEF_RATING | character | Estimated points the team allowed per 100 possessions with the player on the court. |
 | DEF_RATING | character | Defensive rating (points allowed per 100 possessions). |
-| E_NET_RATING | character |  |
+| E_NET_RATING | character | Estimated net rating: offensive rating minus defensive rating. |
 | NET_RATING | character | Net rating (off rating - def rating). |
 | AST_PCT | character | Assist percentage (0-1). |
-| AST_TOV | character |  |
+| AST_TOV | character | Assists per turnover. |
 | AST_RATIO | character | Assist ratio (assists per 100 possessions used). |
 | OREB_PCT | character | Offensive rebound percentage (0-1). |
 | DREB_PCT | character | Defensive rebound percentage (0-1). |
 | REB_PCT | character | Total rebound percentage (0-1). |
-| TM_TOV_PCT | character |  |
+| TM_TOV_PCT | character | Player's turnovers relative to possessions used. |
 | EFG_PCT | character | Effective field goal percentage (0-1). |
 | TS_PCT | character | True shooting percentage (0-1). |
 | USG_PCT | character | Usage percentage (0-1). |
-| E_USG_PCT | character |  |
-| E_PACE | character |  |
+| E_USG_PCT | character | Estimated share of the team's possessions the player used while on the court. |
+| E_PACE | character | Estimated team possessions per game with the player on the court. |
 | PACE | character | Possessions per 48 minutes. |
 | PACE_PER40 | character | Pace per40. |
 | POSS | character | Poss. |
@@ -360,29 +360,29 @@ A named list of tibbles: `PlayerStats`, `TeamStats`.
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | MIN | character | Minutes played. |
-| E_OFF_RATING | character |  |
+| E_OFF_RATING | character | Estimated offensive rating: points scored per 100 possessions. |
 | OFF_RATING | character | Offensive rating (points produced per 100 possessions). |
-| E_DEF_RATING | character |  |
+| E_DEF_RATING | character | Estimated defensive rating: points allowed per 100 possessions. |
 | DEF_RATING | character | Defensive rating (points allowed per 100 possessions). |
-| E_NET_RATING | character |  |
+| E_NET_RATING | character | Estimated net rating: offensive rating minus defensive rating. |
 | NET_RATING | character | Net rating (off rating - def rating). |
 | AST_PCT | character | Assist percentage (0-1). |
-| AST_TOV | character |  |
+| AST_TOV | character | Assists per turnover. |
 | AST_RATIO | character | Assist ratio (assists per 100 possessions used). |
 | OREB_PCT | character | Offensive rebound percentage (0-1). |
 | DREB_PCT | character | Defensive rebound percentage (0-1). |
 | REB_PCT | character | Total rebound percentage (0-1). |
-| E_TM_TOV_PCT | character |  |
-| TM_TOV_PCT | character |  |
+| E_TM_TOV_PCT | character | Estimated turnovers per 100 possessions. |
+| TM_TOV_PCT | character | Turnovers per 100 possessions. |
 | EFG_PCT | character | Effective field goal percentage (0-1). |
 | TS_PCT | character | True shooting percentage (0-1). |
 | USG_PCT | character | Usage percentage (0-1). |
-| E_USG_PCT | character |  |
-| E_PACE | character |  |
+| E_USG_PCT | character | Estimated usage percentage, as the API reports it for the team. |
+| E_PACE | character | Estimated pace: possessions per game. |
 | PACE | character | Possessions per 48 minutes. |
 | PACE_PER40 | character | Pace per40. |
 | POSS | character | Poss. |
@@ -399,22 +399,22 @@ A named list of tibbles: `sqlPlayersFourFactors`, `sqlTeamsFourFactors`.
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | PLAYER_ID | character | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
 | NICKNAME | character | Team or athlete nickname. |
-| START_POSITION | character |  |
+| START_POSITION | character | Starting position: "G", "F" or "C"; blank for a player who did not start. |
 | COMMENT | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
 | MIN | character | Minutes played. |
 | EFG_PCT | character | Effective field goal percentage (0-1). |
 | FTA_RATE | character | Free throw attempt rate (FTA / FGA). |
-| TM_TOV_PCT | character |  |
+| TM_TOV_PCT | character | Team's turnovers as a share of possessions with the player on the court (0-1). |
 | OREB_PCT | character | Offensive rebound percentage (0-1). |
-| OPP_EFG_PCT | character |  |
-| OPP_FTA_RATE | character |  |
-| OPP_TOV_PCT | character |  |
-| OPP_OREB_PCT | character |  |
+| OPP_EFG_PCT | character | Opponents' effective field goal percentage with the player on the court (0-1). |
+| OPP_FTA_RATE | character | Opponents' free throw attempts per field goal attempt with the player on the court. |
+| OPP_TOV_PCT | character | Opponents' turnovers as a share of their possessions with the player on the court (0-1). |
+| OPP_OREB_PCT | character | Opponents' offensive rebound percentage with the player on the court (0-1). |
 
 **sqlTeamsFourFactors**
 
@@ -423,18 +423,18 @@ A named list of tibbles: `sqlPlayersFourFactors`, `sqlTeamsFourFactors`.
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | MIN | character | Minutes played. |
 | EFG_PCT | character | Effective field goal percentage (0-1). |
 | FTA_RATE | character | Free throw attempt rate (FTA / FGA). |
-| TM_TOV_PCT | character |  |
+| TM_TOV_PCT | character | Turnovers as a share of possessions (0-1). |
 | OREB_PCT | character | Offensive rebound percentage (0-1). |
-| OPP_EFG_PCT | character |  |
-| OPP_FTA_RATE | character |  |
-| OPP_TOV_PCT | character |  |
-| OPP_OREB_PCT | character |  |
+| OPP_EFG_PCT | character | Opponents' effective field goal percentage (0-1). |
+| OPP_FTA_RATE | character | Opponents' free throw attempts per field goal attempt. |
+| OPP_TOV_PCT | character | Opponents' turnovers as a share of their possessions (0-1). |
+| OPP_OREB_PCT | character | Opponents' offensive rebound percentage (0-1). |
 
 A named list of tibbles: `sqlPlayersMisc`, `sqlTeamsMisc`.
 
@@ -445,26 +445,26 @@ A named list of tibbles: `sqlPlayersMisc`, `sqlTeamsMisc`.
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | PLAYER_ID | character | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
 | NICKNAME | character | Team or athlete nickname. |
-| START_POSITION | character |  |
+| START_POSITION | character | Starting position: "G", "F" or "C"; blank for a player who did not start. |
 | COMMENT | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
 | MIN | character | Minutes played. |
 | PTS_OFF_TOV | character | Points scored off opponent turnovers. |
-| PTS_2ND_CHANCE | character |  |
-| PTS_FB | character |  |
+| PTS_2ND_CHANCE | character | Second-chance points. |
+| PTS_FB | character | Fast-break points. |
 | PTS_PAINT | character | Points scored in the paint. |
-| OPP_PTS_OFF_TOV | character |  |
-| OPP_PTS_2ND_CHANCE | character |  |
-| OPP_PTS_FB | character |  |
-| OPP_PTS_PAINT | character |  |
+| OPP_PTS_OFF_TOV | character | Points opponents scored off turnovers with the player on the court. |
+| OPP_PTS_2ND_CHANCE | character | Second-chance points scored by opponents with the player on the court. |
+| OPP_PTS_FB | character | Fast-break points scored by opponents with the player on the court. |
+| OPP_PTS_PAINT | character | Points opponents scored in the paint with the player on the court. |
 | BLK | character | Blocks. |
-| BLKA | character |  |
+| BLKA | character | Shots by the player that opponents blocked. |
 | PF | character | Personal fouls. |
-| PFD | character |  |
+| PFD | character | Personal fouls drawn. |
 
 **sqlTeamsMisc**
 
@@ -473,22 +473,22 @@ A named list of tibbles: `sqlPlayersMisc`, `sqlTeamsMisc`.
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | MIN | character | Minutes played. |
 | PTS_OFF_TOV | character | Points scored off opponent turnovers. |
-| PTS_2ND_CHANCE | character |  |
-| PTS_FB | character |  |
+| PTS_2ND_CHANCE | character | Second-chance points. |
+| PTS_FB | character | Fast-break points. |
 | PTS_PAINT | character | Points scored in the paint. |
-| OPP_PTS_OFF_TOV | character |  |
-| OPP_PTS_2ND_CHANCE | character |  |
-| OPP_PTS_FB | character |  |
-| OPP_PTS_PAINT | character |  |
+| OPP_PTS_OFF_TOV | character | Points opponents scored off turnovers. |
+| OPP_PTS_2ND_CHANCE | character | Second-chance points scored by opponents. |
+| OPP_PTS_FB | character | Fast-break points scored by opponents. |
+| OPP_PTS_PAINT | character | Points opponents scored in the paint. |
 | BLK | character | Blocks. |
-| BLKA | character |  |
+| BLKA | character | Shots by the team that opponents blocked. |
 | PF | character | Personal fouls. |
-| PFD | character |  |
+| PFD | character | Personal fouls drawn. |
 
 A named list of tibbles: `sqlPlayersScoring`, `sqlTeamsScoring`.
 
@@ -499,29 +499,29 @@ A named list of tibbles: `sqlPlayersScoring`, `sqlTeamsScoring`.
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | PLAYER_ID | character | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
 | NICKNAME | character | Team or athlete nickname. |
-| START_POSITION | character |  |
+| START_POSITION | character | Starting position: "G", "F" or "C"; blank for a player who did not start. |
 | COMMENT | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
 | MIN | character | Minutes played. |
-| PCT_FGA_2PT | character |  |
-| PCT_FGA_3PT | character |  |
-| PCT_PTS_2PT | character |  |
-| PCT_PTS_2PT_MR | character |  |
-| PCT_PTS_3PT | character |  |
-| PCT_PTS_FB | character |  |
-| PCT_PTS_FT | character |  |
-| PCT_PTS_OFF_TOV | character |  |
-| PCT_PTS_PAINT | character |  |
-| PCT_AST_2PM | character |  |
-| PCT_UAST_2PM | character |  |
-| PCT_AST_3PM | character |  |
-| PCT_UAST_3PM | character |  |
-| PCT_AST_FGM | character |  |
-| PCT_UAST_FGM | character |  |
+| PCT_FGA_2PT | character | Share of field goal attempts that were two-pointers (0-1). |
+| PCT_FGA_3PT | character | Share of field goal attempts that were three-pointers (0-1). |
+| PCT_PTS_2PT | character | Share of points scored on two-pointers (0-1). |
+| PCT_PTS_2PT_MR | character | Share of points scored on mid-range two-pointers (0-1). |
+| PCT_PTS_3PT | character | Share of points scored on three-pointers (0-1). |
+| PCT_PTS_FB | character | Share of points scored on fast breaks (0-1). |
+| PCT_PTS_FT | character | Share of points scored on free throws (0-1). |
+| PCT_PTS_OFF_TOV | character | Share of points scored off turnovers (0-1). |
+| PCT_PTS_PAINT | character | Share of points scored in the paint (0-1). |
+| PCT_AST_2PM | character | Share of made two-point field goals that were assisted (0-1). |
+| PCT_UAST_2PM | character | Share of made two-point field goals that were unassisted (0-1). |
+| PCT_AST_3PM | character | Share of made three-point field goals that were assisted (0-1). |
+| PCT_UAST_3PM | character | Share of made three-point field goals that were unassisted (0-1). |
+| PCT_AST_FGM | character | Share of made field goals that were assisted (0-1). |
+| PCT_UAST_FGM | character | Share of made field goals that were unassisted (0-1). |
 
 **sqlTeamsScoring**
 
@@ -530,25 +530,25 @@ A named list of tibbles: `sqlPlayersScoring`, `sqlTeamsScoring`.
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | MIN | character | Minutes played. |
-| PCT_FGA_2PT | character |  |
-| PCT_FGA_3PT | character |  |
-| PCT_PTS_2PT | character |  |
-| PCT_PTS_2PT_MR | character |  |
-| PCT_PTS_3PT | character |  |
-| PCT_PTS_FB | character |  |
-| PCT_PTS_FT | character |  |
-| PCT_PTS_OFF_TOV | character |  |
-| PCT_PTS_PAINT | character |  |
-| PCT_AST_2PM | character |  |
-| PCT_UAST_2PM | character |  |
-| PCT_AST_3PM | character |  |
-| PCT_UAST_3PM | character |  |
-| PCT_AST_FGM | character |  |
-| PCT_UAST_FGM | character |  |
+| PCT_FGA_2PT | character | Share of field goal attempts that were two-pointers (0-1). |
+| PCT_FGA_3PT | character | Share of field goal attempts that were three-pointers (0-1). |
+| PCT_PTS_2PT | character | Share of points scored on two-pointers (0-1). |
+| PCT_PTS_2PT_MR | character | Share of points scored on mid-range two-pointers (0-1). |
+| PCT_PTS_3PT | character | Share of points scored on three-pointers (0-1). |
+| PCT_PTS_FB | character | Share of points scored on fast breaks (0-1). |
+| PCT_PTS_FT | character | Share of points scored on free throws (0-1). |
+| PCT_PTS_OFF_TOV | character | Share of points scored off turnovers (0-1). |
+| PCT_PTS_PAINT | character | Share of points scored in the paint (0-1). |
+| PCT_AST_2PM | character | Share of made two-point field goals that were assisted (0-1). |
+| PCT_UAST_2PM | character | Share of made two-point field goals that were unassisted (0-1). |
+| PCT_AST_3PM | character | Share of made three-point field goals that were assisted (0-1). |
+| PCT_UAST_3PM | character | Share of made three-point field goals that were unassisted (0-1). |
+| PCT_AST_FGM | character | Share of made field goals that were assisted (0-1). |
+| PCT_UAST_FGM | character | Share of made field goals that were unassisted (0-1). |
 
 A named list of tibbles: `sqlPlayersUsage`, `sqlTeamsUsage`.
 
@@ -559,32 +559,32 @@ A named list of tibbles: `sqlPlayersUsage`, `sqlTeamsUsage`.
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | PLAYER_ID | character | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
 | NICKNAME | character | Team or athlete nickname. |
-| START_POSITION | character |  |
+| START_POSITION | character | Starting position: "G", "F" or "C"; blank for a player who did not start. |
 | COMMENT | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
 | MIN | character | Minutes played. |
 | USG_PCT | character | Usage percentage (0-1). |
-| PCT_FGM | character |  |
-| PCT_FGA | character |  |
-| PCT_FG3M | character |  |
-| PCT_FG3A | character |  |
-| PCT_FTM | character |  |
-| PCT_FTA | character |  |
-| PCT_OREB | character |  |
-| PCT_DREB | character |  |
-| PCT_REB | character |  |
-| PCT_AST | character |  |
-| PCT_TOV | character |  |
-| PCT_STL | character |  |
-| PCT_BLK | character |  |
-| PCT_BLKA | character |  |
-| PCT_PF | character |  |
-| PCT_PFD | character |  |
-| PCT_PTS | character |  |
+| PCT_FGM | character | Player's share of the team's field goals made while on the court (0-1). |
+| PCT_FGA | character | Player's share of the team's field goal attempts while on the court (0-1). |
+| PCT_FG3M | character | Player's share of the team's three-point field goals made while on the court (0-1). |
+| PCT_FG3A | character | Player's share of the team's three-point field goal attempts while on the court (0-1). |
+| PCT_FTM | character | Player's share of the team's free throws made while on the court (0-1). |
+| PCT_FTA | character | Player's share of the team's free throw attempts while on the court (0-1). |
+| PCT_OREB | character | Player's share of the team's offensive rebounds while on the court (0-1). |
+| PCT_DREB | character | Player's share of the team's defensive rebounds while on the court (0-1). |
+| PCT_REB | character | Player's share of the team's rebounds while on the court (0-1). |
+| PCT_AST | character | Player's share of the team's assists while on the court (0-1). |
+| PCT_TOV | character | Player's share of the team's turnovers while on the court (0-1). |
+| PCT_STL | character | Player's share of the team's steals while on the court (0-1). |
+| PCT_BLK | character | Player's share of the team's blocks while on the court (0-1). |
+| PCT_BLKA | character | Player's share of the team's own shots blocked by opponents while on the court (0-1). |
+| PCT_PF | character | Player's share of the team's personal fouls while on the court (0-1). |
+| PCT_PFD | character | Player's share of the team's personal fouls drawn while on the court (0-1). |
+| PCT_PTS | character | Player's share of the team's points while on the court (0-1). |
 
 **sqlTeamsUsage**
 
@@ -593,28 +593,28 @@ A named list of tibbles: `sqlPlayersUsage`, `sqlTeamsUsage`.
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | MIN | character | Minutes played. |
 | USG_PCT | character | Usage percentage (0-1). |
-| PCT_FGM | character |  |
-| PCT_FGA | character |  |
-| PCT_FG3M | character |  |
-| PCT_FG3A | character |  |
-| PCT_FTM | character |  |
-| PCT_FTA | character |  |
-| PCT_OREB | character |  |
-| PCT_DREB | character |  |
-| PCT_REB | character |  |
-| PCT_AST | character |  |
-| PCT_TOV | character |  |
-| PCT_STL | character |  |
-| PCT_BLK | character |  |
-| PCT_BLKA | character |  |
-| PCT_PF | character |  |
-| PCT_PFD | character |  |
-| PCT_PTS | character |  |
+| PCT_FGM | character | Share of the team's field goals made (0-1). |
+| PCT_FGA | character | Share of the team's field goal attempts (0-1). |
+| PCT_FG3M | character | Share of the team's three-point field goals made (0-1). |
+| PCT_FG3A | character | Share of the team's three-point field goal attempts (0-1). |
+| PCT_FTM | character | Share of the team's free throws made (0-1). |
+| PCT_FTA | character | Share of the team's free throw attempts (0-1). |
+| PCT_OREB | character | Share of the team's offensive rebounds (0-1). |
+| PCT_DREB | character | Share of the team's defensive rebounds (0-1). |
+| PCT_REB | character | Share of the team's rebounds (0-1). |
+| PCT_AST | character | Share of the team's assists (0-1). |
+| PCT_TOV | character | Share of the team's turnovers (0-1). |
+| PCT_STL | character | Share of the team's steals (0-1). |
+| PCT_BLK | character | Share of the team's blocks (0-1). |
+| PCT_BLKA | character | Share of the team's own shots blocked by opponents (0-1). |
+| PCT_PF | character | Share of the team's personal fouls (0-1). |
+| PCT_PFD | character | Share of the team's personal fouls drawn (0-1). |
+| PCT_PTS | character | Share of the team's points (0-1). |
 
 A named list of tibbles: `GameSummary`, `OtherStats`, `Officials`,
 `InactivePlayers`, `GameInfo`, `LineScore`, `LastMeeting`,
@@ -630,14 +630,14 @@ A named list of tibbles: `GameSummary`, `OtherStats`, `Officials`,
 | GAME_ID | character | Unique game identifier. |
 | GAME_STATUS_ID | character | Numeric game status identifier. |
 | GAME_STATUS_TEXT | character | Game status display text (e.g. 'Final', '4:32 - 4th'). |
-| GAMECODE | character |  |
+| GAMECODE | character | Game date and the away and home team codes, such as "20231024/LALDEN". |
 | HOME_TEAM_ID | character | Unique identifier for the home team. |
-| VISITOR_TEAM_ID | character |  |
+| VISITOR_TEAM_ID | character | Id of the visiting team. |
 | SEASON | character | Season identifier (4-digit year or 'YYYY-YY' string). |
-| LIVE_PERIOD | character |  |
-| LIVE_PC_TIME | character |  |
-| NATL_TV_BROADCASTER_ABBREVIATION | character |  |
-| LIVE_PERIOD_TIME_BCAST | character |  |
+| LIVE_PERIOD | character | Period the game is in, or the last one played; 5 and above are overtimes. |
+| LIVE_PC_TIME | character | Game clock in the current period; blank once the game is over. |
+| NATL_TV_BROADCASTER_ABBREVIATION | character | National TV broadcaster, such as "TNT"; empty when there is none. |
+| LIVE_PERIOD_TIME_BCAST | character | Period, game clock and national broadcaster in one text, such as "Q4 - TNT". |
 | WH_STATUS | character | Wh status. |
 
 **OtherStats**
@@ -645,20 +645,20 @@ A named list of tibbles: `GameSummary`, `OtherStats`, `Officials`,
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| LEAGUE_ID | character | League identifier ('10' = WNBA). |
+| LEAGUE_ID | character | League identifier ('00' = NBA, '20' = G League, '15' = Summer League). |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | PTS_PAINT | character | Points scored in the paint. |
-| PTS_2ND_CHANCE | character |  |
-| PTS_FB | character |  |
+| PTS_2ND_CHANCE | character | Second-chance points. |
+| PTS_FB | character | Fast-break points. |
 | LARGEST_LEAD | character | Largest lead during the game. |
 | LEAD_CHANGES | character | Lead changes. |
 | TIMES_TIED | character | Times tied. |
 | TEAM_TURNOVERS | character | Team turnovers (turnovers credited to the team rather than a player). |
 | TOTAL_TURNOVERS | character | Total turnovers (player + team). |
 | TEAM_REBOUNDS | character | Team rebounds (rebounds credited to the team rather than a player). |
-| PTS_OFF_TO | character |  |
+| PTS_OFF_TO | character | Points scored off turnovers. |
 
 **Officials**
 
@@ -680,9 +680,9 @@ A named list of tibbles: `GameSummary`, `OtherStats`, `Officials`,
 | LAST_NAME | character | Player's last name. |
 | JERSEY_NUM | character | Jersey number worn by the player. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
 
 **GameInfo**
 
@@ -695,64 +695,64 @@ A named list of tibbles: `GameSummary`, `OtherStats`, `Officials`,
 
 **LineScore**
 
-|                   |           |                                       |
-|-------------------|-----------|---------------------------------------|
-| col_name          | types     | description                           |
-| GAME_DATE_EST     | character | Game date est.                        |
-| GAME_SEQUENCE     | character | Game sequence.                        |
-| GAME_ID           | character | Unique game identifier.               |
-| TEAM_ID           | character | Unique team identifier.               |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY_NAME    | character |                                       |
-| TEAM_NICKNAME     | character | Team nickname.                        |
-| TEAM_WINS_LOSSES  | character |                                       |
-| PTS_QTR1          | character |                                       |
-| PTS_QTR2          | character |                                       |
-| PTS_QTR3          | character |                                       |
-| PTS_QTR4          | character |                                       |
-| PTS_OT1           | character |                                       |
-| PTS_OT2           | character |                                       |
-| PTS_OT3           | character |                                       |
-| PTS_OT4           | character |                                       |
-| PTS_OT5           | character |                                       |
-| PTS_OT6           | character |                                       |
-| PTS_OT7           | character |                                       |
-| PTS_OT8           | character |                                       |
-| PTS_OT9           | character |                                       |
-| PTS_OT10          | character |                                       |
-| PTS               | character | Points scored.                        |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GAME_DATE_EST | character | Game date est. |
+| GAME_SEQUENCE | character | Game sequence. |
+| GAME_ID | character | Unique game identifier. |
+| TEAM_ID | character | Unique team identifier. |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY_NAME | character | City or region of the team, such as "Denver". |
+| TEAM_NICKNAME | character | Team nickname. |
+| TEAM_WINS_LOSSES | character | Season win-loss record of the team after the game, such as "1-0". |
+| PTS_QTR1 | character | Points scored in the first quarter. |
+| PTS_QTR2 | character | Points scored in the second quarter. |
+| PTS_QTR3 | character | Points scored in the third quarter. |
+| PTS_QTR4 | character | Points scored in the fourth quarter. |
+| PTS_OT1 | character | Points scored in overtime 1. |
+| PTS_OT2 | character | Points scored in overtime 2. |
+| PTS_OT3 | character | Points scored in overtime 3. |
+| PTS_OT4 | character | Points scored in overtime 4. |
+| PTS_OT5 | character | Points scored in overtime 5. |
+| PTS_OT6 | character | Points scored in overtime 6. |
+| PTS_OT7 | character | Points scored in overtime 7. |
+| PTS_OT8 | character | Points scored in overtime 8. |
+| PTS_OT9 | character | Points scored in overtime 9. |
+| PTS_OT10 | character | Points scored in overtime 10. |
+| PTS | character | Points scored. |
 
 **LastMeeting**
 
-|                                  |           |                         |
-|----------------------------------|-----------|-------------------------|
-| col_name                         | types     | description             |
-| GAME_ID                          | character | Unique game identifier. |
-| LAST_GAME_ID                     | character |                         |
-| LAST_GAME_DATE_EST               | character |                         |
-| LAST_GAME_HOME_TEAM_ID           | character |                         |
-| LAST_GAME_HOME_TEAM_CITY         | character |                         |
-| LAST_GAME_HOME_TEAM_NAME         | character |                         |
-| LAST_GAME_HOME_TEAM_ABBREVIATION | character |                         |
-| LAST_GAME_HOME_TEAM_POINTS       | character |                         |
-| LAST_GAME_VISITOR_TEAM_ID        | character |                         |
-| LAST_GAME_VISITOR_TEAM_CITY      | character |                         |
-| LAST_GAME_VISITOR_TEAM_NAME      | character |                         |
-| LAST_GAME_VISITOR_TEAM_CITY1     | character |                         |
-| LAST_GAME_VISITOR_TEAM_POINTS    | character |                         |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GAME_ID | character | Unique game identifier. |
+| LAST_GAME_ID | character | Id of the last game the two teams played. |
+| LAST_GAME_DATE_EST | character | Date of that game (Eastern time). |
+| LAST_GAME_HOME_TEAM_ID | character | Id of the home team in the last meeting. |
+| LAST_GAME_HOME_TEAM_CITY | character | City or region of the home team in the last meeting. |
+| LAST_GAME_HOME_TEAM_NAME | character | Nickname of the home team in the last meeting. |
+| LAST_GAME_HOME_TEAM_ABBREVIATION | character | Abbreviation of the home team in the last meeting. |
+| LAST_GAME_HOME_TEAM_POINTS | character | Points the home team scored in the last meeting. |
+| LAST_GAME_VISITOR_TEAM_ID | character | Id of the visiting team in the last meeting. |
+| LAST_GAME_VISITOR_TEAM_CITY | character | City or region of the visiting team in the last meeting. |
+| LAST_GAME_VISITOR_TEAM_NAME | character | Nickname of the visiting team in the last meeting. |
+| LAST_GAME_VISITOR_TEAM_CITY1 | character | Abbreviation of the visiting team in the last meeting, under the name the API gives the column. |
+| LAST_GAME_VISITOR_TEAM_POINTS | character | Points the visiting team scored in the last meeting. |
 
 **SeasonSeries**
 
-|                  |           |                                      |
-|------------------|-----------|--------------------------------------|
-| col_name         | types     | description                          |
-| GAME_ID          | character | Unique game identifier.              |
-| HOME_TEAM_ID     | character | Unique identifier for the home team. |
-| VISITOR_TEAM_ID  | character |                                      |
-| GAME_DATE_EST    | character | Game date est.                       |
-| HOME_TEAM_WINS   | character | Home team's team wins.               |
-| HOME_TEAM_LOSSES | character | Home team's team losses.             |
-| SERIES_LEADER    | character |                                      |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GAME_ID | character | Unique game identifier. |
+| HOME_TEAM_ID | character | Unique identifier for the home team. |
+| VISITOR_TEAM_ID | character | Id of the visiting team. |
+| GAME_DATE_EST | character | Game date est. |
+| HOME_TEAM_WINS | character | Home team's team wins. |
+| HOME_TEAM_LOSSES | character | Home team's team losses. |
+| SERIES_LEADER | character | City or region of the team that leads the season series, or "Tied". |
 
 **AvailableVideo**
 
@@ -778,33 +778,33 @@ A named list of tibbles: `PlayerStats`, `TeamStats`.
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | PLAYER_ID | character | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| START_POSITION | character |  |
+| START_POSITION | character | Starting position: "G", "F" or "C"; blank for a player who did not start. |
 | COMMENT | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
 | MIN | character | Minutes played. |
-| SPD | character |  |
-| DIST | character |  |
-| ORBC | character |  |
-| DRBC | character |  |
-| RBC | character |  |
-| TCHS | character |  |
-| SAST | character |  |
-| FTAST | character |  |
-| PASS | character |  |
+| SPD | character | Average speed on the court, in miles per hour. |
+| DIST | character | Distance covered, in miles. |
+| ORBC | character | Offensive rebound chances. |
+| DRBC | character | Defensive rebound chances. |
+| RBC | character | Rebound chances, offensive and defensive. |
+| TCHS | character | Touches (times in possession of the ball). |
+| SAST | character | Secondary assists. |
+| FTAST | character | Free throw assists. |
+| PASS | character | Passes the player or team made. |
 | AST | character | Assists. |
-| CFGM | character |  |
-| CFGA | character |  |
-| CFG_PCT | character |  |
-| UFGM | character |  |
-| UFGA | character |  |
-| UFG_PCT | character |  |
+| CFGM | character | Contested field goals made. |
+| CFGA | character | Contested field goal attempts. |
+| CFG_PCT | character | Field goal percentage on contested shots (0-1). |
+| UFGM | character | Uncontested field goals made. |
+| UFGA | character | Uncontested field goal attempts. |
+| UFG_PCT | character | Field goal percentage on uncontested shots (0-1). |
 | FG_PCT | character | Field goal percentage (0-1). |
-| DFGM | character |  |
-| DFGA | character |  |
-| DFG_PCT | character |  |
+| DFGM | character | Opponent field goals made at the rim while defended by the player. |
+| DFGA | character | Opponent field goal attempts at the rim while defended by the player. |
+| DFG_PCT | character | Opponent field goal percentage at the rim while defended by the player (0-1). |
 
 **TeamStats**
 
@@ -813,29 +813,29 @@ A named list of tibbles: `PlayerStats`, `TeamStats`.
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | MIN | character | Minutes played. |
-| DIST | character |  |
-| ORBC | character |  |
-| DRBC | character |  |
-| RBC | character |  |
-| TCHS | character |  |
-| SAST | character |  |
-| FTAST | character |  |
-| PASS | character |  |
+| DIST | character | Distance covered, in miles. |
+| ORBC | character | Offensive rebound chances. |
+| DRBC | character | Defensive rebound chances. |
+| RBC | character | Rebound chances, offensive and defensive. |
+| TCHS | character | Touches (times in possession of the ball). |
+| SAST | character | Secondary assists. |
+| FTAST | character | Free throw assists. |
+| PASS | character | Passes the player or team made. |
 | AST | character | Assists. |
-| CFGM | character |  |
-| CFGA | character |  |
-| CFG_PCT | character |  |
-| UFGM | character |  |
-| UFGA | character |  |
-| UFG_PCT | character |  |
+| CFGM | character | Contested field goals made. |
+| CFGA | character | Contested field goal attempts. |
+| CFG_PCT | character | Field goal percentage on contested shots (0-1). |
+| UFGM | character | Uncontested field goals made. |
+| UFGA | character | Uncontested field goal attempts. |
+| UFG_PCT | character | Field goal percentage on uncontested shots (0-1). |
 | FG_PCT | character | Field goal percentage (0-1). |
-| DFGM | character |  |
-| DFGA | character |  |
-| DFG_PCT | character |  |
+| DFGM | character | Opponent field goals made at the rim while defended by the team. |
+| DFGA | character | Opponent field goal attempts at the rim while defended by the team. |
+| DFG_PCT | character | Opponent field goal percentage at the rim while defended by the team (0-1). |
 
 A named list of tibbles: `HustleStatsAvailable`, `PlayerStats`,
 `TeamStats`.
@@ -845,20 +845,20 @@ A named list of tibbles: `HustleStatsAvailable`, `PlayerStats`,
 |  |  |  |
 |----|----|----|
 | col_name | types | description |
-| LEAGUE_ID | character | League identifier ('10' = WNBA). |
+| LEAGUE_ID | character | League identifier ('00' = NBA, '20' = G League, '15' = Summer League). |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | PTS_PAINT | character | Points scored in the paint. |
-| PTS_2ND_CHANCE | character |  |
-| PTS_FB | character |  |
+| PTS_2ND_CHANCE | character | Second-chance points. |
+| PTS_FB | character | Fast-break points. |
 | LARGEST_LEAD | character | Largest lead during the game. |
 | LEAD_CHANGES | character | Lead changes. |
 | TIMES_TIED | character | Times tied. |
 | TEAM_TURNOVERS | character | Team turnovers (turnovers credited to the team rather than a player). |
 | TOTAL_TURNOVERS | character | Total turnovers (player + team). |
 | TEAM_REBOUNDS | character | Team rebounds (rebounds credited to the team rather than a player). |
-| PTS_OFF_TO | character |  |
+| PTS_OFF_TO | character | Points scored off turnovers. |
 
 **PlayerStats**
 
@@ -867,11 +867,11 @@ A named list of tibbles: `HustleStatsAvailable`, `PlayerStats`,
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | PLAYER_ID | character | Unique player identifier. |
 | PLAYER_NAME | character | Player name. |
-| START_POSITION | character |  |
+| START_POSITION | character | Starting position: "G", "F" or "C"; blank for a player who did not start. |
 | COMMENT | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
 | MINUTES | character | Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). |
 | PTS | character | Points scored. |
@@ -881,14 +881,14 @@ A named list of tibbles: `HustleStatsAvailable`, `PlayerStats`,
 | DEFLECTIONS | character | Defensive deflections. |
 | CHARGES_DRAWN | character | Charges drawn. |
 | SCREEN_ASSISTS | character | Screen assists (resulting in a basket). |
-| SCREEN_AST_PTS | character |  |
-| OFF_LOOSE_BALLS_RECOVERED | character |  |
-| DEF_LOOSE_BALLS_RECOVERED | character |  |
+| SCREEN_AST_PTS | character | Points teammates scored off screen assists. |
+| OFF_LOOSE_BALLS_RECOVERED | character | Loose balls recovered on offense. |
+| DEF_LOOSE_BALLS_RECOVERED | character | Loose balls recovered on defense. |
 | LOOSE_BALLS_RECOVERED | character | Loose balls recovered. |
-| OFF_BOXOUTS | character |  |
-| DEF_BOXOUTS | character |  |
-| BOX_OUT_PLAYER_TEAM_REBS | character |  |
-| BOX_OUT_PLAYER_REBS | character |  |
+| OFF_BOXOUTS | character | Box-outs on offense. |
+| DEF_BOXOUTS | character | Box-outs on defense. |
+| BOX_OUT_PLAYER_TEAM_REBS | character | Box-outs by the player that ended in a rebound for the team. |
+| BOX_OUT_PLAYER_REBS | character | Box-outs by the player that ended in a rebound for the player boxing out. |
 | BOX_OUTS | character | Box-outs executed. |
 
 **TeamStats**
@@ -898,9 +898,9 @@ A named list of tibbles: `HustleStatsAvailable`, `PlayerStats`,
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY | character | Team city or region (e.g. 'Las Vegas'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
 | MINUTES | character | Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). |
 | PTS | character | Points scored. |
 | CONTESTED_SHOTS | character | Defensively contested shots. |
@@ -909,14 +909,14 @@ A named list of tibbles: `HustleStatsAvailable`, `PlayerStats`,
 | DEFLECTIONS | character | Defensive deflections. |
 | CHARGES_DRAWN | character | Charges drawn. |
 | SCREEN_ASSISTS | character | Screen assists (resulting in a basket). |
-| SCREEN_AST_PTS | character |  |
-| OFF_LOOSE_BALLS_RECOVERED | character |  |
-| DEF_LOOSE_BALLS_RECOVERED | character |  |
+| SCREEN_AST_PTS | character | Points teammates scored off screen assists. |
+| OFF_LOOSE_BALLS_RECOVERED | character | Loose balls recovered on offense. |
+| DEF_LOOSE_BALLS_RECOVERED | character | Loose balls recovered on defense. |
 | LOOSE_BALLS_RECOVERED | character | Loose balls recovered. |
-| OFF_BOXOUTS | character |  |
-| DEF_BOXOUTS | character |  |
-| BOX_OUT_PLAYER_TEAM_REBS | character |  |
-| BOX_OUT_PLAYER_REBS | character |  |
+| OFF_BOXOUTS | character | Box-outs on offense. |
+| DEF_BOXOUTS | character | Box-outs on defense. |
+| BOX_OUT_PLAYER_TEAM_REBS | character | Box-outs by the team that ended in a rebound for the team. |
+| BOX_OUT_PLAYER_REBS | character | Box-outs by the team that ended in a rebound for the player boxing out. |
 | BOX_OUTS | character | Box-outs executed. |
 
 Returns a named list of data frames: BoxScoreSimilarityScores

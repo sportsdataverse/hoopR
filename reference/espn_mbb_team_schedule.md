@@ -54,7 +54,7 @@ A `hoopR_data` tibble with one row per event.
 | col_name | types | description |
 | event_id | character | Unique event / game identifier (ESPN). |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
-| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
+| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). |
 | week | integer | Week number within the season. |
 | date | character | Date in YYYY-MM-DD format. |
 | name | character | Display name. |
@@ -81,7 +81,7 @@ A `hoopR_data` tibble with one row per event.
 | col_name | types | description |
 | event_id | character | Unique event / game identifier (ESPN). |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
-| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
+| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). |
 | week | integer | Week number within the season. |
 | date | character | Date in YYYY-MM-DD format. |
 | name | character | Display name. |
@@ -119,7 +119,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_schedule(team_id = "150", season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team Schedule from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:50 UTC
+#> ℹ Data updated: 2026-12-25 10:47:16 UTC
 #> # A tibble: 34 × 21
 #>    event_id  season season_type  week date          name  short_name opponent_id
 #>    <chr>      <int>       <int> <int> <chr>         <chr> <chr>      <chr>      
@@ -142,7 +142,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_schedule(team_id = "13", season = 2025)
 #> ── ESPN NBA Team Schedule from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:51 UTC
+#> ℹ Data updated: 2026-12-25 10:47:18 UTC
 #> # A tibble: 84 × 21
 #>    event_id  season season_type  week date          name  short_name opponent_id
 #>    <chr>      <int>       <int> <int> <chr>         <chr> <chr>      <chr>      

@@ -162,14 +162,14 @@ A named list of `hoopR_data` tibbles: `home_team_player_traditional`,
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | person_id | integer | Unique player identifier (V3 endpoints). |
 | first_name | character | Player's first name. |
 | family_name | character | Player's family / last name. |
-| name_i | character | Initialed name (e.g. 'A. Wilson'). |
+| name_i | character | Initialed name (e.g. 'J. Tatum'). |
 | player_slug | character | URL-safe player identifier. |
 | position | character | Listed roster position (G, F, C, etc.). |
 | comment | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
@@ -208,10 +208,10 @@ Same columns as the **home_team_player_traditional** table above.
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | minutes | character | Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). |
 | field_goals_made | integer | Field goals made (2-pt + 3-pt). |
 | field_goals_attempted | integer | Field goal attempts (2-pt + 3-pt). |
@@ -246,10 +246,10 @@ Same columns as the **home_team_totals_traditional** table above.
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | minutes | character | Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). |
 | field_goals_made | integer | Field goals made (2-pt + 3-pt). |
 | field_goals_attempted | integer | Field goal attempts (2-pt + 3-pt). |
@@ -295,14 +295,14 @@ A named list of `hoopR_data` tibbles: `home_team_player_advanced`,
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | person_id | integer | Unique player identifier (V3 endpoints). |
 | first_name | character | Player's first name. |
 | family_name | character | Player's family / last name. |
-| name_i | character | Initialed name (e.g. 'A. Wilson'). |
+| name_i | character | Initialed name (e.g. 'J. Tatum'). |
 | player_slug | character | URL-safe player identifier. |
 | position | character | Listed roster position (G, F, C, etc.). |
 | comment | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
@@ -344,10 +344,10 @@ Same columns as the **home_team_player_advanced** table above.
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | minutes | character | Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). |
 | estimated_offensive_rating | numeric | Estimated offensive rating (points per 100 possessions estimate). |
 | offensive_rating | numeric | Offensive rating (points per 100 possessions). |
@@ -390,14 +390,14 @@ A named list of `hoopR_data` tibbles: `home_team_player_misc`,
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | person_id | integer | Unique player identifier (V3 endpoints). |
 | first_name | character | Player's first name. |
 | family_name | character | Player's family / last name. |
-| name_i | character | Initialed name (e.g. 'A. Wilson'). |
+| name_i | character | Initialed name (e.g. 'J. Tatum'). |
 | player_slug | character | URL-safe player identifier. |
 | position | character | Listed roster position (G, F, C, etc.). |
 | comment | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
@@ -429,10 +429,10 @@ Same columns as the **home_team_player_misc** table above.
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | minutes | character | Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). |
 | points_off_turnovers | integer | Points scored off opponent turnovers. |
 | points_second_chance | integer | Second-chance points scored. |
@@ -464,14 +464,14 @@ A named list of `hoopR_data` tibbles: `home_team_player_scoring`,
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | person_id | integer | Unique player identifier (V3 endpoints). |
 | first_name | character | Player's first name. |
 | family_name | character | Player's family / last name. |
-| name_i | character | Initialed name (e.g. 'A. Wilson'). |
+| name_i | character | Initialed name (e.g. 'J. Tatum'). |
 | player_slug | character | URL-safe player identifier. |
 | position | character | Listed roster position (G, F, C, etc.). |
 | comment | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
@@ -506,10 +506,10 @@ Same columns as the **home_team_player_scoring** table above.
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | minutes | character | Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). |
 | percentage_field_goals_attempted2pt | numeric | Percentage field goals attempted2pt. |
 | percentage_field_goals_attempted3pt | numeric | Percentage field goals attempted3pt. |
@@ -544,14 +544,14 @@ A named list of `hoopR_data` tibbles: `home_team_player_usage`,
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | person_id | integer | Unique player identifier (V3 endpoints). |
 | first_name | character | Player's first name. |
 | family_name | character | Player's family / last name. |
-| name_i | character | Initialed name (e.g. 'A. Wilson'). |
+| name_i | character | Initialed name (e.g. 'J. Tatum'). |
 | player_slug | character | URL-safe player identifier. |
 | position | character | Listed roster position (G, F, C, etc.). |
 | comment | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
@@ -589,10 +589,10 @@ Same columns as the **home_team_player_usage** table above.
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | minutes | character | Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). |
 | usage_percentage | numeric | Usage percentage (0-1). |
 | percentage_field_goals_made | numeric | Number of percentage field goals made. |
@@ -630,14 +630,14 @@ A named list of `hoopR_data` tibbles: `home_team_player_four_factors`,
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | person_id | integer | Unique player identifier (V3 endpoints). |
 | first_name | character | Player's first name. |
 | family_name | character | Player's family / last name. |
-| name_i | character | Initialed name (e.g. 'A. Wilson'). |
+| name_i | character | Initialed name (e.g. 'J. Tatum'). |
 | player_slug | character | URL-safe player identifier. |
 | position | character | Listed roster position (G, F, C, etc.). |
 | comment | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
@@ -665,10 +665,10 @@ Same columns as the **home_team_player_four_factors** table above.
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | minutes | character | Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). |
 | effective_field_goal_percentage | numeric | Effective field goal percentage (0-1). |
 | free_throw_attempt_rate | numeric | Free throw attempt rate (FTA / FGA). |
@@ -696,14 +696,14 @@ A named list of `hoopR_data` tibbles: `home_team_player_player_track`,
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | person_id | integer | Unique player identifier (V3 endpoints). |
 | first_name | character | Player's first name. |
 | family_name | character | Player's family / last name. |
-| name_i | character | Initialed name (e.g. 'A. Wilson'). |
+| name_i | character | Initialed name (e.g. 'J. Tatum'). |
 | player_slug | character | URL-safe player identifier. |
 | position | character | Listed roster position (G, F, C, etc.). |
 | comment | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
@@ -743,10 +743,10 @@ Same columns as the **home_team_player_player_track** table above.
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | minutes | character | Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). |
 | distance | numeric | Distance value (in feet for shot data; otherwise context-dependent). |
 | rebound_chances_offensive | integer | Rebound chances offensive. |
@@ -784,14 +784,14 @@ A named list of `hoopR_data` tibbles: `home_team_player_matchups`,
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | person_id | integer | Unique player identifier (V3 endpoints). |
 | first_name | character | Player's first name. |
 | family_name | character | Player's family / last name. |
-| name_i | character | Initialed name (e.g. 'A. Wilson'). |
+| name_i | character | Initialed name (e.g. 'J. Tatum'). |
 | player_slug | character | URL-safe player identifier. |
 | position | character | Listed roster position (G, F, C, etc.). |
 | comment | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
@@ -846,14 +846,14 @@ A named list of `hoopR_data` tibbles: `home_team_player_hustle`,
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | person_id | integer | Unique player identifier (V3 endpoints). |
 | first_name | character | Player's first name. |
 | family_name | character | Player's family / last name. |
-| name_i | character | Initialed name (e.g. 'A. Wilson'). |
+| name_i | character | Initialed name (e.g. 'J. Tatum'). |
 | player_slug | character | URL-safe player identifier. |
 | position | character | Listed roster position (G, F, C, etc.). |
 | comment | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
@@ -889,10 +889,10 @@ Same columns as the **home_team_player_hustle** table above.
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | minutes | character | Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). |
 | points | integer | Points scored. |
 | contested_shots | integer | Defensively contested shots. |
@@ -928,14 +928,14 @@ A named list of `hoopR_data` tibbles: `home_team_player_defensive`,
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | person_id | integer | Unique player identifier (V3 endpoints). |
 | first_name | character | Player's first name. |
 | family_name | character | Player's family / last name. |
-| name_i | character | Initialed name (e.g. 'A. Wilson'). |
+| name_i | character | Initialed name (e.g. 'J. Tatum'). |
 | player_slug | character | URL-safe player identifier. |
 | position | character | Listed roster position (G, F, C, etc.). |
 | comment | character | Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). |
@@ -969,10 +969,10 @@ Same columns as the **home_team_player_defensive** table above.
 | away_team_id | integer | Unique identifier for the away team. |
 | home_team_id | integer | Unique identifier for the home team. |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 
 **away_team_totals_defensive**
 
@@ -982,21 +982,21 @@ A named list of tibbles: `AwayTeam`, `HomeTeam`.
 
 **AwayTeam**
 
-|               |           |                                                 |
-|---------------|-----------|-------------------------------------------------|
-| col_name      | types     | description                                     |
-| GAME_ID       | character | Unique game identifier.                         |
-| TEAM_ID       | character | Unique team identifier.                         |
-| TEAM_CITY     | character | Team city or region (e.g. 'Las Vegas').         |
-| TEAM_NAME     | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| PERSON_ID     | character | Unique player identifier (V3 endpoints).        |
-| PLAYER_FIRST  | character |                                                 |
-| PLAYER_LAST   | character |                                                 |
-| IN_TIME_REAL  | character |                                                 |
-| OUT_TIME_REAL | character |                                                 |
-| PLAYER_PTS    | character |                                                 |
-| PT_DIFF       | character |                                                 |
-| USG_PCT       | character | Usage percentage (0-1).                         |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GAME_ID | character | Unique game identifier. |
+| TEAM_ID | character | Unique team identifier. |
+| TEAM_CITY | character | Team city or region (e.g. 'Boston'). |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| PERSON_ID | character | Unique player identifier (V3 endpoints). |
+| PLAYER_FIRST | character | Player's first name. |
+| PLAYER_LAST | character | Player's last name. |
+| IN_TIME_REAL | character | Game time elapsed when the player came on, in tenths of a second. |
+| OUT_TIME_REAL | character | Game time elapsed when the player went off, in tenths of a second. |
+| PLAYER_PTS | character | Points the player scored during the stint. |
+| PT_DIFF | character | Team's point differential during the stint. |
+| USG_PCT | character | Usage percentage (0-1). |
 
 **HomeTeam**
 
@@ -1056,7 +1056,7 @@ A named list of `hoopR_data` tibbles: `GameSummary`, `GameInfo`,
 | game_id     | character | Unique game identifier.                  |
 | person_id   | integer   | Unique player identifier (V3 endpoints). |
 | name        | character | Display name.                            |
-| name_i      | character | Initialed name (e.g. 'A. Wilson').       |
+| name_i      | character | Initialed name (e.g. 'J. Tatum').        |
 | first_name  | character | Player's first name.                     |
 | family_name | character | Player's family / last name.             |
 | jersey_num  | character | Jersey number worn by the player.        |
@@ -1068,10 +1068,10 @@ A named list of `hoopR_data` tibbles: `GameSummary`, `GameInfo`,
 | col_name | types | description |
 | game_id | character | Unique game identifier. |
 | team_id | integer | Unique team identifier. |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
+| team_slug | character | URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). |
 | team_wins | integer | Team wins. |
 | team_losses | integer | Team losses. |
 | period1_score | integer | Period1 score. |
@@ -1125,9 +1125,9 @@ A named list of `hoopR_data` tibbles: `GameSummary`, `GameInfo`,
 | col_name | types | description |
 | game_id | character | Unique game identifier. |
 | team_id | integer | Unique team identifier. |
-| team_city | character | Team city or region (e.g. 'Las Vegas'). |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_tricode | character | Three-letter team code (e.g. 'LAS' / 'NYL'). |
+| team_city | character | Team city or region (e.g. 'Boston'). |
+| team_name | character | Full team display name (e.g. 'Boston Celtics'). |
+| team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
 | points | integer | Points scored. |
 | rebounds_total | integer | Total rebounds. |
 | assists | integer | Total assists. |

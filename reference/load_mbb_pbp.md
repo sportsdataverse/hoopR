@@ -288,7 +288,7 @@ A `hoopR_data` tibble with one row per play-by-play event.
 | athlete_id_2 | integer | Secondary athlete identifier (e.g. assister / fouler). |
 | game_id | integer | Unique game identifier. |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
-| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
+| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). |
 | home_team_id | integer | Unique identifier for the home team. |
 | home_team_name | character | Home team name. |
 | home_team_mascot | character | Home team mascot. |
@@ -335,17 +335,17 @@ A `hoopR_data` tibble with one row per team-game.
 | col_name | types | description |
 | game_id | integer | Unique game identifier. |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
-| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
+| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). |
 | game_date | Date | Game date (YYYY-MM-DD). |
 | game_date_time | POSIXct | Game start date/time (ISO 8601). |
 | team_id | integer | Unique team identifier. |
 | team_uid | character | ESPN universal team identifier (UID format 's:40~l:...~t:...'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_slug | character | URL-safe team identifier (e.g. 'duke-blue-devils'). |
 | team_location | character | Team city or location string. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| team_abbreviation | character | Short team abbreviation (e.g. 'LAS'). |
+| team_name | character | Full team display name (e.g. 'Duke Blue Devils'). |
+| team_abbreviation | character | Short team abbreviation (e.g. 'DUKE'). |
 | team_display_name | character | Full team display name. |
-| team_short_display_name | character | Short team display name (e.g. 'Aces'). |
+| team_short_display_name | character | Short team display name (e.g. 'Duke'). |
 | team_color | character | Team primary color (hex without leading '#'). |
 | team_alternate_color | character | Team alternate color (hex without leading '#'). |
 | team_logo | character | Team logo image URL. |
@@ -400,15 +400,15 @@ A `hoopR_data` tibble with one row per player-game.
 | col_name | types | description |
 | game_id | integer | Unique game identifier. |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
-| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
+| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). |
 | game_date | Date | Game date (YYYY-MM-DD). |
 | game_date_time | POSIXct | Game start date/time (ISO 8601). |
 | athlete_id | integer | Unique athlete identifier (ESPN). |
 | athlete_display_name | character | Athlete display name (full). |
 | team_id | integer | Unique team identifier. |
-| team_name | character | Full team display name (e.g. 'Las Vegas Aces'). |
+| team_name | character | Full team display name (e.g. 'Duke Blue Devils'). |
 | team_location | character | Team city or location string. |
-| team_short_display_name | character | Short team display name (e.g. 'Aces'). |
+| team_short_display_name | character | Short team display name (e.g. 'Duke'). |
 | minutes | numeric | Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). |
 | field_goals_made | integer | Field goals made (2-pt + 3-pt). |
 | field_goals_attempted | integer | Field goal attempts (2-pt + 3-pt). |
@@ -435,9 +435,9 @@ A `hoopR_data` tibble with one row per player-game.
 | athlete_position_abbreviation | character | Athlete position abbreviation (G / F / C). |
 | team_display_name | character | Full team display name. |
 | team_uid | character | ESPN universal team identifier (UID format 's:40~l:...~t:...'). |
-| team_slug | character | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
+| team_slug | character | URL-safe team identifier (e.g. 'duke-blue-devils'). |
 | team_logo | character | Team logo image URL. |
-| team_abbreviation | character | Short team abbreviation (e.g. 'LAS'). |
+| team_abbreviation | character | Short team abbreviation (e.g. 'DUKE'). |
 | team_color | character | Team primary color (hex without leading '#'). |
 | team_alternate_color | character | Team alternate color (hex without leading '#'). |
 | home_away | character | Game venue label ('home' or 'away'). |
@@ -531,7 +531,7 @@ A `hoopR_data` tibble with one row per game.
 | away_records | character | Record strings (overall and split records) for the away team from ESPN's schedule feed. |
 | game_id | integer | Unique game identifier. |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
-| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
+| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). |
 | status_type_alt_detail | character | Status type alt detail. |
 | tournament_id | integer | Unique identifier for tournament. |
 | groups_id | integer | Unique identifier for groups. |

@@ -147,99 +147,99 @@ A named list of tibbles: `GameHeader`, `LineScore`, `SeriesStandings`,
 | GAME_ID | character | Unique game identifier. |
 | GAME_STATUS_ID | character | Numeric game status identifier. |
 | GAME_STATUS_TEXT | character | Game status display text (e.g. 'Final', '4:32 - 4th'). |
-| GAMECODE | character |  |
+| GAMECODE | character | Game date and the away and home team codes, such as "20231024/LALDEN". |
 | HOME_TEAM_ID | character | Unique identifier for the home team. |
-| VISITOR_TEAM_ID | character |  |
+| VISITOR_TEAM_ID | character | Id of the visiting team. |
 | SEASON | character | Season identifier (4-digit year or 'YYYY-YY' string). |
-| LIVE_PERIOD | character |  |
-| LIVE_PC_TIME | character |  |
-| NATL_TV_BROADCASTER_ABBREVIATION | character |  |
-| LIVE_PERIOD_TIME_BCAST | character |  |
+| LIVE_PERIOD | character | Period the game is in, or the last one played; 5 and above are overtimes. |
+| LIVE_PC_TIME | character | Game clock in the current period; blank once the game is over. |
+| NATL_TV_BROADCASTER_ABBREVIATION | character | National TV broadcaster, such as "TNT"; empty when there is none. |
+| LIVE_PERIOD_TIME_BCAST | character | Period, game clock and national broadcaster in one text, such as "Q4 - TNT". |
 | WH_STATUS | character | Wh status. |
 
 **LineScore**
 
-|                   |           |                                          |
-|-------------------|-----------|------------------------------------------|
-| col_name          | types     | description                              |
-| GAME_DATE_EST     | character | Game date est.                           |
-| GAME_SEQUENCE     | character | Game sequence.                           |
-| GAME_ID           | character | Unique game identifier.                  |
-| TEAM_ID           | character | Unique team identifier.                  |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS').    |
-| TEAM_CITY_NAME    | character |                                          |
-| TEAM_WINS_LOSSES  | character |                                          |
-| PTS_QTR1          | character |                                          |
-| PTS_QTR2          | character |                                          |
-| PTS_QTR3          | character |                                          |
-| PTS_QTR4          | character |                                          |
-| PTS_OT1           | character |                                          |
-| PTS_OT2           | character |                                          |
-| PTS_OT3           | character |                                          |
-| PTS_OT4           | character |                                          |
-| PTS_OT5           | character |                                          |
-| PTS_OT6           | character |                                          |
-| PTS_OT7           | character |                                          |
-| PTS_OT8           | character |                                          |
-| PTS_OT9           | character |                                          |
-| PTS_OT10          | character |                                          |
-| PTS               | character | Points scored.                           |
-| FG_PCT            | character | Field goal percentage (0-1).             |
-| FT_PCT            | character | Free throw percentage (0-1).             |
-| FG3_PCT           | character | Three-point field goal percentage (0-1). |
-| AST               | character | Assists.                                 |
-| REB               | character | Total rebounds.                          |
-| TOV               | character | Turnovers.                               |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GAME_DATE_EST | character | Game date est. |
+| GAME_SEQUENCE | character | Game sequence. |
+| GAME_ID | character | Unique game identifier. |
+| TEAM_ID | character | Unique team identifier. |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY_NAME | character | City or region of the team, such as "Denver". |
+| TEAM_WINS_LOSSES | character | Season win-loss record of the team after the game, such as "1-0". |
+| PTS_QTR1 | character | Points scored in the first quarter. |
+| PTS_QTR2 | character | Points scored in the second quarter. |
+| PTS_QTR3 | character | Points scored in the third quarter. |
+| PTS_QTR4 | character | Points scored in the fourth quarter. |
+| PTS_OT1 | character | Points scored in overtime 1. |
+| PTS_OT2 | character | Points scored in overtime 2. |
+| PTS_OT3 | character | Points scored in overtime 3. |
+| PTS_OT4 | character | Points scored in overtime 4. |
+| PTS_OT5 | character | Points scored in overtime 5. |
+| PTS_OT6 | character | Points scored in overtime 6. |
+| PTS_OT7 | character | Points scored in overtime 7. |
+| PTS_OT8 | character | Points scored in overtime 8. |
+| PTS_OT9 | character | Points scored in overtime 9. |
+| PTS_OT10 | character | Points scored in overtime 10. |
+| PTS | character | Points scored. |
+| FG_PCT | character | Field goal percentage (0-1). |
+| FT_PCT | character | Free throw percentage (0-1). |
+| FG3_PCT | character | Three-point field goal percentage (0-1). |
+| AST | character | Assists. |
+| REB | character | Total rebounds. |
+| TOV | character | Turnovers. |
 
 **SeriesStandings**
 
-|                  |           |                                      |
-|------------------|-----------|--------------------------------------|
-| col_name         | types     | description                          |
-| GAME_ID          | character | Unique game identifier.              |
-| HOME_TEAM_ID     | character | Unique identifier for the home team. |
-| VISITOR_TEAM_ID  | character |                                      |
-| GAME_DATE_EST    | character | Game date est.                       |
-| HOME_TEAM_WINS   | character | Home team's team wins.               |
-| HOME_TEAM_LOSSES | character | Home team's team losses.             |
-| SERIES_LEADER    | character |                                      |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GAME_ID | character | Unique game identifier. |
+| HOME_TEAM_ID | character | Unique identifier for the home team. |
+| VISITOR_TEAM_ID | character | Id of the visiting team. |
+| GAME_DATE_EST | character | Game date est. |
+| HOME_TEAM_WINS | character | Home team's team wins. |
+| HOME_TEAM_LOSSES | character | Home team's team losses. |
+| SERIES_LEADER | character | City or region of the team that leads the season series, or "Tied". |
 
 **LastMeeting**
 
-|                                  |           |                         |
-|----------------------------------|-----------|-------------------------|
-| col_name                         | types     | description             |
-| GAME_ID                          | character | Unique game identifier. |
-| LAST_GAME_ID                     | character |                         |
-| LAST_GAME_DATE_EST               | character |                         |
-| LAST_GAME_HOME_TEAM_ID           | character |                         |
-| LAST_GAME_HOME_TEAM_CITY         | character |                         |
-| LAST_GAME_HOME_TEAM_NAME         | character |                         |
-| LAST_GAME_HOME_TEAM_ABBREVIATION | character |                         |
-| LAST_GAME_HOME_TEAM_POINTS       | character |                         |
-| LAST_GAME_VISITOR_TEAM_ID        | character |                         |
-| LAST_GAME_VISITOR_TEAM_CITY      | character |                         |
-| LAST_GAME_VISITOR_TEAM_NAME      | character |                         |
-| LAST_GAME_VISITOR_TEAM_CITY1     | character |                         |
-| LAST_GAME_VISITOR_TEAM_POINTS    | character |                         |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GAME_ID | character | Unique game identifier. |
+| LAST_GAME_ID | character | Id of the last game the two teams played. |
+| LAST_GAME_DATE_EST | character | Date of that game (Eastern time). |
+| LAST_GAME_HOME_TEAM_ID | character | Id of the home team in the last meeting. |
+| LAST_GAME_HOME_TEAM_CITY | character | City or region of the home team in the last meeting. |
+| LAST_GAME_HOME_TEAM_NAME | character | Nickname of the home team in the last meeting. |
+| LAST_GAME_HOME_TEAM_ABBREVIATION | character | Abbreviation of the home team in the last meeting. |
+| LAST_GAME_HOME_TEAM_POINTS | character | Points the home team scored in the last meeting. |
+| LAST_GAME_VISITOR_TEAM_ID | character | Id of the visiting team in the last meeting. |
+| LAST_GAME_VISITOR_TEAM_CITY | character | City or region of the visiting team in the last meeting. |
+| LAST_GAME_VISITOR_TEAM_NAME | character | Nickname of the visiting team in the last meeting. |
+| LAST_GAME_VISITOR_TEAM_CITY1 | character | Abbreviation of the visiting team in the last meeting, under the name the API gives the column. |
+| LAST_GAME_VISITOR_TEAM_POINTS | character | Points the visiting team scored in the last meeting. |
 
 **EastConfStandingsByDay**
 
-|               |           |                                     |
-|---------------|-----------|-------------------------------------|
-| col_name      | types     | description                         |
-| TEAM_ID       | character | Unique team identifier.             |
-| LEAGUE_ID     | character | League identifier ('10' = WNBA).    |
-| SEASON_ID     | character | Unique season identifier.           |
-| STANDINGSDATE | character |                                     |
-| CONFERENCE    | character | Conference.                         |
-| TEAM          | character | Team-side label or team identifier. |
-| G             | character | Games played.                       |
-| W             | character | Wins.                               |
-| L             | character | Losses.                             |
-| W_PCT         | character |                                     |
-| HOME_RECORD   | character | Home win-loss record.               |
-| ROAD_RECORD   | character |                                     |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| TEAM_ID | character | Unique team identifier. |
+| LEAGUE_ID | character | League identifier ('00' = NBA, '20' = G League, '15' = Summer League). |
+| SEASON_ID | character | Unique season identifier. |
+| STANDINGSDATE | character | Date the standings are for. |
+| CONFERENCE | character | Conference. |
+| TEAM | character | Team-side label or team identifier. |
+| G | character | Games played. |
+| W | character | Wins. |
+| L | character | Losses. |
+| W_PCT | character | Winning percentage (0-1). |
+| HOME_RECORD | character | Home win-loss record. |
+| ROAD_RECORD | character | Win-loss record on the road, such as "14-3". |
 
 **WestConfStandingsByDay**
 
@@ -267,19 +267,19 @@ A named list of tibbles: `GameHeader`, `LineScore`, `SeriesStandings`,
 | GAME_ID | character | Unique game identifier. |
 | GAME_STATUS_ID | character | Numeric game status identifier. |
 | GAME_STATUS_TEXT | character | Game status display text (e.g. 'Final', '4:32 - 4th'). |
-| GAMECODE | character |  |
+| GAMECODE | character | Game date and the away and home team codes, such as "20231024/LALDEN". |
 | HOME_TEAM_ID | character | Unique identifier for the home team. |
-| VISITOR_TEAM_ID | character |  |
+| VISITOR_TEAM_ID | character | Id of the visiting team. |
 | SEASON | character | Season identifier (4-digit year or 'YYYY-YY' string). |
-| LIVE_PERIOD | character |  |
-| LIVE_PC_TIME | character |  |
-| NATL_TV_BROADCASTER_ABBREVIATION | character |  |
-| HOME_TV_BROADCASTER_ABBREVIATION | character |  |
-| AWAY_TV_BROADCASTER_ABBREVIATION | character |  |
-| LIVE_PERIOD_TIME_BCAST | character |  |
+| LIVE_PERIOD | character | Period the game is in, or the last one played; 5 and above are overtimes. |
+| LIVE_PC_TIME | character | Game clock in the current period; blank once the game is over. |
+| NATL_TV_BROADCASTER_ABBREVIATION | character | National TV broadcaster, such as "TNT"; empty when there is none. |
+| HOME_TV_BROADCASTER_ABBREVIATION | character | Home team's local TV broadcaster, as an abbreviation; empty when there is none. |
+| AWAY_TV_BROADCASTER_ABBREVIATION | character | Visiting team's local TV broadcaster, as an abbreviation; empty when there is none. |
+| LIVE_PERIOD_TIME_BCAST | character | Period, game clock and national broadcaster in one text, such as "Q4 - TNT". |
 | ARENA_NAME | character | Arena name. |
 | WH_STATUS | character | Wh status. |
-| WNBA_COMMISSIONER_FLAG | character |  |
+| WNBA_COMMISSIONER_FLAG | character | 1 when the API flags the game as a WNBA Commissioner's Cup game, otherwise 0. |
 
 **LineScore**
 
@@ -290,24 +290,24 @@ A named list of tibbles: `GameHeader`, `LineScore`, `SeriesStandings`,
 | GAME_SEQUENCE | character | Game sequence. |
 | GAME_ID | character | Unique game identifier. |
 | TEAM_ID | character | Unique team identifier. |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS'). |
-| TEAM_CITY_NAME | character |  |
-| TEAM_NAME | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| TEAM_WINS_LOSSES | character |  |
-| PTS_QTR1 | character |  |
-| PTS_QTR2 | character |  |
-| PTS_QTR3 | character |  |
-| PTS_QTR4 | character |  |
-| PTS_OT1 | character |  |
-| PTS_OT2 | character |  |
-| PTS_OT3 | character |  |
-| PTS_OT4 | character |  |
-| PTS_OT5 | character |  |
-| PTS_OT6 | character |  |
-| PTS_OT7 | character |  |
-| PTS_OT8 | character |  |
-| PTS_OT9 | character |  |
-| PTS_OT10 | character |  |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS'). |
+| TEAM_CITY_NAME | character | City or region of the team, such as "Denver". |
+| TEAM_NAME | character | Full team display name (e.g. 'Boston Celtics'). |
+| TEAM_WINS_LOSSES | character | Season win-loss record of the team after the game, such as "1-0". |
+| PTS_QTR1 | character | Points scored in the first quarter. |
+| PTS_QTR2 | character | Points scored in the second quarter. |
+| PTS_QTR3 | character | Points scored in the third quarter. |
+| PTS_QTR4 | character | Points scored in the fourth quarter. |
+| PTS_OT1 | character | Points scored in overtime 1. |
+| PTS_OT2 | character | Points scored in overtime 2. |
+| PTS_OT3 | character | Points scored in overtime 3. |
+| PTS_OT4 | character | Points scored in overtime 4. |
+| PTS_OT5 | character | Points scored in overtime 5. |
+| PTS_OT6 | character | Points scored in overtime 6. |
+| PTS_OT7 | character | Points scored in overtime 7. |
+| PTS_OT8 | character | Points scored in overtime 8. |
+| PTS_OT9 | character | Points scored in overtime 9. |
+| PTS_OT10 | character | Points scored in overtime 10. |
 | PTS | character | Points scored. |
 | FG_PCT | character | Field goal percentage (0-1). |
 | FT_PCT | character | Free throw percentage (0-1). |
@@ -318,53 +318,53 @@ A named list of tibbles: `GameHeader`, `LineScore`, `SeriesStandings`,
 
 **SeriesStandings**
 
-|                  |           |                                      |
-|------------------|-----------|--------------------------------------|
-| col_name         | types     | description                          |
-| GAME_ID          | character | Unique game identifier.              |
-| HOME_TEAM_ID     | character | Unique identifier for the home team. |
-| VISITOR_TEAM_ID  | character |                                      |
-| GAME_DATE_EST    | character | Game date est.                       |
-| HOME_TEAM_WINS   | character | Home team's team wins.               |
-| HOME_TEAM_LOSSES | character | Home team's team losses.             |
-| SERIES_LEADER    | character |                                      |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GAME_ID | character | Unique game identifier. |
+| HOME_TEAM_ID | character | Unique identifier for the home team. |
+| VISITOR_TEAM_ID | character | Id of the visiting team. |
+| GAME_DATE_EST | character | Game date est. |
+| HOME_TEAM_WINS | character | Home team's team wins. |
+| HOME_TEAM_LOSSES | character | Home team's team losses. |
+| SERIES_LEADER | character | City or region of the team that leads the season series, or "Tied". |
 
 **LastMeeting**
 
-|                                  |           |                         |
-|----------------------------------|-----------|-------------------------|
-| col_name                         | types     | description             |
-| GAME_ID                          | character | Unique game identifier. |
-| LAST_GAME_ID                     | character |                         |
-| LAST_GAME_DATE_EST               | character |                         |
-| LAST_GAME_HOME_TEAM_ID           | character |                         |
-| LAST_GAME_HOME_TEAM_CITY         | character |                         |
-| LAST_GAME_HOME_TEAM_NAME         | character |                         |
-| LAST_GAME_HOME_TEAM_ABBREVIATION | character |                         |
-| LAST_GAME_HOME_TEAM_POINTS       | character |                         |
-| LAST_GAME_VISITOR_TEAM_ID        | character |                         |
-| LAST_GAME_VISITOR_TEAM_CITY      | character |                         |
-| LAST_GAME_VISITOR_TEAM_NAME      | character |                         |
-| LAST_GAME_VISITOR_TEAM_CITY1     | character |                         |
-| LAST_GAME_VISITOR_TEAM_POINTS    | character |                         |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| GAME_ID | character | Unique game identifier. |
+| LAST_GAME_ID | character | Id of the last game the two teams played. |
+| LAST_GAME_DATE_EST | character | Date of that game (Eastern time). |
+| LAST_GAME_HOME_TEAM_ID | character | Id of the home team in the last meeting. |
+| LAST_GAME_HOME_TEAM_CITY | character | City or region of the home team in the last meeting. |
+| LAST_GAME_HOME_TEAM_NAME | character | Nickname of the home team in the last meeting. |
+| LAST_GAME_HOME_TEAM_ABBREVIATION | character | Abbreviation of the home team in the last meeting. |
+| LAST_GAME_HOME_TEAM_POINTS | character | Points the home team scored in the last meeting. |
+| LAST_GAME_VISITOR_TEAM_ID | character | Id of the visiting team in the last meeting. |
+| LAST_GAME_VISITOR_TEAM_CITY | character | City or region of the visiting team in the last meeting. |
+| LAST_GAME_VISITOR_TEAM_NAME | character | Nickname of the visiting team in the last meeting. |
+| LAST_GAME_VISITOR_TEAM_CITY1 | character | Abbreviation of the visiting team in the last meeting, under the name the API gives the column. |
+| LAST_GAME_VISITOR_TEAM_POINTS | character | Points the visiting team scored in the last meeting. |
 
 **EastConfStandingsByDay**
 
-|               |           |                                     |
-|---------------|-----------|-------------------------------------|
-| col_name      | types     | description                         |
-| TEAM_ID       | character | Unique team identifier.             |
-| LEAGUE_ID     | character | League identifier ('10' = WNBA).    |
-| SEASON_ID     | character | Unique season identifier.           |
-| STANDINGSDATE | character |                                     |
-| CONFERENCE    | character | Conference.                         |
-| TEAM          | character | Team-side label or team identifier. |
-| G             | character | Games played.                       |
-| W             | character | Wins.                               |
-| L             | character | Losses.                             |
-| W_PCT         | character |                                     |
-| HOME_RECORD   | character | Home win-loss record.               |
-| ROAD_RECORD   | character |                                     |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| TEAM_ID | character | Unique team identifier. |
+| LEAGUE_ID | character | League identifier ('00' = NBA, '20' = G League, '15' = Summer League). |
+| SEASON_ID | character | Unique season identifier. |
+| STANDINGSDATE | character | Date the standings are for. |
+| CONFERENCE | character | Conference. |
+| TEAM | character | Team-side label or team identifier. |
+| G | character | Games played. |
+| W | character | Wins. |
+| L | character | Losses. |
+| W_PCT | character | Winning percentage (0-1). |
+| HOME_RECORD | character | Home win-loss record. |
+| ROAD_RECORD | character | Win-loss record on the road, such as "14-3". |
 
 **WestConfStandingsByDay**
 
@@ -380,23 +380,23 @@ Same columns as the **EastConfStandingsByDay** table above.
 
 **TeamLeaders**
 
-|                   |           |                                         |
-|-------------------|-----------|-----------------------------------------|
-| col_name          | types     | description                             |
-| GAME_ID           | character | Unique game identifier.                 |
-| TEAM_ID           | character | Unique team identifier.                 |
-| TEAM_CITY         | character | Team city or region (e.g. 'Las Vegas'). |
-| TEAM_NICKNAME     | character | Team nickname.                          |
-| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'LAS').   |
-| PTS_PLAYER_ID     | character |                                         |
-| PTS_PLAYER_NAME   | character |                                         |
-| PTS               | character | Points scored.                          |
-| REB_PLAYER_ID     | character |                                         |
-| REB_PLAYER_NAME   | character |                                         |
-| REB               | character | Total rebounds.                         |
-| AST_PLAYER_ID     | character |                                         |
-| AST_PLAYER_NAME   | character |                                         |
-| AST               | character | Assists.                                |
+|                   |           |                                            |
+|-------------------|-----------|--------------------------------------------|
+| col_name          | types     | description                                |
+| GAME_ID           | character | Unique game identifier.                    |
+| TEAM_ID           | character | Unique team identifier.                    |
+| TEAM_CITY         | character | Team city or region (e.g. 'Boston').       |
+| TEAM_NICKNAME     | character | Team nickname.                             |
+| TEAM_ABBREVIATION | character | Short team abbreviation (e.g. 'BOS').      |
+| PTS_PLAYER_ID     | character | Player id of the team's leading scorer.    |
+| PTS_PLAYER_NAME   | character | Name of the team's leading scorer.         |
+| PTS               | character | Points scored.                             |
+| REB_PLAYER_ID     | character | Player id of the team's leading rebounder. |
+| REB_PLAYER_NAME   | character | Name of the team's leading rebounder.      |
+| REB               | character | Total rebounds.                            |
+| AST_PLAYER_ID     | character | Player id of the team's assists leader.    |
+| AST_PLAYER_NAME   | character | Name of the team's assists leader.         |
+| AST               | character | Assists.                                   |
 
 A `hoopR_data` tibble with one row per game.
 
@@ -480,9 +480,9 @@ A `hoopR_data` tibble with one row per game.
 | away_in_bonus | logical | Away team's in bonus. |
 | away_timeouts_remaining | integer | Away team's timeouts remaining. |
 | away_periods | list | Away team's periods. |
-| league_id | character | League identifier ('10' = WNBA). |
+| league_id | character | League identifier ('00' = NBA, '20' = G League, '15' = Summer League). |
 | league | character | League. |
-| broadcasters | data.frame |  |
+| broadcasters | data.frame | Nested list of the game's television and radio broadcasters. |
 
 A `hoopR_data` tibble with one row per game.
 
@@ -557,19 +557,19 @@ A named list of tibbles: `WinProbPBP`, `GameInfo`.
 | col_name | types | description |
 | GAME_ID | character | Unique game identifier. |
 | EVENT_NUM | character | Sequential event number within the game (V2 PBP). |
-| HOME_PCT | character |  |
-| VISITOR_PCT | character |  |
-| HOME_PTS | character |  |
-| VISITOR_PTS | character |  |
-| HOME_SCORE_MARGIN | character |  |
+| HOME_PCT | character | Home team's win probability. |
+| VISITOR_PCT | character | Visiting team's win probability. |
+| HOME_PTS | character | Home team score at that point. |
+| VISITOR_PTS | character | Visiting team score at that point. |
+| HOME_SCORE_MARGIN | character | Home team's score minus the visiting team's. |
 | PERIOD | character | Period of the game (1-4 quarters; 5+ for OT). |
 | SECONDS_REMAINING | character | Seconds remaining in the period. |
-| HOME_POSS_IND | character |  |
-| HOME_G | character |  |
+| HOME_POSS_IND | character | Flag for the home team having the ball. |
+| HOME_G | character | Value the league site sends for the home team; its meaning is not documented. |
 | DESCRIPTION | character | Long-form description text. |
 | LOCATION | character | Location. |
-| PCTIMESTRING | character |  |
-| ISVISIBLE | character |  |
+| PCTIMESTRING | character | Game clock, as minutes and seconds left in the period. |
+| ISVISIBLE | character | Flag for whether the row is shown on the league site's chart. |
 
 **GameInfo**
 
@@ -579,11 +579,11 @@ A named list of tibbles: `WinProbPBP`, `GameInfo`.
 | GAME_ID          | character | Unique game identifier.              |
 | GAME_DATE        | character | Game date (YYYY-MM-DD).              |
 | HOME_TEAM_ID     | character | Unique identifier for the home team. |
-| HOME_TEAM_ABR    | character |                                      |
-| HOME_TEAM_PTS    | character |                                      |
-| VISITOR_TEAM_ID  | character |                                      |
-| VISITOR_TEAM_ABR | character |                                      |
-| VISITOR_TEAM_PTS | character |                                      |
+| HOME_TEAM_ABR    | character | Abbreviation of the home team.       |
+| HOME_TEAM_PTS    | character | Points the home team scored.         |
+| VISITOR_TEAM_ID  | character | Id of the visiting team.             |
+| VISITOR_TEAM_ABR | character | Abbreviation of the visiting team.   |
+| VISITOR_TEAM_PTS | character | Points the visiting team scored.     |
 
 A named list of tibbles: `SeasonGames`, `SeasonWeeks`,
 `BroadcasterList`.
@@ -616,31 +616,31 @@ A named list of tibbles: `SeasonGames`, `SeasonWeeks`,
 | away_team_losses | character | Away team's team losses. |
 | away_team_score | character | Away team's score. |
 | season | character | Season identifier (4-digit year or 'YYYY-YY' string). |
-| league_id | character | League identifier ('10' = WNBA). |
+| league_id | character | League identifier ('00' = NBA, '20' = G League, '15' = Summer League). |
 
 **SeasonWeeks**
 
-|             |           |                                        |
-|-------------|-----------|----------------------------------------|
-| col_name    | types     | description                            |
-| league_id   | character | League identifier ('10' = WNBA).       |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| league_id | character | League identifier ('00' = NBA, '20' = G League, '15' = Summer League). |
 | season_year | character | Season year string ('YYYY-YY' format). |
-| week_number | character | Week number.                           |
-| week_name   | character | Week name.                             |
-| start_date  | character | Start date (YYYY-MM-DD).               |
-| end_date    | character | End date (YYYY-MM-DD).                 |
+| week_number | character | Week number. |
+| week_name | character | Week name. |
+| start_date | character | Start date (YYYY-MM-DD). |
+| end_date | character | End date (YYYY-MM-DD). |
 
 **BroadcasterList**
 
-|                          |           |                                        |
-|--------------------------|-----------|----------------------------------------|
-| col_name                 | types     | description                            |
-| league_id                | character | League identifier ('10' = WNBA).       |
-| season_year              | character | Season year string ('YYYY-YY' format). |
-| broadcaster_abbreviation | character | Broadcaster abbreviation.              |
-| broadcaster_display      | character | Broadcaster display.                   |
-| broadcaster_id           | character | Unique identifier for broadcaster.     |
-| region_id                | character | Unique identifier for region.          |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| league_id | character | League identifier ('00' = NBA, '20' = G League, '15' = Summer League). |
+| season_year | character | Season year string ('YYYY-YY' format). |
+| broadcaster_abbreviation | character | Broadcaster abbreviation. |
+| broadcaster_display | character | Broadcaster display. |
+| broadcaster_id | character | Unique identifier for broadcaster. |
+| region_id | character | Unique identifier for region. |
 
 ## Details
 

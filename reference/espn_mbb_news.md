@@ -26,33 +26,33 @@ espn_nba_news(limit = 50)
 
 A `hoopR_data` tibble with one row per news article.
 
-|             |           |                                   |
-|-------------|-----------|-----------------------------------|
-| col_name    | types     | description                       |
-| id          | character | Id.                               |
-| type        | character | Record type / category.           |
-| headline    | character | News headline.                    |
-| description | character | Long-form description text.       |
-| published   | character | Publication timestamp (ISO 8601). |
-| premium     | logical   |                                   |
-| byline      | character | News article byline / author.     |
-| link_web    | character | Web link / URL.                   |
-| league_id   | character | League identifier ('10' = WNBA).  |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| id | character | Id. |
+| type | character | Record type / category. |
+| headline | character | News headline. |
+| description | character | Long-form description text. |
+| published | character | Publication timestamp (ISO 8601). |
+| premium | logical | Whether the article is for ESPN+ subscribers. |
+| byline | character | News article byline / author. |
+| link_web | character | Web link / URL. |
+| league_id | character | ESPN league identifier ('41' = men's college basketball). |
 
 A `hoopR_data` tibble with one row per news article.
 
-|             |           |                                   |
-|-------------|-----------|-----------------------------------|
-| col_name    | types     | description                       |
-| id          | character | Id.                               |
-| type        | character | Record type / category.           |
-| headline    | character | News headline.                    |
-| description | character | Long-form description text.       |
-| published   | character | Publication timestamp (ISO 8601). |
-| premium     | logical   |                                   |
-| byline      | character | News article byline / author.     |
-| link_web    | character | Web link / URL.                   |
-| league_id   | character | League identifier ('10' = WNBA).  |
+|             |           |                                               |
+|-------------|-----------|-----------------------------------------------|
+| col_name    | types     | description                                   |
+| id          | character | Id.                                           |
+| type        | character | Record type / category.                       |
+| headline    | character | News headline.                                |
+| description | character | Long-form description text.                   |
+| published   | character | Publication timestamp (ISO 8601).             |
+| premium     | logical   | Whether the article is for ESPN+ subscribers. |
+| byline      | character | News article byline / author.                 |
+| link_web    | character | Web link / URL.                               |
+| league_id   | character | ESPN league identifier ('46' = NBA).          |
 
 ## Details
 
@@ -83,7 +83,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:21 UTC
+#> ℹ Data updated: 2026-12-25 10:46:45 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
@@ -96,7 +96,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:22 UTC
+#> ℹ Data updated: 2026-12-25 10:46:45 UTC
 #> # A tibble: 5 × 8
 #>         id type    headline     description published premium link_web league_id
 #>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    

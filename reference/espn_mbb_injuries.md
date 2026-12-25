@@ -47,8 +47,8 @@ A named list of `hoopR_data` tibbles: `Injuries`.
 | date | character | Date in YYYY-MM-DD format. |
 | type | character | Record type / category. |
 | side | character | Side of the body, such as Left or Right. |
-| returns_at | character |  |
-| short_comment | character |  |
+| returns_at | character | Date ESPN expects the player back, as "YYYY-MM-DD". |
+| short_comment | character | One-sentence note on the injury. |
 | long_comment | character | Long-form play / event comment. |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
 
@@ -70,8 +70,8 @@ A named list of `hoopR_data` tibbles: `Injuries`.
 | date | character | Date in YYYY-MM-DD format. |
 | type | character | Record type / category. |
 | side | character | Side of the body, such as Left or Right. |
-| returns_at | character |  |
-| short_comment | character |  |
+| returns_at | character | Date ESPN expects the player back, as "YYYY-MM-DD". |
+| short_comment | character | One-sentence note on the injury. |
 | long_comment | character | Long-form play / event comment. |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
 
@@ -98,7 +98,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_injuries()
 #> ── ESPN NBA Injury Information from ESPN.com ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:20 UTC
+#> ℹ Data updated: 2026-12-25 10:46:44 UTC
 #> # A tibble: 115 × 12
 #>    team_id athlete_id athlete_name  position status date  type  side  returns_at
 #>    <chr>   <chr>      <chr>         <chr>    <chr>  <chr> <chr> <chr> <chr>     

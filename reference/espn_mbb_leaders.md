@@ -44,13 +44,13 @@ A `hoopR_data` tibble with one row per category-athlete pair.
 |----|----|----|
 | col_name | types | description |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
-| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
+| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). |
 | category | character | Category label. |
 | abbreviation | character | Short abbreviation. |
 | athlete_id | character | Unique athlete identifier (ESPN). |
 | athlete_name | character | Athlete display name (ESPN). |
 | team_id | character | Unique team identifier. |
-| team_abbrev | character |  |
+| team_abbrev | character | Abbreviation of the team; empty when ESPN sends the team as a link only. |
 | value | numeric | Numeric or string value field. |
 | rank | integer | Rank. |
 | display_value | character | Human-readable display value. |
@@ -61,13 +61,13 @@ A `hoopR_data` tibble with one row per category-athlete pair.
 |----|----|----|
 | col_name | types | description |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
-| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
+| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). |
 | category | character | Category label. |
 | abbreviation | character | Short abbreviation. |
 | athlete_id | character | Unique athlete identifier (ESPN). |
 | athlete_name | character | Athlete display name (ESPN). |
 | team_id | character | Unique team identifier. |
-| team_abbrev | character |  |
+| team_abbrev | character | Abbreviation of the team; empty when ESPN sends the team as a link only. |
 | value | numeric | Numeric or string value field. |
 | rank | integer | Rank. |
 | display_value | character | Human-readable display value. |
@@ -90,7 +90,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_leaders(season = 2025, season_type = 2)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Leaders from ESPN.com ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:21 UTC
+#> ℹ Data updated: 2026-12-25 10:46:45 UTC
 #> # A tibble: 350 × 11
 #>    season season_type category      abbreviation athlete_id athlete_name team_id
 #>     <int>       <int> <chr>         <chr>        <chr>      <chr>        <chr>  
@@ -111,7 +111,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_leaders(season = 2024, season_type = 2)
 #> ── ESPN NBA Leaders from ESPN.com ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:21 UTC
+#> ℹ Data updated: 2026-12-25 10:46:45 UTC
 #> # A tibble: 400 × 11
 #>    season season_type category      abbreviation athlete_id athlete_name team_id
 #>     <int>       <int> <chr>         <chr>        <chr>      <chr>        <chr>  

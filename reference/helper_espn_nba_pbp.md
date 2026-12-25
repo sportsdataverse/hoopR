@@ -58,7 +58,7 @@ A `hoopR_data` tibble with one row per play-by-play event.
 | home_team_abbrev | character | Home team three-letter abbreviation. |
 | home_team_logo | character | Home team logo URL. |
 | home_team_logo_dark | character | Home team logo URL for dark backgrounds. |
-| home_team_full_name | character | Full home team name (e.g. 'Las Vegas Aces'). |
+| home_team_full_name | character | Full home team name (e.g. 'Boston Celtics'). |
 | home_team_color | character | Home team primary color (hex). |
 | home_team_alternate_color | character | Home team alternate color (hex). |
 | home_team_score | integer | Home team's score. |
@@ -70,7 +70,7 @@ A `hoopR_data` tibble with one row per play-by-play event.
 | away_team_abbrev | character | Away team three-letter abbreviation. |
 | away_team_logo | character | Away team logo URL. |
 | away_team_logo_dark | character | Away team logo URL for dark backgrounds. |
-| away_team_full_name | character | Full away team name (e.g. 'Las Vegas Aces'). |
+| away_team_full_name | character | Full away team name (e.g. 'Boston Celtics'). |
 | away_team_color | character | Away team primary color (hex). |
 | away_team_alternate_color | character | Away team alternate color (hex). |
 | away_team_score | integer | Away team's score. |
@@ -78,7 +78,7 @@ A `hoopR_data` tibble with one row per play-by-play event.
 | away_team_record | character | Away team's win-loss record. |
 | game_id | integer | Unique game identifier. |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
-| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
+| season_type | integer | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). |
 | game_date | Date | Game date (YYYY-MM-DD). |
 | game_date_time | POSIXct | Game start date/time (ISO 8601). |
 | game_play_number | integer | 1-based position of the play in the game's play array. |

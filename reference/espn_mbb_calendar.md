@@ -32,13 +32,13 @@ A `hoopR_data` tibble with one row per calendar entry.
 |----|----|----|
 | col_name | types | description |
 | season | character | Season identifier (4-digit year or 'YYYY-YY' string). |
-| season_type | character | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
-| season_type_label | character |  |
+| season_type | character | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). |
+| season_type_label | character | Name of the part of the season, such as "Regular Season"; empty when ESPN sends the calendar as plain dates. |
 | season_start_date | character | Date in YYYY-MM-DD format. |
 | season_end_date | character | Date in YYYY-MM-DD format. |
-| label | character |  |
-| alternate_label | character |  |
-| detail | character |  |
+| label | character | Name of the calendar entry, such as a week; empty when ESPN sends the calendar as plain dates. |
+| alternate_label | character | Second name of the calendar entry; empty when ESPN sends the calendar as plain dates. |
+| detail | character | Dates the calendar entry covers, as text; empty when ESPN sends the calendar as plain dates. |
 | value | character | Numeric or string value field. |
 | start_date | character | Start date (YYYY-MM-DD). |
 | end_date | character | End date (YYYY-MM-DD). |
@@ -49,13 +49,13 @@ A `hoopR_data` tibble with one row per calendar entry.
 |----|----|----|
 | col_name | types | description |
 | season | character | Season identifier (4-digit year or 'YYYY-YY' string). |
-| season_type | character | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
-| season_type_label | character |  |
+| season_type | character | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). |
+| season_type_label | character | Name of the part of the season, such as "Regular Season"; empty when ESPN sends the calendar as plain dates. |
 | season_start_date | character | Date in YYYY-MM-DD format. |
 | season_end_date | character | Date in YYYY-MM-DD format. |
-| label | character |  |
-| alternate_label | character |  |
-| detail | character |  |
+| label | character | Name of the calendar entry, such as a week; empty when ESPN sends the calendar as plain dates. |
+| alternate_label | character | Second name of the calendar entry; empty when ESPN sends the calendar as plain dates. |
+| detail | character | Dates the calendar entry covers, as text; empty when ESPN sends the calendar as plain dates. |
 | value | character | Numeric or string value field. |
 | start_date | character | Start date (YYYY-MM-DD). |
 | end_date | character | End date (YYYY-MM-DD). |
@@ -94,7 +94,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_calendar(season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Calendar from ESPN.com ────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:01 UTC
+#> ℹ Data updated: 2026-12-25 10:46:22 UTC
 #> # A tibble: 131 × 12
 #>    season season_type season_type_label season_start_date season_end_date  
 #>    <chr>  <chr>       <chr>             <chr>             <chr>            
@@ -115,7 +115,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_calendar(season = 2025)
 #> ── ESPN NBA Calendar from ESPN.com ────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:02 UTC
+#> ℹ Data updated: 2026-12-25 10:46:23 UTC
 #> # A tibble: 230 × 12
 #>    season season_type season_type_label season_start_date season_end_date  
 #>    <chr>  <chr>       <chr>             <chr>             <chr>            

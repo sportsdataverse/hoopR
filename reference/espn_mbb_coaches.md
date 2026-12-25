@@ -38,7 +38,7 @@ A `hoopR_data` tibble with one row per coach.
 |            |           |                                   |
 |------------|-----------|-----------------------------------|
 | col_name   | types     | description                       |
-| coach_id   | character |                                   |
+| coach_id   | character | ESPN id of the coach.             |
 | first_name | character | Player's first name.              |
 | last_name  | character | Player's last name.               |
 | full_name  | character | Player's full name.               |
@@ -50,7 +50,7 @@ A `hoopR_data` tibble with one row per coach.
 |            |           |                                   |
 |------------|-----------|-----------------------------------|
 | col_name   | types     | description                       |
-| coach_id   | character |                                   |
+| coach_id   | character | ESPN id of the coach.             |
 | first_name | character | Player's first name.              |
 | last_name  | character | Player's last name.               |
 | full_name  | character | Player's full name.               |
@@ -75,7 +75,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_coaches(season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Coaches from ESPN.com ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:05 UTC
+#> ℹ Data updated: 2026-12-25 10:46:25 UTC
 #> # A tibble: 372 × 6
 #>    coach_id first_name last_name full_name experience team_id
 #>    <chr>    <chr>      <chr>     <chr>          <int> <chr>  
@@ -94,7 +94,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_coaches(season = 2025)
 #> ── ESPN NBA Coaches from ESPN.com ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 08:45:05 UTC
+#> ℹ Data updated: 2026-12-25 10:46:26 UTC
 #> # A tibble: 30 × 6
 #>    coach_id first_name last_name full_name experience team_id
 #>    <chr>    <chr>      <chr>     <chr>          <int> <chr>  
