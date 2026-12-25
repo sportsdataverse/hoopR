@@ -185,7 +185,7 @@ A \code{hoopR_data} tibble with one row per play-by-play event.
   athlete_id_2 \tab integer \tab Secondary athlete identifier (e.g. assister / fouler). \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   home_team_name \tab character \tab Home team name. \cr
   home_team_mascot \tab character \tab Home team mascot. \cr
@@ -233,17 +233,17 @@ A \code{hoopR_data} tibble with one row per team-game.
   col_name \tab types \tab description \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   team_id \tab integer \tab Unique team identifier. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'duke-blue-devils'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Duke Blue Devils'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'DUKE'). \cr
   team_display_name \tab character \tab Full team display name. \cr
-  team_short_display_name \tab character \tab Short team display name (e.g. 'Aces'). \cr
+  team_short_display_name \tab character \tab Short team display name (e.g. 'Duke'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_alternate_color \tab character \tab Team alternate color (hex without leading '#'). \cr
   team_logo \tab character \tab Team logo image URL. \cr
@@ -299,15 +299,15 @@ A \code{hoopR_data} tibble with one row per player-game.
   col_name \tab types \tab description \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   athlete_id \tab integer \tab Unique athlete identifier (ESPN). \cr
   athlete_display_name \tab character \tab Athlete display name (full). \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Duke Blue Devils'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_short_display_name \tab character \tab Short team display name (e.g. 'Aces'). \cr
+  team_short_display_name \tab character \tab Short team display name (e.g. 'Duke'). \cr
   minutes \tab numeric \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   field_goals_made \tab integer \tab Field goals made (2-pt + 3-pt). \cr
   field_goals_attempted \tab integer \tab Field goal attempts (2-pt + 3-pt). \cr
@@ -334,9 +334,9 @@ A \code{hoopR_data} tibble with one row per player-game.
   athlete_position_abbreviation \tab character \tab Athlete position abbreviation (G / F / C). \cr
   team_display_name \tab character \tab Full team display name. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'duke-blue-devils'). \cr
   team_logo \tab character \tab Team logo image URL. \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'DUKE'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_alternate_color \tab character \tab Team alternate color (hex without leading '#'). \cr
   home_away \tab character \tab Game venue label ('home' or 'away'). \cr
@@ -431,7 +431,7 @@ A \code{hoopR_data} tibble with one row per game.
   away_records \tab character \tab Record strings (overall and split records) for the away team from ESPN's schedule feed. \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   status_type_alt_detail \tab character \tab Status type alt detail. \cr
   tournament_id \tab integer \tab Unique identifier for tournament. \cr
   groups_id \tab integer \tab Unique identifier for groups. \cr

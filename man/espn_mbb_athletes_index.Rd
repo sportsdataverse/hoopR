@@ -46,7 +46,7 @@ A \code{hoopR_data} tibble with one row per athlete.
   team_id \tab character \tab Unique team identifier. \cr
   headshot \tab character \tab Headshot image URL. \cr
   status \tab character \tab Status label. \cr
-  link \tab character \tab  \cr
+  link \tab character \tab Address of the player's record in ESPN's API. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_athletes_index")} for the column table.}
 
@@ -61,7 +61,7 @@ A \code{hoopR_data} tibble with one row per athlete.
   team_id \tab character \tab Unique team identifier. \cr
   headshot \tab character \tab Headshot image URL. \cr
   status \tab character \tab Status label. \cr
-  link \tab character \tab  \cr
+  link \tab character \tab Address of the player's record in ESPN's API. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_athletes_index")} for the column table.}
 }

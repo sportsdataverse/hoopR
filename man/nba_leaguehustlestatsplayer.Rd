@@ -193,7 +193,7 @@ A named list of tibbles: \code{HustleStatsPlayer}.
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   AGE \tab character \tab Player age (in years). \cr
   G \tab character \tab Games played. \cr
   MIN \tab character \tab Minutes played. \cr
@@ -203,21 +203,21 @@ A named list of tibbles: \code{HustleStatsPlayer}.
   DEFLECTIONS \tab character \tab Defensive deflections. \cr
   CHARGES_DRAWN \tab character \tab Charges drawn. \cr
   SCREEN_ASSISTS \tab character \tab Screen assists (resulting in a basket). \cr
-  SCREEN_AST_PTS \tab character \tab  \cr
-  OFF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
-  DEF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
+  SCREEN_AST_PTS \tab character \tab Points teammates scored off screen assists. \cr
+  OFF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on offense. \cr
+  DEF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on defense. \cr
   LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered. \cr
-  PCT_LOOSE_BALLS_RECOVERED_OFF \tab character \tab  \cr
-  PCT_LOOSE_BALLS_RECOVERED_DEF \tab character \tab  \cr
-  OFF_BOXOUTS \tab character \tab  \cr
-  DEF_BOXOUTS \tab character \tab  \cr
-  BOX_OUT_PLAYER_TEAM_REBS \tab character \tab  \cr
-  BOX_OUT_PLAYER_REBS \tab character \tab  \cr
+  PCT_LOOSE_BALLS_RECOVERED_OFF \tab character \tab Share of loose balls recovered that came on offense (0-1). \cr
+  PCT_LOOSE_BALLS_RECOVERED_DEF \tab character \tab Share of loose balls recovered that came on defense (0-1). \cr
+  OFF_BOXOUTS \tab character \tab Box-outs on offense. \cr
+  DEF_BOXOUTS \tab character \tab Box-outs on defense. \cr
+  BOX_OUT_PLAYER_TEAM_REBS \tab character \tab Box-outs by the player that ended in a rebound for the team. \cr
+  BOX_OUT_PLAYER_REBS \tab character \tab Box-outs by the player that ended in a rebound for the player boxing out. \cr
   BOX_OUTS \tab character \tab Box-outs executed. \cr
-  PCT_BOX_OUTS_OFF \tab character \tab  \cr
-  PCT_BOX_OUTS_DEF \tab character \tab  \cr
-  PCT_BOX_OUTS_TEAM_REB \tab character \tab  \cr
-  PCT_BOX_OUTS_REB \tab character \tab  \cr
+  PCT_BOX_OUTS_OFF \tab character \tab Share of box-outs that came on offense (0-1). \cr
+  PCT_BOX_OUTS_DEF \tab character \tab Share of box-outs that came on defense (0-1). \cr
+  PCT_BOX_OUTS_TEAM_REB \tab character \tab Share of box-outs that ended in a rebound for the team (0-1). \cr
+  PCT_BOX_OUTS_REB \tab character \tab Share of box-outs that ended in a rebound for the player (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_leaguehustlestatsplayer")} for the column table.}
 
@@ -230,7 +230,7 @@ A named list of tibbles: \code{PlayerContestedShotsLeaders}, \code{PlayerCharges
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   AGE \tab character \tab Player age (in years). \cr
   RANK \tab character \tab Rank. \cr
   CONTESTED_SHOTS \tab character \tab Defensively contested shots. \cr
@@ -244,7 +244,7 @@ A named list of tibbles: \code{PlayerContestedShotsLeaders}, \code{PlayerCharges
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   AGE \tab character \tab Player age (in years). \cr
   RANK \tab character \tab Rank. \cr
   CHARGES_DRAWN \tab character \tab Charges drawn. \cr
@@ -258,7 +258,7 @@ A named list of tibbles: \code{PlayerContestedShotsLeaders}, \code{PlayerCharges
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   AGE \tab character \tab Player age (in years). \cr
   RANK \tab character \tab Rank. \cr
   DEFLECTIONS \tab character \tab Defensive deflections. \cr
@@ -272,7 +272,7 @@ A named list of tibbles: \code{PlayerContestedShotsLeaders}, \code{PlayerCharges
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   AGE \tab character \tab Player age (in years). \cr
   RANK \tab character \tab Rank. \cr
   LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered. \cr
@@ -286,7 +286,7 @@ A named list of tibbles: \code{PlayerContestedShotsLeaders}, \code{PlayerCharges
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   AGE \tab character \tab Player age (in years). \cr
   RANK \tab character \tab Rank. \cr
   SCREEN_ASSISTS \tab character \tab Screen assists (resulting in a basket). \cr
@@ -300,7 +300,7 @@ A named list of tibbles: \code{PlayerContestedShotsLeaders}, \code{PlayerCharges
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   AGE \tab character \tab Player age (in years). \cr
   RANK \tab character \tab Rank. \cr
   BOX_OUTS \tab character \tab Box-outs executed. \cr
@@ -314,7 +314,7 @@ A named list of tibbles: \code{HustleStatsTeam}.
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   MIN \tab character \tab Minutes played. \cr
   CONTESTED_SHOTS \tab character \tab Defensively contested shots. \cr
   CONTESTED_SHOTS_2PT \tab character \tab Contested two-point shots. \cr
@@ -322,17 +322,17 @@ A named list of tibbles: \code{HustleStatsTeam}.
   DEFLECTIONS \tab character \tab Defensive deflections. \cr
   CHARGES_DRAWN \tab character \tab Charges drawn. \cr
   SCREEN_ASSISTS \tab character \tab Screen assists (resulting in a basket). \cr
-  SCREEN_AST_PTS \tab character \tab  \cr
-  OFF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
-  DEF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
+  SCREEN_AST_PTS \tab character \tab Points teammates scored off screen assists. \cr
+  OFF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on offense. \cr
+  DEF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on defense. \cr
   LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered. \cr
-  PCT_LOOSE_BALLS_RECOVERED_OFF \tab character \tab  \cr
-  PCT_LOOSE_BALLS_RECOVERED_DEF \tab character \tab  \cr
-  OFF_BOXOUTS \tab character \tab  \cr
-  DEF_BOXOUTS \tab character \tab  \cr
+  PCT_LOOSE_BALLS_RECOVERED_OFF \tab character \tab Share of loose balls recovered that came on offense (0-1). \cr
+  PCT_LOOSE_BALLS_RECOVERED_DEF \tab character \tab Share of loose balls recovered that came on defense (0-1). \cr
+  OFF_BOXOUTS \tab character \tab Box-outs on offense. \cr
+  DEF_BOXOUTS \tab character \tab Box-outs on defense. \cr
   BOX_OUTS \tab character \tab Box-outs executed. \cr
-  PCT_BOX_OUTS_OFF \tab character \tab  \cr
-  PCT_BOX_OUTS_DEF \tab character \tab  \cr
+  PCT_BOX_OUTS_OFF \tab character \tab Share of box-outs that came on offense (0-1). \cr
+  PCT_BOX_OUTS_DEF \tab character \tab Share of box-outs that came on defense (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_leaguehustlestatsteam")} for the column table.}
 
@@ -343,8 +343,8 @@ A named list of tibbles: \code{TeamContestedShotsLeaders}, \code{TeamChargesDraw
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   RANK \tab character \tab Rank. \cr
   CONTESTED_SHOTS \tab character \tab Defensively contested shots. \cr
 }}
@@ -355,8 +355,8 @@ A named list of tibbles: \code{TeamContestedShotsLeaders}, \code{TeamChargesDraw
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   RANK \tab character \tab Rank. \cr
   CHARGES_DRAWN \tab character \tab Charges drawn. \cr
 }}
@@ -367,8 +367,8 @@ A named list of tibbles: \code{TeamContestedShotsLeaders}, \code{TeamChargesDraw
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   RANK \tab character \tab Rank. \cr
   DEFLECTIONS \tab character \tab Defensive deflections. \cr
 }}
@@ -379,8 +379,8 @@ A named list of tibbles: \code{TeamContestedShotsLeaders}, \code{TeamChargesDraw
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   RANK \tab character \tab Rank. \cr
   LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered. \cr
 }}
@@ -391,8 +391,8 @@ A named list of tibbles: \code{TeamContestedShotsLeaders}, \code{TeamChargesDraw
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   RANK \tab character \tab Rank. \cr
   SCREEN_ASSISTS \tab character \tab Screen assists (resulting in a basket). \cr
 }}
@@ -403,8 +403,8 @@ A named list of tibbles: \code{TeamContestedShotsLeaders}, \code{TeamChargesDraw
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   RANK \tab character \tab Rank. \cr
   BOX_OUTS \tab character \tab Box-outs executed. \cr
 }}

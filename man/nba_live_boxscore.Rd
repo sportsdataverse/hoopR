@@ -61,7 +61,7 @@ A named list of \code{hoopR_data} tibbles: \code{PlayByPlay}, \code{AvailableVid
   clock \tab character \tab Game clock value. \cr
   period \tab integer \tab Period of the game (1-4 quarters; 5+ for OT). \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
   person_id \tab integer \tab Unique player identifier (V3 endpoints). \cr
   player_name \tab character \tab Player name. \cr
   player_name_i \tab character \tab Player name i. \cr
@@ -259,7 +259,7 @@ A \code{hoopR_data} tibble with one row per play-by-play event.
   description \tab character \tab Long-form description text. \cr
   person_ids_filter \tab list \tab Person ids filter. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
   descriptor \tab character \tab Descriptor. \cr
   jump_ball_recovered_name \tab character \tab Jump ball recovered name. \cr
   jump_ball_recoverd_person_id \tab integer \tab Unique identifier for jump ball recoverd person. \cr
@@ -353,7 +353,7 @@ A named list of \code{hoopR_data} tibbles: \code{game_details}, \code{arena}, \c
   col_name \tab types \tab description \cr
   person_id \tab integer \tab Unique player identifier (V3 endpoints). \cr
   name \tab character \tab Display name. \cr
-  name_i \tab character \tab Initialed name (e.g. 'A. Wilson'). \cr
+  name_i \tab character \tab Initialed name (e.g. 'J. Tatum'). \cr
   first_name \tab character \tab Player's first name. \cr
   family_name \tab character \tab Player's family / last name. \cr
   jersey_num \tab character \tab Jersey number worn by the player. \cr
@@ -366,9 +366,9 @@ A named list of \code{hoopR_data} tibbles: \code{game_details}, \code{arena}, \c
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
   team_score \tab integer \tab Team's score / final score. \cr
   team_in_bonus \tab character \tab Team in bonus. \cr
   team_timeouts_remaining \tab integer \tab Team timeouts remaining. \cr
@@ -445,9 +445,9 @@ Same columns as the \strong{home_team_boxscore} table above.
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
   team_score \tab integer \tab Team's score / final score. \cr
   team_in_bonus \tab character \tab Team in bonus. \cr
   team_timeouts_remaining \tab integer \tab Team timeouts remaining. \cr
@@ -493,7 +493,7 @@ Same columns as the \strong{home_team_boxscore} table above.
   two_pointers_made \tab integer \tab Number of two pointers made. \cr
   two_pointers_percentage \tab numeric \tab Two pointers percentage (0-1 decimal). \cr
   name \tab character \tab Display name. \cr
-  name_i \tab character \tab Initialed name (e.g. 'A. Wilson'). \cr
+  name_i \tab character \tab Initialed name (e.g. 'J. Tatum'). \cr
   first_name \tab character \tab Player's first name. \cr
   family_name \tab character \tab Player's family / last name. \cr
   not_playing_reason \tab character \tab Not playing reason. \cr

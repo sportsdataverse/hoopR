@@ -27,15 +27,15 @@ A \code{hoopR_data} tibble with one row per transaction.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  transaction_id \tab character \tab  \cr
+  transaction_id \tab character \tab ESPN id of the transaction. \cr
   date \tab character \tab Date in YYYY-MM-DD format. \cr
   type \tab character \tab Record type / category. \cr
   description \tab character \tab Long-form description text. \cr
   team_id \tab character \tab Unique team identifier. \cr
   athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
   athlete_name \tab character \tab Athlete display name (ESPN). \cr
-  from_team_id \tab character \tab  \cr
-  to_team_id \tab character \tab  \cr
+  from_team_id \tab character \tab ESPN id of the team the player leaves. \cr
+  to_team_id \tab character \tab ESPN id of the team the player joins. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_transactions")} for the column table.}
 }

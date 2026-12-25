@@ -65,8 +65,8 @@ A named list of \code{hoopR_data} tibbles: \code{Info}, \code{Record}, \code{Nex
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   type \tab character \tab Record type / category. \cr
-  summary \tab character \tab  \cr
-  stats \tab list \tab  \cr
+  summary \tab character \tab Win-loss record as text, such as "50-32". \cr
+  stats \tab list \tab List of the statistics behind the record, each with a name and a value. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_team")} for the column table.}
 
@@ -85,7 +85,7 @@ A named list of \code{hoopR_data} tibbles: \code{Info}, \code{Record}, \code{Nex
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  standing_summary \tab character \tab  \cr
+  standing_summary \tab character \tab Standing as text, such as "1st in Pacific Division". \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_team")} for the column table.}
 
@@ -107,7 +107,7 @@ A \code{hoopR_data} tibble with one row per athlete.
   athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
   full_name \tab character \tab Player's full name. \cr
   jersey \tab character \tab Jersey number worn by the player. \cr
-  position_abbrev \tab character \tab  \cr
+  position_abbrev \tab character \tab Abbreviation of the position, such as "G". \cr
   position_name \tab character \tab Listed roster position ('Guard', 'Forward', 'Center'). \cr
   height \tab character \tab Player height (string e.g. '6-2' or inches). \cr
   weight \tab character \tab Player weight in pounds. \cr
@@ -199,8 +199,8 @@ A named list of \code{hoopR_data} tibbles: \code{Info}, \code{Record}, \code{Nex
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   type \tab character \tab Record type / category. \cr
-  summary \tab character \tab  \cr
-  stats \tab list \tab  \cr
+  summary \tab character \tab Win-loss record as text, such as "50-32". \cr
+  stats \tab list \tab List of the statistics behind the record, each with a name and a value. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_team")} for the column table.}
 
@@ -219,7 +219,7 @@ A named list of \code{hoopR_data} tibbles: \code{Info}, \code{Record}, \code{Nex
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  standing_summary \tab character \tab  \cr
+  standing_summary \tab character \tab Standing as text, such as "1st in Pacific Division". \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_team")} for the column table.}
 
@@ -241,7 +241,7 @@ A \code{hoopR_data} tibble with one row per athlete.
   athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
   full_name \tab character \tab Player's full name. \cr
   jersey \tab character \tab Jersey number worn by the player. \cr
-  position_abbrev \tab character \tab  \cr
+  position_abbrev \tab character \tab Abbreviation of the position, such as "G". \cr
   position_name \tab character \tab Listed roster position ('Guard', 'Forward', 'Center'). \cr
   height \tab character \tab Player height (string e.g. '6-2' or inches). \cr
   weight \tab character \tab Player weight in pounds. \cr

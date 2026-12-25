@@ -22,12 +22,12 @@ A \code{hoopR_data} tibble with one row per venue.
   venue_id \tab character \tab Unique venue identifier. \cr
   name \tab character \tab Display name. \cr
   full_name \tab character \tab Player's full name. \cr
-  address_city \tab character \tab  \cr
-  address_state \tab character \tab  \cr
-  capacity \tab integer \tab  \cr
-  indoor \tab logical \tab  \cr
-  grass \tab logical \tab  \cr
-  images_url \tab character \tab  \cr
+  address_city \tab character \tab City of the venue; empty when ESPN sends the venue as a link only. \cr
+  address_state \tab character \tab State of the venue; empty when ESPN sends the venue as a link only. \cr
+  capacity \tab integer \tab Seats in the venue; empty when ESPN sends the venue as a link only. \cr
+  indoor \tab logical \tab Whether the venue is indoors; empty when ESPN sends the venue as a link only. \cr
+  grass \tab logical \tab Whether the playing surface is grass; empty when ESPN sends the venue as a link only. \cr
+  images_url \tab character \tab Address of the first image of the venue; empty when ESPN sends none. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_venues")} for the column table.}
 
@@ -38,12 +38,12 @@ A \code{hoopR_data} tibble with one row per venue.
   venue_id \tab character \tab Unique venue identifier. \cr
   name \tab character \tab Display name. \cr
   full_name \tab character \tab Player's full name. \cr
-  address_city \tab character \tab  \cr
-  address_state \tab character \tab  \cr
-  capacity \tab integer \tab  \cr
-  indoor \tab logical \tab  \cr
-  grass \tab logical \tab  \cr
-  images_url \tab character \tab  \cr
+  address_city \tab character \tab City of the venue; empty when ESPN sends the venue as a link only. \cr
+  address_state \tab character \tab State of the venue; empty when ESPN sends the venue as a link only. \cr
+  capacity \tab integer \tab Seats in the venue; empty when ESPN sends the venue as a link only. \cr
+  indoor \tab logical \tab Whether the venue is indoors; empty when ESPN sends the venue as a link only. \cr
+  grass \tab logical \tab Whether the playing surface is grass; empty when ESPN sends the venue as a link only. \cr
+  images_url \tab character \tab Address of the first image of the venue; empty when ESPN sends none. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_venues")} for the column table.}
 }

@@ -131,7 +131,7 @@ A named list of tibbles: \code{Picks}, \code{TeamsWithoutPicks}, \code{LiveDetai
   permalink \tab character \tab Permalink. \cr
   app_url \tab character \tab URL for app. \cr
   trade_details \tab list \tab Trade details. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   team_abbr \tab character \tab Team abbr. \cr
   picked_second_round \tab logical \tab Picked second round. \cr
   picked_first_round \tab logical \tab Picked first round. \cr
@@ -159,47 +159,47 @@ A named list of tibbles: \code{DraftCombineStats}.
   LAST_NAME \tab character \tab Player's last name. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   POSITION \tab character \tab Listed roster position (G, F, C, etc.). \cr
-  HEIGHT_WO_SHOES \tab character \tab  \cr
-  HEIGHT_WO_SHOES_FT_IN \tab character \tab  \cr
-  HEIGHT_W_SHOES \tab character \tab  \cr
-  HEIGHT_W_SHOES_FT_IN \tab character \tab  \cr
+  HEIGHT_WO_SHOES \tab character \tab Height without shoes, in inches. \cr
+  HEIGHT_WO_SHOES_FT_IN \tab character \tab Height without shoes as text in feet and inches, such as 6' 3.25''. \cr
+  HEIGHT_W_SHOES \tab character \tab Height in shoes, in inches. \cr
+  HEIGHT_W_SHOES_FT_IN \tab character \tab Height in shoes as text in feet and inches, such as 6' 4.50''. \cr
   WEIGHT \tab character \tab Player weight in pounds. \cr
-  WINGSPAN \tab character \tab  \cr
-  WINGSPAN_FT_IN \tab character \tab  \cr
-  STANDING_REACH \tab character \tab  \cr
-  STANDING_REACH_FT_IN \tab character \tab  \cr
-  BODY_FAT_PCT \tab character \tab  \cr
-  HAND_LENGTH \tab character \tab  \cr
-  HAND_WIDTH \tab character \tab  \cr
-  STANDING_VERTICAL_LEAP \tab character \tab  \cr
-  MAX_VERTICAL_LEAP \tab character \tab  \cr
-  LANE_AGILITY_TIME \tab character \tab  \cr
-  MODIFIED_LANE_AGILITY_TIME \tab character \tab  \cr
-  THREE_QUARTER_SPRINT \tab character \tab  \cr
-  BENCH_PRESS \tab character \tab  \cr
-  SPOT_FIFTEEN_CORNER_LEFT \tab character \tab  \cr
-  SPOT_FIFTEEN_BREAK_LEFT \tab character \tab  \cr
-  SPOT_FIFTEEN_TOP_KEY \tab character \tab  \cr
-  SPOT_FIFTEEN_BREAK_RIGHT \tab character \tab  \cr
-  SPOT_FIFTEEN_CORNER_RIGHT \tab character \tab  \cr
-  SPOT_COLLEGE_CORNER_LEFT \tab character \tab  \cr
-  SPOT_COLLEGE_BREAK_LEFT \tab character \tab  \cr
-  SPOT_COLLEGE_TOP_KEY \tab character \tab  \cr
-  SPOT_COLLEGE_BREAK_RIGHT \tab character \tab  \cr
-  SPOT_COLLEGE_CORNER_RIGHT \tab character \tab  \cr
-  SPOT_NBA_CORNER_LEFT \tab character \tab  \cr
-  SPOT_NBA_BREAK_LEFT \tab character \tab  \cr
-  SPOT_NBA_TOP_KEY \tab character \tab  \cr
-  SPOT_NBA_BREAK_RIGHT \tab character \tab  \cr
-  SPOT_NBA_CORNER_RIGHT \tab character \tab  \cr
-  OFF_DRIB_FIFTEEN_BREAK_LEFT \tab character \tab  \cr
-  OFF_DRIB_FIFTEEN_TOP_KEY \tab character \tab  \cr
-  OFF_DRIB_FIFTEEN_BREAK_RIGHT \tab character \tab  \cr
-  OFF_DRIB_COLLEGE_BREAK_LEFT \tab character \tab  \cr
-  OFF_DRIB_COLLEGE_TOP_KEY \tab character \tab  \cr
-  OFF_DRIB_COLLEGE_BREAK_RIGHT \tab character \tab  \cr
-  ON_MOVE_FIFTEEN \tab character \tab  \cr
-  ON_MOVE_COLLEGE \tab character \tab  \cr
+  WINGSPAN \tab character \tab Wingspan, in inches. \cr
+  WINGSPAN_FT_IN \tab character \tab Wingspan as text in feet and inches, such as 6' 9.25''. \cr
+  STANDING_REACH \tab character \tab Standing reach, in inches. \cr
+  STANDING_REACH_FT_IN \tab character \tab Standing reach as text in feet and inches, such as 8' 5.00''. \cr
+  BODY_FAT_PCT \tab character \tab Body fat percentage. \cr
+  HAND_LENGTH \tab character \tab Hand length, in inches. \cr
+  HAND_WIDTH \tab character \tab Hand width, in inches. \cr
+  STANDING_VERTICAL_LEAP \tab character \tab Vertical leap from a standstill, in inches. \cr
+  MAX_VERTICAL_LEAP \tab character \tab Vertical leap with a running start, in inches. \cr
+  LANE_AGILITY_TIME \tab character \tab Time in the lane agility drill, in seconds. \cr
+  MODIFIED_LANE_AGILITY_TIME \tab character \tab Time in the modified lane agility drill (the shuttle run), in seconds. \cr
+  THREE_QUARTER_SPRINT \tab character \tab Time in the three-quarter-court sprint, in seconds. \cr
+  BENCH_PRESS \tab character \tab Bench press repetitions. \cr
+  SPOT_FIFTEEN_CORNER_LEFT \tab character \tab Spot-up shooting from 15 feet, left corner, as made-attempted. \cr
+  SPOT_FIFTEEN_BREAK_LEFT \tab character \tab Spot-up shooting from 15 feet, left wing, as made-attempted. \cr
+  SPOT_FIFTEEN_TOP_KEY \tab character \tab Spot-up shooting from 15 feet, top of the key, as made-attempted. \cr
+  SPOT_FIFTEEN_BREAK_RIGHT \tab character \tab Spot-up shooting from 15 feet, right wing, as made-attempted. \cr
+  SPOT_FIFTEEN_CORNER_RIGHT \tab character \tab Spot-up shooting from 15 feet, right corner, as made-attempted. \cr
+  SPOT_COLLEGE_CORNER_LEFT \tab character \tab Spot-up shooting from the college three-point line, left corner, as made-attempted. \cr
+  SPOT_COLLEGE_BREAK_LEFT \tab character \tab Spot-up shooting from the college three-point line, left wing, as made-attempted. \cr
+  SPOT_COLLEGE_TOP_KEY \tab character \tab Spot-up shooting from the college three-point line, top of the key, as made-attempted. \cr
+  SPOT_COLLEGE_BREAK_RIGHT \tab character \tab Spot-up shooting from the college three-point line, right wing, as made-attempted. \cr
+  SPOT_COLLEGE_CORNER_RIGHT \tab character \tab Spot-up shooting from the college three-point line, right corner, as made-attempted. \cr
+  SPOT_NBA_CORNER_LEFT \tab character \tab Spot-up shooting from the NBA three-point line, left corner, as made-attempted. \cr
+  SPOT_NBA_BREAK_LEFT \tab character \tab Spot-up shooting from the NBA three-point line, left wing, as made-attempted. \cr
+  SPOT_NBA_TOP_KEY \tab character \tab Spot-up shooting from the NBA three-point line, top of the key, as made-attempted. \cr
+  SPOT_NBA_BREAK_RIGHT \tab character \tab Spot-up shooting from the NBA three-point line, right wing, as made-attempted. \cr
+  SPOT_NBA_CORNER_RIGHT \tab character \tab Spot-up shooting from the NBA three-point line, right corner, as made-attempted. \cr
+  OFF_DRIB_FIFTEEN_BREAK_LEFT \tab character \tab Shooting off the dribble from 15 feet, left wing, as made-attempted. \cr
+  OFF_DRIB_FIFTEEN_TOP_KEY \tab character \tab Shooting off the dribble from 15 feet, top of the key, as made-attempted. \cr
+  OFF_DRIB_FIFTEEN_BREAK_RIGHT \tab character \tab Shooting off the dribble from 15 feet, right wing, as made-attempted. \cr
+  OFF_DRIB_COLLEGE_BREAK_LEFT \tab character \tab Shooting off the dribble from the college three-point line, left wing, as made-attempted. \cr
+  OFF_DRIB_COLLEGE_TOP_KEY \tab character \tab Shooting off the dribble from the college three-point line, top of the key, as made-attempted. \cr
+  OFF_DRIB_COLLEGE_BREAK_RIGHT \tab character \tab Shooting off the dribble from the college three-point line, right wing, as made-attempted. \cr
+  ON_MOVE_FIFTEEN \tab character \tab Shooting on the move from 15 feet, as made-attempted, such as "9-25". \cr
+  ON_MOVE_COLLEGE \tab character \tab Shooting on the move from the college three-point line, as made-attempted, such as "9-25". \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_draftcombinestats")} for the column table.}
 
@@ -209,18 +209,18 @@ A named list of tibbles: \code{Results}.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  TEMP_PLAYER_ID \tab character \tab  \cr
+  TEMP_PLAYER_ID \tab character \tab Id the draft combine tables give the player. \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   FIRST_NAME \tab character \tab Player's first name. \cr
   LAST_NAME \tab character \tab Player's last name. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   POSITION \tab character \tab Listed roster position (G, F, C, etc.). \cr
-  STANDING_VERTICAL_LEAP \tab character \tab  \cr
-  MAX_VERTICAL_LEAP \tab character \tab  \cr
-  LANE_AGILITY_TIME \tab character \tab  \cr
-  MODIFIED_LANE_AGILITY_TIME \tab character \tab  \cr
-  THREE_QUARTER_SPRINT \tab character \tab  \cr
-  BENCH_PRESS \tab character \tab  \cr
+  STANDING_VERTICAL_LEAP \tab character \tab Vertical leap from a standstill, in inches. \cr
+  MAX_VERTICAL_LEAP \tab character \tab Vertical leap with a running start, in inches. \cr
+  LANE_AGILITY_TIME \tab character \tab Time in the lane agility drill, in seconds. \cr
+  MODIFIED_LANE_AGILITY_TIME \tab character \tab Time in the modified lane agility drill (the shuttle run), in seconds. \cr
+  THREE_QUARTER_SPRINT \tab character \tab Time in the three-quarter-court sprint, in seconds. \cr
+  BENCH_PRESS \tab character \tab Bench press repetitions. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_draftcombinedrillresults")} for the column table.}
 
@@ -230,36 +230,36 @@ A named list of tibbles: \code{Results}.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  TEMP_PLAYER_ID \tab character \tab  \cr
+  TEMP_PLAYER_ID \tab character \tab Id the draft combine tables give the player. \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   FIRST_NAME \tab character \tab Player's first name. \cr
   LAST_NAME \tab character \tab Player's last name. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   POSITION \tab character \tab Listed roster position (G, F, C, etc.). \cr
-  OFF_DRIB_FIFTEEN_BREAK_LEFT_MADE \tab character \tab  \cr
-  OFF_DRIB_FIFTEEN_BREAK_LEFT_ATTEMPT \tab character \tab  \cr
-  OFF_DRIB_FIFTEEN_BREAK_LEFT_PCT \tab character \tab  \cr
-  OFF_DRIB_FIFTEEN_TOP_KEY_MADE \tab character \tab  \cr
-  OFF_DRIB_FIFTEEN_TOP_KEY_ATTEMPT \tab character \tab  \cr
-  OFF_DRIB_FIFTEEN_TOP_KEY_PCT \tab character \tab  \cr
-  OFF_DRIB_FIFTEEN_BREAK_RIGHT_MADE \tab character \tab  \cr
-  OFF_DRIB_FIFTEEN_BREAK_RIGHT_ATTEMPT \tab character \tab  \cr
-  OFF_DRIB_FIFTEEN_BREAK_RIGHT_PCT \tab character \tab  \cr
-  OFF_DRIB_COLLEGE_BREAK_LEFT_MADE \tab character \tab  \cr
-  OFF_DRIB_COLLEGE_BREAK_LEFT_ATTEMPT \tab character \tab  \cr
-  OFF_DRIB_COLLEGE_BREAK_LEFT_PCT \tab character \tab  \cr
-  OFF_DRIB_COLLEGE_TOP_KEY_MADE \tab character \tab  \cr
-  OFF_DRIB_COLLEGE_TOP_KEY_ATTEMPT \tab character \tab  \cr
-  OFF_DRIB_COLLEGE_TOP_KEY_PCT \tab character \tab  \cr
-  OFF_DRIB_COLLEGE_BREAK_RIGHT_MADE \tab character \tab  \cr
-  OFF_DRIB_COLLEGE_BREAK_RIGHT_ATTEMPT \tab character \tab  \cr
-  OFF_DRIB_COLLEGE_BREAK_RIGHT_PCT \tab character \tab  \cr
-  ON_MOVE_FIFTEEN_MADE \tab character \tab  \cr
-  ON_MOVE_FIFTEEN_ATTEMPT \tab character \tab  \cr
-  ON_MOVE_FIFTEEN_PCT \tab character \tab  \cr
-  ON_MOVE_COLLEGE_MADE \tab character \tab  \cr
-  ON_MOVE_COLLEGE_ATTEMPT \tab character \tab  \cr
-  ON_MOVE_COLLEGE_PCT \tab character \tab  \cr
+  OFF_DRIB_FIFTEEN_BREAK_LEFT_MADE \tab character \tab 15-foot shots made off the dribble from the left wing. \cr
+  OFF_DRIB_FIFTEEN_BREAK_LEFT_ATTEMPT \tab character \tab 15-foot shots attempted off the dribble from the left wing. \cr
+  OFF_DRIB_FIFTEEN_BREAK_LEFT_PCT \tab character \tab Percentage of 15-foot shots made off the dribble from the left wing (0-1). \cr
+  OFF_DRIB_FIFTEEN_TOP_KEY_MADE \tab character \tab 15-foot shots made off the dribble from the top of the key. \cr
+  OFF_DRIB_FIFTEEN_TOP_KEY_ATTEMPT \tab character \tab 15-foot shots attempted off the dribble from the top of the key. \cr
+  OFF_DRIB_FIFTEEN_TOP_KEY_PCT \tab character \tab Percentage of 15-foot shots made off the dribble from the top of the key (0-1). \cr
+  OFF_DRIB_FIFTEEN_BREAK_RIGHT_MADE \tab character \tab 15-foot shots made off the dribble from the right wing. \cr
+  OFF_DRIB_FIFTEEN_BREAK_RIGHT_ATTEMPT \tab character \tab 15-foot shots attempted off the dribble from the right wing. \cr
+  OFF_DRIB_FIFTEEN_BREAK_RIGHT_PCT \tab character \tab Percentage of 15-foot shots made off the dribble from the right wing (0-1). \cr
+  OFF_DRIB_COLLEGE_BREAK_LEFT_MADE \tab character \tab College three-point shots made off the dribble from the left wing. \cr
+  OFF_DRIB_COLLEGE_BREAK_LEFT_ATTEMPT \tab character \tab College three-point shots attempted off the dribble from the left wing. \cr
+  OFF_DRIB_COLLEGE_BREAK_LEFT_PCT \tab character \tab Percentage of college three-point shots made off the dribble from the left wing (0-1). \cr
+  OFF_DRIB_COLLEGE_TOP_KEY_MADE \tab character \tab College three-point shots made off the dribble from the top of the key. \cr
+  OFF_DRIB_COLLEGE_TOP_KEY_ATTEMPT \tab character \tab College three-point shots attempted off the dribble from the top of the key. \cr
+  OFF_DRIB_COLLEGE_TOP_KEY_PCT \tab character \tab Percentage of college three-point shots made off the dribble from the top of the key (0-1). \cr
+  OFF_DRIB_COLLEGE_BREAK_RIGHT_MADE \tab character \tab College three-point shots made off the dribble from the right wing. \cr
+  OFF_DRIB_COLLEGE_BREAK_RIGHT_ATTEMPT \tab character \tab College three-point shots attempted off the dribble from the right wing. \cr
+  OFF_DRIB_COLLEGE_BREAK_RIGHT_PCT \tab character \tab Percentage of college three-point shots made off the dribble from the right wing (0-1). \cr
+  ON_MOVE_FIFTEEN_MADE \tab character \tab 15-foot shots made on the move. \cr
+  ON_MOVE_FIFTEEN_ATTEMPT \tab character \tab 15-foot shots attempted on the move. \cr
+  ON_MOVE_FIFTEEN_PCT \tab character \tab Percentage of 15-foot shots made on the move (0-1). \cr
+  ON_MOVE_COLLEGE_MADE \tab character \tab College three-point shots made on the move. \cr
+  ON_MOVE_COLLEGE_ATTEMPT \tab character \tab College three-point shots attempted on the move. \cr
+  ON_MOVE_COLLEGE_PCT \tab character \tab Percentage of college three-point shots made on the move (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_draftcombinenonstationaryshooting")} for the column table.}
 
@@ -269,24 +269,24 @@ A named list of tibbles: \code{Results}.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  TEMP_PLAYER_ID \tab character \tab  \cr
+  TEMP_PLAYER_ID \tab character \tab Id the draft combine tables give the player. \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   FIRST_NAME \tab character \tab Player's first name. \cr
   LAST_NAME \tab character \tab Player's last name. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   POSITION \tab character \tab Listed roster position (G, F, C, etc.). \cr
-  HEIGHT_WO_SHOES \tab character \tab  \cr
-  HEIGHT_WO_SHOES_FT_IN \tab character \tab  \cr
-  HEIGHT_W_SHOES \tab character \tab  \cr
-  HEIGHT_W_SHOES_FT_IN \tab character \tab  \cr
+  HEIGHT_WO_SHOES \tab character \tab Height without shoes, in inches. \cr
+  HEIGHT_WO_SHOES_FT_IN \tab character \tab Height without shoes as text in feet and inches, such as 6' 3.25''. \cr
+  HEIGHT_W_SHOES \tab character \tab Height in shoes, in inches. \cr
+  HEIGHT_W_SHOES_FT_IN \tab character \tab Height in shoes as text in feet and inches, such as 6' 4.50''. \cr
   WEIGHT \tab character \tab Player weight in pounds. \cr
-  WINGSPAN \tab character \tab  \cr
-  WINGSPAN_FT_IN \tab character \tab  \cr
-  STANDING_REACH \tab character \tab  \cr
-  STANDING_REACH_FT_IN \tab character \tab  \cr
-  BODY_FAT_PCT \tab character \tab  \cr
-  HAND_LENGTH \tab character \tab  \cr
-  HAND_WIDTH \tab character \tab  \cr
+  WINGSPAN \tab character \tab Wingspan, in inches. \cr
+  WINGSPAN_FT_IN \tab character \tab Wingspan as text in feet and inches, such as 6' 9.25''. \cr
+  STANDING_REACH \tab character \tab Standing reach, in inches. \cr
+  STANDING_REACH_FT_IN \tab character \tab Standing reach as text in feet and inches, such as 8' 5.00''. \cr
+  BODY_FAT_PCT \tab character \tab Body fat percentage. \cr
+  HAND_LENGTH \tab character \tab Hand length, in inches. \cr
+  HAND_WIDTH \tab character \tab Hand width, in inches. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_draftcombineplayeranthro")} for the column table.}
 
@@ -296,57 +296,57 @@ A named list of tibbles: \code{Results}.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  TEMP_PLAYER_ID \tab character \tab  \cr
+  TEMP_PLAYER_ID \tab character \tab Id the draft combine tables give the player. \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   FIRST_NAME \tab character \tab Player's first name. \cr
   LAST_NAME \tab character \tab Player's last name. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   POSITION \tab character \tab Listed roster position (G, F, C, etc.). \cr
-  FIFTEEN_CORNER_LEFT_MADE \tab character \tab  \cr
-  FIFTEEN_CORNER_LEFT_ATTEMPT \tab character \tab  \cr
-  FIFTEEN_CORNER_LEFT_PCT \tab character \tab  \cr
-  FIFTEEN_BREAK_LEFT_MADE \tab character \tab  \cr
-  FIFTEEN_BREAK_LEFT_ATTEMPT \tab character \tab  \cr
-  FIFTEEN_BREAK_LEFT_PCT \tab character \tab  \cr
-  FIFTEEN_TOP_KEY_MADE \tab character \tab  \cr
-  FIFTEEN_TOP_KEY_ATTEMPT \tab character \tab  \cr
-  FIFTEEN_TOP_KEY_PCT \tab character \tab  \cr
-  FIFTEEN_BREAK_RIGHT_MADE \tab character \tab  \cr
-  FIFTEEN_BREAK_RIGHT_ATTEMPT \tab character \tab  \cr
-  FIFTEEN_BREAK_RIGHT_PCT \tab character \tab  \cr
-  FIFTEEN_CORNER_RIGHT_MADE \tab character \tab  \cr
-  FIFTEEN_CORNER_RIGHT_ATTEMPT \tab character \tab  \cr
-  FIFTEEN_CORNER_RIGHT_PCT \tab character \tab  \cr
-  COLLEGE_CORNER_LEFT_MADE \tab character \tab  \cr
-  COLLEGE_CORNER_LEFT_ATTEMPT \tab character \tab  \cr
-  COLLEGE_CORNER_LEFT_PCT \tab character \tab  \cr
-  COLLEGE_BREAK_LEFT_MADE \tab character \tab  \cr
-  COLLEGE_BREAK_LEFT_ATTEMPT \tab character \tab  \cr
-  COLLEGE_BREAK_LEFT_PCT \tab character \tab  \cr
-  COLLEGE_TOP_KEY_MADE \tab character \tab  \cr
-  COLLEGE_TOP_KEY_ATTEMPT \tab character \tab  \cr
-  COLLEGE_TOP_KEY_PCT \tab character \tab  \cr
-  COLLEGE_BREAK_RIGHT_MADE \tab character \tab  \cr
-  COLLEGE_BREAK_RIGHT_ATTEMPT \tab character \tab  \cr
-  COLLEGE_BREAK_RIGHT_PCT \tab character \tab  \cr
-  COLLEGE_CORNER_RIGHT_MADE \tab character \tab  \cr
-  COLLEGE_CORNER_RIGHT_ATTEMPT \tab character \tab  \cr
-  COLLEGE_CORNER_RIGHT_PCT \tab character \tab  \cr
-  NBA_CORNER_LEFT_MADE \tab character \tab  \cr
-  NBA_CORNER_LEFT_ATTEMPT \tab character \tab  \cr
-  NBA_CORNER_LEFT_PCT \tab character \tab  \cr
-  NBA_BREAK_LEFT_MADE \tab character \tab  \cr
-  NBA_BREAK_LEFT_ATTEMPT \tab character \tab  \cr
-  NBA_BREAK_LEFT_PCT \tab character \tab  \cr
-  NBA_TOP_KEY_MADE \tab character \tab  \cr
-  NBA_TOP_KEY_ATTEMPT \tab character \tab  \cr
-  NBA_TOP_KEY_PCT \tab character \tab  \cr
-  NBA_BREAK_RIGHT_MADE \tab character \tab  \cr
-  NBA_BREAK_RIGHT_ATTEMPT \tab character \tab  \cr
-  NBA_BREAK_RIGHT_PCT \tab character \tab  \cr
-  NBA_CORNER_RIGHT_MADE \tab character \tab  \cr
-  NBA_CORNER_RIGHT_ATTEMPT \tab character \tab  \cr
-  NBA_CORNER_RIGHT_PCT \tab character \tab  \cr
+  FIFTEEN_CORNER_LEFT_MADE \tab character \tab 15-foot shots made from the left corner in the spot-up shooting drill. \cr
+  FIFTEEN_CORNER_LEFT_ATTEMPT \tab character \tab 15-foot shots attempted from the left corner in the spot-up shooting drill. \cr
+  FIFTEEN_CORNER_LEFT_PCT \tab character \tab Percentage of 15-foot shots made from the left corner in the spot-up shooting drill (0-1). \cr
+  FIFTEEN_BREAK_LEFT_MADE \tab character \tab 15-foot shots made from the left wing in the spot-up shooting drill. \cr
+  FIFTEEN_BREAK_LEFT_ATTEMPT \tab character \tab 15-foot shots attempted from the left wing in the spot-up shooting drill. \cr
+  FIFTEEN_BREAK_LEFT_PCT \tab character \tab Percentage of 15-foot shots made from the left wing in the spot-up shooting drill (0-1). \cr
+  FIFTEEN_TOP_KEY_MADE \tab character \tab 15-foot shots made from the top of the key in the spot-up shooting drill. \cr
+  FIFTEEN_TOP_KEY_ATTEMPT \tab character \tab 15-foot shots attempted from the top of the key in the spot-up shooting drill. \cr
+  FIFTEEN_TOP_KEY_PCT \tab character \tab Percentage of 15-foot shots made from the top of the key in the spot-up shooting drill (0-1). \cr
+  FIFTEEN_BREAK_RIGHT_MADE \tab character \tab 15-foot shots made from the right wing in the spot-up shooting drill. \cr
+  FIFTEEN_BREAK_RIGHT_ATTEMPT \tab character \tab 15-foot shots attempted from the right wing in the spot-up shooting drill. \cr
+  FIFTEEN_BREAK_RIGHT_PCT \tab character \tab Percentage of 15-foot shots made from the right wing in the spot-up shooting drill (0-1). \cr
+  FIFTEEN_CORNER_RIGHT_MADE \tab character \tab 15-foot shots made from the right corner in the spot-up shooting drill. \cr
+  FIFTEEN_CORNER_RIGHT_ATTEMPT \tab character \tab 15-foot shots attempted from the right corner in the spot-up shooting drill. \cr
+  FIFTEEN_CORNER_RIGHT_PCT \tab character \tab Percentage of 15-foot shots made from the right corner in the spot-up shooting drill (0-1). \cr
+  COLLEGE_CORNER_LEFT_MADE \tab character \tab College three-point shots made from the left corner in the spot-up shooting drill. \cr
+  COLLEGE_CORNER_LEFT_ATTEMPT \tab character \tab College three-point shots attempted from the left corner in the spot-up shooting drill. \cr
+  COLLEGE_CORNER_LEFT_PCT \tab character \tab Percentage of college three-point shots made from the left corner in the spot-up shooting drill (0-1). \cr
+  COLLEGE_BREAK_LEFT_MADE \tab character \tab College three-point shots made from the left wing in the spot-up shooting drill. \cr
+  COLLEGE_BREAK_LEFT_ATTEMPT \tab character \tab College three-point shots attempted from the left wing in the spot-up shooting drill. \cr
+  COLLEGE_BREAK_LEFT_PCT \tab character \tab Percentage of college three-point shots made from the left wing in the spot-up shooting drill (0-1). \cr
+  COLLEGE_TOP_KEY_MADE \tab character \tab College three-point shots made from the top of the key in the spot-up shooting drill. \cr
+  COLLEGE_TOP_KEY_ATTEMPT \tab character \tab College three-point shots attempted from the top of the key in the spot-up shooting drill. \cr
+  COLLEGE_TOP_KEY_PCT \tab character \tab Percentage of college three-point shots made from the top of the key in the spot-up shooting drill (0-1). \cr
+  COLLEGE_BREAK_RIGHT_MADE \tab character \tab College three-point shots made from the right wing in the spot-up shooting drill. \cr
+  COLLEGE_BREAK_RIGHT_ATTEMPT \tab character \tab College three-point shots attempted from the right wing in the spot-up shooting drill. \cr
+  COLLEGE_BREAK_RIGHT_PCT \tab character \tab Percentage of college three-point shots made from the right wing in the spot-up shooting drill (0-1). \cr
+  COLLEGE_CORNER_RIGHT_MADE \tab character \tab College three-point shots made from the right corner in the spot-up shooting drill. \cr
+  COLLEGE_CORNER_RIGHT_ATTEMPT \tab character \tab College three-point shots attempted from the right corner in the spot-up shooting drill. \cr
+  COLLEGE_CORNER_RIGHT_PCT \tab character \tab Percentage of college three-point shots made from the right corner in the spot-up shooting drill (0-1). \cr
+  NBA_CORNER_LEFT_MADE \tab character \tab NBA three-point shots made from the left corner in the spot-up shooting drill. \cr
+  NBA_CORNER_LEFT_ATTEMPT \tab character \tab NBA three-point shots attempted from the left corner in the spot-up shooting drill. \cr
+  NBA_CORNER_LEFT_PCT \tab character \tab Percentage of NBA three-point shots made from the left corner in the spot-up shooting drill (0-1). \cr
+  NBA_BREAK_LEFT_MADE \tab character \tab NBA three-point shots made from the left wing in the spot-up shooting drill. \cr
+  NBA_BREAK_LEFT_ATTEMPT \tab character \tab NBA three-point shots attempted from the left wing in the spot-up shooting drill. \cr
+  NBA_BREAK_LEFT_PCT \tab character \tab Percentage of NBA three-point shots made from the left wing in the spot-up shooting drill (0-1). \cr
+  NBA_TOP_KEY_MADE \tab character \tab NBA three-point shots made from the top of the key in the spot-up shooting drill. \cr
+  NBA_TOP_KEY_ATTEMPT \tab character \tab NBA three-point shots attempted from the top of the key in the spot-up shooting drill. \cr
+  NBA_TOP_KEY_PCT \tab character \tab Percentage of NBA three-point shots made from the top of the key in the spot-up shooting drill (0-1). \cr
+  NBA_BREAK_RIGHT_MADE \tab character \tab NBA three-point shots made from the right wing in the spot-up shooting drill. \cr
+  NBA_BREAK_RIGHT_ATTEMPT \tab character \tab NBA three-point shots attempted from the right wing in the spot-up shooting drill. \cr
+  NBA_BREAK_RIGHT_PCT \tab character \tab Percentage of NBA three-point shots made from the right wing in the spot-up shooting drill (0-1). \cr
+  NBA_CORNER_RIGHT_MADE \tab character \tab NBA three-point shots made from the right corner in the spot-up shooting drill. \cr
+  NBA_CORNER_RIGHT_ATTEMPT \tab character \tab NBA three-point shots attempted from the right corner in the spot-up shooting drill. \cr
+  NBA_CORNER_RIGHT_PCT \tab character \tab Percentage of NBA three-point shots made from the right corner in the spot-up shooting drill (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_draftcombinespotshooting")} for the column table.}
 
@@ -360,16 +360,16 @@ A named list of tibbles: \code{DraftHistory}.
   PLAYER_NAME \tab character \tab Player name. \cr
   SEASON \tab character \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
   ROUND_NUMBER \tab character \tab Numeric round. \cr
-  ROUND_PICK \tab character \tab  \cr
-  OVERALL_PICK \tab character \tab  \cr
-  DRAFT_TYPE \tab character \tab  \cr
+  ROUND_PICK \tab character \tab Pick within the round. \cr
+  OVERALL_PICK \tab character \tab Pick in the whole draft. \cr
+  DRAFT_TYPE \tab character \tab Kind of draft, such as "Draft". \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  ORGANIZATION \tab character \tab  \cr
-  ORGANIZATION_TYPE \tab character \tab  \cr
-  PLAYER_PROFILE_FLAG \tab character \tab  \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  ORGANIZATION \tab character \tab College, club or team the player was drafted from. \cr
+  ORGANIZATION_TYPE \tab character \tab Kind of organization the player was drafted from, such as "College/University" or "Other Team/Club". \cr
+  PLAYER_PROFILE_FLAG \tab character \tab 1 when the player has a profile page on the league site, otherwise 0. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_drafthistory")} for the column table.}
 }

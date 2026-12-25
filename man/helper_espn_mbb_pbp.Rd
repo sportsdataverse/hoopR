@@ -48,7 +48,7 @@ A \code{hoopR_data} tibble with one row per play-by-play event.
   home_team_abbrev \tab character \tab Home team three-letter abbreviation. \cr
   home_team_logo \tab character \tab Home team logo URL. \cr
   home_team_logo_dark \tab character \tab Home team logo URL for dark backgrounds. \cr
-  home_team_full_name \tab character \tab Full home team name (e.g. 'Las Vegas Aces'). \cr
+  home_team_full_name \tab character \tab Full home team name (e.g. 'Duke Blue Devils'). \cr
   home_team_color \tab character \tab Home team primary color (hex). \cr
   home_team_alternate_color \tab character \tab Home team alternate color (hex). \cr
   home_team_score \tab integer \tab Home team's score. \cr
@@ -60,7 +60,7 @@ A \code{hoopR_data} tibble with one row per play-by-play event.
   away_team_abbrev \tab character \tab Away team three-letter abbreviation. \cr
   away_team_logo \tab character \tab Away team logo URL. \cr
   away_team_logo_dark \tab character \tab Away team logo URL for dark backgrounds. \cr
-  away_team_full_name \tab character \tab Full away team name (e.g. 'Las Vegas Aces'). \cr
+  away_team_full_name \tab character \tab Full away team name (e.g. 'Duke Blue Devils'). \cr
   away_team_color \tab character \tab Away team primary color (hex). \cr
   away_team_alternate_color \tab character \tab Away team alternate color (hex). \cr
   away_team_score \tab integer \tab Away team's score. \cr
@@ -68,7 +68,7 @@ A \code{hoopR_data} tibble with one row per play-by-play event.
   away_team_record \tab character \tab Away team's win-loss record. \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   game_play_number \tab integer \tab 1-based position of the play in the game's play array. \cr

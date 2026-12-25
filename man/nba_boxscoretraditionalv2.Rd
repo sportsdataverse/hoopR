@@ -150,12 +150,12 @@ A named list of tibbles: \code{PlayerStats}, \code{TeamStats}, \code{TeamStarter
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   NICKNAME \tab character \tab Team or athlete nickname. \cr
-  START_POSITION \tab character \tab  \cr
+  START_POSITION \tab character \tab Starting position: "G", "F" or "C"; blank for a player who did not start. \cr
   COMMENT \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
   MIN \tab character \tab Minutes played. \cr
   FGM \tab character \tab Field goals made. \cr
@@ -186,9 +186,9 @@ A named list of tibbles: \code{PlayerStats}, \code{TeamStats}, \code{TeamStarter
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   MIN \tab character \tab Minutes played. \cr
   FGM \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
@@ -218,10 +218,10 @@ A named list of tibbles: \code{PlayerStats}, \code{TeamStats}, \code{TeamStarter
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  STARTERS_BENCH \tab character \tab  \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  STARTERS_BENCH \tab character \tab Group of players the row covers, "Starters" or "Bench". \cr
   MIN \tab character \tab Minutes played. \cr
   FGM \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
@@ -252,32 +252,32 @@ A named list of tibbles: \code{PlayerStats}, \code{TeamStats}.
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   NICKNAME \tab character \tab Team or athlete nickname. \cr
-  START_POSITION \tab character \tab  \cr
+  START_POSITION \tab character \tab Starting position: "G", "F" or "C"; blank for a player who did not start. \cr
   COMMENT \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
   MIN \tab character \tab Minutes played. \cr
-  E_OFF_RATING \tab character \tab  \cr
+  E_OFF_RATING \tab character \tab Estimated points the team scored per 100 possessions with the player on the court. \cr
   OFF_RATING \tab character \tab Offensive rating (points produced per 100 possessions). \cr
-  E_DEF_RATING \tab character \tab  \cr
+  E_DEF_RATING \tab character \tab Estimated points the team allowed per 100 possessions with the player on the court. \cr
   DEF_RATING \tab character \tab Defensive rating (points allowed per 100 possessions). \cr
-  E_NET_RATING \tab character \tab  \cr
+  E_NET_RATING \tab character \tab Estimated net rating: offensive rating minus defensive rating. \cr
   NET_RATING \tab character \tab Net rating (off rating - def rating). \cr
   AST_PCT \tab character \tab Assist percentage (0-1). \cr
-  AST_TOV \tab character \tab  \cr
+  AST_TOV \tab character \tab Assists per turnover. \cr
   AST_RATIO \tab character \tab Assist ratio (assists per 100 possessions used). \cr
   OREB_PCT \tab character \tab Offensive rebound percentage (0-1). \cr
   DREB_PCT \tab character \tab Defensive rebound percentage (0-1). \cr
   REB_PCT \tab character \tab Total rebound percentage (0-1). \cr
-  TM_TOV_PCT \tab character \tab  \cr
+  TM_TOV_PCT \tab character \tab Player's turnovers relative to possessions used. \cr
   EFG_PCT \tab character \tab Effective field goal percentage (0-1). \cr
   TS_PCT \tab character \tab True shooting percentage (0-1). \cr
   USG_PCT \tab character \tab Usage percentage (0-1). \cr
-  E_USG_PCT \tab character \tab  \cr
-  E_PACE \tab character \tab  \cr
+  E_USG_PCT \tab character \tab Estimated share of the team's possessions the player used while on the court. \cr
+  E_PACE \tab character \tab Estimated team possessions per game with the player on the court. \cr
   PACE \tab character \tab Possessions per 48 minutes. \cr
   PACE_PER40 \tab character \tab Pace per40. \cr
   POSS \tab character \tab Poss. \cr
@@ -291,29 +291,29 @@ A named list of tibbles: \code{PlayerStats}, \code{TeamStats}.
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   MIN \tab character \tab Minutes played. \cr
-  E_OFF_RATING \tab character \tab  \cr
+  E_OFF_RATING \tab character \tab Estimated offensive rating: points scored per 100 possessions. \cr
   OFF_RATING \tab character \tab Offensive rating (points produced per 100 possessions). \cr
-  E_DEF_RATING \tab character \tab  \cr
+  E_DEF_RATING \tab character \tab Estimated defensive rating: points allowed per 100 possessions. \cr
   DEF_RATING \tab character \tab Defensive rating (points allowed per 100 possessions). \cr
-  E_NET_RATING \tab character \tab  \cr
+  E_NET_RATING \tab character \tab Estimated net rating: offensive rating minus defensive rating. \cr
   NET_RATING \tab character \tab Net rating (off rating - def rating). \cr
   AST_PCT \tab character \tab Assist percentage (0-1). \cr
-  AST_TOV \tab character \tab  \cr
+  AST_TOV \tab character \tab Assists per turnover. \cr
   AST_RATIO \tab character \tab Assist ratio (assists per 100 possessions used). \cr
   OREB_PCT \tab character \tab Offensive rebound percentage (0-1). \cr
   DREB_PCT \tab character \tab Defensive rebound percentage (0-1). \cr
   REB_PCT \tab character \tab Total rebound percentage (0-1). \cr
-  E_TM_TOV_PCT \tab character \tab  \cr
-  TM_TOV_PCT \tab character \tab  \cr
+  E_TM_TOV_PCT \tab character \tab Estimated turnovers per 100 possessions. \cr
+  TM_TOV_PCT \tab character \tab Turnovers per 100 possessions. \cr
   EFG_PCT \tab character \tab Effective field goal percentage (0-1). \cr
   TS_PCT \tab character \tab True shooting percentage (0-1). \cr
   USG_PCT \tab character \tab Usage percentage (0-1). \cr
-  E_USG_PCT \tab character \tab  \cr
-  E_PACE \tab character \tab  \cr
+  E_USG_PCT \tab character \tab Estimated usage percentage, as the API reports it for the team. \cr
+  E_PACE \tab character \tab Estimated pace: possessions per game. \cr
   PACE \tab character \tab Possessions per 48 minutes. \cr
   PACE_PER40 \tab character \tab Pace per40. \cr
   POSS \tab character \tab Poss. \cr
@@ -331,22 +331,22 @@ A named list of tibbles: \code{sqlPlayersFourFactors}, \code{sqlTeamsFourFactors
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   NICKNAME \tab character \tab Team or athlete nickname. \cr
-  START_POSITION \tab character \tab  \cr
+  START_POSITION \tab character \tab Starting position: "G", "F" or "C"; blank for a player who did not start. \cr
   COMMENT \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
   MIN \tab character \tab Minutes played. \cr
   EFG_PCT \tab character \tab Effective field goal percentage (0-1). \cr
   FTA_RATE \tab character \tab Free throw attempt rate (FTA / FGA). \cr
-  TM_TOV_PCT \tab character \tab  \cr
+  TM_TOV_PCT \tab character \tab Team's turnovers as a share of possessions with the player on the court (0-1). \cr
   OREB_PCT \tab character \tab Offensive rebound percentage (0-1). \cr
-  OPP_EFG_PCT \tab character \tab  \cr
-  OPP_FTA_RATE \tab character \tab  \cr
-  OPP_TOV_PCT \tab character \tab  \cr
-  OPP_OREB_PCT \tab character \tab  \cr
+  OPP_EFG_PCT \tab character \tab Opponents' effective field goal percentage with the player on the court (0-1). \cr
+  OPP_FTA_RATE \tab character \tab Opponents' free throw attempts per field goal attempt with the player on the court. \cr
+  OPP_TOV_PCT \tab character \tab Opponents' turnovers as a share of their possessions with the player on the court (0-1). \cr
+  OPP_OREB_PCT \tab character \tab Opponents' offensive rebound percentage with the player on the court (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscorefourfactorsv2")} for the column table.}
 
@@ -356,18 +356,18 @@ A named list of tibbles: \code{sqlPlayersFourFactors}, \code{sqlTeamsFourFactors
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   MIN \tab character \tab Minutes played. \cr
   EFG_PCT \tab character \tab Effective field goal percentage (0-1). \cr
   FTA_RATE \tab character \tab Free throw attempt rate (FTA / FGA). \cr
-  TM_TOV_PCT \tab character \tab  \cr
+  TM_TOV_PCT \tab character \tab Turnovers as a share of possessions (0-1). \cr
   OREB_PCT \tab character \tab Offensive rebound percentage (0-1). \cr
-  OPP_EFG_PCT \tab character \tab  \cr
-  OPP_FTA_RATE \tab character \tab  \cr
-  OPP_TOV_PCT \tab character \tab  \cr
-  OPP_OREB_PCT \tab character \tab  \cr
+  OPP_EFG_PCT \tab character \tab Opponents' effective field goal percentage (0-1). \cr
+  OPP_FTA_RATE \tab character \tab Opponents' free throw attempts per field goal attempt. \cr
+  OPP_TOV_PCT \tab character \tab Opponents' turnovers as a share of their possessions (0-1). \cr
+  OPP_OREB_PCT \tab character \tab Opponents' offensive rebound percentage (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscorefourfactorsv2")} for the column table.}
 
@@ -379,26 +379,26 @@ A named list of tibbles: \code{sqlPlayersMisc}, \code{sqlTeamsMisc}.
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   NICKNAME \tab character \tab Team or athlete nickname. \cr
-  START_POSITION \tab character \tab  \cr
+  START_POSITION \tab character \tab Starting position: "G", "F" or "C"; blank for a player who did not start. \cr
   COMMENT \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
   MIN \tab character \tab Minutes played. \cr
   PTS_OFF_TOV \tab character \tab Points scored off opponent turnovers. \cr
-  PTS_2ND_CHANCE \tab character \tab  \cr
-  PTS_FB \tab character \tab  \cr
+  PTS_2ND_CHANCE \tab character \tab Second-chance points. \cr
+  PTS_FB \tab character \tab Fast-break points. \cr
   PTS_PAINT \tab character \tab Points scored in the paint. \cr
-  OPP_PTS_OFF_TOV \tab character \tab  \cr
-  OPP_PTS_2ND_CHANCE \tab character \tab  \cr
-  OPP_PTS_FB \tab character \tab  \cr
-  OPP_PTS_PAINT \tab character \tab  \cr
+  OPP_PTS_OFF_TOV \tab character \tab Points opponents scored off turnovers with the player on the court. \cr
+  OPP_PTS_2ND_CHANCE \tab character \tab Second-chance points scored by opponents with the player on the court. \cr
+  OPP_PTS_FB \tab character \tab Fast-break points scored by opponents with the player on the court. \cr
+  OPP_PTS_PAINT \tab character \tab Points opponents scored in the paint with the player on the court. \cr
   BLK \tab character \tab Blocks. \cr
-  BLKA \tab character \tab  \cr
+  BLKA \tab character \tab Shots by the player that opponents blocked. \cr
   PF \tab character \tab Personal fouls. \cr
-  PFD \tab character \tab  \cr
+  PFD \tab character \tab Personal fouls drawn. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscoremiscv2")} for the column table.}
 
@@ -408,22 +408,22 @@ A named list of tibbles: \code{sqlPlayersMisc}, \code{sqlTeamsMisc}.
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   MIN \tab character \tab Minutes played. \cr
   PTS_OFF_TOV \tab character \tab Points scored off opponent turnovers. \cr
-  PTS_2ND_CHANCE \tab character \tab  \cr
-  PTS_FB \tab character \tab  \cr
+  PTS_2ND_CHANCE \tab character \tab Second-chance points. \cr
+  PTS_FB \tab character \tab Fast-break points. \cr
   PTS_PAINT \tab character \tab Points scored in the paint. \cr
-  OPP_PTS_OFF_TOV \tab character \tab  \cr
-  OPP_PTS_2ND_CHANCE \tab character \tab  \cr
-  OPP_PTS_FB \tab character \tab  \cr
-  OPP_PTS_PAINT \tab character \tab  \cr
+  OPP_PTS_OFF_TOV \tab character \tab Points opponents scored off turnovers. \cr
+  OPP_PTS_2ND_CHANCE \tab character \tab Second-chance points scored by opponents. \cr
+  OPP_PTS_FB \tab character \tab Fast-break points scored by opponents. \cr
+  OPP_PTS_PAINT \tab character \tab Points opponents scored in the paint. \cr
   BLK \tab character \tab Blocks. \cr
-  BLKA \tab character \tab  \cr
+  BLKA \tab character \tab Shots by the team that opponents blocked. \cr
   PF \tab character \tab Personal fouls. \cr
-  PFD \tab character \tab  \cr
+  PFD \tab character \tab Personal fouls drawn. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscoremiscv2")} for the column table.}
 
@@ -435,29 +435,29 @@ A named list of tibbles: \code{sqlPlayersScoring}, \code{sqlTeamsScoring}.
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   NICKNAME \tab character \tab Team or athlete nickname. \cr
-  START_POSITION \tab character \tab  \cr
+  START_POSITION \tab character \tab Starting position: "G", "F" or "C"; blank for a player who did not start. \cr
   COMMENT \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
   MIN \tab character \tab Minutes played. \cr
-  PCT_FGA_2PT \tab character \tab  \cr
-  PCT_FGA_3PT \tab character \tab  \cr
-  PCT_PTS_2PT \tab character \tab  \cr
-  PCT_PTS_2PT_MR \tab character \tab  \cr
-  PCT_PTS_3PT \tab character \tab  \cr
-  PCT_PTS_FB \tab character \tab  \cr
-  PCT_PTS_FT \tab character \tab  \cr
-  PCT_PTS_OFF_TOV \tab character \tab  \cr
-  PCT_PTS_PAINT \tab character \tab  \cr
-  PCT_AST_2PM \tab character \tab  \cr
-  PCT_UAST_2PM \tab character \tab  \cr
-  PCT_AST_3PM \tab character \tab  \cr
-  PCT_UAST_3PM \tab character \tab  \cr
-  PCT_AST_FGM \tab character \tab  \cr
-  PCT_UAST_FGM \tab character \tab  \cr
+  PCT_FGA_2PT \tab character \tab Share of field goal attempts that were two-pointers (0-1). \cr
+  PCT_FGA_3PT \tab character \tab Share of field goal attempts that were three-pointers (0-1). \cr
+  PCT_PTS_2PT \tab character \tab Share of points scored on two-pointers (0-1). \cr
+  PCT_PTS_2PT_MR \tab character \tab Share of points scored on mid-range two-pointers (0-1). \cr
+  PCT_PTS_3PT \tab character \tab Share of points scored on three-pointers (0-1). \cr
+  PCT_PTS_FB \tab character \tab Share of points scored on fast breaks (0-1). \cr
+  PCT_PTS_FT \tab character \tab Share of points scored on free throws (0-1). \cr
+  PCT_PTS_OFF_TOV \tab character \tab Share of points scored off turnovers (0-1). \cr
+  PCT_PTS_PAINT \tab character \tab Share of points scored in the paint (0-1). \cr
+  PCT_AST_2PM \tab character \tab Share of made two-point field goals that were assisted (0-1). \cr
+  PCT_UAST_2PM \tab character \tab Share of made two-point field goals that were unassisted (0-1). \cr
+  PCT_AST_3PM \tab character \tab Share of made three-point field goals that were assisted (0-1). \cr
+  PCT_UAST_3PM \tab character \tab Share of made three-point field goals that were unassisted (0-1). \cr
+  PCT_AST_FGM \tab character \tab Share of made field goals that were assisted (0-1). \cr
+  PCT_UAST_FGM \tab character \tab Share of made field goals that were unassisted (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscorescoringv2")} for the column table.}
 
@@ -467,25 +467,25 @@ A named list of tibbles: \code{sqlPlayersScoring}, \code{sqlTeamsScoring}.
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   MIN \tab character \tab Minutes played. \cr
-  PCT_FGA_2PT \tab character \tab  \cr
-  PCT_FGA_3PT \tab character \tab  \cr
-  PCT_PTS_2PT \tab character \tab  \cr
-  PCT_PTS_2PT_MR \tab character \tab  \cr
-  PCT_PTS_3PT \tab character \tab  \cr
-  PCT_PTS_FB \tab character \tab  \cr
-  PCT_PTS_FT \tab character \tab  \cr
-  PCT_PTS_OFF_TOV \tab character \tab  \cr
-  PCT_PTS_PAINT \tab character \tab  \cr
-  PCT_AST_2PM \tab character \tab  \cr
-  PCT_UAST_2PM \tab character \tab  \cr
-  PCT_AST_3PM \tab character \tab  \cr
-  PCT_UAST_3PM \tab character \tab  \cr
-  PCT_AST_FGM \tab character \tab  \cr
-  PCT_UAST_FGM \tab character \tab  \cr
+  PCT_FGA_2PT \tab character \tab Share of field goal attempts that were two-pointers (0-1). \cr
+  PCT_FGA_3PT \tab character \tab Share of field goal attempts that were three-pointers (0-1). \cr
+  PCT_PTS_2PT \tab character \tab Share of points scored on two-pointers (0-1). \cr
+  PCT_PTS_2PT_MR \tab character \tab Share of points scored on mid-range two-pointers (0-1). \cr
+  PCT_PTS_3PT \tab character \tab Share of points scored on three-pointers (0-1). \cr
+  PCT_PTS_FB \tab character \tab Share of points scored on fast breaks (0-1). \cr
+  PCT_PTS_FT \tab character \tab Share of points scored on free throws (0-1). \cr
+  PCT_PTS_OFF_TOV \tab character \tab Share of points scored off turnovers (0-1). \cr
+  PCT_PTS_PAINT \tab character \tab Share of points scored in the paint (0-1). \cr
+  PCT_AST_2PM \tab character \tab Share of made two-point field goals that were assisted (0-1). \cr
+  PCT_UAST_2PM \tab character \tab Share of made two-point field goals that were unassisted (0-1). \cr
+  PCT_AST_3PM \tab character \tab Share of made three-point field goals that were assisted (0-1). \cr
+  PCT_UAST_3PM \tab character \tab Share of made three-point field goals that were unassisted (0-1). \cr
+  PCT_AST_FGM \tab character \tab Share of made field goals that were assisted (0-1). \cr
+  PCT_UAST_FGM \tab character \tab Share of made field goals that were unassisted (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscorescoringv2")} for the column table.}
 
@@ -497,32 +497,32 @@ A named list of tibbles: \code{sqlPlayersUsage}, \code{sqlTeamsUsage}.
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   NICKNAME \tab character \tab Team or athlete nickname. \cr
-  START_POSITION \tab character \tab  \cr
+  START_POSITION \tab character \tab Starting position: "G", "F" or "C"; blank for a player who did not start. \cr
   COMMENT \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
   MIN \tab character \tab Minutes played. \cr
   USG_PCT \tab character \tab Usage percentage (0-1). \cr
-  PCT_FGM \tab character \tab  \cr
-  PCT_FGA \tab character \tab  \cr
-  PCT_FG3M \tab character \tab  \cr
-  PCT_FG3A \tab character \tab  \cr
-  PCT_FTM \tab character \tab  \cr
-  PCT_FTA \tab character \tab  \cr
-  PCT_OREB \tab character \tab  \cr
-  PCT_DREB \tab character \tab  \cr
-  PCT_REB \tab character \tab  \cr
-  PCT_AST \tab character \tab  \cr
-  PCT_TOV \tab character \tab  \cr
-  PCT_STL \tab character \tab  \cr
-  PCT_BLK \tab character \tab  \cr
-  PCT_BLKA \tab character \tab  \cr
-  PCT_PF \tab character \tab  \cr
-  PCT_PFD \tab character \tab  \cr
-  PCT_PTS \tab character \tab  \cr
+  PCT_FGM \tab character \tab Player's share of the team's field goals made while on the court (0-1). \cr
+  PCT_FGA \tab character \tab Player's share of the team's field goal attempts while on the court (0-1). \cr
+  PCT_FG3M \tab character \tab Player's share of the team's three-point field goals made while on the court (0-1). \cr
+  PCT_FG3A \tab character \tab Player's share of the team's three-point field goal attempts while on the court (0-1). \cr
+  PCT_FTM \tab character \tab Player's share of the team's free throws made while on the court (0-1). \cr
+  PCT_FTA \tab character \tab Player's share of the team's free throw attempts while on the court (0-1). \cr
+  PCT_OREB \tab character \tab Player's share of the team's offensive rebounds while on the court (0-1). \cr
+  PCT_DREB \tab character \tab Player's share of the team's defensive rebounds while on the court (0-1). \cr
+  PCT_REB \tab character \tab Player's share of the team's rebounds while on the court (0-1). \cr
+  PCT_AST \tab character \tab Player's share of the team's assists while on the court (0-1). \cr
+  PCT_TOV \tab character \tab Player's share of the team's turnovers while on the court (0-1). \cr
+  PCT_STL \tab character \tab Player's share of the team's steals while on the court (0-1). \cr
+  PCT_BLK \tab character \tab Player's share of the team's blocks while on the court (0-1). \cr
+  PCT_BLKA \tab character \tab Player's share of the team's own shots blocked by opponents while on the court (0-1). \cr
+  PCT_PF \tab character \tab Player's share of the team's personal fouls while on the court (0-1). \cr
+  PCT_PFD \tab character \tab Player's share of the team's personal fouls drawn while on the court (0-1). \cr
+  PCT_PTS \tab character \tab Player's share of the team's points while on the court (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscoreusagev2")} for the column table.}
 
@@ -532,28 +532,28 @@ A named list of tibbles: \code{sqlPlayersUsage}, \code{sqlTeamsUsage}.
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   MIN \tab character \tab Minutes played. \cr
   USG_PCT \tab character \tab Usage percentage (0-1). \cr
-  PCT_FGM \tab character \tab  \cr
-  PCT_FGA \tab character \tab  \cr
-  PCT_FG3M \tab character \tab  \cr
-  PCT_FG3A \tab character \tab  \cr
-  PCT_FTM \tab character \tab  \cr
-  PCT_FTA \tab character \tab  \cr
-  PCT_OREB \tab character \tab  \cr
-  PCT_DREB \tab character \tab  \cr
-  PCT_REB \tab character \tab  \cr
-  PCT_AST \tab character \tab  \cr
-  PCT_TOV \tab character \tab  \cr
-  PCT_STL \tab character \tab  \cr
-  PCT_BLK \tab character \tab  \cr
-  PCT_BLKA \tab character \tab  \cr
-  PCT_PF \tab character \tab  \cr
-  PCT_PFD \tab character \tab  \cr
-  PCT_PTS \tab character \tab  \cr
+  PCT_FGM \tab character \tab Share of the team's field goals made (0-1). \cr
+  PCT_FGA \tab character \tab Share of the team's field goal attempts (0-1). \cr
+  PCT_FG3M \tab character \tab Share of the team's three-point field goals made (0-1). \cr
+  PCT_FG3A \tab character \tab Share of the team's three-point field goal attempts (0-1). \cr
+  PCT_FTM \tab character \tab Share of the team's free throws made (0-1). \cr
+  PCT_FTA \tab character \tab Share of the team's free throw attempts (0-1). \cr
+  PCT_OREB \tab character \tab Share of the team's offensive rebounds (0-1). \cr
+  PCT_DREB \tab character \tab Share of the team's defensive rebounds (0-1). \cr
+  PCT_REB \tab character \tab Share of the team's rebounds (0-1). \cr
+  PCT_AST \tab character \tab Share of the team's assists (0-1). \cr
+  PCT_TOV \tab character \tab Share of the team's turnovers (0-1). \cr
+  PCT_STL \tab character \tab Share of the team's steals (0-1). \cr
+  PCT_BLK \tab character \tab Share of the team's blocks (0-1). \cr
+  PCT_BLKA \tab character \tab Share of the team's own shots blocked by opponents (0-1). \cr
+  PCT_PF \tab character \tab Share of the team's personal fouls (0-1). \cr
+  PCT_PFD \tab character \tab Share of the team's personal fouls drawn (0-1). \cr
+  PCT_PTS \tab character \tab Share of the team's points (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscoreusagev2")} for the column table.}
 
@@ -568,14 +568,14 @@ A named list of tibbles: \code{GameSummary}, \code{OtherStats}, \code{Officials}
   GAME_ID \tab character \tab Unique game identifier. \cr
   GAME_STATUS_ID \tab character \tab Numeric game status identifier. \cr
   GAME_STATUS_TEXT \tab character \tab Game status display text (e.g. 'Final', '4:32 - 4th'). \cr
-  GAMECODE \tab character \tab  \cr
+  GAMECODE \tab character \tab Game date and the away and home team codes, such as "20231024/LALDEN". \cr
   HOME_TEAM_ID \tab character \tab Unique identifier for the home team. \cr
-  VISITOR_TEAM_ID \tab character \tab  \cr
+  VISITOR_TEAM_ID \tab character \tab Id of the visiting team. \cr
   SEASON \tab character \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  LIVE_PERIOD \tab character \tab  \cr
-  LIVE_PC_TIME \tab character \tab  \cr
-  NATL_TV_BROADCASTER_ABBREVIATION \tab character \tab  \cr
-  LIVE_PERIOD_TIME_BCAST \tab character \tab  \cr
+  LIVE_PERIOD \tab character \tab Period the game is in, or the last one played; 5 and above are overtimes. \cr
+  LIVE_PC_TIME \tab character \tab Game clock in the current period; blank once the game is over. \cr
+  NATL_TV_BROADCASTER_ABBREVIATION \tab character \tab National TV broadcaster, such as "TNT"; empty when there is none. \cr
+  LIVE_PERIOD_TIME_BCAST \tab character \tab Period, game clock and national broadcaster in one text, such as "Q4       - TNT". \cr
   WH_STATUS \tab character \tab Wh status. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscoresummaryv2")} for the column table.}
@@ -584,20 +584,20 @@ A named list of tibbles: \code{GameSummary}, \code{OtherStats}, \code{Officials}
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  LEAGUE_ID \tab character \tab League identifier ('10' = WNBA). \cr
+  LEAGUE_ID \tab character \tab League identifier ('00' = NBA, '20' = G League, '15' = Summer League). \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   PTS_PAINT \tab character \tab Points scored in the paint. \cr
-  PTS_2ND_CHANCE \tab character \tab  \cr
-  PTS_FB \tab character \tab  \cr
+  PTS_2ND_CHANCE \tab character \tab Second-chance points. \cr
+  PTS_FB \tab character \tab Fast-break points. \cr
   LARGEST_LEAD \tab character \tab Largest lead during the game. \cr
   LEAD_CHANGES \tab character \tab Lead changes. \cr
   TIMES_TIED \tab character \tab Times tied. \cr
   TEAM_TURNOVERS \tab character \tab Team turnovers (turnovers credited to the team rather than a player). \cr
   TOTAL_TURNOVERS \tab character \tab Total turnovers (player + team). \cr
   TEAM_REBOUNDS \tab character \tab Team rebounds (rebounds credited to the team rather than a player). \cr
-  PTS_OFF_TO \tab character \tab  \cr
+  PTS_OFF_TO \tab character \tab Points scored off turnovers. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscoresummaryv2")} for the column table.}
 
@@ -621,9 +621,9 @@ A named list of tibbles: \code{GameSummary}, \code{OtherStats}, \code{Officials}
   LAST_NAME \tab character \tab Player's last name. \cr
   JERSEY_NUM \tab character \tab Jersey number worn by the player. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscoresummaryv2")} for the column table.}
 
@@ -645,24 +645,24 @@ A named list of tibbles: \code{GameSummary}, \code{OtherStats}, \code{Officials}
   GAME_SEQUENCE \tab character \tab Game sequence. \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY_NAME \tab character \tab  \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY_NAME \tab character \tab City or region of the team, such as "Denver". \cr
   TEAM_NICKNAME \tab character \tab Team nickname. \cr
-  TEAM_WINS_LOSSES \tab character \tab  \cr
-  PTS_QTR1 \tab character \tab  \cr
-  PTS_QTR2 \tab character \tab  \cr
-  PTS_QTR3 \tab character \tab  \cr
-  PTS_QTR4 \tab character \tab  \cr
-  PTS_OT1 \tab character \tab  \cr
-  PTS_OT2 \tab character \tab  \cr
-  PTS_OT3 \tab character \tab  \cr
-  PTS_OT4 \tab character \tab  \cr
-  PTS_OT5 \tab character \tab  \cr
-  PTS_OT6 \tab character \tab  \cr
-  PTS_OT7 \tab character \tab  \cr
-  PTS_OT8 \tab character \tab  \cr
-  PTS_OT9 \tab character \tab  \cr
-  PTS_OT10 \tab character \tab  \cr
+  TEAM_WINS_LOSSES \tab character \tab Season win-loss record of the team after the game, such as "1-0". \cr
+  PTS_QTR1 \tab character \tab Points scored in the first quarter. \cr
+  PTS_QTR2 \tab character \tab Points scored in the second quarter. \cr
+  PTS_QTR3 \tab character \tab Points scored in the third quarter. \cr
+  PTS_QTR4 \tab character \tab Points scored in the fourth quarter. \cr
+  PTS_OT1 \tab character \tab Points scored in overtime 1. \cr
+  PTS_OT2 \tab character \tab Points scored in overtime 2. \cr
+  PTS_OT3 \tab character \tab Points scored in overtime 3. \cr
+  PTS_OT4 \tab character \tab Points scored in overtime 4. \cr
+  PTS_OT5 \tab character \tab Points scored in overtime 5. \cr
+  PTS_OT6 \tab character \tab Points scored in overtime 6. \cr
+  PTS_OT7 \tab character \tab Points scored in overtime 7. \cr
+  PTS_OT8 \tab character \tab Points scored in overtime 8. \cr
+  PTS_OT9 \tab character \tab Points scored in overtime 9. \cr
+  PTS_OT10 \tab character \tab Points scored in overtime 10. \cr
   PTS \tab character \tab Points scored. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscoresummaryv2")} for the column table.}
@@ -672,18 +672,18 @@ A named list of tibbles: \code{GameSummary}, \code{OtherStats}, \code{Officials}
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
-  LAST_GAME_ID \tab character \tab  \cr
-  LAST_GAME_DATE_EST \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_ID \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_CITY \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_NAME \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_ABBREVIATION \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_POINTS \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_ID \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_CITY \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_NAME \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_CITY1 \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_POINTS \tab character \tab  \cr
+  LAST_GAME_ID \tab character \tab Id of the last game the two teams played. \cr
+  LAST_GAME_DATE_EST \tab character \tab Date of that game (Eastern time). \cr
+  LAST_GAME_HOME_TEAM_ID \tab character \tab Id of the home team in the last meeting. \cr
+  LAST_GAME_HOME_TEAM_CITY \tab character \tab City or region of the home team in the last meeting. \cr
+  LAST_GAME_HOME_TEAM_NAME \tab character \tab Nickname of the home team in the last meeting. \cr
+  LAST_GAME_HOME_TEAM_ABBREVIATION \tab character \tab Abbreviation of the home team in the last meeting. \cr
+  LAST_GAME_HOME_TEAM_POINTS \tab character \tab Points the home team scored in the last meeting. \cr
+  LAST_GAME_VISITOR_TEAM_ID \tab character \tab Id of the visiting team in the last meeting. \cr
+  LAST_GAME_VISITOR_TEAM_CITY \tab character \tab City or region of the visiting team in the last meeting. \cr
+  LAST_GAME_VISITOR_TEAM_NAME \tab character \tab Nickname of the visiting team in the last meeting. \cr
+  LAST_GAME_VISITOR_TEAM_CITY1 \tab character \tab Abbreviation of the visiting team in the last meeting, under the name the API gives the column. \cr
+  LAST_GAME_VISITOR_TEAM_POINTS \tab character \tab Points the visiting team scored in the last meeting. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscoresummaryv2")} for the column table.}
 
@@ -693,11 +693,11 @@ A named list of tibbles: \code{GameSummary}, \code{OtherStats}, \code{Officials}
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   HOME_TEAM_ID \tab character \tab Unique identifier for the home team. \cr
-  VISITOR_TEAM_ID \tab character \tab  \cr
+  VISITOR_TEAM_ID \tab character \tab Id of the visiting team. \cr
   GAME_DATE_EST \tab character \tab Game date est. \cr
   HOME_TEAM_WINS \tab character \tab Home team's team wins. \cr
   HOME_TEAM_LOSSES \tab character \tab Home team's team losses. \cr
-  SERIES_LEADER \tab character \tab  \cr
+  SERIES_LEADER \tab character \tab City or region of the team that leads the season series, or "Tied". \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscoresummaryv2")} for the column table.}
 
@@ -725,33 +725,33 @@ A named list of tibbles: \code{PlayerStats}, \code{TeamStats}.
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
-  START_POSITION \tab character \tab  \cr
+  START_POSITION \tab character \tab Starting position: "G", "F" or "C"; blank for a player who did not start. \cr
   COMMENT \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
   MIN \tab character \tab Minutes played. \cr
-  SPD \tab character \tab  \cr
-  DIST \tab character \tab  \cr
-  ORBC \tab character \tab  \cr
-  DRBC \tab character \tab  \cr
-  RBC \tab character \tab  \cr
-  TCHS \tab character \tab  \cr
-  SAST \tab character \tab  \cr
-  FTAST \tab character \tab  \cr
-  PASS \tab character \tab  \cr
+  SPD \tab character \tab Average speed on the court, in miles per hour. \cr
+  DIST \tab character \tab Distance covered, in miles. \cr
+  ORBC \tab character \tab Offensive rebound chances. \cr
+  DRBC \tab character \tab Defensive rebound chances. \cr
+  RBC \tab character \tab Rebound chances, offensive and defensive. \cr
+  TCHS \tab character \tab Touches (times in possession of the ball). \cr
+  SAST \tab character \tab Secondary assists. \cr
+  FTAST \tab character \tab Free throw assists. \cr
+  PASS \tab character \tab Passes the player or team made. \cr
   AST \tab character \tab Assists. \cr
-  CFGM \tab character \tab  \cr
-  CFGA \tab character \tab  \cr
-  CFG_PCT \tab character \tab  \cr
-  UFGM \tab character \tab  \cr
-  UFGA \tab character \tab  \cr
-  UFG_PCT \tab character \tab  \cr
+  CFGM \tab character \tab Contested field goals made. \cr
+  CFGA \tab character \tab Contested field goal attempts. \cr
+  CFG_PCT \tab character \tab Field goal percentage on contested shots (0-1). \cr
+  UFGM \tab character \tab Uncontested field goals made. \cr
+  UFGA \tab character \tab Uncontested field goal attempts. \cr
+  UFG_PCT \tab character \tab Field goal percentage on uncontested shots (0-1). \cr
   FG_PCT \tab character \tab Field goal percentage (0-1). \cr
-  DFGM \tab character \tab  \cr
-  DFGA \tab character \tab  \cr
-  DFG_PCT \tab character \tab  \cr
+  DFGM \tab character \tab Opponent field goals made at the rim while defended by the player. \cr
+  DFGA \tab character \tab Opponent field goal attempts at the rim while defended by the player. \cr
+  DFG_PCT \tab character \tab Opponent field goal percentage at the rim while defended by the player (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscoreplayertrackv2")} for the column table.}
 
@@ -761,29 +761,29 @@ A named list of tibbles: \code{PlayerStats}, \code{TeamStats}.
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   MIN \tab character \tab Minutes played. \cr
-  DIST \tab character \tab  \cr
-  ORBC \tab character \tab  \cr
-  DRBC \tab character \tab  \cr
-  RBC \tab character \tab  \cr
-  TCHS \tab character \tab  \cr
-  SAST \tab character \tab  \cr
-  FTAST \tab character \tab  \cr
-  PASS \tab character \tab  \cr
+  DIST \tab character \tab Distance covered, in miles. \cr
+  ORBC \tab character \tab Offensive rebound chances. \cr
+  DRBC \tab character \tab Defensive rebound chances. \cr
+  RBC \tab character \tab Rebound chances, offensive and defensive. \cr
+  TCHS \tab character \tab Touches (times in possession of the ball). \cr
+  SAST \tab character \tab Secondary assists. \cr
+  FTAST \tab character \tab Free throw assists. \cr
+  PASS \tab character \tab Passes the player or team made. \cr
   AST \tab character \tab Assists. \cr
-  CFGM \tab character \tab  \cr
-  CFGA \tab character \tab  \cr
-  CFG_PCT \tab character \tab  \cr
-  UFGM \tab character \tab  \cr
-  UFGA \tab character \tab  \cr
-  UFG_PCT \tab character \tab  \cr
+  CFGM \tab character \tab Contested field goals made. \cr
+  CFGA \tab character \tab Contested field goal attempts. \cr
+  CFG_PCT \tab character \tab Field goal percentage on contested shots (0-1). \cr
+  UFGM \tab character \tab Uncontested field goals made. \cr
+  UFGA \tab character \tab Uncontested field goal attempts. \cr
+  UFG_PCT \tab character \tab Field goal percentage on uncontested shots (0-1). \cr
   FG_PCT \tab character \tab Field goal percentage (0-1). \cr
-  DFGM \tab character \tab  \cr
-  DFGA \tab character \tab  \cr
-  DFG_PCT \tab character \tab  \cr
+  DFGM \tab character \tab Opponent field goals made at the rim while defended by the team. \cr
+  DFGA \tab character \tab Opponent field goal attempts at the rim while defended by the team. \cr
+  DFG_PCT \tab character \tab Opponent field goal percentage at the rim while defended by the team (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscoreplayertrackv2")} for the column table.}
 
@@ -793,20 +793,20 @@ A named list of tibbles: \code{HustleStatsAvailable}, \code{PlayerStats}, \code{
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  LEAGUE_ID \tab character \tab League identifier ('10' = WNBA). \cr
+  LEAGUE_ID \tab character \tab League identifier ('00' = NBA, '20' = G League, '15' = Summer League). \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   PTS_PAINT \tab character \tab Points scored in the paint. \cr
-  PTS_2ND_CHANCE \tab character \tab  \cr
-  PTS_FB \tab character \tab  \cr
+  PTS_2ND_CHANCE \tab character \tab Second-chance points. \cr
+  PTS_FB \tab character \tab Fast-break points. \cr
   LARGEST_LEAD \tab character \tab Largest lead during the game. \cr
   LEAD_CHANGES \tab character \tab Lead changes. \cr
   TIMES_TIED \tab character \tab Times tied. \cr
   TEAM_TURNOVERS \tab character \tab Team turnovers (turnovers credited to the team rather than a player). \cr
   TOTAL_TURNOVERS \tab character \tab Total turnovers (player + team). \cr
   TEAM_REBOUNDS \tab character \tab Team rebounds (rebounds credited to the team rather than a player). \cr
-  PTS_OFF_TO \tab character \tab  \cr
+  PTS_OFF_TO \tab character \tab Points scored off turnovers. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_hustlestatsboxscore")} for the column table.}
 
@@ -816,11 +816,11 @@ A named list of tibbles: \code{HustleStatsAvailable}, \code{PlayerStats}, \code{
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
-  START_POSITION \tab character \tab  \cr
+  START_POSITION \tab character \tab Starting position: "G", "F" or "C"; blank for a player who did not start. \cr
   COMMENT \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
   MINUTES \tab character \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   PTS \tab character \tab Points scored. \cr
@@ -830,14 +830,14 @@ A named list of tibbles: \code{HustleStatsAvailable}, \code{PlayerStats}, \code{
   DEFLECTIONS \tab character \tab Defensive deflections. \cr
   CHARGES_DRAWN \tab character \tab Charges drawn. \cr
   SCREEN_ASSISTS \tab character \tab Screen assists (resulting in a basket). \cr
-  SCREEN_AST_PTS \tab character \tab  \cr
-  OFF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
-  DEF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
+  SCREEN_AST_PTS \tab character \tab Points teammates scored off screen assists. \cr
+  OFF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on offense. \cr
+  DEF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on defense. \cr
   LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered. \cr
-  OFF_BOXOUTS \tab character \tab  \cr
-  DEF_BOXOUTS \tab character \tab  \cr
-  BOX_OUT_PLAYER_TEAM_REBS \tab character \tab  \cr
-  BOX_OUT_PLAYER_REBS \tab character \tab  \cr
+  OFF_BOXOUTS \tab character \tab Box-outs on offense. \cr
+  DEF_BOXOUTS \tab character \tab Box-outs on defense. \cr
+  BOX_OUT_PLAYER_TEAM_REBS \tab character \tab Box-outs by the player that ended in a rebound for the team. \cr
+  BOX_OUT_PLAYER_REBS \tab character \tab Box-outs by the player that ended in a rebound for the player boxing out. \cr
   BOX_OUTS \tab character \tab Box-outs executed. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_hustlestatsboxscore")} for the column table.}
@@ -848,9 +848,9 @@ A named list of tibbles: \code{HustleStatsAvailable}, \code{PlayerStats}, \code{
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   MINUTES \tab character \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   PTS \tab character \tab Points scored. \cr
   CONTESTED_SHOTS \tab character \tab Defensively contested shots. \cr
@@ -859,14 +859,14 @@ A named list of tibbles: \code{HustleStatsAvailable}, \code{PlayerStats}, \code{
   DEFLECTIONS \tab character \tab Defensive deflections. \cr
   CHARGES_DRAWN \tab character \tab Charges drawn. \cr
   SCREEN_ASSISTS \tab character \tab Screen assists (resulting in a basket). \cr
-  SCREEN_AST_PTS \tab character \tab  \cr
-  OFF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
-  DEF_LOOSE_BALLS_RECOVERED \tab character \tab  \cr
+  SCREEN_AST_PTS \tab character \tab Points teammates scored off screen assists. \cr
+  OFF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on offense. \cr
+  DEF_LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered on defense. \cr
   LOOSE_BALLS_RECOVERED \tab character \tab Loose balls recovered. \cr
-  OFF_BOXOUTS \tab character \tab  \cr
-  DEF_BOXOUTS \tab character \tab  \cr
-  BOX_OUT_PLAYER_TEAM_REBS \tab character \tab  \cr
-  BOX_OUT_PLAYER_REBS \tab character \tab  \cr
+  OFF_BOXOUTS \tab character \tab Box-outs on offense. \cr
+  DEF_BOXOUTS \tab character \tab Box-outs on defense. \cr
+  BOX_OUT_PLAYER_TEAM_REBS \tab character \tab Box-outs by the team that ended in a rebound for the team. \cr
+  BOX_OUT_PLAYER_REBS \tab character \tab Box-outs by the team that ended in a rebound for the player boxing out. \cr
   BOX_OUTS \tab character \tab Box-outs executed. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_hustlestatsboxscore")} for the column table.}

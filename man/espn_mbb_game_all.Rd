@@ -77,7 +77,7 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}, \code{Team}, \code{Play
   home_team_abbrev \tab character \tab Home team three-letter abbreviation. \cr
   home_team_logo \tab character \tab Home team logo URL. \cr
   home_team_logo_dark \tab character \tab Home team logo URL for dark backgrounds. \cr
-  home_team_full_name \tab character \tab Full home team name (e.g. 'Las Vegas Aces'). \cr
+  home_team_full_name \tab character \tab Full home team name (e.g. 'Duke Blue Devils'). \cr
   home_team_color \tab character \tab Home team primary color (hex). \cr
   home_team_alternate_color \tab character \tab Home team alternate color (hex). \cr
   home_team_score \tab integer \tab Home team's score. \cr
@@ -89,7 +89,7 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}, \code{Team}, \code{Play
   away_team_abbrev \tab character \tab Away team three-letter abbreviation. \cr
   away_team_logo \tab character \tab Away team logo URL. \cr
   away_team_logo_dark \tab character \tab Away team logo URL for dark backgrounds. \cr
-  away_team_full_name \tab character \tab Full away team name (e.g. 'Las Vegas Aces'). \cr
+  away_team_full_name \tab character \tab Full away team name (e.g. 'Duke Blue Devils'). \cr
   away_team_color \tab character \tab Away team primary color (hex). \cr
   away_team_alternate_color \tab character \tab Away team alternate color (hex). \cr
   away_team_score \tab integer \tab Away team's score. \cr
@@ -97,7 +97,7 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}, \code{Team}, \code{Play
   away_team_record \tab character \tab Away team's win-loss record. \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   game_play_number \tab integer \tab 1-based position of the play in the game's play array. \cr
@@ -125,17 +125,17 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}, \code{Team}, \code{Play
   col_name \tab types \tab description \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   team_id \tab integer \tab Unique team identifier. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'duke-blue-devils'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Duke Blue Devils'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'DUKE'). \cr
   team_display_name \tab character \tab Full team display name. \cr
-  team_short_display_name \tab character \tab Short team display name (e.g. 'Aces'). \cr
+  team_short_display_name \tab character \tab Short team display name (e.g. 'Duke'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_alternate_color \tab character \tab Team alternate color (hex without leading '#'). \cr
   team_logo \tab character \tab Team logo image URL. \cr
@@ -186,15 +186,15 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}, \code{Team}, \code{Play
   col_name \tab types \tab description \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   athlete_id \tab integer \tab Unique athlete identifier (ESPN). \cr
   athlete_display_name \tab character \tab Athlete display name (full). \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Duke Blue Devils'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_short_display_name \tab character \tab Short team display name (e.g. 'Aces'). \cr
+  team_short_display_name \tab character \tab Short team display name (e.g. 'Duke'). \cr
   minutes \tab numeric \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   field_goals_made \tab integer \tab Field goals made (2-pt + 3-pt). \cr
   field_goals_attempted \tab integer \tab Field goal attempts (2-pt + 3-pt). \cr
@@ -222,9 +222,9 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}, \code{Team}, \code{Play
   athlete_position_abbreviation \tab character \tab Athlete position abbreviation (G / F / C). \cr
   team_display_name \tab character \tab Full team display name. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'duke-blue-devils'). \cr
   team_logo \tab character \tab Team logo image URL. \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'DUKE'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_alternate_color \tab character \tab Team alternate color (hex without leading '#'). \cr
   home_away \tab character \tab Game venue label ('home' or 'away'). \cr
@@ -276,7 +276,7 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}.
   home_team_abbrev \tab character \tab Home team three-letter abbreviation. \cr
   home_team_logo \tab character \tab Home team logo URL. \cr
   home_team_logo_dark \tab character \tab Home team logo URL for dark backgrounds. \cr
-  home_team_full_name \tab character \tab Full home team name (e.g. 'Las Vegas Aces'). \cr
+  home_team_full_name \tab character \tab Full home team name (e.g. 'Duke Blue Devils'). \cr
   home_team_color \tab character \tab Home team primary color (hex). \cr
   home_team_alternate_color \tab character \tab Home team alternate color (hex). \cr
   home_team_score \tab integer \tab Home team's score. \cr
@@ -288,7 +288,7 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}.
   away_team_abbrev \tab character \tab Away team three-letter abbreviation. \cr
   away_team_logo \tab character \tab Away team logo URL. \cr
   away_team_logo_dark \tab character \tab Away team logo URL for dark backgrounds. \cr
-  away_team_full_name \tab character \tab Full away team name (e.g. 'Las Vegas Aces'). \cr
+  away_team_full_name \tab character \tab Full away team name (e.g. 'Duke Blue Devils'). \cr
   away_team_color \tab character \tab Away team primary color (hex). \cr
   away_team_alternate_color \tab character \tab Away team alternate color (hex). \cr
   away_team_score \tab integer \tab Away team's score. \cr
@@ -296,7 +296,7 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}.
   away_team_record \tab character \tab Away team's win-loss record. \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   game_play_number \tab integer \tab 1-based position of the play in the game's play array. \cr
@@ -326,17 +326,17 @@ A named list of \code{hoopR_data} tibbles: \code{Team}.
   col_name \tab types \tab description \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   team_id \tab integer \tab Unique team identifier. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'duke-blue-devils'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Duke Blue Devils'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'DUKE'). \cr
   team_display_name \tab character \tab Full team display name. \cr
-  team_short_display_name \tab character \tab Short team display name (e.g. 'Aces'). \cr
+  team_short_display_name \tab character \tab Short team display name (e.g. 'Duke'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_alternate_color \tab character \tab Team alternate color (hex without leading '#'). \cr
   team_logo \tab character \tab Team logo image URL. \cr
@@ -389,15 +389,15 @@ A named list of \code{hoopR_data} tibbles: \code{Player}.
   col_name \tab types \tab description \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   athlete_id \tab integer \tab Unique athlete identifier (ESPN). \cr
   athlete_display_name \tab character \tab Athlete display name (full). \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Duke Blue Devils'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_short_display_name \tab character \tab Short team display name (e.g. 'Aces'). \cr
+  team_short_display_name \tab character \tab Short team display name (e.g. 'Duke'). \cr
   minutes \tab numeric \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   field_goals_made \tab integer \tab Field goals made (2-pt + 3-pt). \cr
   field_goals_attempted \tab integer \tab Field goal attempts (2-pt + 3-pt). \cr
@@ -425,9 +425,9 @@ A named list of \code{hoopR_data} tibbles: \code{Player}.
   athlete_position_abbreviation \tab character \tab Athlete position abbreviation (G / F / C). \cr
   team_display_name \tab character \tab Full team display name. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'duke-blue-devils'). \cr
   team_logo \tab character \tab Team logo image URL. \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'DUKE'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_alternate_color \tab character \tab Team alternate color (hex without leading '#'). \cr
   home_away \tab character \tab Game venue label ('home' or 'away'). \cr
@@ -502,13 +502,13 @@ A \code{hoopR_data} tibble with one row per athlete on a game roster.
   team_guid \tab character \tab ESPN team GUID. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
   team_sdr \tab integer \tab ESPN team SDR identifier. \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'duke-blue-devils'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Duke Blue Devils'). \cr
   team_nickname \tab character \tab Team nickname. \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'DUKE'). \cr
   team_display_name \tab character \tab Full team display name. \cr
-  team_short_display_name \tab character \tab Short team display name (e.g. 'Aces'). \cr
+  team_short_display_name \tab character \tab Short team display name (e.g. 'Duke'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_alternate_color \tab character \tab Team alternate color (hex without leading '#'). \cr
   is_active \tab logical \tab Is active. \cr
@@ -628,7 +628,7 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}, \code{Team}, \code{Play
   home_team_abbrev \tab character \tab Home team three-letter abbreviation. \cr
   home_team_logo \tab character \tab Home team logo URL. \cr
   home_team_logo_dark \tab character \tab Home team logo URL for dark backgrounds. \cr
-  home_team_full_name \tab character \tab Full home team name (e.g. 'Las Vegas Aces'). \cr
+  home_team_full_name \tab character \tab Full home team name (e.g. 'Boston Celtics'). \cr
   home_team_color \tab character \tab Home team primary color (hex). \cr
   home_team_alternate_color \tab character \tab Home team alternate color (hex). \cr
   home_team_score \tab integer \tab Home team's score. \cr
@@ -640,7 +640,7 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}, \code{Team}, \code{Play
   away_team_abbrev \tab character \tab Away team three-letter abbreviation. \cr
   away_team_logo \tab character \tab Away team logo URL. \cr
   away_team_logo_dark \tab character \tab Away team logo URL for dark backgrounds. \cr
-  away_team_full_name \tab character \tab Full away team name (e.g. 'Las Vegas Aces'). \cr
+  away_team_full_name \tab character \tab Full away team name (e.g. 'Boston Celtics'). \cr
   away_team_color \tab character \tab Away team primary color (hex). \cr
   away_team_alternate_color \tab character \tab Away team alternate color (hex). \cr
   away_team_score \tab integer \tab Away team's score. \cr
@@ -648,7 +648,7 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}, \code{Team}, \code{Play
   away_team_record \tab character \tab Away team's win-loss record. \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   game_play_number \tab integer \tab 1-based position of the play in the game's play array. \cr
@@ -681,17 +681,17 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}, \code{Team}, \code{Play
   col_name \tab types \tab description \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   team_id \tab integer \tab Unique team identifier. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   team_display_name \tab character \tab Full team display name. \cr
-  team_short_display_name \tab character \tab Short team display name (e.g. 'Aces'). \cr
+  team_short_display_name \tab character \tab Short team display name (e.g. 'Celtics'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_alternate_color \tab character \tab Team alternate color (hex without leading '#'). \cr
   team_logo \tab character \tab Team logo image URL. \cr
@@ -745,15 +745,15 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}, \code{Team}, \code{Play
   col_name \tab types \tab description \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   athlete_id \tab integer \tab Unique athlete identifier (ESPN). \cr
   athlete_display_name \tab character \tab Athlete display name (full). \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_short_display_name \tab character \tab Short team display name (e.g. 'Aces'). \cr
+  team_short_display_name \tab character \tab Short team display name (e.g. 'Celtics'). \cr
   minutes \tab numeric \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   field_goals_made \tab integer \tab Field goals made (2-pt + 3-pt). \cr
   field_goals_attempted \tab integer \tab Field goal attempts (2-pt + 3-pt). \cr
@@ -783,9 +783,9 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}, \code{Team}, \code{Play
   athlete_position_abbreviation \tab character \tab Athlete position abbreviation (G / F / C). \cr
   team_display_name \tab character \tab Full team display name. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   team_logo \tab character \tab Team logo image URL. \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_alternate_color \tab character \tab Team alternate color (hex without leading '#'). \cr
   home_away \tab character \tab Game venue label ('home' or 'away'). \cr
@@ -838,7 +838,7 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}.
   home_team_abbrev \tab character \tab Home team three-letter abbreviation. \cr
   home_team_logo \tab character \tab Home team logo URL. \cr
   home_team_logo_dark \tab character \tab Home team logo URL for dark backgrounds. \cr
-  home_team_full_name \tab character \tab Full home team name (e.g. 'Las Vegas Aces'). \cr
+  home_team_full_name \tab character \tab Full home team name (e.g. 'Boston Celtics'). \cr
   home_team_color \tab character \tab Home team primary color (hex). \cr
   home_team_alternate_color \tab character \tab Home team alternate color (hex). \cr
   home_team_score \tab integer \tab Home team's score. \cr
@@ -850,7 +850,7 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}.
   away_team_abbrev \tab character \tab Away team three-letter abbreviation. \cr
   away_team_logo \tab character \tab Away team logo URL. \cr
   away_team_logo_dark \tab character \tab Away team logo URL for dark backgrounds. \cr
-  away_team_full_name \tab character \tab Full away team name (e.g. 'Las Vegas Aces'). \cr
+  away_team_full_name \tab character \tab Full away team name (e.g. 'Boston Celtics'). \cr
   away_team_color \tab character \tab Away team primary color (hex). \cr
   away_team_alternate_color \tab character \tab Away team alternate color (hex). \cr
   away_team_score \tab integer \tab Away team's score. \cr
@@ -858,7 +858,7 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}.
   away_team_record \tab character \tab Away team's win-loss record. \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   game_play_number \tab integer \tab 1-based position of the play in the game's play array. \cr
@@ -893,17 +893,17 @@ A named list of \code{hoopR_data} tibbles: \code{Team}.
   col_name \tab types \tab description \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   team_id \tab integer \tab Unique team identifier. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   team_display_name \tab character \tab Full team display name. \cr
-  team_short_display_name \tab character \tab Short team display name (e.g. 'Aces'). \cr
+  team_short_display_name \tab character \tab Short team display name (e.g. 'Celtics'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_alternate_color \tab character \tab Team alternate color (hex without leading '#'). \cr
   team_logo \tab character \tab Team logo image URL. \cr
@@ -959,15 +959,15 @@ A named list of \code{hoopR_data} tibbles: \code{Player}.
   col_name \tab types \tab description \cr
   game_id \tab integer \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   game_date \tab Date \tab Game date (YYYY-MM-DD). \cr
   game_date_time \tab POSIXct \tab Game start date/time (ISO 8601). \cr
   athlete_id \tab integer \tab Unique athlete identifier (ESPN). \cr
   athlete_display_name \tab character \tab Athlete display name (full). \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_short_display_name \tab character \tab Short team display name (e.g. 'Aces'). \cr
+  team_short_display_name \tab character \tab Short team display name (e.g. 'Celtics'). \cr
   minutes \tab numeric \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   field_goals_made \tab integer \tab Field goals made (2-pt + 3-pt). \cr
   field_goals_attempted \tab integer \tab Field goal attempts (2-pt + 3-pt). \cr
@@ -997,9 +997,9 @@ A named list of \code{hoopR_data} tibbles: \code{Player}.
   athlete_position_abbreviation \tab character \tab Athlete position abbreviation (G / F / C). \cr
   team_display_name \tab character \tab Full team display name. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   team_logo \tab character \tab Team logo image URL. \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_alternate_color \tab character \tab Team alternate color (hex without leading '#'). \cr
   home_away \tab character \tab Game venue label ('home' or 'away'). \cr
@@ -1087,12 +1087,12 @@ A \code{hoopR_data} tibble with one row per athlete on a game roster.
   team_id \tab integer \tab Unique team identifier. \cr
   team_guid \tab character \tab ESPN team GUID. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   team_display_name \tab character \tab Full team display name. \cr
-  team_short_display_name \tab character \tab Short team display name (e.g. 'Aces'). \cr
+  team_short_display_name \tab character \tab Short team display name (e.g. 'Celtics'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_alternate_color \tab character \tab Team alternate color (hex without leading '#'). \cr
   team_is_active \tab logical \tab TRUE if the team is currently active. \cr

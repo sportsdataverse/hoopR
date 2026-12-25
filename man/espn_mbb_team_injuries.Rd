@@ -30,8 +30,8 @@ A named list of \code{hoopR_data} tibbles: \code{Injuries}.
   date \tab character \tab Date in YYYY-MM-DD format. \cr
   type \tab character \tab Record type / category. \cr
   side \tab character \tab Side of the body, such as Left or Right. \cr
-  returns_at \tab character \tab  \cr
-  short_comment \tab character \tab  \cr
+  returns_at \tab character \tab Date ESPN expects the player back, as "YYYY-MM-DD". \cr
+  short_comment \tab character \tab One-sentence note on the injury. \cr
   long_comment \tab character \tab Long-form play / event comment. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_team_injuries")} for the column table.}
@@ -52,8 +52,8 @@ A named list of \code{hoopR_data} tibbles: \code{Injuries}.
   date \tab character \tab Date in YYYY-MM-DD format. \cr
   type \tab character \tab Record type / category. \cr
   side \tab character \tab Side of the body, such as Left or Right. \cr
-  returns_at \tab character \tab  \cr
-  short_comment \tab character \tab  \cr
+  returns_at \tab character \tab Date ESPN expects the player back, as "YYYY-MM-DD". \cr
+  short_comment \tab character \tab One-sentence note on the injury. \cr
   long_comment \tab character \tab Long-form play / event comment. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_team_injuries")} for the column table.}

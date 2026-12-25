@@ -87,34 +87,34 @@ A named list of tibbles: \code{GameByGameStats}, \code{TotalPlayerStats}.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  DATE_EST \tab character \tab  \cr
-  VISITOR_TEAM \tab character \tab  \cr
+  DATE_EST \tab character \tab Date of the game (Eastern time). \cr
+  VISITOR_TEAM \tab character \tab Nickname of the visiting team. \cr
   HOME_TEAM \tab character \tab Home team's team. \cr
   GP \tab character \tab Games played. \cr
   GS \tab character \tab Games started. \cr
-  ACTUAL_MINUTES \tab character \tab  \cr
-  ACTUAL_SECONDS \tab character \tab  \cr
+  ACTUAL_MINUTES \tab character \tab Whole minutes played. \cr
+  ACTUAL_SECONDS \tab character \tab Seconds played beyond the whole minutes in \code{ACTUAL_MINUTES}. \cr
   FG \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
   FG_PCT \tab character \tab Field goal percentage (0-1). \cr
-  FG3 \tab character \tab  \cr
+  FG3 \tab character \tab Three-point field goals made. \cr
   FG3A \tab character \tab Three-point field goal attempts. \cr
   FG3_PCT \tab character \tab Three-point field goal percentage (0-1). \cr
-  FT \tab character \tab  \cr
+  FT \tab character \tab Free throws made. \cr
   FTA \tab character \tab Free throw attempts. \cr
   FT_PCT \tab character \tab Free throw percentage (0-1). \cr
-  OFF_REB \tab character \tab  \cr
-  DEF_REB \tab character \tab  \cr
-  TOT_REB \tab character \tab  \cr
-  AVG_TOT_REB \tab character \tab  \cr
+  OFF_REB \tab character \tab Offensive rebounds. \cr
+  DEF_REB \tab character \tab Defensive rebounds. \cr
+  TOT_REB \tab character \tab Total rebounds. \cr
+  AVG_TOT_REB \tab character \tab Average rebounds per game over the games requested. \cr
   AST \tab character \tab Assists. \cr
   PF \tab character \tab Personal fouls. \cr
-  DQ \tab character \tab  \cr
+  DQ \tab character \tab Disqualifications (fouling out). \cr
   STL \tab character \tab Steals. \cr
   TURNOVERS \tab character \tab Total turnovers. \cr
   BLK \tab character \tab Blocks. \cr
   PTS \tab character \tab Points scored. \cr
-  AVG_PTS \tab character \tab  \cr
+  AVG_PTS \tab character \tab Average points per game over the games requested. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_cumestatsplayer")} for the column table.}
 
@@ -122,54 +122,54 @@ A named list of tibbles: \code{GameByGameStats}, \code{TotalPlayerStats}.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  DISPLAY_FI_LAST \tab character \tab  \cr
+  DISPLAY_FI_LAST \tab character \tab First initial and last name, such as "L. James". \cr
   PERSON_ID \tab character \tab Unique player identifier (V3 endpoints). \cr
   JERSEY_NUM \tab character \tab Jersey number worn by the player. \cr
   GP \tab character \tab Games played. \cr
   GS \tab character \tab Games started. \cr
-  ACTUAL_MINUTES \tab character \tab  \cr
-  ACTUAL_SECONDS \tab character \tab  \cr
+  ACTUAL_MINUTES \tab character \tab Whole minutes played. \cr
+  ACTUAL_SECONDS \tab character \tab Seconds played beyond the whole minutes in \code{ACTUAL_MINUTES}. \cr
   FG \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
   FG_PCT \tab character \tab Field goal percentage (0-1). \cr
-  FG3 \tab character \tab  \cr
+  FG3 \tab character \tab Three-point field goals made. \cr
   FG3A \tab character \tab Three-point field goal attempts. \cr
   FG3_PCT \tab character \tab Three-point field goal percentage (0-1). \cr
-  FT \tab character \tab  \cr
+  FT \tab character \tab Free throws made. \cr
   FTA \tab character \tab Free throw attempts. \cr
   FT_PCT \tab character \tab Free throw percentage (0-1). \cr
-  OFF_REB \tab character \tab  \cr
-  DEF_REB \tab character \tab  \cr
-  TOT_REB \tab character \tab  \cr
+  OFF_REB \tab character \tab Offensive rebounds. \cr
+  DEF_REB \tab character \tab Defensive rebounds. \cr
+  TOT_REB \tab character \tab Total rebounds. \cr
   AST \tab character \tab Assists. \cr
   PF \tab character \tab Personal fouls. \cr
-  DQ \tab character \tab  \cr
+  DQ \tab character \tab Disqualifications (fouling out). \cr
   STL \tab character \tab Steals. \cr
   TURNOVERS \tab character \tab Total turnovers. \cr
   BLK \tab character \tab Blocks. \cr
   PTS \tab character \tab Points scored. \cr
-  MAX_ACTUAL_MINUTES \tab character \tab  \cr
-  MAX_ACTUAL_SECONDS \tab character \tab  \cr
-  MAX_REB \tab character \tab  \cr
-  MAX_AST \tab character \tab  \cr
-  MAX_STL \tab character \tab  \cr
-  MAX_TURNOVERS \tab character \tab  \cr
-  MAX_BLK \tab character \tab  \cr
-  MAX_PTS \tab character \tab  \cr
-  AVG_ACTUAL_MINUTES \tab character \tab  \cr
-  AVG_ACTUAL_SECONDS \tab character \tab  \cr
-  AVG_TOT_REB \tab character \tab  \cr
-  AVG_AST \tab character \tab  \cr
-  AVG_STL \tab character \tab  \cr
+  MAX_ACTUAL_MINUTES \tab character \tab Most whole minutes played in one of the games. \cr
+  MAX_ACTUAL_SECONDS \tab character \tab Seconds beyond the whole minutes in \code{MAX_ACTUAL_MINUTES}. \cr
+  MAX_REB \tab character \tab Most rebounds in one of the games. \cr
+  MAX_AST \tab character \tab Most assists in one of the games. \cr
+  MAX_STL \tab character \tab Most steals in one of the games. \cr
+  MAX_TURNOVERS \tab character \tab Most turnovers in one of the games. \cr
+  MAX_BLK \tab character \tab Most blocks in one of the games. \cr
+  MAX_PTS \tab character \tab Most points in one of the games. \cr
+  AVG_ACTUAL_MINUTES \tab character \tab Whole minutes of the average playing time per game. \cr
+  AVG_ACTUAL_SECONDS \tab character \tab Seconds of the average playing time beyond \code{AVG_ACTUAL_MINUTES}. \cr
+  AVG_TOT_REB \tab character \tab Average rebounds per game over the games requested. \cr
+  AVG_AST \tab character \tab Average assists per game over the games requested. \cr
+  AVG_STL \tab character \tab Average steals per game over the games requested. \cr
   AVG_TURNOVERS \tab character \tab The average turnovers committed per game. \cr
-  AVG_BLK \tab character \tab  \cr
-  AVG_PTS \tab character \tab  \cr
-  PER_MIN_TOT_REB \tab character \tab  \cr
-  PER_MIN_AST \tab character \tab  \cr
-  PER_MIN_STL \tab character \tab  \cr
-  PER_MIN_TURNOVERS \tab character \tab  \cr
-  PER_MIN_BLK \tab character \tab  \cr
-  PER_MIN_PTS \tab character \tab  \cr
+  AVG_BLK \tab character \tab Average blocks per game over the games requested. \cr
+  AVG_PTS \tab character \tab Average points per game over the games requested. \cr
+  PER_MIN_TOT_REB \tab character \tab Rebounds per 48 minutes played. \cr
+  PER_MIN_AST \tab character \tab Assists per 48 minutes played. \cr
+  PER_MIN_STL \tab character \tab Steals per 48 minutes played. \cr
+  PER_MIN_TURNOVERS \tab character \tab Turnovers per 48 minutes played. \cr
+  PER_MIN_BLK \tab character \tab Blocks per 48 minutes played. \cr
+  PER_MIN_PTS \tab character \tab Points per 48 minutes played. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_cumestatsplayer")} for the column table.}
 
@@ -196,49 +196,49 @@ A named list of tibbles: \code{GameByGameStats}, \code{TotalTeamStats}.
   TEAM_ID \tab character \tab Unique team identifier. \cr
   GP \tab character \tab Games played. \cr
   GS \tab character \tab Games started. \cr
-  ACTUAL_MINUTES \tab character \tab  \cr
-  ACTUAL_SECONDS \tab character \tab  \cr
+  ACTUAL_MINUTES \tab character \tab Whole minutes played. \cr
+  ACTUAL_SECONDS \tab character \tab Seconds played beyond the whole minutes in \code{ACTUAL_MINUTES}. \cr
   FG \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
   FG_PCT \tab character \tab Field goal percentage (0-1). \cr
-  FG3 \tab character \tab  \cr
+  FG3 \tab character \tab Three-point field goals made. \cr
   FG3A \tab character \tab Three-point field goal attempts. \cr
   FG3_PCT \tab character \tab Three-point field goal percentage (0-1). \cr
-  FT \tab character \tab  \cr
+  FT \tab character \tab Free throws made. \cr
   FTA \tab character \tab Free throw attempts. \cr
   FT_PCT \tab character \tab Free throw percentage (0-1). \cr
-  OFF_REB \tab character \tab  \cr
-  DEF_REB \tab character \tab  \cr
-  TOT_REB \tab character \tab  \cr
+  OFF_REB \tab character \tab Offensive rebounds. \cr
+  DEF_REB \tab character \tab Defensive rebounds. \cr
+  TOT_REB \tab character \tab Total rebounds. \cr
   AST \tab character \tab Assists. \cr
   PF \tab character \tab Personal fouls. \cr
-  DQ \tab character \tab  \cr
+  DQ \tab character \tab Disqualifications (fouling out). \cr
   STL \tab character \tab Steals. \cr
   TURNOVERS \tab character \tab Total turnovers. \cr
   BLK \tab character \tab Blocks. \cr
   PTS \tab character \tab Points scored. \cr
-  MAX_ACTUAL_MINUTES \tab character \tab  \cr
-  MAX_ACTUAL_SECONDS \tab character \tab  \cr
-  MAX_REB \tab character \tab  \cr
-  MAX_AST \tab character \tab  \cr
-  MAX_STL \tab character \tab  \cr
-  MAX_TURNOVERS \tab character \tab  \cr
-  MAX_BLKP \tab character \tab  \cr
-  MAX_PTS \tab character \tab  \cr
-  AVG_ACTUAL_MINUTES \tab character \tab  \cr
-  AVG_ACTUAL_SECONDS \tab character \tab  \cr
-  AVG_REB \tab character \tab  \cr
-  AVG_AST \tab character \tab  \cr
-  AVG_STL \tab character \tab  \cr
+  MAX_ACTUAL_MINUTES \tab character \tab Most whole minutes played in one of the games. \cr
+  MAX_ACTUAL_SECONDS \tab character \tab Seconds beyond the whole minutes in \code{MAX_ACTUAL_MINUTES}. \cr
+  MAX_REB \tab character \tab Most rebounds in one of the games. \cr
+  MAX_AST \tab character \tab Most assists in one of the games. \cr
+  MAX_STL \tab character \tab Most steals in one of the games. \cr
+  MAX_TURNOVERS \tab character \tab Most turnovers in one of the games. \cr
+  MAX_BLKP \tab character \tab Most blocks in one of the games. \cr
+  MAX_PTS \tab character \tab Most points in one of the games. \cr
+  AVG_ACTUAL_MINUTES \tab character \tab Whole minutes of the average playing time per game. \cr
+  AVG_ACTUAL_SECONDS \tab character \tab Seconds of the average playing time beyond \code{AVG_ACTUAL_MINUTES}. \cr
+  AVG_REB \tab character \tab Average rebounds per game over the games requested. \cr
+  AVG_AST \tab character \tab Average assists per game over the games requested. \cr
+  AVG_STL \tab character \tab Average steals per game over the games requested. \cr
   AVG_TURNOVERS \tab character \tab The average turnovers committed per game. \cr
-  AVG_BLKP \tab character \tab  \cr
-  AVG_PTS \tab character \tab  \cr
-  PER_MIN_REB \tab character \tab  \cr
-  PER_MIN_AST \tab character \tab  \cr
-  PER_MIN_STL \tab character \tab  \cr
-  PER_MIN_TURNOVERS \tab character \tab  \cr
-  PER_MIN_BLK \tab character \tab  \cr
-  PER_MIN_PTS \tab character \tab  \cr
+  AVG_BLKP \tab character \tab Average blocks per game over the games requested. \cr
+  AVG_PTS \tab character \tab Average points per game over the games requested. \cr
+  PER_MIN_REB \tab character \tab Rebounds per 48 minutes played. \cr
+  PER_MIN_AST \tab character \tab Assists per 48 minutes played. \cr
+  PER_MIN_STL \tab character \tab Steals per 48 minutes played. \cr
+  PER_MIN_TURNOVERS \tab character \tab Turnovers per 48 minutes played. \cr
+  PER_MIN_BLK \tab character \tab Blocks per 48 minutes played. \cr
+  PER_MIN_PTS \tab character \tab Points per 48 minutes played. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_cumestatsteam")} for the column table.}
 
@@ -251,37 +251,37 @@ A named list of tibbles: \code{GameByGameStats}, \code{TotalTeamStats}.
   TEAM_ID \tab character \tab Unique team identifier. \cr
   W \tab character \tab Wins. \cr
   L \tab character \tab Losses. \cr
-  W_HOME \tab character \tab  \cr
-  L_HOME \tab character \tab  \cr
-  W_ROAD \tab character \tab  \cr
-  L_ROAD \tab character \tab  \cr
+  W_HOME \tab character \tab Home wins in the games requested. \cr
+  L_HOME \tab character \tab Home losses in the games requested. \cr
+  W_ROAD \tab character \tab Road wins in the games requested. \cr
+  L_ROAD \tab character \tab Road losses in the games requested. \cr
   TEAM_TURNOVERS \tab character \tab Team turnovers (turnovers credited to the team rather than a player). \cr
   TEAM_REBOUNDS \tab character \tab Team rebounds (rebounds credited to the team rather than a player). \cr
   GP \tab character \tab Games played. \cr
   GS \tab character \tab Games started. \cr
-  ACTUAL_MINUTES \tab character \tab  \cr
-  ACTUAL_SECONDS \tab character \tab  \cr
+  ACTUAL_MINUTES \tab character \tab Whole minutes played by all the team's players together. \cr
+  ACTUAL_SECONDS \tab character \tab Seconds played beyond the whole minutes in \code{ACTUAL_MINUTES}. \cr
   FG \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
   FG_PCT \tab character \tab Field goal percentage (0-1). \cr
-  FG3 \tab character \tab  \cr
+  FG3 \tab character \tab Three-point field goals made. \cr
   FG3A \tab character \tab Three-point field goal attempts. \cr
   FG3_PCT \tab character \tab Three-point field goal percentage (0-1). \cr
-  FT \tab character \tab  \cr
+  FT \tab character \tab Free throws made. \cr
   FTA \tab character \tab Free throw attempts. \cr
   FT_PCT \tab character \tab Free throw percentage (0-1). \cr
-  OFF_REB \tab character \tab  \cr
-  DEF_REB \tab character \tab  \cr
-  TOT_REB \tab character \tab  \cr
+  OFF_REB \tab character \tab Offensive rebounds. \cr
+  DEF_REB \tab character \tab Defensive rebounds. \cr
+  TOT_REB \tab character \tab Total rebounds. \cr
   AST \tab character \tab Assists. \cr
   PF \tab character \tab Personal fouls. \cr
   STL \tab character \tab Steals. \cr
   TOTAL_TURNOVERS \tab character \tab Total turnovers (player + team). \cr
   BLK \tab character \tab Blocks. \cr
   PTS \tab character \tab Points scored. \cr
-  AVG_REB \tab character \tab  \cr
-  AVG_PTS \tab character \tab  \cr
-  DQ \tab character \tab  \cr
+  AVG_REB \tab character \tab Average rebounds per game over the games requested. \cr
+  AVG_PTS \tab character \tab Average points per game over the games requested. \cr
+  DQ \tab character \tab Players disqualified (fouled out). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_cumestatsteam")} for the column table.}
 

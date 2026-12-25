@@ -29,7 +29,7 @@ A named list of \code{hoopR_data} tibbles: \code{Info}, \code{Types}, \code{Athl
   end_date \tab character \tab End date (YYYY-MM-DD). \cr
   display_name \tab character \tab Display name. \cr
   type_id \tab character \tab Type identifier (numeric). \cr
-  type_name \tab character \tab  \cr
+  type_name \tab character \tab Name of the part of the season, such as "Regular Season". \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_season_info")} for the column table.}
 
@@ -38,7 +38,7 @@ A named list of \code{hoopR_data} tibbles: \code{Info}, \code{Types}, \code{Athl
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   count \tab integer \tab Count of count. \cr
-  ref \tab character \tab  \cr
+  ref \tab character \tab Address of the list in ESPN's API. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_season_info")} for the column table.}
 
@@ -57,7 +57,7 @@ A named list of \code{hoopR_data} tibbles: \code{Info}, \code{Types}, \code{Athl
   end_date \tab character \tab End date (YYYY-MM-DD). \cr
   display_name \tab character \tab Display name. \cr
   type_id \tab character \tab Type identifier (numeric). \cr
-  type_name \tab character \tab  \cr
+  type_name \tab character \tab Name of the part of the season, such as "Regular Season". \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_season_info")} for the column table.}
 
@@ -66,7 +66,7 @@ A named list of \code{hoopR_data} tibbles: \code{Info}, \code{Types}, \code{Athl
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   count \tab integer \tab Count of count. \cr
-  ref \tab character \tab  \cr
+  ref \tab character \tab Address of the list in ESPN's API. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_season_info")} for the column table.}
 

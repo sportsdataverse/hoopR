@@ -59,6 +59,19 @@ test_that("every exported function with a data return documents its columns", {
   expect_identical(intersect(known, rc$fn), character())
 })
 
+test_that("every returned column has a description", {
+  rc <- hoopR::return_columns
+  blank <- rc[is.na(rc$description) | !nzchar(trimws(rc$description)), ]
+  expect_identical(paste(blank$fn, blank$component, blank$col_name), character())
+})
+
+test_that("the descriptions give NBA and college examples, not WNBA ones", {
+  # rows ported from wehoop came with its teams, its league id and its 40-minute rates
+  d <- hoopR::return_columns$description
+  wnba <- "Las Vegas|\\bAces\\b|'LAS'|A[.] Wilson|'10' = WNBA[)]|WNBA Stats|per 40 minutes played"
+  expect_identical(unique(grep(wnba, d, value = TRUE)), character())
+})
+
 test_that("the NCAA RAPM rows state each file's own sign", {
   # The releases compute league-wide rapm_net = orapm + drapm and within-team
   # rapm_net = rapm_off - rapm_def (rapm_def is points allowed). This pins the
