@@ -16,3 +16,10 @@ Ids are character there; the loaders return them as integers.
 `mbb_team_adjustment_ledger.parquet` holds every row of three teams from the
 published season-2026 file (Parquet only, 64 rows: USC, Yale and a team with a single
 game), downloaded 2026-12-22 and written with polars, so each column keeps the producer's type.
+
+## Tables sportsdataverse-data builds itself
+
+`*_official_seasons.rds`, `*_game_team_splits.rds`, `*_game_player_splits.rds` and `nba_shot_lineups.rds` hold the
+first three rows of the season-2026 files that `data-raw/basketball_derived/build.py` in sportsdataverse-data built
+from the published releases on 2026-12-25, before the tags' first publish. Ids are whole numbers there, except the
+league's own `game_id` in the shot lineups, which is text (its leading zeros matter).

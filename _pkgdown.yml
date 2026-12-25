@@ -253,6 +253,10 @@ reference:
       - '`load_nba_shots`'
       - '`load_nba_depthcharts`'
       - '`load_nba_percentiles`'
+      - '`load_nba_official_seasons`'
+      - '`load_nba_game_team_splits`'
+      - '`load_nba_game_player_splits`'
+      - '`load_nba_shot_lineups`'
       - '`load_nba_best_stretches`'
       - '`load_nba_players_from_college`'
       - '`update_nba_db`'
@@ -319,6 +323,9 @@ reference:
       - '`load_mbb_shots`'
       - '`load_mbb_rolling_windows`'
       - '`load_mbb_percentiles`'
+      - '`load_mbb_official_seasons`'
+      - '`load_mbb_game_team_splits`'
+      - '`load_mbb_game_player_splits`'
       - '`update_mbb_db`'
   - subtitle: NCAA Men's College Basketball Play-by-Play Engine Data Loaders
     desc: Functions exported by hoopR to access the sportsdataverse-py `ncaa_mbb` engine's published output on sportsdataverse-data
