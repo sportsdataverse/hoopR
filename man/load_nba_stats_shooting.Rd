@@ -39,7 +39,7 @@ A \code{hoopR_data} tibble with one row per player or team per season type per p
   player_name \tab character \tab Player's full name as stats.nba.com lists it. Player tables only. \cr
   player_last_team_id \tab integer \tab stats.nba.com id of the player's last team of the season (player_shots and player_shot_defense). \cr
   player_last_team_abbreviation \tab character \tab Abbreviation of the player's last team of the season (player_shots and player_shot_defense). \cr
-  player_position \tab character \tab Listed position, e.g. 'G' or 'F-C' (player_shot_defense). \cr
+  player_position \tab character \tab Listed position, e.g. 'G' or 'F-C' (player_shot_defense). A player whose listed position changed during the season has a row for each. \cr
   team_id \tab integer \tab stats.nba.com team identifier. Team tables and the player shot location tables. \cr
   team_name \tab character \tab Team's full name, e.g. 'Boston Celtics'. Team tables only. \cr
   team_abbreviation \tab character \tab Team abbreviation, e.g. 'BOS'. Not in the team shot location tables. \cr
@@ -141,7 +141,9 @@ percentage.
 
 Every file stacks regular season and playoffs, per-game averages and
 totals and, for shot defense, six kinds of shot that overlap. Filter on
-\code{season_type}, \code{per_mode} and \code{defense_category} before summing.
+\code{season_type}, \code{per_mode} and \code{defense_category} before summing. In
+\code{player_shot_defense} a player whose listed position changed during the
+season has a row per position.
 }
 \examples{
 \donttest{

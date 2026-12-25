@@ -14550,7 +14550,7 @@
 "load_nba_stats_shooting",,"player_name","character","Player's full name as stats.nba.com lists it. Player tables only."
 "load_nba_stats_shooting",,"player_last_team_id","integer","stats.nba.com id of the player's last team of the season (player_shots and player_shot_defense)."
 "load_nba_stats_shooting",,"player_last_team_abbreviation","character","Abbreviation of the player's last team of the season (player_shots and player_shot_defense)."
-"load_nba_stats_shooting",,"player_position","character","Listed position, e.g. 'G' or 'F-C' (player_shot_defense)."
+"load_nba_stats_shooting",,"player_position","character","Listed position, e.g. 'G' or 'F-C' (player_shot_defense). A player whose listed position changed during the season has a row for each."
 "load_nba_stats_shooting",,"team_id","integer","stats.nba.com team identifier. Team tables and the player shot location tables."
 "load_nba_stats_shooting",,"team_name","character","Team's full name, e.g. 'Boston Celtics'. Team tables only."
 "load_nba_stats_shooting",,"team_abbreviation","character","Team abbreviation, e.g. 'BOS'. Not in the team shot location tables."

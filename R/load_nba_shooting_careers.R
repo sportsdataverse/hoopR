@@ -35,7 +35,9 @@ NULL
 #'
 #'   Every file stacks regular season and playoffs, per-game averages and
 #'   totals and, for shot defense, six kinds of shot that overlap. Filter on
-#'   `season_type`, `per_mode` and `defense_category` before summing.
+#'   `season_type`, `per_mode` and `defense_category` before summing. In
+#'   `player_shot_defense` a player whose listed position changed during the
+#'   season has a row per position.
 #' @param seasons A vector of 4-digit years -- the season's **START** year
 #'   (e.g. `2024` for the 2024-25 season). The four shot location tables start
 #'   at 1996 (1996-97), the others at 2013 (2013-14). Pass `seasons = TRUE` for
