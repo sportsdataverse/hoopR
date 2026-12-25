@@ -93,7 +93,7 @@
 #' Internal: ESPN basketball franchises index
 #'
 #' Fetches the paginated franchise index
-#' `sports.core.api.espn.com/v2/sports/basketball/leagues/{league}/franchises?limit=200`
+#' `sports.core.api.espn.com/v2/sports/basketball/leagues/{league}/franchises`
 #' and returns a tibble of franchise IDs and the `$ref` URL for each - feed
 #' the IDs to `.espn_basketball_franchise()` to get full details.
 #'
@@ -109,18 +109,30 @@
 
   url <- paste0(
     "https://sports.core.api.espn.com/v2/sports/basketball/leagues/",
-    league, "/franchises?limit=200&lang=en&region=us"
+    league, "/franchises?limit=1000&lang=en&region=us"
   )
 
   tryCatch(
     expr = .hoopR_with_warnings(".espn_basketball_franchises", {
-      res <- .retry_request(url)
-      check_status(res)
-      raw <- res %>%
-        .resp_text() %>%
-        jsonlite::fromJSON(simplifyVector = FALSE)
-
+      get_page <- function(u) {
+        res <- .retry_request(u)
+        check_status(res)
+        res %>%
+          .resp_text() %>%
+          jsonlite::fromJSON(simplifyVector = FALSE)
+      }
+      raw <- get_page(url)
       items <- raw[["items"]] %||% list()
+      # The college lists hold more franchises than one page.
+      pages <- as.integer(raw[["pageCount"]] %||% 1L)
+      if (pages > 1L) {
+        for (page in seq.int(2L, pages)) {
+          items <- c(items, get_page(paste0(url, "&page=", page))[["items"]])
+        }
+        if (length(items) < as.integer(raw[["count"]] %||% 0L)) {
+          stop("Incomplete ESPN franchises index")
+        }
+      }
       refs <- if (length(items) == 0L) character(0) else
         vapply(items, function(x) x[["$ref"]] %||% NA_character_,
                character(1))

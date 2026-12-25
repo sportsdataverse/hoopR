@@ -61,7 +61,8 @@ A named list of \code{hoopR_data} tibbles: \code{Statistics}, \code{NextGame}, \
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  (varies) \tab character \tab  \cr
+  split_name \tab character \tab What the row covers, such as Regular Season or Career. \cr
+  (statistics) \tab numeric \tab One column per statistic ESPN lists, such as \code{games_played} and \code{field_goal_pct}. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_player_overview")} for the column table.}
 
@@ -80,7 +81,8 @@ A named list of \code{hoopR_data} tibbles: \code{Statistics}, \code{NextGame}, \
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  (varies) \tab character \tab  \cr
+  (game fields) \tab character \tab The game, team and opponent columns of the game log, such as \code{event_id}, \code{game_date}, \code{score}, \code{game_result} and \code{opponent_display_name}. \cr
+  (statistics) \tab numeric \tab One column per statistic ESPN lists, such as \code{minutes} and \code{points}. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_player_overview")} for the column table.}
 
@@ -91,6 +93,8 @@ A named list of \code{hoopR_data} tibbles: \code{Statistics}, \code{NextGame}, \
   headline \tab character \tab News headline. \cr
   description \tab character \tab Long-form description text. \cr
   published \tab character \tab Publication timestamp (ISO 8601). \cr
+  byline \tab character \tab Author of the story. \cr
+  type \tab character \tab Kind of story, such as HeadlineNews. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_player_overview")} for the column table.}
 
@@ -98,31 +102,45 @@ A named list of \code{hoopR_data} tibbles: \code{Statistics}, \code{NextGame}, \
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  (varies) \tab character \tab  \cr
+  outlook \tab character \tab ESPN fantasy outlook for the season, as text. \cr
+  draft_rank \tab numeric \tab ESPN fantasy draft rank. \cr
+  position_rank \tab numeric \tab ESPN fantasy rank at the position. \cr
+  percent_owned \tab numeric \tab Percent of ESPN fantasy leagues in which the player is rostered. \cr
+  last7_days \tab numeric \tab Change in \code{percent_owned} over the last seven days. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_player_overview")} for the column table.}
 
-A named list of per-category tibbles. Default category names are
-\code{General}, \code{Offensive}, \code{Defensive}, \code{Rebounding}, \code{Shooting}, \code{Misc}.
-Actual names are driven by the ESPN response; additional categories may
-appear. Each tibble has columns depending on the category returned by
-ESPN.
+A named list of tibbles, one per category ESPN sends, under ESPN's
+name for it: \verb{Regular Season Averages}, \verb{Regular Season Totals} and
+\verb{Regular Season Misc Totals}. Each has one row per season
+and team (\code{season}, \code{team_id}, \code{team_slug}, \code{position}) for the player's
+whole career, and one numeric column per statistic; a made-attempted pair
+is two columns. The list also keeps the elements \code{General}, \code{Offensive},
+\code{Defensive}, \code{Rebounding}, \code{Shooting} and \code{Misc}, which are empty unless
+ESPN sends a category of that name.
 
-A single tibble with one row per game. Column names reflect the
-stat labels returned by ESPN and will vary by season and player.
+A single tibble with one row per game, newest first as ESPN lists
+them: the game (\code{event_id}, \code{game_date}, \code{score}, \code{game_result}), the
+player's team (\verb{team_*}), the opponent (\verb{opponent_*}), the part of the
+season (\code{season_type_name}), and one numeric column per statistic, such as
+\code{minutes}, \code{points} and \code{field_goals_made}. A made-attempted pair is two
+columns. The statistics are the ones ESPN lists for the season.
 
-A single long-format tibble. When data are present, columns include
-at minimum \code{category} and \code{split_name}, plus per-stat columns driven by
-ESPN labels.
+A single tibble with one row per split: \code{category} (the kind of split,
+such as Month or Opponent), \code{split_name}, \code{split_abbreviation}, and one
+numeric column per statistic, such as \code{avg_points}. A made-attempted pair is
+two columns.
 
 A \code{hoopR_data} tibble with one row per event appearance.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   event_ref \tab character \tab Reference link to the originating event. \cr
-  competition_ref \tab character \tab  \cr
-  team_ref \tab character \tab  \cr
-  statistics_ref \tab character \tab  \cr
+  competition_ref \tab character \tab Link to the competition. \cr
+  team_ref \tab character \tab Link to the team the player played for. \cr
+  statistics_ref \tab character \tab Link to the player's statistics in the game. \cr
+  team_id \tab character \tab ESPN team identifier. \cr
+  played \tab logical \tab Whether the player played in the game. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_player_eventlog")} for the column table.}
 
@@ -134,14 +152,16 @@ A \code{hoopR_data} tibble with one row per statistics entry.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  event_ref \tab character \tab Reference link to the originating event. \cr
-  statistics_ref \tab character \tab  \cr
+  season \tab integer \tab Season year (4 digits). \cr
+  type \tab character \tab \code{total} for the whole season, \code{team} for the part played with one team. \cr
+  team_id \tab character \tab ESPN team identifier; \code{NA} on a \code{total} row. \cr
+  statistics_ref \tab character \tab Link to the statistics. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_player_statisticslog")} for the column table.}
 
-When resolved, each row corresponds to one statistical entry in the core-v2
-statistics log, with \code{event_ref} and \code{statistics_ref} character columns pointing
-to resolvable ESPN endpoints.
+The player's whole career, whatever the \code{season}: each season has a
+\code{total} row and one row per team played for. \code{statistics_ref} is a link to
+the statistics, which are not fetched.
 
 A named list of \code{hoopR_data} tibbles: \code{Statistics}, \code{NextGame}, \code{Last5Games}, \code{Headlines}, \code{FantasyOutlook}.
 
@@ -149,7 +169,8 @@ A named list of \code{hoopR_data} tibbles: \code{Statistics}, \code{NextGame}, \
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  (varies) \tab character \tab  \cr
+  split_name \tab character \tab What the row covers, such as Regular Season or Career. \cr
+  (statistics) \tab numeric \tab One column per statistic ESPN lists, such as \code{games_played} and \code{field_goal_pct}. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_player_overview")} for the column table.}
 
@@ -168,7 +189,8 @@ A named list of \code{hoopR_data} tibbles: \code{Statistics}, \code{NextGame}, \
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  (varies) \tab character \tab  \cr
+  (game fields) \tab character \tab The game, team and opponent columns of the game log, such as \code{event_id}, \code{game_date}, \code{score}, \code{game_result} and \code{opponent_display_name}. \cr
+  (statistics) \tab numeric \tab One column per statistic ESPN lists, such as \code{minutes} and \code{points}. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_player_overview")} for the column table.}
 
@@ -179,6 +201,8 @@ A named list of \code{hoopR_data} tibbles: \code{Statistics}, \code{NextGame}, \
   headline \tab character \tab News headline. \cr
   description \tab character \tab Long-form description text. \cr
   published \tab character \tab Publication timestamp (ISO 8601). \cr
+  byline \tab character \tab Author of the story. \cr
+  type \tab character \tab Kind of story, such as HeadlineNews. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_player_overview")} for the column table.}
 
@@ -186,31 +210,45 @@ A named list of \code{hoopR_data} tibbles: \code{Statistics}, \code{NextGame}, \
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  (varies) \tab character \tab  \cr
+  outlook \tab character \tab ESPN fantasy outlook for the season, as text. \cr
+  draft_rank \tab numeric \tab ESPN fantasy draft rank. \cr
+  position_rank \tab numeric \tab ESPN fantasy rank at the position. \cr
+  percent_owned \tab numeric \tab Percent of ESPN fantasy leagues in which the player is rostered. \cr
+  last7_days \tab numeric \tab Change in \code{percent_owned} over the last seven days. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_player_overview")} for the column table.}
 
-A named list of per-category tibbles. Default category names are
-\code{General}, \code{Offensive}, \code{Defensive}, \code{Rebounding}, \code{Shooting}, \code{Misc}.
-Actual names are driven by the ESPN response; additional categories may
-appear. Each tibble has columns depending on the category returned by
-ESPN.
+A named list of tibbles, one per category ESPN sends, under ESPN's
+name for it: \verb{Regular Season Averages}, \verb{Regular Season Totals} and
+\verb{Regular Season Misc Totals}. Each has one row per season
+and team (\code{season}, \code{team_id}, \code{team_slug}, \code{position}) for the player's
+whole career, and one numeric column per statistic; a made-attempted pair
+is two columns. The list also keeps the elements \code{General}, \code{Offensive},
+\code{Defensive}, \code{Rebounding}, \code{Shooting} and \code{Misc}, which are empty unless
+ESPN sends a category of that name.
 
-A single tibble with one row per game. Column names reflect the
-stat labels returned by ESPN and will vary by season and player.
+A single tibble with one row per game, newest first as ESPN lists
+them: the game (\code{event_id}, \code{game_date}, \code{score}, \code{game_result}), the
+player's team (\verb{team_*}), the opponent (\verb{opponent_*}), the part of the
+season (\code{season_type_name}), and one numeric column per statistic, such as
+\code{minutes}, \code{points} and \code{field_goals_made}. A made-attempted pair is two
+columns. The statistics are the ones ESPN lists for the season.
 
-A single long-format tibble. When data are present, columns include
-at minimum \code{category} and \code{split_name}, plus per-stat columns driven by
-ESPN labels.
+A single tibble with one row per split: \code{category} (the kind of split,
+such as Month or Opponent), \code{split_name}, \code{split_abbreviation}, and one
+numeric column per statistic, such as \code{avg_points}. A made-attempted pair is
+two columns.
 
 A \code{hoopR_data} tibble with one row per event appearance.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   event_ref \tab character \tab Reference link to the originating event. \cr
-  competition_ref \tab character \tab  \cr
-  team_ref \tab character \tab  \cr
-  statistics_ref \tab character \tab  \cr
+  competition_ref \tab character \tab Link to the competition. \cr
+  team_ref \tab character \tab Link to the team the player played for. \cr
+  statistics_ref \tab character \tab Link to the player's statistics in the game. \cr
+  team_id \tab character \tab ESPN team identifier. \cr
+  played \tab logical \tab Whether the player played in the game. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_player_eventlog")} for the column table.}
 
@@ -222,14 +260,16 @@ A \code{hoopR_data} tibble with one row per statistics entry.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  event_ref \tab character \tab Reference link to the originating event. \cr
-  statistics_ref \tab character \tab  \cr
+  season \tab integer \tab Season year (4 digits). \cr
+  type \tab character \tab \code{total} for the whole season, \code{team} for the part played with one team. \cr
+  team_id \tab character \tab ESPN team identifier; \code{NA} on a \code{total} row. \cr
+  statistics_ref \tab character \tab Link to the statistics. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_player_statisticslog")} for the column table.}
 
-When resolved, each row corresponds to one statistical entry in the core-v2
-statistics log, with \code{event_ref} and \code{statistics_ref} character columns pointing
-to resolvable ESPN endpoints.
+The player's whole career, whatever the \code{season}: each season has a
+\code{total} row and one row per team played for. \code{statistics_ref} is a link to
+the statistics, which are not fetched.
 }
 \description{
 \strong{Get ESPN Women's College Basketball Athlete Overview}

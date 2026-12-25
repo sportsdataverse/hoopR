@@ -612,8 +612,10 @@
 #' Internal: ESPN basketball team leaders
 #'
 #' Fetches
-#' `site.api.espn.com/apis/site/v2/sports/basketball/{league}/teams/{team_id}/leaders`
-#' and returns a long-format tibble (one row per category-rank-athlete triple).
+#' `sports.core.api.espn.com/v2/sports/basketball/leagues/{league}/seasons/{season}/types/2/teams/{team_id}/leaders`
+#' (the regular season) and returns a long-format tibble (one row per
+#' category-rank-athlete triple). The site API's `/teams/{team_id}/leaders`
+#' answers `{}`.
 #'
 #' @param league character.
 #' @param team_id character or numeric.
@@ -624,84 +626,47 @@
 .espn_basketball_team_leaders <- function(league, team_id, season, ...) {
   .espn_bball_validate_league(league)
   .args <- list(league = league, team_id = team_id, season = season)
+  desc <- paste0("ESPN ", toupper(league), " Team Leaders from ESPN.com")
 
-  result <- .empty_hoopR_data(paste0("ESPN ", toupper(league), " Team Leaders from ESPN.com"))
+  result <- .empty_hoopR_data(desc)
 
   url <- paste0(
-    "https://site.api.espn.com/apis/site/v2/sports/basketball/",
-    league,
-    "/teams/",
-    team_id,
-    "/leaders"
+    "https://sports.core.api.espn.com/v2/sports/basketball/leagues/",
+    league, "/seasons/", season, "/types/2/teams/", team_id, "/leaders"
   )
-  # ESPN's leaders endpoint does not honor `?season=YYYY`; it serves the
-  # current season's leaders. Kept as a parameter for API symmetry, attached
-  # as a column on the result below.
-  invisible(season)
 
   tryCatch(
     expr = .hoopR_with_warnings(".espn_basketball_team_leaders", {
       res <- .retry_request(url)
       check_status(res)
-      raw <- res %>% .resp_text() %>% jsonlite::fromJSON(simplifyDataFrame = TRUE)
+      raw <- res %>% .resp_text() %>% jsonlite::fromJSON(simplifyVector = FALSE)
 
-      leaders_raw <- raw[["leaders"]]
-      if (is.null(leaders_raw) || !is.data.frame(leaders_raw) || nrow(leaders_raw) == 0) {
-        result <- data.frame(stringsAsFactors = FALSE) %>% dplyr::as_tibble()
-      } else {
-        rows <- vector("list", nrow(leaders_raw))
-        for (i in seq_len(nrow(leaders_raw))) {
-          cat_row     <- leaders_raw[i, , drop = FALSE]
-          category    <- as.character(cat_row[["displayName"]] %||% cat_row[["name"]] %||% NA_character_)
-          leaders_lst <- cat_row[["leaders"]]
+      rows <- lapply(raw[["categories"]], function(group) {
+        leaders <- group[["leaders"]]
+        if (length(leaders) == 0L) return(NULL)
+        dplyr::tibble(
+          team_id      = as.character(team_id),
+          season       = as.integer(season),
+          category     = group[["name"]] %||% NA_character_,
+          display_name = group[["displayName"]] %||% NA_character_,
+          athlete_id   = vapply(leaders, function(leader) {
+            .espn_ref_id(leader[["athlete"]][["$ref"]] %||% NA_character_, "athletes")
+          }, character(1)),
+          athlete_name = NA_character_,
+          value        = vapply(leaders, function(leader) {
+            as.numeric(leader[["value"]] %||% NA_real_)
+          }, numeric(1)),
+          rank         = seq_along(leaders)
+        )
+      })
+      rows <- dplyr::bind_rows(rows)
 
-          if (is.null(leaders_lst) || length(leaders_lst) == 0) next
-
-          # leaders_lst may be a list or a data frame
-          ldf <- if (is.data.frame(leaders_lst)) leaders_lst
-                 else if (is.list(leaders_lst)) leaders_lst[[1]]
-                 else NULL
-
-          if (is.null(ldf) || !is.data.frame(ldf) || nrow(ldf) == 0) next
-
-          n_ldrs    <- nrow(ldf)
-          ath_id    <- rep(NA_character_, n_ldrs)
-          ath_name  <- rep(NA_character_, n_ldrs)
-          val       <- rep(NA_real_, n_ldrs)
-          rank_col  <- seq_len(n_ldrs)
-
-          if (!is.null(ldf[["value"]])) val <- as.numeric(ldf[["value"]])
-
-          if (!is.null(ldf[["athlete"]]) && is.data.frame(ldf[["athlete"]])) {
-            ath_df   <- ldf[["athlete"]]
-            ath_id   <- as.character(ath_df[["id"]] %||% NA_character_)
-            ath_name <- as.character(ath_df[["displayName"]] %||% ath_df[["fullName"]] %||% NA_character_)
-          }
-
-          rows[[i]] <- data.frame(
-            team_id      = as.character(team_id),
-            season       = as.integer(season),
-            category     = category,
-            display_name = category,
-            athlete_id   = ath_id,
-            athlete_name = ath_name,
-            value        = val,
-            rank         = rank_col,
-            stringsAsFactors = FALSE
-          )
-        }
-
-        rows <- Filter(Negate(is.null), rows)
-        if (length(rows) == 0) {
-          result <- data.frame(stringsAsFactors = FALSE) %>% dplyr::as_tibble()
-        } else {
-          result <- dplyr::bind_rows(rows) %>%
-            dplyr::as_tibble() %>%
-            make_hoopR_data(
-              paste0("ESPN ", toupper(league), " Team Leaders from ESPN.com"),
-              Sys.time()
-            )
-        }
+      if (nrow(rows) > 0L) {
+        # the leaders carry links to the athletes, not their names
+        athletes <- .espn_team_athlete_names(league, team_id, season)
+        result <- rows %>%
+          dplyr::mutate(athlete_name = unname(athletes[.data$athlete_id])) %>%
+          make_hoopR_data(desc, Sys.time())
       }
     }),
     error   = function(e) .report_api_error(

@@ -1,6 +1,6 @@
 # espn_nba_groups.R
 # espn_nba_conferences() -- mirrors espn_mbb_conferences() using the NBA
-# scoreboard-conferences endpoint.
+# core API's season groups: its scoreboard-conferences list is empty.
 
 #' **Get ESPN NBA Conferences**
 #' @rdname espn_mbb_conferences
@@ -39,33 +39,7 @@ espn_nba_conferences <- function() {
 
   tryCatch(
     expr = .hoopR_with_warnings("espn_nba_conferences", {
-      play_base_url <- paste0(
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/nba",
-        "/scoreboard/conferences?seasontype=2"
-      )
-
-      res <- .retry_request(play_base_url)
-
-      check_status(res)
-
-      resp <- res %>%
-        .resp_text()
-
-      conferences <- jsonlite::fromJSON(resp)[["conferences"]] %>%
-        dplyr::select(-dplyr::any_of("subGroups")) %>%
-        janitor::clean_names() %>%
-        dplyr::filter(!(.data$group_id %in% c(0, 50))) %>%
-        dplyr::mutate(
-          group_id        = as.integer(.data$group_id),
-          conference_id   = .data$group_id,
-          parent_group_id = as.integer(.data$parent_group_id)
-        ) %>%
-        dplyr::rename(dplyr::any_of(c(
-          "conference_short_name" = "short_name",
-          "conference_uid"        = "uid",
-          "conference_name"       = "name",
-          "conference_logo"       = "logo"
-        ))) %>%
+      conferences <- .espn_core_conferences("nba", most_recent_nba_season()) %>%
         make_hoopR_data(
           "ESPN NBA Conferences Information from ESPN.com",
           Sys.time()

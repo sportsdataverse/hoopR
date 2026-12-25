@@ -58,35 +58,10 @@
         return(invisible(injuries_df))
       }
 
-      # one entry per team, each with its own list of injured players
-      rows <- lapply(injuries_raw, function(team) {
-        dplyr::bind_rows(lapply(team[["injuries"]], function(entry) {
-          athlete <- entry[["athlete"]] %||% list()
-          details <- entry[["details"]] %||% list()
-          # the athlete carries no id; the player-card link does
-          href <- unlist(lapply(athlete[["links"]], `[[`, "href"))
-
-          data.frame(
-            team_id       = team[["id"]]                          %||% NA_character_,
-            athlete_id    = stringr::str_match(href[1] %||% NA_character_, "/id/(\\d+)")[, 2],
-            athlete_name  = athlete[["displayName"]]              %||% NA_character_,
-            position      = athlete[["position"]][["abbreviation"]] %||% NA_character_,
-            status        = entry[["status"]]                     %||% NA_character_,
-            date          = entry[["date"]]                       %||% NA_character_,
-            type          = details[["type"]]                     %||% NA_character_,
-            side          = details[["side"]]                     %||% NA_character_,
-            returns_at    = details[["returnDate"]]               %||% NA_character_,
-            short_comment = entry[["shortComment"]]               %||% NA_character_,
-            long_comment  = entry[["longComment"]]                %||% NA_character_,
-            stringsAsFactors = FALSE
-          )
-        }))
-      })
       # ESPN serves the current report only, whatever season was asked for
       season <- raw[["season"]][["year"]] %||% season
 
-      injuries_df <- dplyr::bind_rows(rows) %>%
-        dplyr::as_tibble() %>%
+      injuries_df <- .espn_injury_rows(injuries_raw) %>%
         dplyr::mutate(season = as.integer(season)) %>%
         janitor::clean_names() %>%
         make_hoopR_data(
@@ -108,11 +83,42 @@
 }
 
 
+# Rows of a league's injury report: one entry per team, each with its own list
+# of injured players.
+.espn_injury_rows <- function(injuries_raw) {
+  rows <- lapply(injuries_raw, function(team) {
+    dplyr::bind_rows(lapply(team[["injuries"]], function(entry) {
+      athlete <- entry[["athlete"]] %||% list()
+      details <- entry[["details"]] %||% list()
+      # the athlete carries no id; the player-card link does
+      href <- unlist(lapply(athlete[["links"]], `[[`, "href"))
+
+      data.frame(
+        team_id       = team[["id"]]                            %||% NA_character_,
+        athlete_id    = stringr::str_match(href[1] %||% NA_character_, "/id/(\\d+)")[, 2],
+        athlete_name  = athlete[["displayName"]]                %||% NA_character_,
+        position      = athlete[["position"]][["abbreviation"]] %||% NA_character_,
+        status        = entry[["status"]]                       %||% NA_character_,
+        date          = entry[["date"]]                         %||% NA_character_,
+        type          = details[["type"]]                       %||% NA_character_,
+        side          = details[["side"]]                       %||% NA_character_,
+        returns_at    = details[["returnDate"]]                 %||% NA_character_,
+        short_comment = entry[["shortComment"]]                 %||% NA_character_,
+        long_comment  = entry[["longComment"]]                  %||% NA_character_,
+        stringsAsFactors = FALSE
+      )
+    }))
+  })
+  dplyr::as_tibble(dplyr::bind_rows(rows))
+}
+
+
 #' Internal helper: fetch team-scoped ESPN basketball injuries
 #'
-#' Fetches the `injuries` array from
-#' `https://site.api.espn.com/apis/site/v2/sports/basketball/{league}/teams/{team_id}/injuries`
-#' and returns a flat tibble.
+#' Fetches the league's injury report,
+#' `https://site.api.espn.com/apis/site/v2/sports/basketball/{league}/injuries`,
+#' and returns the team's rows. ESPN's own `/teams/{team_id}/injuries` answers
+#' `{}` for every team.
 #'
 #' @param league character(1). One of `"nba"` or
 #'   `"mens-college-basketball"`.
@@ -140,7 +146,6 @@
       url <- paste0(
         "https://site.api.espn.com/apis/site/v2/sports/basketball/",
         league,
-        "/teams/", team_id,
         "/injuries"
       )
 
@@ -161,32 +166,11 @@
         return(invisible(injuries_df))
       }
 
-      rows <- lapply(injuries_raw, function(entry) {
-        team     <- entry[["team"]] %||% list()
-        athlete  <- entry[["athlete"]] %||% list()
-        injury   <- entry[["injury"]] %||% list()
-
-        data.frame(
-          team_id       = team[["id"]]            %||% NA_character_,
-          athlete_id    = athlete[["id"]]          %||% NA_character_,
-          athlete_name  = athlete[["displayName"]] %||% NA_character_,
-          position      = {
-            pos <- athlete[["position"]] %||% list()
-            pos[["abbreviation"]] %||% NA_character_
-          },
-          status        = entry[["status"]]        %||% NA_character_,
-          date          = entry[["date"]]           %||% NA_character_,
-          type          = injury[["type"]]          %||% NA_character_,
-          side          = injury[["location"]]      %||% NA_character_,
-          returns_at    = entry[["returnDate"]]     %||% NA_character_,
-          short_comment = entry[["shortComment"]]   %||% NA_character_,
-          long_comment  = entry[["longComment"]]    %||% NA_character_,
-          stringsAsFactors = FALSE
-        )
-      })
-
-      injuries_df <- dplyr::bind_rows(rows) %>%
-        dplyr::as_tibble() %>%
+      injuries_df <- .espn_injury_rows(injuries_raw)
+      if (nrow(injuries_df) > 0L) {
+        injuries_df <- dplyr::filter(injuries_df, .data$team_id == as.character(.env$team_id))
+      }
+      injuries_df <- injuries_df %>%
         janitor::clean_names() %>%
         make_hoopR_data(
           paste0("ESPN ", toupper(league), " Team Injury Information from ESPN.com"),

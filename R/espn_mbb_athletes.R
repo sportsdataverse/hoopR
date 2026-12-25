@@ -83,11 +83,14 @@ espn_mbb_player_overview <- function(athlete_id,
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param ... Additional arguments; currently unused.
-#' @return A named list of per-category tibbles. Default category names are
-#'   `General`, `Offensive`, `Defensive`, `Rebounding`, `Shooting`, `Misc`.
-#'   Actual names are driven by the ESPN response; additional categories may
-#'   appear. Each tibble has columns depending on the category returned by
-#'   ESPN.
+#' @return A named list of tibbles, one per category ESPN sends, under ESPN's
+#'   name for it: `Regular Season Averages`, `Regular Season Totals` and
+#'   `Regular Season Misc Totals`. Each has one row per season
+#'   and team (`season`, `team_id`, `team_slug`, `position`) for the player's
+#'   whole career, and one numeric column per statistic; a made-attempted pair
+#'   is two columns. The list also keeps the elements `General`, `Offensive`,
+#'   `Defensive`, `Rebounding`, `Shooting` and `Misc`, which are empty unless
+#'   ESPN sends a category of that name.
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble select any_of bind_rows
@@ -120,8 +123,12 @@ espn_mbb_player_stats_v3 <- function(athlete_id,
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param ... Additional arguments; currently unused.
-#' @return A single tibble with one row per game. Column names reflect the
-#'   stat labels returned by ESPN and will vary by season and player.
+#' @return A single tibble with one row per game, newest first as ESPN lists
+#'   them: the game (`event_id`, `game_date`, `score`, `game_result`), the
+#'   player's team (`team_*`), the opponent (`opponent_*`), the part of the
+#'   season (`season_type_name`), and one numeric column per statistic, such as
+#'   `minutes`, `points` and `field_goals_made`. A made-attempted pair is two
+#'   columns. The statistics are the ones ESPN lists for the season.
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
@@ -154,9 +161,10 @@ espn_mbb_player_gamelog <- function(athlete_id,
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param ... Additional arguments; currently unused.
-#' @return A single long-format tibble. When data are present, columns include
-#'   at minimum `category` and `split_name`, plus per-stat columns driven by
-#'   ESPN labels.
+#' @return A single tibble with one row per split: `category` (the kind of split,
+#'   such as Month or Opponent), `split_name`, `split_abbreviation`, and one
+#'   numeric column per statistic, such as `avg_points`. A made-attempted pair is
+#'   two columns.
 #'
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows select any_of
@@ -228,8 +236,8 @@ NULL
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param ... Additional arguments; currently unused.
 #' @eval .returns_rd("espn_mbb_player_awards", unit = "award")
-#' @return This endpoint is sparse; many athletes have no award data, in which case an
-#'   empty tibble with canonical columns is returned.
+#' @return An athlete with no awards gives an empty tibble with the same columns.
+#'   `name` and `description` take one more request per distinct award.
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble select any_of
 #' @importFrom janitor clean_names
@@ -259,9 +267,9 @@ espn_mbb_player_awards <- function(athlete_id, ...) {
 #' @param athlete_id ESPN athlete identifier (character or numeric).
 #' @param ... Additional arguments; currently unused.
 #' @eval .returns_rd("espn_mbb_player_statisticslog", unit = "statistics entry")
-#' @return When resolved, each row corresponds to one statistical entry in the core-v2
-#'   statistics log, with `event_ref` and `statistics_ref` character columns pointing
-#'   to resolvable ESPN endpoints.
+#' @return The player's whole career, whatever the `season`: each season has a
+#'   `total` row and one row per team played for. `statistics_ref` is a link to
+#'   the statistics, which are not fetched.
 #' @importFrom jsonlite fromJSON
 #' @importFrom dplyr as_tibble bind_rows any_of
 #' @importFrom janitor clean_names

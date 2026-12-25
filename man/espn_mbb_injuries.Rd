@@ -31,7 +31,7 @@ A named list of \code{hoopR_data} tibbles: \code{Injuries}.
   status \tab character \tab Status label. \cr
   date \tab character \tab Date in YYYY-MM-DD format. \cr
   type \tab character \tab Record type / category. \cr
-  side \tab character \tab Side label (e.g. 'home', 'away', or 'overUnder'). \cr
+  side \tab character \tab Side of the body, such as Left or Right. \cr
   returns_at \tab character \tab  \cr
   short_comment \tab character \tab  \cr
   long_comment \tab character \tab Long-form play / event comment. \cr
@@ -55,7 +55,7 @@ A named list of \code{hoopR_data} tibbles: \code{Injuries}.
   status \tab character \tab Status label. \cr
   date \tab character \tab Date in YYYY-MM-DD format. \cr
   type \tab character \tab Record type / category. \cr
-  side \tab character \tab Side label (e.g. 'home', 'away', or 'overUnder'). \cr
+  side \tab character \tab Side of the body, such as Left or Right. \cr
   returns_at \tab character \tab  \cr
   short_comment \tab character \tab  \cr
   long_comment \tab character \tab Long-form play / event comment. \cr

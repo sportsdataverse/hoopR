@@ -233,10 +233,10 @@ test_that("espn_mbb_player_overview(athlete_id = '4593919', season = 2025) parse
   expect_recorded_data(x)
 })
 
-test_that("espn_mbb_player_splits(athlete_id = '4593919', season = 2025) parses a recorded response", {
+test_that("espn_mbb_player_splits(athlete_id = '5041939', season = 2025) parses a recorded response", {
   skip_on_cran()
   local_http_fixtures()
-  x <- suppressMessages(espn_mbb_player_splits(athlete_id = "4593919", season = 2025))
+  x <- suppressMessages(espn_mbb_player_splits(athlete_id = "5041939", season = 2025))
   expect_recorded_data(x)
 })
 
@@ -1315,6 +1315,62 @@ test_that("espn_nba_game_propbets(event_id = 401909938, provider_id = 100) parse
   skip_on_cran()
   local_http_fixtures()
   x <- suppressMessages(espn_nba_game_propbets(event_id = 401909938, provider_id = 100))
+  expect_recorded_data(x)
+})
+
+test_that("espn_mbb_player_awards(athlete_id = '5041939') parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_mbb_player_awards(athlete_id = "5041939"))
+  expect_recorded_data(x)
+})
+
+test_that("espn_mbb_team_leaders(team_id = '150', season = 2025) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_mbb_team_leaders(team_id = "150", season = 2025))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nba_team_leaders(team_id = '13', season = 2025) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nba_team_leaders(team_id = "13", season = 2025))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nba_team_injuries(team_id = '1') parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nba_team_injuries(team_id = "1"))
+  expect_recorded_data(x)
+})
+
+test_that("espn_mbb_season_group_children(group_id = 50, season = 2025) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_mbb_season_group_children(group_id = 50, season = 2025))
+  expect_recorded_data(x)
+})
+
+test_that("espn_mbb_game_propbets(event_id = 401638636, provider_id = 58) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_mbb_game_propbets(event_id = 401638636, provider_id = 58))
+  expect_recorded_data(x)
+})
+
+test_that("espn_nba_betting(game_id = 401585183) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nba_betting(game_id = 401585183))
+  expect_recorded_data(x)
+})
+
+test_that("espn_mbb_betting(game_id = 401638636) parses a recorded response", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_mbb_betting(game_id = 401638636))
   expect_recorded_data(x)
 })
 

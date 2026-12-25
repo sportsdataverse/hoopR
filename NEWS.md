@@ -448,6 +448,25 @@ the sections below.
 
 ### **ESPN**
 
+* The ESPN player functions return the player's statistics. They came back empty or `NA`,
+  because the parsers expected another layout than ESPN sends:
+    * `espn_nba_player_gamelog()` and `espn_mbb_player_gamelog()` have one row per game, with the game, the
+      opponent and one numeric column per statistic (`points`, `total_rebounds`, `field_goals_made`, ...).
+    * `espn_*_player_splits()` has one row per split (month, opponent, arena, ...), and
+      `espn_*_player_overview()` fills its statistics, last games and fantasy outlook.
+    * `espn_*_player_stats_v3()` has a tibble per category ESPN sends (averages, totals, misc totals), with one
+      row per season and team. The element names are ESPN's; the old ones are kept but stay empty.
+    * `espn_*_player_statisticslog()` has a row per season total and per team, `espn_*_player_eventlog()` adds
+      `team_id` and `played`, and `espn_*_player_awards()` fills `name` and `description`.
+* `espn_*_team_leaders()` ranks the players of the team and `season` asked for. `category` is ESPN's key for the
+  statistic, such as `pointsPerGame`.
+* `espn_*_team_injuries()` reads the league's injury report, because ESPN's page for one team is always empty.
+* `espn_nba_conferences()` lists the conferences; the ESPN list it read is empty for the NBA.
+* `espn_mbb_franchises()` returns every franchise (1,468 in December 2026). It stopped at the first 200.
+* `espn_nba_transactions()` returns the transactions of the year asked for (by default the current calendar year).
+  ESPN sends the date, the team and a description, so the other columns are `NA`.
+* `espn_nba_scoreboard()` and `espn_mbb_scoreboard()` return an empty table for a date with no games, and
+  `espn_nba_betting()` and `espn_mbb_betting()` a game with no odds or no predictor, instead of failing.
 * `espn_nba_pbp()` and `espn_mbb_pbp()` return a game whose plays name fewer players than usual. They stopped
   with "'names' attribute [3] must be the same length as the vector [2]" (mostly men's college games through 2008).
 * `score_value` is 1 on a play ESPN labels a made free throw in `espn_nba_pbp()`. ESPN ships 0 on them from
