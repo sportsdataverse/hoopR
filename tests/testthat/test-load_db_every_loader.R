@@ -8,7 +8,12 @@ db_loaders <- function() {
 }
 
 # what a loader needs besides its defaults
-needs <- function(fn) if (fn == "load_nba_stats_leaguedash") list(table = "player_master") else list()
+needs <- function(fn) {
+  switch(fn,
+         load_nba_stats_leaguedash = list(table = "player_master"),
+         load_nba_stats_shooting = list(table = "team_shot_locations"),
+         list())
+}
 
 local_release_reader <- function(env = parent.frame()) {
   skip_if_not(file.exists(testthat::test_path("fixtures", "release_ids", "ncaa_mbb_team_box_2026.rds")))

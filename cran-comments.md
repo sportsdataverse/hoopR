@@ -65,6 +65,9 @@ full list of changes is in NEWS.md. The main additions:
   ESPN depth charts, current impact), one for each data release that had no
   hoopR loader. Each returns its documented column order, whichever release
   file it reads first.
+* Four loaders for three new NBA releases: shooting by zone, tracked shots and
+  shot defense by season, every player's plus-minus over one to five seasons,
+  and men's college seasons linked to the NBA draft and NBA careers.
 * Fixes for ESPN play-by-play, game rosters and prop bets, ESPN wrappers
   that a harmless parse warning emptied, Fox odds, the NBA CDN and G League
   feeds, Torvik, KenPom, `nba_gamerotation()` and `nba_pbp()` on-court players.

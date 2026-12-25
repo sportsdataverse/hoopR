@@ -118,6 +118,7 @@ Other NBA Stats loader functions:
 \code{\link[=load_nba_stats_matchups]{load_nba_stats_matchups()}},
 \code{\link[=load_nba_stats_metric_curves]{load_nba_stats_metric_curves()}},
 \code{\link[=load_nba_stats_rolling_windows]{load_nba_stats_rolling_windows()}},
+\code{\link[=load_nba_stats_shooting]{load_nba_stats_shooting()}},
 \code{\link[=load_nba_stats_shot_quality]{load_nba_stats_shot_quality()}},
 \code{\link[=load_nba_stats_synergy]{load_nba_stats_synergy()}},
 \code{\link[=load_nba_stats_team_strength]{load_nba_stats_team_strength()}}
