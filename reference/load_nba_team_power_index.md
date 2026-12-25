@@ -123,7 +123,7 @@ Other Model Dataset loader functions:
 # \donttest{
   try(load_nba_team_power_index(seasons = most_recent_nba_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 90 × 36
+#> # A tibble: 120 × 36
 #>    as_of_date league season last_updated        team_id team_uid      
 #>    <date>     <chr>   <int> <dttm>                <int> <chr>         
 #>  1 2026-12-22 nba      2027 2026-12-22 02:57:00       1 s:40~l:46~t:1 
@@ -136,7 +136,7 @@ Other Model Dataset loader functions:
 #>  8 2026-12-22 nba      2027 2026-12-22 02:57:00       8 s:40~l:46~t:8 
 #>  9 2026-12-22 nba      2027 2026-12-22 02:57:00       9 s:40~l:46~t:9 
 #> 10 2026-12-22 nba      2027 2026-12-22 02:57:00      10 s:40~l:46~t:10
-#> # ℹ 80 more rows
+#> # ℹ 110 more rows
 #> # ℹ 30 more variables: team_abbreviation <chr>, team_display_name <chr>,
 #> #   team_short_display_name <chr>, team_nickname <chr>, bpi <dbl>,
 #> #   bpirank <dbl>, bpioffense <dbl>, bpidefense <dbl>, playoffbpi <dbl>,

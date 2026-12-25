@@ -118,42 +118,42 @@ article.
 ``` r
 # \donttest{
   try(cbbd_plays_game(game_id = 5881))
-#> ✖ 2026-12-25 04:44:22.967125: Invalid arguments or no play data available for 5881!
+#> ✖ 2026-12-25 06:19:49.223595: Invalid arguments or no play data available for 5881!
 #> ✖ Args: game_id = 5881, shooting_plays_only = FALSE
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(cbbd_plays_player(player_id = 160, season = 2024))
-#> ✖ 2026-12-25 04:44:22.978312: Invalid arguments or no play data available for player 160!
+#> ✖ 2026-12-25 06:19:49.231366: Invalid arguments or no play data available for player 160!
 #> ✖ Args: player_id = 160, season = 2024, shooting_plays_only = FALSE
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(cbbd_plays_team(season = 2024, team = "Duke"))
-#> ✖ 2026-12-25 04:44:22.994961: Invalid arguments or no play data available for Duke!
+#> ✖ 2026-12-25 06:19:49.238829: Invalid arguments or no play data available for Duke!
 #> ✖ Args: season = 2024, team = "Duke", shooting_plays_only = FALSE
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(cbbd_plays_date(date = "2024-04-09T00:00:00.000Z"))
-#> ✖ 2026-12-25 04:44:23.005068: Invalid arguments or no play data available for 2024-04-09T00:00:00.000Z!
+#> ✖ 2026-12-25 06:19:49.246254: Invalid arguments or no play data available for 2024-04-09T00:00:00.000Z!
 #> ✖ Args: date = "2024-04-09T00:00:00.000Z", shooting_plays_only = FALSE, utc_offset = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(cbbd_plays_tournament(tournament = "CIT", season = 2024))
-#> ✖ 2026-12-25 04:44:23.014941: Invalid arguments or no play data available for CIT!
+#> ✖ 2026-12-25 06:19:49.253693: Invalid arguments or no play data available for CIT!
 #> ✖ Args: tournament = "CIT", season = 2024, shooting_plays_only = FALSE
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(cbbd_play_types())
-#> ✖ 2026-12-25 04:44:23.024945: Invalid arguments or no play types available!
+#> ✖ 2026-12-25 06:19:49.261015: Invalid arguments or no play types available!
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }

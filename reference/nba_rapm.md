@@ -7,7 +7,7 @@
 ## Usage
 
 ``` r
-nba_rapm(possessions, ...)
+nba_rapm(possessions, alpha = NULL, ...)
 ```
 
 ## Arguments
@@ -19,6 +19,15 @@ nba_rapm(possessions, ...)
   with columns `off_player_1` through `off_player_5`, `def_player_1`
   through `def_player_5` (integer NBA Stats person IDs), and `points`
   (numeric, points scored on that possession).
+
+- alpha:
+
+  Ridge penalty to fit at, a single positive number. `NULL` (the
+  default) picks one for these possessions by cross-validation, so the
+  scale of the ratings changes from one set of possessions to the next.
+  sportsdataverse-py uses one fixed penalty for every season, about
+  `2682.7` for the NBA: pass it to compare seasons, or to match its
+  ratings.
 
 - ...:
 
@@ -50,14 +59,15 @@ only.
 Values are relative to average: an unpenalized intercept absorbs the
 mean points per possession, and the ridge penalty applies equally to the
 raw player indicators (no standardization), the same model as
-sportsdataverse-py. glmnet and sklearn scale and choose the penalty
-differently, so the two agree closely but not exactly. The data do not
-fix the overall level of the offensive or defensive block (nor,
-therefore, of `rapm`); the equal penalty sets it so that the plain
-average of `o_rapm` over players, and of `d_rapm`, is 0.
-Possession-weighted means are not fixed by the model: if playing time is
-correlated with player quality they can be well away from 0. On the
-2025-26 NBA regular season they were +0.30 (O-RAPM) and +0.07 (D-RAPM).
+sportsdataverse-py. The default penalties differ: this function chooses
+one by cross-validation, sportsdataverse-py uses a fixed one. At the
+same `alpha` the two return the same ratings. The data do not fix the
+overall level of the offensive or defensive block (nor, therefore, of
+`rapm`); the equal penalty sets it so that the plain average of `o_rapm`
+over players, and of `d_rapm`, is 0. Possession-weighted means are not
+fixed by the model: if playing time is correlated with player quality
+they can be well away from 0. On the 2025-26 NBA regular season they
+were +0.30 (O-RAPM) and +0.07 (D-RAPM).
 
 Results are **deterministic**: the cross-validation uses fixed,
 construction-based folds (not random), so repeated calls on the same

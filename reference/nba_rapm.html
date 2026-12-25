@@ -126,7 +126,7 @@ Fit a Ridge-Regression RAPM Model from Possession Data"><meta property="og:image
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">nba_rapm</span><span class="op">(</span><span class="va">possessions</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">nba_rapm</span><span class="op">(</span><span class="va">possessions</span>, alpha <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -139,6 +139,14 @@ Fit a Ridge-Regression RAPM Model from Possession Data"><meta property="og:image
 <code>off_player_5</code>, <code>def_player_1</code> through <code>def_player_5</code>
 (integer NBA Stats person IDs), and <code>points</code> (numeric, points scored
 on that possession).</p></dd>
+
+
+<dt id="arg-alpha">alpha<a class="anchor" aria-label="anchor" href="#arg-alpha"></a></dt>
+<dd><p>Ridge penalty to fit at, a single positive number. <code>NULL</code> (the
+default) picks one for these possessions by cross-validation, so the scale
+of the ratings changes from one set of possessions to the next.
+sportsdataverse-py uses one fixed penalty for every season, about <code>2682.7</code>
+for the NBA: pass it to compare seasons, or to match its ratings.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -157,8 +165,9 @@ unstable and are provided here for pipeline illustration only.</p>
 <p>Values are relative to average: an unpenalized intercept absorbs the mean
 points per possession, and the ridge penalty applies equally to the raw
 player indicators (no standardization), the same model as
-sportsdataverse-py. glmnet and sklearn scale and choose the penalty
-differently, so the two agree closely but not exactly. The data do not fix
+sportsdataverse-py. The default penalties differ: this function chooses one
+by cross-validation, sportsdataverse-py uses a fixed one. At the same
+<code>alpha</code> the two return the same ratings. The data do not fix
 the overall level of the offensive or defensive block (nor, therefore, of
 <code>rapm</code>); the equal penalty sets it so that the plain average of
 <code>o_rapm</code> over players, and of <code>d_rapm</code>, is 0. Possession-weighted
