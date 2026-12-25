@@ -148,12 +148,12 @@ A `hoopR_data` tibble with one row per category-rank-athlete.
 | col_name | types | description |
 | team_id | character | Unique team identifier. |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
-| category | character | Category label. |
-| display_name | character | Display name. |
+| category | character | ESPN key of the statistic, such as `pointsPerGame`. |
+| display_name | character | Name of the statistic, such as Points Per Game. |
 | athlete_id | character | Unique athlete identifier (ESPN). |
 | athlete_name | character | Athlete display name (ESPN). |
-| value | numeric | Numeric or string value field. |
-| rank | integer | Rank. |
+| value | numeric | Value of the statistic. |
+| rank | integer | Place in ESPN's list for the category: players with enough games to qualify come first, so it does not always follow `value`. |
 
 A `hoopR_data` tibble with one row per team-season.
 
@@ -276,12 +276,12 @@ A `hoopR_data` tibble with one row per category-rank-athlete.
 | col_name | types | description |
 | team_id | character | Unique team identifier. |
 | season | integer | Season identifier (4-digit year or 'YYYY-YY' string). |
-| category | character | Category label. |
-| display_name | character | Display name. |
+| category | character | ESPN key of the statistic, such as `pointsPerGame`. |
+| display_name | character | Name of the statistic, such as Points Per Game. |
 | athlete_id | character | Unique athlete identifier (ESPN). |
 | athlete_name | character | Athlete display name (ESPN). |
-| value | numeric | Numeric or string value field. |
-| rank | integer | Rank. |
+| value | numeric | Value of the statistic. |
+| rank | integer | Place in ESPN's list for the category: players with enough games to qualify come first, so it does not always follow `value`. |
 
 A `hoopR_data` tibble with one row per team-season.
 
@@ -334,7 +334,7 @@ Saiem Gilani
   espn_mbb_team(team_id = "150", season = 2025)
 #> $Info
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team Info from ESPN.com ───────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:21:11 UTC
+#> ℹ Data updated: 2026-12-25 08:45:42 UTC
 #> # A tibble: 1 × 13
 #>   id    uid    slug  abbreviation display_name short_display_name name  nickname
 #>   <chr> <chr>  <chr> <chr>        <chr>        <chr>              <chr> <chr>   
@@ -344,7 +344,7 @@ Saiem Gilani
 #> 
 #> $Record
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team Record from ESPN.com ─────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:21:11 UTC
+#> ℹ Data updated: 2026-12-25 08:45:43 UTC
 #> # A tibble: 1 × 4
 #>   description    stats         summary type 
 #>   <chr>          <list>        <chr>   <chr>
@@ -355,7 +355,7 @@ Saiem Gilani
 #> 
 #> $StandingSummary
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team Standing Summary from ESPN.com ────────────
-#> ℹ Data updated: 2026-12-25 06:21:11 UTC
+#> ℹ Data updated: 2026-12-25 08:45:43 UTC
 #> # A tibble: 1 × 1
 #>   standing_summary
 #>   <chr>           
@@ -368,7 +368,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_roster(team_id = "150", season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team Roster from ESPN.com player box scores ────
-#> ℹ Data updated: 2026-12-25 06:21:13 UTC
+#> ℹ Data updated: 2026-12-25 08:45:45 UTC
 #> # A tibble: 15 × 15
 #>    athlete_id full_name jersey position_abbrev position_name height weight age  
 #>    <chr>      <chr>     <chr>  <chr>           <chr>         <chr>  <chr>  <chr>
@@ -392,12 +392,27 @@ Saiem Gilani
 # }
 # \donttest{
   espn_mbb_team_leaders(team_id = "150", season = 2025)
-#> # A tibble: 0 × 0
+#> ── ESPN MENS-COLLEGE-BASKETBALL Team Leaders from ESPN.com ────── hoopR 3.2.0 ──
+#> ℹ Data updated: 2026-12-25 08:45:45 UTC
+#> # A tibble: 195 × 8
+#>    team_id season category      display_name athlete_id athlete_name value  rank
+#>    <chr>    <int> <chr>         <chr>        <chr>      <chr>        <dbl> <int>
+#>  1 150       2025 pointsPerGame Points Per … 5041939    Cooper Flagg 18.9      1
+#>  2 150       2025 pointsPerGame Points Per … 5061575    Kon Knueppel 14.4      2
+#>  3 150       2025 pointsPerGame Points Per … 5023693    Tyrese Proc… 12.0      3
+#>  4 150       2025 pointsPerGame Points Per … 4602025    Sion James    8.71     4
+#>  5 150       2025 pointsPerGame Points Per … 5203685    Khaman Malu…  8.32     5
+#>  6 150       2025 pointsPerGame Points Per … 5061585    Isaiah Evans  7.65     6
+#>  7 150       2025 pointsPerGame Points Per … 4711256    Caleb Foster  4.97     7
+#>  8 150       2025 pointsPerGame Points Per … 4431753    Mason Gillis  4.34     8
+#>  9 150       2025 pointsPerGame Points Per … 4873209    Patrick Ngo…  3.60     9
+#> 10 150       2025 pointsPerGame Points Per … 5105337    Maliq Brown   2.61    10
+#> # ℹ 185 more rows
 # }
 # \donttest{
   espn_mbb_team_season_profile(team_id = "150", season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team Season Profile from ESPN.com ──────────────
-#> ℹ Data updated: 2026-12-25 06:21:14 UTC
+#> ℹ Data updated: 2026-12-25 08:45:45 UTC
 #> # A tibble: 1 × 35
 #>   id    guid       uid   slug  location name  nickname abbreviation display_name
 #>   <chr> <chr>      <chr> <chr> <chr>    <chr> <chr>    <chr>        <chr>       
@@ -414,7 +429,7 @@ Saiem Gilani
   espn_nba_team(team_id = "13", season = 2025)
 #> $Info
 #> ── ESPN NBA Team Info from ESPN.com ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:21:14 UTC
+#> ℹ Data updated: 2026-12-25 08:45:45 UTC
 #> # A tibble: 1 × 12
 #>   id    uid    slug  abbreviation display_name short_display_name name  location
 #>   <chr> <chr>  <chr> <chr>        <chr>        <chr>              <chr> <chr>   
@@ -424,7 +439,7 @@ Saiem Gilani
 #> 
 #> $Record
 #> ── ESPN NBA Team Record from ESPN.com ─────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:21:14 UTC
+#> ℹ Data updated: 2026-12-25 08:45:45 UTC
 #> # A tibble: 3 × 4
 #>   description    stats         summary type 
 #>   <chr>          <list>        <chr>   <chr>
@@ -437,7 +452,7 @@ Saiem Gilani
 #> 
 #> $StandingSummary
 #> ── ESPN NBA Team Standing Summary from ESPN.com ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:21:14 UTC
+#> ℹ Data updated: 2026-12-25 08:45:45 UTC
 #> # A tibble: 1 × 1
 #>   standing_summary       
 #>   <chr>                  
@@ -450,7 +465,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_roster(team_id = "13", season = 2025)
 #> ── ESPN NBA Team Roster from ESPN.com player box scores ───────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:21:14 UTC
+#> ℹ Data updated: 2026-12-25 08:45:46 UTC
 #> # A tibble: 26 × 15
 #>    athlete_id full_name jersey position_abbrev position_name height weight age  
 #>    <chr>      <chr>     <chr>  <chr>           <chr>         <chr>  <chr>  <chr>
@@ -470,12 +485,27 @@ Saiem Gilani
 # }
 # \donttest{
   espn_nba_team_leaders(team_id = "13", season = 2025)
-#> # A tibble: 0 × 0
+#> ── ESPN NBA Team Leaders from ESPN.com ────────────────────────── hoopR 3.2.0 ──
+#> ℹ Data updated: 2026-12-25 08:45:46 UTC
+#> # A tibble: 336 × 8
+#>    team_id season category      display_name athlete_id athlete_name value  rank
+#>    <chr>    <int> <chr>         <chr>        <chr>      <chr>        <dbl> <int>
+#>  1 13        2025 pointsPerGame Points Per … 1966       LeBron James 24.4      1
+#>  2 13        2025 pointsPerGame Points Per … 4066457    Austin Reav… 20.2      2
+#>  3 13        2025 pointsPerGame Points Per … 4066648    Rui Hachimu… 13.1      3
+#>  4 13        2025 pointsPerGame Points Per … 4897943    Dalton Knec…  9.05     4
+#>  5 13        2025 pointsPerGame Points Per … 4397077    Jaxson Hayes  6.84     5
+#>  6 13        2025 pointsPerGame Points Per … 3137259    Gabe Vincent  6.39     6
+#>  7 13        2025 pointsPerGame Points Per … 3945274    Luka Doncic  28.2      7
+#>  8 13        2025 pointsPerGame Points Per … 6583       Anthony Dav… 25.7      8
+#>  9 13        2025 pointsPerGame Points Per … 3136776    D'Angelo Ru… 12.4      9
+#> 10 13        2025 pointsPerGame Points Per … 4432582    Max Christie  8.48    10
+#> # ℹ 326 more rows
 # }
 # \donttest{
   espn_nba_team_season_profile(team_id = "13", season = 2025)
 #> ── ESPN NBA Team Season Profile from ESPN.com ─────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:21:15 UTC
+#> ℹ Data updated: 2026-12-25 08:45:46 UTC
 #> # A tibble: 1 × 35
 #>   id    guid       uid   slug  location name  nickname abbreviation display_name
 #>   <chr> <chr>      <chr> <chr> <chr>    <chr> <lgl>    <chr>        <chr>       

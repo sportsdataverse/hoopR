@@ -198,16 +198,17 @@ espn_mbb_player_info(athlete_id = athlete_id)            # bio
 #> $Draft
 #> # A tibble: 0 × 0
 espn_mbb_player_gamelog(athlete_id = athlete_id, season = most_recent_mbb_season())
-#> # A tibble: 1 × 25
+#> # A tibble: 1 × 43
 #>   id       week  at_vs game_date score home_team_id away_team_id home_team_score
 #>   <chr>    <chr> <chr> <chr>     <chr> <chr>        <chr>        <chr>          
 #> 1 4019095… 1     vs    2026-11-… 113-… 150          324          113            
-#> # ℹ 17 more variables: away_team_score <chr>, game_result <chr>,
+#> # ℹ 35 more variables: away_team_score <chr>, game_result <chr>,
 #> #   league_name <chr>, league_abbreviation <chr>, league_short_name <chr>,
 #> #   team_id <chr>, team_uid <chr>, team_abbreviation <chr>, team_logo <chr>,
 #> #   team_is_all_star <chr>, opponent_id <chr>, opponent_uid <chr>,
 #> #   opponent_display_name <chr>, opponent_abbreviation <chr>,
-#> #   opponent_logo <chr>, opponent_logo_dark <chr>, event_id <chr>
+#> #   opponent_logo <chr>, opponent_logo_dark <chr>, event_id <chr>,
+#> #   season_type_name <chr>, minutes <dbl>, field_goals_made <dbl>, …
 espn_mbb_player_career_stats(athlete_id = athlete_id)    # career rollup, long format
 #> # A tibble: 87 × 17
 #>    league   athlete_id stat_type_id split_id split_name split_type category_name
@@ -230,10 +231,9 @@ espn_mbb_player_career_stats(athlete_id = athlete_id)    # career rollup, long f
 ```
 
 That “pull the index, lift an ID, drill down” move is the single most
-useful habit in the whole package. `athlete_gamelog` in particular only
-has data for players *currently* on a roster – last year’s star has
-moved on – so feeding it an ID you just lifted off `team_roster` is how
-you guarantee it returns something.
+useful habit in the whole package. The game log has a row for each game
+the player appeared in that `season`, so a player who has since left
+needs one of the seasons they played.
 
 Margin note: `athlete_info`, `athlete_gamelog`, `athlete_career_stats`
 all share the `athlete_` stem. When a stem repeats across many

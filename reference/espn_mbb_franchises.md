@@ -66,8 +66,8 @@ Saiem Gilani
 # \donttest{
   espn_mbb_franchises()
 #> ── ESPN MENS-COLLEGE-BASKETBALL Franchises Index ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:29 UTC
-#> # A tibble: 200 × 3
+#> ℹ Data updated: 2026-12-25 08:45:06 UTC
+#> # A tibble: 1,468 × 3
 #>    franchise_id ref                                                       league
 #>    <chr>        <chr>                                                     <chr> 
 #>  1 1            http://sports.core.api.espn.com/v2/sports/basketball/lea… mens-…
@@ -80,12 +80,12 @@ Saiem Gilani
 #>  8 9            http://sports.core.api.espn.com/v2/sports/basketball/lea… mens-…
 #>  9 11           http://sports.core.api.espn.com/v2/sports/basketball/lea… mens-…
 #> 10 12           http://sports.core.api.espn.com/v2/sports/basketball/lea… mens-…
-#> # ℹ 190 more rows
+#> # ℹ 1,458 more rows
 # }
 # \donttest{
   espn_nba_franchises()
 #> ── ESPN NBA Franchises Index ──────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:29 UTC
+#> ℹ Data updated: 2026-12-25 08:45:06 UTC
 #> # A tibble: 30 × 3
 #>    franchise_id ref                                                       league
 #>    <chr>        <chr>                                                     <chr> 

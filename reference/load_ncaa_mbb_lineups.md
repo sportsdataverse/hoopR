@@ -410,7 +410,7 @@ Saiem Gilani
   # One season is a ~80 MB download.
   try(load_ncaa_mbb_pbp(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 1,393,062 × 142
+#> # A tibble: 1,393,062 × 150
 #>    game_date  home       away  period clock game_time game_seconds home_score
 #>    <chr>      <chr>      <chr>  <int> <chr> <chr>            <int>      <int>
 #>  1 12/05/2026 Lindenwood Omaha      1 19:59 00:01                1          0
@@ -424,7 +424,7 @@ Saiem Gilani
 #>  9 12/05/2026 Lindenwood Omaha      1 18:48 01:12               72          2
 #> 10 12/05/2026 Lindenwood Omaha      1 18:42 01:18               78          2
 #> # ℹ 1,393,052 more rows
-#> # ℹ 134 more variables: away_score <int>, event_team <chr>,
+#> # ℹ 142 more variables: away_score <int>, event_team <chr>,
 #> #   event_description <chr>, player_1 <chr>, player_2 <chr>, event_type <chr>,
 #> #   event_result <chr>, shot_value <int>, event_length <int>, poss_num <int>,
 #> #   poss_team <chr>, poss_length <int>, is_transition <lgl>, home_1 <chr>,
@@ -507,7 +507,7 @@ Saiem Gilani
   # One season is a ~17 MB download.
   try(load_ncaa_mbb_possessions(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 391,007 × 56
+#> # A tibble: 391,598 × 56
 #>    game_date  home   away  period poss_num poss_team home_1 home_2 home_3 home_4
 #>    <chr>      <chr>  <chr>  <int>    <int> <chr>     <chr>  <chr>  <chr>  <chr> 
 #>  1 12/05/2026 Linde… Omaha      1        1 Omaha     MAKHA… MARSA… NOAH.… SHAMI…
@@ -520,7 +520,7 @@ Saiem Gilani
 #>  8 12/05/2026 Linde… Omaha      1        8 Lindenwo… MAKHA… MARSA… NOAH.… SHAMI…
 #>  9 12/05/2026 Linde… Omaha      1        9 Omaha     MAKHA… MARSA… NOAH.… SHAMI…
 #> 10 12/05/2026 Linde… Omaha      1       10 Lindenwo… MAKHA… MARSA… NOAH.… SHAMI…
-#> # ℹ 390,997 more rows
+#> # ℹ 391,588 more rows
 #> # ℹ 46 more variables: home_5 <chr>, away_1 <chr>, away_2 <chr>, away_3 <chr>,
 #> #   away_4 <chr>, away_5 <chr>, home_score <int>, away_score <int>, pts <int>,
 #> #   is_assisted <int>, is_transition <int>, is_garbage_time <int>,

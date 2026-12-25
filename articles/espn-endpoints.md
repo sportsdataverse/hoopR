@@ -246,10 +246,11 @@ head(uconn_ldrs)
 The same shape applies to NBA teams – `espn_nba_team(17, 2025)` for the
 Aces, plus `_team_roster()`, `_team_schedule()`, and so on.
 
-A small caveat on the roster and leaders endpoints: ESPN serves only the
-*current* roster and leaders for each team, regardless of any `season`
-you pass. The argument is preserved in the function signature for API
-symmetry, but it doesn’t change the request URL.
+ESPN serves only the *current* roster, so for a past `season` the roster
+is built from that season’s player box scores. The leaders are the
+regular season’s, for the `season` you pass: `category` is ESPN’s key
+for the statistic (`"pointsPerGame"`) and `rank` the player’s place on
+the team.
 
 #### Tracking injuries
 
@@ -312,11 +313,11 @@ glimpse(bio)
 #>   ..$ birth_city    : chr "New Castle"
 #>   ..$ birth_state   : chr "IN"
 #>   ..$ birth_country : chr "USA"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 06:34:22"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 09:34:36"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
 #>  $ Team    : hoopR_dt [1 × 1] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&region=us"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 06:34:22"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 09:34:36"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
 #>  $ Position: hoopR_dt [1 × 5] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
@@ -324,22 +325,22 @@ glimpse(bio)
 #>   ..$ display_name: chr "Forward"
 #>   ..$ abbreviation: chr "F"
 #>   ..$ leaf        : logi FALSE
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 06:34:22"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 09:34:36"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
 #>  $ Status  : hoopR_dt [1 × 4] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
 #>   ..$ name        : chr "Inactive"
 #>   ..$ type        : chr "inactive"
 #>   ..$ abbreviation: chr "Inactive"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 06:34:22"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 09:34:36"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
 #>  $ College : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 06:34:22"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 09:34:36"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
 #>  $ Draft   : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 06:34:22"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 09:34:36"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)
@@ -354,26 +355,34 @@ names(overview)
 gamelog <- espn_mbb_player_gamelog(
   athlete_id = athlete_id, season = 2025
 )
-head(gamelog[, c("game_date", "opponent_display_name", "score", "game_result")])
-#> # A tibble: 6 × 4
-#>   game_date                     opponent_display_name         score  game_result
-#>   <chr>                         <chr>                         <chr>  <chr>      
-#> 1 2025-04-06T01:28:00.000+00:00 Houston Cougars               70-67  L          
-#> 2 2025-03-30T00:59:00.000+00:00 Alabama Crimson Tide          85-65  W          
-#> 3 2025-03-28T02:03:00.000+00:00 Arizona Wildcats              100-93 W          
-#> 4 2025-03-23T19:04:00.000+00:00 Baylor Bears                  89-66  W          
-#> 5 2025-03-21T19:09:00.000+00:00 Mount St. Mary's Mountaineers 93-49  W          
-#> 6 2025-03-16T00:30:00.000+00:00 Louisville Cardinals          73-62  W
+head(gamelog[, c("game_date", "opponent_display_name", "game_result", "points", "assists")])
+#> # A tibble: 6 × 5
+#>   game_date                     opponent_display_name game_result points assists
+#>   <chr>                         <chr>                 <chr>        <dbl>   <dbl>
+#> 1 2025-04-06T01:28:00.000+00:00 Houston Cougars       L                0       0
+#> 2 2025-03-30T00:59:00.000+00:00 Alabama Crimson Tide  W                0       1
+#> 3 2025-03-28T02:03:00.000+00:00 Arizona Wildcats      W                3       1
+#> 4 2025-03-23T19:04:00.000+00:00 Baylor Bears          W                6       0
+#> 5 2025-03-21T19:09:00.000+00:00 Mount St. Mary's Mou… W                4       1
+#> 6 2025-03-16T00:30:00.000+00:00 Louisville Cardinals  W                0       0
 
 # Situational splits (home/away, by month, vs ranked, ...)
 splits <- espn_mbb_player_splits(
   athlete_id = athlete_id, season = 2025
 )
 head(splits)
-#> # A tibble: 1 × 3
-#>   name  display_name splits      
-#>   <chr> <chr>        <list>      
-#> 1 split split        <df [2 × 3]>
+#> # A tibble: 2 × 23
+#>   category split_name split_abbreviation games_played avg_minutes
+#>   <chr>    <chr>      <chr>                     <dbl>       <dbl>
+#> 1 split    Home       Home                         21        15.3
+#> 2 split    Away       Away                         11        14.9
+#> # ℹ 18 more variables: avg_field_goals_made <dbl>,
+#> #   avg_field_goals_attempted <dbl>, field_goal_pct <dbl>,
+#> #   avg_three_point_field_goals_made <dbl>,
+#> #   avg_three_point_field_goals_attempted <dbl>,
+#> #   three_point_field_goal_pct <dbl>, avg_free_throws_made <dbl>,
+#> #   avg_free_throws_attempted <dbl>, free_throw_pct <dbl>,
+#> #   avg_offensive_rebounds <dbl>, avg_defensive_rebounds <dbl>, …
 ```
 
 Everything above works the same on the NBA side – swap `espn_mbb_*` for
@@ -382,11 +391,11 @@ Everything above works the same on the NBA side – swap `espn_mbb_*` for
 A few things to know about the athlete endpoints:
 
 - `espn_*_player_eventlog()` returns `$ref` URL columns rather than
-  parsed game stats. `espn_*_player_gamelog()` gives one row per game
-  (date, opponent, score, result) but not the player’s stats; for those,
-  call `espn_*_game_player_box()` for each game.
+  parsed game stats. `espn_*_player_gamelog()` gives one row per game,
+  with the opponent, the result and the player’s stats as numbers.
 - `espn_*_player_awards()` is sparse. Many athletes have no
-  ESPN-recorded awards, so an empty tibble is normal.
+  ESPN-recorded awards, so an empty tibble is normal. ESPN gives the
+  season, not the date, of an award.
 - The web-common-v3 endpoints (`_player_overview`, `_player_stats_v3`,
   `_player_gamelog`, `_player_splits`) are less stable than the rest of
   the surface. Some seasons before roughly 2018 return HTTP 404, and not
@@ -471,12 +480,18 @@ head(draft_2025[, c("pick", "round", "team_name", "athlete_display_name")])
 #> ! Can't subset columns that don't exist.
 #> ✖ Columns `team_name` and `athlete_display_name` don't exist.
 
-# Recent transactions (waivers, trades, signings)
+# Transactions of one calendar year (waivers, trades, signings)
 txn <- espn_nba_transactions(season = 2025, limit = 100)
-head(txn[, c("date", "type", "athlete_display_name", "team_name")])
-#> Error in `txn[, c("date", "type", "athlete_display_name", "team_name")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Columns `athlete_display_name` and `team_name` don't exist.
+head(txn[, c("date", "team_id", "description")])
+#> # A tibble: 6 × 3
+#>   date              team_id description                                         
+#>   <chr>             <chr>   <chr>                                               
+#> 1 2025-12-31T08:00Z 1       Signed G RayJ Dennis to a two-way contract. Waived …
+#> 2 2025-12-29T08:00Z 28      Signed C Mo Bamba to a rest-of-season contract.     
+#> 3 2025-12-26T08:00Z 20      Signed F MarJon Beauchamp to a two-way contract.    
+#> 4 2025-12-26T08:00Z 11      Signed C Micah Potter to a rest-of-season contract. 
+#> 5 2025-12-24T08:00Z 30      Signed C PJ Hall to a two-way contract. Waived F Dr…
+#> 6 2025-12-24T08:00Z 20      Waived G Hunter Sallis.
 
 # Free agents -- empty outside the FA window, which is roughly
 # January through April each year
@@ -485,8 +500,9 @@ nrow(fa)
 #> [1] 0
 ```
 
-If you’re stitching together a roster history, the natural sequence is
-draft -\> free agents -\> transactions, joined on `athlete_id`.
+A transaction names its players only in `description`, as text: ESPN
+sends no player id, so `athlete_id` is always `NA` there. The draft and
+free-agent frames do carry one.
 
 #### Browsing league-wide catalogs
 
@@ -924,11 +940,11 @@ espn_mbb_coach_record(coach_id = 32116, record_type = 2)
 #> # A tibble: 5 × 12
 #>   league          coach_id record_type_id record_name record_type record_summary
 #>   <chr>           <chr>             <int> <chr>       <chr>       <chr>         
-#> 1 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
-#> 2 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
-#> 3 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
-#> 4 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
-#> 5 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
+#> 1 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
+#> 2 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
+#> 3 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
+#> 4 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
+#> 5 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
 #> # ℹ 6 more variables: record_display <chr>, stat_name <chr>, stat_abbrev <chr>,
 #> #   stat_display <chr>, value <dbl>, stat_display_value <chr>
 ```
@@ -1255,8 +1271,7 @@ And a handful of endpoints we do wrap that have known data quirks:
   – empty outside the FA window.
 - **`espn_*_player_awards()`** – sparse for most athletes.
 - **`espn_*_player_eventlog()`** – returns `$ref` URLs, not parsed
-  stats. Use `_player_gamelog()` for the games and `_game_player_box()`
-  for the stats.
+  stats. Use `_player_gamelog()` for the stats.
 - **`espn_*_season_info()`** – mostly `$ref` URLs.
 - **web-common-v3 endpoints** – some legacy seasons return HTTP 404.
 

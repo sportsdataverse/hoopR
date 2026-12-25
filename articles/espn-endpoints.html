@@ -717,10 +717,12 @@ wrappers when you want a fuller picture.</p>
 <code>espn_nba_team(17, 2025)</code> for the Aces, plus
 <code>_team_roster()</code>, <code>_team_schedule()</code>, and so
 on.</p>
-<p>A small caveat on the roster and leaders endpoints: ESPN serves only
-the <em>current</em> roster and leaders for each team, regardless of any
-<code>season</code> you pass. The argument is preserved in the function
-signature for API symmetry, but it doesn’t change the request URL.</p>
+<p>ESPN serves only the <em>current</em> roster, so for a past
+<code>season</code> the roster is built from that season’s player box
+scores. The leaders are the regular season’s, for the
+<code>season</code> you pass: <code>category</code> is ESPN’s key for
+the statistic (<code>"pointsPerGame"</code>) and <code>rank</code> the
+player’s place on the team.</p>
 </div>
 <div class="section level4">
 <h4 id="tracking-injuries">Tracking injuries<a class="anchor" aria-label="anchor" href="#tracking-injuries"></a>
@@ -779,11 +781,11 @@ keyed off the same <code>athlete_id</code>.</p>
 <span><span class="co">#&gt;   ..$ birth_city    : chr "New Castle"</span></span>
 <span><span class="co">#&gt;   ..$ birth_state   : chr "IN"</span></span>
 <span><span class="co">#&gt;   ..$ birth_country : chr "USA"</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 06:34:22"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 09:34:36"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ Team    : hoopR_dt [1 × 1] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&amp;region=us"</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 06:34:22"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 09:34:36"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ Position: hoopR_dt [1 × 5] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ id          : chr "2"</span></span>
@@ -791,22 +793,22 @@ keyed off the same <code>athlete_id</code>.</p>
 <span><span class="co">#&gt;   ..$ display_name: chr "Forward"</span></span>
 <span><span class="co">#&gt;   ..$ abbreviation: chr "F"</span></span>
 <span><span class="co">#&gt;   ..$ leaf        : logi FALSE</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 06:34:22"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 09:34:36"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ Status  : hoopR_dt [1 × 4] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ id          : chr "2"</span></span>
 <span><span class="co">#&gt;   ..$ name        : chr "Inactive"</span></span>
 <span><span class="co">#&gt;   ..$ type        : chr "inactive"</span></span>
 <span><span class="co">#&gt;   ..$ abbreviation: chr "Inactive"</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 06:34:22"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 09:34:36"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ College : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;  Named list()</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 06:34:22"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 09:34:36"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ Draft   : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;  Named list()</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 06:34:22"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-25 09:34:36"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"</span></span>
 <span></span>
 <span><span class="co"># Season overview (web-common-v3)</span></span>
@@ -821,26 +823,34 @@ keyed off the same <code>athlete_id</code>.</p>
 <span><span class="va">gamelog</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_player_overview.html">espn_mbb_player_gamelog</a></span><span class="op">(</span></span>
 <span>  athlete_id <span class="op">=</span> <span class="va">athlete_id</span>, season <span class="op">=</span> <span class="fl">2025</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">gamelog</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"game_date"</span>, <span class="st">"opponent_display_name"</span>, <span class="st">"score"</span>, <span class="st">"game_result"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 4</span></span></span>
-<span><span class="co">#&gt;   game_date                     opponent_display_name         score  game_result</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 2025-04-06T01:28:00.000+00:00 Houston Cougars               70-67  L          </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 2025-03-30T00:59:00.000+00:00 Alabama Crimson Tide          85-65  W          </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 2025-03-28T02:03:00.000+00:00 Arizona Wildcats              100-93 W          </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 2025-03-23T19:04:00.000+00:00 Baylor Bears                  89-66  W          </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 2025-03-21T19:09:00.000+00:00 Mount St. Mary's Mountaineers 93-49  W          </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 2025-03-16T00:30:00.000+00:00 Louisville Cardinals          73-62  W</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">gamelog</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"game_date"</span>, <span class="st">"opponent_display_name"</span>, <span class="st">"game_result"</span>, <span class="st">"points"</span>, <span class="st">"assists"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 5</span></span></span>
+<span><span class="co">#&gt;   game_date                     opponent_display_name game_result points assists</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 2025-04-06T01:28:00.000+00:00 Houston Cougars       L                0       0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 2025-03-30T00:59:00.000+00:00 Alabama Crimson Tide  W                0       1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 2025-03-28T02:03:00.000+00:00 Arizona Wildcats      W                3       1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 2025-03-23T19:04:00.000+00:00 Baylor Bears          W                6       0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 2025-03-21T19:09:00.000+00:00 Mount St. Mary's Mou… W                4       1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 2025-03-16T00:30:00.000+00:00 Louisville Cardinals  W                0       0</span></span>
 <span></span>
 <span><span class="co"># Situational splits (home/away, by month, vs ranked, ...)</span></span>
 <span><span class="va">splits</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_player_overview.html">espn_mbb_player_splits</a></span><span class="op">(</span></span>
 <span>  athlete_id <span class="op">=</span> <span class="va">athlete_id</span>, season <span class="op">=</span> <span class="fl">2025</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">splits</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 3</span></span></span>
-<span><span class="co">#&gt;   name  display_name splits      </span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> split split        <span style="color: #949494;">&lt;df [2 × 3]&gt;</span></span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 23</span></span></span>
+<span><span class="co">#&gt;   category split_name split_abbreviation games_played avg_minutes</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> split    Home       Home                         21        15.3</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> split    Away       Away                         11        14.9</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 18 more variables: avg_field_goals_made &lt;dbl&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   avg_field_goals_attempted &lt;dbl&gt;, field_goal_pct &lt;dbl&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   avg_three_point_field_goals_made &lt;dbl&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   avg_three_point_field_goals_attempted &lt;dbl&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   three_point_field_goal_pct &lt;dbl&gt;, avg_free_throws_made &lt;dbl&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   avg_free_throws_attempted &lt;dbl&gt;, free_throw_pct &lt;dbl&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   avg_offensive_rebounds &lt;dbl&gt;, avg_defensive_rebounds &lt;dbl&gt;, …</span></span></span></code></pre></div>
 <p>Everything above works the same on the NBA side – swap
 <code>espn_mbb_*</code> for <code>espn_nba_*</code> and use an NBA
 <code>athlete_id</code> (LeBron James is <code>"1966"</code>).</p>
@@ -849,12 +859,12 @@ keyed off the same <code>athlete_id</code>.</p>
 <li>
 <code>espn_*_player_eventlog()</code> returns <code>$ref</code> URL
 columns rather than parsed game stats.
-<code>espn_*_player_gamelog()</code> gives one row per game (date,
-opponent, score, result) but not the player’s stats; for those, call
-<code>espn_*_game_player_box()</code> for each game.</li>
+<code>espn_*_player_gamelog()</code> gives one row per game, with the
+opponent, the result and the player’s stats as numbers.</li>
 <li>
 <code>espn_*_player_awards()</code> is sparse. Many athletes have no
-ESPN-recorded awards, so an empty tibble is normal.</li>
+ESPN-recorded awards, so an empty tibble is normal. ESPN gives the
+season, not the date, of an award.</li>
 <li>The web-common-v3 endpoints (<code>_player_overview</code>,
 <code>_player_stats_v3</code>, <code>_player_gamelog</code>,
 <code>_player_splits</code>) are less stable than the rest of the
@@ -932,21 +942,27 @@ portal isn’t part of ESPN’s basketball API.</p>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't subset columns that don't exist.</span></span>
 <span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Columns `team_name` and `athlete_display_name` don't exist.</span></span>
 <span></span>
-<span><span class="co"># Recent transactions (waivers, trades, signings)</span></span>
+<span><span class="co"># Transactions of one calendar year (waivers, trades, signings)</span></span>
 <span><span class="va">txn</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_nba_transactions.html">espn_nba_transactions</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span>, limit <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">txn</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"date"</span>, <span class="st">"type"</span>, <span class="st">"athlete_display_name"</span>, <span class="st">"team_name"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `txn[, c("date", "type", "athlete_display_name", "team_name")]`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't subset columns that don't exist.</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Columns `athlete_display_name` and `team_name` don't exist.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">txn</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"date"</span>, <span class="st">"team_id"</span>, <span class="st">"description"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 3</span></span></span>
+<span><span class="co">#&gt;   date              team_id description                                         </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                               </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 2025-12-31T08:00Z 1       Signed G RayJ Dennis to a two-way contract. Waived …</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 2025-12-29T08:00Z 28      Signed C Mo Bamba to a rest-of-season contract.     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 2025-12-26T08:00Z 20      Signed F MarJon Beauchamp to a two-way contract.    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 2025-12-26T08:00Z 11      Signed C Micah Potter to a rest-of-season contract. </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 2025-12-24T08:00Z 30      Signed C PJ Hall to a two-way contract. Waived F Dr…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 2025-12-24T08:00Z 20      Waived G Hunter Sallis.</span></span>
 <span></span>
 <span><span class="co"># Free agents -- empty outside the FA window, which is roughly</span></span>
 <span><span class="co"># January through April each year</span></span>
 <span><span class="va">fa</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_nba_freeagents.html">espn_nba_freeagents</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">fa</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0</span></span></code></pre></div>
-<p>If you’re stitching together a roster history, the natural sequence
-is draft -&gt; free agents -&gt; transactions, joined on
-<code>athlete_id</code>.</p>
+<p>A transaction names its players only in <code>description</code>, as
+text: ESPN sends no player id, so <code>athlete_id</code> is always
+<code>NA</code> there. The draft and free-agent frames do carry one.</p>
 </div>
 <div class="section level4">
 <h4 id="browsing-league-wide-catalogs">Browsing league-wide catalogs<a class="anchor" aria-label="anchor" href="#browsing-league-wide-catalogs"></a>
@@ -1687,11 +1703,11 @@ season-by-season indexes, and a richer event log.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 12</span></span></span>
 <span><span class="co">#&gt;   league          coach_id record_type_id record_name record_type record_summary</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 6 more variables: record_display &lt;chr&gt;, stat_name &lt;chr&gt;, stat_abbrev &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   stat_display &lt;chr&gt;, value &lt;dbl&gt;, stat_display_value &lt;chr&gt;</span></span></span></code></pre></div>
 </div>
@@ -2050,8 +2066,7 @@ most athletes.</li>
 <li>
 <strong><code>espn_*_player_eventlog()</code></strong> – returns
 <code>$ref</code> URLs, not parsed stats. Use
-<code>_player_gamelog()</code> for the games and
-<code>_game_player_box()</code> for the stats.</li>
+<code>_player_gamelog()</code> for the stats.</li>
 <li>
 <strong><code>espn_*_season_info()</code></strong> – mostly
 <code>$ref</code> URLs.</li>

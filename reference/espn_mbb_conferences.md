@@ -35,11 +35,11 @@ A `hoopR_data` tibble with one row per conference.
 |----|----|----|
 | col_name | types | description |
 | group_id | integer | Group identifier (e.g. conference group_id). |
-| conference_short_name | character | Conference short name (e.g. 'ACC'). |
+| conference_short_name | character | Conference abbreviation. |
 | conference_uid | character | ESPN universal conference identifier. |
 | conference_name | character | Full conference name. |
-| conference_logo | character | Logo image URL for conference. |
-| parent_group_id | integer | Unique identifier for parent group. |
+| conference_logo | character | Always `NA`: ESPN gives no logo. |
+| parent_group_id | integer | Id of the group the conference belongs to (the league). |
 | conference_id | integer | Conference identifier. |
 
 ## See also
@@ -60,7 +60,7 @@ Saiem Gilani
 # \donttest{
 try(espn_mbb_conferences())
 #> ── ESPN MBB Conferences Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:28 UTC
+#> ℹ Data updated: 2026-12-25 08:45:06 UTC
 #> # A tibble: 32 × 7
 #>    group_id conference_name conference_short_name conference_uid conference_logo
 #>       <int> <chr>           <chr>                 <chr>          <chr>          
@@ -79,13 +79,13 @@ try(espn_mbb_conferences())
 # }
 # \donttest{
   try(espn_nba_conferences())
-#> ✖ 2026-12-25 06:20:28.459642: Invalid arguments or no conferences info available!
-#> ✖ Error: `select()` doesn't handle lists.
 #> ── ESPN NBA Conferences Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:28 UTC
-#> # A tibble: 0 × 7
-#> # ℹ 7 variables: group_id <chr>, conference_short_name <chr>,
-#> #   conference_uid <chr>, conference_name <chr>, conference_logo <chr>,
-#> #   parent_group_id <chr>, conference_id <chr>
+#> ℹ Data updated: 2026-12-25 08:45:06 UTC
+#> # A tibble: 2 × 7
+#>   group_id conference_short_name conference_uid conference_name  conference_logo
+#>      <int> <chr>                 <chr>          <chr>            <chr>          
+#> 1        5 East                  s:40~l:46~g:5  Eastern Confere… NA             
+#> 2        6 West                  s:40~l:46~g:6  Western Confere… NA             
+#> # ℹ 2 more variables: parent_group_id <int>, conference_id <int>
 # }
 ```

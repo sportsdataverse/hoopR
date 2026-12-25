@@ -85,10 +85,11 @@ A named list of `hoopR_data` tibbles: `Statistics`, `NextGame`,
 
 **Statistics**
 
-|          |           |             |
-|----------|-----------|-------------|
-| col_name | types     | description |
-| (varies) | character |             |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| split_name | character | What the row covers, such as Regular Season or Career. |
+| (statistics) | numeric | One column per statistic ESPN lists, such as `games_played` and `field_goal_pct`. |
 
 **NextGame**
 
@@ -102,49 +103,66 @@ A named list of `hoopR_data` tibbles: `Statistics`, `NextGame`,
 
 **Last5Games**
 
-|          |           |             |
-|----------|-----------|-------------|
-| col_name | types     | description |
-| (varies) | character |             |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| (game fields) | character | The game, team and opponent columns of the game log, such as `event_id`, `game_date`, `score`, `game_result` and `opponent_display_name`. |
+| (statistics) | numeric | One column per statistic ESPN lists, such as `minutes` and `points`. |
 
 **Headlines**
 
-|             |           |                                   |
-|-------------|-----------|-----------------------------------|
-| col_name    | types     | description                       |
-| headline    | character | News headline.                    |
-| description | character | Long-form description text.       |
-| published   | character | Publication timestamp (ISO 8601). |
+|             |           |                                      |
+|-------------|-----------|--------------------------------------|
+| col_name    | types     | description                          |
+| headline    | character | News headline.                       |
+| description | character | Long-form description text.          |
+| published   | character | Publication timestamp (ISO 8601).    |
+| byline      | character | Author of the story.                 |
+| type        | character | Kind of story, such as HeadlineNews. |
 
 **FantasyOutlook**
 
-|          |           |             |
-|----------|-----------|-------------|
-| col_name | types     | description |
-| (varies) | character |             |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| outlook | character | ESPN fantasy outlook for the season, as text. |
+| draft_rank | numeric | ESPN fantasy draft rank. |
+| position_rank | numeric | ESPN fantasy rank at the position. |
+| percent_owned | numeric | Percent of ESPN fantasy leagues in which the player is rostered. |
+| last7_days | numeric | Change in `percent_owned` over the last seven days. |
 
-A named list of per-category tibbles. Default category names are
-`General`, `Offensive`, `Defensive`, `Rebounding`, `Shooting`, `Misc`.
-Actual names are driven by the ESPN response; additional categories may
-appear. Each tibble has columns depending on the category returned by
-ESPN.
+A named list of tibbles, one per category ESPN sends, under ESPN's name
+for it: `Regular Season Averages`, `Regular Season Totals` and
+`Regular Season Misc Totals`. Each has one row per season and team
+(`season`, `team_id`, `team_slug`, `position`) for the player's whole
+career, and one numeric column per statistic; a made-attempted pair is
+two columns. The list also keeps the elements `General`, `Offensive`,
+`Defensive`, `Rebounding`, `Shooting` and `Misc`, which are empty unless
+ESPN sends a category of that name.
 
-A single tibble with one row per game. Column names reflect the stat
-labels returned by ESPN and will vary by season and player.
+A single tibble with one row per game, newest first as ESPN lists them:
+the game (`event_id`, `game_date`, `score`, `game_result`), the player's
+team (`team_*`), the opponent (`opponent_*`), the part of the season
+(`season_type_name`), and one numeric column per statistic, such as
+`minutes`, `points` and `field_goals_made`. A made-attempted pair is two
+columns. The statistics are the ones ESPN lists for the season.
 
-A single long-format tibble. When data are present, columns include at
-minimum `category` and `split_name`, plus per-stat columns driven by
-ESPN labels.
+A single tibble with one row per split: `category` (the kind of split,
+such as Month or Opponent), `split_name`, `split_abbreviation`, and one
+numeric column per statistic, such as `avg_points`. A made-attempted
+pair is two columns.
 
 A `hoopR_data` tibble with one row per event appearance.
 
-|                 |           |                                          |
-|-----------------|-----------|------------------------------------------|
-| col_name        | types     | description                              |
-| event_ref       | character | Reference link to the originating event. |
-| competition_ref | character |                                          |
-| team_ref        | character |                                          |
-| statistics_ref  | character |                                          |
+|                 |           |                                              |
+|-----------------|-----------|----------------------------------------------|
+| col_name        | types     | description                                  |
+| event_ref       | character | Reference link to the originating event.     |
+| competition_ref | character | Link to the competition.                     |
+| team_ref        | character | Link to the team the player played for.      |
+| statistics_ref  | character | Link to the player's statistics in the game. |
+| team_id         | character | ESPN team identifier.                        |
+| played          | logical   | Whether the player played in the game.       |
 
 Per-event `statistics.$ref` URLs from the ESPN core-v2 API are returned
 as the character column `statistics_ref` and are NOT resolved.
@@ -153,25 +171,28 @@ as character columns.
 
 A `hoopR_data` tibble with one row per statistics entry.
 
-|                |           |                                          |
-|----------------|-----------|------------------------------------------|
-| col_name       | types     | description                              |
-| event_ref      | character | Reference link to the originating event. |
-| statistics_ref | character |                                          |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| season | integer | Season year (4 digits). |
+| type | character | `total` for the whole season, `team` for the part played with one team. |
+| team_id | character | ESPN team identifier; `NA` on a `total` row. |
+| statistics_ref | character | Link to the statistics. |
 
-When resolved, each row corresponds to one statistical entry in the
-core-v2 statistics log, with `event_ref` and `statistics_ref` character
-columns pointing to resolvable ESPN endpoints.
+The player's whole career, whatever the `season`: each season has a
+`total` row and one row per team played for. `statistics_ref` is a link
+to the statistics, which are not fetched.
 
 A named list of `hoopR_data` tibbles: `Statistics`, `NextGame`,
 `Last5Games`, `Headlines`, `FantasyOutlook`.
 
 **Statistics**
 
-|          |           |             |
-|----------|-----------|-------------|
-| col_name | types     | description |
-| (varies) | character |             |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| split_name | character | What the row covers, such as Regular Season or Career. |
+| (statistics) | numeric | One column per statistic ESPN lists, such as `games_played` and `field_goal_pct`. |
 
 **NextGame**
 
@@ -185,49 +206,66 @@ A named list of `hoopR_data` tibbles: `Statistics`, `NextGame`,
 
 **Last5Games**
 
-|          |           |             |
-|----------|-----------|-------------|
-| col_name | types     | description |
-| (varies) | character |             |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| (game fields) | character | The game, team and opponent columns of the game log, such as `event_id`, `game_date`, `score`, `game_result` and `opponent_display_name`. |
+| (statistics) | numeric | One column per statistic ESPN lists, such as `minutes` and `points`. |
 
 **Headlines**
 
-|             |           |                                   |
-|-------------|-----------|-----------------------------------|
-| col_name    | types     | description                       |
-| headline    | character | News headline.                    |
-| description | character | Long-form description text.       |
-| published   | character | Publication timestamp (ISO 8601). |
+|             |           |                                      |
+|-------------|-----------|--------------------------------------|
+| col_name    | types     | description                          |
+| headline    | character | News headline.                       |
+| description | character | Long-form description text.          |
+| published   | character | Publication timestamp (ISO 8601).    |
+| byline      | character | Author of the story.                 |
+| type        | character | Kind of story, such as HeadlineNews. |
 
 **FantasyOutlook**
 
-|          |           |             |
-|----------|-----------|-------------|
-| col_name | types     | description |
-| (varies) | character |             |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| outlook | character | ESPN fantasy outlook for the season, as text. |
+| draft_rank | numeric | ESPN fantasy draft rank. |
+| position_rank | numeric | ESPN fantasy rank at the position. |
+| percent_owned | numeric | Percent of ESPN fantasy leagues in which the player is rostered. |
+| last7_days | numeric | Change in `percent_owned` over the last seven days. |
 
-A named list of per-category tibbles. Default category names are
-`General`, `Offensive`, `Defensive`, `Rebounding`, `Shooting`, `Misc`.
-Actual names are driven by the ESPN response; additional categories may
-appear. Each tibble has columns depending on the category returned by
-ESPN.
+A named list of tibbles, one per category ESPN sends, under ESPN's name
+for it: `Regular Season Averages`, `Regular Season Totals` and
+`Regular Season Misc Totals`. Each has one row per season and team
+(`season`, `team_id`, `team_slug`, `position`) for the player's whole
+career, and one numeric column per statistic; a made-attempted pair is
+two columns. The list also keeps the elements `General`, `Offensive`,
+`Defensive`, `Rebounding`, `Shooting` and `Misc`, which are empty unless
+ESPN sends a category of that name.
 
-A single tibble with one row per game. Column names reflect the stat
-labels returned by ESPN and will vary by season and player.
+A single tibble with one row per game, newest first as ESPN lists them:
+the game (`event_id`, `game_date`, `score`, `game_result`), the player's
+team (`team_*`), the opponent (`opponent_*`), the part of the season
+(`season_type_name`), and one numeric column per statistic, such as
+`minutes`, `points` and `field_goals_made`. A made-attempted pair is two
+columns. The statistics are the ones ESPN lists for the season.
 
-A single long-format tibble. When data are present, columns include at
-minimum `category` and `split_name`, plus per-stat columns driven by
-ESPN labels.
+A single tibble with one row per split: `category` (the kind of split,
+such as Month or Opponent), `split_name`, `split_abbreviation`, and one
+numeric column per statistic, such as `avg_points`. A made-attempted
+pair is two columns.
 
 A `hoopR_data` tibble with one row per event appearance.
 
-|                 |           |                                          |
-|-----------------|-----------|------------------------------------------|
-| col_name        | types     | description                              |
-| event_ref       | character | Reference link to the originating event. |
-| competition_ref | character |                                          |
-| team_ref        | character |                                          |
-| statistics_ref  | character |                                          |
+|                 |           |                                              |
+|-----------------|-----------|----------------------------------------------|
+| col_name        | types     | description                                  |
+| event_ref       | character | Reference link to the originating event.     |
+| competition_ref | character | Link to the competition.                     |
+| team_ref        | character | Link to the team the player played for.      |
+| statistics_ref  | character | Link to the player's statistics in the game. |
+| team_id         | character | ESPN team identifier.                        |
+| played          | logical   | Whether the player played in the game.       |
 
 Per-event `statistics.$ref` URLs from the ESPN core-v2 API are returned
 as the character column `statistics_ref` and are NOT resolved.
@@ -236,15 +274,17 @@ as character columns.
 
 A `hoopR_data` tibble with one row per statistics entry.
 
-|                |           |                                          |
-|----------------|-----------|------------------------------------------|
-| col_name       | types     | description                              |
-| event_ref      | character | Reference link to the originating event. |
-| statistics_ref | character |                                          |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| season | integer | Season year (4 digits). |
+| type | character | `total` for the whole season, `team` for the part played with one team. |
+| team_id | character | ESPN team identifier; `NA` on a `total` row. |
+| statistics_ref | character | Link to the statistics. |
 
-When resolved, each row corresponds to one statistical entry in the
-core-v2 statistics log, with `event_ref` and `statistics_ref` character
-columns pointing to resolvable ESPN endpoints.
+The player's whole career, whatever the `season`: each season has a
+`total` row and one row per team played for. `statistics_ref` is a link
+to the statistics, which are not fetched.
 
 ## See also
 
@@ -265,12 +305,20 @@ Saiem Gilani
   espn_mbb_player_overview(athlete_id = "4593919", season = 2025)
 #> $Statistics
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Overview Statistics from ESPN.com ──────
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
-#> # A tibble: 0 × 0
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
+#> # A tibble: 3 × 13
+#>   split_name games_played avg_minutes field_goal_pct three_point_field_goal_pct
+#>   <chr>             <dbl>       <dbl>          <dbl>                      <dbl>
+#> 1 2021-22              25        22.1           44.9                       32  
+#> 2 2020-21              21        24.8           37.4                       14.3
+#> 3 2019-20              29        13             42.7                        5.9
+#> # ℹ 8 more variables: free_throw_pct <dbl>, avg_rebounds <dbl>,
+#> #   avg_assists <dbl>, avg_blocks <dbl>, avg_steals <dbl>, avg_fouls <dbl>,
+#> #   avg_turnovers <dbl>, avg_points <dbl>
 #> 
 #> $NextGame
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Overview NextGame from ESPN.com ────────
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
 #> # A tibble: 1 × 4
 #>   id        date                          name                        short_name
 #>   <chr>     <chr>                         <chr>                       <chr>     
@@ -278,12 +326,26 @@ Saiem Gilani
 #> 
 #> $Last5Games
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Overview Last5Games from ESPN.com ──────
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
-#> # A tibble: 0 × 0
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
+#> # A tibble: 5 × 37
+#>   id       week  at_vs game_date score home_team_id away_team_id home_team_score
+#>   <chr>    <chr> <chr> <chr>     <chr> <chr>        <chr>        <chr>          
+#> 1 4014034… 17    vs    2022-03-… 67-64 309          250          67             
+#> 2 4013675… 16    @     2022-02-… 62-52 6            250          62             
+#> 3 4013675… 16    @     2022-02-… 59-53 2653         250          59             
+#> 4 4013675… 15    vs    2022-02-… 58-49 250          2032         49             
+#> 5 4013675… 15    vs    2022-02-… 85-70 250          2031         85             
+#> # ℹ 29 more variables: away_team_score <chr>, game_result <chr>,
+#> #   league_name <chr>, league_abbreviation <chr>, league_short_name <chr>,
+#> #   event_note <chr>, team_id <chr>, team_uid <chr>, team_abbreviation <chr>,
+#> #   team_logo <chr>, team_is_all_star <chr>, opponent_id <chr>,
+#> #   opponent_uid <chr>, opponent_display_name <chr>,
+#> #   opponent_abbreviation <chr>, opponent_logo <chr>, opponent_logo_dark <chr>,
+#> #   event_id <chr>, minutes <dbl>, field_goal_pct <dbl>, …
 #> 
 #> $Headlines
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Overview Headlines from ESPN.com ───────
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
 #> # A tibble: 13 × 5
 #>    headline                                   description published byline type 
 #>    <chr>                                      <chr>       <chr>     <chr>  <chr>
@@ -303,7 +365,7 @@ Saiem Gilani
 #> 
 #> $FantasyOutlook
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Overview FantasyOutlook from ESPN.com ──
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
 #> # A tibble: 0 × 0
 #> 
 # }
@@ -311,103 +373,132 @@ Saiem Gilani
   espn_mbb_player_stats_v3(athlete_id = "4593919", season = 2025)
 #> $`Season Averages`
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
-#> # A tibble: 3 × 5
-#>   team_id team_slug              season$year $displayName stats      position
-#>   <chr>   <chr>                        <int> <chr>        <list>     <chr>   
-#> 1 250     ut-arlington-mavericks        2020 2019-20      <chr [18]> G       
-#> 2 250     ut-arlington-mavericks        2021 2020-21      <chr [18]> G       
-#> 3 250     ut-arlington-mavericks        2022 2021-22      <chr [18]> G       
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
+#> # A tibble: 3 × 25
+#>   season team_id team_slug       position games_played games_started avg_minutes
+#>    <int> <chr>   <chr>           <chr>           <dbl>         <dbl>       <dbl>
+#> 1   2020 250     ut-arlington-m… G                  29             2        13  
+#> 2   2021 250     ut-arlington-m… G                  21            13        24.8
+#> 3   2022 250     ut-arlington-m… G                  25            10        22.1
+#> # ℹ 18 more variables: avg_field_goals_made <dbl>,
+#> #   avg_field_goals_attempted <dbl>, field_goal_pct <dbl>,
+#> #   avg_three_point_field_goals_made <dbl>,
+#> #   avg_three_point_field_goals_attempted <dbl>,
+#> #   three_point_field_goal_pct <dbl>, avg_free_throws_made <dbl>,
+#> #   avg_free_throws_attempted <dbl>, free_throw_pct <dbl>,
+#> #   avg_offensive_rebounds <dbl>, avg_defensive_rebounds <dbl>, …
 #> 
 #> $`Season Totals`
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
-#> # A tibble: 3 × 5
-#>   team_id team_slug              season$year $displayName stats      position
-#>   <chr>   <chr>                        <int> <chr>        <list>     <chr>   
-#> 1 250     ut-arlington-mavericks        2020 2019-20      <chr [15]> G       
-#> 2 250     ut-arlington-mavericks        2021 2020-21      <chr [15]> G       
-#> 3 250     ut-arlington-mavericks        2022 2021-22      <chr [15]> G       
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
+#> # A tibble: 3 × 22
+#>   season team_id team_slug       position field_goals_made field_goals_attempted
+#>    <int> <chr>   <chr>           <chr>               <dbl>                 <dbl>
+#> 1   2020 250     ut-arlington-m… G                      32                    75
+#> 2   2021 250     ut-arlington-m… G                      55                   147
+#> 3   2022 250     ut-arlington-m… G                      83                   185
+#> # ℹ 16 more variables: field_goal_pct <dbl>,
+#> #   three_point_field_goals_made <dbl>,
+#> #   three_point_field_goals_attempted <dbl>, three_point_field_goal_pct <dbl>,
+#> #   free_throws_made <dbl>, free_throws_attempted <dbl>, free_throw_pct <dbl>,
+#> #   offensive_rebounds <dbl>, defensive_rebounds <dbl>, total_rebounds <dbl>,
+#> #   assists <dbl>, blocks <dbl>, steals <dbl>, fouls <dbl>, turnovers <dbl>,
+#> #   points <dbl>
 #> 
 #> $`Season Misc Totals`
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
-#> # A tibble: 3 × 5
-#>   team_id team_slug              season$year $displayName stats      position
-#>   <chr>   <chr>                        <int> <chr>        <list>     <chr>   
-#> 1 250     ut-arlington-mavericks        2020 2019-20      <chr [11]> G       
-#> 2 250     ut-arlington-mavericks        2021 2020-21      <chr [11]> G       
-#> 3 250     ut-arlington-mavericks        2022 2021-22      <chr [11]> G       
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
+#> # A tibble: 3 × 15
+#>   season team_id team_slug              position double_double triple_double
+#>    <int> <chr>   <chr>                  <chr>            <dbl>         <dbl>
+#> 1   2020 250     ut-arlington-mavericks G                    0             0
+#> 2   2021 250     ut-arlington-mavericks G                    0             0
+#> 3   2022 250     ut-arlington-mavericks G                    0             0
+#> # ℹ 9 more variables: disqualifications <dbl>, ejections <dbl>,
+#> #   technical_fouls <dbl>, flagrant_fouls <dbl>, assist_turnover_ratio <dbl>,
+#> #   steal_turnover_ratio <dbl>, rating <dbl>, scoring_efficiency <dbl>,
+#> #   shooting_efficiency <dbl>
 #> 
 #> $General
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Offensive
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Defensive
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Rebounding
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Shooting
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Misc
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
 #> # A tibble: 0 × 0
 #> 
 # }
 # \donttest{
   espn_mbb_player_gamelog(athlete_id = "4593919", season = 2025)
+#> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Gamelog from ESPN.com ─── hoopR 3.2.0 ──
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
 #> # A tibble: 0 × 0
 # }
 # \donttest{
   espn_mbb_player_splits(athlete_id = "4593919", season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Splits from ESPN.com ──── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
-#> # A tibble: 1 × 2
-#>   name  display_name
-#>   <chr> <chr>       
-#> 1 split split       
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
+#> # A tibble: 0 × 0
 # }
 # \donttest{
   espn_mbb_player_eventlog(athlete_id = "4593919", season = 2025)
+#> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Eventlog from ESPN.com ── hoopR 3.2.0 ──
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
 #> # A tibble: 0 × 0
 # }
 # \donttest{
   espn_mbb_player_statisticslog(athlete_id = "4593919", season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Statisticslog from ESPN.com ────────────
-#> ℹ Data updated: 2026-12-25 06:20:51 UTC
-#> # A tibble: 3 × 2
-#>   season$`$ref`                                                       statistics
-#>   <chr>                                                               <list>    
-#> 1 http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-… <df>      
-#> 2 http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-… <df>      
-#> 3 http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-… <df>      
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
+#> # A tibble: 6 × 4
+#>   season type  team_id statistics_ref                                           
+#>    <int> <chr> <chr>   <chr>                                                    
+#> 1   2022 total NA      http://sports.core.api.espn.com/v2/sports/basketball/lea…
+#> 2   2022 team  250     http://sports.core.api.espn.com/v2/sports/basketball/lea…
+#> 3   2021 total NA      http://sports.core.api.espn.com/v2/sports/basketball/lea…
+#> 4   2021 team  250     http://sports.core.api.espn.com/v2/sports/basketball/lea…
+#> 5   2020 total NA      http://sports.core.api.espn.com/v2/sports/basketball/lea…
+#> 6   2020 team  250     http://sports.core.api.espn.com/v2/sports/basketball/lea…
 # }
 # \donttest{
   espn_nba_player_overview(athlete_id = "1966", season = 2024)
 #> $Statistics
 #> ── ESPN NBA Athlete Overview Statistics from ESPN.com ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
-#> # A tibble: 0 × 0
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
+#> # A tibble: 2 × 13
+#>   split_name     games_played avg_minutes field_goal_pct three_point_pct
+#>   <chr>                 <dbl>       <dbl>          <dbl>           <dbl>
+#> 1 Regular Season           23        32.9           51.2            41.2
+#> 2 Career                 1645        37.6           50.7            34.9
+#> # ℹ 8 more variables: free_throw_pct <dbl>, avg_rebounds <dbl>,
+#> #   avg_assists <dbl>, avg_blocks <dbl>, avg_steals <dbl>, avg_fouls <dbl>,
+#> #   avg_turnovers <dbl>, avg_points <dbl>
 #> 
 #> $NextGame
 #> ── ESPN NBA Athlete Overview NextGame from ESPN.com ───────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
+#> ℹ Data updated: 2026-12-25 08:45:24 UTC
 #> # A tibble: 1 × 4
 #>   id        date                          name                        short_name
 #>   <chr>     <chr>                         <chr>                       <chr>     
@@ -415,12 +506,26 @@ Saiem Gilani
 #> 
 #> $Last5Games
 #> ── ESPN NBA Athlete Overview Last5Games from ESPN.com ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
-#> # A tibble: 0 × 0
+#> ℹ Data updated: 2026-12-25 08:45:25 UTC
+#> # A tibble: 5 × 35
+#>   id        at_vs game_date      score home_team_id away_team_id home_team_score
+#>   <chr>     <chr> <chr>          <chr> <chr>        <chr>        <chr>          
+#> 1 401910159 @     2026-12-22T00… 107-… 30           20           107            
+#> 2 401910131 vs    2026-12-18T00… 111-… 20           6            111            
+#> 3 401910106 @     2026-12-15T00… 133-… 19           20           133            
+#> 4 401910092 vs    2026-12-13T00… 118-… 20           19           100            
+#> 5 401938680 vs    2026-12-11T00… 110-… 20           8            93             
+#> # ℹ 28 more variables: away_team_score <chr>, game_result <chr>,
+#> #   league_name <chr>, league_abbreviation <chr>, league_short_name <chr>,
+#> #   team_id <chr>, team_uid <chr>, team_abbreviation <chr>, team_logo <chr>,
+#> #   team_is_all_star <chr>, opponent_id <chr>, opponent_uid <chr>,
+#> #   opponent_display_name <chr>, opponent_abbreviation <chr>,
+#> #   opponent_logo <chr>, opponent_logo_dark <chr>, event_id <chr>,
+#> #   minutes <dbl>, field_goal_pct <dbl>, three_point_pct <dbl>, …
 #> 
 #> $Headlines
 #> ── ESPN NBA Athlete Overview Headlines from ESPN.com ──────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
+#> ℹ Data updated: 2026-12-25 08:45:25 UTC
 #> # A tibble: 13 × 5
 #>    headline                                   description published byline type 
 #>    <chr>                                      <chr>       <chr>     <chr>  <chr>
@@ -440,105 +545,121 @@ Saiem Gilani
 #> 
 #> $FantasyOutlook
 #> ── ESPN NBA Athlete Overview FantasyOutlook from ESPN.com ─────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
-#> # A tibble: 1 × 1
-#>   outlook
-#>   <chr>  
-#> 1 NA     
+#> ℹ Data updated: 2026-12-25 08:45:25 UTC
+#> # A tibble: 1 × 5
+#>   outlook                      draft_rank position_rank percent_owned last7_days
+#>   <chr>                             <dbl>         <dbl>         <dbl>      <dbl>
+#> 1 James willingly accepted a …         38            16          99.2      -0.02
 #> 
 # }
 # \donttest{
   espn_nba_player_stats_v3(athlete_id = "1966", season = 2024)
 #> $`Regular Season Averages`
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
-#> # A tibble: 24 × 5
-#>    team_id team_slug           season$year $displayName stats      position
-#>    <chr>   <chr>                     <int> <chr>        <list>     <chr>   
-#>  1 5       cleveland-cavaliers        2004 2003-04      <chr [18]> F       
-#>  2 5       cleveland-cavaliers        2005 2004-05      <chr [18]> F       
-#>  3 5       cleveland-cavaliers        2006 2005-06      <chr [18]> F       
-#>  4 5       cleveland-cavaliers        2007 2006-07      <chr [18]> F       
-#>  5 5       cleveland-cavaliers        2008 2007-08      <chr [18]> F       
-#>  6 5       cleveland-cavaliers        2009 2008-09      <chr [18]> F       
-#>  7 5       cleveland-cavaliers        2010 2009-10      <chr [18]> F       
-#>  8 14      miami-heat                 2011 2010-11      <chr [18]> F       
-#>  9 14      miami-heat                 2012 2011-12      <chr [18]> F       
-#> 10 14      miami-heat                 2013 2012-13      <chr [18]> F       
+#> ℹ Data updated: 2026-12-25 08:45:25 UTC
+#> # A tibble: 24 × 25
+#>    season team_id team_slug      position games_played games_started avg_minutes
+#>     <int> <chr>   <chr>          <chr>           <dbl>         <dbl>       <dbl>
+#>  1   2004 5       cleveland-cav… F                  79            79        39.5
+#>  2   2005 5       cleveland-cav… F                  80            80        42.4
+#>  3   2006 5       cleveland-cav… F                  79            79        42.5
+#>  4   2007 5       cleveland-cav… F                  78            78        40.9
+#>  5   2008 5       cleveland-cav… F                  75            74        40.4
+#>  6   2009 5       cleveland-cav… F                  81            81        37.7
+#>  7   2010 5       cleveland-cav… F                  76            76        39  
+#>  8   2011 14      miami-heat     F                  79            79        38.8
+#>  9   2012 14      miami-heat     F                  62            62        37.5
+#> 10   2013 14      miami-heat     F                  76            76        37.9
 #> # ℹ 14 more rows
+#> # ℹ 18 more variables: avg_field_goals_made <dbl>,
+#> #   avg_field_goals_attempted <dbl>, field_goal_pct <dbl>,
+#> #   avg_three_point_field_goals_made <dbl>,
+#> #   avg_three_point_field_goals_attempted <dbl>,
+#> #   three_point_field_goal_pct <dbl>, avg_free_throws_made <dbl>,
+#> #   avg_free_throws_attempted <dbl>, free_throw_pct <dbl>, …
 #> 
 #> $`Regular Season Totals`
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
-#> # A tibble: 24 × 5
-#>    team_id team_slug           season$year $displayName stats      position
-#>    <chr>   <chr>                     <int> <chr>        <list>     <chr>   
-#>  1 5       cleveland-cavaliers        2004 2003-04      <chr [15]> F       
-#>  2 5       cleveland-cavaliers        2005 2004-05      <chr [15]> F       
-#>  3 5       cleveland-cavaliers        2006 2005-06      <chr [15]> F       
-#>  4 5       cleveland-cavaliers        2007 2006-07      <chr [15]> F       
-#>  5 5       cleveland-cavaliers        2008 2007-08      <chr [15]> F       
-#>  6 5       cleveland-cavaliers        2009 2008-09      <chr [15]> F       
-#>  7 5       cleveland-cavaliers        2010 2009-10      <chr [15]> F       
-#>  8 14      miami-heat                 2011 2010-11      <chr [15]> F       
-#>  9 14      miami-heat                 2012 2011-12      <chr [15]> F       
-#> 10 14      miami-heat                 2013 2012-13      <chr [15]> F       
+#> ℹ Data updated: 2026-12-25 08:45:25 UTC
+#> # A tibble: 24 × 22
+#>    season team_id team_slug      position field_goals_made field_goals_attempted
+#>     <int> <chr>   <chr>          <chr>               <dbl>                 <dbl>
+#>  1   2004 5       cleveland-cav… F                     622                  1492
+#>  2   2005 5       cleveland-cav… F                     795                  1684
+#>  3   2006 5       cleveland-cav… F                     875                  1823
+#>  4   2007 5       cleveland-cav… F                     772                  1621
+#>  5   2008 5       cleveland-cav… F                     794                  1642
+#>  6   2009 5       cleveland-cav… F                     789                  1613
+#>  7   2010 5       cleveland-cav… F                     768                  1528
+#>  8   2011 14      miami-heat     F                     758                  1485
+#>  9   2012 14      miami-heat     F                     621                  1169
+#> 10   2013 14      miami-heat     F                     765                  1354
 #> # ℹ 14 more rows
+#> # ℹ 16 more variables: field_goal_pct <dbl>,
+#> #   three_point_field_goals_made <dbl>,
+#> #   three_point_field_goals_attempted <dbl>, three_point_field_goal_pct <dbl>,
+#> #   free_throws_made <dbl>, free_throws_attempted <dbl>, free_throw_pct <dbl>,
+#> #   offensive_rebounds <dbl>, defensive_rebounds <dbl>, total_rebounds <dbl>,
+#> #   assists <dbl>, blocks <dbl>, steals <dbl>, fouls <dbl>, turnovers <dbl>, …
 #> 
 #> $`Regular Season Misc Totals`
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
-#> # A tibble: 24 × 5
-#>    team_id team_slug           season$year $displayName stats      position
-#>    <chr>   <chr>                     <int> <chr>        <list>     <chr>   
-#>  1 5       cleveland-cavaliers        2004 2003-04      <chr [10]> F       
-#>  2 5       cleveland-cavaliers        2005 2004-05      <chr [10]> F       
-#>  3 5       cleveland-cavaliers        2006 2005-06      <chr [10]> F       
-#>  4 5       cleveland-cavaliers        2007 2006-07      <chr [10]> F       
-#>  5 5       cleveland-cavaliers        2008 2007-08      <chr [10]> F       
-#>  6 5       cleveland-cavaliers        2009 2008-09      <chr [10]> F       
-#>  7 5       cleveland-cavaliers        2010 2009-10      <chr [10]> F       
-#>  8 14      miami-heat                 2011 2010-11      <chr [10]> F       
-#>  9 14      miami-heat                 2012 2011-12      <chr [10]> F       
-#> 10 14      miami-heat                 2013 2012-13      <chr [10]> F       
+#> ℹ Data updated: 2026-12-25 08:45:25 UTC
+#> # A tibble: 24 × 14
+#>    season team_id team_slug           position double_double triple_double
+#>     <int> <chr>   <chr>               <chr>            <dbl>         <dbl>
+#>  1   2004 5       cleveland-cavaliers F                   12             0
+#>  2   2005 5       cleveland-cavaliers F                   25             4
+#>  3   2006 5       cleveland-cavaliers F                   21             5
+#>  4   2007 5       cleveland-cavaliers F                   16             1
+#>  5   2008 5       cleveland-cavaliers F                   31             7
+#>  6   2009 5       cleveland-cavaliers F                   29             7
+#>  7   2010 5       cleveland-cavaliers F                   31             4
+#>  8   2011 14      miami-heat          F                   31             4
+#>  9   2012 14      miami-heat          F                   23             0
+#> 10   2013 14      miami-heat          F                   36             4
 #> # ℹ 14 more rows
+#> # ℹ 8 more variables: disqualifications <dbl>, ejections <dbl>,
+#> #   technical_fouls <dbl>, flagrant_fouls <dbl>, assist_turnover_ratio <dbl>,
+#> #   steal_turnover_ratio <dbl>, scoring_efficiency <dbl>,
+#> #   shooting_efficiency <dbl>
 #> 
 #> $General
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
+#> ℹ Data updated: 2026-12-25 08:45:25 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Offensive
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
+#> ℹ Data updated: 2026-12-25 08:45:25 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Defensive
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
+#> ℹ Data updated: 2026-12-25 08:45:25 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Rebounding
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
+#> ℹ Data updated: 2026-12-25 08:45:25 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Shooting
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
+#> ℹ Data updated: 2026-12-25 08:45:25 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Misc
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
+#> ℹ Data updated: 2026-12-25 08:45:25 UTC
 #> # A tibble: 0 × 0
 #> 
 # }
 # \donttest{
   espn_nba_player_gamelog(athlete_id = "1966", season = 2024)
 #> ── ESPN NBA Athlete Gamelog from ESPN.com ─────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
-#> # A tibble: 82 × 25
+#> ℹ Data updated: 2026-12-25 08:45:26 UTC
+#> # A tibble: 82 × 43
 #>    id        at_vs game_date     score home_team_id away_team_id home_team_score
 #>    <chr>     <chr> <chr>         <chr> <chr>        <chr>        <chr>          
 #>  1 401655085 @     2024-04-30T0… 108-… 7            13           108            
@@ -552,7 +673,7 @@ Saiem Gilani
 #>  9 401585783 vs    2024-04-10T0… 134-… 13           9            120            
 #> 10 401585755 vs    2024-04-06T1… 116-… 13           5            116            
 #> # ℹ 72 more rows
-#> # ℹ 18 more variables: away_team_score <chr>, game_result <chr>,
+#> # ℹ 36 more variables: away_team_score <chr>, game_result <chr>,
 #> #   league_name <chr>, league_abbreviation <chr>, league_short_name <chr>,
 #> #   event_note <chr>, team_id <chr>, team_uid <chr>, team_abbreviation <chr>,
 #> #   team_logo <chr>, team_is_all_star <chr>, opponent_id <chr>,
@@ -562,53 +683,64 @@ Saiem Gilani
 # \donttest{
   espn_nba_player_splits(athlete_id = "1966", season = 2024)
 #> ── ESPN NBA Athlete Splits from ESPN.com ──────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
-#> # A tibble: 6 × 3
-#>   name       display_name splits       
-#>   <chr>      <chr>        <list>       
-#> 1 split      split        <df [6 × 3]> 
-#> 2 byMonth    Month        <df [9 × 3]> 
-#> 3 byResult   Result       <df [2 × 3]> 
-#> 4 byPosition Position     <df [1 × 3]> 
-#> 5 byDay      Day          <df [7 × 3]> 
-#> 6 byOpponent Opponent     <df [28 × 3]>
+#> ℹ Data updated: 2026-12-25 08:45:26 UTC
+#> # A tibble: 53 × 23
+#>    category split_name     split_abbreviation games_played avg_minutes
+#>    <chr>    <chr>          <chr>                     <dbl>       <dbl>
+#>  1 split    All Splits     Total                        71        35.3
+#>  2 split    Home           Home                         39        34.5
+#>  3 split    Road           Road                         32        36.2
+#>  4 split    vs. Division   vs. Div.                     15        37.5
+#>  5 split    vs. Conference vs. Conf.                    44        35.5
+#>  6 split    3+ Days Rest   3+ Days Re                   10        34.7
+#>  7 Month    October        October                       4        34  
+#>  8 Month    November       November                     15        33.3
+#>  9 Month    December       December                     12        35.3
+#> 10 Month    January        January                      13        35.9
+#> # ℹ 43 more rows
+#> # ℹ 18 more variables: avg_field_goals_made <dbl>,
+#> #   avg_field_goals_attempted <dbl>, field_goal_pct <dbl>,
+#> #   avg_three_point_field_goals_made <dbl>,
+#> #   avg_three_point_field_goals_attempted <dbl>,
+#> #   three_point_field_goal_pct <dbl>, avg_free_throws_made <dbl>,
+#> #   avg_free_throws_attempted <dbl>, free_throw_pct <dbl>, …
 # }
 # \donttest{
   espn_nba_player_eventlog(athlete_id = "1966", season = 2024)
 #> ── ESPN NBA Athlete Eventlog from ESPN.com ────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
-#> # A tibble: 25 × 6
+#> ℹ Data updated: 2026-12-25 08:45:26 UTC
+#> # A tibble: 85 × 6
 #>    event_ref              competition_ref team_ref statistics_ref team_id played
 #>    <chr>                  <chr>           <chr>    <chr>          <chr>   <lgl> 
-#>  1 http://sports.core.ap… http://sports.… NA       http://sports… 13      TRUE  
-#>  2 http://sports.core.ap… http://sports.… NA       NA             13      FALSE 
-#>  3 http://sports.core.ap… http://sports.… NA       http://sports… 13      TRUE  
-#>  4 http://sports.core.ap… http://sports.… NA       NA             13      FALSE 
-#>  5 http://sports.core.ap… http://sports.… NA       http://sports… 13      TRUE  
-#>  6 http://sports.core.ap… http://sports.… NA       http://sports… 13      TRUE  
-#>  7 http://sports.core.ap… http://sports.… NA       http://sports… 13      TRUE  
-#>  8 http://sports.core.ap… http://sports.… NA       http://sports… 13      TRUE  
-#>  9 http://sports.core.ap… http://sports.… NA       http://sports… 13      TRUE  
-#> 10 http://sports.core.ap… http://sports.… NA       http://sports… 13      TRUE  
-#> # ℹ 15 more rows
+#>  1 http://sports.core.ap… http://sports.… http://… http://sports… 13      TRUE  
+#>  2 http://sports.core.ap… http://sports.… http://… NA             13      FALSE 
+#>  3 http://sports.core.ap… http://sports.… http://… http://sports… 13      TRUE  
+#>  4 http://sports.core.ap… http://sports.… http://… NA             13      FALSE 
+#>  5 http://sports.core.ap… http://sports.… http://… http://sports… 13      TRUE  
+#>  6 http://sports.core.ap… http://sports.… http://… http://sports… 13      TRUE  
+#>  7 http://sports.core.ap… http://sports.… http://… http://sports… 13      TRUE  
+#>  8 http://sports.core.ap… http://sports.… http://… http://sports… 13      TRUE  
+#>  9 http://sports.core.ap… http://sports.… http://… http://sports… 13      TRUE  
+#> 10 http://sports.core.ap… http://sports.… http://… http://sports… 13      TRUE  
+#> # ℹ 75 more rows
 # }
 # \donttest{
   espn_nba_player_statisticslog(athlete_id = "1966", season = 2024)
 #> ── ESPN NBA Athlete Statisticslog from ESPN.com ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:20:52 UTC
-#> # A tibble: 24 × 2
-#>    season$`$ref`                                                      statistics
-#>    <chr>                                                              <list>    
-#>  1 http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/… <df>      
-#>  2 http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/… <df>      
-#>  3 http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/… <df>      
-#>  4 http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/… <df>      
-#>  5 http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/… <df>      
-#>  6 http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/… <df>      
-#>  7 http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/… <df>      
-#>  8 http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/… <df>      
-#>  9 http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/… <df>      
-#> 10 http://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/… <df>      
-#> # ℹ 14 more rows
+#> ℹ Data updated: 2026-12-25 08:45:26 UTC
+#> # A tibble: 48 × 4
+#>    season type  team_id statistics_ref                                          
+#>     <int> <chr> <chr>   <chr>                                                   
+#>  1   2027 total NA      http://sports.core.api.espn.com/v2/sports/basketball/le…
+#>  2   2027 team  20      http://sports.core.api.espn.com/v2/sports/basketball/le…
+#>  3   2026 total NA      http://sports.core.api.espn.com/v2/sports/basketball/le…
+#>  4   2026 team  13      http://sports.core.api.espn.com/v2/sports/basketball/le…
+#>  5   2025 total NA      http://sports.core.api.espn.com/v2/sports/basketball/le…
+#>  6   2025 team  13      http://sports.core.api.espn.com/v2/sports/basketball/le…
+#>  7   2024 total NA      http://sports.core.api.espn.com/v2/sports/basketball/le…
+#>  8   2024 team  13      http://sports.core.api.espn.com/v2/sports/basketball/le…
+#>  9   2023 total NA      http://sports.core.api.espn.com/v2/sports/basketball/le…
+#> 10   2023 team  13      http://sports.core.api.espn.com/v2/sports/basketball/le…
+#> # ℹ 38 more rows
 # }
 ```

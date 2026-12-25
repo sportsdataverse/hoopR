@@ -7,15 +7,20 @@
 ## Usage
 
 ``` r
-espn_nba_transactions(season = most_recent_nba_season(), limit = 100, ...)
+espn_nba_transactions(
+  season = as.integer(format(Sys.Date(), "%Y")),
+  limit = 100,
+  ...
+)
 ```
 
 ## Arguments
 
 - season:
 
-  Season year (numeric, e.g. 2025). Defaults to the most recent NBA
-  season.
+  Calendar year of the transactions (numeric, e.g. 2025), which is how
+  ESPN files them: a season's moves are split over two years. Defaults
+  to the current year.
 
 - limit:
 
@@ -66,7 +71,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_transactions(season = 2025, limit = 10)
 #> ── ESPN NBA Transactions from ESPN.com ────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 06:21:29 UTC
+#> ℹ Data updated: 2026-12-25 08:45:58 UTC
 #> # A tibble: 10 × 9
 #>    transaction_id date         type  description team_id athlete_id athlete_name
 #>    <chr>          <chr>        <chr> <chr>       <chr>   <chr>      <chr>       

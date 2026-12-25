@@ -88,6 +88,9 @@ in full in the sections below.
   whole-number double is accepted wherever sportsdataverse-py takes an
   integer. Live tests run only with `HOOPR_INTL_LIVE_TESTS=1`; Genius
   needs `GENIUS_PROXY` and CBA `CBA_PROXY`.
+- [`tbf_leaders_minutes()`](https://hoopR.sportsdataverse.org/reference/tbf_leaders_minutes.md)
+  returns `value` in minutes. It was `NA` on every row, because the
+  league sends a clock (`01:51:58` is 111.97).
 - The international parsers name each JSON field once per session
   instead of once per row, so a 300-row SCB season table parses in about
   1 s instead of 4.5 s (LBA, NBL and the other families that use the
@@ -625,6 +628,56 @@ in full in the sections below.
   output on the same release rows.
 
 #### **ESPN**
+
+- The ESPN player functions return the player’s statistics. They came
+  back empty or `NA`, because the parsers expected another layout than
+  ESPN sends:
+
+  - [`espn_nba_player_gamelog()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_overview.md)
+    and
+    [`espn_mbb_player_gamelog()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_overview.md)
+    have one row per game, with the game, the opponent and one numeric
+    column per statistic (`points`, `total_rebounds`,
+    `field_goals_made`, …).
+  - `espn_*_player_splits()` has one row per split (month, opponent,
+    arena, …), and `espn_*_player_overview()` fills its statistics, last
+    games and fantasy outlook.
+  - `espn_*_player_stats_v3()` has a tibble per category ESPN sends
+    (averages, totals, misc totals), with one row per season and team.
+    The element names are ESPN’s; the old ones are kept but stay empty.
+  - `espn_*_player_statisticslog()` has a row per season total and per
+    team, `espn_*_player_eventlog()` adds `team_id` and `played`, and
+    `espn_*_player_awards()` fills `name` and `description`.
+
+- `espn_*_team_leaders()` ranks the players of the team and `season`
+  asked for. `category` is ESPN’s key for the statistic, such as
+  `pointsPerGame`. `rank` is ESPN’s order, which puts players with
+  enough games first.
+
+- `espn_*_team_injuries()` reads the league’s injury report, because
+  ESPN’s page for one team is always empty.
+
+- [`espn_nba_conferences()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_conferences.md)
+  lists the conferences, with the league’s group id in
+  `parent_group_id`; the ESPN list it read is empty for the NBA.
+
+- [`espn_mbb_franchises()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_franchises.md)
+  returns every franchise (1,468 in December 2026). It stopped at the
+  first 200.
+
+- [`espn_nba_transactions()`](https://hoopR.sportsdataverse.org/reference/espn_nba_transactions.md)
+  returns the transactions of the year asked for (by default the current
+  calendar year). ESPN sends the date, the team and a description, so
+  the other columns are `NA`.
+
+- [`espn_nba_scoreboard()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_scoreboard.md)
+  and
+  [`espn_mbb_scoreboard()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_scoreboard.md)
+  return an empty table for a date with no games, and
+  [`espn_nba_betting()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md)
+  and
+  [`espn_mbb_betting()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md)
+  a game with no odds or no predictor, instead of failing.
 
 - [`espn_nba_pbp()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md)
   and
