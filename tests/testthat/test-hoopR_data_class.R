@@ -53,7 +53,8 @@ test_that("every exported load_*() result supports head()/tail() (offline)", {
     rds_from_url = fake, parquet_from_url = fake,
     csv_from_url = fake, pbp_from_url = fake
   )
-  args <- list(load_nba_stats_leaguedash = list(table = nba_stats_leaguedash_tables[[1]]))
+  args <- list(load_nba_stats_leaguedash = list(table = nba_stats_leaguedash_tables[[1]]),
+               load_nba_stats_shooting = list(table = "player_shots"))
 
   loaders <- grep("^load_", getNamespaceExports("hoopR"), value = TRUE)
   expect_gt(length(loaders), 70)

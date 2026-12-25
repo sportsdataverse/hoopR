@@ -253,6 +253,8 @@ reference:
       - '`load_nba_shots`'
       - '`load_nba_depthcharts`'
       - '`load_nba_percentiles`'
+      - '`load_nba_best_stretches`'
+      - '`load_nba_players_from_college`'
       - '`update_nba_db`'
   - subtitle: NBA Stats API Data Loaders
     desc: Functions exported by hoopR to access hoopR-nba-stats-data NBA Stats API artifacts
@@ -289,6 +291,7 @@ reference:
       - '`load_nba_stats_matchups_rollup`'
       - '`load_nba_stats_metric_curves`'
       - '`load_nba_stats_rolling_windows`'
+      - '`load_nba_stats_shooting`'
       - '`load_nba_stats_synergy`'
       - '`load_nba_stats_team_strength`'
       - '`load_nba_stats_dunk_scores`'
