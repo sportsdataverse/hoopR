@@ -21,7 +21,7 @@ the data into a database.}
 \item{tablename}{The name of the data table within the database}
 }
 \value{
-A \code{hoopR_data} tibble with one row per NBA person (\code{load_nba_players_from_college()}).
+A \code{hoopR_data} tibble with one row per NBA person (\code{load_nba_players_from_college()}). When both \code{dbConnection} and \code{tablename} are supplied, the rows are appended to that table and \code{NULL} is returned instead.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
@@ -55,7 +55,7 @@ A \code{hoopR_data} tibble with one row per NBA person (\code{load_nba_players_f
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "load_nba_players_from_college")} for the column table.}
 
-A \code{hoopR_data} tibble with one row per college player and season (\code{load_nba_college_seasons()}).
+A \code{hoopR_data} tibble with one row per college player and season (\code{load_nba_college_seasons()}). When both \code{dbConnection} and \code{tablename} are supplied, the rows are appended to that table and \code{NULL} is returned instead.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr

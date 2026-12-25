@@ -18,7 +18,8 @@ test_that("load_nba_stats_shooting reads the named table by END year (offline)",
 })
 
 test_that("load_nba_stats_shooting checks the table and its first season before reading", {
-  local_mocked_bindings(parquet_from_url = function(url) stop("read a file"))
+  local_mocked_bindings(.release_asset_exists = function(...) TRUE,
+                        parquet_from_url = function(url) stop("read a file"))
   expect_error(load_nba_stats_shooting(2024), "table")
   expect_error(load_nba_stats_shooting(2024, table = "shots"), "exactly one")
   expect_error(load_nba_stats_shooting(2024, table = c("team_shots", "opp_shots")), "exactly one")
@@ -61,9 +62,15 @@ test_that("the published files hold the documented columns and types", {
   }
   want <- documented("load_nba_stats_shooting")
   seen <- character()
+  key <- c("season", "season_type", "per_mode")
   for (tab in names(.nba_stats_shooting_tables)) {
+    cols <- NULL
     for (s in c(.nba_stats_shooting_tables[[tab]], 2024)) {
       x <- load_nba_stats_shooting(s, table = tab)
+      # every season of a table has the same columns, the ones to filter on included
+      expect_in(c(key, if (grepl("defense", tab)) "defense_category"), names(x))
+      if (!is.null(cols)) expect_identical(names(x), cols, label = tab)
+      cols <- names(x)
       expect_identical(type_of(x), want[names(want) %in% names(x)], label = tab)
       expect_equal(unique(x$season), s + 1)
     }

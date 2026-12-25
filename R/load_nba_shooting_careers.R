@@ -47,7 +47,7 @@ NULL
 #'   the season data into a database.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
-#' @eval .returns_rd("load_nba_stats_shooting", unit = "player or team per season type per per mode (and per defense category in the shot defense tables)")
+#' @eval .returns_rd("load_nba_stats_shooting", unit = "player or team per season type per per mode (and per defense category in the shot defense tables)", db = TRUE)
 #' @return Each table has its own columns, a part of those listed. `season` is
 #'   the END year (`2025` for 2024-25).
 #' @source The `nba_stats_shooting` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_shooting>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
@@ -78,11 +78,11 @@ load_nba_stats_shooting <- function(seasons = most_recent_nba_stats_season(),
                        dbConnection = dbConnection, tablename = tablename, ...)
 }
 
-# Read one season-less release file, or append it to `tablename`.
-.load_whole_release_table <- function(path, dbConnection, tablename, ...) {
+# Read one season-less release file for the loader `fn`, or append it to `tablename`.
+.load_whole_release_table <- function(fn, path, dbConnection, tablename, ...) {
   old <- options(list(stringsAsFactors = FALSE, scipen = 999))
   on.exit(options(old), add = TRUE)
-  out <- rds_from_url(paste0(.sdv_release_base, path))
+  out <- .na_cols_as_documented(rds_from_url(paste0(.sdv_release_base, path)), fn)
   if (!is.null(dbConnection) && !is.null(tablename)) {
     DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     return(NULL)
@@ -111,7 +111,7 @@ NULL
 #'   the data into a database.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
-#' @eval .returns_rd("load_nba_best_stretches", unit = "player and window")
+#' @eval .returns_rd("load_nba_best_stretches", unit = "player and window", db = TRUE)
 #' @source The `nba_best_stretches` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_best_stretches>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
 #' @seealso [load_nba_player_impact()] for one season at a time, and the Python
 #'   twin `sportsdataverse.nba.load_nba_best_stretches()`.
@@ -122,7 +122,7 @@ NULL
 #'   try(load_nba_best_stretches())
 #' }
 load_nba_best_stretches <- function(..., dbConnection = NULL, tablename = NULL) {
-  .load_whole_release_table("nba_best_stretches/nba_best_stretches.rds",
+  .load_whole_release_table("load_nba_best_stretches", "nba_best_stretches/nba_best_stretches.rds",
                             dbConnection, tablename, ...)
 }
 
@@ -147,7 +147,7 @@ NULL
 #'   The ids are character: use `as.integer(nba_id)` to join `player_id` in the
 #'   `load_nba_stats_*()` loaders.
 #' @inheritParams load_nba_best_stretches
-#' @eval .returns_rd("load_nba_players_from_college", unit = "NBA person (`load_nba_players_from_college()`)")
+#' @eval .returns_rd("load_nba_players_from_college", unit = "NBA person (`load_nba_players_from_college()`)", db = TRUE)
 #' @source The `nba_college_to_pro` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_college_to_pro>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
 #' @seealso [load_mbb_player_value()] for the college box plus-minus,
 #'   [load_nba_player_impact()] for the NBA ratings, and the Python twins
@@ -160,18 +160,18 @@ NULL
 #'   try(load_nba_players_from_college())
 #' }
 load_nba_players_from_college <- function(..., dbConnection = NULL, tablename = NULL) {
-  .load_whole_release_table("nba_college_to_pro/nba_players_from_college.rds",
+  .load_whole_release_table("load_nba_players_from_college", "nba_college_to_pro/nba_players_from_college.rds",
                             dbConnection, tablename, ...)
 }
 
 #' @rdname load_nba_players_from_college
-#' @eval .returns_rd("load_nba_college_seasons", unit = "college player and season (`load_nba_college_seasons()`)")
+#' @eval .returns_rd("load_nba_college_seasons", unit = "college player and season (`load_nba_college_seasons()`)", db = TRUE)
 #' @export
 #' @examples
 #' \donttest{
 #'   try(load_nba_college_seasons())
 #' }
 load_nba_college_seasons <- function(..., dbConnection = NULL, tablename = NULL) {
-  .load_whole_release_table("nba_college_to_pro/mens_college_seasons_to_nba.rds",
+  .load_whole_release_table("load_nba_college_seasons", "nba_college_to_pro/mens_college_seasons_to_nba.rds",
                             dbConnection, tablename, ...)
 }
