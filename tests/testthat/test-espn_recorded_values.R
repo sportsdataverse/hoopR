@@ -183,6 +183,10 @@ test_that("team leaders name every category and every player", {
   expect_equal(x$value[1], 24.42857, tolerance = 1e-6)
   # ranks restart with each category
   expect_true(all(tapply(x$rank, x$category, min) == 1L))
+  # ESPN lists players with enough games first: Luka Doncic's 28.2 in 28 games is behind LeBron James's 24.4 in 70
+  points <- x[x$category == "pointsPerGame", ]
+  expect_identical(points$rank[points$athlete_name == "LeBron James"], 1L)
+  expect_identical(points$rank[which.max(points$value)], 7L)
   expect_false(anyNA(x))
   x <- suppressMessages(espn_mbb_team_leaders(team_id = "150", season = 2025))
   expect_identical(x$athlete_name[1], "Cooper Flagg")
@@ -210,6 +214,7 @@ test_that("espn_nba_conferences() lists the two conferences", {
   x <- suppressMessages(espn_nba_conferences())
   expect_identical(x$group_id, c(5L, 6L))
   expect_identical(x$conference_name, c("Eastern Conference", "Western Conference"))
+  expect_identical(x$parent_group_id, c(7L, 7L))
   expect_false(anyNA(x$conference_short_name))
 })
 

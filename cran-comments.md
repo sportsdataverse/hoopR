@@ -40,6 +40,12 @@ full list of changes is in NEWS.md. The main additions:
   splits, overview, statistics) return the statistics, which came back empty; `nba_pbp()` returns the right players
   on court when a play and a substitution share a clock time, and with `version = "v2"`
   computes its clock columns correctly.
+* `espn_*_team_leaders()`, `espn_*_team_injuries()`, `espn_nba_conferences()`
+  and `espn_nba_transactions()` return the data asked for (by default the
+  current calendar year of transactions), `espn_mbb_franchises()` returns
+  every franchise instead of the first 200, and the ESPN scoreboard and
+  betting functions return an empty table for a date with no games or a game
+  with no odds.
 * `nba_game_story()` and `mbb_game_story()`: how the winner won a game, as
   six tibbles from the play-by-play and box scores (no network calls).
 * Canonical play-by-play and possessions columns, so one consumer reads the

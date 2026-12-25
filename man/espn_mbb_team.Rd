@@ -138,7 +138,7 @@ A \code{hoopR_data} tibble with one row per category-rank-athlete.
   athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
   athlete_name \tab character \tab Athlete display name (ESPN). \cr
   value \tab numeric \tab Value of the statistic. \cr
-  rank \tab integer \tab Rank on the team in the category. \cr
+  rank \tab integer \tab Place in ESPN's list for the category: players with enough games to qualify come first, so it does not always follow \code{value}. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_team_leaders")} for the column table.}
 
@@ -272,7 +272,7 @@ A \code{hoopR_data} tibble with one row per category-rank-athlete.
   athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
   athlete_name \tab character \tab Athlete display name (ESPN). \cr
   value \tab numeric \tab Value of the statistic. \cr
-  rank \tab integer \tab Rank on the team in the category. \cr
+  rank \tab integer \tab Place in ESPN's list for the category: players with enough games to qualify come first, so it does not always follow \code{value}. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_team_leaders")} for the column table.}
 

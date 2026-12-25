@@ -104,7 +104,7 @@
 # One text field from the answers of .espn_fetch_refs(), in the order of `refs`.
 .espn_ref_field <- function(found, refs, field) {
   vapply(refs, function(ref) {
-    as.character((if (is.na(ref)) NULL else found[[ref]][[field]]) %||% NA_character_)
+    as.character((if (is.na(ref)) NULL else purrr::pluck(found, ref, !!!field)) %||% NA_character_)
   }, character(1), USE.NAMES = FALSE)
 }
 
@@ -153,7 +153,7 @@
     conference_uid        = .espn_ref_field(found, refs, "uid"),
     conference_name       = .espn_ref_field(found, refs, "name"),
     conference_logo       = NA_character_,
-    parent_group_id       = NA_integer_,
+    parent_group_id       = as.integer(.espn_ref_id(.espn_ref_field(found, refs, c("parent", "$ref")), "groups")),
     conference_id         = as.integer(.espn_ref_id(refs, "groups"))
   )
 }

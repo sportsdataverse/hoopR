@@ -656,6 +656,8 @@
           value        = vapply(leaders, function(leader) {
             as.numeric(leader[["value"]] %||% NA_real_)
           }, numeric(1)),
+          # ESPN's own order: players with enough games for the category come
+          # first, so this is not always the order of `value`
           rank         = seq_along(leaders)
         )
       })

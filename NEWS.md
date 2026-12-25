@@ -461,9 +461,10 @@ the sections below.
     * `espn_*_player_statisticslog()` has a row per season total and per team, `espn_*_player_eventlog()` adds
       `team_id` and `played`, and `espn_*_player_awards()` fills `name` and `description`.
 * `espn_*_team_leaders()` ranks the players of the team and `season` asked for. `category` is ESPN's key for the
-  statistic, such as `pointsPerGame`.
+  statistic, such as `pointsPerGame`. `rank` is ESPN's order, which puts players with enough games first.
 * `espn_*_team_injuries()` reads the league's injury report, because ESPN's page for one team is always empty.
-* `espn_nba_conferences()` lists the conferences; the ESPN list it read is empty for the NBA.
+* `espn_nba_conferences()` lists the conferences, with the league's group id in `parent_group_id`; the ESPN list it
+  read is empty for the NBA.
 * `espn_mbb_franchises()` returns every franchise (1,468 in December 2026). It stopped at the first 200.
 * `espn_nba_transactions()` returns the transactions of the year asked for (by default the current calendar year).
   ESPN sends the date, the team and a description, so the other columns are `NA`.
