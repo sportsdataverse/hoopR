@@ -140,7 +140,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_handle_scores(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 834 × 51
+#> # A tibble: 842 × 51
 #>    season season_type    game_id    game_date  home_team_id home_team_city
 #>     <int> <chr>          <chr>      <date>            <int> <chr>         
 #>  1   2027 regular-season 0022600001 2026-10-20   1610612765 Detroit       
@@ -153,7 +153,7 @@ Other NBA Stats loader functions:
 #>  8   2027 regular-season 0022600004 2026-10-21   1610612748 Miami         
 #>  9   2027 regular-season 0022600004 2026-10-21   1610612748 Miami         
 #> 10   2027 regular-season 0022600004 2026-10-21   1610612748 Miami         
-#> # ℹ 824 more rows
+#> # ℹ 832 more rows
 #> # ℹ 45 more variables: home_team_name <chr>, home_team_abbreviation <chr>,
 #> #   away_team_id <int>, away_team_city <chr>, away_team_name <chr>,
 #> #   away_team_abbreviation <chr>, period <int>, possession <int>,

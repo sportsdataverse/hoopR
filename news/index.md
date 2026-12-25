@@ -731,12 +731,14 @@ in full in the sections below.
   now rebuild `home_score` / `away_score` from the scoring plays (in
   ESPN’s order, a made free throw shipped with `scoreValue` 0
   counting 1) and keep the rebuild only when its last row equals the
-  official final; otherwise ESPN’s per-play scores are kept. A new last
-  column, `score_source` (`"rebuilt"` / `"espn"`), says which. This
-  repairs plays keyed late (ESPN’s score ran backwards and could end
-  short of the final), NBA 2013-2019 free throws, and college
-  neutral-site games whose scores were stored on the wrong side. Mirrors
-  sportsdataverse/sportsdataverse-py#830;
+  official final. When the feed is missing scoring plays and ESPN’s
+  score falls somewhere on its way to the final, the missing points are
+  added where ESPN’s scores show them; otherwise ESPN’s per-play scores
+  are kept. A new last column, `score_source` (`"rebuilt"` / `"patched"`
+  / `"espn"`), says which. This repairs plays keyed late (ESPN’s score
+  ran backwards and could end short of the final), NBA 2013-2019 free
+  throws, and college neutral-site games whose scores were stored on the
+  wrong side. Mirrors sportsdataverse/sportsdataverse-py#830;
   [`load_nba_pbp()`](https://hoopR.sportsdataverse.org/reference/load_nba_pbp.md)
   /
   [`load_mbb_pbp()`](https://hoopR.sportsdataverse.org/reference/load_mbb_pbp.md)
@@ -979,6 +981,10 @@ in full in the sections below.
   give a headers-only set’s columns the type a populated set has for
   them, so a character column of no rows does not stop the bind or join
   (CodeRabbit review).
+
+- [`nba_leaguedashteamshotlocations()`](https://hoopR.sportsdataverse.org/reference/nba_leaguedashoppptshot.md)
+  no longer adds a column the API does not send (`Less_Than_5_ft._NA`)
+  to an empty result.
 
 - A stats.nba.com [`{}`](https://rdrr.io/r/base/Paren.html) answer (some
   retired V2 endpoints) now gives an empty list.

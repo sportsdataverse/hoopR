@@ -270,8 +270,8 @@ A `hoopR_data` tibble with one row per play-by-play event.
 | type_id | integer | Type identifier (numeric). |
 | type_text | character | Display text for the type field. |
 | text | character | Text description of the play / record. |
-| away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
-| home_score | integer | Home team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
+| away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). |
+| home_score | integer | Home team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). |
 | period_number | integer | Numeric period (1-4 for quarters; 5+ for OT). |
 | period_display_value | character | Period display label (e.g. '1st Quarter', 'OT'). |
 | clock_display_value | character | Game clock display string (e.g. '8:32'). |
@@ -321,7 +321,7 @@ A `hoopR_data` tibble with one row per play-by-play event.
 | coordinate_y | numeric | Y coordinate on the court (half-court layout). |
 | game_date | Date | Game date (YYYY-MM-DD). |
 | game_date_time | POSIXct | Game start date/time (ISO 8601). |
-| score_source | character | Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play) or 'espn' (ESPN's per-play values, kept when the rebuild misses the final or the game has no final). Absent from seasons published before the repair. |
+| score_source | character | Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play), 'patched' (the feed is missing scoring plays and ESPN's scores fall somewhere: the same sum plus the missing points, placed where ESPN's scores show them, so it never falls) or 'espn' (ESPN's per-play values, kept for every other game). Absent from seasons published before the repair. |
 | athlete_name_1 | character | Display name of the primary athlete (e.g. the shooter). |
 | athlete_name_2 | character | Display name of the secondary athlete, when present. |
 | athlete_name_3 | character | Display name of the third athlete in the ESPN play participants, when present. |
@@ -623,7 +623,7 @@ Other hoopR Loader Functions:
 # One season is a ~80 MB download.
 load_mbb_pbp(seasons = most_recent_mbb_season())
 #> ── ESPN MBB pbp from hoopR data repository ────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 1,316,579 × 165
+#> # A tibble: 1,321,259 × 166
 #>    game_play_number id           play_id sequence_number type_id type_text text 
 #>               <int> <chr>        <chr>             <int>   <int> <chr>     <chr>
 #>  1                1 40190227512… 401902…       120473789     615 Jumpball  "Sta…
@@ -636,8 +636,8 @@ load_mbb_pbp(seasons = most_recent_mbb_season())
 #>  8                8 40190227512… 401902…       120474195     587 Defensiv… "Jas…
 #>  9                9 40190227512… 401902…       120474436     598 Lost Bal… "Coo…
 #> 10               10 40190227512… 401902…       120474439     607 Steal     "Jal…
-#> # ℹ 1,316,569 more rows
-#> # ℹ 158 more variables: away_score <int>, home_score <int>,
+#> # ℹ 1,321,249 more rows
+#> # ℹ 159 more variables: away_score <int>, home_score <int>,
 #> #   period_number <int>, period_display_value <chr>, clock_display_value <chr>,
 #> #   scoring_play <lgl>, score_value <int>, wallclock <chr>,
 #> #   shooting_play <lgl>, coordinate_x_raw <dbl>, coordinate_y_raw <dbl>,

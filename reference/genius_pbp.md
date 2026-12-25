@@ -109,7 +109,7 @@ Other Genius Functions:
 # \donttest{
   try(genius_pbp(match_id = 2902690))
 #> ── Genius LiveStats play-by-play ──────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:48:58 UTC
+#> ℹ Data updated: 2026-12-25 04:47:20 UTC
 #> # A tibble: 663 × 25
 #>    match_id row_index action_number previous_action period period_type gt   
 #>       <int>     <int>         <int>           <int>  <int> <chr>       <chr>

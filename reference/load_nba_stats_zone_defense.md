@@ -147,10 +147,10 @@ Other NBA Stats loader functions:
 #>  4   2027 regular-sea… defe…  1.61e9 Charlotte Hornets   CHA                  28
 #>  5   2027 regular-sea… defe…  1.61e9 Chicago   Bulls     CHI                  29
 #>  6   2027 regular-sea… defe…  1.61e9 Cleveland Cavaliers CLE                  30
-#>  7   2027 regular-sea… defe…  1.61e9 Dallas    Mavericks DAL                  27
+#>  7   2027 regular-sea… defe…  1.61e9 Dallas    Mavericks DAL                  28
 #>  8   2027 regular-sea… defe…  1.61e9 Denver    Nuggets   DEN                  27
-#>  9   2027 regular-sea… defe…  1.61e9 Detroit   Pistons   DET                  28
-#> 10   2027 regular-sea… defe…  1.61e9 Golden S… Warriors  GSW                  28
+#>  9   2027 regular-sea… defe…  1.61e9 Detroit   Pistons   DET                  29
+#> 10   2027 regular-sea… defe…  1.61e9 Golden S… Warriors  GSW                  29
 #> # ℹ 50 more rows
 #> # ℹ 40 more variables: poss <int>, poss_zone <int>, pct_poss_zone <dbl>,
 #> #   poss_zone_pts <int>, pts_per_poss_zone <dbl>, pct_fga_2pt_zone <dbl>,

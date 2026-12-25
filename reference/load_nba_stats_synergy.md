@@ -142,7 +142,7 @@ Other NBA Stats loader functions:
   try(load_nba_stats_synergy(seasons = most_recent_nba_stats_season(),
                              play_type = "isolation", per_mode = "totals"))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 398 × 27
+#> # A tibble: 408 × 27
 #>    season_id player_id player_name team_id team_abbreviation team_name play_type
 #>    <chr>         <int> <chr>         <int> <chr>             <chr>     <chr>    
 #>  1 22026        201935 James Hard…  1.61e9 CLE               Clevelan… Isolation
@@ -153,9 +153,9 @@ Other NBA Stats loader functions:
 #>  6 22026       1630578 Alperen Se…  1.61e9 HOU               Houston … Isolation
 #>  7 22026       1630559 Austin Rea…  1.61e9 LAL               Los Ange… Isolation
 #>  8 22026        203507 Giannis An…  1.61e9 MIA               Miami He… Isolation
-#>  9 22026       1628973 Jalen Brun…  1.61e9 NYK               New York… Isolation
-#> 10 22026       1642843 Cooper Fla…  1.61e9 DAL               Dallas M… Isolation
-#> # ℹ 388 more rows
+#>  9 22026       1642843 Cooper Fla…  1.61e9 DAL               Dallas M… Isolation
+#> 10 22026       1628973 Jalen Brun…  1.61e9 NYK               New York… Isolation
+#> # ℹ 398 more rows
 #> # ℹ 20 more variables: type_grouping <chr>, percentile <dbl>, gp <int>,
 #> #   poss_pct <dbl>, ppp <dbl>, fg_pct <dbl>, ft_poss_pct <dbl>,
 #> #   tov_poss_pct <dbl>, sf_poss_pct <dbl>, plusone_poss_pct <dbl>,

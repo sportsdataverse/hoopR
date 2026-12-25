@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:40 UTC
-#> # A tibble: 5 × 8
-#>         id type  headline       description published premium link_web league_id
-#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50870873 Recap Keyshawn Hall… — Keyshawn… 2026-12-… FALSE   http://… 41       
-#> 2 50870712 Recap Paulius Marau… — Paulius … 2026-12-… FALSE   http://… 41       
-#> 3 50870702 Media Idaho Vandals… Idaho Vand… 2026-12-… FALSE   https:/… 41       
-#> 4 50870554 Recap Cochran score… — K.J. Coc… 2026-12-… FALSE   http://… 41       
-#> 5 50870488 Recap Derkack 's 19… — Aiden De… 2026-12-… FALSE   http://… 41       
+#> ℹ Data updated: 2026-12-25 04:45:38 UTC
+#> # A tibble: 5 × 9
+#>        id type  headline description published premium byline link_web league_id
+#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
+#> 1  5.09e7 Head… Tulsa's… Tulsa guar… 2026-12-… FALSE   Myron… https:/… 41       
+#> 2  5.08e7 Story How a s… Boston Col… 2026-12-… FALSE   J.J. … https:/… 41       
+#> 3  5.09e7 Story Men's P… The Wildca… 2026-12-… FALSE   Jeff … https:/… 41       
+#> 4  5.09e7 Recap Keyshaw… — Keyshawn… 2026-12-… FALSE   NA     http://… 41       
+#> 5  5.09e7 Recap Paulius… — Paulius … 2026-12-… FALSE   NA     http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:40 UTC
+#> ℹ Data updated: 2026-12-25 04:45:39 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Head… Josh Ha… The Knicks… 2026-12-… FALSE   Vince… https:/… 46       
-#> 2  5.09e7 Prev… Timberw… Oklahoma C… 2026-12-… FALSE   NA     http://… 46       
-#> 3  5.09e7 Prev… Lakers … Philadelph… 2026-12-… FALSE   NA     http://… 46       
-#> 4  5.09e7 Prev… Knicks … San Antoni… 2026-12-… FALSE   NA     http://… 46       
-#> 5  5.09e7 Prev… Boston … Miami Heat… 2026-12-… FALSE   NA     http://… 46       
+#> 1  5.09e7 Head… Lakers'… Lakers sta… 2026-12-… FALSE   Dave … https:/… 46       
+#> 2  5.00e7 Story NBA buz… We have th… 2026-12-… FALSE   ESPN … https:/… 46       
+#> 3  5.09e7 Head… Knicks … The reigni… 2026-12-… FALSE   Vince… https:/… 46       
+#> 4  5.09e7 Head… Sources… Frustrated… 2026-12-… FALSE   Antho… https:/… 46       
+#> 5  5.09e7 Media Shams: … Shams: Ant… 2026-12-… FALSE   NA     https:/… 46       
 # }
 ```

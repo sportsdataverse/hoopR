@@ -47,7 +47,7 @@ lists every function in this family.
 # \donttest{
   try(tpbl_standings(division_id = 2))
 #> ── TPBL Standings from api.tpbl.basketball ────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:56:08 UTC
+#> ℹ Data updated: 2026-12-25 04:56:36 UTC
 #> # A tibble: 7 × 12
 #>   division_id  rank team_id gohoops_team_id gohoops_squad_id team       alt_name
 #>         <int> <int>   <int>           <int>            <int> <chr>      <chr>   

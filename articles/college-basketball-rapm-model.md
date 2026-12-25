@@ -99,7 +99,7 @@ tibble(
 #> # A tibble: 1 × 6
 #>   possessions games points_per_100 garbage_time_share n_stints
 #>         <int> <int>          <dbl>              <dbl>    <int>
-#> 1      878168  6291           108.              0.034   210508
+#> 1      878950  6297           108.              0.033   210508
 #> # ℹ 1 more variable: median_stint_possessions <dbl>
 ```
 
@@ -312,7 +312,7 @@ c(possessions = nrow(nba_poss), games = n_distinct(nba_poss$game_id))
 
 fit_time <- system.time(my_rapm <- nba_rapm(nba_poss))
 round(fit_time[["elapsed"]], 1)
-#> [1] 6.5
+#> [1] 11.1
 
 my_rapm |>
   summarise(players = n(),

@@ -71,8 +71,8 @@ A named list of `hoopR_data` tibbles: `Plays`, `Team`, `Player`.
 | play_id | character | ESPN play id, the same value as `id`. The game story and win probability frames carry the play under this name. |
 | sequence_number | character | Sequence number representing a shot-possession (V3 PBP). |
 | text | character | Text description of the play / record. |
-| away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
-| home_score | integer | Home team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
+| away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). |
+| home_score | integer | Home team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). |
 | scoring_play | logical | TRUE if the play resulted in points scored. |
 | score_value | integer | Point value of the play (2 / 3 / 1). |
 | wallclock | character | Wallclock. |
@@ -133,7 +133,7 @@ A named list of `hoopR_data` tibbles: `Plays`, `Team`, `Player`.
 | start_game_seconds_remaining | integer | Seconds left in regulation at the start of the play (overtime: in the period). |
 | end_period_seconds_remaining | integer | Seconds left in the period at the end of the play (the next play's start; 0 on a period's last play, NA on the game's last). |
 | end_game_seconds_remaining | integer | Seconds left in regulation at the end of the play (the next play's start; NA on the game's last). |
-| score_source | character | Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play) or 'espn' (ESPN's per-play values, kept when the rebuild misses the final or the game has no final). |
+| score_source | character | Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play), 'patched' (the feed is missing scoring plays and ESPN's scores fall somewhere: the same sum plus the missing points, placed where ESPN's scores show them, so it never falls) or 'espn' (ESPN's per-play values, kept for every other game). |
 
 **Team**
 
@@ -267,8 +267,8 @@ A named list of `hoopR_data` tibbles: `Plays`.
 | play_id | character | ESPN play id, the same value as `id`. The game story and win probability frames carry the play under this name. |
 | sequence_number | character | Sequence number representing a shot-possession (V3 PBP). |
 | text | character | Text description of the play / record. |
-| away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
-| home_score | integer | Home team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
+| away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). |
+| home_score | integer | Home team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). |
 | scoring_play | logical | TRUE if the play resulted in points scored. |
 | score_value | integer | Point value of the play (2 / 3 / 1). |
 | wallclock | character | Wallclock. |
@@ -329,7 +329,7 @@ A named list of `hoopR_data` tibbles: `Plays`.
 | start_game_seconds_remaining | integer | Seconds left in regulation at the start of the play (overtime: in the period). |
 | end_period_seconds_remaining | integer | Seconds left in the period at the end of the play (the next play's start; 0 on a period's last play, NA on the game's last). |
 | end_game_seconds_remaining | integer | Seconds left in regulation at the end of the play (the next play's start; NA on the game's last). |
-| score_source | character | Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play) or 'espn' (ESPN's per-play values, kept when the rebuild misses the final or the game has no final). |
+| score_source | character | Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play), 'patched' (the feed is missing scoring plays and ESPN's scores fall somewhere: the same sum plus the missing points, placed where ESPN's scores show them, so it never falls) or 'espn' (ESPN's per-play values, kept for every other game). |
 
 A named list of `hoopR_data` tibbles: `Team`.
 
@@ -612,8 +612,8 @@ A named list of `hoopR_data` tibbles: `Plays`, `Team`, `Player`.
 | play_id | character | ESPN play id, the same value as `id`. The game story and win probability frames carry the play under this name. |
 | sequence_number | character | Sequence number representing a shot-possession (V3 PBP). |
 | text | character | Text description of the play / record. |
-| away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
-| home_score | integer | Home team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
+| away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). |
+| home_score | integer | Home team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). |
 | scoring_play | logical | TRUE if the play resulted in points scored. |
 | score_value | integer | Point value of the play (2 / 3 / 1). |
 | wallclock | character | Wallclock. |
@@ -680,7 +680,7 @@ A named list of `hoopR_data` tibbles: `Plays`, `Team`, `Player`.
 | end_half_seconds_remaining | numeric | Seconds left in the half at the end of the play (the next play's start: Q1's last play ends at 720, Q2's at 0; NA on the game's last). |
 | end_game_seconds_remaining | numeric | Seconds left in regulation at the end of the play (NA on the game's last). |
 | period | integer | Same as qtr. |
-| score_source | character | Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play) or 'espn' (ESPN's per-play values, kept when the rebuild misses the final or the game has no final). |
+| score_source | character | Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play), 'patched' (the feed is missing scoring plays and ESPN's scores fall somewhere: the same sum plus the missing points, placed where ESPN's scores show them, so it never falls) or 'espn' (ESPN's per-play values, kept for every other game). |
 
 **Team**
 
@@ -819,8 +819,8 @@ A named list of `hoopR_data` tibbles: `Plays`.
 | play_id | character | ESPN play id, the same value as `id`. The game story and win probability frames carry the play under this name. |
 | sequence_number | character | Sequence number representing a shot-possession (V3 PBP). |
 | text | character | Text description of the play / record. |
-| away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
-| home_score | integer | Home team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). |
+| away_score | integer | Away team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). |
+| home_score | integer | Home team score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). |
 | scoring_play | logical | TRUE if the play resulted in points scored. |
 | score_value | integer | Point value of the play (2 / 3 / 1). |
 | wallclock | character | Wallclock. |
@@ -887,7 +887,7 @@ A named list of `hoopR_data` tibbles: `Plays`.
 | end_half_seconds_remaining | numeric | Seconds left in the half at the end of the play (the next play's start: Q1's last play ends at 720, Q2's at 0; NA on the game's last). |
 | end_game_seconds_remaining | numeric | Seconds left in regulation at the end of the play (NA on the game's last). |
 | period | integer | Same as qtr. |
-| score_source | character | Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play) or 'espn' (ESPN's per-play values, kept when the rebuild misses the final or the game has no final). |
+| score_source | character | Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play), 'patched' (the feed is missing scoring plays and ESPN's scores fall somewhere: the same sum plus the missing points, placed where ESPN's scores show them, so it never falls) or 'espn' (ESPN's per-play values, kept for every other game). |
 
 A named list of `hoopR_data` tibbles: `Team`.
 
@@ -1203,7 +1203,7 @@ Saiem Gilani
 try(espn_mbb_game_all(game_id = 401479672))
 #> $Plays
 #> ── ESPN MBB Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:25 UTC
+#> ℹ Data updated: 2026-12-25 04:45:17 UTC
 #> # A tibble: 360 × 69
 #>    id           play_id sequence_number text  away_score home_score scoring_play
 #>    <chr>        <chr>   <chr>           <chr>      <int>      <int> <lgl>       
@@ -1227,7 +1227,7 @@ try(espn_mbb_game_all(game_id = 401479672))
 #> 
 #> $Team
 #> ── ESPN MBB Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:25 UTC
+#> ℹ Data updated: 2026-12-25 04:45:17 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1243,7 +1243,7 @@ try(espn_mbb_game_all(game_id = 401479672))
 #> 
 #> $Player
 #> ── ESPN MBB Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:26 UTC
+#> ℹ Data updated: 2026-12-25 04:45:18 UTC
 #> # A tibble: 30 × 54
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1270,7 +1270,7 @@ try(espn_mbb_game_all(game_id = 401479672))
 # Same summary request as espn_mbb_game_all() above.
 try(espn_mbb_pbp(game_id = 401479672))
 #> ── ESPN MBB Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:26 UTC
+#> ℹ Data updated: 2026-12-25 04:45:19 UTC
 #> # A tibble: 360 × 69
 #>    id           play_id sequence_number text  away_score home_score scoring_play
 #>    <chr>        <chr>   <chr>           <chr>      <int>      <int> <lgl>       
@@ -1296,7 +1296,7 @@ try(espn_mbb_pbp(game_id = 401479672))
 # Same summary request as espn_mbb_game_all() above.
 try(espn_mbb_team_box(game_id = 401479672))
 #> ── ESPN MBB Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:27 UTC
+#> ℹ Data updated: 2026-12-25 04:45:19 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1314,7 +1314,7 @@ try(espn_mbb_team_box(game_id = 401479672))
 # Same summary request as espn_mbb_game_all() above.
 try(espn_mbb_player_box(game_id = 401479672))
 #> ── ESPN MBB Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:27 UTC
+#> ℹ Data updated: 2026-12-25 04:45:20 UTC
 #> # A tibble: 30 × 54
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1340,7 +1340,7 @@ try(espn_mbb_player_box(game_id = 401479672))
 # One request per athlete on both rosters.
 try(espn_mbb_game_rosters(game_id = 401256760))
 #> ── ESPN MBB Game Roster Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:29 UTC
+#> ℹ Data updated: 2026-12-25 04:45:23 UTC
 #> # A tibble: 34 × 151
 #>    athlete_id athlete_uid  athlete_guid athlete_type    sdr first_name last_name
 #>         <int> <chr>        <chr>        <chr>         <int> <chr>      <chr>    
@@ -1366,7 +1366,7 @@ try(espn_mbb_game_rosters(game_id = 401256760))
 try(espn_mbb_betting(game_id = 401256760))
 #> $pickcenter
 #> ── ESPN MBB Pickcenter Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:30 UTC
+#> ℹ Data updated: 2026-12-25 04:45:23 UTC
 #> # A tibble: 3 × 66
 #>   details  over_under spread over_odds under_odds provider_id provider_name
 #> * <chr>         <dbl>  <dbl>     <dbl>      <dbl>       <int> <chr>        
@@ -1383,7 +1383,7 @@ try(espn_mbb_betting(game_id = 401256760))
 #> 
 #> $againstTheSpread
 #> ── ESPN MBB Against the Spread Information from ESPN.com ──────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:30 UTC
+#> ℹ Data updated: 2026-12-25 04:45:23 UTC
 #> # A tibble: 2 × 9
 #>      id uid        display_name abbreviation logo  logos records game_id team_id
 #> * <int> <chr>      <chr>        <chr>        <chr> <lis> <list>    <int>   <int>
@@ -1398,7 +1398,7 @@ try(espn_mbb_betting(game_id = 401256760))
 try(espn_nba_game_all(game_id = 401283399))
 #> $Plays
 #> ── ESPN NBA Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:31 UTC
+#> ℹ Data updated: 2026-12-25 04:45:24 UTC
 #> # A tibble: 472 × 75
 #>    id          play_id  sequence_number text  away_score home_score scoring_play
 #>    <chr>       <chr>    <chr>           <chr>      <int>      <int> <lgl>       
@@ -1422,7 +1422,7 @@ try(espn_nba_game_all(game_id = 401283399))
 #> 
 #> $Team
 #> ── ESPN NBA Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:31 UTC
+#> ℹ Data updated: 2026-12-25 04:45:24 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1438,7 +1438,7 @@ try(espn_nba_game_all(game_id = 401283399))
 #> 
 #> $Player
 #> ── ESPN NBA Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:31 UTC
+#> ℹ Data updated: 2026-12-25 04:45:25 UTC
 #> # A tibble: 24 × 57
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1466,7 +1466,7 @@ try(espn_nba_game_all(game_id = 401283399))
 # The same summary request espn_nba_game_all() makes.
 try(espn_nba_pbp(game_id = 401071880))
 #> ── ESPN NBA Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:32 UTC
+#> ℹ Data updated: 2026-12-25 04:45:26 UTC
 #> # A tibble: 475 × 75
 #>    id          play_id  sequence_number text  away_score home_score scoring_play
 #>    <chr>       <chr>    <chr>           <chr>      <int>      <int> <lgl>       
@@ -1492,7 +1492,7 @@ try(espn_nba_pbp(game_id = 401071880))
 # The same summary request espn_nba_game_all() makes.
 try(espn_nba_team_box(game_id = 401071880))
 #> ── ESPN NBA Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:32 UTC
+#> ℹ Data updated: 2026-12-25 04:45:26 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1510,7 +1510,7 @@ try(espn_nba_team_box(game_id = 401071880))
 # The same summary request espn_nba_game_all() makes.
 try(espn_nba_player_box(game_id = 401071880))
 #> ── ESPN NBA Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:32 UTC
+#> ℹ Data updated: 2026-12-25 04:45:27 UTC
 #> # A tibble: 26 × 57
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1536,7 +1536,7 @@ try(espn_nba_player_box(game_id = 401071880))
 # One request per athlete on both rosters.
 try(espn_nba_game_rosters(game_id = 401283399))
 #> ── ESPN NBA Game Roster Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:34 UTC
+#> ℹ Data updated: 2026-12-25 04:45:29 UTC
 #> # A tibble: 24 × 175
 #>    athlete_id athlete_uid  athlete_guid athlete_type    sdr first_name last_name
 #>         <int> <chr>        <chr>        <chr>         <int> <chr>      <chr>    
@@ -1562,7 +1562,7 @@ try(espn_nba_game_rosters(game_id = 401283399))
 try(espn_nba_betting(game_id = 401283399))
 #> $pickcenter
 #> ── ESPN NBA Pickcenter Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:35 UTC
+#> ℹ Data updated: 2026-12-25 04:45:30 UTC
 #> # A tibble: 3 × 66
 #>   details over_under spread over_odds under_odds provider_id provider_name
 #> * <chr>        <int>  <int>     <dbl>      <dbl>       <int> <chr>        
@@ -1579,7 +1579,7 @@ try(espn_nba_betting(game_id = 401283399))
 #> 
 #> $againstTheSpread
 #> ── ESPN NBA Against the Spread Information from ESPN.com ──────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:47:35 UTC
+#> ℹ Data updated: 2026-12-25 04:45:30 UTC
 #> # A tibble: 2 × 9
 #>      id uid        display_name abbreviation logo  logos records game_id team_id
 #> * <int> <chr>      <chr>        <chr>        <chr> <lis> <list>    <int>   <int>

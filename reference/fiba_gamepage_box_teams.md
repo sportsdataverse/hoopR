@@ -58,7 +58,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gamepage_box_teams(game_id = 100720, comp = 208182))
 #> ── FIBA gamepage_box_teams from fiba.basketball ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:48:35 UTC
+#> ℹ Data updated: 2026-12-25 04:46:53 UTC
 #> # A tibble: 2 × 57
 #>   game_id competition_id statistic_system team_side organisation_id score points
 #>     <int>          <int> <chr>            <chr>               <int> <int>  <int>

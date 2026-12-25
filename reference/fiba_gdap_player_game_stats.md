@@ -57,7 +57,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_player_game_stats(player_id = 211501, comp = 208182))
 #> ── FIBA gdap_player_game_stats from fiba.basketball ───────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-24 11:48:43 UTC
+#> ℹ Data updated: 2026-12-25 04:47:02 UTC
 #> # A tibble: 8 × 39
 #>   player_id competition_id game_id game_day round_id round_code round_name    
 #>       <int>          <int>   <int>    <int>    <int> <chr>      <chr>         

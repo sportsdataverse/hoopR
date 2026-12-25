@@ -110,7 +110,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_game_report_moments(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 2,398 × 22
+#> # A tibble: 2,413 × 22
 #>    game_id    season  rank guid       title summary category event_num player_id
 #>    <chr>       <int> <int> <chr>      <chr> <chr>   <chr>        <int>     <int>
 #>  1 0012600001   2027     1 c65a6df8-… Tre … Tre Do… Scoring        712   1643621
@@ -123,7 +123,7 @@ Other NBA Stats loader functions:
 #>  8 0012600002   2027     3 4795bba3-… Gold… Vladis… Scoring        696   1642884
 #>  9 0012600002   2027     4 d12a7387-… Hyla… Bones … Scoring        266   1630538
 #> 10 0012600002   2027     5 e525568c-… Pull… Zyon P… Momentum       659   1642389
-#> # ℹ 2,388 more rows
+#> # ℹ 2,403 more rows
 #> # ℹ 13 more variables: play_list_url <chr>, large_url <chr>, large_hls <chr>,
 #> #   large_thumbnail <chr>, large_duration <int>, medium_url <chr>,
 #> #   medium_hls <chr>, medium_thumbnail <chr>, medium_duration <int>,
