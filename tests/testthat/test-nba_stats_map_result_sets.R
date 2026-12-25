@@ -105,3 +105,40 @@ test_that("nba_playerprofilev2() asks for LeagueID 00 by default", {
   nba_playerprofilev2(player_id = "2544")
   expect_match(requested, "LeagueID=00", fixed = TRUE)
 })
+
+# The shot-location endpoints ship two header rows (zone, then stat). The player
+# set has six identity columns and the team set two, so the names must follow the
+# header's own length: a fixed length gave an empty team set a column the API never
+# sends. The headers are a saved response's; only its rows are removed.
+test_that("shot-location wrappers give an empty set the columns of a filled one", {
+  skip_on_cran()
+  skip_if_not(file.exists(test_path("fixtures", "nba_stats", "index.json")), "fixtures not in the built package")
+  index <- http_fixture_index("nba_stats")
+  replay <- function(endpoint, empty, call) {
+    entry <- index[[grep(paste0("/", endpoint, "?"), names(index), fixed = TRUE)[1]]]
+    file <- test_path("fixtures", "nba_stats", entry$file)
+    body <- jsonlite::parse_json(rawToChar(memDecompress(readBin(file, "raw", file.size(file)), "gzip")))
+    if (empty) body$resultSets$rowSet <- list()
+    body <- charToRaw(as.character(jsonlite::toJSON(body, auto_unbox = TRUE, null = "null")))
+    httr2::local_mocked_responses(function(req) {
+      httr2::response(status_code = 200L, url = req$url,
+                      headers = list(`Content-Type` = "application/json"), body = body)
+    })
+    call()$ShotLocations
+  }
+  wrappers <- list(
+    leaguedashplayershotlocations = nba_leaguedashplayershotlocations,
+    leaguedashteamshotlocations = nba_leaguedashteamshotlocations
+  )
+  n_id <- c(leaguedashplayershotlocations = 6L, leaguedashteamshotlocations = 2L)
+  for (endpoint in names(wrappers)) {
+    call <- function() wrappers[[endpoint]](season = "2024-25")
+    filled <- replay(endpoint, empty = FALSE, call)
+    empty <- replay(endpoint, empty = TRUE, call)
+    expect_gt(nrow(filled), 0)
+    expect_equal(nrow(empty), 0)
+    expect_identical(names(empty), names(filled))
+    # every column after the ids is a zone's FGM, FGA and FG_PCT
+    expect_match(names(filled)[-seq_len(n_id[[endpoint]])], "_(FGM|FGA|FG_PCT)$")
+  }
+})
