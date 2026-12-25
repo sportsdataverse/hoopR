@@ -29,11 +29,11 @@ A \code{hoopR_data} tibble with one row per conference.
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   group_id \tab integer \tab Group identifier (e.g. conference group_id). \cr
-  conference_short_name \tab character \tab Conference short name (e.g. 'ACC'). \cr
+  conference_short_name \tab character \tab Conference abbreviation. \cr
   conference_uid \tab character \tab ESPN universal conference identifier. \cr
   conference_name \tab character \tab Full conference name. \cr
-  conference_logo \tab character \tab Logo image URL for conference. \cr
-  parent_group_id \tab integer \tab Unique identifier for parent group. \cr
+  conference_logo \tab character \tab Always \code{NA}: ESPN gives no logo. \cr
+  parent_group_id \tab integer \tab Id of the group the conference belongs to (the league). \cr
   conference_id \tab integer \tab Conference identifier. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_conferences")} for the column table.}

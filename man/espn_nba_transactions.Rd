@@ -4,11 +4,16 @@
 \alias{espn_nba_transactions}
 \title{\strong{Get ESPN NBA Transactions}}
 \usage{
-espn_nba_transactions(season = most_recent_nba_season(), limit = 100, ...)
+espn_nba_transactions(
+  season = as.integer(format(Sys.Date(), "\%Y")),
+  limit = 100,
+  ...
+)
 }
 \arguments{
-\item{season}{Season year (numeric, e.g. 2025). Defaults to the most
-recent NBA season.}
+\item{season}{Calendar year of the transactions (numeric, e.g. 2025), which
+is how ESPN files them: a season's moves are split over two years.
+Defaults to the current year.}
 
 \item{limit}{Maximum number of transactions to return (integer). Default
 \code{100}.}

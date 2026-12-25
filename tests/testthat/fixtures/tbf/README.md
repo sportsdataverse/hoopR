@@ -41,3 +41,5 @@ for the capture details. The bodies carry no e-mail address or phone number.
   by a generator kept outside the repo (the same `tbf_parsers.parse` on the manifest bodies). The test asserts each R column's class against it.
   Datetimes are written `%Y-%m-%d %H:%M:%S` (Turkey local time), dates ISO, nulls empty, booleans `true`/`false`.
   `test-tbf.R` compares every cell; NA-vs-value counts as a mismatch.
+  `parity/leaders_minutes.csv` was written again on 2026-12-25 with sportsdataverse-py #1985, which reads the clock
+  TBF sends for minutes (`value` was null before); the other eight leaders lists came out the same.

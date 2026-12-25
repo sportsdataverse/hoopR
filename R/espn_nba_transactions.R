@@ -291,8 +291,9 @@ NULL
 #' **Get ESPN NBA Transactions**
 #' @rdname espn_nba_transactions
 #' @author Saiem Gilani
-#' @param season Season year (numeric, e.g. 2025). Defaults to the most
-#'   recent NBA season.
+#' @param season Calendar year of the transactions (numeric, e.g. 2025), which
+#'   is how ESPN files them: a season's moves are split over two years.
+#'   Defaults to the current year.
 #' @param limit Maximum number of transactions to return (integer). Default
 #'   `100`.
 #' @param ... Additional arguments; currently unused but retained for
@@ -317,7 +318,7 @@ NULL
 #'   espn_nba_transactions(season = 2025, limit = 10)
 #' }
 espn_nba_transactions <- function(
-    season = most_recent_nba_season(),
+    season = as.integer(format(Sys.Date(), "%Y")),
     limit  = 100,
     ...) {
   .args <- mget(setdiff(names(formals()), "..."))

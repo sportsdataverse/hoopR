@@ -901,6 +901,11 @@ espn_nba_scoreboard <- function(season) {
           simplifyMatrix = FALSE
         )
 
+      # a date with no games is an answer, not a failure
+      if (length(raw_sched[["events"]]) == 0L) {
+        return(.empty_hoopR_data("ESPN NBA Scoreboard Information from ESPN.com"))
+      }
+
       nba_data <- raw_sched[["events"]] %>%
         tibble::tibble(data = .data$.) %>%
         tidyr::unnest_wider("data") %>%
@@ -1443,7 +1448,7 @@ espn_nba_betting <- function(game_id) {
         .resp_text()
 
       raw_summary <- jsonlite::fromJSON(resp)
-      if ("pickcenter" %in% names(raw_summary)) {
+      if (.espn_has_rows(raw_summary[["pickcenter"]])) {
         pickcenter <- jsonlite::fromJSON(
           jsonlite::toJSON(raw_summary$pickcenter),
           flatten = TRUE
@@ -1461,7 +1466,7 @@ espn_nba_betting <- function(game_id) {
             Sys.time()
           )
       }
-      if ("againstTheSpread" %in% names(raw_summary)) {
+      if (.espn_has_rows(raw_summary[["againstTheSpread"]])) {
         againstTheSpread <- jsonlite::fromJSON(jsonlite::toJSON(
           raw_summary$againstTheSpread
         )) %>%
@@ -1483,7 +1488,7 @@ espn_nba_betting <- function(game_id) {
             Sys.time()
           )
       }
-      if ("predictor" %in% names(raw_summary)) {
+      if (length(raw_summary[["predictor"]]) > 0L) {
         predictor_df <- data.frame(
           game_id = as.integer(game_id),
           home_team_id = as.integer(raw_summary$predictor$homeTeam$id),

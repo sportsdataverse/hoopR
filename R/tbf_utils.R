@@ -680,6 +680,12 @@
   h * 3600L + as.integer(m[3]) * 60L + as.integer(m[4])
 }
 
+# a leaders value: a number, or the minutes list's clock ("01:51:58") as decimal minutes
+.tbf_leader_value <- function(v) {
+  seconds <- .tbf_clock(v)
+  if (is.na(seconds)) .tbf_f(v) else seconds / 60
+}
+
 # season label "2026-2027" -> its END year 2027
 .tbf_end_year <- function(v) {
   v <- .intl_ascii_digits(v) # full-width digits, as sportsdataverse-py's \d / int() read them
@@ -712,7 +718,8 @@
 
 .tbf_fn <- function(fn) {
   switch(fn,
-    clock = .tbf_clock, end_year = .tbf_end_year, side = .tbf_side, action_en = .tbf_action_en,
+    clock = .tbf_clock, leader_value = .tbf_leader_value, end_year = .tbf_end_year, side = .tbf_side,
+    action_en = .tbf_action_en,
     score_home = function(v) .tbf_score(v, 1L), score_away = function(v) .tbf_score(v, 2L)
   )
 }
@@ -1312,7 +1319,7 @@
     list("team_process_id", "takimKodu", "integer"),
     list("team_name", "takimAdi", "character"),
     list("games", "macSayisi", "integer"),
-    list("value", "grup", "double")
+    list("value", "grup", "double", "leader_value")
   ),
   teams = list(
     list("season", "_season", "integer"),
