@@ -329,6 +329,23 @@
     if (length(teams) != 2L || !.vtb_all_int(teams, "TeamID")) {
       .abort_asset_fetch("{where}: game {ids$game_id} has no two-team box score (a stub body)", call = call)
     }
+    seen <- list()
+    for (side in seq_along(teams)) {
+      for (entry in .vtb_rows(teams[[side]][["Players"]])) {
+        who <- .vtb_int_or_null(entry[["PersonID"]])
+        if (!.vtb_truthy(who)) next
+        first <- seen[[as.character(who)]]
+        if (is.null(first)) {
+          seen[[as.character(who)]] <- list(side = side, entry = entry)
+        } else if (side != first$side || !.vtb_same_player(first$entry, entry)) {
+          .abort_asset_fetch(
+            paste("{where}: game {ids$game_id} lists person {who} twice, for both clubs or with entries that disagree on",
+                  "more than the shirt number and position"),
+            call = call
+          )
+        }
+      }
+    }
   } else if (t == "/Widget/GamePage/{game_id}") {
     if (!.vtb_same(body[["GameID"]], ids$game_id)) {
       .abort_asset_fetch("{where}: asked for game {ids$game_id}, got another game", call = call)

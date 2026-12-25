@@ -86,6 +86,14 @@ VTB_CASES <- c(
   sapply(paste0("vtb_infobasket_", c("game", "box_score", "pbp", "game_staff"), "__2014"), function(w) {
     list(list(game_id = 684495L), list("/Widget/GetOnline/684495" = "online_684495.json.gz"))
   }, simplify = FALSE),
+  list( # canceled plays and coach fouls; plays after the end of a period; a player under two shirt numbers
+    vtb_infobasket_pbp__773878 = list(list(game_id = 773878L),
+                                      list("/Widget/GetOnline/773878" = "online_773878.json.gz")),
+    vtb_infobasket_pbp__773747 = list(list(game_id = 773747L),
+                                      list("/Widget/GetOnline/773747" = "online_773747.json.gz")),
+    vtb_infobasket_box_score__647293 = list(list(game_id = 647293L),
+                                            list("/Widget/GetOnline/647293" = "online_647293.json.gz"))
+  ),
   list(
     vtb_infobasket_game_page = list(list(game_id = G), list("/Widget/GamePage/921391" = "game_page_921391.json")),
     vtb_infobasket_comp_issue = list(list(season = 2026), list("/Widget/CompIssue/50714" = "comp_issue_2026.json")),
@@ -206,6 +214,66 @@ test_that("ids keep one integer type and the wire conversions match sdv-py", {
   expect_identical(.vtb_decimal(""), NA_real_)
   expect_identical(.vtb_pyjson(list(list(a = 1L, b = "x\"y"), list(c = NULL, d = TRUE, e = 1.5, f = 2))),
                    "[{\"a\": 1, \"b\": \"x\\\"y\"}, {\"c\": null, \"d\": true, \"e\": 1.5, \"f\": 2.0}]")
+})
+
+test_that("canceled plays are left out, so the made shots add up to the final score, and coach fouls name the team", {
+  body <- vtb_body("online_773878.json.gz")
+  canceled <- vapply(Filter(function(p) identical(p$SysStatus, 0L), body$OnlinePlays), function(p) p$PlayID, 1L)
+  expect_length(canceled, 2L)
+  pbp <- vtb_run_case("vtb_infobasket_pbp__773878")$out
+  expect_false(any(canceled %in% pbp$play_id))
+  expect_identical(nrow(pbp), length(body$OnlinePlays) - 2L)
+  value <- c("1" = 1L, "2" = 2L, "3" = 3L)[as.character(pbp$play_type_id)]
+  expect_identical(vapply(1:2, function(s) sum(value[pbp$team_number %in% s], na.rm = TRUE), 1L), c(89L, 79L))
+  coach <- vapply(Filter(function(s) identical(s$StartType, 3L), body$OnlineStarts), function(s) s$StartID, 1L)
+  fouls <- pbp[pbp$start_id %in% coach, ]
+  expect_setequal(fouls$team_number, 1:2)
+  expect_false(anyNA(fouls$team_id))
+  expect_true(all(is.na(fouls$person_id)))
+})
+
+test_that("a play after the end of its period has no play_second; the header, corrections and clock stops keep it", {
+  pbp <- vtb_run_case("vtb_infobasket_pbp__773747")$out
+  expect_true(anyNA(pbp$play_second))
+  late <- pbp[pbp$play_period == 1L & (is.na(pbp$play_second) | pbp$play_second > 6000L), ]
+  expect_true(all(is.na(late$play_second) == !late$play_type_id %in% c(0L, 69L, 70L)))
+  rows <- list(c(3000L, 2L), c(3010L, 2L), c(3010L, 0L), c(3010L, 69L), c(3010L, 70L))
+  plays <- lapply(seq_along(rows), function(i) {
+    list(PlayID = i, PlayPeriod = 5L, PlaySecond = rows[[i]][[1]], PlayTypeID = rows[[i]][[2]])
+  })
+  shape <- .vtb_shapers$vtb_infobasket_pbp
+  got <- shape(list(OnlinePeriods = list(list(Period = 5L, Seconds = 300L)), OnlinePlays = plays)) # an overtime
+  expect_identical(lapply(got, `[[`, "play_second"), list(3000L, NA, 3010L, 3010L, 3010L))
+  plays <- list(list(PlayID = 1L, PlayPeriod = list(1L), PlaySecond = 6010L, PlayTypeID = 2L))
+  got <- shape(list(OnlinePeriods = list(list(Period = list(1L), Seconds = 600L)), OnlinePlays = plays))
+  expect_identical(got[[1]]$play_second, 6010L) # a period of a wrong type does not raise
+})
+
+test_that("a player listed under two shirt numbers is one row; any other second entry refuses the game", {
+  box <- vtb_run_case("vtb_infobasket_box_score__647293")$out
+  expect_false(anyDuplicated(box$person_id) > 0L)
+  twice <- box[is.na(box$player_number), ]
+  expect_identical(nrow(twice), 1L)
+  expect_true(is.na(twice$display_number) && is.na(twice$pos_id) && !is.na(twice$person_id))
+
+  body <- vtb_body("online_921391.json.gz")
+  path <- paste0("/Widget/GetOnline/", G)
+  play <- body$GameTeams[[1]]$Players[[1]]
+  ask <- function(side, ...) {
+    b <- body
+    b$GameTeams[[side]]$Players <- c(b$GameTeams[[side]]$Players, list(utils::modifyList(play, list(...))))
+    local_vtb(stats::setNames(list(b), path), env = parent.frame())
+  }
+  ask(1L, DisplayNumber = "99")
+  expect_identical(nrow(vtb_infobasket_box_score(G)), nrow(vtb_run_case("vtb_infobasket_box_score")$out))
+  ask(1L, Points = 31L)
+  expect_error(vtb_infobasket_pbp(G), "lists person [0-9]+ twice", class = "hoopR_asset_fetch")
+  ask(2L)
+  expect_error(vtb_infobasket_box_score(G), "for both clubs", class = "hoopR_asset_fetch")
+  b <- body
+  b$GameTeams[[1]]$Players[[1]]$PersonID <- list(1L)
+  local_vtb(stats::setNames(list(b), path))
+  expect_s3_class(vtb_infobasket_box_score(G), "hoopR_data")
 })
 
 test_that("pre-2022-23 games have a box score but no plays: the pbp frame is zero-row with the documented columns", {

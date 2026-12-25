@@ -94,6 +94,11 @@ the sections below.
   the request sent). Python-only arguments (`return_parsed`, `return_as_pandas`) are not ported, and a
   whole-number double is accepted wherever sportsdataverse-py takes an integer. Live tests run only with
   `HOOPR_INTL_LIVE_TESTS=1`; Genius needs `GENIUS_PROXY` and CBA `CBA_PROXY`.
+* `vtb_infobasket_pbp()` leaves out plays the scorer canceled (`SysStatus` 0), so made shots add up to the final score,
+  and names the team of coach and bench fouls. `play_second` is `NA` for a play the feed puts after the end of its period.
+* `vtb_infobasket_box_score()` gives one row for a player the feed lists under two shirt numbers, with number and position
+  `NA`. A game whose two entries differ in anything else, or sit under both clubs, is refused as a whole
+  (`hoopR_asset_fetch`), play-by-play included.
 * `tbf_leaders_minutes()` returns `value` in minutes. It was `NA` on every row, because the league sends a clock
   (`01:51:58` is 111.97).
 * The international parsers name each JSON field once per session instead of once per row,

@@ -22,6 +22,9 @@ body because the runtime refuses the truncated capture: the v2 matches (`meta.co
 | `preview_921391.json.gz` | `vtb_infobasket/captures/Comp__GetTeamStatsForPreview__gameId__2026.json` (gzipped) |
 | `online_921391.json.gz` | `vtb_infobasket/captures/Widget__GetOnline__gameId__2026.json` (gzipped) |
 | `online_684495.json.gz` | `vtb_infobasket/captures/Widget__GetOnline__gameId__2014.json` (gzipped; 2013-14: box score, no plays) |
+| `online_773878.json.gz` | `vtb_infobasket/trimmed/online_773878.json.gz` (2023-24: two canceled plays, coach fouls), plus the page's `IsOnline`, which the trimmed file lacks |
+| `online_773747.json.gz` | `vtb_infobasket/trimmed/online_773747.json.gz` (2023-24: plays after the end of the first quarter) |
+| `online_647293.json.gz` | `vtb_infobasket/trimmed/online_647293.json.gz` (2022-23: a player under two shirt numbers) |
 | `game_page_921391.json` | `vtb_infobasket/captures/Widget__GamePage__gameId__2026.json` |
 | `comp_issue_2026.json` | `vtb_infobasket/captures/Widget__CompIssue__compId__2026.json` |
 | `standings_50720.json` | `vtb_infobasket/captures/Widget__CompTeamResults__compId__2026.json` |
@@ -48,3 +51,4 @@ languages with sdv-py's verified `SEASON_COMP_IDS` (the 3-row seasons capture la
 appears. Polars `write_csv`: nulls `\N`, booleans `true` / `false`. `dtypes.json` is each frame's polars schema and
 `requests.json` every path and query sdv-py sent, in order. Generated with `/mnt/sdv_repos/sdv-py/.venv/bin/python` on
 a detached worktree of sdv-py `e3d232ebc9`. A `__2014` suffix is the same wrapper on game 684495 (2013-14).
+The `__773878`, `__773747` and `__647293` cases are the same wrapper on that game, from sdv-py `9a9d86bb7`.
