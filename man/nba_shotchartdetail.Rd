@@ -216,15 +216,15 @@ A named list of tibbles: \code{Shot_Chart_Detail}, \code{LeagueAverages}.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GRID_TYPE \tab character \tab  \cr
+  GRID_TYPE \tab character \tab Name of the table the row comes from, such as "Shot Chart Detail". \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
-  GAME_EVENT_ID \tab character \tab  \cr
+  GAME_EVENT_ID \tab character \tab Unique identifier for game event. \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   PERIOD \tab character \tab Period of the game (1-4 quarters; 5+ for OT). \cr
-  MINUTES_REMAINING \tab character \tab  \cr
+  MINUTES_REMAINING \tab character \tab Whole minutes left in the period when the shot was taken. \cr
   SECONDS_REMAINING \tab character \tab Seconds remaining in the period. \cr
   EVENT_TYPE \tab character \tab Event / play type code (V2 PBP). \cr
   ACTION_TYPE \tab character \tab Action type label (e.g. 'Made Shot', 'Substitution'). \cr
@@ -238,8 +238,8 @@ A named list of tibbles: \code{Shot_Chart_Detail}, \code{LeagueAverages}.
   SHOT_ATTEMPTED_FLAG \tab character \tab 1 if a shot was attempted on this event. \cr
   SHOT_MADE_FLAG \tab character \tab 1 if the shot was made; 0 if missed. \cr
   GAME_DATE \tab character \tab Game date (YYYY-MM-DD). \cr
-  HTM \tab character \tab  \cr
-  VTM \tab character \tab  \cr
+  HTM \tab character \tab Abbreviation of the home team. \cr
+  VTM \tab character \tab Abbreviation of the visiting team. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_shotchartdetail")} for the column table.}
 
@@ -247,7 +247,7 @@ A named list of tibbles: \code{Shot_Chart_Detail}, \code{LeagueAverages}.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GRID_TYPE \tab character \tab  \cr
+  GRID_TYPE \tab character \tab Name of the table the row comes from, such as "Shot Chart Detail". \cr
   SHOT_ZONE_BASIC \tab character \tab Shot zone (e.g. 'Restricted Area', 'Mid-Range', 'Above the Break 3'). \cr
   SHOT_ZONE_AREA \tab character \tab Shot zone area ('Left Side', 'Right Side', 'Center'). \cr
   SHOT_ZONE_RANGE \tab character \tab Shot zone range ('Less Than 8 ft.', '8-16 ft.', '16-24 ft.', etc.). \cr
@@ -263,7 +263,7 @@ A named list of tibbles: \code{League_Wide}.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GRID_TYPE \tab character \tab  \cr
+  GRID_TYPE \tab character \tab Name of the table the row comes from, such as "Shot Chart Detail". \cr
   SHOT_ZONE_BASIC \tab character \tab Shot zone (e.g. 'Restricted Area', 'Mid-Range', 'Above the Break 3'). \cr
   SHOT_ZONE_AREA \tab character \tab Shot zone area ('Left Side', 'Right Side', 'Center'). \cr
   SHOT_ZONE_RANGE \tab character \tab Shot zone range ('Less Than 8 ft.', '8-16 ft.', '16-24 ft.', etc.). \cr
@@ -279,17 +279,17 @@ A named list of tibbles: \code{ShotChartLineupDetail}, \code{ShotChartLineupLeag
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GRID_TYPE \tab character \tab  \cr
+  GRID_TYPE \tab character \tab Name of the table the row comes from, such as "Shot Chart Detail". \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
-  GAME_EVENT_ID \tab character \tab  \cr
+  GAME_EVENT_ID \tab character \tab Unique identifier for game event. \cr
   GROUP_ID \tab character \tab Group identifier (e.g. conference group_id). \cr
   GROUP_NAME \tab character \tab Group name. \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   PERIOD \tab character \tab Period of the game (1-4 quarters; 5+ for OT). \cr
-  MINUTES_REMAINING \tab character \tab  \cr
+  MINUTES_REMAINING \tab character \tab Whole minutes left in the period when the shot was taken. \cr
   SECONDS_REMAINING \tab character \tab Seconds remaining in the period. \cr
   EVENT_TYPE \tab character \tab Event / play type code (V2 PBP). \cr
   ACTION_TYPE \tab character \tab Action type label (e.g. 'Made Shot', 'Substitution'). \cr
@@ -303,8 +303,8 @@ A named list of tibbles: \code{ShotChartLineupDetail}, \code{ShotChartLineupLeag
   SHOT_ATTEMPTED_FLAG \tab character \tab 1 if a shot was attempted on this event. \cr
   SHOT_MADE_FLAG \tab character \tab 1 if the shot was made; 0 if missed. \cr
   GAME_DATE \tab character \tab Game date (YYYY-MM-DD). \cr
-  HTM \tab character \tab  \cr
-  VTM \tab character \tab  \cr
+  HTM \tab character \tab Abbreviation of the home team. \cr
+  VTM \tab character \tab Abbreviation of the visiting team. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_shotchartlineupdetail")} for the column table.}
 
@@ -312,7 +312,7 @@ A named list of tibbles: \code{ShotChartLineupDetail}, \code{ShotChartLineupLeag
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GRID_TYPE \tab character \tab  \cr
+  GRID_TYPE \tab character \tab Name of the table the row comes from, such as "Shot Chart Detail". \cr
   SHOT_ZONE_BASIC \tab character \tab Shot zone (e.g. 'Restricted Area', 'Mid-Range', 'Above the Break 3'). \cr
   SHOT_ZONE_AREA \tab character \tab Shot zone area ('Left Side', 'Right Side', 'Center'). \cr
   SHOT_ZONE_RANGE \tab character \tab Shot zone range ('Less Than 8 ft.', '8-16 ft.', '16-24 ft.', etc.). \cr

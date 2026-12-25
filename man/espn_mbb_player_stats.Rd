@@ -144,13 +144,13 @@ A \code{hoopR_data} tibble with one row per player.
   team_guid \tab character \tab ESPN team GUID. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
   team_sdr \tab integer \tab ESPN team SDR identifier. \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'duke-blue-devils'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Duke Blue Devils'). \cr
   team_nickname \tab character \tab Team nickname. \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'DUKE'). \cr
   team_display_name \tab character \tab Full team display name. \cr
-  team_short_display_name \tab character \tab Short team display name (e.g. 'Aces'). \cr
+  team_short_display_name \tab character \tab Short team display name (e.g. 'Duke'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_alternate_color \tab character \tab Team alternate color (hex without leading '#'). \cr
   is_active \tab logical \tab Is active. \cr
@@ -337,12 +337,12 @@ A \code{hoopR_data} tibble with one row per player.
   team_id \tab integer \tab Unique team identifier. \cr
   team_guid \tab character \tab ESPN team GUID. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   team_display_name \tab character \tab Full team display name. \cr
-  team_short_display_name \tab character \tab Short team display name (e.g. 'Aces'). \cr
+  team_short_display_name \tab character \tab Short team display name (e.g. 'Celtics'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_alternate_color \tab character \tab Team alternate color (hex without leading '#'). \cr
   team_is_active \tab logical \tab TRUE if the team is currently active. \cr

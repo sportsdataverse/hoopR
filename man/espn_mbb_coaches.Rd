@@ -22,7 +22,7 @@ A \code{hoopR_data} tibble with one row per coach.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  coach_id \tab character \tab  \cr
+  coach_id \tab character \tab ESPN id of the coach. \cr
   first_name \tab character \tab Player's first name. \cr
   last_name \tab character \tab Player's last name. \cr
   full_name \tab character \tab Player's full name. \cr
@@ -35,7 +35,7 @@ A \code{hoopR_data} tibble with one row per coach.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  coach_id \tab character \tab  \cr
+  coach_id \tab character \tab ESPN id of the coach. \cr
   first_name \tab character \tab Player's first name. \cr
   last_name \tab character \tab Player's last name. \cr
   full_name \tab character \tab Player's full name. \cr

@@ -120,14 +120,14 @@ A named list of tibbles: \code{GameHeader}, \code{LineScore}, \code{SeriesStandi
   GAME_ID \tab character \tab Unique game identifier. \cr
   GAME_STATUS_ID \tab character \tab Numeric game status identifier. \cr
   GAME_STATUS_TEXT \tab character \tab Game status display text (e.g. 'Final', '4:32 - 4th'). \cr
-  GAMECODE \tab character \tab  \cr
+  GAMECODE \tab character \tab Game date and the away and home team codes, such as "20231024/LALDEN". \cr
   HOME_TEAM_ID \tab character \tab Unique identifier for the home team. \cr
-  VISITOR_TEAM_ID \tab character \tab  \cr
+  VISITOR_TEAM_ID \tab character \tab Id of the visiting team. \cr
   SEASON \tab character \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  LIVE_PERIOD \tab character \tab  \cr
-  LIVE_PC_TIME \tab character \tab  \cr
-  NATL_TV_BROADCASTER_ABBREVIATION \tab character \tab  \cr
-  LIVE_PERIOD_TIME_BCAST \tab character \tab  \cr
+  LIVE_PERIOD \tab character \tab Period the game is in, or the last one played; 5 and above are overtimes. \cr
+  LIVE_PC_TIME \tab character \tab Game clock in the current period; blank once the game is over. \cr
+  NATL_TV_BROADCASTER_ABBREVIATION \tab character \tab National TV broadcaster, such as "TNT"; empty when there is none. \cr
+  LIVE_PERIOD_TIME_BCAST \tab character \tab Period, game clock and national broadcaster in one text, such as "Q4       - TNT". \cr
   WH_STATUS \tab character \tab Wh status. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_scoreboard")} for the column table.}
@@ -140,23 +140,23 @@ A named list of tibbles: \code{GameHeader}, \code{LineScore}, \code{SeriesStandi
   GAME_SEQUENCE \tab character \tab Game sequence. \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY_NAME \tab character \tab  \cr
-  TEAM_WINS_LOSSES \tab character \tab  \cr
-  PTS_QTR1 \tab character \tab  \cr
-  PTS_QTR2 \tab character \tab  \cr
-  PTS_QTR3 \tab character \tab  \cr
-  PTS_QTR4 \tab character \tab  \cr
-  PTS_OT1 \tab character \tab  \cr
-  PTS_OT2 \tab character \tab  \cr
-  PTS_OT3 \tab character \tab  \cr
-  PTS_OT4 \tab character \tab  \cr
-  PTS_OT5 \tab character \tab  \cr
-  PTS_OT6 \tab character \tab  \cr
-  PTS_OT7 \tab character \tab  \cr
-  PTS_OT8 \tab character \tab  \cr
-  PTS_OT9 \tab character \tab  \cr
-  PTS_OT10 \tab character \tab  \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY_NAME \tab character \tab City or region of the team, such as "Denver". \cr
+  TEAM_WINS_LOSSES \tab character \tab Season win-loss record of the team after the game, such as "1-0". \cr
+  PTS_QTR1 \tab character \tab Points scored in the first quarter. \cr
+  PTS_QTR2 \tab character \tab Points scored in the second quarter. \cr
+  PTS_QTR3 \tab character \tab Points scored in the third quarter. \cr
+  PTS_QTR4 \tab character \tab Points scored in the fourth quarter. \cr
+  PTS_OT1 \tab character \tab Points scored in overtime 1. \cr
+  PTS_OT2 \tab character \tab Points scored in overtime 2. \cr
+  PTS_OT3 \tab character \tab Points scored in overtime 3. \cr
+  PTS_OT4 \tab character \tab Points scored in overtime 4. \cr
+  PTS_OT5 \tab character \tab Points scored in overtime 5. \cr
+  PTS_OT6 \tab character \tab Points scored in overtime 6. \cr
+  PTS_OT7 \tab character \tab Points scored in overtime 7. \cr
+  PTS_OT8 \tab character \tab Points scored in overtime 8. \cr
+  PTS_OT9 \tab character \tab Points scored in overtime 9. \cr
+  PTS_OT10 \tab character \tab Points scored in overtime 10. \cr
   PTS \tab character \tab Points scored. \cr
   FG_PCT \tab character \tab Field goal percentage (0-1). \cr
   FT_PCT \tab character \tab Free throw percentage (0-1). \cr
@@ -173,11 +173,11 @@ A named list of tibbles: \code{GameHeader}, \code{LineScore}, \code{SeriesStandi
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   HOME_TEAM_ID \tab character \tab Unique identifier for the home team. \cr
-  VISITOR_TEAM_ID \tab character \tab  \cr
+  VISITOR_TEAM_ID \tab character \tab Id of the visiting team. \cr
   GAME_DATE_EST \tab character \tab Game date est. \cr
   HOME_TEAM_WINS \tab character \tab Home team's team wins. \cr
   HOME_TEAM_LOSSES \tab character \tab Home team's team losses. \cr
-  SERIES_LEADER \tab character \tab  \cr
+  SERIES_LEADER \tab character \tab City or region of the team that leads the season series, or "Tied". \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_scoreboard")} for the column table.}
 
@@ -186,18 +186,18 @@ A named list of tibbles: \code{GameHeader}, \code{LineScore}, \code{SeriesStandi
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
-  LAST_GAME_ID \tab character \tab  \cr
-  LAST_GAME_DATE_EST \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_ID \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_CITY \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_NAME \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_ABBREVIATION \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_POINTS \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_ID \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_CITY \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_NAME \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_CITY1 \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_POINTS \tab character \tab  \cr
+  LAST_GAME_ID \tab character \tab Id of the last game the two teams played. \cr
+  LAST_GAME_DATE_EST \tab character \tab Date of that game (Eastern time). \cr
+  LAST_GAME_HOME_TEAM_ID \tab character \tab Id of the home team in the last meeting. \cr
+  LAST_GAME_HOME_TEAM_CITY \tab character \tab City or region of the home team in the last meeting. \cr
+  LAST_GAME_HOME_TEAM_NAME \tab character \tab Nickname of the home team in the last meeting. \cr
+  LAST_GAME_HOME_TEAM_ABBREVIATION \tab character \tab Abbreviation of the home team in the last meeting. \cr
+  LAST_GAME_HOME_TEAM_POINTS \tab character \tab Points the home team scored in the last meeting. \cr
+  LAST_GAME_VISITOR_TEAM_ID \tab character \tab Id of the visiting team in the last meeting. \cr
+  LAST_GAME_VISITOR_TEAM_CITY \tab character \tab City or region of the visiting team in the last meeting. \cr
+  LAST_GAME_VISITOR_TEAM_NAME \tab character \tab Nickname of the visiting team in the last meeting. \cr
+  LAST_GAME_VISITOR_TEAM_CITY1 \tab character \tab Abbreviation of the visiting team in the last meeting, under the name the API gives the column. \cr
+  LAST_GAME_VISITOR_TEAM_POINTS \tab character \tab Points the visiting team scored in the last meeting. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_scoreboard")} for the column table.}
 
@@ -206,17 +206,17 @@ A named list of tibbles: \code{GameHeader}, \code{LineScore}, \code{SeriesStandi
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  LEAGUE_ID \tab character \tab League identifier ('10' = WNBA). \cr
+  LEAGUE_ID \tab character \tab League identifier ('00' = NBA, '20' = G League, '15' = Summer League). \cr
   SEASON_ID \tab character \tab Unique season identifier. \cr
-  STANDINGSDATE \tab character \tab  \cr
+  STANDINGSDATE \tab character \tab Date the standings are for. \cr
   CONFERENCE \tab character \tab Conference. \cr
   TEAM \tab character \tab Team-side label or team identifier. \cr
   G \tab character \tab Games played. \cr
   W \tab character \tab Wins. \cr
   L \tab character \tab Losses. \cr
-  W_PCT \tab character \tab  \cr
+  W_PCT \tab character \tab Winning percentage (0-1). \cr
   HOME_RECORD \tab character \tab Home win-loss record. \cr
-  ROAD_RECORD \tab character \tab  \cr
+  ROAD_RECORD \tab character \tab Win-loss record on the road, such as "14-3". \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_scoreboard")} for the column table.}
 
@@ -244,19 +244,19 @@ A named list of tibbles: \code{GameHeader}, \code{LineScore}, \code{SeriesStandi
   GAME_ID \tab character \tab Unique game identifier. \cr
   GAME_STATUS_ID \tab character \tab Numeric game status identifier. \cr
   GAME_STATUS_TEXT \tab character \tab Game status display text (e.g. 'Final', '4:32 - 4th'). \cr
-  GAMECODE \tab character \tab  \cr
+  GAMECODE \tab character \tab Game date and the away and home team codes, such as "20231024/LALDEN". \cr
   HOME_TEAM_ID \tab character \tab Unique identifier for the home team. \cr
-  VISITOR_TEAM_ID \tab character \tab  \cr
+  VISITOR_TEAM_ID \tab character \tab Id of the visiting team. \cr
   SEASON \tab character \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  LIVE_PERIOD \tab character \tab  \cr
-  LIVE_PC_TIME \tab character \tab  \cr
-  NATL_TV_BROADCASTER_ABBREVIATION \tab character \tab  \cr
-  HOME_TV_BROADCASTER_ABBREVIATION \tab character \tab  \cr
-  AWAY_TV_BROADCASTER_ABBREVIATION \tab character \tab  \cr
-  LIVE_PERIOD_TIME_BCAST \tab character \tab  \cr
+  LIVE_PERIOD \tab character \tab Period the game is in, or the last one played; 5 and above are overtimes. \cr
+  LIVE_PC_TIME \tab character \tab Game clock in the current period; blank once the game is over. \cr
+  NATL_TV_BROADCASTER_ABBREVIATION \tab character \tab National TV broadcaster, such as "TNT"; empty when there is none. \cr
+  HOME_TV_BROADCASTER_ABBREVIATION \tab character \tab Home team's local TV broadcaster, as an abbreviation; empty when there is none. \cr
+  AWAY_TV_BROADCASTER_ABBREVIATION \tab character \tab Visiting team's local TV broadcaster, as an abbreviation; empty when there is none. \cr
+  LIVE_PERIOD_TIME_BCAST \tab character \tab Period, game clock and national broadcaster in one text, such as "Q4       - TNT". \cr
   ARENA_NAME \tab character \tab Arena name. \cr
   WH_STATUS \tab character \tab Wh status. \cr
-  WNBA_COMMISSIONER_FLAG \tab character \tab  \cr
+  WNBA_COMMISSIONER_FLAG \tab character \tab 1 when the API flags the game as a WNBA Commissioner's Cup game, otherwise 0. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_scoreboardv2")} for the column table.}
 
@@ -268,24 +268,24 @@ A named list of tibbles: \code{GameHeader}, \code{LineScore}, \code{SeriesStandi
   GAME_SEQUENCE \tab character \tab Game sequence. \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CITY_NAME \tab character \tab  \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_WINS_LOSSES \tab character \tab  \cr
-  PTS_QTR1 \tab character \tab  \cr
-  PTS_QTR2 \tab character \tab  \cr
-  PTS_QTR3 \tab character \tab  \cr
-  PTS_QTR4 \tab character \tab  \cr
-  PTS_OT1 \tab character \tab  \cr
-  PTS_OT2 \tab character \tab  \cr
-  PTS_OT3 \tab character \tab  \cr
-  PTS_OT4 \tab character \tab  \cr
-  PTS_OT5 \tab character \tab  \cr
-  PTS_OT6 \tab character \tab  \cr
-  PTS_OT7 \tab character \tab  \cr
-  PTS_OT8 \tab character \tab  \cr
-  PTS_OT9 \tab character \tab  \cr
-  PTS_OT10 \tab character \tab  \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CITY_NAME \tab character \tab City or region of the team, such as "Denver". \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_WINS_LOSSES \tab character \tab Season win-loss record of the team after the game, such as "1-0". \cr
+  PTS_QTR1 \tab character \tab Points scored in the first quarter. \cr
+  PTS_QTR2 \tab character \tab Points scored in the second quarter. \cr
+  PTS_QTR3 \tab character \tab Points scored in the third quarter. \cr
+  PTS_QTR4 \tab character \tab Points scored in the fourth quarter. \cr
+  PTS_OT1 \tab character \tab Points scored in overtime 1. \cr
+  PTS_OT2 \tab character \tab Points scored in overtime 2. \cr
+  PTS_OT3 \tab character \tab Points scored in overtime 3. \cr
+  PTS_OT4 \tab character \tab Points scored in overtime 4. \cr
+  PTS_OT5 \tab character \tab Points scored in overtime 5. \cr
+  PTS_OT6 \tab character \tab Points scored in overtime 6. \cr
+  PTS_OT7 \tab character \tab Points scored in overtime 7. \cr
+  PTS_OT8 \tab character \tab Points scored in overtime 8. \cr
+  PTS_OT9 \tab character \tab Points scored in overtime 9. \cr
+  PTS_OT10 \tab character \tab Points scored in overtime 10. \cr
   PTS \tab character \tab Points scored. \cr
   FG_PCT \tab character \tab Field goal percentage (0-1). \cr
   FT_PCT \tab character \tab Free throw percentage (0-1). \cr
@@ -302,11 +302,11 @@ A named list of tibbles: \code{GameHeader}, \code{LineScore}, \code{SeriesStandi
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   HOME_TEAM_ID \tab character \tab Unique identifier for the home team. \cr
-  VISITOR_TEAM_ID \tab character \tab  \cr
+  VISITOR_TEAM_ID \tab character \tab Id of the visiting team. \cr
   GAME_DATE_EST \tab character \tab Game date est. \cr
   HOME_TEAM_WINS \tab character \tab Home team's team wins. \cr
   HOME_TEAM_LOSSES \tab character \tab Home team's team losses. \cr
-  SERIES_LEADER \tab character \tab  \cr
+  SERIES_LEADER \tab character \tab City or region of the team that leads the season series, or "Tied". \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_scoreboardv2")} for the column table.}
 
@@ -315,18 +315,18 @@ A named list of tibbles: \code{GameHeader}, \code{LineScore}, \code{SeriesStandi
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
-  LAST_GAME_ID \tab character \tab  \cr
-  LAST_GAME_DATE_EST \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_ID \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_CITY \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_NAME \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_ABBREVIATION \tab character \tab  \cr
-  LAST_GAME_HOME_TEAM_POINTS \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_ID \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_CITY \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_NAME \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_CITY1 \tab character \tab  \cr
-  LAST_GAME_VISITOR_TEAM_POINTS \tab character \tab  \cr
+  LAST_GAME_ID \tab character \tab Id of the last game the two teams played. \cr
+  LAST_GAME_DATE_EST \tab character \tab Date of that game (Eastern time). \cr
+  LAST_GAME_HOME_TEAM_ID \tab character \tab Id of the home team in the last meeting. \cr
+  LAST_GAME_HOME_TEAM_CITY \tab character \tab City or region of the home team in the last meeting. \cr
+  LAST_GAME_HOME_TEAM_NAME \tab character \tab Nickname of the home team in the last meeting. \cr
+  LAST_GAME_HOME_TEAM_ABBREVIATION \tab character \tab Abbreviation of the home team in the last meeting. \cr
+  LAST_GAME_HOME_TEAM_POINTS \tab character \tab Points the home team scored in the last meeting. \cr
+  LAST_GAME_VISITOR_TEAM_ID \tab character \tab Id of the visiting team in the last meeting. \cr
+  LAST_GAME_VISITOR_TEAM_CITY \tab character \tab City or region of the visiting team in the last meeting. \cr
+  LAST_GAME_VISITOR_TEAM_NAME \tab character \tab Nickname of the visiting team in the last meeting. \cr
+  LAST_GAME_VISITOR_TEAM_CITY1 \tab character \tab Abbreviation of the visiting team in the last meeting, under the name the API gives the column. \cr
+  LAST_GAME_VISITOR_TEAM_POINTS \tab character \tab Points the visiting team scored in the last meeting. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_scoreboardv2")} for the column table.}
 
@@ -335,17 +335,17 @@ A named list of tibbles: \code{GameHeader}, \code{LineScore}, \code{SeriesStandi
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  LEAGUE_ID \tab character \tab League identifier ('10' = WNBA). \cr
+  LEAGUE_ID \tab character \tab League identifier ('00' = NBA, '20' = G League, '15' = Summer League). \cr
   SEASON_ID \tab character \tab Unique season identifier. \cr
-  STANDINGSDATE \tab character \tab  \cr
+  STANDINGSDATE \tab character \tab Date the standings are for. \cr
   CONFERENCE \tab character \tab Conference. \cr
   TEAM \tab character \tab Team-side label or team identifier. \cr
   G \tab character \tab Games played. \cr
   W \tab character \tab Wins. \cr
   L \tab character \tab Losses. \cr
-  W_PCT \tab character \tab  \cr
+  W_PCT \tab character \tab Winning percentage (0-1). \cr
   HOME_RECORD \tab character \tab Home win-loss record. \cr
-  ROAD_RECORD \tab character \tab  \cr
+  ROAD_RECORD \tab character \tab Win-loss record on the road, such as "14-3". \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_scoreboardv2")} for the column table.}
 
@@ -368,17 +368,17 @@ Same columns as the \strong{EastConfStandingsByDay} table above.
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
   TEAM_NICKNAME \tab character \tab Team nickname. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  PTS_PLAYER_ID \tab character \tab  \cr
-  PTS_PLAYER_NAME \tab character \tab  \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  PTS_PLAYER_ID \tab character \tab Player id of the team's leading scorer. \cr
+  PTS_PLAYER_NAME \tab character \tab Name of the team's leading scorer. \cr
   PTS \tab character \tab Points scored. \cr
-  REB_PLAYER_ID \tab character \tab  \cr
-  REB_PLAYER_NAME \tab character \tab  \cr
+  REB_PLAYER_ID \tab character \tab Player id of the team's leading rebounder. \cr
+  REB_PLAYER_NAME \tab character \tab Name of the team's leading rebounder. \cr
   REB \tab character \tab Total rebounds. \cr
-  AST_PLAYER_ID \tab character \tab  \cr
-  AST_PLAYER_NAME \tab character \tab  \cr
+  AST_PLAYER_ID \tab character \tab Player id of the team's assists leader. \cr
+  AST_PLAYER_NAME \tab character \tab Name of the team's assists leader. \cr
   AST \tab character \tab Assists. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_scoreboardv2")} for the column table.}
@@ -464,9 +464,9 @@ A \code{hoopR_data} tibble with one row per game.
   away_in_bonus \tab logical \tab Away team's in bonus. \cr
   away_timeouts_remaining \tab integer \tab Away team's timeouts remaining. \cr
   away_periods \tab list \tab Away team's periods. \cr
-  league_id \tab character \tab League identifier ('10' = WNBA). \cr
+  league_id \tab character \tab League identifier ('00' = NBA, '20' = G League, '15' = Summer League). \cr
   league \tab character \tab League. \cr
-  broadcasters \tab data.frame \tab  \cr
+  broadcasters \tab data.frame \tab Nested list of the game's television and radio broadcasters. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_scoreboardv3")} for the column table.}
 
@@ -543,19 +543,19 @@ A named list of tibbles: \code{WinProbPBP}, \code{GameInfo}.
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   EVENT_NUM \tab character \tab Sequential event number within the game (V2 PBP). \cr
-  HOME_PCT \tab character \tab  \cr
-  VISITOR_PCT \tab character \tab  \cr
-  HOME_PTS \tab character \tab  \cr
-  VISITOR_PTS \tab character \tab  \cr
-  HOME_SCORE_MARGIN \tab character \tab  \cr
+  HOME_PCT \tab character \tab Home team's win probability. \cr
+  VISITOR_PCT \tab character \tab Visiting team's win probability. \cr
+  HOME_PTS \tab character \tab Home team score at that point. \cr
+  VISITOR_PTS \tab character \tab Visiting team score at that point. \cr
+  HOME_SCORE_MARGIN \tab character \tab Home team's score minus the visiting team's. \cr
   PERIOD \tab character \tab Period of the game (1-4 quarters; 5+ for OT). \cr
   SECONDS_REMAINING \tab character \tab Seconds remaining in the period. \cr
-  HOME_POSS_IND \tab character \tab  \cr
-  HOME_G \tab character \tab  \cr
+  HOME_POSS_IND \tab character \tab Flag for the home team having the ball. \cr
+  HOME_G \tab character \tab Value the league site sends for the home team; its meaning is not documented. \cr
   DESCRIPTION \tab character \tab Long-form description text. \cr
   LOCATION \tab character \tab Location. \cr
-  PCTIMESTRING \tab character \tab  \cr
-  ISVISIBLE \tab character \tab  \cr
+  PCTIMESTRING \tab character \tab Game clock, as minutes and seconds left in the period. \cr
+  ISVISIBLE \tab character \tab Flag for whether the row is shown on the league site's chart. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_winprobabilitypbp")} for the column table.}
 
@@ -566,11 +566,11 @@ A named list of tibbles: \code{WinProbPBP}, \code{GameInfo}.
   GAME_ID \tab character \tab Unique game identifier. \cr
   GAME_DATE \tab character \tab Game date (YYYY-MM-DD). \cr
   HOME_TEAM_ID \tab character \tab Unique identifier for the home team. \cr
-  HOME_TEAM_ABR \tab character \tab  \cr
-  HOME_TEAM_PTS \tab character \tab  \cr
-  VISITOR_TEAM_ID \tab character \tab  \cr
-  VISITOR_TEAM_ABR \tab character \tab  \cr
-  VISITOR_TEAM_PTS \tab character \tab  \cr
+  HOME_TEAM_ABR \tab character \tab Abbreviation of the home team. \cr
+  HOME_TEAM_PTS \tab character \tab Points the home team scored. \cr
+  VISITOR_TEAM_ID \tab character \tab Id of the visiting team. \cr
+  VISITOR_TEAM_ABR \tab character \tab Abbreviation of the visiting team. \cr
+  VISITOR_TEAM_PTS \tab character \tab Points the visiting team scored. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_winprobabilitypbp")} for the column table.}
 
@@ -603,7 +603,7 @@ A named list of tibbles: \code{SeasonGames}, \code{SeasonWeeks}, \code{Broadcast
   away_team_losses \tab character \tab Away team's team losses. \cr
   away_team_score \tab character \tab Away team's score. \cr
   season \tab character \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  league_id \tab character \tab League identifier ('10' = WNBA). \cr
+  league_id \tab character \tab League identifier ('00' = NBA, '20' = G League, '15' = Summer League). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_scheduleleaguev2int")} for the column table.}
 
@@ -611,7 +611,7 @@ A named list of tibbles: \code{SeasonGames}, \code{SeasonWeeks}, \code{Broadcast
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  league_id \tab character \tab League identifier ('10' = WNBA). \cr
+  league_id \tab character \tab League identifier ('00' = NBA, '20' = G League, '15' = Summer League). \cr
   season_year \tab character \tab Season year string ('YYYY-YY' format). \cr
   week_number \tab character \tab Week number. \cr
   week_name \tab character \tab Week name. \cr
@@ -624,7 +624,7 @@ A named list of tibbles: \code{SeasonGames}, \code{SeasonWeeks}, \code{Broadcast
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  league_id \tab character \tab League identifier ('10' = WNBA). \cr
+  league_id \tab character \tab League identifier ('00' = NBA, '20' = G League, '15' = Summer League). \cr
   season_year \tab character \tab Season year string ('YYYY-YY' format). \cr
   broadcaster_abbreviation \tab character \tab Broadcaster abbreviation. \cr
   broadcaster_display \tab character \tab Broadcaster display. \cr

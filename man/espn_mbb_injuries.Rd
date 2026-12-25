@@ -32,8 +32,8 @@ A named list of \code{hoopR_data} tibbles: \code{Injuries}.
   date \tab character \tab Date in YYYY-MM-DD format. \cr
   type \tab character \tab Record type / category. \cr
   side \tab character \tab Side of the body, such as Left or Right. \cr
-  returns_at \tab character \tab  \cr
-  short_comment \tab character \tab  \cr
+  returns_at \tab character \tab Date ESPN expects the player back, as "YYYY-MM-DD". \cr
+  short_comment \tab character \tab One-sentence note on the injury. \cr
   long_comment \tab character \tab Long-form play / event comment. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
 }}
@@ -56,8 +56,8 @@ A named list of \code{hoopR_data} tibbles: \code{Injuries}.
   date \tab character \tab Date in YYYY-MM-DD format. \cr
   type \tab character \tab Record type / category. \cr
   side \tab character \tab Side of the body, such as Left or Right. \cr
-  returns_at \tab character \tab  \cr
-  short_comment \tab character \tab  \cr
+  returns_at \tab character \tab Date ESPN expects the player back, as "YYYY-MM-DD". \cr
+  short_comment \tab character \tab One-sentence note on the injury. \cr
   long_comment \tab character \tab Long-form play / event comment. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
 }}

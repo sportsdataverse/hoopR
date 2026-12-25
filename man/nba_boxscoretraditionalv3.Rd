@@ -141,14 +141,14 @@ A named list of \code{hoopR_data} tibbles: \code{home_team_player_traditional}, 
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   person_id \tab integer \tab Unique player identifier (V3 endpoints). \cr
   first_name \tab character \tab Player's first name. \cr
   family_name \tab character \tab Player's family / last name. \cr
-  name_i \tab character \tab Initialed name (e.g. 'A. Wilson'). \cr
+  name_i \tab character \tab Initialed name (e.g. 'J. Tatum'). \cr
   player_slug \tab character \tab URL-safe player identifier. \cr
   position \tab character \tab Listed roster position (G, F, C, etc.). \cr
   comment \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
@@ -188,10 +188,10 @@ Same columns as the \strong{home_team_player_traditional} table above.
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   minutes \tab character \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   field_goals_made \tab integer \tab Field goals made (2-pt + 3-pt). \cr
   field_goals_attempted \tab integer \tab Field goal attempts (2-pt + 3-pt). \cr
@@ -227,10 +227,10 @@ Same columns as the \strong{home_team_totals_traditional} table above.
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   minutes \tab character \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   field_goals_made \tab integer \tab Field goals made (2-pt + 3-pt). \cr
   field_goals_attempted \tab integer \tab Field goal attempts (2-pt + 3-pt). \cr
@@ -275,14 +275,14 @@ A named list of \code{hoopR_data} tibbles: \code{home_team_player_advanced}, \co
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   person_id \tab integer \tab Unique player identifier (V3 endpoints). \cr
   first_name \tab character \tab Player's first name. \cr
   family_name \tab character \tab Player's family / last name. \cr
-  name_i \tab character \tab Initialed name (e.g. 'A. Wilson'). \cr
+  name_i \tab character \tab Initialed name (e.g. 'J. Tatum'). \cr
   player_slug \tab character \tab URL-safe player identifier. \cr
   position \tab character \tab Listed roster position (G, F, C, etc.). \cr
   comment \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
@@ -325,10 +325,10 @@ Same columns as the \strong{home_team_player_advanced} table above.
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   minutes \tab character \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   estimated_offensive_rating \tab numeric \tab Estimated offensive rating (points per 100 possessions estimate). \cr
   offensive_rating \tab numeric \tab Offensive rating (points per 100 possessions). \cr
@@ -370,14 +370,14 @@ A named list of \code{hoopR_data} tibbles: \code{home_team_player_misc}, \code{a
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   person_id \tab integer \tab Unique player identifier (V3 endpoints). \cr
   first_name \tab character \tab Player's first name. \cr
   family_name \tab character \tab Player's family / last name. \cr
-  name_i \tab character \tab Initialed name (e.g. 'A. Wilson'). \cr
+  name_i \tab character \tab Initialed name (e.g. 'J. Tatum'). \cr
   player_slug \tab character \tab URL-safe player identifier. \cr
   position \tab character \tab Listed roster position (G, F, C, etc.). \cr
   comment \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
@@ -410,10 +410,10 @@ Same columns as the \strong{home_team_player_misc} table above.
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   minutes \tab character \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   points_off_turnovers \tab integer \tab Points scored off opponent turnovers. \cr
   points_second_chance \tab integer \tab Second-chance points scored. \cr
@@ -444,14 +444,14 @@ A named list of \code{hoopR_data} tibbles: \code{home_team_player_scoring}, \cod
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   person_id \tab integer \tab Unique player identifier (V3 endpoints). \cr
   first_name \tab character \tab Player's first name. \cr
   family_name \tab character \tab Player's family / last name. \cr
-  name_i \tab character \tab Initialed name (e.g. 'A. Wilson'). \cr
+  name_i \tab character \tab Initialed name (e.g. 'J. Tatum'). \cr
   player_slug \tab character \tab URL-safe player identifier. \cr
   position \tab character \tab Listed roster position (G, F, C, etc.). \cr
   comment \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
@@ -487,10 +487,10 @@ Same columns as the \strong{home_team_player_scoring} table above.
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   minutes \tab character \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   percentage_field_goals_attempted2pt \tab numeric \tab Percentage field goals attempted2pt. \cr
   percentage_field_goals_attempted3pt \tab numeric \tab Percentage field goals attempted3pt. \cr
@@ -524,14 +524,14 @@ A named list of \code{hoopR_data} tibbles: \code{home_team_player_usage}, \code{
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   person_id \tab integer \tab Unique player identifier (V3 endpoints). \cr
   first_name \tab character \tab Player's first name. \cr
   family_name \tab character \tab Player's family / last name. \cr
-  name_i \tab character \tab Initialed name (e.g. 'A. Wilson'). \cr
+  name_i \tab character \tab Initialed name (e.g. 'J. Tatum'). \cr
   player_slug \tab character \tab URL-safe player identifier. \cr
   position \tab character \tab Listed roster position (G, F, C, etc.). \cr
   comment \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
@@ -570,10 +570,10 @@ Same columns as the \strong{home_team_player_usage} table above.
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   minutes \tab character \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   usage_percentage \tab numeric \tab Usage percentage (0-1). \cr
   percentage_field_goals_made \tab numeric \tab Number of percentage field goals made. \cr
@@ -610,14 +610,14 @@ A named list of \code{hoopR_data} tibbles: \code{home_team_player_four_factors},
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   person_id \tab integer \tab Unique player identifier (V3 endpoints). \cr
   first_name \tab character \tab Player's first name. \cr
   family_name \tab character \tab Player's family / last name. \cr
-  name_i \tab character \tab Initialed name (e.g. 'A. Wilson'). \cr
+  name_i \tab character \tab Initialed name (e.g. 'J. Tatum'). \cr
   player_slug \tab character \tab URL-safe player identifier. \cr
   position \tab character \tab Listed roster position (G, F, C, etc.). \cr
   comment \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
@@ -646,10 +646,10 @@ Same columns as the \strong{home_team_player_four_factors} table above.
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   minutes \tab character \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   effective_field_goal_percentage \tab numeric \tab Effective field goal percentage (0-1). \cr
   free_throw_attempt_rate \tab numeric \tab Free throw attempt rate (FTA / FGA). \cr
@@ -676,14 +676,14 @@ A named list of \code{hoopR_data} tibbles: \code{home_team_player_player_track},
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   person_id \tab integer \tab Unique player identifier (V3 endpoints). \cr
   first_name \tab character \tab Player's first name. \cr
   family_name \tab character \tab Player's family / last name. \cr
-  name_i \tab character \tab Initialed name (e.g. 'A. Wilson'). \cr
+  name_i \tab character \tab Initialed name (e.g. 'J. Tatum'). \cr
   player_slug \tab character \tab URL-safe player identifier. \cr
   position \tab character \tab Listed roster position (G, F, C, etc.). \cr
   comment \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
@@ -724,10 +724,10 @@ Same columns as the \strong{home_team_player_player_track} table above.
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   minutes \tab character \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   distance \tab numeric \tab Distance value (in feet for shot data; otherwise context-dependent). \cr
   rebound_chances_offensive \tab integer \tab Rebound chances offensive. \cr
@@ -765,14 +765,14 @@ A named list of \code{hoopR_data} tibbles: \code{home_team_player_matchups}, \co
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   person_id \tab integer \tab Unique player identifier (V3 endpoints). \cr
   first_name \tab character \tab Player's first name. \cr
   family_name \tab character \tab Player's family / last name. \cr
-  name_i \tab character \tab Initialed name (e.g. 'A. Wilson'). \cr
+  name_i \tab character \tab Initialed name (e.g. 'J. Tatum'). \cr
   player_slug \tab character \tab URL-safe player identifier. \cr
   position \tab character \tab Listed roster position (G, F, C, etc.). \cr
   comment \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
@@ -826,14 +826,14 @@ A named list of \code{hoopR_data} tibbles: \code{home_team_player_hustle}, \code
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   person_id \tab integer \tab Unique player identifier (V3 endpoints). \cr
   first_name \tab character \tab Player's first name. \cr
   family_name \tab character \tab Player's family / last name. \cr
-  name_i \tab character \tab Initialed name (e.g. 'A. Wilson'). \cr
+  name_i \tab character \tab Initialed name (e.g. 'J. Tatum'). \cr
   player_slug \tab character \tab URL-safe player identifier. \cr
   position \tab character \tab Listed roster position (G, F, C, etc.). \cr
   comment \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
@@ -870,10 +870,10 @@ Same columns as the \strong{home_team_player_hustle} table above.
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   minutes \tab character \tab Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2). \cr
   points \tab integer \tab Points scored. \cr
   contested_shots \tab integer \tab Defensively contested shots. \cr
@@ -908,14 +908,14 @@ A named list of \code{hoopR_data} tibbles: \code{home_team_player_defensive}, \c
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   person_id \tab integer \tab Unique player identifier (V3 endpoints). \cr
   first_name \tab character \tab Player's first name. \cr
   family_name \tab character \tab Player's family / last name. \cr
-  name_i \tab character \tab Initialed name (e.g. 'A. Wilson'). \cr
+  name_i \tab character \tab Initialed name (e.g. 'J. Tatum'). \cr
   player_slug \tab character \tab URL-safe player identifier. \cr
   position \tab character \tab Listed roster position (G, F, C, etc.). \cr
   comment \tab character \tab Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive'). \cr
@@ -950,10 +950,10 @@ Same columns as the \strong{home_team_player_defensive} table above.
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_boxscoredefensivev2")} for the column table.}
 
@@ -969,15 +969,15 @@ A named list of tibbles: \code{AwayTeam}, \code{HomeTeam}.
   col_name \tab types \tab description \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   PERSON_ID \tab character \tab Unique player identifier (V3 endpoints). \cr
-  PLAYER_FIRST \tab character \tab  \cr
-  PLAYER_LAST \tab character \tab  \cr
-  IN_TIME_REAL \tab character \tab  \cr
-  OUT_TIME_REAL \tab character \tab  \cr
-  PLAYER_PTS \tab character \tab  \cr
-  PT_DIFF \tab character \tab  \cr
+  PLAYER_FIRST \tab character \tab Player's first name. \cr
+  PLAYER_LAST \tab character \tab Player's last name. \cr
+  IN_TIME_REAL \tab character \tab Game time elapsed when the player came on, in tenths of a second. \cr
+  OUT_TIME_REAL \tab character \tab Game time elapsed when the player went off, in tenths of a second. \cr
+  PLAYER_PTS \tab character \tab Points the player scored during the stint. \cr
+  PT_DIFF \tab character \tab Team's point differential during the stint. \cr
   USG_PCT \tab character \tab Usage percentage (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_gamerotation")} for the column table.}
@@ -1040,7 +1040,7 @@ A named list of \code{hoopR_data} tibbles: \code{GameSummary}, \code{GameInfo}, 
   game_id \tab character \tab Unique game identifier. \cr
   person_id \tab integer \tab Unique player identifier (V3 endpoints). \cr
   name \tab character \tab Display name. \cr
-  name_i \tab character \tab Initialed name (e.g. 'A. Wilson'). \cr
+  name_i \tab character \tab Initialed name (e.g. 'J. Tatum'). \cr
   first_name \tab character \tab Player's first name. \cr
   family_name \tab character \tab Player's family / last name. \cr
   jersey_num \tab character \tab Jersey number worn by the player. \cr
@@ -1053,10 +1053,10 @@ A named list of \code{hoopR_data} tibbles: \code{GameSummary}, \code{GameInfo}, 
   col_name \tab types \tab description \cr
   game_id \tab character \tab Unique game identifier. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   team_wins \tab integer \tab Team wins. \cr
   team_losses \tab integer \tab Team losses. \cr
   period1_score \tab integer \tab Period1 score. \cr
@@ -1113,9 +1113,9 @@ A named list of \code{hoopR_data} tibbles: \code{GameSummary}, \code{GameInfo}, 
   col_name \tab types \tab description \cr
   game_id \tab character \tab Unique game identifier. \cr
   team_id \tab integer \tab Unique team identifier. \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_tricode \tab character \tab Three-letter team code (e.g. 'LAS' / 'NYL'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_tricode \tab character \tab Three-letter team code (e.g. 'BOS' / 'NYK'). \cr
   points \tab integer \tab Points scored. \cr
   rebounds_total \tab integer \tab Total rebounds. \cr
   assists \tab integer \tab Total assists. \cr

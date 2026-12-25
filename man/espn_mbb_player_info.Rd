@@ -79,7 +79,7 @@ A named list of \code{hoopR_data} tibbles: \code{Bio}, \code{Team}, \code{Positi
   col_name \tab types \tab description \cr
   year \tab character \tab 4-digit year. \cr
   round \tab character \tab Tournament / playoff round. \cr
-  selection \tab character \tab  \cr
+  selection \tab character \tab Pick at which the player was drafted; empty when undrafted. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_player_info")} for the column table.}
 
@@ -145,7 +145,7 @@ A named list of \code{hoopR_data} tibbles: \code{Bio}, \code{Team}, \code{Positi
   col_name \tab types \tab description \cr
   year \tab character \tab 4-digit year. \cr
   round \tab character \tab Tournament / playoff round. \cr
-  selection \tab character \tab  \cr
+  selection \tab character \tab Pick at which the player was drafted; empty when undrafted. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_player_info")} for the column table.}
 }

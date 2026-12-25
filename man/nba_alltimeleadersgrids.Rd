@@ -192,8 +192,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   GP \tab character \tab Games played. \cr
-  GP_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  GP_RANK \tab character \tab All-time rank by games played (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -204,8 +204,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   PTS \tab character \tab Points scored. \cr
-  PTS_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  PTS_RANK \tab character \tab All-time rank by points (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -216,8 +216,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   AST \tab character \tab Assists. \cr
-  AST_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  AST_RANK \tab character \tab All-time rank by assists (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -228,8 +228,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   STL \tab character \tab Steals. \cr
-  STL_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  STL_RANK \tab character \tab All-time rank by steals (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -240,8 +240,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   OREB \tab character \tab Offensive rebounds. \cr
-  OREB_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  OREB_RANK \tab character \tab All-time rank by offensive rebounds (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -252,8 +252,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   DREB \tab character \tab Defensive rebounds. \cr
-  DREB_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  DREB_RANK \tab character \tab All-time rank by defensive rebounds (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -264,8 +264,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   REB \tab character \tab Total rebounds. \cr
-  REB_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  REB_RANK \tab character \tab All-time rank by total rebounds (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -276,8 +276,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   BLK \tab character \tab Blocks. \cr
-  BLK_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  BLK_RANK \tab character \tab All-time rank by blocks (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -288,8 +288,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   FGM \tab character \tab Field goals made. \cr
-  FGM_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  FGM_RANK \tab character \tab All-time rank by field goals made (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -300,8 +300,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   FGA \tab character \tab Field goal attempts. \cr
-  FGA_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  FGA_RANK \tab character \tab All-time rank by field goal attempts (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -312,8 +312,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   FG_PCT \tab character \tab Field goal percentage (0-1). \cr
-  FG_PCT_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  FG_PCT_RANK \tab character \tab All-time rank by field goal percentage (1 = highest). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -324,8 +324,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   TOV \tab character \tab Turnovers. \cr
-  TOV_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  TOV_RANK \tab character \tab All-time rank by turnovers (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -336,8 +336,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   FG3M \tab character \tab Three-point field goals made. \cr
-  FG3M_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  FG3M_RANK \tab character \tab All-time rank by three-point field goals made (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -348,8 +348,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   FG3A \tab character \tab Three-point field goal attempts. \cr
-  FG3A_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  FG3A_RANK \tab character \tab All-time rank by three-point field goal attempts (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -360,8 +360,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   FG3_PCT \tab character \tab Three-point field goal percentage (0-1). \cr
-  FG3_PCT_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  FG3_PCT_RANK \tab character \tab All-time rank by three-point percentage (1 = highest). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -372,8 +372,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   PF \tab character \tab Personal fouls. \cr
-  PF_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  PF_RANK \tab character \tab All-time rank by personal fouls committed (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -384,8 +384,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   FTM \tab character \tab Free throws made. \cr
-  FTM_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  FTM_RANK \tab character \tab All-time rank by free throws made (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -396,8 +396,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   FTA \tab character \tab Free throw attempts. \cr
-  FTA_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  FTA_RANK \tab character \tab All-time rank by free throw attempts (1 = most). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -408,8 +408,8 @@ A named list of tibbles: \code{GPLeaders}, \code{PTSLeaders}, \code{ASTLeaders},
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   FT_PCT \tab character \tab Free throw percentage (0-1). \cr
-  FT_PCT_RANK \tab character \tab  \cr
-  IS_ACTIVE_FLAG \tab character \tab  \cr
+  FT_PCT_RANK \tab character \tab All-time rank by free throw percentage (1 = highest). \cr
+  IS_ACTIVE_FLAG \tab character \tab "Y" for an active player, "N" for a retired one. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_alltimeleadersgrids")} for the column table.}
 
@@ -421,8 +421,8 @@ A named list of tibbles: \code{AssistLeaders}.
   col_name \tab types \tab description \cr
   RANK \tab character \tab Rank. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   AST \tab character \tab Assists. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_assistleaders")} for the column table.}
@@ -437,15 +437,15 @@ A named list of tibbles: \code{HomePageLeaders}, \code{LeagueAverage}, \code{Lea
   col_name \tab types \tab description \cr
   RANK \tab character \tab Rank. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   PTS \tab character \tab Points scored. \cr
   FG_PCT \tab character \tab Field goal percentage (0-1). \cr
   FG3_PCT \tab character \tab Three-point field goal percentage (0-1). \cr
   FT_PCT \tab character \tab Free throw percentage (0-1). \cr
   EFG_PCT \tab character \tab Effective field goal percentage (0-1). \cr
   TS_PCT \tab character \tab True shooting percentage (0-1). \cr
-  PTS_PER48 \tab character \tab  \cr
+  PTS_PER48 \tab character \tab Points per 48 minutes. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_homepageleaders")} for the column table.}
 
@@ -459,7 +459,7 @@ A named list of tibbles: \code{HomePageLeaders}, \code{LeagueAverage}, \code{Lea
   FT_PCT \tab numeric \tab Free throw percentage (0-1). \cr
   EFG_PCT \tab numeric \tab Effective field goal percentage (0-1). \cr
   TS_PCT \tab numeric \tab True shooting percentage (0-1). \cr
-  PTS_PER48 \tab numeric \tab  \cr
+  PTS_PER48 \tab numeric \tab Points per 48 minutes. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_homepageleaders")} for the column table.}
 
@@ -475,8 +475,8 @@ A named list of tibbles: \code{HomePageStat1}, \code{HomePageStat2}, \code{HomeP
   col_name \tab types \tab description \cr
   RANK \tab character \tab Rank. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   PTS \tab character \tab Points scored. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_homepagev2")} for the column table.}
@@ -487,8 +487,8 @@ A named list of tibbles: \code{HomePageStat1}, \code{HomePageStat2}, \code{HomeP
   col_name \tab types \tab description \cr
   RANK \tab character \tab Rank. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   REB \tab character \tab Total rebounds. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_homepagev2")} for the column table.}
@@ -499,8 +499,8 @@ A named list of tibbles: \code{HomePageStat1}, \code{HomePageStat2}, \code{HomeP
   col_name \tab types \tab description \cr
   RANK \tab character \tab Rank. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   AST \tab character \tab Assists. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_homepagev2")} for the column table.}
@@ -511,8 +511,8 @@ A named list of tibbles: \code{HomePageStat1}, \code{HomePageStat2}, \code{HomeP
   col_name \tab types \tab description \cr
   RANK \tab character \tab Rank. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   STL \tab character \tab Steals. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_homepagev2")} for the column table.}
@@ -523,8 +523,8 @@ A named list of tibbles: \code{HomePageStat1}, \code{HomePageStat2}, \code{HomeP
   col_name \tab types \tab description \cr
   RANK \tab character \tab Rank. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   FG_PCT \tab character \tab Field goal percentage (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_homepagev2")} for the column table.}
@@ -535,8 +535,8 @@ A named list of tibbles: \code{HomePageStat1}, \code{HomePageStat2}, \code{HomeP
   col_name \tab types \tab description \cr
   RANK \tab character \tab Rank. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   FT_PCT \tab character \tab Free throw percentage (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_homepagev2")} for the column table.}
@@ -547,8 +547,8 @@ A named list of tibbles: \code{HomePageStat1}, \code{HomePageStat2}, \code{HomeP
   col_name \tab types \tab description \cr
   RANK \tab character \tab Rank. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   FG3_PCT \tab character \tab Three-point field goal percentage (0-1). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_homepagev2")} for the column table.}
@@ -559,8 +559,8 @@ A named list of tibbles: \code{HomePageStat1}, \code{HomePageStat2}, \code{HomeP
   col_name \tab types \tab description \cr
   RANK \tab character \tab Rank. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   BLK \tab character \tab Blocks. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_homepagev2")} for the column table.}
@@ -573,8 +573,8 @@ A named list of tibbles: \code{LeadersTiles}, \code{AllTimeSeasonHigh}, \code{La
   col_name \tab types \tab description \cr
   RANK \tab character \tab Rank. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   PTS \tab character \tab Points scored. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_leaderstiles")} for the column table.}
@@ -584,8 +584,8 @@ A named list of tibbles: \code{LeadersTiles}, \code{AllTimeSeasonHigh}, \code{La
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   SEASON_YEAR \tab character \tab Season year string ('YYYY-YY' format). \cr
   PTS \tab character \tab Points scored. \cr
 }}
@@ -634,8 +634,8 @@ A named list of tibbles: \code{LeagueLeaders}.
   PF \tab character \tab Personal fouls. \cr
   PTS \tab character \tab Points scored. \cr
   EFF \tab character \tab Eff. \cr
-  AST_TOV \tab character \tab  \cr
-  STL_TOV \tab character \tab  \cr
+  AST_TOV \tab character \tab Assists per turnover. \cr
+  STL_TOV \tab character \tab Steals per turnover. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_leagueleaders")} for the column table.}
 
@@ -656,9 +656,9 @@ A named list of \code{hoopR_data} tibbles: \code{DunkScoreLeaders}.
   first_name \tab character \tab Player's first name. \cr
   last_name \tab character \tab Player's last name. \cr
   team_id \tab character \tab Unique team identifier. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   dunk_score \tab character \tab Dunk score. \cr
   jump_subscore \tab character \tab Jump subscore. \cr
   power_subscore \tab character \tab Power subscore. \cr

@@ -31,8 +31,8 @@ A \code{hoopR_data} tibble with one row per play-level win-probability entry.
   home_win_percentage \tab numeric \tab Home win percentage (0-1 decimal). \cr
   away_win_percentage \tab numeric \tab Away win percentage (0-1 decimal). \cr
   tie_percentage \tab numeric \tab Tie percentage (0-1 decimal). \cr
-  secs_to_end_of_period \tab numeric \tab  \cr
-  secs_to_end_of_game \tab numeric \tab  \cr
+  secs_to_end_of_period \tab numeric \tab Seconds left in the period; empty when ESPN does not send it. \cr
+  secs_to_end_of_game \tab numeric \tab Seconds left in the game; empty when ESPN does not send it. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_game_probabilities")} for the column table.}
 
@@ -48,8 +48,8 @@ A \code{hoopR_data} tibble with one row per play-level win-probability entry.
   home_win_percentage \tab numeric \tab Home win percentage (0-1 decimal). \cr
   away_win_percentage \tab numeric \tab Away win percentage (0-1 decimal). \cr
   tie_percentage \tab numeric \tab Tie percentage (0-1 decimal). \cr
-  secs_to_end_of_period \tab numeric \tab  \cr
-  secs_to_end_of_game \tab numeric \tab  \cr
+  secs_to_end_of_period \tab numeric \tab Seconds left in the period; empty when ESPN does not send it. \cr
+  secs_to_end_of_game \tab numeric \tab Seconds left in the game; empty when ESPN does not send it. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_game_probabilities")} for the column table.}
 }

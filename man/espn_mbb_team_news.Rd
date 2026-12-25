@@ -24,10 +24,10 @@ A \code{hoopR_data} tibble with one row per news article.
   headline \tab character \tab News headline. \cr
   description \tab character \tab Long-form description text. \cr
   published \tab character \tab Publication timestamp (ISO 8601). \cr
-  premium \tab logical \tab  \cr
+  premium \tab logical \tab Whether the article is for ESPN+ subscribers. \cr
   byline \tab character \tab News article byline / author. \cr
   link_web \tab character \tab Web link / URL. \cr
-  league_id \tab character \tab League identifier ('10' = WNBA). \cr
+  league_id \tab character \tab ESPN league identifier ('41' = men's college basketball). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_team_news")} for the column table.}
 
@@ -40,10 +40,10 @@ A \code{hoopR_data} tibble with one row per news article.
   headline \tab character \tab News headline. \cr
   description \tab character \tab Long-form description text. \cr
   published \tab character \tab Publication timestamp (ISO 8601). \cr
-  premium \tab logical \tab  \cr
+  premium \tab logical \tab Whether the article is for ESPN+ subscribers. \cr
   byline \tab character \tab News article byline / author. \cr
   link_web \tab character \tab Web link / URL. \cr
-  league_id \tab character \tab League identifier ('10' = WNBA). \cr
+  league_id \tab character \tab ESPN league identifier ('46' = NBA). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_team_news")} for the column table.}
 }

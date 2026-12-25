@@ -23,7 +23,7 @@ A \code{hoopR_data} tibble with one row per season.
   start_date \tab character \tab Start date (YYYY-MM-DD). \cr
   end_date \tab character \tab End date (YYYY-MM-DD). \cr
   display_name \tab character \tab Display name. \cr
-  season_type_count \tab integer \tab  \cr
+  season_type_count \tab integer \tab Number of parts the season has, such as preseason and regular season; empty when ESPN does not send it. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_seasons")} for the column table.}
 
@@ -35,7 +35,7 @@ A \code{hoopR_data} tibble with one row per season.
   start_date \tab character \tab Start date (YYYY-MM-DD). \cr
   end_date \tab character \tab End date (YYYY-MM-DD). \cr
   display_name \tab character \tab Display name. \cr
-  season_type_count \tab integer \tab  \cr
+  season_type_count \tab integer \tab Number of parts the season has, such as preseason and regular season; empty when ESPN does not send it. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_seasons")} for the column table.}
 }

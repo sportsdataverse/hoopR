@@ -361,7 +361,7 @@ A \code{hoopR_data} tibble with one row per athlete-game pair.
   team_city \tab character \tab Team city or region. \cr
   team_name \tab character \tab Full team display name. \cr
   team_tricode \tab character \tab Three-letter team code. \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   side \tab character \tab Whether the team was 'home' or 'away'. \cr
   person_id \tab integer \tab Unique player identifier. \cr
   first_name \tab character \tab Player's first name. \cr
@@ -616,7 +616,7 @@ A \code{hoopR_data} tibble with one row per team-game pair.
   team_city \tab character \tab Team city or region. \cr
   team_name \tab character \tab Full team display name. \cr
   team_tricode \tab character \tab Three-letter team code. \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   side \tab character \tab Whether the team was 'home' or 'away'. \cr
   minutes \tab character \tab Total minutes played, as an \code{MM:SS} string. \cr
   field_goals_made \tab integer \tab Field goals made. \cr

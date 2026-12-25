@@ -37,7 +37,7 @@ A \code{hoopR_data} tibble with one row per event.
   col_name \tab types \tab description \cr
   event_id \tab character \tab Unique event / game identifier (ESPN). \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   week \tab integer \tab Week number within the season. \cr
   date \tab character \tab Date in YYYY-MM-DD format. \cr
   name \tab character \tab Display name. \cr
@@ -65,7 +65,7 @@ A \code{hoopR_data} tibble with one row per event.
   col_name \tab types \tab description \cr
   event_id \tab character \tab Unique event / game identifier (ESPN). \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   week \tab integer \tab Week number within the season. \cr
   date \tab character \tab Date in YYYY-MM-DD format. \cr
   name \tab character \tab Display name. \cr

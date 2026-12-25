@@ -858,15 +858,15 @@ A tibble with one row per team.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  league_id \tab character \tab League identifier ('10' = WNBA). \cr
+  league_id \tab character \tab League identifier ('00' = NBA, '20' = G League, '15' = Summer League). \cr
   season_id \tab character \tab Unique season identifier. \cr
   team_id \tab character \tab Unique team identifier. \cr
-  team_city \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  team_slug \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  team_city \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  team_slug \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   conference \tab character \tab Conference. \cr
   division \tab character \tab Team division. \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   team_name_full \tab character \tab Team name full. \cr
   season \tab character \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
   espn_team_id \tab integer \tab Unique identifier for espn team. \cr
@@ -894,14 +894,14 @@ A named list of tibbles: \code{TeamBackground}, \code{TeamHistory}, \code{TeamSo
   TEAM_ID \tab character \tab Unique team identifier. \cr
   ABBREVIATION \tab character \tab Short abbreviation. \cr
   NICKNAME \tab character \tab Team or athlete nickname. \cr
-  YEARFOUNDED \tab character \tab  \cr
+  YEARFOUNDED \tab character \tab Year the team was founded. \cr
   CITY \tab character \tab City. \cr
   ARENA \tab character \tab Arena. \cr
-  ARENACAPACITY \tab character \tab  \cr
-  OWNER \tab character \tab  \cr
-  GENERALMANAGER \tab character \tab  \cr
-  HEADCOACH \tab character \tab  \cr
-  DLEAGUEAFFILIATION \tab character \tab  \cr
+  ARENACAPACITY \tab character \tab Seating capacity of the arena. \cr
+  OWNER \tab character \tab Owner of the team. \cr
+  GENERALMANAGER \tab character \tab Team general manager. \cr
+  HEADCOACH \tab character \tab Team head coach. \cr
+  DLEAGUEAFFILIATION \tab character \tab Name of the team's G League affiliate; empty when there is none. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamdetails")} for the column table.}
 
@@ -912,8 +912,8 @@ A named list of tibbles: \code{TeamBackground}, \code{TeamHistory}, \code{TeamSo
   TEAM_ID \tab character \tab Unique team identifier. \cr
   CITY \tab character \tab City. \cr
   NICKNAME \tab character \tab Team or athlete nickname. \cr
-  YEARFOUNDED \tab character \tab  \cr
-  YEARACTIVETILL \tab character \tab  \cr
+  YEARFOUNDED \tab character \tab First year of the team under this city and nickname. \cr
+  YEARACTIVETILL \tab character \tab Last year of the team under this city and nickname. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamdetails")} for the column table.}
 
@@ -921,8 +921,8 @@ A named list of tibbles: \code{TeamBackground}, \code{TeamHistory}, \code{TeamSo
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  ACCOUNTTYPE \tab character \tab  \cr
-  WEBSITE_LINK \tab character \tab  \cr
+  ACCOUNTTYPE \tab character \tab Social network, such as "Facebook" or "Instagram". \cr
+  WEBSITE_LINK \tab character \tab Address of the team's page on that network. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamdetails")} for the column table.}
 
@@ -930,8 +930,8 @@ A named list of tibbles: \code{TeamBackground}, \code{TeamHistory}, \code{TeamSo
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  YEARAWARDED \tab character \tab  \cr
-  OPPOSITETEAM \tab character \tab  \cr
+  YEARAWARDED \tab character \tab Year the championship was won. \cr
+  OPPOSITETEAM \tab character \tab Team beaten in the finals. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamdetails")} for the column table.}
 
@@ -939,14 +939,19 @@ A named list of tibbles: \code{TeamBackground}, \code{TeamHistory}, \code{TeamSo
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  YEARAWARDED \tab integer \tab  \cr
-  OPPOSITETEAM \tab integer \tab  \cr
+  YEARAWARDED \tab integer \tab Year the title was won. \cr
+  OPPOSITETEAM \tab integer \tab Opponent; empty for conference and division titles. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamdetails")} for the column table.}
 
 \strong{TeamAwardsDiv}
 
-Same columns as the \strong{TeamAwardsConf} table above.
+\if{html}{\tabular{lll}{
+  col_name \tab types \tab description \cr
+  YEARAWARDED \tab integer \tab Year the championship was won. \cr
+  OPPOSITETEAM \tab integer \tab Team beaten in the finals. \cr
+}}
+\if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamdetails")} for the column table.}
 
 \strong{TeamHof}
 
@@ -956,7 +961,7 @@ Same columns as the \strong{TeamAwardsConf} table above.
   PLAYER \tab character \tab Player. \cr
   POSITION \tab character \tab Listed roster position (G, F, C, etc.). \cr
   JERSEY \tab character \tab Jersey number worn by the player. \cr
-  SEASONSWITHTEAM \tab character \tab  \cr
+  SEASONSWITHTEAM \tab character \tab Seasons the player spent with the team, such as "2007-2014". \cr
   YEAR \tab character \tab 4-digit year. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamdetails")} for the column table.}
@@ -971,36 +976,36 @@ A named list of tibbles: \code{TeamEstimatedMetrics}.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
   GP \tab character \tab Games played. \cr
   W \tab character \tab Wins. \cr
   L \tab character \tab Losses. \cr
-  W_PCT \tab character \tab  \cr
+  W_PCT \tab character \tab Winning percentage (0-1). \cr
   MIN \tab character \tab Minutes played. \cr
-  E_OFF_RATING \tab character \tab  \cr
-  E_DEF_RATING \tab character \tab  \cr
-  E_NET_RATING \tab character \tab  \cr
-  E_PACE \tab character \tab  \cr
-  E_AST_RATIO \tab character \tab  \cr
-  E_OREB_PCT \tab character \tab  \cr
-  E_DREB_PCT \tab character \tab  \cr
-  E_REB_PCT \tab character \tab  \cr
-  E_TM_TOV_PCT \tab character \tab  \cr
-  GP_RANK \tab character \tab  \cr
-  W_RANK \tab character \tab  \cr
-  L_RANK \tab character \tab  \cr
-  W_PCT_RANK \tab character \tab  \cr
-  MIN_RANK \tab character \tab  \cr
-  E_OFF_RATING_RANK \tab character \tab  \cr
-  E_DEF_RATING_RANK \tab character \tab  \cr
-  E_NET_RATING_RANK \tab character \tab  \cr
-  E_AST_RATIO_RANK \tab character \tab  \cr
-  E_OREB_PCT_RANK \tab character \tab  \cr
-  E_DREB_PCT_RANK \tab character \tab  \cr
-  E_REB_PCT_RANK \tab character \tab  \cr
-  E_TM_TOV_PCT_RANK \tab character \tab  \cr
-  E_PACE_RANK \tab character \tab  \cr
+  E_OFF_RATING \tab character \tab Estimated offensive rating: points scored per 100 possessions. \cr
+  E_DEF_RATING \tab character \tab Estimated defensive rating: points allowed per 100 possessions. \cr
+  E_NET_RATING \tab character \tab Estimated net rating: offensive rating minus defensive rating. \cr
+  E_PACE \tab character \tab Estimated pace: possessions per game. \cr
+  E_AST_RATIO \tab character \tab Estimated assists per 100 possessions used. \cr
+  E_OREB_PCT \tab character \tab Estimated share of available offensive rebounds grabbed (0-1). \cr
+  E_DREB_PCT \tab character \tab Estimated share of available defensive rebounds grabbed (0-1). \cr
+  E_REB_PCT \tab character \tab Estimated share of available rebounds grabbed (0-1). \cr
+  E_TM_TOV_PCT \tab character \tab Estimated turnovers as a share of possessions (0-1). \cr
+  GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+  W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+  L_RANK \tab character \tab Rank by losses among the rows of this table (1 = fewest). \cr
+  W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+  MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+  E_OFF_RATING_RANK \tab character \tab Rank by estimated offensive rating among the rows of this table (1 = highest). \cr
+  E_DEF_RATING_RANK \tab character \tab Rank by estimated defensive rating among the rows of this table (1 = lowest). \cr
+  E_NET_RATING_RANK \tab character \tab Rank by estimated net rating among the rows of this table (1 = highest). \cr
+  E_AST_RATIO_RANK \tab character \tab Rank by estimated assist ratio among the rows of this table (1 = highest). \cr
+  E_OREB_PCT_RANK \tab character \tab Rank by estimated offensive rebound percentage among the rows of this table (1 = highest). \cr
+  E_DREB_PCT_RANK \tab character \tab Rank by estimated defensive rebound percentage among the rows of this table (1 = highest). \cr
+  E_REB_PCT_RANK \tab character \tab Rank by estimated rebound percentage among the rows of this table (1 = highest). \cr
+  E_TM_TOV_PCT_RANK \tab character \tab Rank by estimated turnover percentage among the rows of this table (1 = lowest). \cr
+  E_PACE_RANK \tab character \tab Rank by estimated pace among the rows of this table (1 = highest). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamestimatedmetrics")} for the column table.}
 
@@ -1017,7 +1022,7 @@ A named list of tibbles: \code{TeamGameLog}.
   WL \tab character \tab Wl. \cr
   W \tab character \tab Wins. \cr
   L \tab character \tab Losses. \cr
-  W_PCT \tab character \tab  \cr
+  W_PCT \tab character \tab Winning percentage (0-1). \cr
   MIN \tab character \tab Minutes played. \cr
   FGM \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
@@ -1048,8 +1053,8 @@ A named list of tibbles: \code{TeamGameLogs}.
   col_name \tab types \tab description \cr
   SEASON_YEAR \tab character \tab Season year string ('YYYY-YY' format). \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   GAME_ID \tab character \tab Unique game identifier. \cr
   GAME_DATE \tab character \tab Game date (YYYY-MM-DD). \cr
   MATCHUP \tab character \tab Matchup. \cr
@@ -1071,37 +1076,37 @@ A named list of tibbles: \code{TeamGameLogs}.
   TOV \tab character \tab Turnovers. \cr
   STL \tab character \tab Steals. \cr
   BLK \tab character \tab Blocks. \cr
-  BLKA \tab character \tab  \cr
+  BLKA \tab character \tab Shots by the team that opponents blocked. \cr
   PF \tab character \tab Personal fouls. \cr
-  PFD \tab character \tab  \cr
+  PFD \tab character \tab Personal fouls drawn. \cr
   PTS \tab character \tab Points scored. \cr
   PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-  GP_RANK \tab character \tab  \cr
-  W_RANK \tab character \tab  \cr
-  L_RANK \tab character \tab  \cr
-  W_PCT_RANK \tab character \tab  \cr
-  MIN_RANK \tab character \tab  \cr
-  FGM_RANK \tab character \tab  \cr
-  FGA_RANK \tab character \tab  \cr
-  FG_PCT_RANK \tab character \tab  \cr
-  FG3M_RANK \tab character \tab  \cr
-  FG3A_RANK \tab character \tab  \cr
-  FG3_PCT_RANK \tab character \tab  \cr
-  FTM_RANK \tab character \tab  \cr
-  FTA_RANK \tab character \tab  \cr
-  FT_PCT_RANK \tab character \tab  \cr
-  OREB_RANK \tab character \tab  \cr
-  DREB_RANK \tab character \tab  \cr
-  REB_RANK \tab character \tab  \cr
-  AST_RANK \tab character \tab  \cr
-  TOV_RANK \tab character \tab  \cr
-  STL_RANK \tab character \tab  \cr
-  BLK_RANK \tab character \tab  \cr
-  BLKA_RANK \tab character \tab  \cr
-  PF_RANK \tab character \tab  \cr
-  PFD_RANK \tab character \tab  \cr
-  PTS_RANK \tab character \tab  \cr
-  PLUS_MINUS_RANK \tab character \tab  \cr
+  GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+  W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+  L_RANK \tab character \tab Rank by losses among the rows of this table (1 = fewest). \cr
+  W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+  MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+  FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+  FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+  FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+  FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+  FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+  FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+  FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+  FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+  FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+  OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+  DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+  REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+  AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+  TOV_RANK \tab character \tab Rank by turnovers among the rows of this table (1 = fewest). \cr
+  STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+  BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+  BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = fewest). \cr
+  PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table (1 = fewest). \cr
+  PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+  PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+  PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamgamelogs")} for the column table.}
 
@@ -1113,20 +1118,20 @@ A named list of tibbles: \code{CareerLeadersByTeam}.
   col_name \tab types \tab description \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
   PTS \tab character \tab Points scored. \cr
-  PTS_PERSON_ID \tab character \tab  \cr
-  PTS_PLAYER \tab character \tab  \cr
+  PTS_PERSON_ID \tab character \tab Player id of the franchise's career leader in points. \cr
+  PTS_PLAYER \tab character \tab Name of the franchise's career leader in points. \cr
   AST \tab character \tab Assists. \cr
-  AST_PERSON_ID \tab character \tab  \cr
-  AST_PLAYER \tab character \tab  \cr
+  AST_PERSON_ID \tab character \tab Player id of the franchise's career leader in assists. \cr
+  AST_PLAYER \tab character \tab Name of the franchise's career leader in assists. \cr
   REB \tab character \tab Total rebounds. \cr
-  REB_PERSON_ID \tab character \tab  \cr
-  REB_PLAYER \tab character \tab  \cr
+  REB_PERSON_ID \tab character \tab Player id of the franchise's career leader in rebounds. \cr
+  REB_PLAYER \tab character \tab Name of the franchise's career leader in rebounds. \cr
   BLK \tab character \tab Blocks. \cr
-  BLK_PERSON_ID \tab character \tab  \cr
-  BLK_PLAYER \tab character \tab  \cr
+  BLK_PERSON_ID \tab character \tab Player id of the franchise's career leader in blocks. \cr
+  BLK_PLAYER \tab character \tab Name of the franchise's career leader in blocks. \cr
   STL \tab character \tab Steals. \cr
-  STL_PERSON_ID \tab character \tab  \cr
-  STL_PLAYER \tab character \tab  \cr
+  STL_PERSON_ID \tab character \tab Player id of the franchise's career leader in steals. \cr
+  STL_PLAYER \tab character \tab Name of the franchise's career leader in steals. \cr
   SEASON_YEAR \tab character \tab Season year string ('YYYY-YY' format). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamhistoricalleaders")} for the column table.}
@@ -1139,20 +1144,20 @@ A named list of tibbles: \code{TeamInfoCommon}, \code{TeamSeasonRanks}, \code{Av
   col_name \tab types \tab description \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
   SEASON_YEAR \tab character \tab Season year string ('YYYY-YY' format). \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_CONFERENCE \tab character \tab  \cr
-  TEAM_DIVISION \tab character \tab  \cr
-  TEAM_CODE \tab character \tab  \cr
-  TEAM_SLUG \tab character \tab URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_CONFERENCE \tab character \tab Conference the team plays in, such as "West". \cr
+  TEAM_DIVISION \tab character \tab Division the team plays in, such as "Pacific". \cr
+  TEAM_CODE \tab character \tab Team code the site uses, such as "lakers". \cr
+  TEAM_SLUG \tab character \tab URL-safe team identifier (e.g. 'boston-celtics' / 'celtics'). \cr
   W \tab character \tab Wins. \cr
   L \tab character \tab Losses. \cr
   PCT \tab character \tab Pct. \cr
-  CONF_RANK \tab character \tab  \cr
-  DIV_RANK \tab character \tab  \cr
-  MIN_YEAR \tab character \tab  \cr
-  MAX_YEAR \tab character \tab  \cr
+  CONF_RANK \tab character \tab Team's rank in its conference that season (1 = best record). \cr
+  DIV_RANK \tab character \tab Team's rank in its division that season (1 = best record). \cr
+  MIN_YEAR \tab character \tab First season of the team. \cr
+  MAX_YEAR \tab character \tab Latest season of the team. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teaminfocommon")} for the column table.}
 
@@ -1160,17 +1165,17 @@ A named list of tibbles: \code{TeamInfoCommon}, \code{TeamSeasonRanks}, \code{Av
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  LEAGUE_ID \tab character \tab League identifier ('10' = WNBA). \cr
+  LEAGUE_ID \tab character \tab League identifier ('00' = NBA, '20' = G League, '15' = Summer League). \cr
   SEASON_ID \tab character \tab Unique season identifier. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  PTS_RANK \tab character \tab  \cr
-  PTS_PG \tab character \tab  \cr
-  REB_RANK \tab character \tab  \cr
-  REB_PG \tab character \tab  \cr
-  AST_RANK \tab character \tab  \cr
-  AST_PG \tab character \tab  \cr
-  OPP_PTS_RANK \tab character \tab  \cr
-  OPP_PTS_PG \tab character \tab  \cr
+  PTS_RANK \tab character \tab Team's league rank by points per game (1 = most). \cr
+  PTS_PG \tab character \tab Points scored per game. \cr
+  REB_RANK \tab character \tab Team's league rank by rebounds per game (1 = most). \cr
+  REB_PG \tab character \tab Rebounds per game. \cr
+  AST_RANK \tab character \tab Team's league rank by assists per game (1 = most). \cr
+  AST_PG \tab character \tab Assists per game. \cr
+  OPP_PTS_RANK \tab character \tab Team's league rank by points allowed per game (1 = fewest). \cr
+  OPP_PTS_PG \tab character \tab Points allowed per game. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teaminfocommon")} for the column table.}
 
@@ -1188,15 +1193,15 @@ A named list of tibbles: \code{OverallTeamPlayerOnOffDetails}, \code{PlayersOnCo
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GROUP_SET \tab character \tab  \cr
-  GROUP_VALUE \tab character \tab  \cr
+  GROUP_SET \tab character \tab Name of the split, "Overall". \cr
+  GROUP_VALUE \tab character \tab Season the row covers, such as "2023-24". \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   GP \tab character \tab Games played. \cr
   W \tab character \tab Wins. \cr
   L \tab character \tab Losses. \cr
-  W_PCT \tab character \tab  \cr
+  W_PCT \tab character \tab Winning percentage (0-1). \cr
   MIN \tab character \tab Minutes played. \cr
   FGM \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
@@ -1214,37 +1219,37 @@ A named list of tibbles: \code{OverallTeamPlayerOnOffDetails}, \code{PlayersOnCo
   TOV \tab character \tab Turnovers. \cr
   STL \tab character \tab Steals. \cr
   BLK \tab character \tab Blocks. \cr
-  BLKA \tab character \tab  \cr
+  BLKA \tab character \tab Shots by the player that opponents blocked. \cr
   PF \tab character \tab Personal fouls. \cr
-  PFD \tab character \tab  \cr
+  PFD \tab character \tab Personal fouls drawn. \cr
   PTS \tab character \tab Points scored. \cr
   PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-  GP_RANK \tab character \tab  \cr
-  W_RANK \tab character \tab  \cr
-  L_RANK \tab character \tab  \cr
-  W_PCT_RANK \tab character \tab  \cr
-  MIN_RANK \tab character \tab  \cr
-  FGM_RANK \tab character \tab  \cr
-  FGA_RANK \tab character \tab  \cr
-  FG_PCT_RANK \tab character \tab  \cr
-  FG3M_RANK \tab character \tab  \cr
-  FG3A_RANK \tab character \tab  \cr
-  FG3_PCT_RANK \tab character \tab  \cr
-  FTM_RANK \tab character \tab  \cr
-  FTA_RANK \tab character \tab  \cr
-  FT_PCT_RANK \tab character \tab  \cr
-  OREB_RANK \tab character \tab  \cr
-  DREB_RANK \tab character \tab  \cr
-  REB_RANK \tab character \tab  \cr
-  AST_RANK \tab character \tab  \cr
-  TOV_RANK \tab character \tab  \cr
-  STL_RANK \tab character \tab  \cr
-  BLK_RANK \tab character \tab  \cr
-  BLKA_RANK \tab character \tab  \cr
-  PF_RANK \tab character \tab  \cr
-  PFD_RANK \tab character \tab  \cr
-  PTS_RANK \tab character \tab  \cr
-  PLUS_MINUS_RANK \tab character \tab  \cr
+  GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+  W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+  L_RANK \tab character \tab Rank by losses among the rows of this table (1 = fewest). \cr
+  W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+  MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+  FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+  FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+  FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+  FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+  FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+  FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+  FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+  FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+  FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+  OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+  DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+  REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+  AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+  TOV_RANK \tab character \tab Rank by turnovers among the rows of this table (1 = fewest). \cr
+  STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+  BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+  BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = fewest). \cr
+  PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table (1 = fewest). \cr
+  PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+  PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+  PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamplayeronoffdetails")} for the column table.}
 
@@ -1252,17 +1257,17 @@ A named list of tibbles: \code{OverallTeamPlayerOnOffDetails}, \code{PlayersOnCo
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GROUP_SET \tab character \tab  \cr
+  GROUP_SET \tab character \tab Name of the split, "On/Off Court". \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  VS_PLAYER_ID \tab character \tab  \cr
-  VS_PLAYER_NAME \tab character \tab  \cr
-  COURT_STATUS \tab character \tab  \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  VS_PLAYER_ID \tab character \tab Id of the player whose time on or off the court the row covers. \cr
+  VS_PLAYER_NAME \tab character \tab Name of that player, last name first. \cr
+  COURT_STATUS \tab character \tab Whether that player was on or off the court, "On" or "Off". \cr
   GP \tab character \tab Games played. \cr
   W \tab character \tab Wins. \cr
   L \tab character \tab Losses. \cr
-  W_PCT \tab character \tab  \cr
+  W_PCT \tab character \tab Winning percentage (0-1). \cr
   MIN \tab character \tab Minutes played. \cr
   FGM \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
@@ -1280,37 +1285,37 @@ A named list of tibbles: \code{OverallTeamPlayerOnOffDetails}, \code{PlayersOnCo
   TOV \tab character \tab Turnovers. \cr
   STL \tab character \tab Steals. \cr
   BLK \tab character \tab Blocks. \cr
-  BLKA \tab character \tab  \cr
+  BLKA \tab character \tab Shots by the player that opponents blocked. \cr
   PF \tab character \tab Personal fouls. \cr
-  PFD \tab character \tab  \cr
+  PFD \tab character \tab Personal fouls drawn. \cr
   PTS \tab character \tab Points scored. \cr
   PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-  GP_RANK \tab character \tab  \cr
-  W_RANK \tab character \tab  \cr
-  L_RANK \tab character \tab  \cr
-  W_PCT_RANK \tab character \tab  \cr
-  MIN_RANK \tab character \tab  \cr
-  FGM_RANK \tab character \tab  \cr
-  FGA_RANK \tab character \tab  \cr
-  FG_PCT_RANK \tab character \tab  \cr
-  FG3M_RANK \tab character \tab  \cr
-  FG3A_RANK \tab character \tab  \cr
-  FG3_PCT_RANK \tab character \tab  \cr
-  FTM_RANK \tab character \tab  \cr
-  FTA_RANK \tab character \tab  \cr
-  FT_PCT_RANK \tab character \tab  \cr
-  OREB_RANK \tab character \tab  \cr
-  DREB_RANK \tab character \tab  \cr
-  REB_RANK \tab character \tab  \cr
-  AST_RANK \tab character \tab  \cr
-  TOV_RANK \tab character \tab  \cr
-  STL_RANK \tab character \tab  \cr
-  BLK_RANK \tab character \tab  \cr
-  BLKA_RANK \tab character \tab  \cr
-  PF_RANK \tab character \tab  \cr
-  PFD_RANK \tab character \tab  \cr
-  PTS_RANK \tab character \tab  \cr
-  PLUS_MINUS_RANK \tab character \tab  \cr
+  GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+  W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+  L_RANK \tab character \tab Rank by losses among the rows of this table (1 = fewest). \cr
+  W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+  MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+  FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+  FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+  FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+  FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+  FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+  FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+  FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+  FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+  FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+  OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+  DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+  REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+  AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+  TOV_RANK \tab character \tab Rank by turnovers among the rows of this table (1 = fewest). \cr
+  STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+  BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+  BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = fewest). \cr
+  PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table (1 = fewest). \cr
+  PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+  PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+  PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamplayeronoffdetails")} for the column table.}
 
@@ -1324,15 +1329,15 @@ A named list of tibbles: \code{OverallTeamPlayerOnOffSummary}, \code{PlayersOnCo
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GROUP_SET \tab character \tab  \cr
-  GROUP_VALUE \tab character \tab  \cr
+  GROUP_SET \tab character \tab Name of the split, "Overall". \cr
+  GROUP_VALUE \tab character \tab Season the row covers, such as "2023-24". \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   GP \tab character \tab Games played. \cr
   W \tab character \tab Wins. \cr
   L \tab character \tab Losses. \cr
-  W_PCT \tab character \tab  \cr
+  W_PCT \tab character \tab Winning percentage (0-1). \cr
   MIN \tab character \tab Minutes played. \cr
   FGM \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
@@ -1350,37 +1355,37 @@ A named list of tibbles: \code{OverallTeamPlayerOnOffSummary}, \code{PlayersOnCo
   TOV \tab character \tab Turnovers. \cr
   STL \tab character \tab Steals. \cr
   BLK \tab character \tab Blocks. \cr
-  BLKA \tab character \tab  \cr
+  BLKA \tab character \tab Shots by the player that opponents blocked. \cr
   PF \tab character \tab Personal fouls. \cr
-  PFD \tab character \tab  \cr
+  PFD \tab character \tab Personal fouls drawn. \cr
   PTS \tab character \tab Points scored. \cr
   PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-  GP_RANK \tab character \tab  \cr
-  W_RANK \tab character \tab  \cr
-  L_RANK \tab character \tab  \cr
-  W_PCT_RANK \tab character \tab  \cr
-  MIN_RANK \tab character \tab  \cr
-  FGM_RANK \tab character \tab  \cr
-  FGA_RANK \tab character \tab  \cr
-  FG_PCT_RANK \tab character \tab  \cr
-  FG3M_RANK \tab character \tab  \cr
-  FG3A_RANK \tab character \tab  \cr
-  FG3_PCT_RANK \tab character \tab  \cr
-  FTM_RANK \tab character \tab  \cr
-  FTA_RANK \tab character \tab  \cr
-  FT_PCT_RANK \tab character \tab  \cr
-  OREB_RANK \tab character \tab  \cr
-  DREB_RANK \tab character \tab  \cr
-  REB_RANK \tab character \tab  \cr
-  AST_RANK \tab character \tab  \cr
-  TOV_RANK \tab character \tab  \cr
-  STL_RANK \tab character \tab  \cr
-  BLK_RANK \tab character \tab  \cr
-  BLKA_RANK \tab character \tab  \cr
-  PF_RANK \tab character \tab  \cr
-  PFD_RANK \tab character \tab  \cr
-  PTS_RANK \tab character \tab  \cr
-  PLUS_MINUS_RANK \tab character \tab  \cr
+  GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+  W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+  L_RANK \tab character \tab Rank by losses among the rows of this table (1 = fewest). \cr
+  W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+  MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+  FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+  FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+  FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+  FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+  FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+  FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+  FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+  FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+  FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+  OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+  DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+  REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+  AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+  TOV_RANK \tab character \tab Rank by turnovers among the rows of this table (1 = fewest). \cr
+  STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+  BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+  BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = fewest). \cr
+  PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table (1 = fewest). \cr
+  PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+  PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+  PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamplayeronoffsummary")} for the column table.}
 
@@ -1388,13 +1393,13 @@ A named list of tibbles: \code{OverallTeamPlayerOnOffSummary}, \code{PlayersOnCo
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GROUP_SET \tab character \tab  \cr
+  GROUP_SET \tab character \tab Name of the split, "On/Off Court". \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  VS_PLAYER_ID \tab character \tab  \cr
-  VS_PLAYER_NAME \tab character \tab  \cr
-  COURT_STATUS \tab character \tab  \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  VS_PLAYER_ID \tab character \tab Id of the player whose time on or off the court the row covers. \cr
+  VS_PLAYER_NAME \tab character \tab Name of that player, last name first. \cr
+  COURT_STATUS \tab character \tab Whether that player was on or off the court, "On" or "Off". \cr
   GP \tab character \tab Games played. \cr
   MIN \tab character \tab Minutes played. \cr
   PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
@@ -1414,14 +1419,14 @@ A named list of tibbles: \code{TeamOverall}, \code{PlayersSeasonTotals}.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GROUP_SET \tab character \tab  \cr
+  GROUP_SET \tab character \tab Name of the split, "Overall". \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  GROUP_VALUE \tab character \tab  \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  GROUP_VALUE \tab character \tab Season the row covers, such as "2023-24". \cr
   GP \tab character \tab Games played. \cr
   W \tab character \tab Wins. \cr
   L \tab character \tab Losses. \cr
-  W_PCT \tab character \tab  \cr
+  W_PCT \tab character \tab Winning percentage (0-1). \cr
   MIN \tab character \tab Minutes played. \cr
   FGM \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
@@ -1439,37 +1444,37 @@ A named list of tibbles: \code{TeamOverall}, \code{PlayersSeasonTotals}.
   TOV \tab character \tab Turnovers. \cr
   STL \tab character \tab Steals. \cr
   BLK \tab character \tab Blocks. \cr
-  BLKA \tab character \tab  \cr
+  BLKA \tab character \tab Shots by the team that opponents blocked. \cr
   PF \tab character \tab Personal fouls. \cr
-  PFD \tab character \tab  \cr
+  PFD \tab character \tab Personal fouls drawn. \cr
   PTS \tab character \tab Points scored. \cr
   PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-  GP_RANK \tab character \tab  \cr
-  W_RANK \tab character \tab  \cr
-  L_RANK \tab character \tab  \cr
-  W_PCT_RANK \tab character \tab  \cr
-  MIN_RANK \tab character \tab  \cr
-  FGM_RANK \tab character \tab  \cr
-  FGA_RANK \tab character \tab  \cr
-  FG_PCT_RANK \tab character \tab  \cr
-  FG3M_RANK \tab character \tab  \cr
-  FG3A_RANK \tab character \tab  \cr
-  FG3_PCT_RANK \tab character \tab  \cr
-  FTM_RANK \tab character \tab  \cr
-  FTA_RANK \tab character \tab  \cr
-  FT_PCT_RANK \tab character \tab  \cr
-  OREB_RANK \tab character \tab  \cr
-  DREB_RANK \tab character \tab  \cr
-  REB_RANK \tab character \tab  \cr
-  AST_RANK \tab character \tab  \cr
-  TOV_RANK \tab character \tab  \cr
-  STL_RANK \tab character \tab  \cr
-  BLK_RANK \tab character \tab  \cr
-  BLKA_RANK \tab character \tab  \cr
-  PF_RANK \tab character \tab  \cr
-  PFD_RANK \tab character \tab  \cr
-  PTS_RANK \tab character \tab  \cr
-  PLUS_MINUS_RANK \tab character \tab  \cr
+  GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+  W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+  L_RANK \tab character \tab Rank by losses among the rows of this table (1 = fewest). \cr
+  W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+  MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+  FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+  FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+  FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+  FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+  FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+  FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+  FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+  FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+  FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+  OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+  DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+  REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+  AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+  TOV_RANK \tab character \tab Rank by turnovers among the rows of this table (1 = fewest). \cr
+  STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+  BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+  BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = fewest). \cr
+  PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table (1 = fewest). \cr
+  PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+  PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+  PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamplayerdashboard")} for the column table.}
 
@@ -1477,14 +1482,14 @@ A named list of tibbles: \code{TeamOverall}, \code{PlayersSeasonTotals}.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GROUP_SET \tab character \tab  \cr
+  GROUP_SET \tab character \tab Name of the split, "Players". \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   NICKNAME \tab character \tab Team or athlete nickname. \cr
   GP \tab character \tab Games played. \cr
   W \tab character \tab Wins. \cr
   L \tab character \tab Losses. \cr
-  W_PCT \tab character \tab  \cr
+  W_PCT \tab character \tab Winning percentage (0-1). \cr
   MIN \tab character \tab Minutes played. \cr
   FGM \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
@@ -1502,45 +1507,45 @@ A named list of tibbles: \code{TeamOverall}, \code{PlayersSeasonTotals}.
   TOV \tab character \tab Turnovers. \cr
   STL \tab character \tab Steals. \cr
   BLK \tab character \tab Blocks. \cr
-  BLKA \tab character \tab  \cr
+  BLKA \tab character \tab Shots by the player that opponents blocked. \cr
   PF \tab character \tab Personal fouls. \cr
-  PFD \tab character \tab  \cr
+  PFD \tab character \tab Personal fouls drawn. \cr
   PTS \tab character \tab Points scored. \cr
   PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-  NBA_FANTASY_PTS \tab character \tab  \cr
-  DD2 \tab character \tab  \cr
-  TD3 \tab character \tab  \cr
-  WNBA_FANTASY_PTS \tab character \tab  \cr
-  GP_RANK \tab character \tab  \cr
-  W_RANK \tab character \tab  \cr
-  L_RANK \tab character \tab  \cr
-  W_PCT_RANK \tab character \tab  \cr
-  MIN_RANK \tab character \tab  \cr
-  FGM_RANK \tab character \tab  \cr
-  FGA_RANK \tab character \tab  \cr
-  FG_PCT_RANK \tab character \tab  \cr
-  FG3M_RANK \tab character \tab  \cr
-  FG3A_RANK \tab character \tab  \cr
-  FG3_PCT_RANK \tab character \tab  \cr
-  FTM_RANK \tab character \tab  \cr
-  FTA_RANK \tab character \tab  \cr
-  FT_PCT_RANK \tab character \tab  \cr
-  OREB_RANK \tab character \tab  \cr
-  DREB_RANK \tab character \tab  \cr
-  REB_RANK \tab character \tab  \cr
-  AST_RANK \tab character \tab  \cr
-  TOV_RANK \tab character \tab  \cr
-  STL_RANK \tab character \tab  \cr
-  BLK_RANK \tab character \tab  \cr
-  BLKA_RANK \tab character \tab  \cr
-  PF_RANK \tab character \tab  \cr
-  PFD_RANK \tab character \tab  \cr
-  PTS_RANK \tab character \tab  \cr
-  PLUS_MINUS_RANK \tab character \tab  \cr
-  NBA_FANTASY_PTS_RANK \tab character \tab  \cr
-  DD2_RANK \tab character \tab  \cr
-  TD3_RANK \tab character \tab  \cr
-  WNBA_FANTASY_PTS_RANK \tab character \tab  \cr
+  NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
+  DD2 \tab character \tab Number of double-doubles. \cr
+  TD3 \tab character \tab Number of triple-doubles. \cr
+  WNBA_FANTASY_PTS \tab character \tab Fantasy points under the WNBA's fantasy scoring. \cr
+  GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+  W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+  L_RANK \tab character \tab Rank by losses among the rows of this table (1 = most). \cr
+  W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+  MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+  FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+  FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+  FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+  FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+  FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+  FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+  FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+  FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+  FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+  OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+  DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+  REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+  AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+  TOV_RANK \tab character \tab Rank by turnovers among the rows of this table (1 = most). \cr
+  STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+  BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+  BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = most). \cr
+  PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table (1 = most). \cr
+  PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+  PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+  PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
+  NBA_FANTASY_PTS_RANK \tab character \tab Rank by NBA fantasy points among the rows of this table (1 = most). \cr
+  DD2_RANK \tab character \tab Rank by double-doubles among the rows of this table (1 = most). \cr
+  TD3_RANK \tab character \tab Rank by triple-doubles among the rows of this table (1 = most). \cr
+  WNBA_FANTASY_PTS_RANK \tab character \tab Rank by WNBA fantasy points among the rows of this table (1 = most). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamplayerdashboard")} for the column table.}
 
@@ -1551,20 +1556,20 @@ A named list of tibbles: \code{TeamStats}.
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_CITY \tab character \tab Team city or region (e.g. 'Las Vegas'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_CITY \tab character \tab Team city or region (e.g. 'Boston'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   YEAR \tab character \tab 4-digit year. \cr
   GP \tab character \tab Games played. \cr
   WINS \tab character \tab Total wins. \cr
   LOSSES \tab character \tab Total losses. \cr
-  WIN_PCT \tab character \tab  \cr
-  CONF_RANK \tab character \tab  \cr
-  DIV_RANK \tab character \tab  \cr
-  PO_WINS \tab character \tab  \cr
-  PO_LOSSES \tab character \tab  \cr
-  CONF_COUNT \tab character \tab  \cr
-  DIV_COUNT \tab character \tab  \cr
-  NBA_FINALS_APPEARANCE \tab character \tab  \cr
+  WIN_PCT \tab character \tab Win percentage (0-1 decimal). \cr
+  CONF_RANK \tab character \tab Team's rank in its conference that season (1 = best record). \cr
+  DIV_RANK \tab character \tab Team's rank in its division that season (1 = best record). \cr
+  PO_WINS \tab character \tab Playoff games won that season. \cr
+  PO_LOSSES \tab character \tab Playoff losses. \cr
+  CONF_COUNT \tab character \tab Number of teams in the conference that season. \cr
+  DIV_COUNT \tab character \tab Number of teams in the division that season. \cr
+  NBA_FINALS_APPEARANCE \tab character \tab League finals result: "LEAGUE CHAMPION", "FINALS APPEARANCE" or "N/A". \cr
   FGM \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
   FG_PCT \tab character \tab Field goal percentage (0-1). \cr
@@ -1583,7 +1588,7 @@ A named list of tibbles: \code{TeamStats}.
   TOV \tab character \tab Turnovers. \cr
   BLK \tab character \tab Blocks. \cr
   PTS \tab character \tab Points scored. \cr
-  PTS_RANK \tab character \tab  \cr
+  PTS_RANK \tab character \tab Team's league rank by points that season (1 = most). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamyearbyyearstats")} for the column table.}
 
@@ -1593,14 +1598,14 @@ A named list of tibbles: \code{Overall}, \code{vsPlayerOverall}, \code{OnOffCour
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GROUP_SET \tab character \tab  \cr
-  GROUP_VALUE \tab character \tab  \cr
+  GROUP_SET \tab character \tab Name of the split, "Overall". \cr
+  GROUP_VALUE \tab character \tab Name of the team the row covers. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
   GP \tab character \tab Games played. \cr
   W \tab character \tab Wins. \cr
   L \tab character \tab Losses. \cr
-  W_PCT \tab character \tab  \cr
+  W_PCT \tab character \tab Winning percentage (0-1). \cr
   MIN \tab character \tab Minutes played. \cr
   FGM \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
@@ -1618,37 +1623,37 @@ A named list of tibbles: \code{Overall}, \code{vsPlayerOverall}, \code{OnOffCour
   TOV \tab character \tab Turnovers. \cr
   STL \tab character \tab Steals. \cr
   BLK \tab character \tab Blocks. \cr
-  BLKA \tab character \tab  \cr
+  BLKA \tab character \tab Shots by the team that opponents blocked. \cr
   PF \tab character \tab Personal fouls. \cr
-  PFD \tab character \tab  \cr
+  PFD \tab character \tab Personal fouls drawn. \cr
   PTS \tab character \tab Points scored. \cr
   PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-  GP_RANK \tab character \tab  \cr
-  W_RANK \tab character \tab  \cr
-  L_RANK \tab character \tab  \cr
-  W_PCT_RANK \tab character \tab  \cr
-  MIN_RANK \tab character \tab  \cr
-  FGM_RANK \tab character \tab  \cr
-  FGA_RANK \tab character \tab  \cr
-  FG_PCT_RANK \tab character \tab  \cr
-  FG3M_RANK \tab character \tab  \cr
-  FG3A_RANK \tab character \tab  \cr
-  FG3_PCT_RANK \tab character \tab  \cr
-  FTM_RANK \tab character \tab  \cr
-  FTA_RANK \tab character \tab  \cr
-  FT_PCT_RANK \tab character \tab  \cr
-  OREB_RANK \tab character \tab  \cr
-  DREB_RANK \tab character \tab  \cr
-  REB_RANK \tab character \tab  \cr
-  AST_RANK \tab character \tab  \cr
-  TOV_RANK \tab character \tab  \cr
-  STL_RANK \tab character \tab  \cr
-  BLK_RANK \tab character \tab  \cr
-  BLKA_RANK \tab character \tab  \cr
-  PF_RANK \tab character \tab  \cr
-  PFD_RANK \tab character \tab  \cr
-  PTS_RANK \tab character \tab  \cr
-  PLUS_MINUS_RANK \tab character \tab  \cr
+  GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+  W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+  L_RANK \tab character \tab Rank by losses among the rows of this table (1 = fewest). \cr
+  W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+  MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+  FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+  FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+  FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+  FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+  FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+  FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+  FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+  FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+  FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+  OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+  DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+  REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+  AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+  TOV_RANK \tab character \tab Rank by turnovers among the rows of this table (1 = fewest). \cr
+  STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+  BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+  BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = fewest). \cr
+  PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table (1 = fewest). \cr
+  PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+  PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+  PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamvsplayer")} for the column table.}
 
@@ -1656,13 +1661,13 @@ A named list of tibbles: \code{Overall}, \code{vsPlayerOverall}, \code{OnOffCour
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GROUP_SET \tab character \tab  \cr
-  GROUP_VALUE \tab character \tab  \cr
+  GROUP_SET \tab character \tab Name of the split, "Overall". \cr
+  GROUP_VALUE \tab character \tab Name of the opposing player. \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   GP \tab character \tab Games played. \cr
   W \tab character \tab Wins. \cr
   L \tab character \tab Losses. \cr
-  W_PCT \tab character \tab  \cr
+  W_PCT \tab character \tab Winning percentage (0-1). \cr
   MIN \tab character \tab Minutes played. \cr
   FGM \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
@@ -1680,45 +1685,45 @@ A named list of tibbles: \code{Overall}, \code{vsPlayerOverall}, \code{OnOffCour
   TOV \tab character \tab Turnovers. \cr
   STL \tab character \tab Steals. \cr
   BLK \tab character \tab Blocks. \cr
-  BLKA \tab character \tab  \cr
+  BLKA \tab character \tab Shots by the player that opponents blocked. \cr
   PF \tab character \tab Personal fouls. \cr
-  PFD \tab character \tab  \cr
+  PFD \tab character \tab Personal fouls drawn. \cr
   PTS \tab character \tab Points scored. \cr
   PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-  NBA_FANTASY_PTS \tab character \tab  \cr
-  DD2 \tab character \tab  \cr
-  TD3 \tab character \tab  \cr
-  WNBA_FANTASY_PTS \tab character \tab  \cr
-  GP_RANK \tab character \tab  \cr
-  W_RANK \tab character \tab  \cr
-  L_RANK \tab character \tab  \cr
-  W_PCT_RANK \tab character \tab  \cr
-  MIN_RANK \tab character \tab  \cr
-  FGM_RANK \tab character \tab  \cr
-  FGA_RANK \tab character \tab  \cr
-  FG_PCT_RANK \tab character \tab  \cr
-  FG3M_RANK \tab character \tab  \cr
-  FG3A_RANK \tab character \tab  \cr
-  FG3_PCT_RANK \tab character \tab  \cr
-  FTM_RANK \tab character \tab  \cr
-  FTA_RANK \tab character \tab  \cr
-  FT_PCT_RANK \tab character \tab  \cr
-  OREB_RANK \tab character \tab  \cr
-  DREB_RANK \tab character \tab  \cr
-  REB_RANK \tab character \tab  \cr
-  AST_RANK \tab character \tab  \cr
-  TOV_RANK \tab character \tab  \cr
-  STL_RANK \tab character \tab  \cr
-  BLK_RANK \tab character \tab  \cr
-  BLKA_RANK \tab character \tab  \cr
-  PF_RANK \tab character \tab  \cr
-  PFD_RANK \tab character \tab  \cr
-  PTS_RANK \tab character \tab  \cr
-  PLUS_MINUS_RANK \tab character \tab  \cr
-  NBA_FANTASY_PTS_RANK \tab character \tab  \cr
-  DD2_RANK \tab character \tab  \cr
-  TD3_RANK \tab character \tab  \cr
-  WNBA_FANTASY_PTS_RANK \tab character \tab  \cr
+  NBA_FANTASY_PTS \tab character \tab Fantasy points under the NBA's fantasy scoring. \cr
+  DD2 \tab character \tab Number of double-doubles. \cr
+  TD3 \tab character \tab Number of triple-doubles. \cr
+  WNBA_FANTASY_PTS \tab character \tab Fantasy points under the WNBA's fantasy scoring. \cr
+  GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+  W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+  L_RANK \tab character \tab Rank by losses among the rows of this table. \cr
+  W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+  MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+  FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+  FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+  FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+  FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+  FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+  FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+  FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+  FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+  FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+  OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+  DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+  REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+  AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+  TOV_RANK \tab character \tab Rank by turnovers among the rows of this table. \cr
+  STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+  BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+  BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table. \cr
+  PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table. \cr
+  PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+  PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+  PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
+  NBA_FANTASY_PTS_RANK \tab character \tab Rank by NBA fantasy points among the rows of this table (1 = most). \cr
+  DD2_RANK \tab character \tab Rank by double-doubles among the rows of this table (1 = most). \cr
+  TD3_RANK \tab character \tab Rank by triple-doubles among the rows of this table (1 = most). \cr
+  WNBA_FANTASY_PTS_RANK \tab character \tab Rank by WNBA fantasy points among the rows of this table (1 = most). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamvsplayer")} for the column table.}
 
@@ -1726,17 +1731,17 @@ A named list of tibbles: \code{Overall}, \code{vsPlayerOverall}, \code{OnOffCour
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GROUP_SET \tab character \tab  \cr
+  GROUP_SET \tab character \tab Name of the split the table holds. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  VS_PLAYER_ID \tab character \tab  \cr
-  VS_PLAYER_NAME \tab character \tab  \cr
-  COURT_STATUS \tab character \tab  \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  VS_PLAYER_ID \tab character \tab Id of the opposing player the split is measured against. \cr
+  VS_PLAYER_NAME \tab character \tab Name of the opposing player the split is measured against. \cr
+  COURT_STATUS \tab character \tab Whether the opposing player was on or off the court for the row. \cr
   GP \tab character \tab Games played. \cr
   W \tab character \tab Wins. \cr
   L \tab character \tab Losses. \cr
-  W_PCT \tab character \tab  \cr
+  W_PCT \tab character \tab Winning percentage (0-1). \cr
   MIN \tab character \tab Minutes played. \cr
   FGM \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
@@ -1754,37 +1759,37 @@ A named list of tibbles: \code{Overall}, \code{vsPlayerOverall}, \code{OnOffCour
   TOV \tab character \tab Turnovers. \cr
   STL \tab character \tab Steals. \cr
   BLK \tab character \tab Blocks. \cr
-  BLKA \tab character \tab  \cr
+  BLKA \tab character \tab Shots by the team that opponents blocked. \cr
   PF \tab character \tab Personal fouls. \cr
-  PFD \tab character \tab  \cr
+  PFD \tab character \tab Personal fouls drawn. \cr
   PTS \tab character \tab Points scored. \cr
   PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
-  GP_RANK \tab character \tab  \cr
-  W_RANK \tab character \tab  \cr
-  L_RANK \tab character \tab  \cr
-  W_PCT_RANK \tab character \tab  \cr
-  MIN_RANK \tab character \tab  \cr
-  FGM_RANK \tab character \tab  \cr
-  FGA_RANK \tab character \tab  \cr
-  FG_PCT_RANK \tab character \tab  \cr
-  FG3M_RANK \tab character \tab  \cr
-  FG3A_RANK \tab character \tab  \cr
-  FG3_PCT_RANK \tab character \tab  \cr
-  FTM_RANK \tab character \tab  \cr
-  FTA_RANK \tab character \tab  \cr
-  FT_PCT_RANK \tab character \tab  \cr
-  OREB_RANK \tab character \tab  \cr
-  DREB_RANK \tab character \tab  \cr
-  REB_RANK \tab character \tab  \cr
-  AST_RANK \tab character \tab  \cr
-  TOV_RANK \tab character \tab  \cr
-  STL_RANK \tab character \tab  \cr
-  BLK_RANK \tab character \tab  \cr
-  BLKA_RANK \tab character \tab  \cr
-  PF_RANK \tab character \tab  \cr
-  PFD_RANK \tab character \tab  \cr
-  PTS_RANK \tab character \tab  \cr
-  PLUS_MINUS_RANK \tab character \tab  \cr
+  GP_RANK \tab character \tab Rank by games played among the rows of this table (1 = most). \cr
+  W_RANK \tab character \tab Rank by wins among the rows of this table (1 = most). \cr
+  L_RANK \tab character \tab Rank by losses among the rows of this table (1 = fewest). \cr
+  W_PCT_RANK \tab character \tab Rank by winning percentage among the rows of this table (1 = highest). \cr
+  MIN_RANK \tab character \tab Rank by minutes among the rows of this table (1 = most). \cr
+  FGM_RANK \tab character \tab Rank by field goals made among the rows of this table (1 = most). \cr
+  FGA_RANK \tab character \tab Rank by field goal attempts among the rows of this table (1 = most). \cr
+  FG_PCT_RANK \tab character \tab Rank by field goal percentage among the rows of this table (1 = highest). \cr
+  FG3M_RANK \tab character \tab Rank by three-point field goals made among the rows of this table (1 = most). \cr
+  FG3A_RANK \tab character \tab Rank by three-point field goal attempts among the rows of this table (1 = most). \cr
+  FG3_PCT_RANK \tab character \tab Rank by three-point percentage among the rows of this table (1 = highest). \cr
+  FTM_RANK \tab character \tab Rank by free throws made among the rows of this table (1 = most). \cr
+  FTA_RANK \tab character \tab Rank by free throw attempts among the rows of this table (1 = most). \cr
+  FT_PCT_RANK \tab character \tab Rank by free throw percentage among the rows of this table (1 = highest). \cr
+  OREB_RANK \tab character \tab Rank by offensive rebounds among the rows of this table (1 = most). \cr
+  DREB_RANK \tab character \tab Rank by defensive rebounds among the rows of this table (1 = most). \cr
+  REB_RANK \tab character \tab Rank by total rebounds among the rows of this table (1 = most). \cr
+  AST_RANK \tab character \tab Rank by assists among the rows of this table (1 = most). \cr
+  TOV_RANK \tab character \tab Rank by turnovers among the rows of this table (1 = fewest). \cr
+  STL_RANK \tab character \tab Rank by steals among the rows of this table (1 = most). \cr
+  BLK_RANK \tab character \tab Rank by blocks among the rows of this table (1 = most). \cr
+  BLKA_RANK \tab character \tab Rank by own shots blocked by opponents among the rows of this table (1 = fewest). \cr
+  PF_RANK \tab character \tab Rank by personal fouls committed among the rows of this table (1 = fewest). \cr
+  PFD_RANK \tab character \tab Rank by personal fouls drawn among the rows of this table (1 = most). \cr
+  PTS_RANK \tab character \tab Rank by points among the rows of this table (1 = most). \cr
+  PLUS_MINUS_RANK \tab character \tab Rank by plus-minus among the rows of this table (1 = highest). \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamvsplayer")} for the column table.}
 
@@ -1792,11 +1797,11 @@ A named list of tibbles: \code{Overall}, \code{vsPlayerOverall}, \code{OnOffCour
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GROUP_SET \tab character \tab  \cr
-  GROUP_VALUE \tab character \tab  \cr
+  GROUP_SET \tab character \tab Name of the split, "Shot Distance (5ft)". \cr
+  GROUP_VALUE \tab character \tab Shot distance range, such as "Less Than 5 ft." or "5-9 ft.". \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   FGM \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
   FG_PCT \tab character \tab Field goal percentage (0-1). \cr
@@ -1807,14 +1812,14 @@ A named list of tibbles: \code{Overall}, \code{vsPlayerOverall}, \code{OnOffCour
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GROUP_SET \tab character \tab  \cr
+  GROUP_SET \tab character \tab Name of the split the table holds. \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
-  VS_PLAYER_ID \tab character \tab  \cr
-  VS_PLAYER_NAME \tab character \tab  \cr
-  COURT_STATUS \tab character \tab  \cr
-  GROUP_VALUE \tab character \tab  \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  VS_PLAYER_ID \tab character \tab Id of the opposing player the split is measured against. \cr
+  VS_PLAYER_NAME \tab character \tab Name of the opposing player the split is measured against. \cr
+  COURT_STATUS \tab character \tab Whether the opposing player was on or off the court for the row. \cr
+  GROUP_VALUE \tab character \tab Shot distance range, such as "Less Than 5 ft." or "5-9 ft.". \cr
   FGM \tab character \tab Field goals made. \cr
   FGA \tab character \tab Field goal attempts. \cr
   FG_PCT \tab character \tab Field goal percentage (0-1). \cr
@@ -1827,15 +1832,40 @@ Same columns as the \strong{ShotDistanceOnCourt} table above.
 
 \strong{ShotAreaOverall}
 
-Same columns as the \strong{ShotDistanceOverall} table above.
+\if{html}{\tabular{lll}{
+  col_name \tab types \tab description \cr
+  GROUP_SET \tab character \tab Name of the split, "Shot Area". \cr
+  GROUP_VALUE \tab character \tab Shot area, such as "Restricted Area" or "Mid-Range". \cr
+  TEAM_ID \tab character \tab Unique team identifier. \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  FGM \tab character \tab Field goals made. \cr
+  FGA \tab character \tab Field goal attempts. \cr
+  FG_PCT \tab character \tab Field goal percentage (0-1). \cr
+}}
+\if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamvsplayer")} for the column table.}
 
 \strong{ShotAreaOnCourt}
 
-Same columns as the \strong{ShotDistanceOnCourt} table above.
+\if{html}{\tabular{lll}{
+  col_name \tab types \tab description \cr
+  GROUP_SET \tab character \tab Name of the split the table holds. \cr
+  TEAM_ID \tab character \tab Unique team identifier. \cr
+  TEAM_ABBREVIATION \tab character \tab Short team abbreviation (e.g. 'BOS'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
+  VS_PLAYER_ID \tab character \tab Id of the opposing player the split is measured against. \cr
+  VS_PLAYER_NAME \tab character \tab Name of the opposing player the split is measured against. \cr
+  COURT_STATUS \tab character \tab Whether the opposing player was on or off the court for the row. \cr
+  GROUP_VALUE \tab character \tab Shot area, such as "Restricted Area" or "Mid-Range". \cr
+  FGM \tab character \tab Field goals made. \cr
+  FGA \tab character \tab Field goal attempts. \cr
+  FG_PCT \tab character \tab Field goal percentage (0-1). \cr
+}}
+\if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamvsplayer")} for the column table.}
 
 \strong{ShotAreaOffCourt}
 
-Same columns as the \strong{ShotDistanceOnCourt} table above.
+Same columns as the \strong{ShotAreaOnCourt} table above.
 
 A named list of tibbles: \code{PlayersVsPlayers}, \code{TeamPlayersVsPlayersOn}, \code{TeamPlayersVsPlayersOff}, \code{TeamVsPlayers}, \code{TeamVsPlayersOff}.
 
@@ -1843,8 +1873,8 @@ A named list of tibbles: \code{PlayersVsPlayers}, \code{TeamPlayersVsPlayersOn},
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GROUP_SET \tab character \tab  \cr
-  TITLE_DESCRIPTION \tab character \tab  \cr
+  GROUP_SET \tab character \tab Name of the split the table holds. \cr
+  TITLE_DESCRIPTION \tab character \tab Heading the league site gives the table's rows. \cr
   DESCRIPTION \tab character \tab Long-form description text. \cr
   MIN \tab character \tab Minutes played. \cr
   FGM \tab character \tab Field goals made. \cr
@@ -1863,9 +1893,9 @@ A named list of tibbles: \code{PlayersVsPlayers}, \code{TeamPlayersVsPlayersOn},
   TOV \tab character \tab Turnovers. \cr
   STL \tab character \tab Steals. \cr
   BLK \tab character \tab Blocks. \cr
-  BLKA \tab character \tab  \cr
+  BLKA \tab character \tab Shots by the player that opponents blocked. \cr
   PF \tab character \tab Personal fouls. \cr
-  PFD \tab character \tab  \cr
+  PFD \tab character \tab Personal fouls drawn. \cr
   PTS \tab character \tab Points scored. \cr
   PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
 }}
@@ -1875,8 +1905,8 @@ A named list of tibbles: \code{PlayersVsPlayers}, \code{TeamPlayersVsPlayersOn},
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  GROUP_SET \tab character \tab  \cr
-  TITLE_DESCRIPTION \tab character \tab  \cr
+  GROUP_SET \tab character \tab Name of the split the table holds. \cr
+  TITLE_DESCRIPTION \tab character \tab Heading the league site gives the table's rows. \cr
   PLAYER_ID \tab character \tab Unique player identifier. \cr
   PLAYER_NAME \tab character \tab Player name. \cr
   MIN \tab character \tab Minutes played. \cr
@@ -1896,9 +1926,9 @@ A named list of tibbles: \code{PlayersVsPlayers}, \code{TeamPlayersVsPlayersOn},
   TOV \tab character \tab Turnovers. \cr
   STL \tab character \tab Steals. \cr
   BLK \tab character \tab Blocks. \cr
-  BLKA \tab character \tab  \cr
+  BLKA \tab character \tab Shots by the player that opponents blocked. \cr
   PF \tab character \tab Personal fouls. \cr
-  PFD \tab character \tab  \cr
+  PFD \tab character \tab Personal fouls drawn. \cr
   PTS \tab character \tab Points scored. \cr
   PLUS_MINUS \tab character \tab Plus/minus point differential while on court. \cr
 }}
@@ -1922,15 +1952,15 @@ A named list of tibbles: \code{TeamGameStreakFinderParametersResults}.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  TEAM_NAME \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  TEAM_NAME \tab character \tab Full team display name (e.g. 'Boston Celtics'). \cr
   TEAM_ID \tab character \tab Unique team identifier. \cr
-  GAMESTREAK \tab character \tab  \cr
-  STARTDATE \tab character \tab  \cr
-  ENDDATE \tab character \tab  \cr
-  ACTIVESTREAK \tab character \tab  \cr
-  NUMSEASONS \tab character \tab  \cr
-  LASTSEASON \tab character \tab  \cr
-  FIRSTSEASON \tab character \tab  \cr
+  GAMESTREAK \tab character \tab Length of the streak, in games. \cr
+  STARTDATE \tab character \tab Date the streak began. \cr
+  ENDDATE \tab character \tab Date of the last game in the streak. \cr
+  ACTIVESTREAK \tab character \tab 1 when the streak is still active, otherwise 0. \cr
+  NUMSEASONS \tab character \tab Number of seasons the streak spans. \cr
+  LASTSEASON \tab character \tab Season of the last game in the streak. \cr
+  FIRSTSEASON \tab character \tab Season the streak began. \cr
   ABBREVIATION \tab character \tab Short abbreviation. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_teamgamestreakfinder")} for the column table.}

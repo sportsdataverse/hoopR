@@ -20,7 +20,7 @@ A \code{hoopR_data} tibble with one row per game.
   matchup \tab character \tab Matchup. \cr
   matchup_short \tab character \tab Matchup short. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   season_slug \tab character \tab Season slug. \cr
   game_id \tab integer \tab Unique game identifier. \cr
   game_uid \tab character \tab Game uid. \cr
@@ -36,7 +36,7 @@ A \code{hoopR_data} tibble with one row per game.
   home_team_abb \tab character \tab Home team's team abb. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   home_team_location \tab character \tab Home team's team location. \cr
-  home_team_full_name \tab character \tab Full home team name (e.g. 'Las Vegas Aces'). \cr
+  home_team_full_name \tab character \tab Full home team name (e.g. 'Duke Blue Devils'). \cr
   home_team_color \tab character \tab Home team primary color (hex). \cr
   home_score \tab integer \tab Home team score at the time of the play. \cr
   home_win \tab integer \tab Home team's win. \cr
@@ -46,7 +46,7 @@ A \code{hoopR_data} tibble with one row per game.
   away_team_abb \tab character \tab Away team's team abb. \cr
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   away_team_location \tab character \tab Away team's team location. \cr
-  away_team_full_name \tab character \tab Full away team name (e.g. 'Las Vegas Aces'). \cr
+  away_team_full_name \tab character \tab Full away team name (e.g. 'Duke Blue Devils'). \cr
   away_team_color \tab character \tab Away team primary color (hex). \cr
   away_score \tab integer \tab Away team score at the time of the play. \cr
   away_win \tab integer \tab Away team's win. \cr
@@ -61,7 +61,7 @@ A \code{hoopR_data} tibble with one row per game.
   matchup \tab character \tab Matchup. \cr
   matchup_short \tab character \tab Matchup short. \cr
   season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). \cr
+  season_type \tab integer \tab Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for NBA Stats). \cr
   season_slug \tab character \tab Season slug. \cr
   game_id \tab integer \tab Unique game identifier. \cr
   game_uid \tab character \tab Game uid. \cr
@@ -78,7 +78,7 @@ A \code{hoopR_data} tibble with one row per game.
   home_team_abb \tab character \tab Home team's team abb. \cr
   home_team_id \tab integer \tab Unique identifier for the home team. \cr
   home_team_location \tab character \tab Home team's team location. \cr
-  home_team_full_name \tab character \tab Full home team name (e.g. 'Las Vegas Aces'). \cr
+  home_team_full_name \tab character \tab Full home team name (e.g. 'Boston Celtics'). \cr
   home_team_color \tab character \tab Home team primary color (hex). \cr
   home_score \tab integer \tab Home team score at the time of the play. \cr
   home_win \tab integer \tab Home team's win. \cr
@@ -88,7 +88,7 @@ A \code{hoopR_data} tibble with one row per game.
   away_team_abb \tab character \tab Away team's team abb. \cr
   away_team_id \tab integer \tab Unique identifier for the away team. \cr
   away_team_location \tab character \tab Away team's team location. \cr
-  away_team_full_name \tab character \tab Full away team name (e.g. 'Las Vegas Aces'). \cr
+  away_team_full_name \tab character \tab Full away team name (e.g. 'Boston Celtics'). \cr
   away_team_color \tab character \tab Away team primary color (hex). \cr
   away_score \tab integer \tab Away team score at the time of the play. \cr
   away_win \tab integer \tab Away team's win. \cr

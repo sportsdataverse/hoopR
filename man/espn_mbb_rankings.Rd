@@ -28,9 +28,9 @@ A \code{hoopR_data} tibble with one row per ranked team.
   team_id \tab integer \tab Unique team identifier. \cr
   team_uid \tab character \tab ESPN universal team identifier (UID format 's:40~l:...~t:...'). \cr
   team_location \tab character \tab Team city or location string. \cr
-  team_name \tab character \tab Full team display name (e.g. 'Las Vegas Aces'). \cr
+  team_name \tab character \tab Full team display name (e.g. 'Duke Blue Devils'). \cr
   team_nickname \tab character \tab Team nickname. \cr
-  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'LAS'). \cr
+  team_abbreviation \tab character \tab Short team abbreviation (e.g. 'DUKE'). \cr
   team_color \tab character \tab Team primary color (hex without leading '#'). \cr
   team_logo \tab character \tab Team logo image URL. \cr
   occurrence_number \tab integer \tab Occurrence number. \cr

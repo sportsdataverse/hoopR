@@ -5,13 +5,13 @@
 \alias{return_columns}
 \title{\strong{Return Columns of hoopR Functions}}
 \format{
-A data frame with 30,811 rows (one per returned column) and 5 variables:\tabular{lll}{
+A data frame with 30,838 rows (one per returned column) and 5 variables:\tabular{lll}{
    col_name \tab type \tab description \cr
    \code{fn} \tab character \tab Function name. \cr
    \code{component} \tab character \tab Element of the returned named list the column belongs to (\code{PlayerStats}, \code{TeamStats}, ...), or the argument value that selects the table (\code{kind = "streaks"}); \code{NA} when the function returns a single data frame. \cr
    \code{col_name} \tab character \tab Column name. \cr
    \code{type} \tab character \tab Column type (\code{character}, \code{integer}, \code{numeric}, ...); \code{NA} when the source table gave none. \cr
-   \code{description} \tab character \tab What the column holds; \code{NA} when the source table gave none. Inline code is in backticks. \cr
+   \code{description} \tab character \tab What the column holds. Inline code is in backticks. \cr
 }
 }
 \source{
