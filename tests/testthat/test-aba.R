@@ -405,6 +405,7 @@ test_that("a wrong running score warns while every play is there, and is refused
     expect_match(conditionMessage(w), "does not match the final score")
     expect_match(conditionMessage(w), paste("final score", g[[3]]), fixed = TRUE)
     expect_match(conditionMessage(w), paste("running score", g[[4]]), fixed = TRUE)
+    withr::with_options(list(warn = 2), expect_error(hoopR:::.aba_parse("pbp", rec), "does not match")) # not an empty table
   }
   cut <- function(h) sub("(?s)<tr>(?:(?!</tr>).)*?>89 : 71<.*?</tr>", "", h, perl = TRUE)
   expect_error(aba_page_record(79L, 25L, 1L, cut), "neither the last play-by-play score nor the made shots",

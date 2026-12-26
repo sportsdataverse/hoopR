@@ -20,6 +20,15 @@ test_that("return_columns has its documented shape", {
   expect_false(any(duplicated(rc[, c("fn", "component", "col_name")])))
 })
 
+test_that("a sportality table lists its columns in the order the function returns them", {
+  rc <- hoopR::return_columns
+  schemas <- hoopR:::.sportality_schemas
+  for (route in intersect(paste0("sportality_", names(schemas)), rc$fn)) {
+    want <- names(schemas[[sub("^sportality_", "", route)]])
+    expect_identical(intersect(rc$col_name[rc$fn == route], want), want, label = route)
+  }
+})
+
 test_that("every return_columns function exists in the namespace", {
   ns <- asNamespace("hoopR")
   fns <- unique(hoopR::return_columns$fn)

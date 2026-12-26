@@ -344,6 +344,10 @@ test_that("a finished championship has no current round, and the error lists its
   local_lba(lba_send(page))
   expect_error(lba_calendar(championship_id = 529),
                "one of 1, 2, 3, 4, 5, or `stage`, one of 5 \\(Quarti\\), 6 \\(Semifinali\\), 7 \\(Finale\\)", class = "hoopR_no_data")
+  # a stage's name is text, never code
+  odd <- rapply(page, function(x) sub("Quarti", "Quarti {stop('ran')}", x, fixed = TRUE), classes = "character", how = "replace")
+  local_lba(lba_send(odd))
+  expect_error(lba_calendar(championship_id = 529), "Quarti {stop('ran')}", fixed = TRUE, class = "hoopR_no_data")
   local_lba(lba_text("calendar_596.json"))
   err <- expect_error(lba_calendar(championship_id = 596), "one of 1, 2, 3.*, 30", class = "hoopR_no_data")
   expect_no_match(conditionMessage(err), "stage") # its two halves are no stages

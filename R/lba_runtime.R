@@ -222,7 +222,8 @@
   if (anyNA(rounds)) .abort_asset_fetch("{where}: a round of championship {query$id} has no number", call = call)
   shown <- paste(sort(unique(rounds)), collapse = ", ")
   stages <- .lba_stages(body)
-  or <- if (length(stages)) paste0(", or {.arg stage}, one of ", .lba_show_stages(stages)) else ""
+  known <- if (length(stages)) .lba_show_stages(stages) # the site's words: a value, never part of the format string
+  or <- if (length(stages)) ", or {.arg stage}, one of {known}" else ""
   .abort_no_data(paste0("{where}: no current round; pass {.arg round}, one of {shown}", or), call = call)
 }
 

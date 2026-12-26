@@ -216,7 +216,10 @@ euroleague_api <- function(path, params = list(), host = c("v2", "v3", "live")) 
 .euroleague_header <- function(raw) {
   df <- .euroleague_live_frame("game_header", .euroleague_as_rows(raw))
   # the header ships the round as text ("1"); the rounds and games routes carry an integer
-  if ("round" %in% names(df)) df$round <- suppressWarnings(as.integer(df$round))
+  if ("round" %in% names(df)) {
+    whole <- grepl("^\\s*[+-]?[0-9]+\\s*$", df$round)
+    df$round <- suppressWarnings(as.integer(ifelse(whole, df$round, NA)))
+  }
   df
 }
 

@@ -1226,17 +1226,16 @@
        league = if (.aba_int1(lea) && lea %in% 1:2) c("aba", "aba2")[lea] else NA_character_)
 }
 
-# Warn when the site's last running score, or the points of the made shots, miss the final score.
-.aba_warn_pbp <- function(ctx, game, pbp) {
+# The scores to warn about when the site's last running score, or the points of the made shots, miss the final score.
+.aba_pbp_odds <- function(raw) {
+  pbp <- .aba_lists(raw, "pbp")
+  if (!length(pbp)) return(NULL)
+  game <- .aba_record(raw, "game")
   final <- c(game$home_score %||% NA_integer_, game$away_score %||% NA_integer_)
   last <- .aba_last_score(pbp)
   made <- .aba_made_points(pbp)
-  if (isTRUE(all(final == last)) && isTRUE(all(final == made))) return(invisible())
-  say <- function(s) paste(s, collapse = "-")
-  cli::cli_warn(c(
-    "ABA {ctx$league} {ctx$season} game {ctx$game_no}: the site's play-by-play does not match the final score {say(final)}.",
-    i = "Last running score {say(last)}; made shots add up to {say(made)}."
-  ))
+  if (isTRUE(all(final == last)) && isTRUE(all(final == made))) return(NULL)
+  c(.aba_match_ctx(raw), lapply(list(final = final, last = last, made = made), paste, collapse = "-"))
 }
 
 .aba_rows <- function(short, raw) {
@@ -1266,9 +1265,7 @@
     box_teams = lapply(.aba_lists(raw, "teams"), function(p) .aba_merge(.aba_match_ctx(raw), p)),
     pbp = {
       ctx <- .aba_match_ctx(raw)
-      pbp <- .aba_lists(raw, "pbp")
-      if (length(pbp)) .aba_warn_pbp(ctx, .aba_record(raw, "game"), pbp)
-      lapply(pbp, function(e) .aba_merge(.aba_merge(ctx, e), list(seconds_left = .aba_seconds(e$clock))))
+      lapply(.aba_lists(raw, "pbp"), function(e) .aba_merge(.aba_merge(ctx, e), list(seconds_left = .aba_seconds(e$clock))))
     },
     shots = {
       ctx <- .aba_helper_ctx(raw)
@@ -1333,6 +1330,13 @@
 #' @noRd
 .aba_parse <- function(short, raw) {
   rows <- tryCatch(.aba_rows(short, raw), error = function(e) list())
+  odds <- if (short == "pbp") tryCatch(.aba_pbp_odds(raw), error = function(e) NULL)
+  if (!is.null(odds)) { # outside the tryCatch: with options(warn = 2) it must stop, not empty the table
+    cli::cli_warn(c(
+      "ABA {odds$league} {odds$season} game {odds$game_no}: the site's play-by-play does not match the final score {odds$final}.",
+      i = "Last running score {odds$last}; made shots add up to {odds$made}."
+    ))
+  }
   .aba_frame(short, rows)
 }
 

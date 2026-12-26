@@ -224,6 +224,8 @@ test_that("live API strings are stripped of their space padding", {
   expect_identical(shots$team[1], "IST")
   expect_identical(shots$id_player[1], "P014102")
   expect_type(shots$coord_x, "integer")
+  rounds <- lapply(list("1", " 12 ", "1.5", "1e2", "0x10", "", "PO"), function(r) .euroleague_header(list(Round = r))$round)
+  expect_identical(rounds, list(1L, 12L, NA_integer_, NA_integer_, NA_integer_, NA_integer_, NA_integer_))
   local_euroleague_response("game_header.json")
   header <- euroleague_game_header(1, "E2025")
   expect_identical(header$hour, "19:45")
