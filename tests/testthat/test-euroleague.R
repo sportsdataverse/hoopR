@@ -169,6 +169,11 @@ test_that("HTTP statuses map to the classed error vocabulary", {
   expect_error(euroleague_rounds("E", "E2025"), class = "hoopR_fetch_error")
   local_euroleague_response(body = "", status = 403L)
   expect_error(euroleague_game_header(1, "E2025"), class = "hoopR_fetch_error")
+  # an error in the caller's own arguments is no fetch error
+  local_euroleague_response("game_header.json")
+  expect_error(euroleague_game_header(season_code = "E2025"), "game_code", class = "missingArgError")
+  none <- function() rlang::abort("none", class = "hoopR_no_data")
+  expect_error(euroleague_game_header(none(), "E2025"), class = "hoopR_no_data")
   # every class inherits hoopR_error
   local_euroleague_response(body = "", status = 404L)
   expect_error(euroleague_seasons("E"), class = "hoopR_error")

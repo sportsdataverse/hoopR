@@ -127,11 +127,13 @@ the sections below.
   `aba_box_teams()` is a double, and calls in a row for one game parse its page once. `aba_calendar()` and `aba_standings()`
   read canceled games, forfeits and provisional tables. Requests are at least 2 seconds apart, as the sites ask.
 * `euroleague_game_pbp()` gains `clock` and `clock_seconds`, the time left in the period, and numbers each overtime (`quarter`
-  5, 6, 7; all were 5). `round` of `euroleague_game_header()` is an integer. Requests are 4 seconds apart over both hosts.
+  5, 6, 7; all were 5). `round` of `euroleague_game_header()` is an integer. Requests are 4 seconds apart over both hosts, and
+  an error sent with HTTP 200 is refused.
 * `lba_calendar()` takes a `stage` of the playoffs (5 quarterfinals, 6 semifinals, 7 finals) and reads playoff rounds (2001 =
   game 1 of the quarterfinals). A round that several stages share needs its stage, and a finished championship without a
   round says which rounds it has. `lba_box_score()` lists a player who changed clubs once when the two clubs meet, for the
-  club whose points and minutes prove it. A 403 is not retried.
+  club whose points and minutes prove it; one who did not play is left out, and a game that proves neither club is
+  refused. A 403 is not retried.
 * `sportality_pbp()` reads a game in which a team rebound names a player of the other team (the name is dropped) or a play was
   entered after the game-end line. `sportality_schedule()` reads fixtures without a date, and the season directory is read
   under its new key. `team_number` and `pno` of `sportality_player_box()` moved next to `pos`.

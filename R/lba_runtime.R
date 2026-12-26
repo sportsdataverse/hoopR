@@ -202,6 +202,9 @@
     }
   } else if (!is.null(query$d)) {
     rounds <- .lba_rounds(.lba_list(.lba_obj(body$filters)$days))
+    if (!length(rounds) && !.lba_is_empty(body$matches)) {
+      .abort_asset_fetch("{where}: the body lists no rounds, so round {query$d} can't be checked", call = call)
+    }
     if (sum(rounds == suppressWarnings(as.integer(query$d)), na.rm = TRUE) > 1L) { # the site answers with one of them
       known <- if (length(stages)) paste0(", one of ", .lba_show_stages(stages)) else ""
       .abort_asset_fetch("{where}: several stages have a round {query$d}; pass {.arg stage} too{known}", call = call)
@@ -322,6 +325,13 @@
   if (!is.null(stage) && !(is.numeric(stage) && length(stage) == 1L && !is.na(stage) && stage == trunc(stage))) {
     shown <- paste(format(stage), collapse = ", ")
     .abort_bad_request("{.arg stage} must be a whole number (5, 6 or 7); got {shown}", call = call)
+  }
+  if (!is.null(query$d)) {
+    round <- if (length(query$d) == 1L && !is.logical(query$d)) suppressWarnings(as.numeric(query$d)) else NA
+    if (is.na(round) || round != trunc(round)) {
+      shown <- paste(format(query$d), collapse = ", ")
+      .abort_bad_request("{.arg round} must be a whole number; got {shown}", call = call)
+    }
   }
   mapped <- .lba_to_start(query, call = call)
   query <- mapped$query

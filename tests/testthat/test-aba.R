@@ -215,6 +215,14 @@ test_that("a player page may redirect to its slug URL", {
   expect_identical(c(bio$player_id, bio$team_id, bio$season, bio$height_cm), c(4807L, 22L, 2026L, 185L))
   expect_identical(bio$birth_date, as.Date("1997-12-23"))
   expect_identical(nrow(aba_player_games(player_id = 4807, season = 2026)), 2L)
+  # an address that cannot be read, or an odd one, is a refusal with the package's class
+  for (to in c("/player/4807/25/1/\u0161ari\u0107 x/", "http://[")) {
+    local_mocked_bindings(.intl_response = function(url, ...) {
+      if (grepl("%20x/$", url)) return(httr2::response(url = url, body = charToRaw("x")))
+      httr2::response(status_code = 302L, url = url, headers = list(Location = to))
+    })
+    expect_error(aba_player(player_id = 4807, season = 2026), class = "hoopR_asset_fetch")
+  }
 })
 
 test_that("the status vocabulary and the redirect checks", {

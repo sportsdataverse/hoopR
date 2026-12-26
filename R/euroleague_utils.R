@@ -48,6 +48,7 @@
 euroleague_api <- function(path, params = list(), host = c("v2", "v3", "live")) {
   host <- match.arg(host)
   call <- sys.call(-1)
+  force(params) # an error in the caller's arguments is not a failed fetch
   url <- paste0(.euroleague_hosts[[host]], path)
   headers <- if (host == "live") NULL else c(Accept = "application/json")
   resp <- tryCatch(

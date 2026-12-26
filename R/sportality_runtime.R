@@ -538,6 +538,7 @@
   if (is.null(route)) return(invisible())
   path <- .SPORTALITY_ROWS[[route]]
   rows <- .sportality_pluck(raw, path)
+  if (!length(rows)) rows <- .sportality_pluck(raw, sub("originalSeason", "season", path, fixed = TRUE)) # layout-info's old key
   has_row <- vapply(rows, function(r) .sportality_is_dict(r) && any(!vapply(r, is.null, logical(1))), logical(1))
   if (!any(has_row)) .abort_no_data("{where} answered no rows at '{path}'.", call = call)
   segments <- strsplit(sub("/+$", "", sub("[?#].*$", "", url)), "/", fixed = TRUE)[[1]]

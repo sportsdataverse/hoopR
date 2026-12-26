@@ -331,7 +331,16 @@ test_that("a stage of the playoffs has its own games only, and a shared round ne
     expect_error(lba_calendar(championship_id = 529, round = 1), "pass `stage` too\\.?$", class = "hoopR_asset_fetch")
     expect_error(lba_calendar(championship_id = 529, stage = 6), "asked for stage 6 of none", class = "hoopR_asset_fetch")
   }
+  odd <- jsonlite::parse_json(shared, simplifyVector = FALSE) # without the list of rounds nothing shows that round 1 is shared
+  for (filters in list(NULL, list(days = list()))) {
+    odd$filters <- filters
+    local_lba(lba_send(odd))
+    expect_error(lba_calendar(championship_id = 529, round = 1), "lists no rounds", class = "hoopR_asset_fetch")
+  }
   seen <- local_lba("{}")
+  for (round in list("x", NA, 1.9, TRUE, c(1, 2))) {
+    expect_error(lba_calendar(championship_id = 529, round = round), "whole number", class = "hoopR_bad_request")
+  }
   for (stage in list("Finale", "7", list(7), TRUE, 7.5, NA)) {
     expect_error(lba_calendar(championship_id = 529, stage = stage), "whole number", class = "hoopR_bad_request")
   }
