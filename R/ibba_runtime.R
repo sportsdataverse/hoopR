@@ -8,11 +8,12 @@
 #
 # Refusals (fail closed, type-strict: the hosts send every value as a string, so an integer
 # echo never matches):
-#   ASMX   HTTP 404, an EMPTY 200 body (what an unknown id answers), an empty row list ->
-#          hoopR_no_data. HTTP 400 / 422 or a malformed parameter -> hoopR_bad_request. Any
-#          other non-200, a body that is not JSON (or not served as JSON), a body that is not
-#          the op's single-key envelope, a row echoing another season / team / player / board
-#          / game, and a box score that is not a finished two-team game -> hoopR_asset_fetch.
+#   ASMX   HTTP 404, an empty row list -> hoopR_no_data. HTTP 400 / 422 or a malformed
+#          parameter -> hoopR_bad_request. Any other non-200, an EMPTY 200 body (an unknown
+#          id answers so, but so does a failed fetch), a body that is not JSON (or not
+#          served as JSON), a body that is not the op's single-key envelope, a row
+#          echoing another season / team / player / board / game, and a box score that
+#          is not a finished two-team game -> hoopR_asset_fetch.
 #   Segev  HTTP 404 and JSON-RPC code "-32000" (game not found), a finished game with no
 #          actions -> hoopR_no_data. HTTP 400 / 422 or a bad game_id -> hoopR_bad_request.
 #          Any other non-200, an empty or non-JSON body, another rpc error, success not
@@ -211,10 +212,11 @@
   resp <- .intl_response(url, query = wire, retry_500 = FALSE, call = call)
   .intl_check_status(resp, where = where, call = call)
   status <- httr2::resp_status(resp)
+  if (status %in% c(204L, 205L)) return(stats::setNames(list(), character()))
   if (status != 200L) .abort_asset_fetch("{where} answered HTTP {status}, not 200.", status = status, call = call)
   text <- .intl_body_text(resp)
   if (!nzchar(trimws(text))) {
-    .abort_no_data("{where}: an empty 200 body (the host's answer for an unknown id).", call = call)
+    .abort_asset_fetch("{where}: an empty 200 body (an unknown id answers so too, but so does a failed fetch).", call = call)
   }
   ctype <- tolower(httr2::resp_header(resp, "content-type", default = ""))
   if (!grepl("json", ctype, fixed = TRUE)) {
@@ -300,6 +302,7 @@
                          call = call)
   .intl_check_status(resp, where = where, call = call)
   status <- httr2::resp_status(resp)
+  if (status %in% c(204L, 205L)) return(stats::setNames(list(), character()))
   if (status != 200L) .abort_asset_fetch("{where} answered HTTP {status}, not 200.", status = status, call = call)
   text <- .intl_body_text(resp)
   if (!nzchar(trimws(text))) .abort_asset_fetch("{where} answered HTTP 200 with an empty body.", call = call)

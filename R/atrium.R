@@ -29,7 +29,9 @@
   "fixture); `hoopR_bad_request` for HTTP 400 / 422 or an argument that cannot be",
   "mapped (an ambiguous END year, `season` with `season_id`); `hoopR_asset_fetch` for",
   "any other failed fetch, an error / stub body, or a body that belongs to another",
-  "site, type, season, game, player or team than the one asked for."
+  "site, type, season, game, player or team than the one asked for. An HTTP 204 or",
+  "205 for the data is a frame with zero rows; for the season list, which `season`",
+  "is looked up in, it is an error."
 )
 
 #' @title

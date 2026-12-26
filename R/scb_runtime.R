@@ -1,6 +1,6 @@
 # scb_runtime.R -- transport for the BBL / DBBL wrappers (the SCB API on two hosts, one set of routes).
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/scb/scb_runtime.py (origin/main e3d232e):
+# R mirror of sportsdataverse-py sportsdataverse/basketball/scb/scb_runtime.py (origin/main 7dec447a2):
 #
 # * Two headers on every request: `x-api-key: publicWebUser` (a constant) and `x-api-secret`, the
 #   `"key":"..."` value embedded in an https://www.easycredit-bbl.de/ page, reversed, with every `:`
@@ -16,7 +16,8 @@
 #   `.scb_season_id()` (`season - 1`).
 # * Paging: `/games` and `/referees` are read as page 1 with a large `pageSize`; a body whose
 #   `totalPages` is not exactly 1 is refused (`hoopR_asset_fetch`: raise `page_size`).
-# * Refusals: 404, 204, a 400 "not a valid ..." id, `[]`, a page with no items, an empty bracket or
+# * HTTP 204 / 205 (a game before 2002-03 has no box score) is an empty object: zero rows.
+# * Refusals: 404, a 400 "not a valid ..." id, `[]`, a page with no items, an empty bracket or
 #   recent-games set -> `hoopR_no_data`; any other 400 / 422 or a bad argument -> `hoopR_bad_request`;
 #   401 / 403 after one re-derive, any other non-2xx, an HTML / non-JSON body, an error envelope, a
 #   truncated page, a wrong-scope body (another game, season, club, or a competition of the other
@@ -152,7 +153,8 @@
 .scb_fetch_key <- function(call = rlang::caller_env()) {
   resp <- .intl_response(.SCB_KEY_PAGE, headers = list(Accept = "text/html"), retry_500 = TRUE, call = call)
   status <- httr2::resp_status(resp)
-  if (status < 200 || status >= 300) {
+  # a 204 / 205 here is no page to read the key from: an unknown answer, not "no rows"
+  if (status < 200 || status >= 300 || status %in% c(204L, 205L)) {
     where <- .intl_where(.SCB_KEY_PAGE)
     .abort_asset_fetch("{where} answered HTTP {status}: the API key could not be read.", status = status,
                        transient = status %in% c(408L, 429L) || status >= 500, call = call)
@@ -378,7 +380,8 @@
 #' @param query Named list of query parameters; `NULL` entries are dropped. `league` (`"bbl"` default
 #'   or `"dbbl"`) picks the host and is never sent.
 #' @param call The frame named in a raised condition (the exported wrapper).
-#' @return The parsed body (`jsonlite::parse_json(simplifyVector = FALSE)`), stamped under `_request`.
+#' @return The parsed body (`jsonlite::parse_json(simplifyVector = FALSE)`), stamped under `_request`; an empty
+#'   object for a 204 / 205.
 #' @noRd
 .scb_get <- function(url, query = list(), call = rlang::caller_env()) {
   query <- Filter(Negate(is.null), query)
@@ -391,7 +394,8 @@
   resp <- .scb_send(url, query, call)
   status <- httr2::resp_status(resp)
   text <- .scb_redact(.intl_body_text(resp))
-  if (status == 204L) .abort_no_data("{where} answered HTTP 204: no content for this id.", status = status, call = call)
+  # no content by definition (a game before 2002-03 has no box score): zero rows
+  if (status %in% c(204L, 205L)) return(stats::setNames(list(), character()))
   if (status == 400L && grepl("not a valid", text, fixed = TRUE)) {
     excerpt <- substr(trimws(text), 1L, 60L)
     .abort_no_data("{where} answered 400 {excerpt}: no such record.", status = status, call = call)
@@ -405,7 +409,7 @@
     .abort_asset_fetch("{where} answered HTTP {status}: {excerpt}", status = status,
                        transient = status %in% c(408L, 429L) || status >= 500, call = call)
   }
-  body <- if (status == 205L) stats::setNames(list(), character()) else .intl_json(text, where, call = call)
+  body <- .intl_json(text, where, call = call)
   .scb_error(where, body, call)
   if (.scb_is_empty(rt$route, body)) .abort_no_data("{where}: the API answered no rows.", call = call)
   .scb_truncated(where, body, call)

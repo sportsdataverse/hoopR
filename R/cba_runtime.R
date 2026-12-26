@@ -215,7 +215,7 @@
   resp <- NULL
   for (attempt in seq_len(.CBA_ATTEMPTS)) {
     resp <- tryCatch(.intl_perform(req, max_tries = 1, proxy_label = px$source, call = call),
-                     hoopR_asset_fetch = function(e) e)
+                     hoopR_asset_fetch = function(e) if (isTRUE(e$transient)) e else rlang::cnd_signal(e))
     if (inherits(resp, "condition")) {
       dropped <- fast && .cba_dropped_at_connect(resp$parent)
       if (attempt == .CBA_ATTEMPTS || dropped) {

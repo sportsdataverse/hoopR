@@ -47,13 +47,14 @@ and shots from 2016-17 (earlier games answer empty lists, which raise \code{hoop
 come in two systems, split by match id: millimeters from the attacked basket from 2020-21 (\code{coord_system}
 mm), a 0-100 full-court percent grid before (grid). A game that is not finished (\code{matchFinished} false)
 raises \code{hoopR_asset_fetch} for the routes that report it.
-\item Errors are classed conditions, all inheriting \code{hoopR_error}: \code{hoopR_no_data} (HTTP 404 / 204, a route
-whose rows are empty: an unknown id, a game outside a playoff series, play-by-play or shots before 2016-17,
-a club with no games that season), \code{hoopR_bad_request} (a missing, unknown or non-integer argument or a
+\item Errors are classed conditions, all inheriting \code{hoopR_error}: \code{hoopR_no_data} (HTTP 404, a route
+whose rows are empty: an unknown id, play-by-play or shots before 2016-17, a club with no games that
+season), \code{hoopR_bad_request} (a missing, unknown or non-integer argument or a
 season before 1984, raised before any request; HTTP 400 / 422) and \code{hoopR_asset_fetch} (a key the API still
-rejects after one re-read of the bundle, any other non-200 after three attempts, a non-JSON or
+rejects after one re-read of the bundle, any other status after three attempts, a non-JSON or
 \code{problem+json} body, an error envelope or empty stub, a body for another season, round, club, player or
-match, a game that is not finished). Wrappers raise; they never warn and return empty.
+match, a game that is not finished). Wrappers raise; only an HTTP 204 or 205
+(the series of a game outside a playoff series, for example) is a frame with zero rows.
 }
 }
 \examples{

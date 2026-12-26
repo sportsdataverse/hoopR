@@ -1,6 +1,6 @@
 # scb_parsers.R -- frames of the BBL / DBBL wrappers (internal; parse_* is not exported).
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/scb/scb_parsers.py (origin/main e3d232e): one
+# R mirror of sportsdataverse-py sportsdataverse/basketball/scb/scb_parsers.py (origin/main 7dec447a2): one
 # shaper per route, snake_case columns (`.intl_clean_names()`, the sportsdataverse-py `underscore()` port),
 # one dtype per column (`.scb_dtypes`, then the name rules, then the values), ids as strings except
 # the ones the API always sends as integers (real_player_id, season_id, action_id, order_id),
@@ -243,9 +243,28 @@
   .scb_merge(named, rest)
 }
 
-#' Recompute field goals from the 2- and 3-point parts when the totals disagree (2005-06 box scores).
+#' Up to 2016-17 a team total can hold only part of its 2-point shots in the 2-point columns and the rest
+#' in the field-goal columns. When the points left after the threes and free throws equal both together,
+#' the 2-point columns get their sum.
+#' @noRd
+.scb_fix_two_points <- function(row) {
+  need <- lapply(c("two_point_shots_made", "three_point_shots_made", "field_goals_made", "free_throws_made", "points",
+                   "two_point_shots_attempted", "field_goals_attempted"), function(k) .scb_i(row[[k]]))
+  if (anyNA(need)) return(row)
+  made <- need[[1]] + need[[3]]
+  if (made > 0L && need[[5]] - 3L * need[[2]] - need[[4]] == 2L * made) {
+    att <- need[[6]] + need[[7]]
+    row["two_point_shots_made"] <- list(made)
+    row["two_point_shots_attempted"] <- list(att)
+    row["two_point_shot_success_percent"] <- list(if (att) round(100 * made / att, 1) else 0)
+  }
+  row
+}
+
+#' Recompute field goals from the 2- and 3-point parts when the totals disagree (box scores up to 2016-17).
 #' @noRd
 .scb_fix_field_goals <- function(row) {
+  row <- .scb_fix_two_points(row)
   parts <- lapply(c("two_point_shots_made", "three_point_shots_made", "two_point_shots_attempted",
                     "three_point_shots_attempted"), function(k) row[[k]])
   ints <- Filter(function(v) is.integer(v) && length(v) == 1L && !is.na(v), parts)

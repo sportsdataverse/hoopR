@@ -314,6 +314,71 @@ test_that("a page cut by the path cache is refused unless the caller set the lim
   expect_identical(nrow(nbl_rosetta_matches(season = 2026)), 179L)
 })
 
+test_that("a preseason exhibition of another league is dropped from a season, not refused", {
+  good <- jsonlite::parse_json(nbl_text("matches--nbl_2025.json"))
+  stray <- good$data[[1]]
+  stray$season$competition$league$organisation$shortcode <- "nbl1"
+  stray$match_type <- "preseason"
+  regular <- stray
+  regular$match_type <- "regular"
+  unproven <- stray
+  unproven$season$competition$league$organisation["shortcode"] <- list(NULL)
+  page <- function(...) nbl_json(replace(good, "data", list(c(...))))
+  get <- function(body) {
+    nbl_transport(body)
+    nbl_rosetta_matches(season = 2026, org = "nbl")
+  }
+  want <- get(nbl_json(good))
+  expect_identical(get(page(good$data, list(stray)))$match_id, want$match_id)
+  refused <- list(
+    list(stray, stray), # nothing of the league asked for
+    c(good$data, list(stray, stray, stray)), # more than a stray game or two
+    c(good$data, list(regular)), c(good$data, list(unproven))
+  )
+  for (rows in refused) nbl_expect_refusal(get(page(rows)), "out of scope", "hoopR_asset_fetch")
+  # from 300 games on, 1% may be stray
+  season <- function(n, k) get(page(rep(good$data[1], n - k), rep(list(stray), k)))
+  expect_identical(nrow(season(301, 3)), 298L)
+  nbl_expect_refusal(season(299, 3), "out of scope", "hoopR_asset_fetch")
+  nbl_expect_refusal(season(301, 4), "out of scope", "hoopR_asset_fetch")
+  # 100 rows sent is a cut page, whatever is dropped
+  nbl_expect_refusal(get(page(rep(good$data[1], 99), list(stray))), "cut by a cached request", "hoopR_asset_fetch")
+})
+
+test_that("plays are in period order, sent once, and name real players only", {
+  pbp <- function(name) {
+    spec <- nbl_parity[[paste0("match_pbp--live--", name)]]
+    text <- nbl_text(spec$fixture)
+    data <- jsonlite::parse_json(text)$data
+    nbl_transport(text)
+    list(df = do.call(nbl_rosetta_match_pbp, spec$args),
+         sent = (if (is.null(names(data))) data[[1]] else data)$play_by_play)
+  }
+  x <- pbp("pbp_period_order--nbl_2011") # action_id does not follow the quarters
+  expect_true(is.unsorted(x$df$action_id))
+  expect_false(is.unsorted(x$df$period))
+  x <- pbp("pbp_repeated--nbl_2016")
+  expect_identical(c(length(x$sent), nrow(x$df)), c(11L, 7L))
+  # without an action_id nothing tells a repeat from two equal plays: both stay
+  nbl_transport(gsub('"action_id": *[0-9]+', '"action_id": null', nbl_text("live--pbp_repeated--nbl_2016.json")))
+  expect_identical(nrow(nbl_rosetta_match_pbp(x$df$match_id[1])), 11L)
+  x <- pbp("pbp_repeated--wnbl_2016") # one copy names the placeholder player, the other none
+  expect_identical(c(length(x$sent), nrow(x$df)), c(6L, 3L))
+  expect_false(anyDuplicated(x$df$action_id) > 0)
+  x <- pbp("pbp_placeholder_player--nbl_2019") # four plays of a real player sent as a bare id
+  expect_identical(sum(x$df$player_id %in% "6a91e4c9-410d-11f0-93e3-9dbbf7342624"), 4L)
+  expect_identical(sum(!is.na(x$df$player_id)), 6L)
+  expect_true(all(is.na(x$df$rosetta_player_id)))
+  nbl_transport(gsub('"personId": *"[^"]*"', '"personId": null', nbl_text("live--pbp_placeholder_player--nbl_2019.json")))
+  alone <- nbl_rosetta_match_pbp(x$df$match_id[1]) # the bare id still tells whose id it is
+  expect_identical(sum(alone$player_id %in% "6a91e4c9-410d-11f0-93e3-9dbbf7342624"), 4L)
+  expect_true(all(is.na(alone$rosetta_player_id)))
+  x <- pbp("pbp_bare_player--nbl1_2021") # Rosetta's own id, which the box score lacks
+  want <- unlist(Filter(is.character, lapply(x$sent, function(e) e$player)))
+  expect_identical(sort(x$df$rosetta_player_id), sort(want))
+  expect_true(all(is.na(x$df$player_id)))
+})
+
 test_that("the match page parses the way sdv-py documents it", {
   m <- "b217a699-4bef-11f0-bc08-933162362355"
   nbl_transport(nbl_text("live_full--nbl_2025.json"))
@@ -321,6 +386,17 @@ test_that("the match page parses the way sdv-py documents it", {
   header <- nbl_rosetta_match(match_id = m)
   box <- nbl_rosetta_match_player_box(match_id = m)
   team <- nbl_rosetta_match_team_box(match_id = m)
+  bare <- jsonlite::parse_json(nbl_text("live_full--nbl_2025.json")) # players and teams as ids alone
+  stats <- c("player_match_statistics", "team_match_statistics")
+  bare$data[[1]][stats] <- lapply(bare$data[[1]][stats], lapply, function(r) {
+    for (k in intersect(c("team", "player"), names(r))) r[[k]] <- r[[k]]$external_id
+    r
+  })
+  nbl_transport(nbl_json(bare))
+  alone <- nbl_rosetta_match_player_box(match_id = m)
+  expect_identical(alone$player_id, box$player_id)
+  expect_identical(alone$team_id, box$team_id)
+  expect_identical(nbl_rosetta_match_team_box(match_id = m)$team_id, team$team_id)
   expect_identical(nrow(pbp), 96L)
   expect_identical(unique(pbp$feed), "datacore")
   expect_false(is.unsorted(pbp$action_id))

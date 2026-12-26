@@ -175,7 +175,8 @@
 #' attempt k the next waits at least `max(min_interval, 2^(k - 1))` seconds after
 #' the host's last request, or the server's `Retry-After` (capped at 120 s) when
 #' longer. Non-2xx responses are returned, not raised: pass them to
-#' `.intl_check_status()`. A transport failure after the last attempt raises
+#' `.intl_check_status()`. A bot-check page is refused at once, under any status.
+#' A transport failure after the last attempt raises
 #' `hoopR_asset_fetch` (`transient = TRUE`); through a proxy the message names the
 #' proxy's source and the cause class only.
 #'
@@ -201,6 +202,7 @@
     .intl_wait(clock %||% req$url, interval)
     resp <- tryCatch(.intl_req_perform(req), error = function(e) e)
     failed <- inherits(resp, "error")
+    if (!failed) .intl_refuse_bot_check(resp, call = call)
     if (!failed && !httr2::resp_status(resp) %in% statuses) return(resp)
     if (i == max_tries) break
     interval <- max(min_interval, 2^(i - 1))
@@ -221,6 +223,21 @@
   msg <- conditionMessage(resp)
   .abort_asset_fetch("{where}: fetch failed after {max_tries} attempt{?s}: {msg}",
                      transient = TRUE, parent = resp, call = call)
+}
+
+#' Refuse a bot-check page whatever its status: it is a refusal, so no caller retries it.
+#' @noRd
+.intl_refuse_bot_check <- function(resp, call = rlang::caller_env()) {
+  marked <- identical(tolower(httr2::resp_header(resp, "cf-mitigated", default = "")), "challenge")
+  if (!marked && httr2::resp_has_body(resp)) {
+    top <- utils::head(httr2::resp_body_raw(resp), 2048L)
+    marked <- length(grepRaw("<title>just a moment", top, ignore.case = TRUE)) > 0L
+  }
+  if (!marked) return(invisible(resp))
+  where <- .intl_where(resp$url)
+  status <- httr2::resp_status(resp)
+  .abort_asset_fetch("{where} refused the request: HTTP {status} with a bot-check page (not retried).",
+                     status = status, call = call)
 }
 
 #' `httr2::req_perform()` with the response headers parsed bytewise.
@@ -329,6 +346,7 @@
                          proxy = proxy, follow_redirects = follow_redirects, statuses = statuses,
                          call = call)
   .intl_check_status(resp, call = call)
+  if (httr2::resp_status(resp) %in% c(204L, 205L)) return(structure("", no_content = TRUE))
   .intl_body_text(resp)
 }
 

@@ -1,6 +1,6 @@
 # acb_schema.R -- field tables and code tables of the ACB (Liga Endesa) frames.
 #
-# Copied from sportsdataverse-py origin/main e3d232ebc9: `FIELDS` of sportsdataverse/basketball/acb/acb_parsers.py
+# Copied from sportsdataverse-py origin/main 7dec447a2: `FIELDS` of sportsdataverse/basketball/acb/acb_parsers.py
 # (column, type letter, source path inside the record; NA = the extractor derives it) and the
 # PLAY_TYPES / PLAY_TAGS / COUNTRIES tables of acb_codes.py. Type letters: i integer, f double,
 # s character, b logical, t UTC instant (POSIXct), d DD-MM-YYYY date, m 'mm:ss' -> integer seconds,
@@ -857,6 +857,7 @@
   `562` = "TECHNICAL_FOUL_BENCH_WITH_ACCUMULATE_DOUBLE",
   `563` = "TECHNICAL_FOUL_BENCH_NO_FREE_THROW",
   `599` = "STARTING_LINEUP",
+  `600` = "MINUTE_MARKER", # our name: not in the site's table
   `748` = "IR_CHALLENGE_WON",
   `749` = "IR_CHALLENGE_LOST",
   `750` = "TECHNICAL_FOUL_BD_DISQUALIFYING_ONE_FREE_THROW",
@@ -902,6 +903,7 @@
 #' Turnover `playTag` names (sportsdataverse-py `acb_codes.PLAY_TAGS`).
 #' @noRd
 .acb_play_tags <- c(
+  `1` = "TRAVELING",
   `2` = "THREE_SECONDS_ZONE",
   `7` = "TWENTY_FOUR_SECOND_VIOLATION",
   `8` = "EIGHT_SECOND_VIOLATION",

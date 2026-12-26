@@ -1,7 +1,7 @@
 # sportpress_runtime.R -- transport for the BNXT League wrappers (bnxt.sportpress.info/api/v1, the
 # Sportpress CMS behind bnxtleague.com).
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/bnxt/bnxt_runtime.py (origin/main e3d232e):
+# R mirror of sportsdataverse-py sportsdataverse/basketball/bnxt/bnxt_runtime.py (origin/main 7dec447a2):
 #
 # * Header key: every route needs `X-Authorization: <key>` (401 without it). The key is public (hard-coded
 #   in the bnxtleague.com bundle `js/app.<hash>.js`); it is read from the bundle once per R session
@@ -180,6 +180,7 @@
   if (status %in% c(400L, 422L)) {
     .abort_bad_request("{where} rejected the request: HTTP {status}.", status = status, call = call)
   }
+  if (status %in% c(204L, 205L)) return(structure(list(), no_content = TRUE))
   if (status != 200L) {
     .sportpress_fail(paste0(where, " answered HTTP ", status, ", not 200"), call = call, status = status,
                      transient = status %in% c(408L, 429L) || status >= 500)
@@ -547,10 +548,6 @@
 #' @noRd
 .sportpress_c_box <- function(body, ids, q, where, call) {
   ident <- .sportpress_game(ids$game_id, call)
-  if (!.sportpress_same(ident$competition_id, ids$competition_id)) {
-    .sportpress_fail(paste0(where, ": out of scope: game ", ids$game_id, " is of competition ",
-                            .sportpress_repr(ident$competition_id)), call)
-  }
   rows <- .sportpress_data_list(body, where, call)
   home <- vapply(rows, function(r) isTRUE(r$is_home), logical(1))
   if (length(rows) != 2L || sum(home) != 1L || !all(vapply(rows, function(r) is.logical(r$is_home), logical(1)))) {
@@ -572,13 +569,13 @@
   }
 }
 
+#' The event code of a period marker (start or end of a period).
+#' @noRd
+.SPORTPRESS_PERIOD_MARKER <- 1101L
+
 #' @noRd
 .sportpress_c_film <- function(body, ids, q, where, call) {
   ident <- .sportpress_game(ids$game_id, call)
-  if (!.sportpress_same(ident$competition_id, ids$competition_id)) {
-    .sportpress_fail(paste0(where, ": out of scope: game ", ids$game_id, " is of competition ",
-                            .sportpress_repr(ident$competition_id)), call)
-  }
   rows <- .sportpress_data_list(body, where, call)
   ok <- vapply(rows, function(r) .sportpress_is_int(r$order), logical(1))
   orders <- vapply(rows, function(r) if (.sportpress_is_int(r$order)) r$order else NA_integer_, integer(1))
@@ -587,8 +584,12 @@
   }
   for (r in rows) {
     home <- r$is_home
+    tid <- .sportpress_get_in(r, "team", "id")
+    # a period marker belongs to no side: some 2022-23 and 2023-24 games give it the home team and is_home false
+    marker <- .sportpress_same(r$event_code, .SPORTPRESS_PERIOD_MARKER)
     if (!is.logical(home) || length(home) != 1L || is.na(home) ||
-          !.sportpress_same(.sportpress_get_in(r, "team", "id"), if (home) ident$home else ident$away)) {
+          !(.sportpress_same(tid, if (home) ident$home else ident$away) ||
+              (marker && .sportpress_same(tid, if (home) ident$away else ident$home)))) {
       .sportpress_fail(paste0(where, ": out of scope: event ", .sportpress_repr(r$order), " is of a team outside game ",
                               ids$game_id), call)
     }
@@ -675,9 +676,17 @@
   }
   path <- rt[[1]]
   for (n in names(ids)) path <- sub(paste0("{", n, "}"), ids[[n]], path, fixed = TRUE)
-  if (length(rt) > 2L && isTRUE(rt[[3]])) .sportpress_game(ids$game_id, call) # an unfinished game costs one request
-  body <- .sportpress_scrub_personal(.sportpress_call(path, query, call = call))
   where <- paste0(httr2::url_parse(.SPORTPRESS_API)$hostname, path)
+  if (length(rt) > 2L && isTRUE(rt[[3]])) { # an unfinished game or another competition's costs one request
+    ident <- .sportpress_game(ids$game_id, call)
+    if (!is.null(ids$competition_id) && !.sportpress_same(ident$competition_id, ids$competition_id)) {
+      .sportpress_fail(paste0(where, ": out of scope: game ", ids$game_id, " is of competition ",
+                              .sportpress_repr(ident$competition_id)), call)
+    }
+  }
+  body <- .sportpress_call(path, query, call = call)
+  if (isTRUE(attr(body, "no_content"))) return(stats::setNames(list(), character()))
+  body <- .sportpress_scrub_personal(body)
   rt[[2]](body, ids, query, where, call)
   if (.sportpress_is_array(body)) body <- list(data = body)
   body[[.SPORTPRESS_REQUEST]] <- c(ids, query[intersect(names(query), c("competition_id", "phase_id", "title_id", "month",

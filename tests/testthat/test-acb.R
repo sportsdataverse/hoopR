@@ -209,11 +209,30 @@ test_that("a key the API keeps rejecting is a failed fetch that never names the 
   expect_false(grepl(.ACB_DEFAULT_KEY, conditionMessage(err), fixed = TRUE))
 })
 
+test_that("play codes 600 and turnover tag 1 have names and the standings are in table order", {
+  pbp <- run_case("pbp")$out
+  marker <- pbp$play_type %in% 600L
+  expect_true(any(marker))
+  expect_identical(unique(pbp$play_name[marker]), "MINUTE_MARKER")
+  expect_identical(unique(pbp$turnover_type[pbp$play_tag %in% 1L]), "TRAVELING")
+  sent <- vapply(acb_json(REQUESTS$standings$fixture)$standings, function(r) r$position, 1L)
+  expect_true(is.unsorted(sent))
+  expect_identical(run_case("standings")$out$position, sort(sent))
+  page <- acb_json(REQUESTS$standings$fixture) # no position, sent as 0 or not at all: last, in the order sent
+  page$standings[[1]]$position <- 0L
+  page$standings[[3]]["position"] <- list(NULL)
+  out <- .acb_parse("standings", page)
+  expect_identical(utils::tail(out$position, 2), c(0L, NA))
+  expect_false(is.unsorted(utils::head(out$position, -2)))
+})
+
 test_that("the status vocabulary matches sdv-py", {
   local_acb(function(req) acb_resp("not found", status = 404L, ctype = "text/plain"))
   expect_error(acb_lineup(match_id = 1), class = "hoopR_no_data")
+  local_acb(function(req) httr2::response(204)) # a game outside a playoff series
+  expect_identical(vapply(acb_serie(match_id = 105401), typeof, ""), vapply(run_case("serie")$out, typeof, ""))
   local_acb(function(req) httr2::response(204))
-  expect_error(acb_serie(match_id = 105401), class = "hoopR_no_data", regexp = "204")
+  expect_identical(nrow(acb_serie(match_id = 105401)), 0L)
   local_acb(function(req) acb_resp('{"title":"Bad Request","status":400}', 400L, "application/problem+json"))
   expect_error(acb_team_leaders(club_id = 2, number_of_players = 0), class = "hoopR_bad_request", regexp = "HTTP 400")
   local_acb(function(req) acb_resp("{}", 422L))

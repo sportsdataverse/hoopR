@@ -8,6 +8,9 @@
   "* Unofficial: the JSON proxy behind nbl.com.au (not an API the NBL documents or supports). The terms of use were not reviewed; check them before you republish the data.",
   "* Gated by a referer, not a key: every request carries Origin / Referer set to nbl.com.au (the runtime sends them); without them the host answers 403 MISSING_API_KEY, which is raised as `hoopR_asset_fetch`.",
   "* Fills a hole in ESPN: ESPN's nbl feed has box scores but no plays for the 2025-26 NBL season (the stats provider changed from Genius Sports to Sportradar DataCore that year). nbl_rosetta_match_pbp has the full event log with shot x/y for 2025-26 and, in the same shape, back to 2011-12 (WNBL about 2014-15). Matches from 1979 have box scores only.",
+  "* Older plays are thinner. NBL: many plays name no player or team in 2011-12 (about half) and 2012-13 (about a fifth), and the matches sampled in 2023-24 had no plays. NBL1: from 2021 to 2024 no play names a team, and the only player key is rosetta_player_id, which does not match the box score's ids.",
+  "* Plays are sorted on period, then action_id. Some 2016-17 matches list plays twice; repeats are kept once.",
+  "* A season's matches can hold a preseason exhibition of another of the three leagues; up to two of them (or 1% of the page) are dropped.",
   "* One host serves three organizations; pass org='nbl' (default), 'wnbl' or 'nbl1'. NBL1 is the second tier (men's and women's conferences, calendar-year seasons).",
   "* Season = the END year (2026 = 2025-26) everywhere. Rosetta's own year is the START year for the NBL and WNBL from 1998-99 and a calendar year for NBL1 and the 1979-1997 winter seasons; the runtime maps it. Year 1998 holds two seasons (calendar 1998 and 1998-99).",
   "* Ids: `<entity>`_id columns are DataCore ids (UUID v1; join on them), rosetta_`<entity>`_id Rosetta's own. match_id is the DataCore fixture id every match route is keyed on.",
@@ -17,7 +20,8 @@
   "season id, an org or season type with nothing, or no season in progress); `hoopR_asset_fetch`",
   "for the 403 gate body, a stub or error envelope, a page cut by Rosetta's path cache, a body for",
   "another org, season or entity than the one asked for, or any other failed fetch;",
-  "`hoopR_bad_request` for an unknown `org` / `season_type`, a malformed id, or HTTP 400 / 422."
+  "`hoopR_bad_request` for an unknown `org` / `season_type`, a malformed id, or HTTP 400 / 422.",
+  "An HTTP 204 or 205 is a frame with zero rows."
 )
 
 #' @title
