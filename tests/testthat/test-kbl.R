@@ -358,8 +358,10 @@ test_that("a game that is not final, or a body for another game, is hoopR_asset_
   expect_error(kbl_game_leaders(GM), "not an object", class = "hoopR_asset_fetch")
 })
 
-test_that("every shooter gets the club that the box score has him in", {
+test_that("a shooter gets the club that the box score has him in", {
   right <- kbl_run_case("kbl_shots")$out
+  track <- kbl_run_case("kbl_score_track")$out
+  leaders <- kbl_run_case("kbl_game_leaders")$out
   chart <- kbl_body(KBL_GAME[[5]])
   first <- chart$shootLog[[1]]$tcode
   teams <- unique(vapply(chart$shootLog, function(r) r$tcode, ""))
@@ -368,8 +370,10 @@ test_that("every shooter gets the club that the box score has him in", {
     chart$shootLog[[1]]$tcode <- wrong
     local_kbl(game_routes(`/match/S47G01N49/match-chart` = chart))
     expect_identical(kbl_shots(GM)$team_code, right$team_code)
+    # these two show no shooter, but the same answer is checked, so a former club must not refuse them
+    expect_identical(c(kbl_score_track(GM)), c(track))
+    expect_identical(c(kbl_game_leaders(GM)), c(leaders))
   }
-  expect_gt(nrow(kbl_score_track(GM)), 0L)
   # a chart without a box score is an incomplete answer, not "no data"
   local_kbl(game_routes(`/match/S47G01N49/player-stat` = list()))
   err <- tryCatch(kbl_shots(GM), error = identity)

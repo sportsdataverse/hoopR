@@ -112,20 +112,20 @@ the sections below.
   call instead of once per node, so `pleague_pbp()` for one game takes about 2 s of CPU
   instead of 4 s. The output is unchanged.
 * `cba_*()` works again. The CBA host stopped accepting POST in autumn 2026, so every route is now a GET. An empty record
-  in a list answer gives no row.
+  in a list answer gives no row. `CBA_DIRECT=1` uses no proxy, even when one is set.
 * `pleague_standings()`, `pleague_stat_player()`, `pleague_player()` and `pleague_player_seasons()` read the page layouts the
   site switched to in late 2026, next to the older ones.
-* `kbl_shots()`, `kbl_score_track()` and `kbl_game_leaders()` take each player's club from the box score, because the shot
-  chart can file a player under a former club. That is one more request per game. `clock_seconds_left` of `kbl_pbp()` is
-  `NA` when the site gives more time than the period has.
-* `bleague_schedule()` reads days with upcoming games, canceled games, All-Star teams or a team not decided yet, and an event that
-  the season does not hold is `hoopR_no_data`. Foul codes 20, 21, 91, 93 and 94 of `bleague_pbp()` have names.
+* `kbl_shots()` takes each shooter's club from the box score, because the shot chart can file a player under a former club.
+  `kbl_score_track()` and `kbl_game_leaders()` no longer refuse such a game. Each of the three makes one more request per
+  call. `clock_seconds_left` of `kbl_pbp()` is `NA` when the site gives more time than the period has.
+* `bleague_schedule()` reads days with upcoming games, canceled games, All-Star teams or a team not decided yet, and an
+  event that the season does not hold is `hoopR_no_data`. Foul codes 20, 21, 91, 93 and 94 of `bleague_pbp()` have names.
 * `easl_pbp()` gains `clock` and `clock_seconds`, the time left in the period. The server sends it since late 2026.
-* An HTTP 400 or 422 of the KBL and EASL servers is `hoopR_bad_request`, as in every other family. It was
+* An HTTP 400 or 422 of the KBL and EASL servers is `hoopR_bad_request`, as in most other families. It was
   `hoopR_asset_fetch`.
-* An answer that is only an error code and a message, or a bare JSON value, is refused (`hoopR_asset_fetch`; a code 404 is
-  `hoopR_no_data`) even when it comes with HTTP 200, in every family that answers plain JSON. So is a B.LEAGUE page that is
-  not HTML.
+* In most international families an answer that is only an error code and a message is refused as that HTTP status would be,
+  and a bare JSON value as a failed fetch (`hoopR_asset_fetch`), even when it comes with HTTP 200. So is a B.LEAGUE page
+  that is not HTML.
 
 ### **EuroLeague and EuroCup (`euroleague_*`)**
 

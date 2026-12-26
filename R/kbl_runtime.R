@@ -14,7 +14,7 @@
 #   (`a` = "009") of the last period. The first call for a game fetches its header (and for such a game its
 #   text-cast) once; the final game's context is cached for the session (`.kbl_clear_cache()`).
 # * Scope: a body must be the one asked for (header gmkey; text-cast teams, periods and end row; box points that add
-#   up to the header's; shot teams (every shooter gets the club that the box score has him in, one more request: the
+#   up to the header's; shot teams (a shooter gets the club that the box score has him in, one more request: the
 #   chart can file a player under his former club, also when that is the other club of the game) and a score chart that
 #   ends on the final score; standings, bracket and round-MVP season codes; team-track rounds inside the season;
 #   schedule dates inside the window), else `hoopR_asset_fetch`.

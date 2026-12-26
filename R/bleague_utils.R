@@ -210,7 +210,11 @@
 
 #' A page's document. The bytes, never the string: `read_html()` opens a string without `<` as a file or URL.
 #' @noRd
-.bleague_dom <- function(html) rvest::read_html(charToRaw(enc2utf8(html)), encoding = "UTF-8")
+.bleague_dom <- function(html) {
+  doc <- rvest::read_html(charToRaw(enc2utf8(html)), encoding = "UTF-8")
+  if (!inherits(doc, "xml_node")) .bleague_not_parsed("no HTML element on the page") # only a comment, for one
+  doc
+}
 
 #' The object a game_detail page assigns to `_contexts_s3id.data` (sportsdataverse-py `_embed_context`).
 #' @noRd

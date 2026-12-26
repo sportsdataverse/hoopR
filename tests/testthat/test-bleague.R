@@ -308,7 +308,7 @@ test_that("B.LEAGUE retries HTTP 500 three times, each attempt throttled", {
 test_that("a B.LEAGUE page that is only a file name or a word is refused, never opened", {
   held <- withr::local_tempfile(fileext = ".html")
   writeBin(charToRaw(enc2utf8(SCHEDULE_HTML)), held)
-  for (page in list(gsub("\\\\", "/", held), "null", "5")) {
+  for (page in list(gsub("\\\\", "/", held), "null", "5", "<!-- x -->")) {
     local_bleague_site(bleague_handler(pages = list(schedule = page, standings = page)))
     bleague_expect_error(bleague_schedule(2026, 1, 10, 4), "not the page asked for", "hoopR_asset_fetch")
     bleague_expect_error(bleague_standings(2026, 1), "not the page asked for", "hoopR_asset_fetch")
