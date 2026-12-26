@@ -46,7 +46,7 @@ the season data into a database.}
 \item{tablename}{The name of the data table within the database}
 }
 \value{
-A \code{hoopR_data} tibble with one row per game, team and period.
+A \code{hoopR_data} tibble with one row per game, team and period. When both \code{dbConnection} and \code{tablename} are supplied, the rows are appended to that table and \code{NULL} is returned instead.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
@@ -66,7 +66,7 @@ A \code{hoopR_data} tibble with one row per game, team and period.
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "load_ncaa_mbb_linescore")} for the column table.}
 
-A \code{hoopR_data} tibble with one row per game, statistic and period.
+A \code{hoopR_data} tibble with one row per game, statistic and period. When both \code{dbConnection} and \code{tablename} are supplied, the rows are appended to that table and \code{NULL} is returned instead.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
@@ -86,7 +86,7 @@ A \code{hoopR_data} tibble with one row per game, statistic and period.
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "load_ncaa_mbb_team_stats")} for the column table.}
 
-A \code{hoopR_data} tibble with one row per game and official.
+A \code{hoopR_data} tibble with one row per game and official. When both \code{dbConnection} and \code{tablename} are supplied, the rows are appended to that table and \code{NULL} is returned instead.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
@@ -103,9 +103,9 @@ A \code{hoopR_data} tibble with one row per game and official.
 release: the points each team scored in each period, from the
 stats.ncaa.org box score of each men's college basketball game. \code{final},
 \code{game_date}, \code{venue} and \code{attendance} repeat on every row of a game, so
-take one row per team before adding them up. Seasons start at 2027
-(2026-27), the first one published, and hold only the games whose page has
-been captured.
+take one row per team before adding up \code{final}, and one per game before
+adding up \code{attendance}. Seasons start at 2027 (2026-27), the first one
+published, and hold only the games whose page has been captured.
 
 \code{load_ncaa_mbb_team_stats()} loads the \code{ncaa_mbb_team_stats}
 release: both teams' statistics for the whole game and by period, from the

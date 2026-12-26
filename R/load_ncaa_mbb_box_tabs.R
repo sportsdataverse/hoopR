@@ -11,16 +11,16 @@ NULL
 #'   release: the points each team scored in each period, from the
 #'   stats.ncaa.org box score of each men's college basketball game. `final`,
 #'   `game_date`, `venue` and `attendance` repeat on every row of a game, so
-#'   take one row per team before adding them up. Seasons start at 2027
-#'   (2026-27), the first one published, and hold only the games whose page has
-#'   been captured.
+#'   take one row per team before adding up `final`, and one per game before
+#'   adding up `attendance`. Seasons start at 2027 (2026-27), the first one
+#'   published, and hold only the games whose page has been captured.
 #' @param seasons A vector of 4-digit years, the season's **END** year (2027 = 2026-27).
 #'   Published coverage starts at 2027. Pass `seasons = TRUE` for every published season.
 #' @param ... Additional arguments passed to an underlying function that writes
 #'   the season data into a database.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
-#' @eval .returns_rd("load_ncaa_mbb_linescore", unit = "game, team and period")
+#' @eval .returns_rd("load_ncaa_mbb_linescore", unit = "game, team and period", db = TRUE)
 #' @source The `ncaa_mbb_linescore` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_linescore>, published by <https://github.com/sportsdataverse/ncaa-mbb-hoops-data>.
 #' @export
 #' @family NCAA MBB loader functions
@@ -53,7 +53,7 @@ load_ncaa_mbb_linescore <- function(seasons = most_recent_mbb_season(), ...,
 #'   rows whose `stat` ends in `OT` until the file is rebuilt. Seasons start at
 #'   2027 (2026-27), the first one published, and hold only the games whose
 #'   page has been captured.
-#' @eval .returns_rd("load_ncaa_mbb_team_stats", unit = "game, statistic and period")
+#' @eval .returns_rd("load_ncaa_mbb_team_stats", unit = "game, statistic and period", db = TRUE)
 #' @source The `ncaa_mbb_team_stats` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_team_stats>, published by <https://github.com/sportsdataverse/ncaa-mbb-hoops-data>.
 #' @export
 #' @family NCAA MBB loader functions
@@ -83,7 +83,7 @@ load_ncaa_mbb_team_stats <- function(seasons = most_recent_mbb_season(), ...,
 #'   list, which goes back further and has ESPN's own official ids. Seasons
 #'   start at 2027 (2026-27), the first one published, and hold only the games
 #'   whose page has been captured.
-#' @eval .returns_rd("load_ncaa_mbb_officials", unit = "game and official")
+#' @eval .returns_rd("load_ncaa_mbb_officials", unit = "game and official", db = TRUE)
 #' @source The `ncaa_mbb_officials` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_officials>, published by <https://github.com/sportsdataverse/ncaa-mbb-hoops-data>.
 #' @export
 #' @family NCAA MBB loader functions
