@@ -283,7 +283,8 @@ test_that("a player listed under two shirt numbers is one row; any other second 
   b <- body
   b$GameTeams[[1]]$Players[[1]]$PersonID <- list(1L)
   local_vtb(stats::setNames(list(b), path))
-  expect_s3_class(vtb_infobasket_box_score(G), "hoopR_data")
+  expect_warning(out <- vtb_infobasket_box_score(G), "a list or object in person_id")
+  expect_type(out$person_id, "integer")
 })
 
 test_that("pre-2022-23 games have a box score but no plays: the pbp frame is zero-row with the documented columns", {
@@ -570,6 +571,20 @@ test_that("ids sent as text or with decimals keep the player and the team", {
       }
       expect_identical(frames(r), want)
     }
+  }
+})
+
+test_that("a box score's person ids are integers however the feed spells one of them", {
+  raw <- vtb_body("online_921391.json.gz")
+  box <- function(r) .vtb_finish(.vtb_shapers$vtb_infobasket_box_score(r), "vtb_infobasket_box_score")
+  want <- box(raw)
+  expect_type(want$person_id, "integer")
+  first <- raw$GameTeams[[1]]$Players[[1]]
+  text <- utils::modifyList(first, list(PersonID = paste0(first$PersonID, ".0")))
+  for (entries in list(list(text), list(first, text), list(text, first))) {
+    r <- raw
+    r$GameTeams[[1]]$Players <- c(entries, raw$GameTeams[[1]]$Players[-1])
+    expect_identical(box(r), want)
   }
 })
 

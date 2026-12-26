@@ -580,6 +580,7 @@
       for (p in .vtb_once(.vtb_rows(t[["Players"]]))) {
         row <- .vtb_merge(list(game_id = gid, team_id = .vtb_g(t, "TeamID"),
                                is_home = .vtb_is_one(t[["TeamNumber"]])), .vtb_flat(p, birth = TRUE))
+        row[["person_id"]] <- .vtb_id(p[["PersonID"]])
         out[[length(out) + 1L]] <- .vtb_tidy(row, counts = TRUE)
       }
     }
