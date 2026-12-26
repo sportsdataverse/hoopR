@@ -419,7 +419,7 @@
     if (is.integer(x)) return(x)
     if (is.logical(x)) return(as.integer(x))
     num <- if (is.character(x)) {
-      if (!all(grepl("^[+-]?[0-9]+$", x[ok]))) return(NULL)
+      if (!all(grepl("^[+-]?[0-9]+([.]0+)?$", x[ok]))) return(NULL) # "12.0" is 12; other text stays text
       as.numeric(x)
     } else x
     if (any(num[ok] != round(num[ok]))) return(NULL) # a fractional number is not an id

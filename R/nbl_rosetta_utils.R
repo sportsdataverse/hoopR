@@ -832,7 +832,7 @@
   out
 }
 
-#' polars String -> Int64 (non-strict): an integer literal or null ("3.0" is null).
+#' polars String -> Int64 (non-strict): a whole number ("3" or "3.0") or null.
 #' @noRd
 .nbl_str_int <- function(x) {
   ok <- !is.na(x) & grepl("^[+-]?[0-9]+(\\.0+)?$", x)

@@ -286,3 +286,15 @@ test_that("an id sent as a list is NA with a warning", {
   expect_warning(got <- .fiba_gamepage_parse("shots", p), "a list or object in action_code")
   expect_identical(nrow(got), nrow(want$shots) - 1L)
 })
+
+test_that("a whole number sent as text with a decimal is that number, and other text stays text", {
+  page <- jsonlite::read_json(gp_fx("fiba_gamepage", "page_elw2025.json"))
+  want <- .fiba_gamepage_parse("box_players", page)
+  made <- as.integer(page$gameDetails$c[[1]]$Children[[1]]$Stats$FTM)
+  p <- page
+  p$gameDetails$c[[1]]$Children[[1]]$Stats$FTM <- paste0(made, ".0")
+  expect_identical(.fiba_gamepage_parse("box_players", p), want)
+  expect_identical(.fiba_cast(c("5.0", "3", NA), "i"), c(5L, 3L, NA))
+  expect_null(.fiba_cast(c("5.5", "3"), "i"))
+  expect_null(.fiba_cast(c("DNP", "3"), "i"))
+})

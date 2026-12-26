@@ -438,7 +438,7 @@ test_that("one odd value in the plays costs that value, not the table", {
   for (same in list(as.character(id), paste0(id, ".0"), as.double(id))) expect_identical(read("action_id", same), want)
   expect_identical(read("period", as.character(period)), want)
   for (odd in list("x", id + 0.5, paste0(id, ".5"))) {
-    expect_warning(got <- read("action_id", odd), "1 action_id value is not a whole number")
+    expect_warning(got <- read("action_id", odd), "1 action_id value is not a whole\\s+number")
     expect_identical(c(nrow(got), sum(is.na(got$action_id))), c(nrow(want), 1L + sum(is.na(want$action_id))))
   }
   for (key in c("action_id", "period", "action_type")) for (odd in list(list(1L, 2L), list(a = 1L))) {
@@ -456,7 +456,7 @@ test_that("one odd value in the plays costs that value, not the table", {
   sent <- which(vapply(plays, function(e) identical(e$action_id, want$action_id[n]), NA))[1]
   r <- raw
   r$data[[1]]$play_by_play[[sent]]$player$jersey_number <- list(1L, 2L)
-  expect_warning(got <- .nbl_rosetta_parse(r, "match_pbp"), "a list or object in jersey_number")
+  expect_warning(got <- .nbl_rosetta_parse(r, "match_pbp"), "a list or object in\\s+jersey_number")
   expect_identical(got$jersey_number, replace(want$jersey_number, n, NA))
 })
 
