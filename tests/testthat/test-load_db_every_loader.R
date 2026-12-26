@@ -53,7 +53,8 @@ test_that("seasons = TRUE asks for every season, once each and up to the latest"
   whole <- c("load_mbb_team_group_seasons", "load_nba_team_group_seasons")
   # published for one season so far, so there is no second file to ask for
   one_season <- c("load_nba_depthcharts", "load_nba_stats_game_report_moments",
-                  "load_nba_stats_game_report_shots", "load_nba_stats_game_report_spotlights")
+                  "load_nba_stats_game_report_shots", "load_nba_stats_game_report_spotlights",
+                  "load_ncaa_mbb_linescore", "load_ncaa_mbb_team_stats", "load_ncaa_mbb_officials")
   by_season <- Filter(function(fn) "seasons" %in% names(formals(fn)), db_loaders())
   for (fn in setdiff(by_season, whole)) {
     log <- local_release_reader()

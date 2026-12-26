@@ -384,6 +384,10 @@ the sections below.
   (transition, second-chance, points-off-turnover and shot-zone splits by
   game), and `load_nba_shot_lineups()` (every NBA shot since 1996-97 with the
   ten players on the court).
+* `load_ncaa_mbb_linescore()`, `load_ncaa_mbb_team_stats()` and `load_ncaa_mbb_officials()`
+  read three new releases of stats.ncaa.org men's college basketball games: points by
+  period, both teams' statistics by period, and the officials who worked each game. The
+  first season is 2027 (2026-27). The Python twins have the same names.
 * `load_ncaa_mbb_blended_rating()` reads the new `ncaa_mbb_blended_rating` release: one
   rating per men's college basketball player per season, 2013 onward, in points
   per 100 possessions against an average Division I player, from the box score

@@ -26,3 +26,9 @@ game), downloaded 2026-12-22 and written with polars, so each column keeps the p
 first three rows of the season-2026 files that `data-raw/basketball_derived/build.py` in sportsdataverse-data built
 from the published releases on 2026-12-25, before the tags' first publish. Ids are whole numbers there, except the
 league's own `game_id` in the shot lineups, which is text (its leading zeros matter).
+
+## The stats.ncaa.org box score tabs
+
+`ncaa_mbb_linescore.rds` (every period of the first game of 11,326 rows), `ncaa_mbb_team_stats.rds` (three rows of
+that game and one overtime row, of 230,637) and `ncaa_mbb_officials.rds` (that game's officials, of 8,128) are slices of
+the released season-2027 files, downloaded 2026-12-26. Every id is text there.

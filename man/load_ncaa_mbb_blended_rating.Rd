@@ -77,6 +77,7 @@ not updated daily.
 }
 \seealso{
 Other NCAA MBB loader functions:
+\code{\link[=load_ncaa_mbb_linescore]{load_ncaa_mbb_linescore()}},
 \code{\link[=load_ncaa_mbb_metric_curves]{load_ncaa_mbb_metric_curves()}},
 \code{\link[=load_ncaa_mbb_pbp]{load_ncaa_mbb_pbp()}}
 }

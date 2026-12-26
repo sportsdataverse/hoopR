@@ -65,6 +65,8 @@ full list of changes is in NEWS.md. The main additions:
   ESPN depth charts, current impact), one for each data release that had no
   hoopR loader. Each returns its documented column order, whichever release
   file it reads first.
+* `load_ncaa_mbb_linescore()`, `load_ncaa_mbb_team_stats()` and `load_ncaa_mbb_officials()`:
+  points by period, team statistics and officials of men's college basketball games.
 * `load_ncaa_mbb_blended_rating()`: men's college basketball players rated by season, from
   the box score and on-court results together, 2013 onward.
 * Four loaders for three new NBA releases: shooting by zone, tracked shots and
@@ -130,7 +132,7 @@ full list of changes is in NEWS.md. The main additions:
   `rlang::check_installed()`, to read 64-bit integer columns).
 * The package now ships its `inst/CITATION` file, and three new datasets:
   `parameter_descriptions` (10 KB), `mbb_team_names` (6 KB) and
-  `return_columns` (288 KB, xz): the returned columns of 1,035 functions.
+  `return_columns` (288 KB, xz): the returned columns of 1,038 functions.
   The NBA and ESPN/NCAA men's college basketball help pages keep their
   column tables; the pages of the other 657 functions (647 whose tables
   moved there, and ten new wrappers) point to `return_columns` instead.
