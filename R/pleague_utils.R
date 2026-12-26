@@ -293,7 +293,7 @@
 }
 
 # ---------------------------------------------------------------------------
-# Page records (sportsdataverse-py pleague_parsers.record_for and the refs capture shapes)
+# Page records (sportsdataverse-py pleague_parsers.record_for and its capture record shapes)
 # ---------------------------------------------------------------------------
 
 .PLEAGUE_PHASES <- c("before-today", "is-today", "is-future")
@@ -769,6 +769,10 @@ names(.PLEAGUE_OBSERVED)[names(.PLEAGUE_OBSERVED) == " "] <- ""
 
 .PLEAGUE_STANDINGS_HEADER <- c("\u6392\u884c", "\u7403\u968a", "\u5df2\u8cfd GP", "\u52dd W", "\u6557 L", "\u52dd\u7387 PCT", "\u52dd\u5dee", "\u5e73\u5747\u5f97\u5206",
                                "\u5e73\u5747\u5931\u5206", "\u5e73\u5747\u5206\u5dee", "\u4e3b\u5834", "\u5ba2\u5834", "\u9023\u52dd\u9023\u6557", "\u8fd110\u5834\u6bd4\u8cfd")
+# The bilingual board layout the site serves since late 2026: each header cell carries an English and a Chinese
+# span, and the table class is `plg-board-table`. Same 14 columns, same order, same row cells.
+.PLEAGUE_STANDINGS_HEADER_BOARD <- c("RK\u6392\u884c", "TEAM\u7403\u968a", "GP\u5df2\u8cfd", "W\u52dd", "L\u6557", "PCT\u52dd\u7387", "GB\u52dd\u5dee", "PPG\u5f97\u5206",
+                                     "OPP\u5931\u5206", "DIFF\u5206\u5dee", "HOME\u4e3b\u5834", "AWAY\u5ba2\u5834", "STRK\u9023\u52dd\u6557", "L10\u8fd110\u5834")
 
 .pleague_th_texts <- function(table) {
   vapply(.pleague_findall(.pleague_need(.pleague_find(table, "thead"), "thead"), "th"), .pleague_text, "")
@@ -779,9 +783,10 @@ names(.PLEAGUE_OBSERVED)[names(.PLEAGUE_OBSERVED) == " "] <- ""
   m <- .pleague_match("^([0-9]{4}-[0-9]{2}) \u6230\u7e3e", .pleague_text(.pleague_need(.pleague_find(root, "title"), "title")))
   if (is.null(m)) .pleague_refuse("layout drift: standings title")
   .pleague_check("season", m[2], season)
-  table <- .pleague_need(.pleague_find(root, "table", "team_ranking"), "standings table")
+  table <- .pleague_find(root, "table", "team_ranking") %||% .pleague_find(root, "table", "plg-board-table")
+  table <- .pleague_need(table, "standings table")
   head <- .pleague_th_texts(table)
-  if (!identical(head, .PLEAGUE_STANDINGS_HEADER)) {
+  if (!identical(head, .PLEAGUE_STANDINGS_HEADER) && !identical(head, .PLEAGUE_STANDINGS_HEADER_BOARD)) {
     .pleague_refuse(sprintf("layout drift: standings header [%s]", paste(head, collapse = ", ")))
   }
   rows <- list()
@@ -805,7 +810,7 @@ names(.PLEAGUE_OBSERVED)[names(.PLEAGUE_OBSERVED) == " "] <- ""
     )
   }
   if (!length(rows)) .pleague_refuse("zero standings rows", empty = TRUE)
-  last_n <- .pleague_match("\u8fd1([0-9]+)\u5834\u6bd4\u8cfd", head[length(head)])
+  last_n <- .pleague_match("\u8fd1([0-9]+)\u5834", head[length(head)])
   list(season = season, season_sdv = .pleague_season_end_year(season),
        last_n = if (is.null(last_n)) NA_integer_ else as.integer(last_n[2]), team_count = length(rows), teams = rows)
 }
@@ -816,6 +821,25 @@ names(.PLEAGUE_OBSERVED)[names(.PLEAGUE_OBSERVED) == " "] <- ""
 .PLEAGUE_STAT_KEYS <- c("jersey", "team_zh", "games", "minutes", "fg2_made", "fg2_att", "fg2_pct", "fg3_made",
                         "fg3_att", "fg3_pct", "ft_made", "ft_att", "ft_pct", "points", "reb_off", "reb_def", "reb",
                         "ast", "stl", "blk", "tov", "pf")
+# The bilingual layout the site serves since late 2026: a rank cell first, the player link in a `td`, points moved
+# up, each shot type led by a "made-attempted" cell (skipped: its parts follow it), and rebounds before the
+# offensive / defensive split. `NA` marks a cell the record does not keep.
+.PLEAGUE_STAT_HEADER_BOARD <- c("#\u6392\u540d", "PLAYER\u7403\u54e1", "NO\u80cc\u865f", "TEAM\u7403\u968a", "GP\u51fa\u8cfd", "MIN\u6642\u9593", "PTS\u5f97\u5206",
+                                "2PT\u4e8c\u5206", "2PM\u4e8c\u5206\u547d\u4e2d", "2PA\u4e8c\u5206\u51fa\u624b", "2PT%\u4e8c\u5206%",
+                                "3PT\u4e09\u5206", "3PM\u4e09\u5206\u547d\u4e2d", "3PA\u4e09\u5206\u51fa\u624b", "3PT%\u4e09\u5206%",
+                                "FT\u7f70\u7403", "FTM\u7f70\u7403\u547d\u4e2d", "FTA\u7f70\u7403\u51fa\u624b", "FT%\u7f70\u7403%",
+                                "REB\u7c43\u677f", "OREB\u653b\u677f", "DREB\u9632\u677f", "AST\u52a9\u653b", "STL\u6284\u622a", "BLK\u963b\u653b", "TO\u5931\u8aa4", "PF\u72af\u898f")
+.PLEAGUE_STAT_KEYS_BOARD <- c(NA, NA, "jersey", "team_zh", "games", "minutes", "points", NA, "fg2_made", "fg2_att",
+                              "fg2_pct", NA, "fg3_made", "fg3_att", "fg3_pct", NA, "ft_made", "ft_att", "ft_pct", "reb",
+                              "reb_off", "reb_def", "ast", "stl", "blk", "tov", "pf")
+
+#' A stat cell's `data-total` / `data-avg`. A blank or a dash is the site's null; no attribute is drift.
+#' @noRd
+.pleague_data <- function(td, attr, what) {
+  v <- .pleague_attr(td, attr)
+  if (is.na(v)) .pleague_refuse(sprintf("layout drift: the %s cell has no %s", what, attr))
+  v
+}
 
 .pleague_stat_player_record <- function(html, season, stage_sn) {
   root <- .pleague_dom(html)
@@ -831,25 +855,28 @@ names(.PLEAGUE_OBSERVED)[names(.PLEAGUE_OBSERVED) == " "] <- ""
   .pleague_check("stage select", sel[["stage_sn"]], as.character(stage_sn))
   table <- .pleague_need(.pleague_find(root, "table", id = "main-table"), "main-table")
   head <- gsub(.PLEAGUE_WS, "", .pleague_th_texts(table), perl = TRUE)
-  if (!identical(head, .PLEAGUE_STAT_HEADER)) {
+  board <- identical(head, .PLEAGUE_STAT_HEADER_BOARD)
+  if (!board && !identical(head, .PLEAGUE_STAT_HEADER)) {
     .pleague_refuse(sprintf("layout drift: stat-player header [%s]", paste(head, collapse = ", ")))
   }
+  keys <- if (board) .PLEAGUE_STAT_KEYS_BOARD else .PLEAGUE_STAT_KEYS
   players <- list()
   for (tr in .pleague_findall(.pleague_need(.pleague_find(table, "tbody"), "tbody"), "tr")) {
-    th <- .pleague_need(.pleague_find(tr, "th"), "player cell")
-    a <- .pleague_need(.pleague_find(th, "a"), "player link")
-    pid <- .pleague_full("/player/([A-Za-z0-9]+)", .pleague_or(.pleague_attr(a, "href"), ""))
     tds <- .pleague_kids(tr, "td")
-    if (is.null(pid) || length(tds) != length(.PLEAGUE_STAT_KEYS)) .pleague_refuse("layout drift: stat-player row")
+    cell <- if (board && length(tds) > 1L) tds[[2]] else .pleague_need(.pleague_find(tr, "th"), "player cell")
+    a <- .pleague_need(.pleague_find(cell, "a"), "player link")
+    pid <- .pleague_full("/player/([A-Za-z0-9]+)", .pleague_or(.pleague_attr(a, "href"), ""))
+    if (is.null(pid) || length(tds) != length(keys)) .pleague_refuse("layout drift: stat-player row")
     rec <- list(name_zh = .pleague_text(a), player_page_id = pid[2])
-    for (k in seq_along(.PLEAGUE_STAT_KEYS)) {
-      key <- .PLEAGUE_STAT_KEYS[k]
-      td <- tds[[k]]
-      avg <- .pleague_attr(td, "data-avg")
-      tot <- .pleague_attr(td, "data-total")
+    for (key in .PLEAGUE_STAT_KEYS) { # the record keeps the original column order on either layout
+      td <- tds[[match(key, keys)]]
       if (key %in% c("jersey", "team_zh")) {
         rec[[key]] <- .pleague_text(td)
-      } else if (key %in% c("games", "fg2_pct", "fg3_pct", "ft_pct")) {
+        next
+      }
+      avg <- .pleague_data(td, "data-avg", key)
+      tot <- .pleague_data(td, "data-total", key)
+      if (key %in% c("games", "fg2_pct", "fg3_pct", "ft_pct")) {
         rec[[key]] <- if (key == "games") .pleague_int_text(avg) else .pleague_num_text(avg)
         if (!identical(avg, tot)) .pleague_refuse(sprintf("layout drift: %s avg '%s' != total '%s'", key, avg, tot))
       } else {
@@ -911,8 +938,130 @@ names(.PLEAGUE_OBSERVED)[names(.PLEAGUE_OBSERVED) == " "] <- ""
   out
 }
 
+# The "player hero" page the site serves since late 2026: the bio sits in `k` / `v` chips, and each competition's
+# season table (`plg-career-table`, `easl-career-table`) is one table whose cells carry both the season total
+# (`data-total`) and the per-game average (`data-avg`).
+.PLEAGUE_CAREER_HEAD_BOARD <- c("SEASON\u8cfd\u5b63", "GP\u51fa\u8cfd", "MIN\u4e0a\u5834\u6642\u9593", "PTS\u5f97\u5206",
+                                "2PT\u4e8c\u5206", "2PM\u4e8c\u5206\u547d\u4e2d", "2PA\u4e8c\u5206\u51fa\u624b", "2PT%\u4e8c\u5206%",
+                                "3PT\u4e09\u5206", "3PM\u4e09\u5206\u547d\u4e2d", "3PA\u4e09\u5206\u51fa\u624b", "3PT%\u4e09\u5206%",
+                                "FT\u7f70\u7403", "FTM\u7f70\u7403\u547d\u4e2d", "FTA\u7f70\u7403\u51fa\u624b", "FT%\u7f70\u7403%",
+                                "REB\u7c43\u677f", "AST\u52a9\u653b", "STL\u6284\u622a", "BLK\u963b\u653b", "TO\u5931\u8aa4", "PF\u72af\u898f")
+.PLEAGUE_CAREER_KEYS_BOARD <- c("season", "games", "minutes", "points", NA, "fg2_made", "fg2_att", "fg2_pct", NA,
+                                "fg3_made", "fg3_att", "fg3_pct", NA, "ft_made", "ft_att", "ft_pct", "reb", "ast",
+                                "stl", "blk", "tov", "pf")
+.PLEAGUE_BIO_BOARD <- stats::setNames(
+  c("height", "weight", "birthday", "birthplace", "status_zh", "nickname"),
+  c("\u8eab\u9ad8", "\u9ad4\u91cd", "\u751f\u65e5", "\u51fa\u751f\u5730", "\u8eab\u4efd", "\u7dbd\u865f")
+)
+
+#' One competition's season rows from a hero-page career table; `attr` is `data-total` or `data-avg`.
+#' @noRd
+.pleague_career_rows_board <- function(table, pid, attr) {
+  if (is.null(table)) return(list())
+  head <- .pleague_th_texts(table)
+  if (!identical(head, .PLEAGUE_CAREER_HEAD_BOARD)) {
+    .pleague_refuse(sprintf("layout drift: player career header [%s]", paste(head, collapse = ", ")))
+  }
+  out <- list()
+  for (tr in .pleague_findall(.pleague_need(.pleague_find(table, "tbody"), "tbody"), "tr")) {
+    tds <- .pleague_kids(tr, "td")
+    # A one-cell row is refused too: the page's unfinished tables read "loading...", and skipping one would read an
+    # unfinished page as a player with no seasons.
+    if (length(tds) != length(.PLEAGUE_CAREER_KEYS_BOARD)) {
+      .pleague_refuse(sprintf("layout drift: player career row '%s'", substr(.pleague_text(tr), 1, 80)))
+    }
+    a <- .pleague_find(tds[[1]], "a")
+    if (is.null(a)) { # the closing career row carries no season link
+      season <- .pleague_strip(.pleague_text(tds[[1]]))
+      if (tolower(season) != "career") .pleague_refuse(sprintf("layout drift: player career row '%s'", season))
+    } else {
+      lm <- .pleague_full(.PLEAGUE_SEASON_LINK, .pleague_or(.pleague_attr(a, "href"), ""))
+      if (is.null(lm)) .pleague_refuse("layout drift: season link")
+      .pleague_check("player page id", lm[2], pid)
+      season <- lm[3]
+    }
+    cell <- function(k) .pleague_data(tds[[match(k, .PLEAGUE_CAREER_KEYS_BOARD)]], attr, paste("player", k))
+    row <- list(season = season, games = .pleague_int_text(cell("games")), minutes = cell("minutes"))
+    for (k in c("points", "reb", "ast", "stl", "blk", "tov", "pf")) row[[k]] <- .pleague_num_text(cell(k))
+    for (k in c("fg2", "fg3", "ft")) {
+      for (part in paste0(k, c("_made", "_att", "_pct"))) row[[part]] <- .pleague_num_text(cell(part))
+    }
+    out[[length(out) + 1L]] <- row
+  }
+  out
+}
+
+#' The record of a late-2026 hero player page (sportsdataverse-py `_player_record_board`).
+#' @noRd
+.pleague_player_record_board <- function(root, html, pid) {
+  sec <- .pleague_need(.pleague_find(root, "section", id = "section_player"), "player section")
+  track <- .pleague_match("trackPlayer\\('([0-9]+)'", html)
+  if (is.null(track)) .pleague_refuse("layout drift: player member id")
+  text_of <- function(tag, cls, what) .pleague_text(.pleague_need(.pleague_find(sec, tag, cls), what))
+  bio <- list()
+  chips <- c(.pleague_findall(sec, "div", "player-hero-chip"), .pleague_findall(sec, "div", "player-hero-spec"))
+  for (chip in chips) {
+    k <- .pleague_find(chip, "span", "k")
+    v <- .pleague_find(chip, "span", "v")
+    if (is.null(k) || is.null(v)) next
+    label <- .pleague_strip(sub("^.*/", "", .pleague_text(k)))
+    if (label %in% names(.PLEAGUE_BIO_BOARD)) {
+      bio[[.PLEAGUE_BIO_BOARD[[label]]]] <- .pleague_na_if_blank(.pleague_strip(.pleague_text(v)))
+    }
+  }
+  # the hero page drops the nickname chip when it is empty
+  if (length(setdiff(.PLEAGUE_BIO_BOARD, c(names(bio), "nickname")))) {
+    .pleague_refuse(sprintf("layout drift: bio fields [%s]", paste(sort(names(bio)), collapse = ", ")))
+  }
+  # The tenure line and the position tag look optional in the site's template: a missing one reads as null.
+  pos <- .pleague_find(sec, "span", "player-hero-pos")
+  tenure_p <- .pleague_find(sec, "p", "player-hero-tenure")
+  tenure <- ""
+  if (!is.null(tenure_p)) {
+    label <- .pleague_find(tenure_p, "span")
+    tenure <- .pleague_text(tenure_p)
+    if (!is.null(label) && nzchar(.pleague_text(label))) tenure <- sub(.pleague_text(label), "", tenure, fixed = TRUE)
+    tenure <- .pleague_strip(tenure)
+  }
+  exp <- .pleague_find(sec, "div", id = "player_experience")
+  bio_box <- if (!is.null(exp)) .pleague_find(exp, "div", "player-hero-bio")
+  edu <- if (is.null(bio_box)) character() else vapply(.pleague_findall(bio_box, "span"), .pleague_text, "")
+  plg <- .pleague_find(root, "table", id = "plg-career-table")
+  easl <- .pleague_find(root, "table", id = "easl-career-table")
+  if (is.null(plg)) .pleague_refuse("layout drift: no plg-career-table")
+  tables <- list(
+    season_totals = .pleague_career_rows_board(plg, pid, "data-total"),
+    season_averages = .pleague_career_rows_board(plg, pid, "data-avg"),
+    easl_season_totals = .pleague_career_rows_board(easl, pid, "data-total"),
+    easl_season_averages = .pleague_career_rows_board(easl, pid, "data-avg")
+  )
+  # Whose page it is: the season links, plus the page's own record id, the only echo when there are no season rows.
+  links <- unique(.pleague_groups(.PLEAGUE_SEASON_LINK, html))
+  ids <- unique(c(links, .pleague_groups("playerStatPage\\s*=\\s*\\{\"rid\":\"([A-Za-z0-9]+)\"", html)))
+  if (!identical(ids, pid) || (any(lengths(tables) > 0L) && !length(links))) {
+    .pleague_refuse(sprintf("out of scope: the page names player ids [%s], asked for '%s'",
+                            paste(sort(ids), collapse = ", "), pid))
+  }
+  c(list(player_page_id = pid, member_id = as.integer(track[2]),
+         name_zh = text_of("span", "player-hero-name-live", "player name"),
+         name_en = text_of("p", "player-hero-name-en", "player English name"),
+         team_zh = text_of("span", "player-hero-team", "team"),
+         team_en = text_of("span", "player-hero-team-en", "team English name"),
+         jersey = sub("^#+", "", text_of("span", "player-hero-no", "jersey")),
+         position = if (is.null(pos)) NA_character_ else .pleague_na_if_blank(.pleague_text(pos)),
+         nickname = bio$nickname %||% NA_character_, tenure = .pleague_na_if_blank(tenure),
+         height_cm = .pleague_num_text(gsub("cm", "", .pleague_or(bio$height, ""), fixed = TRUE)),
+         weight_kg = .pleague_num_text(gsub("kg", "", .pleague_or(bio$weight, ""), fixed = TRUE)),
+         birthday = bio$birthday, birthplace_zh = bio$birthplace, status_zh = bio$status_zh,
+         education = as.list(edu[nzchar(edu)])),
+    tables)
+}
+
 .pleague_player_record <- function(html, pid) {
   root <- .pleague_dom(html)
+  if (!is.null(.pleague_find(root, "h1", "player-hero-name"))) { # the late-2026 hero layout
+    return(.pleague_player_record_board(root, html, pid))
+  }
   sec <- .pleague_need(.pleague_find(root, "section", id = "section_player"), "player section")
   track <- .pleague_match("trackPlayer\\('([0-9]+)'", html)
   name <- .pleague_need(.pleague_find(sec, "h1", "player_name_ch"), "player name")
