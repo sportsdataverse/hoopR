@@ -25,8 +25,11 @@ Endpoint: \verb{GET https://org.infobasket.su/Comp/GetSeasonsForTag}
 \itemize{
 \item Source: the VTB United League (vtb-league.com) and Infobasket, the Russian basketball federation's stats
 platform (org.infobasket.su). No account, key or payment is needed.
-\item Unofficial and unsupported: both hosts are keyless public JSON backends of vtb-league.com. No terms of use are
-published; robots.txt is a 404 on api.vtb-league.com and org.infobasket.su (no rules; vtb-league.com disallows
+\item Unofficial and unsupported: both hosts are keyless public JSON backends of vtb-league.com.
+\item Terms: the league publishes terms of use for vtb-league.com, in Russian
+(https://vtb-league.com/documents/ru/2023-2024/07/terms-of-use-07-2023.pdf). Read them before you use or share
+the data.
+\item Requests: robots.txt is a 404 on api.vtb-league.com and org.infobasket.su (no rules; vtb-league.com disallows
 only /wp/wp-admin/). The runtime waits at least 1 s before every request, retries included, and honors
 Retry-After on 429 / 503. No key, cookie or proxy is used.
 \item Seasons are END years (2026 = 2025-26) on both backends. Infobasket keys everything by competition id:
@@ -41,8 +44,11 @@ club-record id of the team page are other key spaces. person_id is one person ac
 are \code{hoopR_asset_fetch} (a failed fetch), never an empty frame. A body for another game, person, team, competition
 or season than the one asked for is \code{hoopR_asset_fetch} too, as is a game that is not final (box score, plays and
 header need GameStatus 1) and a partial GetTeamStats page. An empty list is \code{hoopR_no_data}.
-\item Coverage: calendars and box scores from 2009-10; play-by-play and shot x/y from 2022-23 only (earlier games give
-an empty pbp frame), officials in the line-ups from 2022-23. Shot x/y are decimeters from the basket center
+\item Players listed twice: one player under two shirt numbers is one box-score row, with the number and position the two
+entries disagree on as \code{NA}. A game that lists a player under both clubs, or twice with entries that disagree on
+anything else, is refused as a whole (\code{hoopR_asset_fetch}), play-by-play included.
+\item Coverage: calendars and box scores from 2009-10; play-by-play and shot x/y from 2022-23, and for some 2021-22 games
+(other games give an empty pbp frame), officials in the line-ups from 2022-23. Shot x/y are decimeters from the basket center
 (orientation unverified). Counting statistics are null instead of 0 on the wire (the parsers fill 0), percentages
 and averages are comma-decimal strings (the parsers return floats), the paint statistics are broken and dropped,
 and dates come in three encodings (the parsers return ISO strings; .NET instants as Moscow time with its +03:00
@@ -54,10 +60,11 @@ date, height, weight, nationality) is kept.
 key on the END-year season (sportsdataverse-py also lets a caller pass a stage CompID through params; the R wrappers do not).
 \item Errors are classed conditions, all inheriting \code{hoopR_error}: \code{hoopR_no_data} (HTTP 404, or the host has nothing
 for the request: an empty list, a v2 season with no rows, a season without team totals), \code{hoopR_bad_request} (a
-malformed id or league slug, a lang other than en or ru, or a season the competition tag does not have) and
+malformed id or league slug, a lang other than en or ru, a season the competition tag does not have, or HTTP 400
+or 422) and
 \code{hoopR_asset_fetch} (any other non-2xx, an empty or non-JSON body, an error envelope or string, a game that is not
-final or a stub, a partial or possibly truncated page, or a body for another game, person, team, competition,
-league or season). HTTP 500 is retried (neither host answers 500 for an unknown id). Wrappers raise; they never
+final or a stub, a game with conflicting entries for one player, a partial or possibly truncated page, or a body
+for another game, person, team, competition, league or season). HTTP 500 is retried (neither host answers 500 for an unknown id). Wrappers raise; they never
 warn and return empty.
 }
 }
