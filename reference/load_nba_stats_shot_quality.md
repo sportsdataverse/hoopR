@@ -161,8 +161,8 @@ Other NBA Stats loader functions:
 #>  3   2027 regular-season   1629029 Luka       Dončić     Luka Dončić  77        
 #>  4   2027 regular-season   1628369 Jayson     Tatum      Jayson Tatum 0         
 #>  5   2027 regular-season    201142 Kevin      Durant     Kevin Durant 7         
-#>  6   2027 regular-season    203076 Anthony    Davis      Anthony Dav… 23        
-#>  7   2027 regular-season   1641705 Victor     Wembanyama Victor Wemb… 1         
+#>  6   2027 regular-season   1641705 Victor     Wembanyama Victor Wemb… 1         
+#>  7   2027 regular-season    203076 Anthony    Davis      Anthony Dav… 23        
 #>  8   2027 regular-season   1630567 Scottie    Barnes     Scottie Bar… 4         
 #>  9   2027 regular-season   1626164 Devin      Booker     Devin Booker 15        
 #> 10   2027 regular-season    203999 Nikola     Jokić      Nikola Jokić 15        

@@ -130,7 +130,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_game_report_shots(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 79,390 × 37
+#> # A tibble: 81,823 × 37
 #>    game_id   season period game_clock shot_clock shot_type home_score away_score
 #>    <chr>      <int>  <int> <chr>           <dbl> <chr>          <int>      <int>
 #>  1 00126000…   2027      1 11:48            14   3pt                0          0
@@ -143,7 +143,7 @@ Other NBA Stats loader functions:
 #>  8 00126000…   2027      1 10:05            13   2pt                5          1
 #>  9 00126000…   2027      1 9:59             19   3pt                8          1
 #> 10 00126000…   2027      1 9:31              1.1 3pt                8          4
-#> # ℹ 79,380 more rows
+#> # ℹ 81,813 more rows
 #> # ℹ 29 more variables: shot_made <lgl>, featured <lgl>,
 #> #   shooter_player_id <int>, shooter_first_name <chr>, shooter_last_name <chr>,
 #> #   shooter_name_i <chr>, shooter_team_id <int>, shooter_team_city <chr>,

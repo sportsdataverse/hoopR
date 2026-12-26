@@ -641,6 +641,14 @@ engine’s published output on sportsdataverse-data
 
   **Load blended men's college basketball player ratings**
 
+- [`load_ncaa_mbb_linescore()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_linescore.md)
+  [`load_ncaa_mbb_team_stats()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_linescore.md)
+  [`load_ncaa_mbb_officials()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_linescore.md)
+  :
+
+  **Load NCAA men's college basketball line scores, team stats and
+  officials**
+
 ### Model Dataset Loaders
 
 Functions exported by hoopR to access model-derived datasets

@@ -134,7 +134,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_game_report_spotlights(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 2,799 × 40
+#> # A tibble: 2,889 × 40
 #>    game_id    season module    side     team_id player_id player_first_name
 #>    <chr>       <int> <chr>     <chr>      <int>     <int> <chr>            
 #>  1 0012600001   2027 leverage  home  1610612748   1642066 Myron            
@@ -147,7 +147,7 @@ Other NBA Stats loader functions:
 #>  8 0012600003   2027 leverage  away  1610612751   1629008 Michael          
 #>  9 0012600003   2027 defensive home  1610612748    203952 Andrew           
 #> 10 0012600003   2027 defensive away  1610612751   1629008 Michael          
-#> # ℹ 2,789 more rows
+#> # ℹ 2,879 more rows
 #> # ℹ 33 more variables: player_last_name <chr>, player_jersey <chr>,
 #> #   player_position <chr>, summary <chr>, gravity_overall <dbl>,
 #> #   gravity_on_ball_perimeter <dbl>, gravity_off_ball_perimeter <dbl>,

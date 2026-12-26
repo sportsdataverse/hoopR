@@ -152,7 +152,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_dunk_scores(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 3,963 × 57
+#> # A tibble: 4,000 × 57
 #>    season season_type    game_id    game_date  matchup   period game_clock_time
 #>     <int> <chr>          <chr>      <date>     <chr>      <int> <chr>          
 #>  1   2027 regular-season 0022600151 2026-10-31 CLE @ MIL      4 2:02           
@@ -165,7 +165,7 @@ Other NBA Stats loader functions:
 #>  8   2027 regular-season 0022600333 2026-12-02 BKN @ OKC      2 1:09           
 #>  9   2027 regular-season 0022600398 2026-12-19 CHI @ DAL      1 1:42           
 #> 10   2027 regular-season 0022601209 2026-12-06 LAC @ MIN      1 4:32           
-#> # ℹ 3,953 more rows
+#> # ℹ 3,990 more rows
 #> # ℹ 50 more variables: event_num <int>, player_id <int>, player_name <chr>,
 #> #   first_name <chr>, last_name <chr>, team_id <int>, team_name <chr>,
 #> #   team_city <chr>, team_abbreviation <chr>, dunk_score <dbl>,

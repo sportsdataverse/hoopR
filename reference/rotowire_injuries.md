@@ -36,12 +36,12 @@ article.
 # \donttest{
   try(rotowire_injuries())
 #> ── NBA injury report from rotowire.com ────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 13:09:02 UTC
+#> ℹ Data updated: 2026-12-26 20:18:45 UTC
 #> # A tibble: 5 × 10
 #>   player_id player first_name last_name team  position injury status return_date
 #>   <chr>     <chr>  <chr>      <chr>     <chr> <chr>    <chr>  <chr>  <chr>      
-#> 1 4454      Grays… Grayson    Allen     CHA   G        Knee   Quest… NA         
-#> 2 6965      Nate … Nate       Ament     MIL   F        Back   Out    NA         
+#> 1 4454      Grays… Grayson    Allen     CHA   G        Knee   Out    NA         
+#> 2 6965      Nate … Nate       Ament     MIL   F        Back   Quest… NA         
 #> 3 5700      Paolo… Paolo      Banchero  ORL   F        Ankle  Out    NA         
 #> 4 5390      Scott… Scottie    Barnes    TOR   F        Knee   Out    NA         
 #> 5 6323      Jamis… Jamison    Battle    TOR   F        Ankle  Quest… NA         

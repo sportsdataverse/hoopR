@@ -46,7 +46,7 @@ lists every function in this family.
 # \donttest{
   try(pleague_standings(season = 2025))
 #> ── P. LEAGUE+ Standings from pleagueofficial.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 13:08:55 UTC
+#> ℹ Data updated: 2026-12-26 20:18:39 UTC
 #> # A tibble: 4 × 20
 #>   season season_slug  rank team_id team_zh team_uuid      team_logo games_played
 #>    <int> <chr>       <int>   <int> <chr>   <chr>          <chr>            <int>

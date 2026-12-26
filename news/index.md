@@ -591,6 +591,14 @@ in full in the sections below.
   by game), and
   [`load_nba_shot_lineups()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_lineups.md)
   (every NBA shot since 1996-97 with the ten players on the court).
+- [`load_ncaa_mbb_linescore()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_linescore.md),
+  [`load_ncaa_mbb_team_stats()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_linescore.md)
+  and
+  [`load_ncaa_mbb_officials()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_linescore.md)
+  read three new releases of stats.ncaa.org men’s college basketball
+  games: points by period, both teams’ statistics by period, and the
+  officials who worked each game. The first season is 2027 (2026-27).
+  The Python twins have the same names.
 - [`load_ncaa_mbb_blended_rating()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_blended_rating.md)
   reads the new `ncaa_mbb_blended_rating` release: one rating per men’s
   college basketball player per season, 2013 onward, in points per 100

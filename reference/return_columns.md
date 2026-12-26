@@ -19,7 +19,7 @@ return_columns
 
 ## Format
 
-A data frame with 30,838 rows (one per returned column) and 5 variables:
+A data frame with 31,359 rows (one per returned column) and 5 variables:
 
 |  |  |  |
 |----|----|----|

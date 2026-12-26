@@ -49,7 +49,7 @@ lists every function in this family.
 # \donttest{
   try(acb_competition_rounds())
 #> ── ACB Competition Rounds from api2.acb.com ───────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 12:56:21 UTC
+#> ℹ Data updated: 2026-12-26 20:05:21 UTC
 #> # A tibble: 1,987 × 7
 #>    competition_id edition_id season round_id round_number subphase_id
 #>             <int>      <int>  <int>    <int>        <int>       <int>

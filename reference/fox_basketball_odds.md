@@ -46,7 +46,7 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_odds("106422"))
 #> ── Fox Sports NBA odds ────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 13:00:56 UTC
+#> ℹ Data updated: 2026-12-26 20:10:17 UTC
 #> # A tibble: 2 × 5
 #>   game_id team               spread to_win total  
 #>   <chr>   <chr>              <chr>  <chr>  <chr>  

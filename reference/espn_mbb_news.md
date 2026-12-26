@@ -83,7 +83,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 12:58:31 UTC
+#> ℹ Data updated: 2026-12-26 20:07:42 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
@@ -96,14 +96,14 @@ Saiem Gilani
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 12:58:31 UTC
+#> ℹ Data updated: 2026-12-26 20:07:42 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Prev… Minneso… Minnesota … 2026-12-… FALSE   NA     http://… 46       
-#> 2  5.09e7 Prev… Oklahom… Oklahoma C… 2026-12-… FALSE   NA     http://… 46       
-#> 3  5.09e7 Recap Jokic h… — Nikola J… 2026-12-… FALSE   NA     http://… 46       
-#> 4  5.09e7 Story NBA Chr… 'Tis the s… 2026-12-… FALSE   Zach … https:/… 46       
-#> 5  5.09e7 Media Denver … Denver Nug… 2026-12-… FALSE   NA     https:/… 46       
+#> 1  5.09e7 Head… Trent m… Gary Trent… 2026-12-… FALSE   NA     https:/… 46       
+#> 2  5.09e7 Story Fantasy… Jim McCorm… 2026-12-… FALSE   Jim M… https:/… 22000    
+#> 3  5.09e7 Prev… Minneso… Minnesota … 2026-12-… FALSE   NA     http://… 46       
+#> 4  5.09e7 Prev… Oklahom… Oklahoma C… 2026-12-… FALSE   NA     http://… 46       
+#> 5  5.09e7 Recap Jokic h… — Nikola J… 2026-12-… FALSE   NA     http://… 46       
 # }
 ```
