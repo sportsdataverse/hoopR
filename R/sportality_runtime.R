@@ -1,6 +1,6 @@
 # sportality_runtime.R -- transport, season mapping and answer checks of the Basketligaen wrappers.
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/dbl/sportality_runtime.py (origin/main e3d232e).
+# R mirror of sportsdataverse-py sportsdataverse/basketball/dbl/sportality_runtime.py (origin/main 7dec447a24).
 # Basketligaen (Denmark) runs on the Sportality platform; the stats are `genius-basketball`, a
 # relay of Genius Sports LiveStats. The API is keyless JSON:
 #

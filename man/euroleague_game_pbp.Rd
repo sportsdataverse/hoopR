@@ -27,10 +27,23 @@ Endpoint: \verb{GET https://live.euroleague.net/api/PlayByPlay?gamecode=\{game_c
 The body carries one array per period (\code{FirstQuarter}, \code{SecondQuarter},
 \code{ThirdQuarter}, \code{ForthQuarter} (sic), \code{ExtraTime}) beside the two team names
 and codes. The arrays are unrolled in game order with a leading \code{quarter}
-column (1-4; 5 for every overtime period, which the body does not split
-further) and the \code{team_a} / \code{team_b} / \code{code_team_a} / \code{code_team_b} header
+column (1-4; 5 for the first overtime, 6 for the second and so on: the body
+holds them all in \code{ExtraTime}) and the \code{team_a} / \code{team_b} / \code{code_team_a} / \code{code_team_b} header
 fields repeated on every row. Team A is the home side as measured on one
 game.
+
+\code{clock} / \code{clock_seconds} are the time left in the period; \code{markertime} stays
+as the feed sends it. The two differ in older seasons. In EuroCup up to
+2014-15 the minute of \code{markertime} does not move after the first period
+(\code{10:ss}), and in both competitions a play on the exact minute prints one
+minute too high (\code{01:00} for the last second of a period) up to 2015-16, and
+on a few plays since, so the minute is read from \code{minute}. \code{NA} where the feed
+does not settle the time: rows without one (\code{BP}, \code{EP}, \code{EG}, \code{ND}), a play on
+the exact minute that the plays around it do not place (in a live game, until
+a later play does), and every row of a game recorded without seconds (up to
+2010-11, some later). The time is the one the scorer recorded: where the
+scorer's clock stood still or plays were entered late, many plays share one
+second.
 }
 \details{
 Unofficial, keyless API, not supported by Euroleague Basketball; hoopR only
@@ -43,7 +56,8 @@ The live API's codes are space-padded fixed-width strings
 answer is an \strong{empty 200 body}, returned as a zero-row tibble with the
 documented columns (not an error). A 404 raises \code{hoopR_no_data}, a 400 / 422
 \code{hoopR_invalid_request}, any other failure \code{hoopR_fetch_error} (all inherit
-\code{hoopR_error}).
+\code{hoopR_error}). Requests to EuroLeague are at least four seconds apart, over
+both hosts.
 }
 \examples{
 \donttest{

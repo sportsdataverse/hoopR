@@ -45,7 +45,8 @@ The live API's codes are space-padded fixed-width strings
 answer is an \strong{empty 200 body}, returned as a zero-row tibble with the
 documented columns (not an error). A 404 raises \code{hoopR_no_data}, a 400 / 422
 \code{hoopR_invalid_request}, any other failure \code{hoopR_fetch_error} (all inherit
-\code{hoopR_error}).
+\code{hoopR_error}). Requests to EuroLeague are at least four seconds apart, over
+both hosts.
 }
 \examples{
 \donttest{

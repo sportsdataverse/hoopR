@@ -1,5 +1,5 @@
 # sportality.R -- Basketligaen (Denmark) wrappers over www.basketligaen.dk/api, at parity with sportsdataverse-py
-# sportsdataverse/basketball/dbl (origin/main e3d232e). The site runs on the Sportality platform; its stats
+# sportsdataverse/basketball/dbl (origin/main 7dec447a24). The site runs on the Sportality platform; its stats
 # are genius-basketball (Genius Sports LiveStats), so the Genius match, team and person ids join the genius
 # family. Transport, season mapping and refusals: R/sportality_runtime.R; frames: R/sportality_parsers.R;
 # documented columns: R/sportality_schema.R.

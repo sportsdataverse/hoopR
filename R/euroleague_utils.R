@@ -29,7 +29,7 @@
 #'
 #' The single HTTP chokepoint of the `euroleague_*()` family. Picks the host,
 #' sends `Accept: application/json` to api-live only (the live API gets no
-#' Accept header), drops `NULL` query params, and classifies the answer:
+#' Accept header), drops `NULL` query params, and classifies the answer.
 #' At least four seconds pass between two requests, over both hosts and retries
 #' included; 408, 429 and 5xx are retried, a 403 never.
 #' 404 -> `hoopR_no_data`; 400 / 422 -> `hoopR_invalid_request`; any other

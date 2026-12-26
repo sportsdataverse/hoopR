@@ -8,7 +8,7 @@ sportality_sites(ssgt_uuid)
 }
 \arguments{
 \item{ssgt_uuid}{(required) ssgt uuid: one season + series + game type, e.g. xs07bd3fmp = 2026/2027 regular season.
-Directory: \verb{/statistics-v2/layout-info} \verb{seasonSeriesGameTypeTeams[].ssgtUuid}.}
+Directory: \verb{/statistics-v2/layout-info} \verb{originalSeasonSeriesGameTypeTeams[].ssgtUuid}.}
 }
 \value{
 A \code{hoopR_data} tibble with one row per club.

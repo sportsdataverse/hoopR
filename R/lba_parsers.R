@@ -1,6 +1,6 @@
 # lba_parsers.R -- the legabasket.it bodies as tibbles, one shaper per lba_* route.
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/lba/lba_parsers.py (origin/main e3d232ebc9):
+# R mirror of sportsdataverse-py sportsdataverse/basketball/lba/lba_parsers.py (origin/main 7dec447a24):
 #
 # * Row rule: inside a shaper, nested objects flatten into `<parent>_<child>` columns (names through
 #   `.intl_clean_names()`, the port of sportsdataverse-py `underscore()`), and lists become JSON strings written the way

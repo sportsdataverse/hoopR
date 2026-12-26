@@ -1,5 +1,5 @@
 # lba.R -- Lega Basket Serie A (Italy) wrappers over the site's own JSON API (www.legabasket.it/api), at parity
-# with sportsdataverse-py sportsdataverse/basketball/lba (origin/main e3d232ebc9). Transport, season mapping and refusals:
+# with sportsdataverse-py sportsdataverse/basketball/lba (origin/main 7dec447a24). Transport, season mapping and refusals:
 # R/lba_runtime.R; frames: R/lba_parsers.R; columns: R/lba_schema.R. Generated from sportsdataverse-py
 # tools/codegen/endpoints/legabasket.yaml and manual_column_descriptions.yaml.
 # The @details of every lba topic that shares the lba_championships() notes (roxygen @eval .intl_details()).

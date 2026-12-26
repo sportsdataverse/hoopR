@@ -34,9 +34,14 @@ wire). Game and player ids are global; team ids are re-issued every season (join
 club_id); a championship id is one season AND one phase (Regular Season and Play Off differ).
 \item Play-by-play starts in 2017-18 and changes shape in 2019-20 (pixel frame to court percent) and 2021-22; see
 lba_pbp. Box scores reach back to 1995-96, where the period scores were not recorded (0 means missing).
+\item Running score: the plays carry none from 2017-18 to 2019-20, only scoring plays carry it in 2020-21 and 2021-22,
+and nearly every play does from 2022-23.
+\item Box scores: the site can list a player who changed clubs for both when they meet. lba_box_score lists them once,
+for the club whose points and minutes add up only with them, and raises \code{hoopR_asset_fetch} when they do not
+prove it. One who did not play is left out.
 \item Errors are classed conditions, all inheriting \code{hoopR_error}: \code{hoopR_no_data} (HTTP 404, or a body with no rows:
 an unknown season, a play-by-play before 2017-18, standings of a finished championship without a round),
-\code{hoopR_bad_request} (a season that is not an END year, a bad choice, HTTP 400 / 422) and \code{hoopR_asset_fetch}
+\code{hoopR_bad_request} (a season that is not an END year, a bad stage or choice, HTTP 400 / 422) and \code{hoopR_asset_fetch}
 (any other non-2xx, a connection failure after retries, an empty / non-JSON / error-shaped 200, a game that is
 not final on the box score, play-by-play and shot routes, a truncated page, or a body for another season,
 championship, game, team, player, round or category than the one asked for). An unknown id is HTTP 500, which

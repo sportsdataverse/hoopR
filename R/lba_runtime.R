@@ -1,6 +1,6 @@
 # lba_runtime.R -- transport for the Lega Basket Serie A wrappers (www.legabasket.it/api, keyless JSON).
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/lba/lba_runtime.py (origin/main e3d232ebc9):
+# R mirror of sportsdataverse-py sportsdataverse/basketball/lba/lba_runtime.py (origin/main 7dec447a24):
 #
 # * Politeness: 2 s between two requests (the Crawl-delay of the site's robots.txt), on every attempt, retries
 #   included (`.intl_perform(min_interval = 2)`).
@@ -9,8 +9,7 @@
 #   (`list(season = 2027L)`) for the parsers. A season that is not an END year in 1950-2100 is
 #   `hoopR_bad_request` before any request.
 # * An unknown id is HTTP 500 text/plain, every time, so a 500 is not retried (`retry_500 = FALSE`) and raises
-#   `hoopR_asset_fetch` at once. A 403 is retried like 408 / 429 / 502 / 503 / 504 (sportsdataverse-py RETRY_STATUSES =
-#   dl_utils._RETRYABLE_STATUS minus 500, which keeps 403).
+#   `hoopR_asset_fetch` at once, and so is a 403 (a refusal). 408, 429, 502, 503 and 504 are retried.
 # * Old seasons answer 200 with an empty payload (a play-by-play before 2017-18, a finished championship's
 #   standings without a round, an unknown season): `hoopR_no_data`.
 # * Scope: a body must be the one asked for, else `hoopR_asset_fetch`: the season, the championship, game, team or

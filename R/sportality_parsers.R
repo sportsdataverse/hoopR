@@ -1,6 +1,6 @@
 # sportality_parsers.R -- frames of the Basketligaen wrappers (internal; parse_* is not exported).
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/dbl/sportality_parsers.py (origin/main e3d232e).
+# R mirror of sportsdataverse-py sportsdataverse/basketball/dbl/sportality_parsers.py (origin/main 7dec447a24).
 # Rows are built as named lists whose `NULL` entries are kept (Python's `None`): never assign
 # `x[[k]] <- NULL`, which drops the entry. Columns are snake_case (`.sportality_column()`, over
 # the sportsdataverse-py `underscore()` port); each column gets one type from its values exactly as sportsdataverse-py's
