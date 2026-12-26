@@ -20,7 +20,7 @@ Its columns are listed in \link{return_columns}
 Advanced player box of a finished game (usage, true shooting, rebound/steal/block rates, zone splits), one row
 per player.
 
-Endpoint: \verb{POST https://data-server.cbaleague.com/api/player-match-datas/advance-count} (JSON body)
+Endpoint: \verb{GET https://data-server.cbaleague.com/api/player-match-datas/advance-count}
 }
 \details{
 Source, terms of use, request pacing, seasons, ids, coverage and error classes of this family: see the notes in \code{\link[=cba_seasons]{cba_seasons()}}.

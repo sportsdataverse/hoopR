@@ -208,6 +208,14 @@
   rec
 }
 
+#' A page's document. The bytes, never the string: `read_html()` opens a string without `<` as a file or URL.
+#' @noRd
+.bleague_dom <- function(html) {
+  doc <- rvest::read_html(charToRaw(enc2utf8(html)), encoding = "UTF-8")
+  if (!inherits(doc, "xml_node")) .bleague_not_parsed("no HTML element on the page") # only a comment, for one
+  doc
+}
+
 #' The object a game_detail page assigns to `_contexts_s3id.data` (sportsdataverse-py `_embed_context`).
 #' @noRd
 .bleague_embed_context <- function(html) {
@@ -403,12 +411,39 @@
 
 .bleague_round_re <- "^\u7b2c([0-9]+)\u7bc0$" # "dai N setsu" = round N
 
+# The logo file of an All-Star weekend team (a8.png) or a team not known yet (tbd.png); a club's is two letters (at.png).
+.bleague_no_club_logo <- "/logo/[0-9]{4}/s/(a[0-9]+|tbd)\\."
+.bleague_undecided <- "\u672a\u5b9a" # "undecided", the printed name of a team not known yet
+
+#' The club id of a game card's team name, else `NULL` (sportsdataverse-py `_club`).
+#'
+#' Older seasons print another short form than the club select (2020-21: a club's name with BC or J added), so a name
+#' that is not listed matches the one club whose name it extends or shortens. None or several is no match.
+#' @noRd
+.bleague_club <- function(name, clubs) {
+  if (is.na(name) || !nzchar(name)) return(NULL)
+  ids <- vapply(clubs, `[[`, character(1), "team_id")
+  names <- vapply(clubs, function(c) .bleague_or(c$name, ""), character(1))
+  if (name %in% names) return(ids[[max(which(names == name))]])
+  near <- unique(ids[startsWith(names, name) | startsWith(name, names)])
+  if (length(near) == 1L) near
+}
+
 #' One game day of one competition and division (sportsdataverse-py `_schedule_record`). Fails closed.
 #' @noRd
 .bleague_schedule_record <- function(html, tab, year, event, mon, day, call) {
-  root <- rvest::read_html(html)
+  root <- .bleague_dom(html)
   .bleague_check("active tab", .bleague_active_tabs(root), as.character(tab))
   .bleague_check("selected year", .bleague_selected(root, "year"), as.character(year))
+  # A page for an event not held that season lists the season's events and selects none. A blank list, or a page cut in
+  # it, proves nothing.
+  events <- .bleague_options(.bleague_select(root, "event"))
+  held <- vapply(events, function(o) .bleague_or(o$value, ""), character(1))
+  whole <- length(held) && all(grepl("^[0-9]+$", held)) && grepl("</html>", html, fixed = TRUE)
+  if (whole && !as.character(event) %in% held && !any(vapply(events, function(o) o$selected, logical(1)))) {
+    .bleague_not_parsed(paste0("division ", tab, " has no event ", event, " in ", year, ": its list has ",
+                               paste(sort(unique(held)), collapse = ", ")), empty = TRUE)
+  }
   .bleague_check("selected event", .bleague_selected(root, "event"), as.character(event))
   .bleague_check("selected month", .bleague_selected(root, "mon"), sprintf("%02d", mon))
   current <- character()
@@ -425,7 +460,6 @@
   clubs <- Filter(function(c) !is.na(c$team_id) && nzchar(c$team_id),
                   lapply(.bleague_options(.bleague_select(root, "club")),
                          function(o) list(team_id = o$value, name = o$label)))
-  club_names <- vapply(clubs, `[[`, character(1), "name")
   lists <- rvest::html_elements(root, "ul.round-list")
   ids <- vapply(lists, function(u) .bleague_attr(u, "id"), character(1))
   filled <- vapply(lists, function(u) !inherits(rvest::html_element(u, "li.list-item"), "xml_missing"), logical(1))
@@ -436,20 +470,41 @@
   games <- list()
   for (li in rvest::html_elements(lists[[which(ids == want_id)[1]]], "li.list-item")) {
     li_id <- .bleague_attr(li, "id")
+    # a ticket or broadcast link inside an upcoming game
+    if (is.na(li_id) && "item-media" %in% strsplit(.bleague_attr(li, "class"), "\\s+")[[1]]) next
     key <- .bleague_i(li_id)
     href <- .bleague_or(.bleague_attr(rvest::html_element(li, "a.data-game"), "href"), "")
+    state <- rvest::html_element(li, "div.info-scorestate")
+    if (inherits(rvest::html_element(li, "a"), "xml_missing")) { # a canceled game: no link, and a dead button that says so
+      dead <- Filter(function(n) nzchar(.bleague_text(n)), as.list(rvest::html_elements(li, "span.btn.disabled")))
+      state <- if (length(dead)) dead[[1]] else rvest::html_element(li, "no-such-node")
+      if (length(dead)) href <- paste0("ScheduleKey=", key, "&")
+    }
     if (is.na(key) || !grepl(paste0("ScheduleKey=", key, "&"), paste0(href, "&"), fixed = TRUE)) {
       .bleague_not_parsed(paste0("game item ", .bleague_show(li_id), " without a matching game_detail link"))
     }
     teams <- list()
-    for (side in c("home", "away")) {
-      name <- .bleague_text(rvest::html_element(rvest::html_element(li, paste0("span.team.", side)), "span.team-name"))
-      if (is.na(name) || !nzchar(name) || !name %in% club_names) {
+    names <- kinds <- c(home = NA_character_, away = NA_character_)
+    for (side in names(kinds)) {
+      card <- rvest::html_element(li, paste0("span.team.", side))
+      names[[side]] <- .bleague_text(rvest::html_element(card, "span.team-name"))
+      src <- .bleague_or(.bleague_attr(rvest::html_element(card, "img"), "src"), "")
+      kind <- regmatches(src, regexec(.bleague_no_club_logo, src))[[1]]
+      # both must say that a team is not known yet: a club whose logo is not there keeps its id
+      if (length(kind) && (kind[[2]] != "tbd" || names[[side]] %in% .bleague_undecided)) kinds[[side]] <- kind[[2]]
+    }
+    no_club <- !anyNA(kinds) # an All-Star team against a club is a mistake; a club can wait for its opponent
+    for (side in names(kinds)) {
+      name <- names[[side]]
+      # .bleague_club would take an All-Star team named after a city for that city's club
+      club <- if (!no_club && kinds[[side]] %in% c(NA, "tbd")) .bleague_club(name, clubs)
+      score <- rvest::html_element(li, paste0("span.", side, "-score"))
+      points <- if (inherits(score, "xml_missing")) NA_integer_ else .bleague_i(.bleague_text(score))
+      unknown <- kinds[[side]] %in% "tbd"
+      if (is.null(club) && !(!is.na(name) && nzchar(name) && (no_club || unknown) && !(unknown && !is.na(points)))) {
         .bleague_not_parsed(paste0("game ", key, ": ", side, " team ", .bleague_show(name), " not in the club select"))
       }
-      score <- rvest::html_element(li, paste0("span.", side, "-score"))
-      teams[[side]] <- list(id = clubs[[max(which(club_names == name))]]$team_id, name = name,
-                            score = if (inherits(score, "xml_missing")) NA_integer_ else .bleague_i(.bleague_text(score)))
+      teams[[side]] <- list(id = club %||% NA_character_, name = name, score = points)
     }
     arena <- rvest::html_element(li, "div.info-arena")
     spans <- if (inherits(arena, "xml_missing")) character() else
@@ -457,7 +512,6 @@
     if (length(spans) < 2L) .bleague_not_parsed(paste0("game ", key, ": info-arena drift"))
     place <- strsplit(spans[[2]], "|", fixed = TRUE)[[1]]
     if (!length(place) || endsWith(spans[[2]], "|")) place <- c(place, "") # Python split keeps a trailing ""
-    state <- rvest::html_element(li, "div.info-scorestate")
     rnd <- regmatches(spans[[1]], regexec(.bleague_round_re, spans[[1]], perl = TRUE))[[1]]
     date <- .bleague_season_date(year, mon, day)
     if (is.na(date)) .bleague_bad(paste0("day ", day, " is not a day of month ", mon), call)
@@ -482,8 +536,7 @@
     tab = tab, year = year, event = event, mon = mon, day = day,
     season_label = .bleague_selected_label(root, "year"),
     event_label = .bleague_selected_label(root, "event"),
-    events = lapply(.bleague_options(.bleague_select(root, "event")),
-                    function(o) list(event = .bleague_i(o$value), label = o$label)),
+    events = lapply(events, function(o) list(event = .bleague_i(o$value), label = o$label)),
     game_days = as.list(sort(unique(days[!is.na(days) & days != 0L]))),
     clubs = clubs, games = games
   )
@@ -509,7 +562,7 @@
 #' Standings of one season and division (sportsdataverse-py `_standings_record`). Fails closed.
 #' @noRd
 .bleague_standings_record <- function(html, year, tab) {
-  root <- rvest::read_html(html)
+  root <- .bleague_dom(html)
   .bleague_check("active tab", .bleague_active_tabs(root), as.character(tab))
   .bleague_check("selected year", .bleague_selected(root, paste0("year-b", tab)), as.character(year))
   rows <- list()
@@ -902,10 +955,13 @@
   `1` = "fg3_made", `2` = "fg3_missed", `3` = "fg2_made_outside_paint", `4` = "fg2_made_inside_paint",
   `5` = "fg2_missed_outside_paint", `6` = "fg2_missed_inside_paint", `7` = "ft_made", `8` = "ft_missed",
   `9` = "rebound_def", `10` = "rebound_off", `11` = "block", `12` = "assist", `13` = "turnover", `14` = "steal",
-  `15` = "foul_drawn", `16` = "and_one", `17` = "team_turnover", `22` = "foul_personal", `23` = "foul_offensive",
+  `15` = "foul_drawn", `16` = "and_one", `17` = "team_turnover",
+  `20` = "foul_coach_technical", `21` = "foul_bench_technical", `22` = "foul_personal", `23` = "foul_offensive",
   `24` = "foul_technical", `25` = "foul_unsportsmanlike", `80` = "game_start", `81` = "game_end",
   `82` = "period_start", `83` = "period_end", `84` = "clock_start", `85` = "clock_stop", `86` = "player_in",
-  `87` = "player_out", `88` = "timeout", `89` = "substitution"
+  `87` = "player_out", `88` = "timeout", `89` = "substitution",
+  # new with the 2026-27 foul rules (92 was never seen in a game)
+  `91` = "foul_technical_category_1", `93` = "foul_flagrant", `94` = "foul_disruptive"
 )
 #' Field-goal attempts: code -> shot type, made, inside the paint (`NA` when the code does not say).
 #' @noRd

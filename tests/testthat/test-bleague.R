@@ -151,7 +151,7 @@ test_that("B.LEAGUE falls back to the game page's embedded context (2016-17)", {
   expect_length(site$log, 3L * length(BLEAGUE_GAME)) # v2 miss, v1 miss, page
 })
 
-test_that("B.LEAGUE parsers match sdv-py on the refs captures of other seasons and feeds", {
+test_that("B.LEAGUE parsers match sdv-py on the captures of other seasons and feeds", {
   for (set in c("v2_505508", "v2_500017", "v2_5856", "v1_2988")) {
     raw <- bleague_json(BLEAGUE_MANIFEST$sets[[set]]$fixture)
     for (short in BLEAGUE_GAME) {
@@ -173,13 +173,19 @@ test_that("B.LEAGUE parsers match sdv-py on the refs captures of other seasons a
   }
 })
 
-test_that("B.LEAGUE schedule wrappers walk the real page, map the season and match sdv-py", {
-  site <- local_bleague_site(bleague_handler(pages = list(schedule = SCHEDULE_HTML)))
-  for (short in BLEAGUE_SCHED) {
-    df <- get(paste0("bleague_", short))(season = 2026, tab = 1, month = 10, day = 4)
-    expect_s3_class(df, "hoopR_data")
-    bleague_expect_types(df, short)
-    expect_identical(bleague_mismatches(df, "schedule_page", short), 0L, label = short)
+test_that("B.LEAGUE schedule wrappers walk the real pages, map the season and match sdv-py", {
+  # older short names and canceled games (2020-21), All-Star weekends, a team not known yet, upcoming games
+  sets <- grep("^schedule_page", names(BLEAGUE_MANIFEST$sets), value = TRUE)
+  expect_length(sets, 6L)
+  for (set in rev(sets)) {
+    m <- BLEAGUE_MANIFEST$sets[[set]]
+    site <- local_bleague_site(bleague_handler(pages = list(schedule = bleague_read(m$fixture))))
+    for (short in BLEAGUE_SCHED) {
+      df <- do.call(paste0("bleague_", short), m$request)
+      expect_s3_class(df, "hoopR_data")
+      bleague_expect_types(df, short)
+      expect_identical(bleague_mismatches(df, set, short), 0L, label = paste(set, short))
+    }
   }
   expect_identical(site$log[[1]]$query, list(tab = 1L, year = 2025L, event = 2L, mon = "10", day = "04"))
   expect_identical(site$log[[1]]$url, "https://www.bleague.jp/schedule/")
@@ -299,6 +305,16 @@ test_that("B.LEAGUE retries HTTP 500 three times, each attempt throttled", {
   expect_true(e$transient)
 })
 
+test_that("a B.LEAGUE page that is only a file name or a word is refused, never opened", {
+  held <- withr::local_tempfile(fileext = ".html")
+  writeBin(charToRaw(enc2utf8(SCHEDULE_HTML)), held)
+  for (page in list(gsub("\\\\", "/", held), "null", "5", "<!-- x -->")) {
+    local_bleague_site(bleague_handler(pages = list(schedule = page, standings = page)))
+    bleague_expect_error(bleague_schedule(2026, 1, 10, 4), "not the page asked for", "hoopR_asset_fetch")
+    bleague_expect_error(bleague_standings(2026, 1), "not the page asked for", "hoopR_asset_fetch")
+  }
+})
+
 test_that("B.LEAGUE schedule pages are refused out of scope, paged or empty", {
   local_bleague_site(bleague_handler(pages = list(schedule = SCHEDULE_HTML)))
   bleague_expect_error(bleague_schedule(2026, 1, 10, 5), "out of scope: current day", "hoopR_asset_fetch")
@@ -317,6 +333,115 @@ test_that("B.LEAGUE schedule pages are refused out of scope, paged or empty", {
   local_bleague_site(bleague_handler(pages = list(schedule = emptied)))
   # as in sdv-py, a list without game items is layout drift (the zero-games branch needs items to reach)
   bleague_expect_error(bleague_schedule(2026, 1, 10, 4), "game list ids", "hoopR_asset_fetch")
+})
+
+# The schedule of a changed copy of a saved page, or the error it raises.
+schedule_of <- function(html, ..., env = parent.frame()) {
+  local_bleague_site(bleague_handler(pages = list(schedule = html)), env = env)
+  tryCatch(bleague_schedule(...), hoopR_error = identity)
+}
+swap <- function(x, ...) {
+  pairs <- list(...)
+  for (p in pairs) {
+    y <- gsub(p[[1]], p[[2]], x, fixed = TRUE)
+    if (identical(x, y)) stop("not on the page: ", p[[1]])
+    x <- y
+  }
+  x
+}
+expect_refused <- function(got, pattern, class = "hoopR_asset_fetch") {
+  expect_s3_class(got, class)
+  expect_match(gsub("\\s+", " ", conditionMessage(got)), pattern, fixed = TRUE)
+}
+
+test_that("B.LEAGUE canceled games are listed without a score, under the site's own words", {
+  df <- schedule_of(bleague_read("html/schedule_2020_0410.html.gz"), 2021, 1, 4, 10)
+  off <- df[df$state %in% "\u8a66\u5408\u4e2d\u6b62", ]
+  expect_identical(nrow(off), 3L)
+  expect_true(all(is.na(off$home_score)) && all(is.na(off$away_score)) && !anyNA(off$schedule_key))
+})
+
+test_that("a B.LEAGUE club name matches only when one club fits", {
+  tokyo <- "A\u6771\u4eac"
+  chiba <- "\u5343\u8449"
+  clubs <- list(list(team_id = "694", name = "\u6a2a\u6d5c"), list(team_id = "704", name = chiba),
+                list(team_id = "706", name = tokyo), list(team_id = "1", name = paste0(tokyo, "Z")))
+  expect_identical(.bleague_club(chiba, clubs), "704")
+  expect_identical(.bleague_club(paste0(chiba, "J"), clubs), "704")
+  expect_identical(.bleague_club(tokyo, clubs), "706")
+  expect_null(.bleague_club(paste0(tokyo, "ZZ"), clubs)) # two clubs fit
+  for (none in c("\u5927\u962a", "", NA_character_)) expect_null(.bleague_club(none, clubs))
+})
+
+test_that("B.LEAGUE ticket links inside an upcoming game are not games", {
+  page <- bleague_read("html/schedule_2026_1226.html.gz")
+  df <- schedule_of(page, 2027, 1, 12, 26)
+  expect_identical(nrow(df), 11L)
+  expect_false(anyNA(df$home_team_id) || anyNA(df$away_team_id))
+  key <- df$schedule_key[[1]]
+  wrong <- swap(page, list(paste0("ScheduleKey=", key, "&"), "ScheduleKey=1&"))
+  expect_refused(schedule_of(wrong, 2027, 1, 12, 26), "without a matching game_detail link")
+  wrong <- swap(page, list(paste0(' id="', key, '"'), ""))
+  expect_refused(schedule_of(wrong, 2027, 1, 12, 26), "without a matching game_detail link")
+})
+
+test_that("B.LEAGUE All-Star teams have a name and no club id", {
+  page <- bleague_read("html/schedule_2025_0116.html.gz")
+  df <- schedule_of(page, 2026, 1, 1, 16)
+  expect_identical(c(df$home_team[[1]], df$away_team[[1]]), c("KYUSHU UNITED", "B2 SELECTED"))
+  expect_true(all(is.na(df$home_team_id)) && all(is.na(df$away_team_id)))
+  nagasaki <- "\u9577\u5d0e UNITED" # begins like a club's name, and is still no club
+  df <- schedule_of(swap(page, list("KYUSHU UNITED", nagasaki)), 2026, 1, 1, 16)
+  expect_identical(df$home_team[[1]], nagasaki)
+  expect_identical(df$home_team_id[[1]], NA_character_)
+  expect_refused(schedule_of(swap(page, list("/s/a8.png", "/s/at.png")), 2026, 1, 1, 16),
+                 "'KYUSHU UNITED' not in the club select")
+  expect_refused(schedule_of(swap(page, list("KYUSHU UNITED", "")), 2026, 1, 1, 16), "not in the club select")
+})
+
+test_that("a B.LEAGUE team that is not known yet has no club id", {
+  page <- bleague_read("html/schedule_2026_0115.html.gz")
+  undecided <- "\u672a\u5b9a"
+  nagasaki <- "\u9577\u5d0e"
+  star <- "TOKAI-KANSAI UNITED"
+  get <- function(...) schedule_of(swap(page, ...), 2027, 1, 1, 15, env = parent.frame())
+  # a club can wait for its opponent
+  df <- get(list(star, nagasaki), list("/s/a9.png", "/s/ng.png"))
+  row <- df[df$home_team == nagasaki, ]
+  expect_false(is.na(row$home_team_id))
+  expect_identical(c(row$away_team, row$away_team_id), c(undecided, NA))
+  # a club against an All-Star team, or an unknown team with points, is a mistake
+  expect_refused(get(list("/s/a9.png", "/s/at.png"), list("/s/tbd.png", "/s/a7.png")), paste0("'", star, "' not in"))
+  expect_refused(get(list(star, paste(nagasaki, "UNITED")), list("/s/tbd.png", "/s/ng.png"),
+                     list(undecided, "\u4eac\u90fd")), "UNITED' not in") # its name begins like a club's
+  for (points in c(71, 0)) {
+    played <- paste0('<span class="away-score">', points, '</span><span class="point">')
+    expect_refused(get(list('<span class="point font-blg">', played)), paste0("'", undecided, "' not in"))
+  }
+  # two clubs whose logos are not there keep their ids
+  df <- get(list(star, nagasaki), list("/s/a9.png", "/s/tbd.png"), list(undecided, "\u7fa4\u99ac"))
+  row <- df[df$home_team == nagasaki, ]
+  expect_identical(nrow(row), 1L)
+  expect_false(is.na(row$home_team_id) || is.na(row$away_team_id))
+})
+
+test_that("a B.LEAGUE event that was not held that season is hoopR_no_data", {
+  page <- bleague_read("html/schedule_2025_b2_event11.html.gz")
+  expect_refused(schedule_of(page, 2026, 2, 4, 4, event = 11), "division 2 has no event 11 in 2025", "hoopR_no_data")
+  # an event that is on the list, another season or division, or no list at all: still a wrong page
+  expect_refused(schedule_of(page, 2026, 2, 4, 4, event = 8), "selected event")
+  expect_refused(schedule_of(page, 2025, 2, 4, 4, event = 11), "selected year")
+  expect_refused(schedule_of(page, 2026, 1, 4, 4, event = 11), "active tab")
+  options <- "(?s)(name=\"event\">)(.*?)(</select>)"
+  for (wrong in c(
+    swap(page, list('name="event"', 'name="gone"')),
+    vapply(c("", " ", "x"), function(v) sub(options, paste0("\\1<option value=\"", v, "\"></option>\\3"), page, perl = TRUE), ""),
+    swap(page, list('<option value="8"', '<option value="8" selected')), # another event's page
+    substr(page, 1L, regexpr('<option value="8"', page, fixed = TRUE) - 1L) # cut before the playoffs
+  )) {
+    expect_false(identical(wrong, page))
+    expect_refused(schedule_of(wrong, 2026, 2, 4, 4, event = 11), "selected event")
+  }
 })
 
 test_that("B.LEAGUE standings are refused for another season, tab or a stub page", {
@@ -345,7 +470,10 @@ test_that("B.LEAGUE play-by-play codes follow the feed", {
   expect_identical(.bleague_action_name(18L, "v1"), "team_rebound_off")
   expect_identical(.bleague_action_name(19L, "v2"), "team_rebound_off")
   expect_identical(.bleague_action_name(19L, NA_character_), NA_character_)
-  expect_identical(.bleague_action_name(20L, "v2"), NA_character_)
+  rare <- vapply(c(20L, 21L, 91L, 93L, 94L), .bleague_action_name, character(1), "v2")
+  expect_identical(rare, c("foul_coach_technical", "foul_bench_technical", "foul_technical_category_1", "foul_flagrant",
+                           "foul_disruptive"))
+  expect_identical(.bleague_action_name(92L, "v2"), NA_character_) # never seen in a game
   local_bleague_site(bleague_handler(list(`v2_genius_contexts/504734` = V2_TEXT, `v1_contexts/10693` = V1_TEXT)))
   v1 <- bleague_pbp(10693)
   expect_gt(sum(v1$action == "substitution", na.rm = TRUE), 0L)

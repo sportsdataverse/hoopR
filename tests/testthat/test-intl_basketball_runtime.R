@@ -317,6 +317,22 @@ test_that(".intl_json parses, and refuses an empty or non-JSON body", {
   expect_error(.intl_json("<html>blocked</html>"), class = "hoopR_asset_fetch")
 })
 
+test_that(".intl_json refuses an error answer or a bare value sent with HTTP 200, and only those", {
+  body <- function(code) sprintf('{"code":%s,"message":"nothing here"}', code)
+  expect_error(.intl_json(body(404), "x.y/z"), class = "hoopR_no_data", regexp = "x.y/z \\(a 2xx error envelope\\)")
+  expect_error(.intl_json(body(422)), class = "hoopR_bad_request")
+  expect_error(.intl_json(body(500)), class = "hoopR_asset_fetch", regexp = "nothing here")
+  expect_error(.intl_json('{"message":null,"code":403}'), class = "hoopR_asset_fetch")
+  for (value in c("null", "5", "true", '"maintenance"')) {
+    expect_error(.intl_json(value), class = "hoopR_asset_fetch", regexp = "not an object or array")
+  }
+  # a business code, a code beside data, or a code that is not a number is data
+  for (data in c(body(1001), body(200), body('"404"'), body("null"), body("true"), '{"code":404}',
+                 '{"code":404,"message":"x","rows":[]}', '[{"code":404,"message":"x"}]')) {
+    expect_identical(.intl_json(data), jsonlite::parse_json(data))
+  }
+})
+
 test_that("the abort helpers carry their classes and the transient field", {
   expect_error(.abort_no_data("x"), class = "hoopR_no_data")
   expect_error(.abort_bad_request("x"), class = "hoopR_bad_request")

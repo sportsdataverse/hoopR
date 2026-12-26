@@ -150,7 +150,7 @@ test_that("every wrapper matches sdv-py's frame on the same fixtures (columns, d
   expect_length(wrappers, 19L)
   for (name in names(pl_cases)) {
     c <- pl_cases[[name]]
-    log <- local_pleague()
+    log <- local_pleague(lapply(c$pages, pl_text)) # `pages`: the case's own page (the late-2026 layouts)
     got <- do.call(c$fn, c$args)
     want <- pl_read_parity(c$csv)
     expect_s3_class(got, "hoopR_data")
@@ -174,6 +174,26 @@ test_that("every wrapper matches sdv-py's frame on the same fixtures (columns, d
       expect_identical(pl_query(r$query), pl_query(want_reqs[[i]]$query), label = name)
     }
   }
+})
+
+test_that("a late-2026 page that is unfinished or another player's is refused", {
+  page <- pl_text("site/player_1P42uoZg_hero.html")
+  refused <- function(path, html, call, message) {
+    local_pleague(stats::setNames(list(html), path))
+    expect_error(eval(call), message, class = "hoopR_asset_fetch")
+  }
+  player <- quote(pleague_player(player_page_id = "1P42uoZg"))
+  loading <- sub("(?s)(<table[^>]*id=\"plg-career-table\".*?<tbody[^>]*>)", "\\1<tr><td>loading...</td></tr>", page, perl = TRUE)
+  expect_false(identical(loading, page))
+  refused("/player/1P42uoZg", loading, player, "player career row 'loading...'")
+  refused("/player/1P42uoZg", gsub("1P42uoZg", "1JbPozLB", page, fixed = TRUE), player, "out of scope")
+  refused("/player/1P42uoZg", sub("data-total=", "data-x=", page, fixed = TRUE), player, "has no data-total")
+  stat <- pl_text("site/stat_player_2024-25_2.html")
+  refused("/stat-player/2024-25/2", sub("data-avg=", "data-x=", stat, fixed = TRUE),
+          quote(pleague_stat_player(season = 2025, stage_sn = 2)), "cell has no data-avg")
+  standings <- pl_text("site/standings_2024-25.html")
+  refused("/standings/2024-25", sub("PPG", "XPG", standings, fixed = TRUE), quote(pleague_standings(season = 2025)),
+          "standings header")
 })
 
 test_that("ids are integers, never stringified floats; uuids and page ids are character", {
@@ -424,7 +444,8 @@ test_that("vendor statuses follow the vocabulary; 500 is not retried; [] and emp
 test_that("non-JSON, wrong-shape and off-host vendor answers are refused", {
   shots <- paste0("/v1/chart-data/id/", PL_UUID)
   for (case in list(list(list(body = "<html>", type = "text/html"), "not JSON"),
-                    list(list(body = "not json{", type = JSON), "not JSON"),
+                    list(list(body = "not json{", type = JSON), "non-JSON body"),
+                    list(list(body = '{"code":500,"message":"no"}', type = JSON), "2xx error envelope"),
                     list(list(body = "{}", type = JSON), "one-element list"),
                     list(list(body = "[1]", type = JSON), "one-element list"),
                     list(list(body = "[{}]", type = JSON, url = "https://example.com/v1"), "off the Preciser host"))) {
@@ -462,6 +483,16 @@ test_that("the vendor access key is scrubbed from the body; a survivor is refuse
   expect_false(grepl(key, pl_dump(raw), fixed = TRUE))
   expect_match(raw$data$shot[[1]]$video_url, "\\?key=<redacted>$")
   expect_identical(raw[["_request"]], list(kind = "shots", uuid = PL_UUID, verified = FALSE, gid = NULL))
+  # a refused answer is quoted in the error, so the key goes before the parse, escaped forms included
+  clip <- function(q) paste0("https://clips.invalid/a.mp4", q, "key=", key)
+  for (bad in c(paste0("<html>", clip("?")), paste0('"', clip("\\u003f"), '"'),
+                sprintf('{"code":500,"message":"%s %s"}', clip("?"), clip("\\u0026")))) {
+    local_pleague(stats::setNames(list(list(body = bad, type = JSON)), paste0("/v1/chart-data/id/", PL_UUID)))
+    err <- expect_error(pleague_preciser_shots(uuid = PL_UUID), class = "hoopR_asset_fetch")
+    expect_match(conditionMessage(err), "clips.invalid", fixed = TRUE)
+    expect_no_match(conditionMessage(err), substr(key, 1, 8), fixed = TRUE)
+  }
+  local_pleague(stats::setNames(list(list(body = body, type = JSON)), paste0("/v1/chart-data/id/", PL_UUID)))
   local_mocked_bindings(.pleague_scrub = function(obj) obj, .package = "hoopR")
   expect_error(pleague_preciser_shots(uuid = PL_UUID), "access key survived", class = "hoopR_asset_fetch")
 })

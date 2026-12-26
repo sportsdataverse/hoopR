@@ -1,6 +1,6 @@
 # easl_parsers.R -- frames of the EASL wrappers (internal; parse_* is not exported).
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/easl/easl_parsers.py (origin/main e3d232ebc9): every
+# R mirror of sportsdataverse-py sportsdataverse/basketball/easl/easl_parsers.py (origin/main 7dec447a24): every
 # frame is built from `.easl_specs` (R/easl_schema.R), one type per column, never sampled. Every
 # DataCore id is a UUID string; `*_row_id` columns are the sync server's own integers. Times stay
 # ISO strings as sent (as in sportsdataverse-py); `dob`, `start_date` and `end_date` are Dates. `received_time`
@@ -186,6 +186,16 @@
   })
 }
 
+#' Seconds of a `PT8M58S` clock (time left in the period), else `NULL`.
+#' @noRd
+.easl_clock_seconds <- function(v) {
+  if (!(is.character(v) && length(v) == 1L && !is.na(v))) return(NULL)
+  m <- regmatches(v, regexec("^PT(?:([0-9]{1,3})M)?(?:([0-9]{1,5})(?:\\.[0-9]+)?S)?$", v, perl = TRUE))[[1]]
+  if (!length(m) || !any(nzchar(m[2:3]))) return(NULL)
+  n <- as.integer(ifelse(nzchar(m[2:3]), m[2:3], "0"))
+  n[[1]] * 60L + n[[2]]
+}
+
 #' One row per event in DELIVERED order; `points_scored` is the change of the event team's running
 #' score since the previous event (the description always says `missed`).
 #' @noRd
@@ -214,6 +224,7 @@
       fixture_id = fid,
       event_number = n,
       period_label = .easl_period_label(.easl_i(e[["periodId"]])),
+      clock_seconds = .easl_clock_seconds(e[["clock"]]),
       team_score = mine,
       opponent_score = if (usable(tid) && length(others) == 1L) others[[1]] else NULL,
       points_scored = pts,

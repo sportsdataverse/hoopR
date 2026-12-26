@@ -1,6 +1,6 @@
 # easl_runtime.R -- transport, season mapping and refusals of the EASL wrappers.
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/easl/easl_runtime.py (origin/main e3d232ebc9).
+# R mirror of sportsdataverse-py sportsdataverse/basketball/easl/easl_runtime.py (origin/main 7dec447a24).
 #
 # UNOFFICIAL INTERMEDIARY: https://easl.joshricha.com/api/v1 is an Express server run by an individual.
 # It is not EASL's and not Sportradar's: it mirrors Sportradar DataCore (organization b1e0z) into SQLite
@@ -11,8 +11,8 @@
 #   season to the DataCore seasonId; season = NULL is the ACTIVE season. An unknown season is
 #   hoopR_bad_request.
 # * Errors: an unknown fixtureId is a bare HTTP 500, never retried (retry_500 = FALSE). The server's
-#   HTTP 400 / 422 is hoopR_asset_fetch (the request was built here, so the answer is unknown); a
-#   malformed id is hoopR_bad_request before any request.
+#   HTTP 400 / 422 is hoopR_bad_request, as everywhere in the package; so is a malformed id, before
+#   any request.
 # * Finished games only: a game route first reads /matches/{fixtureId} (CONFIRMED, two scores), then
 #   checks the route body against it (box points, the play-by-play's final score and period, the
 #   team totals, the period table).
@@ -218,18 +218,13 @@
 
 #' GET `.EASL_BASE + path` through the polite getter and parse the JSON body.
 #'
-#' 404 -> `hoopR_no_data`; HTTP 400 / 422 -> `hoopR_asset_fetch` (sportsdataverse-py turns the getter's
-#' ValueError into AssetFetchError: the request was built here); any other non-2xx ->
-#' `hoopR_asset_fetch`. 500 is not retried.
+#' 404 -> `hoopR_no_data`; HTTP 400 / 422 -> `hoopR_bad_request`; any other non-2xx -> `hoopR_asset_fetch`.
+#' 500 is not retried.
 #' @noRd
 .easl_fetch <- function(path, query = list(), call = rlang::caller_env()) {
   where <- paste0("easl.joshricha.com/api/v1", path)
   resp <- .intl_response(paste0(.EASL_BASE, path), query = query, headers = list(Accept = "application/json"),
                          retry_500 = FALSE, call = call)
-  status <- httr2::resp_status(resp)
-  if (status %in% c(400L, 422L)) {
-    .abort_asset_fetch("{where} rejected the request: HTTP {status}", status = status, call = call)
-  }
   .intl_check_status(resp, where = where, call = call)
   body <- .intl_json(.intl_body_text(resp), where = where, call = call)
   .easl_check_body(where, body, call = call)

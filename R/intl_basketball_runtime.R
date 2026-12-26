@@ -212,7 +212,7 @@
   }
   if (!failed) return(resp)
   where <- .intl_where(req$url)
-  if (!is.null(req$options$proxy)) {
+  if (nzchar(req$options$proxy %||% "")) { # "" tells curl to use none
     # the transport message can quote the proxy URL (credentials included): class only, no parent
     via <- proxy_label %||% "a proxy"
     cause <- class(resp)[[1]]
@@ -348,7 +348,10 @@
   .intl_body_text(resp)
 }
 
-#' Parse a body as JSON; an empty or non-JSON body is `hoopR_asset_fetch`.
+#' Parse a body as JSON; an empty or non-JSON body, or a bare JSON value, is `hoopR_asset_fetch`.
+#'
+#' A 2xx body that is only `{"code": <400-599>, "message": ...}` is a failed request in disguise: it raises
+#' what that HTTP status raises (sportsdataverse-py's `_error_envelope_code`).
 #'
 #' An empty 2xx body is a block or a rejected parameter, not "nothing": a family
 #' whose provider answers "no such game" with an empty body checks
@@ -366,13 +369,25 @@
   if (length(text) != 1L || is.na(text) || !nzchar(trimws(text))) {
     .abort_asset_fetch("{where} answered an empty body.", call = call)
   }
-  tryCatch(
+  out <- tryCatch(
     jsonlite::parse_json(text, simplifyVector = simplifyVector, ...),
     error = function(e) {
       excerpt <- substr(gsub("\\s+", " ", text), 1, 200)
       .abort_asset_fetch("{where} answered a non-JSON body: {excerpt}", parent = e, call = call)
     }
   )
+  if (!is.list(out) && !simplifyVector) {
+    excerpt <- substr(gsub("\\s+", " ", text), 1, 200)
+    .abort_asset_fetch("{where} answered a JSON value, not an object or array: {excerpt}", call = call)
+  }
+  if (is.list(out) && length(out) == 2L && setequal(names(out), c("code", "message"))) {
+    code <- out[["code"]]
+    if (is.integer(code) && length(code) == 1L && !is.na(code) && code >= 400L && code <= 599L) {
+      failed <- httr2::response(status_code = code, body = charToRaw(enc2utf8(paste(out[["message"]], collapse = " "))))
+      .intl_check_status(failed, where = paste(where, "(a 2xx error envelope)"), call = call)
+    }
+  }
+  out
 }
 
 # ---------------------------------------------------------------------------

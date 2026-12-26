@@ -1,7 +1,7 @@
 # bleague.R -- the exported B.LEAGUE (Japan) `bleague_*()` wrappers.
 #
 # Column types and descriptions follow sportsdataverse-py's bleague_parsers.SPECS and
-# manual_column_descriptions.yaml (sportsdataverse-py e3d232ebc9); the runtime and parsers live in
+# manual_column_descriptions.yaml (sportsdataverse-py 7dec447a24); the runtime and parsers live in
 # bleague_utils.R.
 
 # The @details of every bleague topic that shares the bleague_game_info() notes (roxygen @eval .intl_details()).
@@ -36,9 +36,13 @@
   "Each game wrapper fetches the context itself (two requests): fetch once per",
   "game per wrapper you need.",
   "",
+  "**Schedule.** B3 is listed from 2019-20: for 2016-17 to 2018-19 the site's page has",
+  "no such month (`hoopR_asset_fetch`). All-Star teams and a team not known yet keep",
+  "the site's name and have no club id; a canceled game has no score.",
+  "",
   "**Errors** are classed conditions, never a warning plus an empty frame:",
-  "`hoopR_no_data` (no source holds the game, a schedule day without games, HTTP",
-  "404), `hoopR_bad_request` (a non-integer or out-of-range argument, HTTP 400 /",
+  "`hoopR_no_data` (no source holds the game, a schedule day without games, an event",
+  "not held that season, HTTP 404), `hoopR_bad_request` (a non-integer or out-of-range argument, HTTP 400 /",
   "422) and `hoopR_asset_fetch` (any other failure: another status, a transport",
   "error, a non-JSON or non-HTML body, an error or changed body, an unfinished",
   "game, a context or page for another game, season, tab or day, a truncated",

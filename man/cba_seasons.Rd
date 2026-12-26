@@ -28,7 +28,8 @@ and refuses anything that does not decrypt. The host blocks
 datacenter IPs at TCP: set the environment variable \code{CBA_PROXY} (or \code{options(hoopR.proxy = ...)}) to a
 residential proxy URL; it is never printed or put in a condition. Without a proxy the request goes direct and,
 from a datacenter, fails within seconds (a 5 s connect timeout, no retry of a refused or timed-out connect).
-Where direct access works (a residential IP), set \code{CBA_DIRECT=1} for the full 60 s timeout and retries.
+Where direct access works (a residential IP), set \code{CBA_DIRECT=1} for the full 60 s timeout and retries;
+no proxy is used then.
 \item Seasons: the API's season is the START year; every \code{season} argument here is the END year (2026 = 2025-26) and
 is sent as \code{season - 1}. Columns named \code{season} keep the wire value (the START year, so the sdv END year is
 \code{season + 1}). The season list reaches 1995-96; box data before 2009-10 is unverified.
@@ -36,8 +37,8 @@ is sent as \code{season - 1}. Columns named \code{season} keep the wire value (t
 session), and an unfinished game raises \code{hoopR_asset_fetch}. Box, period, roster and best-player bodies are
 checked against that header (points sum to the score, team ids match, advanced rows are box players).
 Play-by-play is served one period per request: every period is fetched, and a partial set, an unordered clock
-or a final score the plays do not reach is refused. Play-by-play is verified on 2017-18 and 2025-26 only and is
-absent for 2009-10 (\code{hoopR_no_data}). There are NO shot x/y coordinates in this API (shot location exists only
+or a final score the plays do not reach is refused. Play-by-play exists from 2017-18 on; 2009-10 to 2016-17
+raise \code{hoopR_no_data}. There are NO shot x/y coordinates in this API (shot location exists only
 as team and player zone splits), and play-by-play has no player or team ids (Chinese sentence text plus
 surnames). Box data has 12-minute quarters in 2009-10 and 2017-18 and 10-minute quarters in 2025-26. The
 women's CBA is not covered (no official source).
@@ -59,7 +60,7 @@ renames), \code{player_id} (persons) and \code{match_type_id} are integers. The 
 exact digits (character).
 \item Errors are classed conditions: \code{hoopR_no_data} (HTTP 404, a game without play-by-play), \code{hoopR_bad_request} (a
 non-integer id or season, HTTP 400 / 422) and \code{hoopR_asset_fetch} (any other non-200, including HTTP 500, which
-this API answers for a body it dislikes and which is not retried; a dead connection; an empty or undecryptable
+this API answers for a request it dislikes and which is not retried; a dead connection; an empty or undecryptable
 body; an unfinished game; a body for another game, team, season or day), all inheriting \code{hoopR_error}. HTTP 429
 / 502 / 503 / 504 are retried, up to three attempts. Wrappers raise; they never warn and return empty.
 }

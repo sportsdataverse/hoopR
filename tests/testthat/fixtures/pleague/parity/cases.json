@@ -1540,5 +1540,260 @@
    "team_uuid": "String"
   },
   "requests": []
+ },
+ "standings_2025": {
+  "csv": "standings_2025",
+  "fn": "pleague_standings",
+  "args": {
+   "season": 2025
+  },
+  "pages": {
+   "/standings/2024-25": "site/standings_2024-25.html"
+  },
+  "rows": 4,
+  "dtypes": {
+   "season": "Int64",
+   "season_slug": "String",
+   "rank": "Int64",
+   "team_id": "Int64",
+   "team_zh": "String",
+   "team_uuid": "String",
+   "team_logo": "String",
+   "games_played": "Int64",
+   "wins": "Int64",
+   "losses": "Int64",
+   "win_pct": "Float64",
+   "games_behind": "Float64",
+   "points_for_avg": "Float64",
+   "points_against_avg": "Float64",
+   "point_diff_avg": "Float64",
+   "home_record": "String",
+   "away_record": "String",
+   "streak": "String",
+   "last_n": "Int64",
+   "last_n_record": "String"
+  },
+  "requests": [
+   {
+    "url": "https://pleagueofficial.com/standings/2024-25",
+    "query": {}
+   }
+  ]
+ },
+ "stat_player_2025_2": {
+  "csv": "stat_player_2025_2",
+  "fn": "pleague_stat_player",
+  "args": {
+   "season": 2025,
+   "stage_sn": 2
+  },
+  "pages": {
+   "/stat-player/2024-25/2": "site/stat_player_2024-25_2.html"
+  },
+  "rows": 3,
+  "dtypes": {
+   "season": "Int64",
+   "season_slug": "String",
+   "stage_sn": "Int64",
+   "stage": "String",
+   "player_page_id": "String",
+   "name_zh": "String",
+   "jersey": "String",
+   "team_zh": "String",
+   "games": "Int64",
+   "minutes_avg": "String",
+   "minutes_total": "String",
+   "fg2_made_avg": "Float64",
+   "fg2_made_total": "Int64",
+   "fg2_att_avg": "Float64",
+   "fg2_att_total": "Int64",
+   "fg3_made_avg": "Float64",
+   "fg3_made_total": "Int64",
+   "fg3_att_avg": "Float64",
+   "fg3_att_total": "Int64",
+   "ft_made_avg": "Float64",
+   "ft_made_total": "Int64",
+   "ft_att_avg": "Float64",
+   "ft_att_total": "Int64",
+   "points_avg": "Float64",
+   "points_total": "Int64",
+   "reb_off_avg": "Float64",
+   "reb_off_total": "Int64",
+   "reb_def_avg": "Float64",
+   "reb_def_total": "Int64",
+   "reb_avg": "Float64",
+   "reb_total": "Int64",
+   "ast_avg": "Float64",
+   "ast_total": "Int64",
+   "stl_avg": "Float64",
+   "stl_total": "Int64",
+   "blk_avg": "Float64",
+   "blk_total": "Int64",
+   "tov_avg": "Float64",
+   "tov_total": "Int64",
+   "pf_avg": "Float64",
+   "pf_total": "Int64",
+   "fg2_pct": "Float64",
+   "fg3_pct": "Float64",
+   "ft_pct": "Float64"
+  },
+  "requests": [
+   {
+    "url": "https://pleagueofficial.com/stat-player/2024-25/2",
+    "query": {}
+   }
+  ]
+ },
+ "player_1JbPozLB_hero": {
+  "csv": "player_1JbPozLB_hero",
+  "fn": "pleague_player",
+  "args": {
+   "player_page_id": "1JbPozLB"
+  },
+  "pages": {
+   "/player/1JbPozLB": "site/player_1JbPozLB_hero.html"
+  },
+  "rows": 1,
+  "dtypes": {
+   "player_page_id": "String",
+   "player_id": "Int64",
+   "name_zh": "String",
+   "name_en": "String",
+   "team_zh": "String",
+   "team_en": "String",
+   "jersey": "String",
+   "position": "String",
+   "nickname": "String",
+   "tenure": "String",
+   "height_cm": "Float64",
+   "weight_kg": "Float64",
+   "birthplace_zh": "String",
+   "status_zh": "String",
+   "education": "String"
+  },
+  "requests": [
+   {
+    "url": "https://pleagueofficial.com/player/1JbPozLB",
+    "query": {}
+   }
+  ]
+ },
+ "player_seasons_1JbPozLB_hero": {
+  "csv": "player_seasons_1JbPozLB_hero",
+  "fn": "pleague_player_seasons",
+  "args": {
+   "player_page_id": "1JbPozLB"
+  },
+  "pages": {
+   "/player/1JbPozLB": "site/player_1JbPozLB_hero.html"
+  },
+  "rows": 26,
+  "dtypes": {
+   "player_page_id": "String",
+   "competition": "String",
+   "table": "String",
+   "season": "Int64",
+   "season_slug": "String",
+   "games": "Int64",
+   "minutes": "String",
+   "points": "Float64",
+   "reb": "Float64",
+   "ast": "Float64",
+   "stl": "Float64",
+   "blk": "Float64",
+   "tov": "Float64",
+   "pf": "Float64",
+   "fg2_made": "Float64",
+   "fg2_att": "Float64",
+   "fg2_pct": "Float64",
+   "fg3_made": "Float64",
+   "fg3_att": "Float64",
+   "fg3_pct": "Float64",
+   "ft_made": "Float64",
+   "ft_att": "Float64",
+   "ft_pct": "Float64"
+  },
+  "requests": [
+   {
+    "url": "https://pleagueofficial.com/player/1JbPozLB",
+    "query": {}
+   }
+  ]
+ },
+ "player_1P42uoZg_hero": {
+  "csv": "player_1P42uoZg_hero",
+  "fn": "pleague_player",
+  "args": {
+   "player_page_id": "1P42uoZg"
+  },
+  "pages": {
+   "/player/1P42uoZg": "site/player_1P42uoZg_hero.html"
+  },
+  "rows": 1,
+  "dtypes": {
+   "player_page_id": "String",
+   "player_id": "Int64",
+   "name_zh": "String",
+   "name_en": "String",
+   "team_zh": "String",
+   "team_en": "String",
+   "jersey": "String",
+   "position": "String",
+   "nickname": "String",
+   "tenure": "String",
+   "height_cm": "Float64",
+   "weight_kg": "Float64",
+   "birthplace_zh": "String",
+   "status_zh": "String",
+   "education": "String"
+  },
+  "requests": [
+   {
+    "url": "https://pleagueofficial.com/player/1P42uoZg",
+    "query": {}
+   }
+  ]
+ },
+ "player_seasons_1P42uoZg_hero": {
+  "csv": "player_seasons_1P42uoZg_hero",
+  "fn": "pleague_player_seasons",
+  "args": {
+   "player_page_id": "1P42uoZg"
+  },
+  "pages": {
+   "/player/1P42uoZg": "site/player_1P42uoZg_hero.html"
+  },
+  "rows": 4,
+  "dtypes": {
+   "player_page_id": "String",
+   "competition": "String",
+   "table": "String",
+   "season": "Int64",
+   "season_slug": "String",
+   "games": "Int64",
+   "minutes": "String",
+   "points": "Float64",
+   "reb": "Float64",
+   "ast": "Float64",
+   "stl": "Float64",
+   "blk": "Float64",
+   "tov": "Float64",
+   "pf": "Float64",
+   "fg2_made": "Float64",
+   "fg2_att": "Float64",
+   "fg2_pct": "Float64",
+   "fg3_made": "Float64",
+   "fg3_att": "Float64",
+   "fg3_pct": "Float64",
+   "ft_made": "Float64",
+   "ft_att": "Float64",
+   "ft_pct": "Float64"
+  },
+  "requests": [
+   {
+    "url": "https://pleagueofficial.com/player/1P42uoZg",
+    "query": {}
+   }
+  ]
  }
 }

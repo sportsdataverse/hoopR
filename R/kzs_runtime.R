@@ -160,15 +160,14 @@
 #' @noRd
 .kzs_fetch <- function(url, query = list(), call = rlang::caller_env()) {
   where <- .intl_where(url)
-  text <- tryCatch(
-    .intl_get(url, query = query, retry_500 = TRUE, call = call),
+  body <- tryCatch(
+    .intl_json(.intl_get(url, query = query, retry_500 = TRUE, call = call), where = where, call = call),
     hoopR_bad_request = function(e) {
       # HTTP 400 / 422: the API's only error status, for unknown ids and bad parameters alike
       msg <- conditionMessage(e)
       .abort_asset_fetch("{msg}", status = e$status, call = call)
     }
   )
-  body <- .intl_json(text, where = where, call = call)
   if (!.kzs_is_dict(body)) {
     kind <- if (is.list(body)) "list" else class(body)[[1]]
     .abort_asset_fetch("{where} answered a {kind}, not an envelope.", call = call)

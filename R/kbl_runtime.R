@@ -1,9 +1,9 @@
 # kbl_runtime.R -- transport, season mapping and scope checks of the KBL wrappers (api.kbl.or.kr).
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/kbl/kbl_runtime.py (origin/main e3d232ebc9):
+# R mirror of sportsdataverse-py sportsdataverse/basketball/kbl/kbl_runtime.py (origin/main 7dec447a24):
 # * Every request goes through `.intl_get()` (>= 1 s per host on every attempt) with the two headers the API
-#   insists on (`Channel`, `TeamCode`, any value; the site sends WEB and XX). The headers are always sent, so an
-#   HTTP 400 is an unknown answer (`hoopR_asset_fetch`), never the caller's fault.
+#   insists on (`Channel`, `TeamCode`, any value; the site sends WEB and XX). An HTTP 400 is `hoopR_bad_request`, as
+#   everywhere in the package.
 # * An unknown or malformed id is a deterministic HTTP 500 error envelope: 500 is NOT retried (429/502/503/504 are).
 # * Seasons are END years. One sequential seasonCode numbers KBL seasons and D-League editions; `division` and
 #   `game_code` pick the competition and the wrapper sends the API's glkey (`S47G01`) or seasonCode, never them.
@@ -14,8 +14,10 @@
 #   (`a` = "009") of the last period. The first call for a game fetches its header (and for such a game its
 #   text-cast) once; the final game's context is cached for the session (`.kbl_clear_cache()`).
 # * Scope: a body must be the one asked for (header gmkey; text-cast teams, periods and end row; box points that add
-#   up to the header's; shot teams and a score chart that ends on the final score; standings, bracket and round-MVP
-#   season codes; team-track rounds inside the season; schedule dates inside the window), else `hoopR_asset_fetch`.
+#   up to the header's; shot teams (a shooter gets the club that the box score has him in, one more request: the
+#   chart can file a player under his former club, also when that is the other club of the game) and a score chart that
+#   ends on the final score; standings, bracket and round-MVP season codes; team-track rounds inside the season;
+#   schedule dates inside the window), else `hoopR_asset_fetch`.
 # * Nothing here (an empty list, no bracket, no rounds, no schedule rows) is `hoopR_no_data`.
 # The text-cast always asks for quarterList=Q1,Q2,Q3,Q4,EQ1..EQ4: without it only the last period comes back.
 
@@ -89,14 +91,7 @@
 #' @noRd
 .kbl_fetch <- function(path, query = list(), call = rlang::caller_env()) {
   where <- .kbl_where(path)
-  text <- tryCatch(
-    .intl_get(paste0(.KBL_BASE, path), query = query, headers = .KBL_HEADERS, retry_500 = FALSE, call = call),
-    hoopR_bad_request = function(e) {
-      # the headers are always sent, so a 400 / 422 is an unknown answer, not the caller's fault
-      msg <- conditionMessage(e)
-      .abort_asset_fetch("{msg}", status = e$status, call = call)
-    }
-  )
+  text <- .intl_get(paste0(.KBL_BASE, path), query = query, headers = .KBL_HEADERS, retry_500 = FALSE, call = call)
   body <- .intl_json(text, where = where, call = call)
   if (.kbl_is_dict(body) && (identical(body$resultCode, "Fail") || all(c("errorCode", "resultCode") %in% names(body)))) {
     code <- .kbl_repr(body$errorCode)
@@ -462,11 +457,27 @@
   }
 }
 
+#' Shot rows with the club that the box score has each player in, found by his id.
+#'
+#' The chart can file a player under a club he does not play for in this game (his former club, after a move), and that
+#' can be the other club of the game. His shots need not agree: the two sources differ by a shot for other players too.
 #' @noRd
-.kbl_check_match_chart <- function(where, ctx, body, call) {
+.kbl_box_teams <- function(rows, box) {
+  id <- function(v) if (is.atomic(v) && length(v) == 1L) as.character(v) else "None"
+  players <- lapply(box, function(b) .kbl_obj(.kbl_obj(b)$player))
+  ids <- vapply(players, function(p) id(p$pcode), character(1))
+  lapply(rows, function(row) {
+    his <- unique(lapply(players[ids %in% id(row$pcode)], function(p) p$tcode))
+    if (length(his) == 1L) row["tcode"] <- his
+    row
+  })
+}
+
+#' @noRd
+.kbl_check_match_chart <- function(where, ctx, body, shooters, call) {
   if (!.kbl_is_dict(body)) .abort_asset_fetch("{where}: the match chart is not an object", call = call)
   teams <- c(ctx$home, ctx$away)
-  for (row in .kbl_rows(body$shootLog)) {
+  for (row in if (shooters) .kbl_rows(body$shootLog)) {
     if (!.kbl_key(row$tcode) %in% teams) {
       got <- .kbl_repr(row$tcode)
       .abort_asset_fetch("{where}: shot team {got} is not in {.val {teams}}", call = call)
@@ -486,9 +497,11 @@
 }
 
 #' A game route of a FINAL game, checked against its header.
+#' @param shooters The caller shows the shooters of the match chart: take their clubs from the box score (one more
+#'   request) and check them.
 #' @return `list(body =, req = list(gmkey =))`.
 #' @noRd
-.kbl_game_get <- function(name, gmkey, call = rlang::caller_env()) {
+.kbl_game_get <- function(name, gmkey, shooters = FALSE, call = rlang::caller_env()) {
   if (!(is.character(gmkey) && length(gmkey) == 1L && !is.na(gmkey) && grepl("^S[0-9]+G[0-9]{2}N[0-9]+$", gmkey))) {
     got <- .kbl_repr(gmkey)
     .abort_bad_request("gmkey must look like S47G01N49 (S<seasonCode>G<gameCode>N<gameNo>); got {got}", call = call)
@@ -514,7 +527,16 @@
       if (!length(body)) .abort_no_data("{where}: the final game has no box score", call = call)
       if (name == "player_stat") .kbl_check_player_stat(where, ctx, body, call) else .kbl_check_team_record(where, ctx, body, call)
     } else {
-      .kbl_check_match_chart(where, ctx, body, call)
+      shots <- .kbl_rows(.kbl_obj(body)$shootLog)
+      if (shooters && length(shots)) {
+        box <- tryCatch(.kbl_game_get("player_stat", gmkey, call = call)$body, # checked against the final score
+                        hoopR_no_data = function(e) {
+                          msg <- conditionMessage(e) # there is a chart, so this is not "no data"
+                          .abort_asset_fetch("{where}: no box score to tell the clubs of its shooters: {msg}", call = call)
+                        })
+        body$shootLog <- .kbl_box_teams(shots, box)
+      }
+      .kbl_check_match_chart(where, ctx, body, shooters, call)
     }
   }
   list(body = body, req = list(gmkey = gmkey))

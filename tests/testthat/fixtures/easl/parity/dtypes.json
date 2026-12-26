@@ -312,6 +312,8 @@
   "sequence": "Int64",
   "period_id": "Int64",
   "period_label": "String",
+  "clock": "String",
+  "clock_seconds": "Int64",
   "event_time": "String",
   "received_time": "Int64",
   "description": "String",
