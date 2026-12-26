@@ -391,6 +391,7 @@ the newest published one, with a message, until its file is published.
 }
 \seealso{
 Other NCAA MBB loader functions:
+\code{\link[=load_ncaa_mbb_blended_rating]{load_ncaa_mbb_blended_rating()}},
 \code{\link[=load_ncaa_mbb_metric_curves]{load_ncaa_mbb_metric_curves()}}
 }
 \author{

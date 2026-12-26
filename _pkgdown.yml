@@ -338,6 +338,7 @@ reference:
       - '`load_ncaa_mbb_possessions`'
       - '`load_ncaa_mbb_rapm_within_team`'
       - '`load_ncaa_mbb_rapm`'
+      - '`load_ncaa_mbb_blended_rating`'
       - '`load_ncaa_mbb_player_box`'
       - '`load_ncaa_mbb_team_box`'
       - '`load_ncaa_mbb_rosters`'
