@@ -37,7 +37,7 @@ those CRAN's machines will see too.
 
 | NOTE | Why |
 |---|---|
-| "possibly invalid URLs", 403 from kenpom.com or www.nba.com | those sites refuse scripts; the links open in a browser |
+| "possibly invalid URLs", 403 from kenpom.com, www.nba.com, barttorvik.com or orcid.org | those sites refuse scripts; the links open in a browser |
 | the same, 403 from github.com, in a cloud container only | the container's proxy refuses repositories it was not given; CRAN won't see it. Confirm with 2.8 |
 | examples over 5 s elapsed with little CPU | network wait in `\donttest{}` examples |
 | "unable to verify current time" | the time server did not answer |
