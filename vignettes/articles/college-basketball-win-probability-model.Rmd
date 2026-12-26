@@ -189,6 +189,12 @@ ggplot(game, aes(elapsed_min, home_win_prob)) +
   geom_hline(yintercept = 0.5, colour = "grey70") +
   geom_vline(xintercept = c(20, 40), colour = "grey85", linetype = "dashed") +
   geom_step(colour = "#2C3D50", linewidth = 0.8) +
+  # the home team at 100%, the away team at 0%
+  sdvplotR::geom_sdv_logos(
+    aes(x = 1.5, y = y, team = team),
+    data = tibble(y = c(0.93, 0.07), team = c(comeback$home_team_abbrev, comeback$away_team_abbrev)),
+    league = "mbb", width = 0.08
+  ) +
   scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
   labs(
     title = sprintf("%s comeback vs %s, 2025-26", comeback$home_team_abbrev, comeback$away_team_abbrev),

@@ -154,13 +154,12 @@ lg_pace <- with(team_season, nba_pace(sum(poss), sum(team_min)))
 
 Across the league, teams scored `r round(lg_ortg, 1)` points per 100 possessions at a pace of `r round(lg_pace, 1)` possessions per 48 minutes. Net rating tracks winning closely, which is why it is the headline team metric:
 
-```{r net_vs_points, fig.alt = "Scatter plot of NBA team net rating against point differential per game for the 2025-26 regular season, showing a near-linear relationship."}
+```{r net_vs_points, fig.alt = "Scatter plot of NBA team net rating against point differential per game for the 2025-26 regular season, each team drawn as its logo, showing a near-linear relationship."}
 team_season |>
   mutate(margin_pg = (pts - opp_pts) / gp) |>
-  ggplot(aes(margin_pg, net, label = team)) +
+  ggplot(aes(margin_pg, net)) +
   geom_abline(slope = 100 / lg_pace, intercept = 0, colour = "grey70", linetype = "dashed") +
-  geom_point(colour = "#2C3D50", size = 2.5) +
-  geom_text(nudge_y = 0.6, size = 3) +
+  sdvplotR::geom_sdv_logos(aes(team = team), league = "nba", width = 0.055) +
   labs(
     title = "Net rating is point differential, rescaled to 100 possessions",
     subtitle = "Dashed line: 100 / league pace",
@@ -319,12 +318,18 @@ usage |>
 
 Team turnovers that are not credited to a player (shot-clock violations, for example) are left out of the team total here, because no player used them. Usage and efficiency trade off: the more plays a player finishes, the harder it is to keep a high TS%.
 
-```{r usage_plot, fig.alt = "Scatter plot of usage rate against true shooting percentage for NBA players with at least 1,500 minutes in the 2025-26 regular season."}
+```{r usage_plot, fig.alt = "Scatter plot of usage rate against true shooting percentage for NBA players with at least 1,500 minutes in the 2025-26 regular season, with the ten highest usage rates drawn as player headshots."}
 ggplot(usage, aes(usg, ts_pct)) +
   geom_point(alpha = 0.6, colour = "#2C3D50") +
   geom_smooth(method = "lm", se = FALSE, colour = "#A7C6E6") +
+  # the ten players with the highest usage, as their headshots
+  sdvplotR::geom_sdv_headshots(
+    aes(player_id = athlete_id),
+    data = slice_max(usage, usg, n = 10), league = "nba", height = 0.11
+  ) +
   labs(
     title = "Usage rate vs true shooting, 2025-26 (1,500+ minutes)",
+    subtitle = "Headshots: the ten highest usage rates",
     x = "Usage rate (%)", y = "True shooting %",
     caption = "Data: hoopR::load_nba_player_box()"
   ) +
