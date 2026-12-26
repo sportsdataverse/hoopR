@@ -25,10 +25,10 @@ No file holds a bearer token. `t` in the page names is the site's season START y
 
 ## Regenerating `parity/`
 
-From an sdv-py checkout of `origin/main`, with this directory as `SRC`:
+From an sdv-py checkout of `origin/main`, with this directory as `SRC` (in Git Bash on Windows, because it needs `gzip`):
 
 ```sh
-uv run python parity.py "$SRC" "$SRC/parity" && gzip -9 -n "$SRC/parity/pbp.csv"
+uv run python <path>/parity.py "$SRC" "$SRC/parity" && gzip -9 -n "$SRC/parity/pbp.csv"
 ```
 
 `parity.py` is not in this repo; it parses each fixture with `sportsdataverse.basketball.feb.feb_parsers`

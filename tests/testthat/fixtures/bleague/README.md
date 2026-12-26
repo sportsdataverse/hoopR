@@ -26,7 +26,7 @@ Copied from sdv-py `tests/fixtures/bleague/` at sdv-py `origin/main`
 From an sdv-py checkout of `origin/main`, with this directory as `SRC`:
 
 ```sh
-uv run python bleague_parity.py "$SRC"
+uv run python <path>/bleague_parity.py "$SRC"
 ```
 
 `bleague_parity.py` is not in this repo; it runs sdv-py's own parsers (`bleague_parsers.parse_bleague_<route>(raw,

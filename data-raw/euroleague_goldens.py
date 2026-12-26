@@ -2,7 +2,7 @@
 
 The R `euroleague_*()` family mirrors sdv-py's wrappers column for column, so the
 oracle is sdv-py itself: this script runs sdv-py's euroleague parsers on the
-fixtures in `tests/testthat/fixtures/euroleague/` (byte copies of the recon
+fixtures in `tests/testthat/fixtures/euroleague/` (byte copies of the
 captures) and writes, next to them,
 
 * `columns.json` -- per route (and `kind` / `mode` section): the fixture file, the
@@ -15,14 +15,14 @@ goldens, the R `@return` tables and sdv-py's documentation cannot drift apart;
 `--roxygen FILE` additionally writes those YAML tables as roxygen `\tabular`
 blocks (the source of the `@return` tables in `R/euroleague_*.R`).
 
-Run with sdv-py's own venv python from a checkout at the commit named in the
+Run from the hoopR root with an sdv-py checkout at the commit named in the
 fixtures README (the goldens were last generated at sdv-py `ba871739af`,
 whose euroleague tree is identical to main `f3fa92d45e`):
 
-    <sdv-py>/.venv/Scripts/python.exe data-raw/euroleague_goldens.py --sdv-py <sdv-py>
+    uv run --project <sdv-py> python data-raw/euroleague_goldens.py --sdv-py <sdv-py>
 
 The hoopR fixtures are named by route key; the sdv-py checkout is only needed for
-its parsers (importable from the venv) and its schema YAMLs.
+its parsers (imported from its environment) and its schema YAMLs.
 """
 
 from __future__ import annotations
