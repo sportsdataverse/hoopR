@@ -341,6 +341,9 @@ reference:
       - '`load_ncaa_mbb_blended_rating`'
       - '`load_ncaa_mbb_player_box`'
       - '`load_ncaa_mbb_team_box`'
+      - '`load_ncaa_mbb_linescore`'
+      - '`load_ncaa_mbb_team_stats`'
+      - '`load_ncaa_mbb_officials`'
       - '`load_ncaa_mbb_rosters`'
       - '`load_ncaa_mbb_team_rosters`'
       - '`load_ncaa_mbb_schedule`'
@@ -975,6 +978,8 @@ redirects:
 - ["reference/load_ncaa_mbb_rapm.html", "reference/load_ncaa_mbb_lineups.html"]
 - ["reference/load_ncaa_mbb_player_box.html", "reference/load_ncaa_mbb_lineups.html"]
 - ["reference/load_ncaa_mbb_team_box.html", "reference/load_ncaa_mbb_lineups.html"]
+- ["reference/load_ncaa_mbb_team_stats.html", "reference/load_ncaa_mbb_linescore.html"]
+- ["reference/load_ncaa_mbb_officials.html", "reference/load_ncaa_mbb_linescore.html"]
 - ["reference/load_ncaa_mbb_rosters.html", "reference/load_ncaa_mbb_lineups.html"]
 - ["reference/load_ncaa_mbb_team_rosters.html", "reference/load_ncaa_mbb_lineups.html"]
 - ["reference/load_ncaa_mbb_schedule.html", "reference/load_ncaa_mbb_lineups.html"]

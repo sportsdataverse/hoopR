@@ -65,6 +65,8 @@ full list of changes is in NEWS.md. The main additions:
   ESPN depth charts, current impact), one for each data release that had no
   hoopR loader. Each returns its documented column order, whichever release
   file it reads first.
+* `load_ncaa_mbb_linescore()`, `load_ncaa_mbb_team_stats()` and `load_ncaa_mbb_officials()`:
+  points by period, team statistics and officials of men's college basketball games.
 * `load_ncaa_mbb_blended_rating()`: men's college basketball players rated by season, from
   the box score and on-court results together, 2013 onward.
 * Four loaders for three new NBA releases: shooting by zone, tracked shots and
