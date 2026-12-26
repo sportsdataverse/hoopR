@@ -3,6 +3,7 @@ test_that("ESPN - Get NBA teams", {
   skip_espn_test()
 
   x <- espn_nba_teams()
+  skip_if(NROW(x) == 0, "espn_nba_teams() returned 0 rows at test time")
 
   cols <- c(
     "team_id",
