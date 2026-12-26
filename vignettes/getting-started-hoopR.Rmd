@@ -140,13 +140,13 @@ nba_team_box |>
   head(5)
 ```
 
-Keeping teams with at least 41 games (half a season) leaves the 30 franchises:
+Keeping teams with at least 41 games (half a season) leaves the 30 franchises. ESPN leaves out the turnovers of the odd team-game (Chicago on December 1, 2025), and one missing value would turn that team's whole season into `NA`, so those rows go too:
 
 ```{r regular_season}
 regular <- nba_team_box |>
   filter(season_type == 2) |>
   add_count(team_id, name = "team_games") |>
-  filter(team_games >= 41)
+  filter(team_games >= 41, !is.na(total_turnovers))
 
 n_distinct(regular$team_id)
 ```
