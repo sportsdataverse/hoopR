@@ -147,12 +147,21 @@
   if (!all(vapply(rows, .nbl_is_obj, logical(1)))) {
     .abort_asset_fetch("{where}: data rows are not objects", call = call)
   }
+  n <- length(rows)
+  # an exhibition can be filed under another league's preseason (an NBL1 game in the NBL list): dropped, not refused
+  if (route == "matches" && !.nbl_is_obj(data)) {
+    others <- setdiff(.NBL_ROSETTA_ORGS, groups[["org"]])
+    stray <- vapply(rows, function(r) {
+      org <- .nbl_dig(r, .NBL_SEASON_SHORTCODE)
+      is.character(org) && org %in% others && identical(r[["match_type"]], "preseason")
+    }, logical(1))
+    if (sum(stray) <= max(2L, n %/% 100L) && !all(stray)) rows <- rows[!stray]
+  }
   .nbl_rosetta_scope(where, route, groups, rows, call)
   paging <- .NBL_ROSETTA_PAGING[[route]]
   if (!is.null(paging) && !is.null(sent_limit) && !.nbl_is_obj(data)) {
     sizes <- sort(unique(c(paging[[2]], sent_limit)))
-    if (length(rows) %in% sizes) {
-      n <- length(rows)
+    if (n %in% sizes) {
       ttl <- .nbl_repr(body[["ttlRemaining"]])
       sz <- paste(sizes, collapse = ", ")
       .abort_asset_fetch(paste0(
@@ -191,10 +200,13 @@
     query["limit"] <- list(sent_limit)
   }
   query <- Filter(Negate(is.null), query)
-  text <- .intl_get(url, query = query, headers = .NBL_ROSETTA_GATE, retry_500 = TRUE, call = call)
+  resp <- .intl_response(url, query = query, headers = .NBL_ROSETTA_GATE, retry_500 = TRUE, call = call)
+  .intl_check_status(resp, call = call)
+  if (httr2::resp_status(resp) %in% c(204L, 205L)) return(stats::setNames(list(), character()))
   where <- .intl_where(url)
-  body <- .intl_json(text, where = where, simplifyVector = FALSE, call = call)
-  .nbl_rosetta_check(where, route, groups, body, sent_limit, call)
+  body <- .intl_json(.intl_body_text(resp), where = where, simplifyVector = FALSE, call = call)
+  rows <- .nbl_rosetta_check(where, route, groups, body, sent_limit, call)
+  if (.nbl_is_arr(body[["data"]])) body[["data"]] <- rows
   body[[.NBL_ROSETTA_REQUEST_KEY]] <- stamp
   body
 }
@@ -420,6 +432,8 @@
       next
     } else if (key == "match" && is.character(value)) {
       out["rosetta_match_id"] <- list(value)
+    } else if (key %in% c("team", "player") && is.character(value)) { # not expanded: the bare DataCore id
+      out[paste0(name, "_id")] <- list(if (nzchar(value)) value)
     } else if (.nbl_is_obj(value)) {
       out <- .nbl_upd(out, .nbl_flatten(value, paste0(name, "_"), base = leaf))
     } else if (is.list(value)) {
@@ -629,6 +643,9 @@
   tolower(gsub("[\\s\\-]+", "_", s, perl = TRUE))
 }
 
+# DataCore ids that stand for "no player" on plays (they are in no roster or box score)
+.NBL_NO_PLAYER <- c("c13c4279-57d9-11f0-b2f6-6fca221d4a9e", "5dc94621-58b5-11f0-997a-5ba51ae39533")
+
 #' One play-by-play event.
 #' @noRd
 .nbl_event <- function(e, match) {
@@ -640,6 +657,13 @@
   home <- .nbl_or(home_team[["external_id"]], home_team[["id"]])
   team_id <- .nbl_or(.nbl_or(team[["external_id"]], team[["id"]]), NULL)
   person <- .nbl_or(.nbl_or(e[["personId"]], player[["external_id"]]), NULL)
+  rosetta <- NULL
+  bare <- e[["player"]]
+  if (is.character(bare) && nzchar(bare)) { # not expanded: the id alone, no name
+    # DataCore ids are UUID v1; Rosetta's own are v4 or v5
+    if (identical(bare, person) || substr(bare, 15L, 15L) == "1") person <- bare else rosetta <- bare
+  }
+  if (is.character(person) && person %in% .NBL_NO_PLAYER) person <- NULL
   jersey <- player[["jersey_number"]]
   success <- e[["success"]]
   list(
@@ -664,6 +688,7 @@
     team_name = team[["name"]],
     is_home = if (.nbl_truthy(team_id) && .nbl_truthy(home)) .nbl_py_eq(team_id, home) else NULL,
     player_id = person,
+    rosetta_player_id = rosetta,
     player_name = .nbl_or(player[["full_name"]], NULL),
     jersey_number = if (is.null(jersey)) NULL else .nbl_py_str(jersey),
     x = coords[["x"]],
@@ -682,10 +707,11 @@
   if (!.nbl_is_arr(block)) return(list())
   events <- lapply(Filter(.nbl_is_obj, block), .nbl_event, match = match)
   if (!length(events)) return(events)
-  aid <- lapply(events, `[[`, "action_id")
-  missing <- vapply(aid, is.null, logical(1))
-  key <- vapply(aid, function(a) if (is.null(a)) 0 else as.numeric(a), numeric(1))
-  events[order(missing, key, method = "radix")]
+  key <- function(k) vapply(events, function(e) if (is.null(e[[k]])) NA_real_ else as.numeric(e[[k]]), numeric(1))
+  # some 2016-17 backfills list whole periods twice, every field alike: keep one copy
+  events <- events[is.na(key("action_id")) | !duplicated(events)]
+  # a backfill's action_id does not follow the periods, so the period sorts first
+  events[order(key("period"), key("action_id"), method = "radix")]
 }
 
 .NBL_SHAPES <- list(

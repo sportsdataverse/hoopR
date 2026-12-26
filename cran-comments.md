@@ -7,7 +7,7 @@ full list of changes is in NEWS.md. The main additions:
   league families (FIBA, ACB, LBA, VTB, B.LEAGUE, NBL, KBL, CBA and others)
   plus per-competition shortcuts for FIBA, Genius Sports and Sportradar
   Atrium competitions. Each family waits at least 1 s between requests to a
-  host and raises classed conditions instead of returning an empty result
+  host and raises classed conditions when a request fails or finds nothing
   (`hoopR_no_data`, `hoopR_asset_fetch`, `hoopR_bad_request`; EuroLeague
   raises `hoopR_no_data`, `hoopR_invalid_request` and `hoopR_fetch_error`).
 * NBA officiating reports from official.nba.com (`nba_l2m()`,

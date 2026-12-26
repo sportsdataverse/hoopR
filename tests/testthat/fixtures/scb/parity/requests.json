@@ -111,5 +111,9 @@
  "scb_records_season_averages": {
   "url": "https://api.basketball-bundesliga.de/records/season-averages",
   "query": {}
+ },
+ "scb_game_teams__2008": {
+  "url": "https://api.basketball-bundesliga.de/games/5992/stats",
+  "query": {}
  }
 }

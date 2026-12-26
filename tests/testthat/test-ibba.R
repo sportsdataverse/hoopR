@@ -160,7 +160,7 @@ test_that("season is sent as cYear unchanged, with every WSDL parameter in order
   expect_true(startsWith(seen$reqs[[1]]$url, "https://stats.segevstats.com/realtimestat_heb/api/?"))
 })
 
-test_that("segev_game_id exists only from 2025-26 and the crosswalk reads it", {
+test_that("segev_game_id exists only from 2020-21 and the crosswalk reads it", {
   local_ibba(ibba_serve("full/Games.json.gz"))
   games <- ibba_games(season = 2026, board_id = 5, board_round = 1)
   expect_false(anyNA(games$segev_game_id))
@@ -169,6 +169,17 @@ test_that("segev_game_id exists only from 2025-26 and the crosswalk reads it", {
   local_ibba(ibba_serve("cap/Games_5_0_0_0_0_2005.json"))
   old <- ibba_games(season = 2005, board_id = 5)
   expect_true(all(is.na(old$segev_game_id)))
+  # Segev has given the ids of games before 2020-21 to new ones: the id stays text, never a join key
+  for (wire in c("28/07/2020", "31/08/2020", "", "01/09/2020", "07/03/2021")) {
+    page <- ibba_json("cap/Games_5_0_0_0_0_2005.json")
+    page[[1]][[1]]$ExternalID <- "642"
+    page[[1]][[1]]$game_date_txt <- wire
+    row <- .ibba_parse("games", page[[1]])[1, ]
+    expect_identical(row$external_id, "642")
+    expect_identical(row$segev_game_id, if (wire %in% c("01/09/2020", "07/03/2021")) 642L else NA_integer_)
+  }
+  page[[1]][[1]]$ExternalID <- "12345678901" # more than an R integer holds: refused, never a silent NA
+  expect_error(.ibba_parse("games", page[[1]]), "too large", class = "hoopR_asset_fetch")
   xw <- ibba_segev_game_crosswalk(games)
   expect_s3_class(xw, "hoopR_data")
   expect_identical(names(xw), c("game_id", "segev_game_id"))
@@ -200,7 +211,7 @@ test_that("ASMX text is HTML-unescaped and stripped, empty text is NA; Segev tex
 test_that("the ASMX runtime refuses every wrong answer with the sdv-py vocabulary", {
   cases <- list(
     list(ibba_resp("", 404L), "hoopR_no_data", "answered HTTP 404"),
-    list(ibba_resp(""), "hoopR_no_data", "empty 200 body"),
+    list(ibba_resp(""), "hoopR_asset_fetch", "empty 200 body"),
     list(ibba_resp(list(boxscore = list())), "hoopR_no_data", "no rows for game_id=26392, cYear=2026"),
     list(ibba_resp("no connection", ctype = IBBA_HTML), "hoopR_asset_fetch", "not JSON"),
     list(ibba_resp("no connection"), "hoopR_asset_fetch", "not JSON"),

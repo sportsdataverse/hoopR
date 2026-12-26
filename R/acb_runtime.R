@@ -1,6 +1,6 @@
 # acb_runtime.R -- transport, key and refusals of the ACB (Liga Endesa) wrappers.
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/acb/acb_runtime.py (origin/main e3d232ebc9).
+# R mirror of sportsdataverse-py sportsdataverse/basketball/acb/acb_runtime.py (origin/main 7dec447a2).
 # One host (api2.acb.com), 33 JSON routes:
 #   * Every request carries `X-APIKEY`, a public key from acb.com's Next.js bundle. The documented
 #     value is built in, `$ACB_API_KEY` overrides it, and on a 401 the runtime re-reads the key from the
@@ -10,7 +10,7 @@
 #     `editionId = season - 1936` (the first edition, 48, is 1983-84 = season 1984).
 #   * Silent wrong answers are refused (type-strict compares): echoed filters that differ from the
 #     request, team rows of another edition, rows without the asked club or search term.
-#   * Errors: hoopR_no_data (404, 204, a route with no rows), hoopR_bad_request (400 / 422, a bad
+#   * Errors: hoopR_no_data (404, a route with no rows; a 204 is zero rows), hoopR_bad_request (400 / 422, a bad
 #     argument before any request), hoopR_asset_fetch (anything else, see `.acb_get()`).
 # Transport is the shared throttled getter (R/intl_basketball_runtime.R): at least 1 s per host on
 # every attempt; 429 / 5xx retried (HTTP 500 included: ACB is a retry_500 family), three attempts.
@@ -230,12 +230,12 @@
   .acb_key$value
 }
 
-#' 200 passes; 204 / 404 no_data; 400 / 422 bad_request; anything else asset_fetch.
+#' 200 passes; 404 no_data; 400 / 422 bad_request; anything else asset_fetch.
 #' @noRd
 .acb_check_status <- function(resp, where, call = rlang::caller_env()) {
   status <- httr2::resp_status(resp)
   if (status == 200L) return(invisible(resp))
-  if (status %in% c(204L, 404L)) {
+  if (status == 404L) {
     .abort_no_data("{where} answered HTTP {status}: nothing for this request.", status = status, call = call)
   }
   if (status %in% c(400L, 422L)) {
@@ -439,6 +439,8 @@
     .abort_asset_fetch("{where} rejected the API key (HTTP 401) after a re-read of the bundle.", status = 401L,
                        call = call)
   }
+  # no content by definition (a game outside a playoff series): zero rows
+  if (httr2::resp_status(resp) %in% c(204L, 205L)) return(stats::setNames(list(), character()))
   .acb_check_status(resp, where, call = call)
   ctype <- tolower(httr2::resp_header(resp, "content-type", default = ""))
   if (!grepl("json", ctype, fixed = TRUE) || grepl("problem+json", ctype, fixed = TRUE)) {

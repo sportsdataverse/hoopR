@@ -20,6 +20,12 @@ Captured 2026-10-12 from `prod.rosetta.nbl.com.au` (the `fetched` stamp of every
 | `live--nbl_2025.json` | `match__match_id__live__all--nbl_2025.json` |
 | `live--wnbl_2014.json` | `match__match_id__live__all--wnbl_2014.json` |
 | `live--wnbl_2025.json` | `match__match_id__live__all--wnbl_2025.json` |
+| `live--box_bare_team--wnbl_2026.json` | `full/match__box_bare_team--wnbl_2026.json` |
+| `live--pbp_bare_player--nbl1_2021.json` | `full/match__pbp_bare_player--nbl1_2021.json` |
+| `live--pbp_period_order--nbl_2011.json` | `full/match__pbp_period_order--nbl_2011.json` |
+| `live--pbp_placeholder_player--nbl_2019.json` | `full/match__pbp_placeholder_player--nbl_2019.json` |
+| `live--pbp_repeated--nbl_2016.json` | `full/match__pbp_repeated--nbl_2016.json` |
+| `live--pbp_repeated--wnbl_2016.json` | `full/match__pbp_repeated--wnbl_2016.json` |
 | `outcomes--nbl1_2025.json` | `match__outcomes__for__org__teams__in__season__year__type--nbl1_2025.json` |
 | `outcomes--nbl_2025.json` | `match__outcomes__for__org__teams__in__season__year__type--nbl_2025.json` |
 | `outcomes--wnbl_2025.json` | `match__outcomes__for__org__teams__in__season__year__type--wnbl_2025.json` |
@@ -72,11 +78,15 @@ Captured 2026-10-12 from `prod.rosetta.nbl.com.au` (the `fetched` stamp of every
 | `teams--nbl1.json` | `org__teams--nbl1.json` |
 | `teams--wnbl.json` | `org__teams--wnbl.json` |
 
+  The six `live--box_*` and `live--pbp_*` bodies were saved on 2026-12-23 (sdv-py `7dec447a2`), their lists cut to the
+  plays or team rows each file is named after.
+
 * `parity/<endpoint>--<fixture>.csv`: the frame sdv-py's `nbl_rosetta_<endpoint>()` returns on that
   fixture (transport mocked, so the request stamp is the runtime's own), written with polars'
   default `write_csv()` (a null is an empty field, `""` a quoted one, so a literal "NA" stays a value; read
   with `intl_read_oracle()` of `helper-intl.R`). The CSVs were regenerated that way on sdv-py `38a22f936d`
-  (2026-10-18; e3d232ebc9 wrote `null_value = "NA"`): same frames, only the null marker changed. `parity/parity.json` holds, per frame, the wrapper arguments, the
+  (2026-10-18; e3d232ebc9 wrote `null_value = "NA"`): same frames, only the null marker changed. The `match_pbp`,
+  `match_team_box` and `player_game_log` frames are from sdv-py `7dec447a2`. `parity/parity.json` holds, per frame, the wrapper arguments, the
   URL and query sdv-py sent, the polars dtypes in column order and the row count.
   `test-nbl_rosetta.R` compares names (in order), dtypes and every cell, counting NA-vs-value as a
   mismatch, and the request path and query.

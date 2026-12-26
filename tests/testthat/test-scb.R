@@ -59,6 +59,7 @@ SCB_CASES <- list(
   scb_game_actions = list("full/bbl_game_stats_2006920.json", list(game_id = "2006920")),
   scb_game_players__2005 = list("bbl/games__gameId__stats__2005.json", list(game_id = "2729")),
   scb_game_teams__2005 = list("bbl/games__gameId__stats__2005.json", list(game_id = "2729")),
+  scb_game_teams__2008 = list("bbl/games__gameId__stats__2008.json", list(game_id = "5992")),
   scb_standings = list("dbbl/standings__2024.json", list(league = "dbbl", season = 2025)),
   scb_season_player = list("bbl/season-players__seasonPlayerId.json", list(season_player_id = "56414")),
   scb_team = list("bbl/teams__teamId.json", list(team_id = "413")),
@@ -186,6 +187,11 @@ test_that("a refused secret is re-derived once, then refused without leaking it"
   # a key-page failure is a failed fetch too
   local_scb(function(req) stop("unused"), page = "<html>no key</html>")
   expect_error(scb_seasons(), class = "hoopR_asset_fetch")
+  for (code in c(204L, 205L)) { # no page to read the key from, not "no rows"
+    httr2::local_mocked_responses(function(req) httr2::response(code, url = req$url))
+    err <- expect_error(scb_seasons(), "could not be read", class = "hoopR_asset_fetch")
+    expect_identical(err$status, code)
+  }
 })
 
 test_that("an echo of the key or the secret in a body is redacted", {
@@ -197,10 +203,40 @@ test_that("an echo of the key or the secret in a body is redacted", {
   expect_match(conditionMessage(err), "<redacted>", fixed = TRUE)
 })
 
+test_that("the split 2-point shots of older BBL team lines are added up", {
+  attempts <- list(scb_game_teams__2005 = c(39L, 36L), scb_game_teams__2008 = c(42L, 37L))
+  for (case in names(attempts)) {
+    df <- run_case(case)$out
+    expect_identical(df$two_point_shots_attempted, attempts[[case]])
+    expect_identical(2L * df$two_point_shots_made + 3L * df$three_point_shots_made + df$free_throws_made, df$points)
+    expect_identical(df$field_goals_made, df$two_point_shots_made + df$three_point_shots_made)
+    expect_identical(df$field_goals_attempted, df$two_point_shots_attempted + df$three_point_shots_attempted)
+    expect_equal(df$two_point_shot_success_percent,
+                 round(100 * df$two_point_shots_made / df$two_point_shots_attempted, 1))
+  }
+})
+
+test_that("2-point shots are added up when the totals come as whole decimals or strings", {
+  keys <- c("two_point_shots_made", "three_point_shots_made", "field_goals_made", "free_throws_made", "points",
+            "two_point_shots_attempted", "field_goals_attempted")
+  row <- stats::setNames(as.list(c(20L, 5L, 10L, 15L, 90L, 40L, 20L)), keys)
+  want <- .scb_fix_two_points(row)[c("two_point_shots_made", "two_point_shots_attempted")]
+  expect_identical(want, list(two_point_shots_made = 30L, two_point_shots_attempted = 60L))
+  for (as in c(as.double, as.character)) expect_identical(.scb_fix_two_points(lapply(row, as))[names(want)], want)
+  row$points <- 90.5
+  expect_identical(.scb_fix_two_points(row), row)
+})
+
+test_that("an HTTP 204 is a frame with zero rows (a box score from before 2002-03)", {
+  local_scb(function(req) httr2::response(204))
+  df <- scb_game_teams(game_id = "1")
+  expect_identical(nrow(df), 0L)
+  expect_true(all(c("two_point_shots_made", "points") %in% names(df)))
+})
+
 test_that("the error vocabulary matches sdv-py", {
   cases <- list(
     list(json_resp("nope", 404L), "hoopR_no_data", "/games/10130"),
-    list(httr2::response(204), "hoopR_no_data", "/games/10130"),
     list(json_resp('"not a valid gameId"', 400L), "hoopR_no_data", "/games/10130"),
     list(json_resp('"currentPage is required and needs to be a number"', 400L), "hoopR_bad_request", "/games/10130"),
     list(json_resp('"bad"', 422L), "hoopR_bad_request", "/games/10130"),
