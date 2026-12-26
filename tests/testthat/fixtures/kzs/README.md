@@ -1,7 +1,7 @@
 # KZS fixtures (`api.kzs.si/api/v1/public`)
 
 Every file is a body as the API sends it: the `{"status": "OK", "data": ...}` envelope. Provenance: sdv-py origin/main
-`e3d232ebc9`, `tests/fixtures/kzs/` (itself the sdv-internal-refs `kzs/captures/` samples, arrays cut to 3 rows, and
+`e3d232ebc9`, `tests/fixtures/kzs/` (capture samples, arrays cut to 3 rows, and
 the `full/` bodies fetched and redacted on 2026-10-12). Copied byte for byte under shorter names (R CMD check warns on
 paths over 100 characters); only the files the tests read.
 
@@ -27,7 +27,7 @@ paths over 100 characters); only the files the tests read.
 | `player_106285.json` | sdv-py `captures/players__playerId__106285.json` |
 | `player_stats_106285_26.json` | sdv-py `captures/players__playerId__stats__106285_26.json` |
 
-The refs captures cut competition 579 and its rounds to three different phases each, so the rounds scope check (the
+The captures cut competition 579 and its rounds to three different phases each, so the rounds scope check (the
 rounds' phases must be the competition's) refuses them as a pair. `competition_579.json` and `rounds_579.json` are
 therefore the full, untruncated bodies, fetched with plain `curl` 1.5 s apart (no key, no proxy). Neither carries
 personal data (competition header, phases and round counts only).
@@ -37,5 +37,5 @@ the sdv-py wrapper `sportsdataverse.basketball.kzs.<fn>` called with the `args` 
 transport (`basketball_runtime._get`) faked to answer each route's fixture (`routes`), so the argument checks, the
 season mapping, the dependency requests and every scope check run too. Nulls are written as `<null>` (distinct from an
 empty string). `dtypes.json` is each frame's polars schema and `requests` in `requests.json` the URLs and queries
-sdv-py sent, in order. Generated with `/mnt/sdv_repos/sdv-py/.venv/bin/python` on a detached worktree of sdv-py
-`e3d232ebc9`. A `__2026` suffix is the same wrapper with `season = 2026`.
+sdv-py sent, in order. Regenerate with `uv run python` in an sdv-py
+checkout at `e3d232ebc9`. A `__2026` suffix is the same wrapper with `season = 2026`.

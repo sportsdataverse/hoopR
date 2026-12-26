@@ -1,9 +1,8 @@
 # EuroLeague fixtures
 
 Real payloads for the offline tests in `tests/testthat/test-euroleague.R`. The 22 route
-`*.json` files are **byte copies** of the recon captures in
-`sdv-internal-refs/euroleague/captures/` (the same bytes sdv-py vendors under
-`tests/fixtures/euroleague/`), captured live and keyless; every array is cut to its first 3
+`*.json` files are **byte copies** of the captures sdv-py keeps under
+`tests/fixtures/euroleague/`, captured live and keyless; every array is cut to its first 3
 elements at every depth and the body is pretty-printed (2-space indent, LF). Do not edit them:
 re-capture upstream and copy. They are named by route (the `columns.json` key) because
 R CMD check limits tarball paths to 100 bytes; the upstream capture name is listed per file.

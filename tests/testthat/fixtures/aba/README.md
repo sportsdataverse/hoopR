@@ -1,7 +1,7 @@
 # ABA League fixtures: provenance
 
-Copied unchanged from sdv-py `tests/fixtures/aba/` at sdv-py `e3d232ebc9` (origin/main, 2026-10-18), which copied
-them from sdv-internal-refs `aba-liga/` (commit `14f731b`, captured live 2026-10-12; `full/` fetched 2026-10-13).
+Copied unchanged from sdv-py `tests/fixtures/aba/` at sdv-py `e3d232ebc9` (origin/main, 2026-10-18), captured
+live from the ABA League site on 2026-10-12 (`full/`: 2026-10-13).
 See that README for the capture details. Nothing is masked: officials appear by name only and the player bio is the
 public profile.
 
@@ -9,10 +9,10 @@ public profile.
   2025-26 game 6, Buducnost VOLI 93:97 Spartak Office Shoes after overtime: 24 box rows (2 did-not-play), 659
   play-by-play events, 5 periods. The 478 KB HTML page itself is not committed (as in sdv-py).
 * `match_6_25_1.html`, `match_1_8_1.html` (2008-09, box only), `calendar_25_1.html`, `standings_25_1.html`,
-  `player_4807_25_1.html` -- the refs cut-down pages: the input of the R HTML walk.
+  `player_4807_25_1.html` -- the cut-down pages: the input of the R HTML walk.
 * `create_shooting_chart_6_25_1.json`, `create_json_6_25_1.json` -- whole live-match helper bodies of game 6;
   `create_scoredifference_unknown.json` -- the 40-row zero placeholder an unknown id gets (refused).
-* `cap/` -- the refs parsed records, every array cut to 3 rows. Renamed to keep file names portable (no `@`):
+* `cap/` -- the parsed records, every array cut to 3 rows. Renamed to keep file names portable (no `@`):
 
 | here | sdv-py `tests/fixtures/aba/captures/` |
 |---|---|

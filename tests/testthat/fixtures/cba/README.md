@@ -15,5 +15,5 @@ named after the wrapper that reads it. The tests encrypt them with the public ke
 - `parity/<wrapper>.csv` (`pbp.csv.gz`): sdv-py's frame of `cba_<wrapper>(<example args>)` run end to end over these
   same bodies (encrypted on a fake session), written with polars `write_csv` (null = `<null>`, so an empty string stays distinct).
   `parity/dtypes.json` is that frame's polars schema; `parity/requests.json` every request the wrapper sent (method,
-  URL, query, JSON body) and its arguments. Generated with `/mnt/sdv_repos/sdv-py/.venv/bin/python` over a worktree of
-  sdv-py e3d232e; the generator lives outside the repo (no one-off scripts here).
+  URL, query, JSON body) and its arguments. Regenerate with `uv run python` in an sdv-py
+  checkout at e3d232e; the generator lives outside the repo (no one-off scripts here).
