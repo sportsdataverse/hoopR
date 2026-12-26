@@ -48,7 +48,7 @@ lists every function in this family.
 # \donttest{
   try(lba_players(season = 2027))
 #> ── LBA Players from legabasket.it ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 20:11:37 UTC
+#> ℹ Data updated: 2026-12-26 22:53:10 UTC
 #> # A tibble: 50 × 8
 #>    season player_id name        surname code  team_name  year player_picture_key
 #>     <int>     <int> <chr>       <chr>   <chr> <chr>     <int> <chr>             
@@ -61,7 +61,7 @@ lists every function in this family.
 #>  7   2027      9004 Derrick     Alston  ALS-… Virtus C…  2026 aX7pjgftNWGb3T3gG…
 #>  8   2027        97 Davide      Alviti  ALV-… Openjobm…  2026 CchJHtkhZVSmQAXmh…
 #>  9   2027       106 Lorenzo     Ambros… AMB-… Tezenis …  2026 8dQgaTER6wxGYUrXM…
-#> 10   2027      9341 Andrew      Andrews AND-… Tezenis …  2026 mFs7xD6hFHPQfxx6i…
+#> 10   2027      9636 Moustapha   Amzil   AMZ-… Longobar…  2026 NA                
 #> # ℹ 40 more rows
 # }
 ```

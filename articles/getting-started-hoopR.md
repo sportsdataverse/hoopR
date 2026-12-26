@@ -199,14 +199,16 @@ nba_team_box |>
     ## 5 Boston Celtics       82
 
 Keeping teams with at least 41 games (half a season) leaves the 30
-franchises:
+franchises. ESPN leaves out the turnovers of the odd team-game (Chicago
+on December 1, 2025), and one missing value would turn that team’s whole
+season into `NA`, so those rows go too:
 
 ``` r
 
 regular <- nba_team_box |>
   filter(season_type == 2) |>
   add_count(team_id, name = "team_games") |>
-  filter(team_games >= 41)
+  filter(team_games >= 41, !is.na(total_turnovers))
 
 n_distinct(regular$team_id)
 ```
@@ -283,17 +285,19 @@ shows the two-team version.)
 #### Step 3: your first ggplot2 chart
 
 Plot offense against defense. The defensive axis is reversed so the best
-teams land in the top-right corner.
+teams land in the top-right corner. The logos come from
+[`sdvplotR`](https://sdvplotR.sportsdataverse.org/)
+(`install.packages("sdvplotR")`), whose `geom_sdv_logos()` works like
+[`geom_point()`](https://ggplot2.tidyverse.org/reference/geom_point.html)
+and reads the team abbreviations as they are.
 
 ``` r
 
 ggplot(team_ratings, aes(x = ortg, y = drtg)) +
   geom_hline(yintercept = mean(team_ratings$drtg), linetype = "dashed", colour = "grey60") +
   geom_vline(xintercept = mean(team_ratings$ortg), linetype = "dashed", colour = "grey60") +
-  geom_point(aes(colour = net), size = 3) +
-  geom_text(aes(label = team_abbreviation), nudge_y = 0.45, size = 3) +
+  sdvplotR::geom_sdv_logos(aes(team = team_abbreviation), league = "nba", width = 0.06) +
   scale_y_reverse() +
-  scale_colour_gradient2(low = "#B2182B", mid = "grey70", high = "#2166AC", name = "Net rating") +
   labs(
     title = "NBA offensive vs defensive rating, 2025-26 regular season",
     subtitle = "Points per 100 estimated possessions; better defense is higher",
@@ -305,8 +309,9 @@ ggplot(team_ratings, aes(x = ortg, y = drtg)) +
 ```
 
 ![Scatter plot of NBA teams' offensive rating against defensive rating
-for the 2025-26 regular season, with team abbreviations as labels and
-the defensive axis reversed so better teams appear toward the top
+for the 2025-26 regular season, each team drawn as its logo, with dashed
+lines at the league averages and the defensive axis reversed so better
+teams appear toward the top
 right.](getting-started-hoopR_files/figure-html/first_plot-1.png)
 
 #### Step 4: go one level deeper with play-by-play
@@ -586,7 +591,7 @@ BibTeX Citation
   (2.4.5 on CRAN: NBA, NCAA and FIBA courts for plotting shot locations)
 - [**sdvplotR**](https://sdvplotR.sportsdataverse.org/) - team logos and
   colors for `ggplot2`, and shot charts from the `hoopR` shot loaders
-  (0.3.0, `pak::pak("sportsdataverse/sdvplotR")`; see its
+  (0.3.0, `install.packages("sdvplotR")`; see its
   [NBA](https://sdvplotR.sportsdataverse.org/articles/nba-viz.html),
   [men’s
   college](https://sdvplotR.sportsdataverse.org/articles/mbb-viz.html)

@@ -1,6 +1,6 @@
 pandoc: 3.8.3
-pkgdown: 2.2.1.9000
-pkgdown_sha: f69b62a7e74b58b42170284b6f3f56c674e7a3f8
+pkgdown: 2.2.1
+pkgdown_sha: ~
 articles:
   articles/basketball-advanced-metrics: basketball-advanced-metrics.html
   cbbd-college-basketball-data: cbbd-college-basketball-data.html
@@ -18,7 +18,7 @@ articles:
   articles/nba-player-impact-model: nba-player-impact-model.html
   parameter-descriptions: parameter-descriptions.html
   return-columns: return-columns.html
-last_built: 2026-12-26T20:04Z
+last_built: 2026-12-26T22:47Z
 urls:
   reference: https://hoopR.sportsdataverse.org/reference
   article: https://hoopR.sportsdataverse.org/articles

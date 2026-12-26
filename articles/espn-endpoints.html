@@ -690,29 +690,50 @@ wrappers when you want a fuller picture.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Duke at a glance</span></span>
 <span><span class="va">duke</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_team.html">espn_mbb_team</a></span><span class="op">(</span>team_id <span class="op">=</span> <span class="fl">150</span>, season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">uconn</span><span class="op">)</span>        <span class="co"># Info, Record, NextEvent, StandingSummary, Coaches</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> object 'uconn' not found</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">duke</span><span class="op">)</span>        <span class="co"># Info, Record, NextEvent, StandingSummary, Coaches</span></span>
+<span><span class="co">#&gt; [1] "Info"            "Record"          "NextEvent"       "StandingSummary"</span></span>
+<span><span class="co">#&gt; [5] "Coaches"</span></span>
 <span></span>
 <span><span class="co"># Current roster</span></span>
 <span><span class="va">duke_roster</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_team.html">espn_mbb_team_roster</a></span><span class="op">(</span>team_id <span class="op">=</span> <span class="fl">150</span>, season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">uconn_roster</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"athlete_display_name"</span>, <span class="st">"position_name"</span>, <span class="st">"jersey"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> object 'uconn_roster' not found</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">duke_roster</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"full_name"</span>, <span class="st">"position_name"</span>, <span class="st">"jersey"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 3</span></span></span>
+<span><span class="co">#&gt;   full_name         position_name jersey</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Mason Gillis      Forward       18    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Neal Begovich     Forward       20    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Cameron Sheffield Guard         13    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Sion James        Guard         14    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Caleb Foster      Guard         1     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Darren Harris     Guard         8</span></span>
 <span></span>
 <span><span class="co"># Regular-season schedule</span></span>
 <span><span class="va">duke_sched</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_team_schedule.html">espn_mbb_team_schedule</a></span><span class="op">(</span></span>
 <span>  team_id <span class="op">=</span> <span class="fl">150</span>, season <span class="op">=</span> <span class="fl">2025</span>, season_type <span class="op">=</span> <span class="fl">2</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">uconn_sched</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"name"</span>, <span class="st">"date"</span>, <span class="st">"home_away"</span>, <span class="st">"score"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> object 'uconn_sched' not found</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">duke_sched</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"name"</span>, <span class="st">"date"</span>, <span class="st">"home_away"</span>, <span class="st">"team_score"</span>, <span class="st">"opponent_score"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 5</span></span></span>
+<span><span class="co">#&gt;   name                                 date  home_away team_score opponent_score</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Maine Black Bears at Duke Blue Devi… 2024… home      96         62            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Army Black Knights at Duke Blue Dev… 2024… home      100        58            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Duke Blue Devils at Kentucky Wildca… 2024… away      72         77            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Wofford Terriers at Duke Blue Devils 2024… home      86         35            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Duke Blue Devils at Arizona Wildcats 2024… away      69         55            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Kansas Jayhawks at Duke Blue Devils  2024… home      72         75</span></span>
 <span></span>
 <span><span class="co"># Statistical leaders for the team</span></span>
 <span><span class="va">duke_ldrs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_team.html">espn_mbb_team_leaders</a></span><span class="op">(</span>team_id <span class="op">=</span> <span class="fl">150</span>, season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">uconn_ldrs</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> object 'uconn_ldrs' not found</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">duke_ldrs</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 8</span></span></span>
+<span><span class="co">#&gt;   team_id season category      display_name  athlete_id athlete_name value  rank</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 150       <span style="text-decoration: underline;">2</span>025 pointsPerGame Points Per G… 5041939    Cooper Flagg 18.9      1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 150       <span style="text-decoration: underline;">2</span>025 pointsPerGame Points Per G… 5061575    Kon Knueppel 14.4      2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 150       <span style="text-decoration: underline;">2</span>025 pointsPerGame Points Per G… 5023693    Tyrese Proc… 12.0      3</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 150       <span style="text-decoration: underline;">2</span>025 pointsPerGame Points Per G… 4602025    Sion James    8.71     4</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 150       <span style="text-decoration: underline;">2</span>025 pointsPerGame Points Per G… 5203685    Khaman Malu…  8.32     5</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 150       <span style="text-decoration: underline;">2</span>025 pointsPerGame Points Per G… 5061585    Isaiah Evans  7.65     6</span></span></code></pre></div>
 <p>The same shape applies to NBA teams –
 <code>espn_nba_team(17, 2025)</code> for the Aces, plus
 <code>_team_roster()</code>, <code>_team_schedule()</code>, and so
@@ -781,11 +802,11 @@ keyed off the same <code>athlete_id</code>.</p>
 <span><span class="co">#&gt;   ..$ birth_city    : chr "New Castle"</span></span>
 <span><span class="co">#&gt;   ..$ birth_state   : chr "IN"</span></span>
 <span><span class="co">#&gt;   ..$ birth_country : chr "USA"</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 20:23:54"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ Team    : hoopR_dt [1 × 1] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&amp;region=us"</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 20:23:54"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ Position: hoopR_dt [1 × 5] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ id          : chr "2"</span></span>
@@ -793,22 +814,22 @@ keyed off the same <code>athlete_id</code>.</p>
 <span><span class="co">#&gt;   ..$ display_name: chr "Forward"</span></span>
 <span><span class="co">#&gt;   ..$ abbreviation: chr "F"</span></span>
 <span><span class="co">#&gt;   ..$ leaf        : logi FALSE</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 20:23:54"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ Status  : hoopR_dt [1 × 4] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ id          : chr "2"</span></span>
 <span><span class="co">#&gt;   ..$ name        : chr "Inactive"</span></span>
 <span><span class="co">#&gt;   ..$ type        : chr "inactive"</span></span>
 <span><span class="co">#&gt;   ..$ abbreviation: chr "Inactive"</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 20:23:54"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ College : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;  Named list()</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 20:23:54"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"</span></span>
 <span><span class="co">#&gt;  $ Draft   : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;  Named list()</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 20:23:54"</span></span>
+<span><span class="co">#&gt;   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"</span></span>
 <span></span>
 <span><span class="co"># Season overview (web-common-v3)</span></span>
@@ -877,12 +898,13 @@ athlete is in the index.</li>
 </h4>
 <p>The combination of <code>_pbp()</code> and
 <code>_event_probabilities()</code> is the quickest way to chart a
-game’s momentum. Event <code>'401283399'</code> below is a 2024 NBA
-regular-season game.</p>
+game’s momentum. Event <code>'401283399'</code> below is Oklahoma City
+at Memphis on February 17, 2021.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sportsdataverse/hoopR" class="external-link">hoopR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span><span class="co"># the logos also need sdvplotR: install.packages("sdvplotR")</span></span>
 <span></span>
 <span><span class="va">game_id</span> <span class="op">&lt;-</span> <span class="st">"401283399"</span></span>
 <span></span>
@@ -896,6 +918,15 @@ regular-season game.</p>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">plot_data</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">seq</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">home_win_percentage</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#221A4D"</span>, linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0.5</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span>, color <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="co"># each team's logo on its own side: home at 100%, away at 0%</span></span>
+<span>  <span class="fu">sdvplotR</span><span class="fu">::</span><span class="fu"><a href="https://sdvplotR.sportsdataverse.org/reference/geom_sdv_logos.html" class="external-link">geom_sdv_logos</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>      seq <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">plot_data</span><span class="op">$</span><span class="va">seq</span><span class="op">)</span>, home_win_percentage <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.93</span>, <span class="fl">0.07</span><span class="op">)</span>,</span>
+<span>      team <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">pbp</span><span class="op">$</span><span class="va">home_team_abbrev</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">pbp</span><span class="op">$</span><span class="va">away_team_abbrev</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>team <span class="op">=</span> <span class="va">team</span><span class="op">)</span>, league <span class="op">=</span> <span class="st">"nba"</span>, width <span class="op">=</span> <span class="fl">0.08</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="va"><a href="https://scales.r-lib.org/reference/percent_format.html" class="external-link">percent</a></span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
 <span>    title <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Win probability --"</span>, <span class="va">game_id</span><span class="op">)</span>,</span>
 <span>    x <span class="op">=</span> <span class="st">"Play sequence"</span>,</span>
@@ -912,17 +943,19 @@ momentum swings, or join <code>_event_officials()</code> and
 <span></span>
 <span><span class="co"># Officials</span></span>
 <span><span class="va">officials</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_game_odds.html">espn_nba_game_officials</a></span><span class="op">(</span>event_id <span class="op">=</span> <span class="va">game_id</span><span class="op">)</span></span>
-<span><span class="va">officials</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"full_name"</span>, <span class="st">"position"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `officials[, c("full_name", "position")]`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't subset columns that don't exist.</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Column `position` doesn't exist.</span></span>
+<span><span class="va">officials</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"full_name"</span>, <span class="st">"position_name"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 2</span></span></span>
+<span><span class="co">#&gt;   full_name   position_name</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Eric Lewis  Referee      </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Jacyn Goble Referee      </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Evan Scott  Referee</span></span>
 <span></span>
 <span><span class="co"># Broadcast outlets</span></span>
 <span><span class="va">broadcasts</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_game_odds.html">espn_nba_game_broadcasts</a></span><span class="op">(</span>event_id <span class="op">=</span> <span class="va">game_id</span><span class="op">)</span></span>
-<span><span class="va">broadcasts</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"market"</span>, <span class="st">"names"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `broadcasts[, c("market", "names")]`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't subset columns that don't exist.</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Column `market` doesn't exist.</span></span></code></pre></div>
+<span><span class="va">broadcasts</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"market_type"</span>, <span class="st">"names"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 0 × 2</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 2 variables: market_type &lt;chr&gt;, names &lt;chr&gt;</span></span></span></code></pre></div>
 <p>ESPN doesn’t carry betting lines for NCAA games, so
 <code><a href="../reference/espn_mbb_game_odds.html">espn_mbb_game_odds()</a></code> always returns an empty tibble. The
 function exists for API symmetry; it’s not a bug. Win probabilities,
@@ -937,10 +970,16 @@ portal isn’t part of ESPN’s basketball API.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># 2025 NBA draft picks</span></span>
 <span><span class="va">draft_2025</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_nba_draft.html">espn_nba_draft</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">draft_2025</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pick"</span>, <span class="st">"round"</span>, <span class="st">"team_name"</span>, <span class="st">"athlete_display_name"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `draft_2025[, c("pick", "round", "team_name", "athlete_display_name")]`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't subset columns that don't exist.</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Columns `team_name` and `athlete_display_name` don't exist.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">draft_2025</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"overall"</span>, <span class="st">"round"</span>, <span class="st">"pick"</span>, <span class="st">"team_id"</span>, <span class="st">"athlete_id"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 5</span></span></span>
+<span><span class="co">#&gt;   overall round  pick team_id athlete_id</span></span>
+<span><span class="co">#&gt;     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>       1     1     1 6       110358    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>       2     1     2 24      110359    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>       3     1     3 20      110361    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>       4     1     4 30      110366    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>       5     1     5 26      110360    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>       6     1     6 27      110362</span></span>
 <span></span>
 <span><span class="co"># Transactions of one calendar year (waivers, trades, signings)</span></span>
 <span><span class="va">txn</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_nba_transactions.html">espn_nba_transactions</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span>, limit <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
@@ -969,7 +1008,14 @@ text: ESPN sends no player id, so <code>athlete_id</code> is always
 </h4>
 <p>Sometimes you don’t have a specific team or athlete in mind – you
 want the league-wide leaderboard, every venue, every coach, or the full
-athlete index. The catalog endpoints cover that.</p>
+athlete index. The catalog endpoints cover that. ESPN lists venues,
+coaches, athletes and seasons by id alone, so the other columns in those
+four frames are <code>NA</code>, apart from the athletes’
+<code>link</code> and <code>ref_url</code>. Pass a coach, athlete or
+season id to <code><a href="../reference/espn_mbb_coach.html">espn_mbb_coach()</a></code>,
+<code><a href="../reference/espn_mbb_player_info.html">espn_nba_player_info()</a></code> or
+<code><a href="../reference/espn_mbb_season_info.html">espn_nba_season_info()</a></code> for the details; venues have no
+detail wrapper.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Statistical leaders (points, rebounds, assists, ...)</span></span>
 <span><span class="va">nba_ldrs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_leaders.html">espn_nba_leaders</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2024</span>, season_type <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
@@ -988,17 +1034,24 @@ athlete index. The catalog endpoints cover that.</p>
 <span></span>
 <span><span class="co"># Every NBA arena ESPN tracks</span></span>
 <span><span class="va">nba_venues</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_venues.html">espn_nba_venues</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">nba_venues</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"full_name"</span>, <span class="st">"city"</span>, <span class="st">"state"</span>, <span class="st">"capacity"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `nba_venues[, c("full_name", "city", "state", "capacity")]`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't subset columns that don't exist.</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Columns `city` and `state` don't exist.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">nba_venues</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 648</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">nba_venues</span><span class="op">$</span><span class="va">venue_id</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "14" "20" "26" "45" "64" "83"</span></span>
 <span></span>
 <span><span class="co"># Coaches (current season)</span></span>
 <span><span class="va">mbb_coaches</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_coaches.html">espn_mbb_coaches</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">mbb_coaches</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"full_name"</span>, <span class="st">"team_name"</span>, <span class="st">"experience"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `mbb_coaches[, c("full_name", "team_name", "experience")]`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't subset columns that don't exist.</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Column `team_name` doesn't exist.</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">mbb_coaches</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 372</span></span>
+<span></span>
+<span><span class="co"># One coach by id</span></span>
+<span><span class="fu"><a href="../reference/espn_mbb_coach.html">espn_mbb_coach</a></span><span class="op">(</span>coach_id <span class="op">=</span> <span class="va">mbb_coaches</span><span class="op">$</span><span class="va">coach_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 12</span></span></span>
+<span><span class="co">#&gt;   coach_id uid         first_name last_name date_of_birth birth_city birth_state</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 32116    s:40~l:41~… Steven     Pearl     1987-09-14T0… Knoxville  TN         </span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 5 more variables: n_career_records &lt;int&gt;, n_coach_seasons &lt;int&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   college_ref &lt;chr&gt;, team_ref &lt;chr&gt;, league &lt;chr&gt;</span></span></span></code></pre></div>
 <p>The athlete index is the largest of the catalog endpoints – expect
 6,000+ rows for a recent MBB season. Pagination is handled internally,
 but for exploratory pulls you’ll usually want a small
@@ -1010,29 +1063,38 @@ but for exploratory pulls you’ll usually want a small
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">nba_athletes</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 770</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">nba_athletes</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"display_name"</span>, <span class="st">"position_name"</span>, <span class="st">"team_name"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `nba_athletes[, c("display_name", "position_name", "team_name")]`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't subset columns that don't exist.</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Columns `display_name`, `position_name`, and `team_name` don't exist.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">nba_athletes</span><span class="op">$</span><span class="va">athlete_id</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "4431679" "5142620" "6576"    "2991235" "4066261" "4397018"</span></span>
+<span></span>
+<span><span class="co"># One player by id</span></span>
+<span><span class="fu"><a href="../reference/espn_mbb_player_info.html">espn_nba_player_info</a></span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="va">nba_athletes</span><span class="op">$</span><span class="va">athlete_id</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">$</span><span class="va">Bio</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 21</span></span></span>
+<span><span class="co">#&gt;   id      uid       guid  first_name last_name full_name display_name short_name</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 4431679 s:40~l:4… 7954… Precious   Achiuwa   Precious… Precious Ac… P. Achiuwa</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 13 more variables: weight &lt;dbl&gt;, display_weight &lt;chr&gt;, height &lt;dbl&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   display_height &lt;chr&gt;, age &lt;int&gt;, date_of_birth &lt;chr&gt;, debut_year &lt;int&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   jersey &lt;chr&gt;, active &lt;lgl&gt;, headshot_href &lt;chr&gt;, birth_city &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   birth_state &lt;chr&gt;, birth_country &lt;chr&gt;</span></span></span>
 <span></span>
 <span><span class="co"># MBB -- cap at 50 rows just to peek; the default limit is 25,000</span></span>
 <span><span class="va">mbb_athletes</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_athletes_index.html">espn_mbb_athletes_index</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span>, limit <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">mbb_athletes</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"display_name"</span>, <span class="st">"position_name"</span>, <span class="st">"team_name"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `mbb_athletes[, c("display_name", "position_name", "team_name")]`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't subset columns that don't exist.</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Columns `display_name`, `position_name`, and `team_name` don't exist.</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">mbb_athletes</span><span class="op">$</span><span class="va">athlete_id</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "2571"  "23574" "50600" "71520" "71896" "71897"</span></span></code></pre></div>
 <p>The seasons catalog is mostly handy when you want to know which years
 ESPN has on record before you start a multi-season pull.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">nba_seasons</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_seasons.html">espn_nba_seasons</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">nba_seasons</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"year"</span>, <span class="st">"start_date"</span>, <span class="st">"end_date"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `nba_seasons[, c("year", "start_date", "end_date")]`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't subset columns that don't exist.</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Column `year` doesn't exist.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">nba_seasons</span><span class="op">$</span><span class="va">season</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 1947 2027</span></span>
 <span></span>
-<span><span class="co"># Single-season metadata is mostly $ref URLs to sub-resources, so</span></span>
-<span><span class="co"># espn_*_seasons() is usually the more useful starting point</span></span>
-<span><span class="va">nba_s2025</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_season_info.html">espn_nba_season_info</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co"># One season: dates and names, plus $ref URLs to its sub-resources</span></span>
+<span><span class="va">nba_s2025</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_season_info.html">espn_nba_season_info</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span></span>
+<span><span class="va">nba_s2025</span><span class="op">$</span><span class="va">Info</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
+<span><span class="co">#&gt;    year start_date        end_date          display_name type_id type_name     </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">2</span>025 2024-09-24T07:00Z 2025-06-27T06:59Z 2024-25      2       Regular Season</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -1421,7 +1483,7 @@ season-by-season indexes, and a richer event log.</p>
 <span><span class="co"># Career stats — long format, one row per (stat_type x category x stat).</span></span>
 <span><span class="co"># Default `stat_type = c(0L, 1L)` fetches regular season + postseason and</span></span>
 <span><span class="co"># binds them so a single call gives you the player's full career sheet.</span></span>
-<span><span class="va">flagg_career</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_player_career_stats.html">espn_mbb_player_career_stats</a></span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="fl">4432809</span><span class="op">)</span></span>
+<span><span class="va">flagg_career</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_player_career_stats.html">espn_mbb_player_career_stats</a></span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="fl">5041939</span><span class="op">)</span></span>
 <span><span class="va">lebron_career</span>     <span class="op">&lt;-</span> <span class="fu"><a href="../reference/espn_mbb_player_career_stats.html">espn_nba_player_career_stats</a></span><span class="op">(</span>athlete_id <span class="op">=</span> <span class="fl">1966</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Per-(athlete x season) event log -- core-v2 variant. Returns</span></span>
@@ -1703,11 +1765,11 @@ season-by-season indexes, and a richer event log.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 12</span></span></span>
 <span><span class="co">#&gt;   league          coach_id record_type_id record_name record_type record_summary</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 6 more variables: record_display &lt;chr&gt;, stat_name &lt;chr&gt;, stat_abbrev &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   stat_display &lt;chr&gt;, value &lt;dbl&gt;, stat_display_value &lt;chr&gt;</span></span></span></code></pre></div>
 </div>
@@ -2174,7 +2236,7 @@ women’s basketball</li>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.9000.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

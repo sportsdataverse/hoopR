@@ -33,7 +33,7 @@ which paints a sportyR court in a team’s colors:
 
 ``` r
 
-pak::pak("sportsdataverse/sdvplotR")
+install.packages("sdvplotR")
 ```
 
 ## Which shot data does hoopR have, and in which coordinate frame?

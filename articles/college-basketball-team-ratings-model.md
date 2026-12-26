@@ -62,6 +62,7 @@ scores flow through automatically.
 library(hoopR)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 
 ratings <- load_mbb_ratings(seasons = 2006:2026) |>
   mutate(team_id = as.character(team_id))
@@ -115,7 +116,13 @@ c(
 
 ggplot(core_2026, aes(raw_em, adj_em)) +
   geom_abline(colour = "grey70", linetype = "dashed") +
-  geom_point(alpha = 0.5, colour = "#2C3D50") +
+  geom_point(alpha = 0.35, colour = "#2C3D50") +
+  # the 12 best teams, and the 8 a weak schedule flattered most
+  sdvplotR::geom_sdv_logos(
+    aes(team = team_id),
+    data = union(slice_max(core_2026, adj_em, n = 12), slice_min(core_2026, adj_em - raw_em, n = 8)),
+    league = "mbb", id_system = "team_id", width = 0.032
+  ) +
   labs(
     title = "Schedule strength separates raw and adjusted margin",
     subtitle = "2025-26, teams with 10+ games; dashed line is adjusted = raw",
@@ -128,7 +135,9 @@ ggplot(core_2026, aes(raw_em, adj_em)) +
 
 ![Scatter plot of raw efficiency margin against adjusted efficiency
 margin for 2025-26 men's college basketball teams with at least 10
-games.](college-basketball-team-ratings-model_files/figure-html/raw_vs_adjusted-1.png)
+games, the best teams and the ones a weak schedule flattered most drawn
+as
+logos.](college-basketball-team-ratings-model_files/figure-html/raw_vs_adjusted-1.png)
 
 Teams above the dashed line played schedules tougher than average and
 are rated better than their raw margin; teams below it padded their

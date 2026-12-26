@@ -218,29 +218,50 @@ wrappers when you want a fuller picture.
 
 # Duke at a glance
 duke <- espn_mbb_team(team_id = 150, season = 2025)
-names(uconn)        # Info, Record, NextEvent, StandingSummary, Coaches
-#> Error:
-#> ! object 'uconn' not found
+names(duke)        # Info, Record, NextEvent, StandingSummary, Coaches
+#> [1] "Info"            "Record"          "NextEvent"       "StandingSummary"
+#> [5] "Coaches"
 
 # Current roster
 duke_roster <- espn_mbb_team_roster(team_id = 150, season = 2025)
-head(uconn_roster[, c("athlete_display_name", "position_name", "jersey")])
-#> Error:
-#> ! object 'uconn_roster' not found
+head(duke_roster[, c("full_name", "position_name", "jersey")])
+#> # A tibble: 6 × 3
+#>   full_name         position_name jersey
+#>   <chr>             <chr>         <chr> 
+#> 1 Mason Gillis      Forward       18    
+#> 2 Neal Begovich     Forward       20    
+#> 3 Cameron Sheffield Guard         13    
+#> 4 Sion James        Guard         14    
+#> 5 Caleb Foster      Guard         1     
+#> 6 Darren Harris     Guard         8
 
 # Regular-season schedule
 duke_sched <- espn_mbb_team_schedule(
   team_id = 150, season = 2025, season_type = 2
 )
-head(uconn_sched[, c("name", "date", "home_away", "score")])
-#> Error:
-#> ! object 'uconn_sched' not found
+head(duke_sched[, c("name", "date", "home_away", "team_score", "opponent_score")])
+#> # A tibble: 6 × 5
+#>   name                                 date  home_away team_score opponent_score
+#>   <chr>                                <chr> <chr>     <chr>      <chr>         
+#> 1 Maine Black Bears at Duke Blue Devi… 2024… home      96         62            
+#> 2 Army Black Knights at Duke Blue Dev… 2024… home      100        58            
+#> 3 Duke Blue Devils at Kentucky Wildca… 2024… away      72         77            
+#> 4 Wofford Terriers at Duke Blue Devils 2024… home      86         35            
+#> 5 Duke Blue Devils at Arizona Wildcats 2024… away      69         55            
+#> 6 Kansas Jayhawks at Duke Blue Devils  2024… home      72         75
 
 # Statistical leaders for the team
 duke_ldrs <- espn_mbb_team_leaders(team_id = 150, season = 2025)
-head(uconn_ldrs)
-#> Error:
-#> ! object 'uconn_ldrs' not found
+head(duke_ldrs)
+#> # A tibble: 6 × 8
+#>   team_id season category      display_name  athlete_id athlete_name value  rank
+#>   <chr>    <int> <chr>         <chr>         <chr>      <chr>        <dbl> <int>
+#> 1 150       2025 pointsPerGame Points Per G… 5041939    Cooper Flagg 18.9      1
+#> 2 150       2025 pointsPerGame Points Per G… 5061575    Kon Knueppel 14.4      2
+#> 3 150       2025 pointsPerGame Points Per G… 5023693    Tyrese Proc… 12.0      3
+#> 4 150       2025 pointsPerGame Points Per G… 4602025    Sion James    8.71     4
+#> 5 150       2025 pointsPerGame Points Per G… 5203685    Khaman Malu…  8.32     5
+#> 6 150       2025 pointsPerGame Points Per G… 5061585    Isaiah Evans  7.65     6
 ```
 
 The same shape applies to NBA teams – `espn_nba_team(17, 2025)` for the
@@ -313,11 +334,11 @@ glimpse(bio)
 #>   ..$ birth_city    : chr "New Castle"
 #>   ..$ birth_state   : chr "IN"
 #>   ..$ birth_country : chr "USA"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 20:23:54"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
 #>  $ Team    : hoopR_dt [1 × 1] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&region=us"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 20:23:54"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
 #>  $ Position: hoopR_dt [1 × 5] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
@@ -325,22 +346,22 @@ glimpse(bio)
 #>   ..$ display_name: chr "Forward"
 #>   ..$ abbreviation: chr "F"
 #>   ..$ leaf        : logi FALSE
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 20:23:54"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
 #>  $ Status  : hoopR_dt [1 × 4] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
 #>   ..$ name        : chr "Inactive"
 #>   ..$ type        : chr "inactive"
 #>   ..$ abbreviation: chr "Inactive"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 20:23:54"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
 #>  $ College : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 20:23:54"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
 #>  $ Draft   : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 20:23:54"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)
@@ -404,14 +425,15 @@ A few things to know about the athlete endpoints:
 #### Charting win probability
 
 The combination of `_pbp()` and `_event_probabilities()` is the quickest
-way to chart a game’s momentum. Event `'401283399'` below is a 2024 NBA
-regular-season game.
+way to chart a game’s momentum. Event `'401283399'` below is Oklahoma
+City at Memphis on February 17, 2021.
 
 ``` r
 
 library(hoopR)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 
 game_id <- "401283399"
 
@@ -425,6 +447,15 @@ plot_data <- probs %>%
 ggplot(plot_data, aes(x = seq, y = as.numeric(home_win_percentage))) +
   geom_line(color = "#221A4D", linewidth = 0.8) +
   geom_hline(yintercept = 0.5, linetype = "dashed", color = "grey50") +
+  # each team's logo on its own side: home at 100%, away at 0%
+  sdvplotR::geom_sdv_logos(
+    data = data.frame(
+      seq = min(plot_data$seq), home_win_percentage = c(0.93, 0.07),
+      team = c(pbp$home_team_abbrev[1], pbp$away_team_abbrev[1])
+    ),
+    aes(team = team), league = "nba", width = 0.08
+  ) +
+  scale_y_continuous(limits = c(0, 1), labels = scales::percent) +
   labs(
     title = paste("Win probability --", game_id),
     x = "Play sequence",
@@ -446,17 +477,19 @@ odds <- espn_nba_game_odds(event_id = game_id)
 
 # Officials
 officials <- espn_nba_game_officials(event_id = game_id)
-officials[, c("full_name", "position")]
-#> Error in `officials[, c("full_name", "position")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Column `position` doesn't exist.
+officials[, c("full_name", "position_name")]
+#> # A tibble: 3 × 2
+#>   full_name   position_name
+#>   <chr>       <chr>        
+#> 1 Eric Lewis  Referee      
+#> 2 Jacyn Goble Referee      
+#> 3 Evan Scott  Referee
 
 # Broadcast outlets
 broadcasts <- espn_nba_game_broadcasts(event_id = game_id)
-broadcasts[, c("market", "names")]
-#> Error in `broadcasts[, c("market", "names")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Column `market` doesn't exist.
+broadcasts[, c("market_type", "names")]
+#> # A tibble: 0 × 2
+#> # ℹ 2 variables: market_type <chr>, names <chr>
 ```
 
 ESPN doesn’t carry betting lines for NCAA games, so
@@ -475,10 +508,16 @@ portal isn’t part of ESPN’s basketball API.
 
 # 2025 NBA draft picks
 draft_2025 <- espn_nba_draft(season = 2025)
-head(draft_2025[, c("pick", "round", "team_name", "athlete_display_name")])
-#> Error in `draft_2025[, c("pick", "round", "team_name", "athlete_display_name")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Columns `team_name` and `athlete_display_name` don't exist.
+head(draft_2025[, c("overall", "round", "pick", "team_id", "athlete_id")])
+#> # A tibble: 6 × 5
+#>   overall round  pick team_id athlete_id
+#>     <int> <int> <int> <chr>   <chr>     
+#> 1       1     1     1 6       110358    
+#> 2       2     1     2 24      110359    
+#> 3       3     1     3 20      110361    
+#> 4       4     1     4 30      110366    
+#> 5       5     1     5 26      110360    
+#> 6       6     1     6 27      110362
 
 # Transactions of one calendar year (waivers, trades, signings)
 txn <- espn_nba_transactions(season = 2025, limit = 100)
@@ -508,7 +547,15 @@ free-agent frames do carry one.
 
 Sometimes you don’t have a specific team or athlete in mind – you want
 the league-wide leaderboard, every venue, every coach, or the full
-athlete index. The catalog endpoints cover that.
+athlete index. The catalog endpoints cover that. ESPN lists venues,
+coaches, athletes and seasons by id alone, so the other columns in those
+four frames are `NA`, apart from the athletes’ `link` and `ref_url`.
+Pass a coach, athlete or season id to
+[`espn_mbb_coach()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_coach.md),
+[`espn_nba_player_info()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_info.md)
+or
+[`espn_nba_season_info()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_season_info.md)
+for the details; venues have no detail wrapper.
 
 ``` r
 
@@ -529,17 +576,24 @@ head(nba_ldrs)
 
 # Every NBA arena ESPN tracks
 nba_venues <- espn_nba_venues()
-head(nba_venues[, c("full_name", "city", "state", "capacity")])
-#> Error in `nba_venues[, c("full_name", "city", "state", "capacity")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Columns `city` and `state` don't exist.
+nrow(nba_venues)
+#> [1] 648
+head(nba_venues$venue_id)
+#> [1] "14" "20" "26" "45" "64" "83"
 
 # Coaches (current season)
 mbb_coaches <- espn_mbb_coaches(season = 2025)
-head(mbb_coaches[, c("full_name", "team_name", "experience")])
-#> Error in `mbb_coaches[, c("full_name", "team_name", "experience")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Column `team_name` doesn't exist.
+nrow(mbb_coaches)
+#> [1] 372
+
+# One coach by id
+espn_mbb_coach(coach_id = mbb_coaches$coach_id[1])
+#> # A tibble: 1 × 12
+#>   coach_id uid         first_name last_name date_of_birth birth_city birth_state
+#>   <chr>    <chr>       <chr>      <chr>     <chr>         <chr>      <chr>      
+#> 1 32116    s:40~l:41~… Steven     Pearl     1987-09-14T0… Knoxville  TN         
+#> # ℹ 5 more variables: n_career_records <int>, n_coach_seasons <int>,
+#> #   college_ref <chr>, team_ref <chr>, league <chr>
 ```
 
 The athlete index is the largest of the catalog endpoints – expect
@@ -554,17 +608,24 @@ nba_athletes <- espn_nba_athletes_index(
 )
 nrow(nba_athletes)
 #> [1] 770
-head(nba_athletes[, c("display_name", "position_name", "team_name")])
-#> Error in `nba_athletes[, c("display_name", "position_name", "team_name")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Columns `display_name`, `position_name`, and `team_name` don't exist.
+head(nba_athletes$athlete_id)
+#> [1] "4431679" "5142620" "6576"    "2991235" "4066261" "4397018"
+
+# One player by id
+espn_nba_player_info(athlete_id = nba_athletes$athlete_id[1])$Bio
+#> # A tibble: 1 × 21
+#>   id      uid       guid  first_name last_name full_name display_name short_name
+#>   <chr>   <chr>     <chr> <chr>      <chr>     <chr>     <chr>        <chr>     
+#> 1 4431679 s:40~l:4… 7954… Precious   Achiuwa   Precious… Precious Ac… P. Achiuwa
+#> # ℹ 13 more variables: weight <dbl>, display_weight <chr>, height <dbl>,
+#> #   display_height <chr>, age <int>, date_of_birth <chr>, debut_year <int>,
+#> #   jersey <chr>, active <lgl>, headshot_href <chr>, birth_city <chr>,
+#> #   birth_state <chr>, birth_country <chr>
 
 # MBB -- cap at 50 rows just to peek; the default limit is 25,000
 mbb_athletes <- espn_mbb_athletes_index(season = 2025, limit = 50)
-head(mbb_athletes[, c("display_name", "position_name", "team_name")])
-#> Error in `mbb_athletes[, c("display_name", "position_name", "team_name")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Columns `display_name`, `position_name`, and `team_name` don't exist.
+head(mbb_athletes$athlete_id)
+#> [1] "2571"  "23574" "50600" "71520" "71896" "71897"
 ```
 
 The seasons catalog is mostly handy when you want to know which years
@@ -573,14 +634,16 @@ ESPN has on record before you start a multi-season pull.
 ``` r
 
 nba_seasons <- espn_nba_seasons()
-head(nba_seasons[, c("year", "start_date", "end_date")])
-#> Error in `nba_seasons[, c("year", "start_date", "end_date")]`:
-#> ! Can't subset columns that don't exist.
-#> ✖ Column `year` doesn't exist.
+range(nba_seasons$season)
+#> [1] 1947 2027
 
-# Single-season metadata is mostly $ref URLs to sub-resources, so
-# espn_*_seasons() is usually the more useful starting point
+# One season: dates and names, plus $ref URLs to its sub-resources
 nba_s2025 <- espn_nba_season_info(season = 2025)
+nba_s2025$Info
+#> # A tibble: 1 × 6
+#>    year start_date        end_date          display_name type_id type_name     
+#>   <int> <chr>             <chr>             <chr>        <chr>   <chr>         
+#> 1  2025 2024-09-24T07:00Z 2025-06-27T06:59Z 2024-25      2       Regular Season
 ```
 
 ### Core-v2 deep expansion
@@ -654,7 +717,7 @@ library(hoopR)
 # Career stats — long format, one row per (stat_type x category x stat).
 # Default `stat_type = c(0L, 1L)` fetches regular season + postseason and
 # binds them so a single call gives you the player's full career sheet.
-flagg_career <- espn_mbb_player_career_stats(athlete_id = 4432809)
+flagg_career <- espn_mbb_player_career_stats(athlete_id = 5041939)
 lebron_career     <- espn_nba_player_career_stats(athlete_id = 1966)
 
 # Per-(athlete x season) event log -- core-v2 variant. Returns
@@ -940,11 +1003,11 @@ espn_mbb_coach_record(coach_id = 32116, record_type = 2)
 #> # A tibble: 5 × 12
 #>   league          coach_id record_type_id record_name record_type record_summary
 #>   <chr>           <chr>             <int> <chr>       <chr>       <chr>         
-#> 1 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
-#> 2 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
-#> 3 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
-#> 4 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
-#> 5 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
+#> 1 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
+#> 2 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
+#> 3 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
+#> 4 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
+#> 5 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
 #> # ℹ 6 more variables: record_display <chr>, stat_name <chr>, stat_abbrev <chr>,
 #> #   stat_display <chr>, value <dbl>, stat_display_value <chr>
 ```

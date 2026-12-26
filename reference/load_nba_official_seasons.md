@@ -91,18 +91,18 @@ Other hoopR Loader Functions:
   try(load_nba_official_seasons(seasons = most_recent_nba_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
 #> # A tibble: 83 × 14
-#>    season official_id official_name    games fouls_per_game fouls_per_game_n
-#>     <int>       <int> <chr>            <int>          <dbl>            <int>
-#>  1   2027          NA Jacyn Goble         24           46.4               24
-#>  2   2027          NA Mark Lindsay        24           43.5               24
-#>  3   2027          NA Mitchell Ervin      24           44.0               24
-#>  4   2027          NA Nick Buchert        24           41.8               24
-#>  5   2027          NA Ray Acosta          24           40.9               24
-#>  6   2027          NA Brent Barnaky       23           43.9               23
-#>  7   2027          NA Eric Dalen          23           45.1               23
-#>  8   2027          NA J.B. DeRosa         23           42.0               23
-#>  9   2027          NA James Capers        23           40.5               23
-#> 10   2027          NA Justin Van Duyne    23           41.1               23
+#>    season official_id official_name  games fouls_per_game fouls_per_game_n
+#>     <int>       <int> <chr>          <int>          <dbl>            <int>
+#>  1   2027          NA Ray Acosta        25           40.5               25
+#>  2   2027          NA Jacyn Goble       24           46.4               24
+#>  3   2027          NA James Capers      24           40.8               24
+#>  4   2027          NA Mark Lindsay      24           43.5               24
+#>  5   2027          NA Mitchell Ervin    24           44.0               24
+#>  6   2027          NA Nick Buchert      24           41.8               24
+#>  7   2027          NA Brent Barnaky     23           43.9               23
+#>  8   2027          NA Ed Malloy         23           40.1               23
+#>  9   2027          NA Eric Dalen        23           45.1               23
+#> 10   2027          NA J.B. DeRosa       23           42.0               23
 #> # ℹ 73 more rows
 #> # ℹ 8 more variables: fta_per_game <dbl>, fta_per_game_n <int>, pace <dbl>,
 #> #   pace_n <int>, home_win_pct <dbl>, home_win_pct_n <int>,

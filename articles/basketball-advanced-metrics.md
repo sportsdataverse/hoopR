@@ -21,6 +21,7 @@ section of the reference.
 library(hoopR)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 
 season <- 2026 # the 2025-26 season
 ```
@@ -200,10 +201,9 @@ closely, which is why it is the headline team metric:
 
 team_season |>
   mutate(margin_pg = (pts - opp_pts) / gp) |>
-  ggplot(aes(margin_pg, net, label = team)) +
+  ggplot(aes(margin_pg, net)) +
   geom_abline(slope = 100 / lg_pace, intercept = 0, colour = "grey70", linetype = "dashed") +
-  geom_point(colour = "#2C3D50", size = 2.5) +
-  geom_text(nudge_y = 0.6, size = 3) +
+  sdvplotR::geom_sdv_logos(aes(team = team), league = "nba", width = 0.04) +
   labs(
     title = "Net rating is point differential, rescaled to 100 possessions",
     subtitle = "Dashed line: 100 / league pace",
@@ -214,7 +214,8 @@ team_season |>
 ```
 
 ![Scatter plot of NBA team net rating against point differential per
-game for the 2025-26 regular season, showing a near-linear
+game for the 2025-26 regular season, each team drawn as its logo,
+showing a near-linear
 relationship.](basketball-advanced-metrics_files/figure-html/net_vs_points-1.png)
 
 ## The four factors
@@ -444,8 +445,14 @@ the harder it is to keep a high TS%.
 ggplot(usage, aes(usg, ts_pct)) +
   geom_point(alpha = 0.6, colour = "#2C3D50") +
   geom_smooth(method = "lm", se = FALSE, colour = "#A7C6E6") +
+  # the ten players with the highest usage, as their headshots
+  sdvplotR::geom_sdv_headshots(
+    aes(player_id = athlete_id),
+    data = slice_max(usage, usg, n = 10), league = "nba", height = 0.11
+  ) +
   labs(
     title = "Usage rate vs true shooting, 2025-26 (1,500+ minutes)",
+    subtitle = "Headshots: the ten highest usage rates",
     x = "Usage rate (%)", y = "True shooting %",
     caption = "Data: hoopR::load_nba_player_box()"
   ) +
@@ -453,8 +460,9 @@ ggplot(usage, aes(usg, ts_pct)) +
 ```
 
 ![Scatter plot of usage rate against true shooting percentage for NBA
-players with at least 1,500 minutes in the 2025-26 regular
-season.](basketball-advanced-metrics_files/figure-html/usage_plot-1.png)
+players with at least 1,500 minutes in the 2025-26 regular season, with
+the ten highest usage rates drawn as player
+headshots.](basketball-advanced-metrics_files/figure-html/usage_plot-1.png)
 
 ## Per-minute and per-possession stats
 

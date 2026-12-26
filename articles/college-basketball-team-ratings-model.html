@@ -260,6 +260,7 @@ scores flow through automatically.</p>
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sportsdataverse/hoopR" class="external-link">hoopR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span><span class="co"># the logos also need sdvplotR: install.packages("sdvplotR")</span></span>
 <span></span>
 <span><span class="va">ratings</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_mbb_player_value.html">load_mbb_ratings</a></span><span class="op">(</span>seasons <span class="op">=</span> <span class="fl">2006</span><span class="op">:</span><span class="fl">2026</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>team_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">team_id</span><span class="op">)</span><span class="op">)</span></span>
@@ -310,7 +311,13 @@ more games) sits near zero, as an average-relative scale should.</p>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">core_2026</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">raw_em</span>, <span class="va">adj_em</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_abline</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"grey70"</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.5</span>, colour <span class="op">=</span> <span class="st">"#2C3D50"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.35</span>, colour <span class="op">=</span> <span class="st">"#2C3D50"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="co"># the 12 best teams, and the 8 a weak schedule flattered most</span></span>
+<span>  <span class="fu">sdvplotR</span><span class="fu">::</span><span class="fu"><a href="https://sdvplotR.sportsdataverse.org/reference/geom_sdv_logos.html" class="external-link">geom_sdv_logos</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>team <span class="op">=</span> <span class="va">team_id</span><span class="op">)</span>,</span>
+<span>    data <span class="op">=</span> <span class="fu"><a href="https://generics.r-lib.org/reference/setops.html" class="external-link">union</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_max</a></span><span class="op">(</span><span class="va">core_2026</span>, <span class="va">adj_em</span>, n <span class="op">=</span> <span class="fl">12</span><span class="op">)</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_min</a></span><span class="op">(</span><span class="va">core_2026</span>, <span class="va">adj_em</span> <span class="op">-</span> <span class="va">raw_em</span>, n <span class="op">=</span> <span class="fl">8</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    league <span class="op">=</span> <span class="st">"mbb"</span>, id_system <span class="op">=</span> <span class="st">"team_id"</span>, width <span class="op">=</span> <span class="fl">0.032</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
 <span>    title <span class="op">=</span> <span class="st">"Schedule strength separates raw and adjusted margin"</span>,</span>
 <span>    subtitle <span class="op">=</span> <span class="st">"2025-26, teams with 10+ games; dashed line is adjusted = raw"</span>,</span>
@@ -319,7 +326,7 @@ more games) sits near zero, as an average-relative scale should.</p>
 <span>    caption <span class="op">=</span> <span class="st">"Data: hoopR::load_mbb_ratings()"</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="college-basketball-team-ratings-model_files/figure-html/raw_vs_adjusted-1.png" class="r-plt" alt="Scatter plot of raw efficiency margin against adjusted efficiency margin for 2025-26 men's college basketball teams with at least 10 games." width="768"></p>
+<p><img src="college-basketball-team-ratings-model_files/figure-html/raw_vs_adjusted-1.png" class="r-plt" alt="Scatter plot of raw efficiency margin against adjusted efficiency margin for 2025-26 men's college basketball teams with at least 10 games, the best teams and the ones a weak schedule flattered most drawn as logos." width="768"></p>
 <p>Teams above the dashed line played schedules tougher than average and
 are rated better than their raw margin; teams below it padded their
 numbers against weak opponents.</p>
@@ -583,7 +590,7 @@ Loaders</a> section.</li>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.9000.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>
