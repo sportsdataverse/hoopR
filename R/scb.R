@@ -26,7 +26,7 @@
   "  (a refused secret after one re-derive, any other non-2xx, an HTML / non-JSON / error-shaped body, a",
   "  truncated page, a body for another game, season, club or league, a box score still in play), all",
   "  inheriting `hoopR_error`. Wrappers raise; only an HTTP 204 or 205 (a box score before 2002-03, for",
-  "  example) is a frame with zero rows.",
+  "  example) and [scb_game_actions()] of a game without plays (2005-06, for example) are frames with zero rows.",
   "* Players on plays: from 2017-18 to 2022-23 the API names a player only on made shots and their assists (about",
   "  one play in five). Misses, rebounds, fouls, turnovers, steals, blocks and substitutions carry the team alone.",
   "  Use the box score for player totals in those seasons.",
