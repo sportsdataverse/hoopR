@@ -2,11 +2,12 @@
 
 Provenance: sdv-py `origin/main` **e3d232e** (`sportsdataverse-py`), `tests/fixtures/pleague/` and
 `tests/fixtures/pleague_preciser/`: real pages and bodies of `pleagueofficial.com` and the third-party vendor
-`api.preciser.io`, from the maintainers' captures of 2026-10-12 / 2026-10-13 (see those directories' READMEs). Files over 8 KB are gzipped (`gzip -n -9`), otherwise byte-identical to the sdv-py copies.
+`api.preciser.io`, captured live 2026-10-12 / 2026-10-13 (see those
+directories' READMEs). Files over 8 KB are gzipped (`gzip -n -9`), otherwise byte-identical to the sdv-py copies.
 
 - `site/`: `game_{197,13,206}.html` (2022-23 opener, 2020-21 opener with an empty uuid, double overtime),
-  `box_{197,13,206}.json` (whole box bodies, era B / era A / double overtime), `pbp_{197,206}.json` (cut-down
-  play-by-play bodies: every period header, the closing row, some events), the cut-down pages
+  `box_{197,13,206}.json` (whole box bodies, era B / era A / double overtime), `pbp_{197,206}.json` (the
+  cut-down play-by-play bodies: every period header, the closing row, some events), the cut-down pages
   `schedule_regular_2022-23.html`, `schedule_finals_2022-23.html`, `schedule_regular_2020-21.html`,
   `standings_2022-23.html`, `stat_player_2022-23_2.html`, `player_1JbPozLB.html` (an EASL block) and
   `player_1P42uoZg.html` (one season). In the layouts the site serves since late 2026 (sdv-py **7dec447**):
@@ -20,8 +21,8 @@ Provenance: sdv-py `origin/main` **e3d232e** (`sportsdataverse-py`), `tests/fixt
   (null = `<null>`, so an empty string stays distinct). `parity/cases.json`: per case the wrapper, its
   arguments, the row count, the polars dtypes and every request it sent (URL and query); the `_verified` cases
   (`gid` passed to a vendor wrapper) share the unverified case's CSV; `pages` names the case's own page when the
-  path has two (`*_2025*`, `*_hero`). Regenerate with `uv run python` in an sdv-py checkout. The frames of the older
-  pages are the same in e3d232e and 7dec447.
+  path has two (`*_2025*`, `*_hero`). Regenerate with `uv run python` in an sdv-py checkout at 7dec447 (the frames of
+  the older pages are the same as at e3d232e); the generator lives outside the repo.
 
 `parity/pbp_206.csv` was regenerated the same way on sdv-py **38a22f936d** (#892), which reads `action_en` from
 each row's own phrase (e3d232e mapped the action code, so every free throw read "free throw 1 of 3 awarded"); its

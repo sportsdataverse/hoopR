@@ -1,7 +1,8 @@
 # KBL fixtures (`api.kbl.or.kr`, the API behind www.kbl.or.kr)
 
-Provenance: sdv-py `tests/fixtures/kbl/` at `e3d232ebc9` (the maintainers' captures of 2026-10-12 with arrays cut to
-3 rows; `full/` bodies fetched live 2026-10-13 with the headers `Channel: WEB`, `TeamCode: XX`). Copied byte for byte under shorter names (R CMD check warns on paths over
+Provenance: sdv-py origin/main `e3d232ebc9`, `tests/fixtures/kbl/` (captured live
+2026-10-12 with arrays cut to 3 rows; `full/` bodies fetched live 2026-10-13 with the
+headers `Channel: WEB`, `TeamCode: XX`). Copied byte for byte under shorter names (R CMD check warns on paths over
 100 characters); only the files the tests read. The game routes use the untruncated `full/` bodies of game
 `S47G01N49`, because the runtime's scope checks (every period, the game-end row, box points that add up to the
 header's) refuse a truncated body.
@@ -31,4 +32,5 @@ sdv-py wrapper (`sportsdataverse.basketball.kbl.<wrapper>`) called with the argu
 `test-kbl.R`, its transport (`requests.Session.request`) faked to answer the fixture of each path, so the runtime's
 argument checks, season mapping, final-game proof and scope checks run too. Polars `write_csv`: nulls `\N`, dates
 ISO, booleans `true` / `false`. `dtypes.json` is each frame's polars schema and `requests.json` every path and query
-sdv-py sent, in order. Regenerate with `uv run python` in an sdv-py checkout at `7dec447a24`. A `__2024` suffix is the same wrapper with `season = 2024` (the old-format bracket, seasonCode 43).
+sdv-py sent, in order. Regenerate with `uv run python` in an sdv-py
+checkout at `7dec447a24`. A `__2024` suffix is the same wrapper with `season = 2024` (the old-format bracket, seasonCode 43).

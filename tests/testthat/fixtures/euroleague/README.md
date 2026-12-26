@@ -1,9 +1,8 @@
 # EuroLeague fixtures
 
 Real payloads for the offline tests in `tests/testthat/test-euroleague.R`. The 22 route
-`*.json` files are **byte copies** of the recon captures in
-`sdv-internal-refs/euroleague/captures/` (the same bytes sdv-py vendors under
-`tests/fixtures/euroleague/`), captured live and keyless; every array is cut to its first 3
+`*.json` files are **byte copies** of the captures sdv-py keeps under
+`tests/fixtures/euroleague/`, captured live and keyless; every array is cut to its first 3
 elements at every depth and the body is pretty-printed (2-space indent, LF). Do not edit them:
 re-capture upstream and copy. They are named by route (the `columns.json` key) because
 R CMD check limits tarball paths to 100 bytes; the upstream capture name is listed per file.
@@ -56,13 +55,12 @@ order, to `tools/codegen/schemas/native/euroleague/<route>.yaml`), polars dtypes
 classes, the row count, and the frame as CSV (`null_value = "NA"`, so a Python null and an
 empty string stay distinct). **Last generated from sdv-py commit `90372b5a46`** (branch
 `fix/frames-null-promotion`: the shared frame builder keeps nullable boolean / integer columns
-and never writes `"nan"`; merged to sdv-py main as `67ee42280f`, PR #712), with that checkout's
-venv python. The generator now imports the parsers from their post-#1020 home, so regenerate from
+and never writes `"nan"`; merged to sdv-py main as `67ee42280f`, PR #712). The generator now imports the parsers from their post-#1020 home, so regenerate from
 an sdv-py checkout at or after `c2031afbc7` (sdv-py PR #1020); `90372b5a46` predates the move and
-had them at `sportsdataverse.euroleague`:
+had them at `sportsdataverse.euroleague`. From the hoopR root:
 
 ```sh
-<sdv-py>/.venv/Scripts/python.exe data-raw/euroleague_goldens.py --sdv-py <sdv-py>
+uv run --project <sdv-py> python data-raw/euroleague_goldens.py --sdv-py <sdv-py>
 ```
 
 The offline tests assert `identical(names(df), columns)`, `nrow` and every column's class

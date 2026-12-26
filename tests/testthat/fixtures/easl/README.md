@@ -1,7 +1,7 @@
 # EASL fixtures (`easl.joshricha.com/api/v1`, an UNOFFICIAL third-party sync server)
 
-Provenance: sdv-py `tests/fixtures/easl/` at `7dec447a24` (the maintainers' captures of 2026-10-12 with arrays cut to
-3 rows; and the UNTRUNCATED `full/` bodies, fetched live on 2026-10-13). Copied byte for byte under shorter names (R CMD check warns on paths over 100 characters); only the files
+Provenance: sdv-py `tests/fixtures/easl/` at `7dec447a24` (samples captured 2026-10-12 with arrays cut to 3 rows; and
+the UNTRUNCATED `full/` bodies, fetched live on 2026-10-13). Copied byte for byte under shorter names (R CMD check warns on paths over 100 characters); only the files
 the tests read. The server is an individual's Express mirror of Sportradar DataCore (organisation `b1e0z`), keyless;
 no personal contact data occurs in these bodies.
 

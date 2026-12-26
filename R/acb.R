@@ -219,7 +219,7 @@ acb_pbp <- function(match_id) {
 #' basket, `pos_x` towards midcourt and `pos_y` across the court (negative = the shooter's left); `x_basket_m`
 #' / `y_basket_m` are those in meters. `grid` (up to 2019-20) is a 0-100 percent grid over the full court, NOT
 #' mirrored (teams switch ends at half time), and has no basket-relative meters (null). Free throws are (0, 0)
-#' with a null `zone`; legacy zones are unreliable. The inference of units and origin is the refs' (arc and
+#' with a null `zone`; legacy zones are unreliable. Units and origin are inferred from the shots (arc and
 #' sideline fit), not documented by ACB. `player_name` comes from the game's shooter list.
 #'
 #' Endpoint: `GET https://api2.acb.com/api/matchdata/MatchShots/match-shots`
