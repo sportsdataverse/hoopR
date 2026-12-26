@@ -133,7 +133,8 @@ the sections below.
       whole number is `NA`, with a warning.
     * `vtb_infobasket_pbp()` and `vtb_infobasket_game_staff()` find the player and the team when the feed sends ids as text
       or with decimals (`"12"`, `"12.0"`, `12.0`).
-    * In the FIBA functions a whole number sent as text with a decimal (`"12.0"`) is that number.
+    * In the FIBA functions a count sent as text with a decimal (`"12.0"`) is that whole number. An id sent that way is
+      still `NA`.
     * When reading a body fails in `aba_*()`, `acb_*()`, `fiba_*()`, `nbl_rosetta_*()`, `sportpress_*()` or `tbf_*()`, the
       frame with zero rows now comes with a warning.
     * `nbl_rosetta_next_matches()` gives the division and conference of an NBL1 team by name (`"South Men"`) instead of as

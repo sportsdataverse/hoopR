@@ -359,6 +359,16 @@ test_that("the competition functions ask for the Liga when no id is given", {
   }
 })
 
+test_that("a competition id sent as text still answers the competition asked for", {
+  body <- acb_json("cap/competition-data.json")
+  local_acb(function(req) acb_resp(body))
+  want <- acb_competition_current()
+  body$competitions[[1]]$id <- as.character(body$competitions[[1]]$id)
+  expect_identical(acb_competition_current()$competition_id, want$competition_id)
+  body$competitions[[1]]$id <- "2"
+  expect_error(acb_competition_current(), "lack the asked", class = "hoopR_asset_fetch")
+})
+
 test_that("bool and list params are encoded as sdv-py sends them", {
   two <- acb_json("cap/competition-data.json")
   two$competitions <- list(two$competitions[[1]], utils::modifyList(two$competitions[[1]], list(id = 2L)))

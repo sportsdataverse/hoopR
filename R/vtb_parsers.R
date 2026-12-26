@@ -94,6 +94,13 @@
 #' @noRd
 .vtb_id <- function(x) .vtb_int_or_null(x) %||% x %||% NA
 
+#' The person id of a player slot: 0, FALSE and an empty string mean "nobody" and are NA.
+#' @noRd
+.vtb_slot_person <- function(x) {
+  id <- .vtb_id(x)
+  if (is.list(id) || .vtb_truthy(id)) id else NA
+}
+
 #' The request the runtime stamped under `_request` (an empty object for a bare body).
 #' @noRd
 .vtb_req <- function(raw) .vtb_obj(.vtb_obj(raw)[["_request"]])
@@ -378,11 +385,11 @@
 #' @noRd
 .VTB_LISTING <- c("PlayerNumber", "DisplayNumber", "PosID")
 
-#' Whether two box-score entries agree on everything but the shirt number and the position (sportsdataverse-py
-#' `same_player`).
+#' Whether two box-score entries of one player agree on everything but the shirt number and the position. The caller has
+#' matched the player, whose id one entry may spell as text (sportsdataverse-py `same_player`).
 #' @noRd
 .vtb_same_player <- function(a, b) {
-  keys <- setdiff(union(names(a), names(b)), .VTB_LISTING)
+  keys <- setdiff(union(names(a), names(b)), c(.VTB_LISTING, "PersonID"))
   all(vapply(keys, function(k) identical(a[[k]], b[[k]]), logical(1)))
 }
 
@@ -637,7 +644,7 @@
         play_flag = .vtb_g(p, "PlayFlag"), start_id = .vtb_id(p[["StartID"]]),
         team_number = if (.vtb_truthy(tn)) tn else NA,
         team_id = if (.vtb_truthy(tn)) .vtb_lookup(team_ids, tn) else NA,
-        person_id = if (identical(st, 1L) && !.vtb_same(slot[["PersonID"]], 0L)) .vtb_id(slot[["PersonID"]]) else NA,
+        person_id = if (identical(st, 1L)) .vtb_slot_person(slot[["PersonID"]]) else NA,
         play_zone = .vtb_g(p, "PlayZone"), play_x = .vtb_g(p, "PlayX"), play_y = .vtb_g(p, "PlayY"),
         video_from = .vtb_g(p, "VideoFrom"), video_to = .vtb_g(p, "VideoTo")
       )
@@ -754,10 +761,12 @@
     lapply(.vtb_rows(body[["GameStats"]]), function(g) {
       game <- .vtb_obj(g[["Game"]])
       by_number <- list()
-      for (t in .vtb_rows(game[["GameTeams"]])) {
-        by_number[[as.character(.vtb_int_or_null(t[["GameTeamNumber"]]) %||% "NULL")]] <- t
+      for (t in .vtb_rows(game[["GameTeams"]])) { # a team without a readable number is nobody's
+        number <- .vtb_int_or_null(t[["GameTeamNumber"]])
+        if (!is.null(number)) by_number[[as.character(number)]] <- t
       }
-      mine <- by_number[[as.character(.vtb_int_or_null(g[["TeamNumber"]]) %||% "NULL")]]
+      number <- .vtb_int_or_null(g[["TeamNumber"]])
+      mine <- if (is.null(number)) NULL else by_number[[as.character(number)]]
       a <- .vtb_obj(g[["TeamNameA"]])
       b <- .vtb_obj(g[["TeamNameB"]])
       .vtb_tidy(.vtb_merge(

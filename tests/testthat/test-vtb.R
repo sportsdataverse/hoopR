@@ -273,6 +273,9 @@ test_that("a player listed under two shirt numbers is one row; any other second 
   expect_true(is.na(row$pos_id))
   ask(1L, DisplayNumber = "99")
   expect_identical(nrow(vtb_infobasket_box_score(G)), nrow(vtb_run_case("vtb_infobasket_box_score")$out))
+  ask(1L, DisplayNumber = "99", PersonID = paste0(play$PersonID, ".0")) # the same player, the id sent as text
+  row <- vtb_infobasket_box_score(G)
+  expect_identical(sum(row$person_id == play$PersonID), 1L)
   ask(1L, Points = 31L)
   expect_error(vtb_infobasket_pbp(G), "lists person [0-9]+ twice", class = "hoopR_asset_fetch")
   ask(2L)
@@ -568,6 +571,35 @@ test_that("ids sent as text or with decimals keep the player and the team", {
       expect_identical(frames(r), want)
     }
   }
+})
+
+test_that("a slot whose person id is empty, 0 or FALSE has no player, and the column keeps its type", {
+  raw <- vtb_body("online_773878.json.gz")
+  pbp <- function(r) .vtb_finish(.vtb_shapers$vtb_infobasket_pbp(r), "vtb_infobasket_pbp")
+  want <- pbp(raw)
+  person <- want$person_id[!is.na(want$person_id)][1]
+  slot <- which(vapply(raw$OnlineStarts, function(s) isTRUE(s$PersonID == person), NA))
+  lost <- !is.na(want$person_id) & want$person_id == person
+  expect_gt(sum(lost), 0L)
+  want$person_id[lost] <- NA
+  for (nobody in list("", 0L, "0", FALSE)) {
+    r <- raw
+    for (i in slot) r$OnlineStarts[[i]]$PersonID <- nobody
+    expect_identical(pbp(r)$person_id, want$person_id)
+  }
+})
+
+test_that("a game log row whose team number can't be read has no team, not another row's", {
+  raw <- vtb_body("player_game_log_423011.json")
+  log <- function(r) .vtb_finish(.vtb_shapers$vtb_infobasket_player_game_log(r), "vtb_infobasket_player_game_log")
+  want <- log(raw)
+  expect_false(is.na(want$team_id[1]))
+  raw$GameStats[[1]]$TeamNumber <- NA
+  teams <- raw$GameStats[[1]]$Game$GameTeams
+  raw$GameStats[[1]]$Game$GameTeams <- c(teams, list(utils::modifyList(teams[[1]], list(GameTeamNumber = "?"))))
+  got <- log(raw)
+  expect_true(is.na(got$team_id[1]))
+  expect_identical(got$team_id[-1], want$team_id[-1])
 })
 
 test_that("a list in a play is NA with a warning and changes no other row", {

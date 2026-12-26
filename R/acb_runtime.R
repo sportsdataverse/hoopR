@@ -404,9 +404,7 @@
       }
     }
   } else if (path == "/matchdata/Menu/competition-data" && !is.null(q$competitionIds)) {
-    ids <- unlist(lapply(body[["competitions"]] %||% list(), function(cp) {
-      if (.acb_is_dict(cp) && is.integer(cp[["id"]]) && length(cp[["id"]]) == 1L) cp[["id"]]
-    }))
+    ids <- unlist(lapply(body[["competitions"]] %||% list(), function(cp) if (.acb_is_dict(cp)) .acb_i(cp[["id"]])))
     ids <- sort(unique(as.integer(ids)))
     wanted <- sort(unique(q$competitionIds))
     if (!all(wanted %in% ids)) {
