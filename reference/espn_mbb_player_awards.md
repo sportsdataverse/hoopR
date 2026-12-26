@@ -78,7 +78,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_player_awards(athlete_id = "4593919")
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Awards from ESPN.com ──── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 06:05:19 UTC
+#> ℹ Data updated: 2026-12-26 07:46:44 UTC
 #> # A tibble: 0 × 7
 #> # ℹ 7 variables: season <chr>, award_id <chr>, name <chr>, description <chr>,
 #> #   date <chr>, type <chr>, ref_url <chr>
@@ -86,7 +86,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_player_awards(athlete_id = "1966")
 #> ── ESPN NBA Athlete Awards from ESPN.com ──────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 06:05:20 UTC
+#> ℹ Data updated: 2026-12-26 07:46:45 UTC
 #> # A tibble: 42 × 7
 #>    season award_id name                        description   date  type  ref_url
 #>    <chr>  <chr>    <chr>                       <chr>         <chr> <chr> <chr>  

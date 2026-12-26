@@ -37,7 +37,7 @@ lists every function in this family.
 # \donttest{
   try(sportpress_club_seasons())
 #> ── BNXT League Club Seasons from Sportpress ───────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 06:15:22 UTC
+#> ℹ Data updated: 2026-12-26 07:57:57 UTC
 #> # A tibble: 6 × 1
 #>   season
 #>    <int>

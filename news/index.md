@@ -531,6 +531,24 @@ in full in the sections below.
   map an NCAA, Fox, Yahoo, KenPom or NBA Stats player id to the ESPN
   `athlete_id`. Each row carries the seasons it holds (`valid_from` /
   `valid_to`), how it was matched and where it came from.
+- Seven loaders for tables sportsdataverse-data builds from the
+  published play-by-play, box scores, officials and shots, named as in
+  sportsdataverse-py:
+  [`load_nba_official_seasons()`](https://hoopR.sportsdataverse.org/reference/load_nba_official_seasons.md)
+  /
+  [`load_mbb_official_seasons()`](https://hoopR.sportsdataverse.org/reference/load_mbb_official_seasons.md)
+  (how the games each official worked were played),
+  [`load_nba_game_team_splits()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_team_splits.md)
+  /
+  [`load_mbb_game_team_splits()`](https://hoopR.sportsdataverse.org/reference/load_mbb_game_team_splits.md)
+  and
+  [`load_nba_game_player_splits()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_player_splits.md)
+  /
+  [`load_mbb_game_player_splits()`](https://hoopR.sportsdataverse.org/reference/load_mbb_game_player_splits.md)
+  (transition, second-chance, points-off-turnover and shot-zone splits
+  by game), and
+  [`load_nba_shot_lineups()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_lineups.md)
+  (every NBA shot since 1996-97 with the ten players on the court).
 - Four loaders for three new NBA releases.
   `load_nba_stats_shooting(seasons, table)` (`nba_stats_shooting`) reads
   one of nine tables: makes and attempts by zone of the floor for

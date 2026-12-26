@@ -391,6 +391,26 @@ Data
 
   **Load the NBA team-game percentiles**
 
+- [`load_nba_official_seasons()`](https://hoopR.sportsdataverse.org/reference/load_nba_official_seasons.md)
+  :
+
+  **Load the officials of the NBA by season**
+
+- [`load_nba_game_team_splits()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_team_splits.md)
+  :
+
+  **Load the NBA team splits by game**
+
+- [`load_nba_game_player_splits()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_player_splits.md)
+  :
+
+  **Load the NBA player splits by game**
+
+- [`load_nba_shot_lineups()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_lineups.md)
+  :
+
+  **Load the NBA shots with the ten players on the court**
+
 - [`load_nba_best_stretches()`](https://hoopR.sportsdataverse.org/reference/load_nba_best_stretches.md)
   :
 
@@ -566,6 +586,21 @@ College Basketball Data
   :
 
   **Load men's college basketball team-game percentiles**
+
+- [`load_mbb_official_seasons()`](https://hoopR.sportsdataverse.org/reference/load_mbb_official_seasons.md)
+  :
+
+  **Load the officials of men's college basketball by season**
+
+- [`load_mbb_game_team_splits()`](https://hoopR.sportsdataverse.org/reference/load_mbb_game_team_splits.md)
+  :
+
+  **Load men's college basketball team splits by game**
+
+- [`load_mbb_game_player_splits()`](https://hoopR.sportsdataverse.org/reference/load_mbb_game_player_splits.md)
+  :
+
+  **Load men's college basketball player splits by game**
 
 - [`update_mbb_db()`](https://hoopR.sportsdataverse.org/reference/update_mbb_db.md)
   :
