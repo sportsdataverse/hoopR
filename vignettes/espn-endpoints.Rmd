@@ -399,7 +399,9 @@ Sometimes you don't have a specific team or athlete in mind -- you want
 the league-wide leaderboard, every venue, every coach, or the full
 athlete index. The catalog endpoints cover that. ESPN lists venues, coaches,
 athletes and seasons by id alone, so every other column in those four frames
-is `NA`: pass an id to the matching detail wrapper to fill it in.
+is `NA`. Pass a coach, athlete or season id to `espn_mbb_coach()`,
+`espn_nba_player_info()` or `espn_nba_season_info()` for the details; venues
+have no detail wrapper.
 
 ```{r catalogs}
 # Statistical leaders (points, rebounds, assists, ...)
