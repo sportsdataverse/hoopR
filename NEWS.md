@@ -119,8 +119,9 @@ the sections below.
 * `easl_pbp()` gains `clock` and `clock_seconds`, the time left in the period. The server sends it since late 2026.
 * An HTTP 400 or 422 of the KBL and EASL servers is `hoopR_bad_request`, as in every other family. It was
   `hoopR_asset_fetch`.
-* An answer that is only an error code and a message is refused even when it comes with HTTP 200, and a B.LEAGUE page
-  that is not HTML is refused.
+* An answer that is only an error code and a message, or a bare JSON value, is refused (`hoopR_asset_fetch`; a code 404 is
+  `hoopR_no_data`) even when it comes with HTTP 200, in every family that answers plain JSON. So is a B.LEAGUE page that is
+  not HTML.
 
 ### **EuroLeague and EuroCup (`euroleague_*`)**
 

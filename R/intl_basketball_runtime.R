@@ -330,7 +330,7 @@
   .intl_body_text(resp)
 }
 
-#' Parse a body as JSON; an empty or non-JSON body is `hoopR_asset_fetch`.
+#' Parse a body as JSON; an empty or non-JSON body, or a bare JSON value, is `hoopR_asset_fetch`.
 #'
 #' A 2xx body that is only `{"code": <400-599>, "message": ...}` is a failed request in disguise: it raises
 #' what that HTTP status raises (sportsdataverse-py's `_error_envelope_code`).
@@ -358,6 +358,10 @@
       .abort_asset_fetch("{where} answered a non-JSON body: {excerpt}", parent = e, call = call)
     }
   )
+  if (!is.list(out) && !simplifyVector) {
+    excerpt <- substr(gsub("\\s+", " ", text), 1, 200)
+    .abort_asset_fetch("{where} answered a JSON value, not an object or array: {excerpt}", call = call)
+  }
   if (is.list(out) && length(out) == 2L && setequal(names(out), c("code", "message"))) {
     code <- out[["code"]]
     if (is.integer(code) && length(code) == 1L && !is.na(code) && code >= 400L && code <= 599L) {

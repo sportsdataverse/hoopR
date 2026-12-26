@@ -433,7 +433,7 @@
     }
     if (!length(recs)) {
       if (is.null(quarter) && q == 1L) {
-        .abort_no_data("{where}: game {game} has no play-by-play (the site has none for 2009-10).", call = call)
+        .abort_no_data("{where}: game {game} has no play-by-play (the site has none for 2009-10 to 2016-17).", call = call)
       }
       if (!is.null(quarter)) .abort_no_data("{where}: game {game} has no plays in period {q}.", call = call)
       .abort_asset_fetch("{where}: period {q} is empty but period 1 is not (partial play-by-play).", call = call)

@@ -386,7 +386,7 @@ test_that("error envelopes and statuses are hoopR_asset_fetch; 400 / 422 is hoop
   expect_error(easl_teams(), class = "hoopR_asset_fetch", regexp = "paging")
   local_easl(list("/teams" = "", "/health" = "true"))
   expect_error(easl_teams(), class = "hoopR_asset_fetch", regexp = "empty body")
-  expect_error(easl_health(), class = "hoopR_asset_fetch", regexp = "expected a JSON object")
+  expect_error(easl_health(), class = "hoopR_asset_fetch", regexp = "not an object or array")
 })
 
 test_that("a 500 is not retried; 502 / 503 are, and every attempt waits its turn", {
