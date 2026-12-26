@@ -120,7 +120,8 @@ the sections below.
 * `sportpress_game_film()` no longer refuses a game whose period markers name the wrong side.
 * `acb_pbp()` names turnover tag 1 (`TRAVELING`) and play code 600 (`MINUTE_MARKER`), and `acb_standings()` is in table order.
 * An HTTP 204 or 205 is a frame with zero rows in `acb_*()` and `scb_*()` (a game outside a playoff series, a box score
-  before 2002-03), `feb_*()`, `ibba_*()`, `sportpress_*()`, `genius_*()` and `nbl_rosetta_*()`, not an error.
+  before 2002-03), `feb_*()`, `ibba_*()`, `sportpress_*()`, `genius_*()`, `nbl_rosetta_*()` and `atrium_*()` with its
+  league functions such as `nbl1_schedule()`, not an error.
 * A bot-check page is refused at once (`hoopR_asset_fetch`), under any HTTP status, instead of being asked for again.
 * The international parsers name each JSON field once per session instead of once per row,
   so a 300-row SCB season table parses in about 1 s instead of 4.5 s (LBA, NBL and the other

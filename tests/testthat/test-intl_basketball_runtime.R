@@ -280,7 +280,7 @@ test_that("the body is read as UTF-8 when no charset is declared", {
   expect_identical(.intl_get(url), enc2utf8("Soci\u00e9t\u00e9"))
 
   httr2::local_mocked_responses(function(req) httr2::response(204))
-  expect_identical(.intl_get(url), "")
+  expect_identical(.intl_get(url), structure("", no_content = TRUE)) # told apart from an empty 200
 })
 
 test_that("the proxy resolves argument > option > env, and is never printed", {

@@ -344,6 +344,7 @@
                          proxy = proxy, follow_redirects = follow_redirects, statuses = statuses,
                          call = call)
   .intl_check_status(resp, call = call)
+  if (httr2::resp_status(resp) %in% c(204L, 205L)) return(structure("", no_content = TRUE))
   .intl_body_text(resp)
 }
 

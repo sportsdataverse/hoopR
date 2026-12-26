@@ -104,7 +104,9 @@
     p[["seasonId"]] <- .atrium_season_id(site, season, p[["competitionId"]], call = call)
     if (!type %in% .ATRIUM_COMPETITION_TYPES) p[["competitionId"]] <- NULL
   }
-  body <- .intl_json(.intl_get(url, query = p, retry_500 = TRUE, call = call), .intl_where(url), call = call)
+  text <- .intl_get(url, query = p, retry_500 = TRUE, call = call)
+  if (isTRUE(attr(text, "no_content"))) return(stats::setNames(list(), character())) # a 204 / 205: zero rows
+  body <- .intl_json(text, .intl_where(url), call = call)
   .atrium_check(url, site, type, p, body, call = call)
   body
 }
