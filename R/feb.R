@@ -150,8 +150,9 @@ feb_player_box <- function(game_id) {
 #' Endpoint: `GET https://intrafeb.feb.es/LiveStats.API/api/v1/KeyFacts/{game_id}`
 #'
 #' A body whose plays name another game is refused (`hoopR_asset_fetch`), not
-#' returned. 2020-21 games are text only: `action`, the ids, the parameters,
-#' the position and the log times are `NA` there.
+#' returned. Plays up to 2023-24 are text only: `action`, the ids, the
+#' parameters and the position are `NA` there. The log times are `NA` up to
+#' 2024-25 and in most 2025-26 games.
 #' @inheritParams feb_game_info
 #' @eval .intl_details(.feb_game_info_details)
 #' @eval .returns_rd("feb_pbp", inline = FALSE, unit = "play-by-play event")

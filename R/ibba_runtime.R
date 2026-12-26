@@ -10,9 +10,10 @@
 # echo never matches):
 #   ASMX   HTTP 404, an empty row list -> hoopR_no_data. HTTP 400 / 422 or a malformed
 #          parameter -> hoopR_bad_request. Any other non-200, an EMPTY 200 body (an unknown
-#          id answers so, but so does a failed fetch), a body that is not JSON (or not served as JSON), a body that is not
-#          the op's single-key envelope, a row echoing another season / team / player / board
-#          / game, and a box score that is not a finished two-team game -> hoopR_asset_fetch.
+#          id answers so, but so does a failed fetch), a body that is not JSON (or not
+#          served as JSON), a body that is not the op's single-key envelope, a row
+#          echoing another season / team / player / board / game, and a box score that
+#          is not a finished two-team game -> hoopR_asset_fetch.
 #   Segev  HTTP 404 and JSON-RPC code "-32000" (game not found), a finished game with no
 #          actions -> hoopR_no_data. HTTP 400 / 422 or a bad game_id -> hoopR_bad_request.
 #          Any other non-200, an empty or non-JSON body, another rpc error, success not

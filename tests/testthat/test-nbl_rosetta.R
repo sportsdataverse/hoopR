@@ -326,7 +326,7 @@ test_that("a preseason exhibition of another league is dropped from a season, no
   page <- function(...) nbl_json(replace(good, "data", list(c(...))))
   get <- function(body) {
     nbl_transport(body)
-    nbl_rosetta_matches(season = 2026)
+    nbl_rosetta_matches(season = 2026, org = "nbl")
   }
   want <- get(nbl_json(good))
   expect_identical(get(page(good$data, list(stray)))$match_id, want$match_id)
@@ -361,6 +361,10 @@ test_that("plays are in period order, sent once, and name real players only", {
   expect_identical(sum(x$df$player_id %in% "6a91e4c9-410d-11f0-93e3-9dbbf7342624"), 4L)
   expect_identical(sum(!is.na(x$df$player_id)), 6L)
   expect_true(all(is.na(x$df$rosetta_player_id)))
+  nbl_transport(gsub('"personId": *"[^"]*"', '"personId": null', nbl_text("live--pbp_placeholder_player--nbl_2019.json")))
+  alone <- nbl_rosetta_match_pbp(x$df$match_id[1]) # the bare id still tells whose id it is
+  expect_identical(sum(alone$player_id %in% "6a91e4c9-410d-11f0-93e3-9dbbf7342624"), 4L)
+  expect_true(all(is.na(alone$rosetta_player_id)))
   x <- pbp("pbp_bare_player--nbl1_2021") # Rosetta's own id, which the box score lacks
   want <- unlist(Filter(is.character, lapply(x$sent, function(e) e$player)))
   expect_identical(sort(x$df$rosetta_player_id), sort(want))

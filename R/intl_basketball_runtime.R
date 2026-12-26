@@ -175,7 +175,8 @@
 #' attempt k the next waits at least `max(min_interval, 2^(k - 1))` seconds after
 #' the host's last request, or the server's `Retry-After` (capped at 120 s) when
 #' longer. Non-2xx responses are returned, not raised: pass them to
-#' `.intl_check_status()`. A bot-check page is refused at once, under any status. A transport failure after the last attempt raises
+#' `.intl_check_status()`. A bot-check page is refused at once, under any status.
+#' A transport failure after the last attempt raises
 #' `hoopR_asset_fetch` (`transient = TRUE`); through a proxy the message names the
 #' proxy's source and the cause class only.
 #'

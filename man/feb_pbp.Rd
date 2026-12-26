@@ -24,8 +24,9 @@ first.}
 Endpoint: \verb{GET https://intrafeb.feb.es/LiveStats.API/api/v1/KeyFacts/\{game_id\}}
 
 A body whose plays name another game is refused (\code{hoopR_asset_fetch}), not
-returned. 2020-21 games are text only: \code{action}, the ids, the parameters,
-the position and the log times are \code{NA} there.
+returned. Plays up to 2023-24 are text only: \code{action}, the ids, the
+parameters and the position are \code{NA} there. The log times are \code{NA} up to
+2024-25 and in most 2025-26 games.
 }
 \details{
 Source, terms of use, request pacing, seasons, ids, coverage and error classes of this family: see the notes in \code{\link[=feb_game_info]{feb_game_info()}}.
