@@ -272,6 +272,12 @@ test_that("CBA_DIRECT=1 uses no proxy, even when one is set", {
   withr::local_envvar(CBA_DIRECT = NA)
   cba_teams()
   expect_identical(seen$reqs[[2]]$options$proxy, "http://other.invalid:10001")
+  # and a failed direct fetch names its cause
+  local_cba(function(req) rlang::abort("refused", class = "curl_error_couldnt_connect"))
+  withr::local_envvar(CBA_PROXY = "http://proxy.invalid:10001", CBA_DIRECT = "1")
+  err <- expect_error(cba_teams(), class = "hoopR_asset_fetch")
+  expect_no_match(conditionMessage(err), "transport failure", fixed = TRUE)
+  expect_match(conditionMessage(err), "curl_error_couldnt_connect|refused")
 })
 
 test_that("a proxy is used, retried like a direct request, and never printed", {
