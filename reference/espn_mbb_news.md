@@ -83,7 +83,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 00:26:49 UTC
+#> ℹ Data updated: 2026-12-26 02:04:33 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
@@ -96,14 +96,14 @@ Saiem Gilani
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 00:26:50 UTC
+#> ℹ Data updated: 2026-12-26 02:04:33 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Media Shaq sh… "Shaq shov… 2026-12-… FALSE   NA     https:/… 46       
-#> 2  5.09e7 Head… Wembany… "Victor We… 2026-12-… FALSE   Micha… https:/… 46       
-#> 3  5.09e7 Story NBA Chr… "The top f… 2026-12-… FALSE   ESPN … https:/… 46       
-#> 4  5.09e7 Head… Celtics… "Jayson Ta… 2026-12-… FALSE   NA     https:/… 46       
-#> 5  5.09e7 Recap Tatum s… "— Jayson … 2026-12-… FALSE   NA     http://… 46       
+#> 1  5.09e7 Media Philade… Philadelph… 2026-12-… FALSE   NA     https:/… 46       
+#> 2  5.09e7 Media LeBron … LeBron 'ul… 2026-12-… FALSE   NA     https:/… 46       
+#> 3  5.09e7 Recap LeBron … — LeBron J… 2026-12-… FALSE   NA     http://… 46       
+#> 4  5.09e7 Story NBA Chr… 'Tis the s… 2026-12-… FALSE   Zach … https:/… 46       
+#> 5  5.09e7 Media Shaq sh… Shaq shove… 2026-12-… FALSE   NA     https:/… 46       
 # }
 ```

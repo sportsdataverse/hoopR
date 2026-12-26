@@ -88,6 +88,13 @@ in full in the sections below.
   whole-number double is accepted wherever sportsdataverse-py takes an
   integer. Live tests run only with `HOOPR_INTL_LIVE_TESTS=1`; Genius
   needs `GENIUS_PROXY` and CBA `CBA_PROXY`.
+- The 32 `tbf_*()` functions (Turkish Basketball Federation) are
+  deprecated and will be removed in a later release, as in
+  sportsdataverse-py. The federation’s app API answers every request
+  with HTTP 403 and a bot-check page (checked 2026-12-15), hoopR does
+  not solve bot checks, and the federation publishes no other API. Each
+  call warns once per session and then fails with `hoopR_asset_fetch`,
+  or `hoopR_bad_request` when an argument is invalid.
 - [`vtb_infobasket_pbp()`](https://hoopR.sportsdataverse.org/reference/vtb_infobasket_pbp.md)
   leaves out plays the scorer canceled (`SysStatus` 0), so made shots
   add up to the final score, and names the team of coach and bench

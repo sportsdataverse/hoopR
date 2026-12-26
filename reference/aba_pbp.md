@@ -105,7 +105,7 @@ Other ABA Functions:
   # Interactive only: parsing the play-by-play page takes 2-4 s.
   try(aba_pbp(game_no = 6, season = 2026))
 #> ── ABA League Play-by-Play ────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 00:24:40 UTC
+#> ℹ Data updated: 2026-12-26 02:02:29 UTC
 #> # A tibble: 659 × 18
 #>    game_no season league_id league   seq period clock seconds_left home_score
 #>      <int>  <int>     <int> <chr>  <int>  <int> <chr>        <int>      <int>

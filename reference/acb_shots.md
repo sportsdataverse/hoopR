@@ -11,9 +11,9 @@ to one basket, `pos_x` towards midcourt and `pos_y` across the court
 in meters. `grid` (up to 2019-20) is a 0-100 percent grid over the full
 court, NOT mirrored (teams switch ends at half time), and has no
 basket-relative meters (null). Free throws are (0, 0) with a null
-`zone`; legacy zones are unreliable. The inference of units and origin
-is the refs' (arc and sideline fit), not documented by ACB.
-`player_name` comes from the game's shooter list.
+`zone`; legacy zones are unreliable. Units and origin are inferred from
+the shots (arc and sideline fit), not documented by ACB. `player_name`
+comes from the game's shooter list.
 
 Endpoint:
 `GET https://api2.acb.com/api/matchdata/MatchShots/match-shots`
@@ -61,7 +61,7 @@ lists every function in this family.
 # \donttest{
   try(acb_shots(match_id = 105401))
 #> ── ACB Shots from api2.acb.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 00:24:59 UTC
+#> ℹ Data updated: 2026-12-26 02:02:48 UTC
 #> # A tibble: 188 × 24
 #>    match_id edition_id season shot_id pos_x pos_y coord_system x_basket_m
 #>       <int>      <int>  <int>   <int> <int> <int> <chr>             <dbl>

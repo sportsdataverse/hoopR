@@ -1,5 +1,14 @@
 # **TBF Team Roster**
 
+**\[deprecated\]**
+
+Deprecated in hoopR 3.2.0: the federation's app API answers every
+request with HTTP 403 and a bot-check page (checked 2026-12-15), hoopR
+does not solve bot checks, and the federation publishes no other API. A
+call warns and then fails with `hoopR_asset_fetch`, or
+`hoopR_bad_request` when an argument is invalid. The `tbf_*()` functions
+will be removed in a later release.
+
 Roster of one team-season with games, minutes and per-game points and
 efficiency (birth dates dropped).
 
@@ -90,6 +99,11 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(tbf_team_roster(season = 2027, team_process_id = 265995))
+#> Warning: `tbf_team_roster()` was deprecated in hoopR 3.2.0.
+#> ℹ miniappapi.tbf.org.tr answers every request with HTTP 403 and a bot-check
+#>   page (checked 2026-12-15).
+#> ℹ hoopR does not solve bot checks and TBF publishes no other API, so the
+#>   `tbf_*()` functions will be removed in a later release.
 #> Error in tbf_team_roster(season = 2027, team_process_id = 265995) : 
 #>   
 #> miniappapi.tbf.org.tr/webapi-service/api/League/get-leagues-and-seasons-by-prefix

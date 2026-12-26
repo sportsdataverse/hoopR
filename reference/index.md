@@ -3689,165 +3689,166 @@ FEB.
 
 ### TBF
 
-Turkish Basketball Federation app API: BSL and KBSL.
+Turkish Basketball Federation app API: BSL and KBSL. Deprecated: the API
+refuses automated requests.
 
 - [`tbf_daily_matches()`](https://hoopR.sportsdataverse.org/reference/tbf_daily_matches.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Daily Matches**
 
 - [`tbf_game_header()`](https://hoopR.sportsdataverse.org/reference/tbf_game_header.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Game Header**
 
 - [`tbf_game_leaders()`](https://hoopR.sportsdataverse.org/reference/tbf_game_leaders.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Game Leaders**
 
 - [`tbf_game_players()`](https://hoopR.sportsdataverse.org/reference/tbf_game_players.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Game Players**
 
 - [`tbf_highlights()`](https://hoopR.sportsdataverse.org/reference/tbf_highlights.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Highlights**
 
 - [`tbf_leaders_assists()`](https://hoopR.sportsdataverse.org/reference/tbf_leaders_assists.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Leaders: Assists**
 
 - [`tbf_leaders_blocks()`](https://hoopR.sportsdataverse.org/reference/tbf_leaders_blocks.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Leaders: Blocks**
 
 - [`tbf_leaders_efficiency()`](https://hoopR.sportsdataverse.org/reference/tbf_leaders_efficiency.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Leaders: Efficiency**
 
 - [`tbf_leaders_minutes()`](https://hoopR.sportsdataverse.org/reference/tbf_leaders_minutes.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Leaders: Minutes**
 
 - [`tbf_leaders_points()`](https://hoopR.sportsdataverse.org/reference/tbf_leaders_points.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Leaders: Points**
 
 - [`tbf_leaders_rebounds()`](https://hoopR.sportsdataverse.org/reference/tbf_leaders_rebounds.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Leaders: Rebounds**
 
 - [`tbf_leaders_steals()`](https://hoopR.sportsdataverse.org/reference/tbf_leaders_steals.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Leaders: Steals**
 
 - [`tbf_leaders_threes()`](https://hoopR.sportsdataverse.org/reference/tbf_leaders_threes.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Leaders: Threes**
 
 - [`tbf_leaders_turnovers()`](https://hoopR.sportsdataverse.org/reference/tbf_leaders_turnovers.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Leaders: Turnovers**
 
 - [`tbf_league_seasons()`](https://hoopR.sportsdataverse.org/reference/tbf_league_seasons.md)
-  :
+  **\[deprecated\]** :
 
   **TBF League Seasons**
 
 - [`tbf_leagues()`](https://hoopR.sportsdataverse.org/reference/tbf_leagues.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Leagues**
 
 - [`tbf_pbp()`](https://hoopR.sportsdataverse.org/reference/tbf_pbp.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Play-by-Play**
 
 - [`tbf_period_scores()`](https://hoopR.sportsdataverse.org/reference/tbf_period_scores.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Period Scores**
 
 - [`tbf_player_box()`](https://hoopR.sportsdataverse.org/reference/tbf_player_box.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Player Box Score**
 
 - [`tbf_player_career()`](https://hoopR.sportsdataverse.org/reference/tbf_player_career.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Player Career**
 
 - [`tbf_players()`](https://hoopR.sportsdataverse.org/reference/tbf_players.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Players**
 
 - [`tbf_schedule()`](https://hoopR.sportsdataverse.org/reference/tbf_schedule.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Schedule**
 
 - [`tbf_seasons()`](https://hoopR.sportsdataverse.org/reference/tbf_seasons.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Seasons**
 
 - [`tbf_shots()`](https://hoopR.sportsdataverse.org/reference/tbf_shots.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Shots**
 
 - [`tbf_standings()`](https://hoopR.sportsdataverse.org/reference/tbf_standings.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Standings**
 
 - [`tbf_team_box()`](https://hoopR.sportsdataverse.org/reference/tbf_team_box.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Team Box Score**
 
 - [`tbf_team_games()`](https://hoopR.sportsdataverse.org/reference/tbf_team_games.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Team Games**
 
 - [`tbf_team_player_stats()`](https://hoopR.sportsdataverse.org/reference/tbf_team_player_stats.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Team Player Stats**
 
 - [`tbf_team_roster()`](https://hoopR.sportsdataverse.org/reference/tbf_team_roster.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Team Roster**
 
 - [`tbf_team_staff()`](https://hoopR.sportsdataverse.org/reference/tbf_team_staff.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Team Staff**
 
 - [`tbf_teams()`](https://hoopR.sportsdataverse.org/reference/tbf_teams.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Teams**
 
 - [`tbf_weeks()`](https://hoopR.sportsdataverse.org/reference/tbf_weeks.md)
-  :
+  **\[deprecated\]** :
 
   **TBF Weeks**
 

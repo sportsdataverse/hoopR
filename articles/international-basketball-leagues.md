@@ -73,7 +73,7 @@ team box scores.
 | BBL, DBBL | Germany | `scb_` | yes | yes | no | yes | [`scb_games()`](https://hoopR.sportsdataverse.org/reference/scb_games.md), [`scb_game_actions()`](https://hoopR.sportsdataverse.org/reference/scb_game_actions.md), [`scb_game_players()`](https://hoopR.sportsdataverse.org/reference/scb_game_players.md) |
 | Primera FEB, Segunda FEB, Liga Femenina | Spain | `feb_` | yes | yes | yes | yes | [`feb_schedule()`](https://hoopR.sportsdataverse.org/reference/feb_schedule.md), [`feb_pbp()`](https://hoopR.sportsdataverse.org/reference/feb_pbp.md), [`feb_shots()`](https://hoopR.sportsdataverse.org/reference/feb_shots.md), [`feb_player_box()`](https://hoopR.sportsdataverse.org/reference/feb_player_box.md) |
 | Liga Endesa (ACB), Copa del Rey, Supercopa | Spain | `acb_` | yes | yes | yes | yes | [`acb_matchlist()`](https://hoopR.sportsdataverse.org/reference/acb_matchlist.md), [`acb_pbp()`](https://hoopR.sportsdataverse.org/reference/acb_pbp.md), [`acb_shots()`](https://hoopR.sportsdataverse.org/reference/acb_shots.md), [`acb_player_box()`](https://hoopR.sportsdataverse.org/reference/acb_player_box.md) |
-| BSL, KBSL (TBF) | Turkey | `tbf_` | yes | yes | yes | yes | [`tbf_schedule()`](https://hoopR.sportsdataverse.org/reference/tbf_schedule.md), [`tbf_pbp()`](https://hoopR.sportsdataverse.org/reference/tbf_pbp.md), [`tbf_shots()`](https://hoopR.sportsdataverse.org/reference/tbf_shots.md) |
+| BSL, KBSL (TBF) | Turkey | `tbf_` (deprecated) |  |  |  |  | The API refuses automated requests; removal in a later release |
 | ABA League, ABA League 2 | Adriatic region | `aba_` | yes | yes | yes | yes | [`aba_calendar()`](https://hoopR.sportsdataverse.org/reference/aba_calendar.md), [`aba_pbp()`](https://hoopR.sportsdataverse.org/reference/aba_pbp.md), [`aba_shots()`](https://hoopR.sportsdataverse.org/reference/aba_shots.md), [`aba_box_players()`](https://hoopR.sportsdataverse.org/reference/aba_box_players.md) |
 | B.LEAGUE (B1, B2, B3) | Japan | `bleague_` | yes | yes | yes | yes | [`bleague_schedule()`](https://hoopR.sportsdataverse.org/reference/bleague_schedule.md), [`bleague_pbp()`](https://hoopR.sportsdataverse.org/reference/bleague_pbp.md), [`bleague_shots()`](https://hoopR.sportsdataverse.org/reference/bleague_shots.md) |
 | BNXT League (SportPress) | Belgium, Netherlands | `sportpress_` | yes | see reference | no | yes | [`sportpress_schedule()`](https://hoopR.sportsdataverse.org/reference/sportpress_schedule.md), [`sportpress_game_box()`](https://hoopR.sportsdataverse.org/reference/sportpress_game_box.md) |
@@ -206,11 +206,10 @@ bleague_schedule(season = 2026, tab = 1, month = 10, day = 4)
 kbl_schedule(from_date = "20251101", to_date = "20251102")
 cba_schedule_month(month = 12, year = 2025)
 
-# Italy, Lithuania, Adriatic, Turkey
+# Italy, Lithuania, Adriatic
 lba_calendar(championship_id = 602, round = 1)
 lkl_results(season = 2026)
 aba_calendar(season = 2026)
-tbf_schedule(competition = "bsl", season = 2027, week = 1)
 
 # Germany, Spain (FEB), Denmark, Belgium / Netherlands
 scb_games(league = "bbl")

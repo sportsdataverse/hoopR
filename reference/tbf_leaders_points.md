@@ -1,5 +1,14 @@
 # **TBF Leaders: Points**
 
+**\[deprecated\]**
+
+Deprecated in hoopR 3.2.0: the federation's app API answers every
+request with HTTP 403 and a bot-check page (checked 2026-12-15), hoopR
+does not solve bot checks, and the federation publishes no other API. A
+call warns and then fails with `hoopR_asset_fetch`, or
+`hoopR_bad_request` when an argument is invalid. The `tbf_*()` functions
+will be removed in a later release.
+
 Season leaders in points: the server's top 20 by season total and by
 per-game average.
 

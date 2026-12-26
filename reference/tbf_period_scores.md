@@ -1,5 +1,14 @@
 # **TBF Period Scores**
 
+**\[deprecated\]**
+
+Deprecated in hoopR 3.2.0: the federation's app API answers every
+request with HTTP 403 and a bot-check page (checked 2026-12-15), hoopR
+does not solve bot checks, and the federation publishes no other API. A
+call warns and then fails with `hoopR_asset_fetch`, or
+`hoopR_bad_request` when an argument is invalid. The `tbf_*()` functions
+will be removed in a later release.
+
 Points each side scored in each period of a finished game, overtime
 included.
 
@@ -75,6 +84,11 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(tbf_period_scores(match_id = 346279))
+#> Warning: `tbf_period_scores()` was deprecated in hoopR 3.2.0.
+#> ℹ miniappapi.tbf.org.tr answers every request with HTTP 403 and a bot-check
+#>   page (checked 2026-12-15).
+#> ℹ hoopR does not solve bot checks and TBF publishes no other API, so the
+#>   `tbf_*()` functions will be removed in a later release.
 #> Error in tbf_period_scores(match_id = 346279) : 
 #>   miniappapi.tbf.org.tr/webapi-service/api/Match/mac-header answered HTTP
 #> 403: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie"
