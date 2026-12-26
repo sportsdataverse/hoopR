@@ -40,7 +40,7 @@ season <- 2026     # the 2025-26 season
 [sdvplotR](https://sdvplotR.sportsdataverse.org/) is optional. It adds `sdv_court_coords()`, which converts NBA Stats shot locations to sportyR's court frame, and `sdv_surface()`, which paints a sportyR court in a team's colors:
 
 ```{r install_sdvplotr, eval = FALSE}
-pak::pak("sportsdataverse/sdvplotR")
+install.packages("sdvplotR")
 ```
 
 ## Which shot data does hoopR have, and in which coordinate frame?
