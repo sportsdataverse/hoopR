@@ -397,6 +397,7 @@ published one, with a message, until its file is published.
 ## See also
 
 Other NCAA MBB loader functions:
+[`load_ncaa_mbb_blended_rating()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_blended_rating.md),
 [`load_ncaa_mbb_metric_curves()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_metric_curves.md)
 
 ## Author

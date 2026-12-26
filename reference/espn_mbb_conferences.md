@@ -60,7 +60,7 @@ Saiem Gilani
 # \donttest{
 try(espn_mbb_conferences())
 #> ── ESPN MBB Conferences Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 07:46:18 UTC
+#> ℹ Data updated: 2026-12-26 10:14:56 UTC
 #> # A tibble: 32 × 7
 #>    group_id conference_name conference_short_name conference_uid conference_logo
 #>       <int> <chr>           <chr>                 <chr>          <chr>          
@@ -80,7 +80,7 @@ try(espn_mbb_conferences())
 # \donttest{
   try(espn_nba_conferences())
 #> ── ESPN NBA Conferences Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 07:46:18 UTC
+#> ℹ Data updated: 2026-12-26 10:14:56 UTC
 #> # A tibble: 2 × 7
 #>   group_id conference_short_name conference_uid conference_name  conference_logo
 #>      <int> <chr>                 <chr>          <chr>            <chr>          

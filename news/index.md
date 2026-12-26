@@ -549,6 +549,13 @@ in full in the sections below.
   by game), and
   [`load_nba_shot_lineups()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_lineups.md)
   (every NBA shot since 1996-97 with the ten players on the court).
+- [`load_ncaa_mbb_blended_rating()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_blended_rating.md)
+  reads the new `ncaa_mbb_blended_rating` release: one rating per men’s
+  college basketball player per season, 2013 onward, in points per 100
+  possessions against an average Division I player, from the box score
+  and on-court results together, with its offense and defense parts.
+  Players under 1,000 possessions are listed without a rating. The
+  Python twin has the same name.
 - Four loaders for three new NBA releases.
   `load_nba_stats_shooting(seasons, table)` (`nba_stats_shooting`) reads
   one of nine tables: makes and attempts by zone of the floor for

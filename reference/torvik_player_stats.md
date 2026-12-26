@@ -53,7 +53,7 @@ Other Torvik Functions:
 ``` r
 # \donttest{
   try(torvik_player_stats(year = 2024))
-#> ✖ 2026-12-26 07:58:32.797818: Invalid arguments or no player stats available for 2024!
+#> ✖ 2026-12-26 10:27:03.009453: Invalid arguments or no player stats available for 2024!
 #> ✖ Args: year = 2024
 #> ✖ Error: HTTP 403 Forbidden from https://barttorvik.com/getadvstats.php
 #> data frame with 0 columns and 0 rows

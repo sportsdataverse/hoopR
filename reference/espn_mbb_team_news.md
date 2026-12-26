@@ -88,7 +88,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_news(team_id = "150", limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team News (team_id=150) from ESPN.com ──────────
-#> ℹ Data updated: 2026-12-26 07:47:19 UTC
+#> ℹ Data updated: 2026-12-26 10:15:49 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
@@ -101,14 +101,14 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_news(team_id = "13", limit = 5)
 #> ── ESPN NBA Team News (team_id=13) from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 07:47:19 UTC
+#> ℹ Data updated: 2026-12-26 10:15:49 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Head… LeBron … LeBron Jam… 2026-12-… FALSE   Kris … https:/… 46       
-#> 2  5.09e7 Story NBA Chr… 'Tis the s… 2026-12-… FALSE   Zach … https:/… 46       
-#> 3  5.09e7 Story NBA Chr… The top fi… 2026-12-… FALSE   ESPN … https:/… 46       
-#> 4  5.09e7 Head… Bronny … Bronny Jam… 2026-12-… FALSE   Dave … https:/… 46       
-#> 5  5.09e7 Media Philade… Philadelph… 2026-12-… FALSE   NA     https:/… 46       
+#> 1  5.09e7 Story NBA Chr… 'Tis the s… 2026-12-… FALSE   Zach … https:/… 46       
+#> 2  4.16e7 Story Which N… In 2024, B… 2026-12-… FALSE   Keith… https:/… NA       
+#> 3  5.09e7 Head… LeBron … LeBron Jam… 2026-12-… FALSE   Kris … https:/… 46       
+#> 4  5.09e7 Story NBA Chr… The top fi… 2026-12-… FALSE   ESPN … https:/… 46       
+#> 5  5.09e7 Head… Bronny … Bronny Jam… 2026-12-… FALSE   Dave … https:/… 46       
 # }
 ```

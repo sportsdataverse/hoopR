@@ -48,7 +48,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_game_periods(game_id = 100720))
 #> ── FIBA gdap_game_periods from fiba.basketball ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 07:49:08 UTC
+#> ℹ Data updated: 2026-12-26 10:17:33 UTC
 #> # A tibble: 4 × 7
 #>   game_id name  number team_a_score team_b_score team_a_from       team_b_from  
 #>     <int> <chr>  <int>        <int>        <int> <chr>             <chr>        

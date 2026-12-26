@@ -77,6 +77,7 @@ A `hoopR_data` tibble with one row per entity per distance bucket.
 ## See also
 
 Other NCAA MBB loader functions:
+[`load_ncaa_mbb_blended_rating()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_blended_rating.md),
 [`load_ncaa_mbb_pbp()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_lineups.md)
 
 ## Examples

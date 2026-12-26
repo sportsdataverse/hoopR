@@ -52,7 +52,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_teams(comp = 208182))
 #> ── FIBA gdap_teams from fiba.basketball ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 07:49:17 UTC
+#> ℹ Data updated: 2026-12-26 10:17:43 UTC
 #> # A tibble: 32 × 29
 #>    team_id team_code short_name    profile_team_id profile_organisation_id
 #>      <int> <chr>     <chr>                   <int>                   <int>

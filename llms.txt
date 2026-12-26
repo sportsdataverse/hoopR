@@ -636,6 +636,11 @@ engine’s published output on sportsdataverse-data
   **Load men's college basketball field-goal percentage by shot
   distance**
 
+- [`load_ncaa_mbb_blended_rating()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_blended_rating.md)
+  :
+
+  **Load blended men's college basketball player ratings**
+
 ### Model Dataset Loaders
 
 Functions exported by hoopR to access model-derived datasets

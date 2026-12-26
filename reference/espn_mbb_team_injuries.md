@@ -93,7 +93,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_injuries(team_id = "13")
 #> ── ESPN NBA Team Injury Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 07:47:18 UTC
+#> ℹ Data updated: 2026-12-26 10:15:49 UTC
 #> # A tibble: 1 × 11
 #>   team_id athlete_id athlete_name position status date    type  side  returns_at
 #>   <chr>   <chr>      <chr>        <chr>    <chr>  <chr>   <chr> <chr> <chr>     
