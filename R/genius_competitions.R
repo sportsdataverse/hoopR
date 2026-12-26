@@ -19,7 +19,7 @@
 .genius_cache <- new.env(parent = emptyenv())
 
 #' `fetch()` memoized per process for an hour, at most 1024 entries (least recently used dropped
-#' first). An empty listing is not remembered.
+#' first). An empty listing or page is not remembered.
 #' @noRd
 .genius_cached <- function(key, fetch) {
   key <- paste(key, collapse = "|")
@@ -31,7 +31,7 @@
     return(hit$value)
   }
   value <- fetch()
-  if (!is.data.frame(value) || nrow(value) > 0L) {
+  if (if (is.data.frame(value)) nrow(value) > 0L else length(value) > 0L) {
     assign(key, list(value = value, born = now, used = now), envir = .genius_cache)
     keys <- ls(.genius_cache, all.names = TRUE)
     if (length(keys) > .GENIUS_CACHE_MAX) {

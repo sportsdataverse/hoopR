@@ -123,3 +123,10 @@ test_that("label rules are case-insensitive include-and-not-exclude", {
   expect_identical(.genius_label_ok(e, c("SALS NBL 2025", "NATIONAL BASKETBALL LEAGUE", "National Basketball League Rapid", NA)),
                    c(TRUE, TRUE, FALSE, FALSE))
 })
+
+test_that("a shell answered with no content is asked for again", {
+  gc_mock(stats::setNames(list(gc_resp(200L, gc_text("full/data_2902690.json.gz")),
+                               list(gc_resp(204L), gc_resp(200L, gc_text("html/u_ESAKE_2902690.html")))), c(GAME, U_ESAKE)))
+  expect_error(esake_pbp(2902690), gc_re("names no competition"), class = "hoopR_asset_fetch")
+  expect_identical(nrow(esake_pbp(2902690)), 663L)
+})

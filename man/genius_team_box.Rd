@@ -53,7 +53,8 @@ matches); \code{hoopR_bad_request} for HTTP 400 / 422 or a URL that is not a Gen
 "Request blocked" 403, a rate limit or 5xx, the intermittent HTTP 500 "A website error
 has occurred" page (\code{transient = TRUE}: retry later), a dead connection, an error
 envelope, a cut-off page, an unfinished game, or a body for another match, competition
-or ORG. An HTTP 204 or 205 is a frame with zero rows.
+or ORG. An HTTP 204 or 205 is a frame with zero rows (with
+\code{return_parsed = FALSE}, an empty list).
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ genius_team_box(match_id = 2902690)
 }\if{html}{\out{</div>}}
