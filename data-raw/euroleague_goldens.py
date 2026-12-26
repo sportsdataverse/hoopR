@@ -7,7 +7,8 @@ captures) and writes, next to them,
 
 * `columns.json` -- per route (and `kind` / `mode` section): the fixture file, the
   column names in order, the polars dtypes mapped to R classes, and the row count;
-* `gold__<key>.csv` -- the parsed frame as CSV (list cells stay JSON-encoded).
+* `gold__<key>.csv` -- the parsed frame as CSV (list cells stay JSON-encoded);
+* `gold__clock.csv` -- `quarter`, `clock` and `clock_seconds` of every play of the games in `full/`.
 
 It also asserts that the parser's columns equal the returns-schema YAML
 (`tools/codegen/schemas/native/euroleague/<route>.yaml`) for every route, so the
@@ -16,8 +17,7 @@ goldens, the R `@return` tables and sdv-py's documentation cannot drift apart;
 blocks (the source of the `@return` tables in `R/euroleague_*.R`).
 
 Run from the hoopR root with an sdv-py checkout at the commit named in the
-fixtures README (the goldens were last generated at sdv-py `ba871739af`,
-whose euroleague tree is identical to main `f3fa92d45e`):
+fixtures README:
 
     uv run --project <sdv-py> python data-raw/euroleague_goldens.py --sdv-py <sdv-py>
 
@@ -28,9 +28,11 @@ its parsers (imported from its environment) and its schema YAMLs.
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 from pathlib import Path
 
+import polars as pl
 import yaml
 
 from sportsdataverse.basketball.euroleague import euroleague_parsers as P
@@ -96,6 +98,13 @@ def main() -> None:
         # null -> "NA" so a Python null and an empty string stay distinguishable in R
         df.write_csv(FX / f"gold__{key}.csv", null_value="NA")
     (FX / "columns.json").write_text(json.dumps(golden, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+    games = []
+    for f in sorted((FX / "full").glob("*.json.gz")):
+        df = P.parse_euroleague_pbp(json.loads(gzip.decompress(f.read_bytes())))
+        name = pl.lit(f.name.removesuffix(".json.gz")).alias("game")
+        games.append(df.select(name, "quarter", "clock", "clock_seconds"))
+    pl.concat(games).write_csv(FX / "gold__clock.csv", null_value="NA")
 
     tables = {}
     for f in sorted(schemas_dir.glob("*.yaml")):

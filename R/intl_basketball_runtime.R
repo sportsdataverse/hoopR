@@ -185,19 +185,20 @@
 #'   (e.g. LBA's transient 403).
 #' @param max_tries Maximum attempts.
 #' @param min_interval Spacing between requests to one host, in seconds.
+#' @param clock A URL whose host's requests this one is spaced against, for a site with several hosts; `NULL` = its own.
 #' @param proxy_label Where the proxy came from (for messages), if the caller knows.
 #' @param call The frame named in a raised condition.
 #' @return An httr2 response.
 #' @noRd
 .intl_perform <- function(req, retry_500 = FALSE, max_tries = 3, min_interval = .INTL_MIN_INTERVAL,
-                          proxy_label = NULL, statuses = NULL, call = rlang::caller_env()) {
+                          proxy_label = NULL, statuses = NULL, clock = NULL, call = rlang::caller_env()) {
   statuses <- c(.INTL_RETRY_STATUSES, if (isTRUE(retry_500)) 500L, as.integer(statuses))
   req <- req |>
     httr2::req_retry(max_tries = 1) |>
     httr2::req_error(is_error = function(resp) FALSE)
   interval <- min_interval
   for (i in seq_len(max_tries)) {
-    .intl_wait(req$url, interval)
+    .intl_wait(clock %||% req$url, interval)
     resp <- tryCatch(.intl_req_perform(req), error = function(e) e)
     failed <- inherits(resp, "error")
     if (!failed && !httr2::resp_status(resp) %in% statuses) return(resp)
@@ -293,11 +294,12 @@
 .intl_response <- function(url, query = list(), body = NULL, body_type = c("none", "form", "json"),
                            headers = NULL, proxy_env = NULL, retry_500 = FALSE, timeout = 60,
                            proxy = NULL, follow_redirects = TRUE, statuses = NULL,
-                           call = rlang::caller_env()) {
+                           min_interval = .INTL_MIN_INTERVAL, clock = NULL, call = rlang::caller_env()) {
   px <- .intl_proxy(proxy, proxy_env)
   req <- .intl_request(url, query = query, body = body, body_type = body_type, headers = headers,
                        proxy = px$value, timeout = timeout, follow_redirects = follow_redirects)
-  .intl_perform(req, retry_500 = retry_500, proxy_label = px$source, statuses = statuses, call = call)
+  .intl_perform(req, retry_500 = retry_500, min_interval = min_interval, proxy_label = px$source, statuses = statuses,
+                clock = clock, call = call)
 }
 
 #' The international basketball getter: throttled, retried, status-checked.

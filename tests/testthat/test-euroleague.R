@@ -1,5 +1,5 @@
 # Offline tests for the euroleague_*() family: every fixture is parsed through
-# the same parser the live path uses (the HTTP layer `.retry_request()` is
+# the same parser the live path uses (the HTTP layer `.intl_response()` is
 # mocked), and the frame is held to sdv-py's columns / rows / values on the
 # same bytes (fixtures/euroleague/README.md).
 
@@ -11,9 +11,10 @@ egold <- jsonlite::fromJSON(file.path(efx, "columns.json"), simplifyVector = FAL
 local_euroleague_response <- function(file = NULL, status = 200L, body = NULL, env = parent.frame()) {
   seen <- new.env()
   local_mocked_bindings(
-    .retry_request = function(url, params = list(), headers = NULL, ...) {
+    .intl_response = function(url, query = list(), headers = NULL, ...) {
       seen$url <- url
-      seen$params <- params
+      seen$params <- Filter(Negate(is.null), query)
+      seen$dots <- list(...)
       seen$headers <- headers
       seen$calls <- (if (is.null(seen$calls)) 0L else seen$calls) + 1L
       raw <- if (!is.null(file)) {
@@ -181,7 +182,7 @@ test_that("a non-JSON or empty api-live 200 body is a fetch error (XML without t
 })
 
 test_that("a transport error is a fetch error", {
-  local_mocked_bindings(.retry_request = function(...) stop("Could not resolve host"))
+  local_mocked_bindings(.intl_response = function(...) stop("Could not resolve host"))
   expect_error(euroleague_competitions(), class = "hoopR_fetch_error")
 })
 
@@ -236,6 +237,83 @@ test_that("play-by-play unrolls the quarters in game order with the header repea
   expect_identical(unique(pbp$code_team_a), "IST")
   expect_identical(unique(pbp$code_team_b), "TEL")
   expect_type(pbp$points_a, "integer")
+})
+
+euro_full <- function(game) {
+  con <- gzfile(file.path(efx, "full", paste0(game, ".json.gz")), "rb")
+  on.exit(close(con))
+  .euroleague_pbp(jsonlite::parse_json(rawToChar(readBin(con, "raw", 1e6)), simplifyVector = FALSE))
+}
+
+test_that("each overtime is its own period, and the end-game row stays in the last one", {
+  extra <- euro_full("E2025_168")
+  extra <- extra[extra$quarter > 4L, ]
+  expect_identical(extra$quarter, rep(5:7, c(4L, 3L, 4L)))
+  expect_identical(extra$quarter[extra$playtype == "EP"], 5:7)
+  expect_identical(extra$playtype[nrow(extra)], "EG")
+})
+
+test_that("the clock equals sdv-py's on whole games, faulty prints included", {
+  gold <- utils::read.csv(file.path(efx, "gold__clock.csv"), colClasses = c("character", "integer", "character", "integer"))
+  for (game in unique(gold$game)) {
+    got <- euro_full(game)
+    want <- gold[gold$game == game, ]
+    for (col in c("quarter", "clock", "clock_seconds")) expect_identical(got[[col]], want[[col]], info = paste(game, col))
+  }
+  expect_true(all(is.na(euro_full("U2010_1")$clock_seconds))) # recorded without seconds
+  frozen <- euro_full("U2013_61") # MARKERTIME reads 10:ss or 11:00 in periods 2-4
+  expect_setequal(substr(frozen$markertime[frozen$quarter == 3L & nzchar(frozen$markertime)], 1, 2), c("10", "11"))
+  expect_true(min(frozen$clock_seconds[frozen$quarter == 3L], na.rm = TRUE) < 60L)
+})
+
+test_that("a clock the feed does not settle stays NA", {
+  clock <- function(period, minute, mark) {
+    plays <- Map(function(a, b) list(PLAYTYPE = "2FGM", MINUTE = a, MARKERTIME = b), minute, mark)
+    .euroleague_pbp(stats::setNames(list(unname(plays)), period))$clock
+  }
+  one <- function(minute, mark) clock("FirstQuarter", list(minute, 5L), list(mark, "05:30"))[1]
+  expect_identical(one(3L, "07:00"), "07:00") # agrees with MINUTE: kept as printed
+  expect_identical(one(3L, "08:00"), NA_character_) # alone in its minute: 8:00 and 7:00 fit equally
+  for (bad in list(list(31L, "10:15"), list(0L, "07:10"), list(11L, "00:10"), list(3L, "07:60"), list(3L, "ND"),
+                   list(3L, NULL), list(NULL, "07:10"), list("3", "07:10"), list(TRUE, "07:10"))) {
+    expect_identical(one(bad[[1]], bad[[2]]), NA_character_)
+  }
+  expect_identical(clock("ThirdQuarter", 24L, c("10:59", "10:58", "11:00", "10:58", "10:45")),
+                   c("06:59", "06:58", NA, "06:58", "06:45"))
+  expect_identical(clock("ExtraTime", c(42L, 43L, 43L, 43L, 43L), c("03:09", "02:00", "02:00", "02:58", "02:58")),
+                   c("03:09", NA, NA, "02:58", "02:58"))
+  expect_identical(clock("ForthQuarter", 31L, c("09:14", "09:00", "09:57")), c("09:14", "09:00", "09:57"))
+  expect_identical(clock("FirstQuarter", 3L, "07:00"), NA_character_) # no timed play in the game
+  expect_identical(clock("ExtraTime", 38L, "07:10"), NA_character_)
+  own <- .euroleague_pbp(list(SecondQuarter = list(list(PLAYTYPE = "AS", MINUTE = 15L, MARKERTIME = "05:30", Quarter = "1"))))
+  expect_identical(list(own$quarter, own$clock), list(2L, "05:30"))
+})
+
+test_that("requests are four seconds apart over both hosts, retries included; a 403 is not retried", {
+  local_mocked_bindings(.intl_sleep = function(seconds) seen$slept <- c(seen$slept, seconds), .intl_now = function() 1000)
+  rm(list = ls(.intl_clock), envir = .intl_clock)
+  withr::defer(rm(list = ls(.intl_clock), envir = .intl_clock))
+  seen <- new.env()
+  status <- c(200L, 500L, 200L, 403L)
+  httr2::local_mocked_responses(function(req) {
+    seen$urls <- c(seen$urls, httr2::url_parse(req$url)$hostname)
+    httr2::response(status[length(seen$urls)], headers = list(`Content-Type` = "application/json"), body = charToRaw("{}"))
+  })
+  euroleague_game_points(1, "E2025")
+  euroleague_rounds("E", "E2025")
+  expect_error(euroleague_rounds("E", "E2025"), "403", class = "hoopR_fetch_error")
+  expect_identical(seen$urls, c("live.euroleague.net", rep("api-live.euroleague.net", 3L)))
+  expect_equal(seen$slept, c(4, 8, 12)) # the mocked clock stands still, so the waits add up
+})
+
+test_that("an error envelope or a bare JSON value sent as HTTP 200 is refused", {
+  answers <- list(hoopR_no_data = '{"code":404,"message":"no such season"}', hoopR_invalid_request = '{"code":400,"message":"x {y}"}',
+                  hoopR_fetch_error = '{"code":500,"message":"x"}', hoopR_fetch_error = "null", hoopR_fetch_error = "3")
+  for (i in seq_along(answers)) {
+    local_euroleague_response(body = answers[[i]])
+    expect_error(euroleague_competitions(), class = names(answers)[i])
+    expect_error(euroleague_game_pbp(1, "E2025"), class = names(answers)[i])
+  }
 })
 
 test_that("box score rows are players then the team and totals rows per side", {
