@@ -399,8 +399,8 @@ frames do carry one.
 Sometimes you don't have a specific team or athlete in mind -- you want
 the league-wide leaderboard, every venue, every coach, or the full
 athlete index. The catalog endpoints cover that. ESPN lists venues, coaches,
-athletes and seasons by id alone, so every other column in those four frames
-is `NA`. Pass a coach, athlete or season id to `espn_mbb_coach()`,
+athletes and seasons by id alone, so the other columns in those four frames
+are `NA`, apart from the athletes' `link` and `ref_url`. Pass a coach, athlete or season id to `espn_mbb_coach()`,
 `espn_nba_player_info()` or `espn_nba_season_info()` for the details; venues
 have no detail wrapper.
 
