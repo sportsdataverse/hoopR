@@ -111,6 +111,8 @@ the sections below.
 * `nbl_rosetta_matches()` drops a stray preseason exhibition of another of the three leagues instead of refusing the season.
 * `nbl_rosetta_player_game_log()` gains `sc_breakdown_double_double_value` and `sc_breakdown_double_double_points`.
 * `feb_standings()` reads the older tables that print league points (2019-20, for one), in the new `league_points`.
+* The new `rosetta_player_id` and `league_points` columns stand in the middle of their tables, so code that picks columns by
+  position must be adjusted.
 * `scb_game_teams()` corrects the 2-point and field-goal totals of BBL teams up to 2016-17, which the API splits between two
   columns, when the points confirm it.
 * `ibba_games()` gives no `segev_game_id` before 2020-21: Segev has since given those ids to other games. An empty HTTP 200

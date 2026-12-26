@@ -336,6 +336,11 @@ test_that("a preseason exhibition of another league is dropped from a season, no
     c(good$data, list(regular)), c(good$data, list(unproven))
   )
   for (rows in refused) nbl_expect_refusal(get(page(rows)), "out of scope", "hoopR_asset_fetch")
+  # from 300 games on, 1% may be stray
+  season <- function(n, k) get(page(rep(good$data[1], n - k), rep(list(stray), k)))
+  expect_identical(nrow(season(301, 3)), 298L)
+  nbl_expect_refusal(season(299, 3), "out of scope", "hoopR_asset_fetch")
+  nbl_expect_refusal(season(301, 4), "out of scope", "hoopR_asset_fetch")
   # 100 rows sent is a cut page, whatever is dropped
   nbl_expect_refusal(get(page(rep(good$data[1], 99), list(stray))), "cut by a cached request", "hoopR_asset_fetch")
 })
@@ -381,6 +386,17 @@ test_that("the match page parses the way sdv-py documents it", {
   header <- nbl_rosetta_match(match_id = m)
   box <- nbl_rosetta_match_player_box(match_id = m)
   team <- nbl_rosetta_match_team_box(match_id = m)
+  bare <- jsonlite::parse_json(nbl_text("live_full--nbl_2025.json")) # players and teams as ids alone
+  stats <- c("player_match_statistics", "team_match_statistics")
+  bare$data[[1]][stats] <- lapply(bare$data[[1]][stats], lapply, function(r) {
+    for (k in intersect(c("team", "player"), names(r))) r[[k]] <- r[[k]]$external_id
+    r
+  })
+  nbl_transport(nbl_json(bare))
+  alone <- nbl_rosetta_match_player_box(match_id = m)
+  expect_identical(alone$player_id, box$player_id)
+  expect_identical(alone$team_id, box$team_id)
+  expect_identical(nbl_rosetta_match_team_box(match_id = m)$team_id, team$team_id)
   expect_identical(nrow(pbp), 96L)
   expect_identical(unique(pbp$feed), "datacore")
   expect_false(is.unsorted(pbp$action_id))

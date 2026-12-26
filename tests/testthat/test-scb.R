@@ -187,6 +187,11 @@ test_that("a refused secret is re-derived once, then refused without leaking it"
   # a key-page failure is a failed fetch too
   local_scb(function(req) stop("unused"), page = "<html>no key</html>")
   expect_error(scb_seasons(), class = "hoopR_asset_fetch")
+  for (code in c(204L, 205L)) { # no page to read the key from, not "no rows"
+    httr2::local_mocked_responses(function(req) httr2::response(code, url = req$url))
+    err <- expect_error(scb_seasons(), "could not be read", class = "hoopR_asset_fetch")
+    expect_identical(err$status, code)
+  }
 })
 
 test_that("an echo of the key or the secret in a body is redacted", {

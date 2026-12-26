@@ -218,6 +218,12 @@ test_that("play codes 600 and turnover tag 1 have names and the standings are in
   sent <- vapply(acb_json(REQUESTS$standings$fixture)$standings, function(r) r$position, 1L)
   expect_true(is.unsorted(sent))
   expect_identical(run_case("standings")$out$position, sort(sent))
+  page <- acb_json(REQUESTS$standings$fixture) # no position, sent as 0 or not at all: last, in the order sent
+  page$standings[[1]]$position <- 0L
+  page$standings[[3]]["position"] <- list(NULL)
+  out <- .acb_parse("standings", page)
+  expect_identical(utils::tail(out$position, 2), c(0L, NA))
+  expect_false(is.unsorted(utils::head(out$position, -2)))
 })
 
 test_that("the status vocabulary matches sdv-py", {
