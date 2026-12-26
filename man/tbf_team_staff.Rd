@@ -25,6 +25,13 @@ Its columns are listed in \link{return_columns}
 \href{https://hoopR.sportsdataverse.org/articles/return-columns.html}{return columns} article.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+
+Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+(checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+and then fails with \code{hoopR_asset_fetch}, or \code{hoopR_bad_request} when an argument is invalid. The \verb{tbf_*()}
+functions will be removed in a later release.
+
 Coaching and club staff of one team-season.
 
 Endpoint: \verb{GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-team-detail-team-staff-by-season-and-league}

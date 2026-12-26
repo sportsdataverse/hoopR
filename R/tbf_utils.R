@@ -33,6 +33,11 @@
 .TBF_BASE <- "/webapi-service/api"
 .TBF_COMPETITIONS <- c("bsl", "tbl", "kbsl")
 .TBF_CAP_ROWS <- 20L
+#: why the whole family is deprecated (sportsdataverse-py deprecated its tbf_* functions for the same reason)
+.TBF_DEPRECATED <- c(
+  i = "miniappapi.tbf.org.tr answers every request with HTTP 403 and a bot-check page (checked 2026-12-15).",
+  i = "hoopR does not solve bot checks and TBF publishes no other API, so the `tbf_*()` functions will be removed in a later release."
+)
 .TBF_GAME_END <- "Ma\u00e7 Sonu"
 #: wrapper category -> route stem of the nine /Player/get-<stem>-leaders routes
 .TBF_LEADER_ROUTES <- c(
@@ -606,6 +611,9 @@
 #' Fetch + parse one wrapper's route: the exported functions' single body.
 #' @noRd
 .tbf_wrap <- function(short, params = list(), type = short, call = rlang::caller_env()) {
+  user <- rlang::caller_env(2)
+  lifecycle::deprecate_warn("3.2.0", paste0("tbf_", short, "()"), details = .TBF_DEPRECATED, env = call,
+                            user_env = user)
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .tbf_handler(short)(params, call)
   df <- .tbf_parse(if (startsWith(short, "leaders_")) "leaders" else short, raw)
