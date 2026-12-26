@@ -19,13 +19,13 @@ Its columns are listed in \link{return_columns}
 \href{https://hoopR.sportsdataverse.org/articles/return-columns.html}{return columns} article.
 }
 \description{
-The playoff series a game belongs to, one row per game of the series (HTTP 204 outside a series).
+The playoff series a game belongs to, one row per game of the series (zero rows outside a series).
 
 One row per game of the series: \code{match_id} is that game and \code{requested_match_id} the game asked for (every
 row repeats it). \code{home_team_id} / \code{away_team_id} are the team entries of THAT game, \verb{series_home_*} the team
 with home court. \code{series_home_wins} / \code{series_away_wins} are the series wins, \code{best_of} the series length as
-sent (0 in the 2016-17 final sample: read it as unknown). A game outside a series answers HTTP 204
-(\code{hoopR_no_data}).
+sent (0 in the 2016-17 final sample: read it as unknown). A game outside a series
+answers HTTP 204: a frame with zero rows.
 
 Endpoint: \verb{GET https://api2.acb.com/api/matchdata/Overview/serie}
 }

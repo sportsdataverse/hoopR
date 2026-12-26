@@ -1,5 +1,5 @@
 # acb_parsers.R -- the ACB (Liga Endesa) frames, at parity with sportsdataverse-py
-# sportsdataverse/basketball/acb/acb_parsers.py (origin/main e3d232ebc9).
+# sportsdataverse/basketball/acb/acb_parsers.py (origin/main 7dec447a2).
 #
 # Table-driven like sportsdataverse-py: each frame's columns, types and source paths are `.acb_fields` (R/acb_schema.R);
 # an extractor yields (record, derived columns) pairs; `.acb_emit()` reads the source paths from the
@@ -734,8 +734,11 @@
   if (!.acb_has(raw, "standings")) return(list())
   teams <- .acb_team_index(raw)
   sel <- .acb_dct(raw[["selectedFilters"]])
-  lapply(.acb_lst(raw[["standings"]]), function(s) {
-    s <- .acb_dct(s)
+  # the route lists the clubs in no order; a row without a position goes last
+  rows <- lapply(.acb_lst(raw[["standings"]]), .acb_dct)
+  pos <- vapply(rows, function(s) .acb_i(s[["position"]]), integer(1))
+  pos[pos %in% 0L] <- NA_integer_
+  lapply(rows[order(pos)], function(s) {
     t <- .acb_team_lookup(teams, .acb_i(s[["teamId"]]))
     .acb_pair(s, c(
       list(competition_id = .acb_i(sel[["competition"]])), .acb_ed_ctx(.acb_i(sel[["season"]])),

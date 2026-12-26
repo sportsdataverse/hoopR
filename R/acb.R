@@ -1,5 +1,5 @@
 # acb.R -- ACB (Liga Endesa, Spain) wrappers over api2.acb.com, at parity with sportsdataverse-py
-# sportsdataverse/basketball/acb (origin/main e3d232ebc9). 45 wrappers over 33 routes. Transport, key and
+# sportsdataverse/basketball/acb (origin/main 7dec447a2). 45 wrappers over 33 routes. Transport, key and
 # refusals: R/acb_runtime.R; frames: R/acb_parsers.R; field tables: R/acb_schema.R.
 
 # The @details of every acb topic that shares the acb_match_header() notes (roxygen @eval .intl_details()).
@@ -22,13 +22,14 @@
   "  come in two systems, split by match id: millimeters from the attacked basket from 2020-21 (`coord_system`",
   "  mm), a 0-100 full-court percent grid before (grid). A game that is not finished (`matchFinished` false)",
   "  raises `hoopR_asset_fetch` for the routes that report it.",
-  "* Errors are classed conditions, all inheriting `hoopR_error`: `hoopR_no_data` (HTTP 404 / 204, a route",
-  "  whose rows are empty: an unknown id, a game outside a playoff series, play-by-play or shots before 2016-17,",
-  "  a club with no games that season), `hoopR_bad_request` (a missing, unknown or non-integer argument or a",
+  "* Errors are classed conditions, all inheriting `hoopR_error`: `hoopR_no_data` (HTTP 404, a route",
+  "  whose rows are empty: an unknown id, play-by-play or shots before 2016-17, a club with no games that",
+  "  season), `hoopR_bad_request` (a missing, unknown or non-integer argument or a",
   "  season before 1984, raised before any request; HTTP 400 / 422) and `hoopR_asset_fetch` (a key the API still",
-  "  rejects after one re-read of the bundle, any other non-200 after three attempts, a non-JSON or",
+  "  rejects after one re-read of the bundle, any other status after three attempts, a non-JSON or",
   "  `problem+json` body, an error envelope or empty stub, a body for another season, round, club, player or",
-  "  match, a game that is not finished). Wrappers raise; they never warn and return empty."
+  "  match, a game that is not finished). Wrappers raise; only an HTTP 204 or 205",
+  "  (the series of a game outside a playoff series, for example) is a frame with zero rows."
 )
 
 #' @title
@@ -182,7 +183,7 @@ acb_box_info <- function(match_id) {
 #' Play-by-play of a game (2016-17 onward): every shot, rebound, foul, turnover, substitution and time-out.
 #'
 #' One row per event. `play_type` is the API's event code and `play_name` its bundle name
-#' (`acb_codes.PLAY_TYPES`; a code outside the table, such as the minute marker 600, has no name);
+#' (`acb_codes.PLAY_TYPES`; a code outside the table has no name, and `MINUTE_MARKER`, for 600, is ours);
 #' `turnover_type` decodes `play_tag`. The clock counts DOWN: `minute` / `second` are the time left in the
 #' period and `clock_seconds` the same in seconds. `order` is not unique (the starting five share one);
 #' `play_index` is the 1-based position in the feed. `is_home` is true for the home team's events (the feed's
@@ -369,13 +370,13 @@ acb_team_comparison <- function(match_id) {
 #' @title
 #' **Get ACB Playoff Series**
 #' @description
-#' The playoff series a game belongs to, one row per game of the series (HTTP 204 outside a series).
+#' The playoff series a game belongs to, one row per game of the series (zero rows outside a series).
 #'
 #' One row per game of the series: `match_id` is that game and `requested_match_id` the game asked for (every
 #' row repeats it). `home_team_id` / `away_team_id` are the team entries of THAT game, `series_home_*` the team
 #' with home court. `series_home_wins` / `series_away_wins` are the series wins, `best_of` the series length as
-#' sent (0 in the 2016-17 final sample: read it as unknown). A game outside a series answers HTTP 204
-#' (`hoopR_no_data`).
+#' sent (0 in the 2016-17 final sample: read it as unknown). A game outside a series
+#' answers HTTP 204: a frame with zero rows.
 #'
 #' Endpoint: `GET https://api2.acb.com/api/matchdata/Overview/serie`
 #' @param match_id (required) ACB match id (integer), one global sequence for every competition: legacy ids

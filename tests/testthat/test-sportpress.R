@@ -361,6 +361,26 @@ test_that("the game routes need a finished game of the asked competition, both s
   local_sportpress(c(FIND, list(`/film/game/25/11295` = film)))
   expect_error(sportpress_game_film(competition_id = 25, game_id = 11295), "truncated or foreign",
                class = "hoopR_asset_fetch")
+  # some 2022-23 and 2023-24 games put the home team on every period marker with is_home FALSE
+  film <- sp_json("full/film.json.gz")
+  code <- vapply(film$data, function(r) r$event_code, 1L)
+  home <- Filter(function(r) isTRUE(r$is_home), film$data)[[1]]$team
+  markers <- which(code == 1101L)
+  for (i in markers) {
+    film$data[[i]]$team <- home
+    film$data[[i]]$is_home <- FALSE
+  }
+  local_sportpress(c(FIND, list(`/film/game/25/11295` = film)))
+  expect_identical(nrow(sportpress_game_film(competition_id = 25, game_id = 11295)), length(film$data))
+  bad <- film
+  bad$data[[markers[1]]]$team$id <- 1L # a team that is not playing
+  local_sportpress(c(FIND, list(`/film/game/25/11295` = bad)))
+  expect_error(sportpress_game_film(competition_id = 25, game_id = 11295), "of a team outside", class = "hoopR_asset_fetch")
+  bad <- film
+  shot <- which(code == 1000L)[1]
+  bad$data[[shot]]$is_home <- !bad$data[[shot]]$is_home # a shot must be of its own side
+  local_sportpress(c(FIND, list(`/film/game/25/11295` = bad)))
+  expect_error(sportpress_game_film(competition_id = 25, game_id = 11295), "of a team outside", class = "hoopR_asset_fetch")
   ov <- sp_json("full/overview.json")
   ov$data$team_totals[[1]]$competitor$finalScore <- 1L
   local_sportpress(c(FIND, list(`/schedule/overview/11295` = ov)))
@@ -419,4 +439,18 @@ test_that("live: one BNXT schedule and its first game", {
   expect_type(sched$game_id, "integer")
   game <- sportpress_game_find(game_id = sched$game_id[[1]])
   expect_identical(game$game_id, sched$game_id[[1]])
+})
+
+test_that("a game asked for under another competition is out of scope, whatever its page answers", {
+  empty <- function(req) httr2::response(status_code = 204L)
+  routes <- c(FIND, list(`/boxscore/game/24/11295` = empty, `/film/game/24/11295` = empty,
+                         `/boxscore/game/25/11295` = empty, `/film/game/25/11295` = empty))
+  seen <- local_sportpress(routes)
+  for (f in list(sportpress_game_box, sportpress_game_film)) {
+    expect_error(f(competition_id = 24, game_id = 11295), "is of competition 25", class = "hoopR_asset_fetch")
+    expect_length(seen$api, 1L) # refused before the page itself is asked for
+  }
+  for (f in list(sportpress_game_box, sportpress_game_film)) expect_identical(nrow(f(competition_id = 25, game_id = 11295)), 0L)
+  local_sportpress(utils::modifyList(routes, list(`/schedule/find/11295` = empty)))
+  expect_error(sportpress_game_box(competition_id = 25, game_id = 11295), class = "hoopR_asset_fetch")
 })

@@ -20,7 +20,7 @@ Its columns are listed in \link{return_columns}
 frame you already have: no request is made.}
 
 The pairs come from the frame's \code{segev_game_id} column (the host's own \code{ExternalID}, read
-as a Segev game id); nothing is guessed from names. Games before 2025-26 and external-team
+as a Segev game id); nothing is guessed from names. Games before 2020-21 and external-team
 news links carry no Segev id and are dropped. The id types are checked (no float or string
 id casts) and the mapping must be one-to-one both ways.
 }

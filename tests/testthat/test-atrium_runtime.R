@@ -288,3 +288,26 @@ test_that("HTTP statuses follow the package vocabulary (404 no_data, 400 bad_req
     if (st[[1]] == "503") expect_true(err$transient)
   }
 })
+
+test_that("an HTTP 204 or 205 is zero rows with the documented columns, an empty 200 is refused", {
+  answer <- 204L
+  httr2::local_mocked_responses(function(req) httr2::response(status_code = answer))
+  local_mocked_bindings(.intl_sleep = function(seconds) invisible())
+  sid <- "df310a05-51ad-11f0-bd89-c735508e1e09"
+  calls <- list(
+    fixtures = function() nbl1_schedule(season_id = sid), seasons = function() nbl1_seasons(),
+    standings = function() nbl1_standings(season_id = sid), teams = function() nbl1_teams(season_id = sid)
+  )
+  for (st in c(204L, 205L)) {
+    answer <- st
+    for (n in names(calls)) {
+      out <- calls[[n]]()
+      expect_identical(nrow(out), 0L, info = n)
+      expect_identical(names(out), names(.atrium_data(get(paste0(".atrium_parse_", n))(list()), n)), info = n)
+    }
+  }
+  rm(list = ls(.atrium_seasons_cache), envir = .atrium_seasons_cache)
+  expect_error(nbl1_schedule(season = 2025), class = "hoopR_asset_fetch") # the season lookup needs an answer
+  answer <- 200L
+  for (f in calls) expect_error(f(), class = "hoopR_asset_fetch")
+})

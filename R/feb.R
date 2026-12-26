@@ -23,8 +23,16 @@
   "",
   "**Coverage.** The game routes answer from 2020-21 (Liga Femenina Endesa from",
   "its first game; Primera FEB from 2021-03-12, so its earlier 2020-21 games",
-  "and every earlier season answer 404). 2020-21 play-by-play is text only. The",
+  "and every earlier season answer 404). Up to 2023-24 a play is text only: no",
+  "player, team id, action or coordinates (27 games sampled; `team_side` is",
+  "filled in the 2020-21 game checked). The",
   "schedule pages go back to 1996-97 (`season = 1997`).",
+  "",
+  "**Standings.** A page can show the in-season table and the final",
+  "classification together (LF2 2020-21 and 2023-24): filter on `table`. Some",
+  "older tables (Primera and Segunda FEB 2019-20; LF2 2019-20, 2020-21 and",
+  "2023-24) print league points instead of the winning percentage:",
+  "`league_points` holds them and `win_pct` is `NA`.",
   "",
   "**Seasons** are END years (`season = 2027` is 2026-27); the site's own `t`",
   "key is the START year, so the request sends `t = season - 1`.",
@@ -36,7 +44,9 @@
   "`hoopR_asset_fetch` (any other failure: another status, a transport error,",
   "a token the API still rejects after one renewal, a non-JSON or non-HTML",
   "body, an error or changed envelope, a play-by-play of another game, a page",
-  "for another group or season, or layout drift). All inherit `hoopR_error`."
+  "for another group or season, or layout drift). All inherit `hoopR_error`.",
+  "An HTTP 204 or 205 for a data page is a frame with zero rows; the page the",
+  "access token comes from must hold one."
 )
 
 #' @title
@@ -143,8 +153,9 @@ feb_player_box <- function(game_id) {
 #' Endpoint: `GET https://intrafeb.feb.es/LiveStats.API/api/v1/KeyFacts/{game_id}`
 #'
 #' A body whose plays name another game is refused (`hoopR_asset_fetch`), not
-#' returned. 2020-21 games are text only: `action`, the ids, the parameters,
-#' the position and the log times are `NA` there.
+#' returned. Plays up to 2023-24 are text only: `action`, the ids, the
+#' parameters and the position are `NA` there. The log times are `NA` up to
+#' 2024-25 and in most 2025-26 games.
 #' @inheritParams feb_game_info
 #' @eval .intl_details(.feb_game_info_details)
 #' @eval .returns_rd("feb_pbp", inline = FALSE, unit = "play-by-play event")
@@ -295,8 +306,8 @@ feb_results <- function(group, season) {
 #'
 #' `table` is `live` (the in-season table) or `final` (the final
 #' classification: only `position` and the team, every other statistic is
-#' `NA`); the page shows one of the two. Only the first phase of the group is
-#' shown.
+#' `NA`). A page can show both: filter on `table`. Only the first phase of the
+#' group is shown.
 #' @inheritParams feb_schedule
 #' @eval .intl_details(.feb_game_info_details)
 #' @eval .returns_rd("feb_standings", inline = FALSE, unit = "team in the standings")

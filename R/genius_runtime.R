@@ -1,7 +1,7 @@
 # genius_runtime.R -- Genius Sports LiveStats: transport, page records and frame parsers (internal).
 #
 # R mirror of sportsdataverse-py sportsdataverse/basketball/genius/{genius_runtime,genius_parsers}.py
-# (sportsdataverse-py origin/main e3d232e). Three keyless hosts:
+# (sportsdataverse-py origin/main 7dec447a2). Three keyless hosts:
 #   fibalivestats.dcd.shared.geniussports.com  /data/{matchId}/data.json, /data/competition/{compId}.json,
 #                                               the /u/{ORG}/{matchId}/ HTML shell
 #   hosted.dcd.shared.geniussports.com          hosted WebStats pages (chooser, schedules, /embednf/)
@@ -668,6 +668,7 @@
   status <- httr2::resp_status(resp)
   text <- .intl_body_text(resp)
   if (status == 200L) return(text)
+  if (status %in% c(204L, 205L)) return(NULL)
   low <- tolower(text)
   if (status == 403L && grepl("request blocked", low, fixed = TRUE) && grepl("cloudfront", low, fixed = TRUE)) {
     via <- if (!is.null(px)) paste0("the proxy from ", px$source)
@@ -719,6 +720,7 @@
   ids <- route$ids
   where <- .intl_where(url)
   text <- .genius_fetch(url, query = query, call = call)
+  if (is.null(text)) return(stats::setNames(list(), character())) # a 204 / 205
   if (kind == "data") {
     body <- .intl_json(text, where, call = call)
     tm <- if (.genius_is_dict(body)) body[["tm"]] else NULL

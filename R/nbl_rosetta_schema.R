@@ -24,9 +24,9 @@
     match_id = "s", rosetta_match_id = "s", match_status = "s", action_id = "i", period = "i",
     period_type = "s", clock = "s", clock_seconds = "f", shot_clock = "s", shot_clock_seconds = "f",
     score_home = "i", score_away = "i", action_type = "s", sub_type = "s", sub_type_key = "s", success = "b",
-    team_id = "s", team_code = "s", team_name = "s", is_home = "b", player_id = "s", player_name = "s",
-    jersey_number = "s", x = "f", y = "f", readable_action_type = "s", system_action_type = "s",
-    timestamp = "s", feed = "s"
+    team_id = "s", team_code = "s", team_name = "s", is_home = "b", player_id = "s",
+    rosetta_player_id = "s", player_name = "s", jersey_number = "s", x = "f", y = "f",
+    readable_action_type = "s", system_action_type = "s", timestamp = "s", feed = "s"
   ),
   parse_nbl_rosetta_match_player_box = c(
     match_id = "s", match_status = "s", stat_line_id = "s", rosetta_stat_line_id = "s", assists = "i",
@@ -122,7 +122,8 @@
     sc_breakdown_assists_value = "i", sc_breakdown_assists_points = "i", sc_breakdown_blocks_value = "i",
     sc_breakdown_blocks_points = "i", sc_breakdown_steals_value = "i", sc_breakdown_steals_points = "i",
     sc_breakdown_turnovers_value = "i", sc_breakdown_turnovers_points = "i", sc_double_figure_count = "i",
-    sc_season_total = "i", season_end_year = "i"
+    sc_season_total = "i", season_end_year = "i", sc_breakdown_double_double_value = "i",
+    sc_breakdown_double_double_points = "i"
   ),
   parse_nbl_rosetta_player_season_stats = c(
     org = "s", assists_average = "f", blocks_average = "f", field_goals_attempted = "i",
@@ -289,8 +290,8 @@
     "match_id", "rosetta_match_id", "match_status", "action_id", "period", "period_type", "clock",
     "clock_seconds", "shot_clock", "shot_clock_seconds", "score_home", "score_away", "action_type",
     "sub_type", "sub_type_key", "success", "team_id", "team_code", "team_name", "is_home", "player_id",
-    "player_name", "jersey_number", "x", "y", "readable_action_type", "system_action_type", "timestamp",
-    "feed"
+    "rosetta_player_id", "player_name", "jersey_number", "x", "y", "readable_action_type",
+    "system_action_type", "timestamp", "feed"
   ),
   standings = c(
     "org", "rosetta_standing_id", "position", "won", "lost", "played", "points_percentage", "win_percentage",
@@ -332,7 +333,8 @@
     "sc_breakdown_rebounds_value", "sc_breakdown_rebounds_points", "sc_breakdown_assists_value",
     "sc_breakdown_assists_points", "sc_breakdown_blocks_value", "sc_breakdown_blocks_points",
     "sc_breakdown_steals_value", "sc_breakdown_steals_points", "sc_breakdown_turnovers_value",
-    "sc_breakdown_turnovers_points", "sc_double_figure_count", "sc_season_total", "season_end_year"
+    "sc_breakdown_turnovers_points", "sc_double_figure_count", "sc_season_total", "season_end_year",
+    "sc_breakdown_double_double_value", "sc_breakdown_double_double_points"
   ),
   player_stats = c(
     "org", "assists_average", "blocks_average", "field_goals_attempted", "field_goals_made",

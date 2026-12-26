@@ -6,7 +6,7 @@
   "The `ibba_segev_*()` wrappers read Segev Stats, the live-stats vendor behind basket.co.il's",
   "game pages (`stats.segevstats.com/realtimestat_heb/api/`, a JSON-RPC API served as",
   "text/html): the game header, rosters, box score, period scores and play-by-play with shot",
-  "coordinates, from 2025-26. They mirror sportsdataverse-py's `ibba_segev_*` wrappers of the same names:",
+  "coordinates. They mirror sportsdataverse-py's `ibba_segev_*` wrappers of the same names:",
   "same arguments, the same snake_case columns and types, one row per sportsdataverse-py row.",
   "",
   "**Unofficial and unsupported.** The API is keyless, unofficial and not documented for",
@@ -16,7 +16,8 @@
   "**Games and ids.** `game_id` is one flat Segev id space across seasons AND competitions",
   "(men's Winner League, Winner Cup, women's, Leumit, youth, school and pre-season games), so",
   "read `competition` from [ibba_segev_game_info()]. There is no game list: league game ids",
-  "come from [ibba_games()] `segev_game_id` (2025-26 on; see [ibba_segev_game_crosswalk()]).",
+  "come from [ibba_games()] `segev_game_id` (see [ibba_segev_game_crosswalk()]). That column is",
+  "`NA` before 2020-21: Segev has since given the ids of older games to new ones.",
   "Segev team and player ids are stable across seasons (Jaylen Hoard = player 1000 in games 50",
   "and 419), unlike the IBBA season registrations, and are not IBBA ids.",
   "",
@@ -32,7 +33,7 @@
   "400 / 422, or a `game_id` that is not a positive integer) and `hoopR_asset_fetch` (any",
   "other failure: another status, a transport error, an empty or non-JSON body, an error or",
   "changed envelope, a body for another game, a game that is not final). All inherit",
-  "`hoopR_error`."
+  "`hoopR_error`. An HTTP 204 or 205 is a frame with zero rows."
 )
 
 #' @title

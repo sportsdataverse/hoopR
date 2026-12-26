@@ -1,6 +1,6 @@
 # scb_schema.R -- documented columns and dtypes of the SCB (BBL / DBBL) frames.
 #
-# Copied from sportsdataverse-py origin/main e3d232e: `_PARSER_COLUMNS` of
+# Copied from sportsdataverse-py origin/main 7dec447a2: `_PARSER_COLUMNS` of
 # sportsdataverse/basketball/scb/scb.py and `DTYPES` of scb_dtypes.py (codes: i integer,
 # f double, b logical, s character). Change the columns in sportsdataverse-py first, then copy them here.
 

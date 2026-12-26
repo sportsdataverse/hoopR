@@ -86,6 +86,7 @@
   tryCatch(
     .intl_response(url, query = query, headers = headers, retry_500 = FALSE, follow_redirects = FALSE, call = call),
     hoopR_asset_fetch = function(e) {
+      if (!isTRUE(e$transient)) rlang::cnd_signal(e) # a bot-check page
       cause <- class(e$parent %||% e)[[1]]
       .cebl_fail(paste0(.intl_where(url), ": fetch failed after 3 attempts: ", cause), transient = TRUE, call = call)
     }

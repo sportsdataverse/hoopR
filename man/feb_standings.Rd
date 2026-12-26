@@ -29,8 +29,8 @@ Endpoint: \verb{GET https://baloncestoenvivo.feb.es/resultados.aspx?g=\{group\}&
 
 \code{table} is \code{live} (the in-season table) or \code{final} (the final
 classification: only \code{position} and the team, every other statistic is
-\code{NA}); the page shows one of the two. Only the first phase of the group is
-shown.
+\code{NA}). A page can show both: filter on \code{table}. Only the first phase of the
+group is shown.
 }
 \details{
 Source, terms of use, request pacing, seasons, ids, coverage and error classes of this family: see the notes in \code{\link[=feb_game_info]{feb_game_info()}}.
