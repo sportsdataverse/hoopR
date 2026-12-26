@@ -354,6 +354,9 @@ test_that("plays are in period order, sent once, and name real players only", {
   expect_false(is.unsorted(x$df$period))
   x <- pbp("pbp_repeated--nbl_2016")
   expect_identical(c(length(x$sent), nrow(x$df)), c(11L, 7L))
+  # without an action_id nothing tells a repeat from two equal plays: both stay
+  nbl_transport(gsub('"action_id": *[0-9]+', '"action_id": null', nbl_text("live--pbp_repeated--nbl_2016.json")))
+  expect_identical(nrow(nbl_rosetta_match_pbp(x$df$match_id[1])), 11L)
   x <- pbp("pbp_repeated--wnbl_2016") # one copy names the placeholder player, the other none
   expect_identical(c(length(x$sent), nrow(x$df)), c(6L, 3L))
   expect_false(anyDuplicated(x$df$action_id) > 0)

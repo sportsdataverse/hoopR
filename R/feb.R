@@ -43,7 +43,8 @@
   "`hoopR_asset_fetch` (any other failure: another status, a transport error,",
   "a token the API still rejects after one renewal, a non-JSON or non-HTML",
   "body, an error or changed envelope, a play-by-play of another game, a page",
-  "for another group or season, or layout drift). All inherit `hoopR_error`."
+  "for another group or season, or layout drift). All inherit `hoopR_error`.",
+  "An HTTP 204 or 205 is a frame with zero rows."
 )
 
 #' @title

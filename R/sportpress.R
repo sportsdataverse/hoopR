@@ -29,7 +29,8 @@
   "  data, an empty ranking), `hoopR_bad_request` (an id or season that is not an integer, HTTP 400 / 422) and",
   "  `hoopR_asset_fetch` (a rejected key after one renewal, any other non-200, a non-JSON or empty body, an error or",
   "  changed envelope, a game that is not finished, a body for another season, competition, team or game), all",
-  "  inheriting `hoopR_error`. Wrappers raise; they never return an empty frame for a failed request. Whole doubles",
+  "  inheriting `hoopR_error`. Wrappers raise; they never return an empty frame for a failed request (an HTTP 204 or",
+  "  205 is a frame with zero rows). Whole doubles",
   "  (`24`) are accepted for integer arguments."
 )
 

@@ -211,6 +211,17 @@ test_that("the split 2-point shots of older BBL team lines are added up", {
   }
 })
 
+test_that("2-point shots are added up when the totals come as whole decimals or strings", {
+  keys <- c("two_point_shots_made", "three_point_shots_made", "field_goals_made", "free_throws_made", "points",
+            "two_point_shots_attempted", "field_goals_attempted")
+  row <- stats::setNames(as.list(c(20L, 5L, 10L, 15L, 90L, 40L, 20L)), keys)
+  want <- .scb_fix_two_points(row)[c("two_point_shots_made", "two_point_shots_attempted")]
+  expect_identical(want, list(two_point_shots_made = 30L, two_point_shots_attempted = 60L))
+  for (as in c(as.double, as.character)) expect_identical(.scb_fix_two_points(lapply(row, as))[names(want)], want)
+  row$points <- 90.5
+  expect_identical(.scb_fix_two_points(row), row)
+})
+
 test_that("an HTTP 204 is a frame with zero rows (a box score from before 2002-03)", {
   local_scb(function(req) httr2::response(204))
   df <- scb_game_teams(game_id = "1")

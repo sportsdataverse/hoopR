@@ -6,7 +6,7 @@
   "The `ibba_segev_*()` wrappers read Segev Stats, the live-stats vendor behind basket.co.il's",
   "game pages (`stats.segevstats.com/realtimestat_heb/api/`, a JSON-RPC API served as",
   "text/html): the game header, rosters, box score, period scores and play-by-play with shot",
-  "coordinates, from 2025-26. They mirror sportsdataverse-py's `ibba_segev_*` wrappers of the same names:",
+  "coordinates. They mirror sportsdataverse-py's `ibba_segev_*` wrappers of the same names:",
   "same arguments, the same snake_case columns and types, one row per sportsdataverse-py row.",
   "",
   "**Unofficial and unsupported.** The API is keyless, unofficial and not documented for",
@@ -33,7 +33,7 @@
   "400 / 422, or a `game_id` that is not a positive integer) and `hoopR_asset_fetch` (any",
   "other failure: another status, a transport error, an empty or non-JSON body, an error or",
   "changed envelope, a body for another game, a game that is not final). All inherit",
-  "`hoopR_error`."
+  "`hoopR_error`. An HTTP 204 or 205 is a frame with zero rows."
 )
 
 #' @title

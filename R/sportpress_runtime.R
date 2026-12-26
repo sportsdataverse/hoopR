@@ -180,6 +180,7 @@
   if (status %in% c(400L, 422L)) {
     .abort_bad_request("{where} rejected the request: HTTP {status}.", status = status, call = call)
   }
+  if (status %in% c(204L, 205L)) return(structure(list(), no_content = TRUE))
   if (status != 200L) {
     .sportpress_fail(paste0(where, " answered HTTP ", status, ", not 200"), call = call, status = status,
                      transient = status %in% c(408L, 429L) || status >= 500)
@@ -684,7 +685,9 @@
   path <- rt[[1]]
   for (n in names(ids)) path <- sub(paste0("{", n, "}"), ids[[n]], path, fixed = TRUE)
   if (length(rt) > 2L && isTRUE(rt[[3]])) .sportpress_game(ids$game_id, call) # an unfinished game costs one request
-  body <- .sportpress_scrub_personal(.sportpress_call(path, query, call = call))
+  body <- .sportpress_call(path, query, call = call)
+  if (isTRUE(attr(body, "no_content"))) return(stats::setNames(list(), character()))
+  body <- .sportpress_scrub_personal(body)
   where <- paste0(httr2::url_parse(.SPORTPRESS_API)$hostname, path)
   rt[[2]](body, ids, query, where, call)
   if (.sportpress_is_array(body)) body <- list(data = body)

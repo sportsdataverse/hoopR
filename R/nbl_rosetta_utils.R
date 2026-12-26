@@ -200,9 +200,11 @@
     query["limit"] <- list(sent_limit)
   }
   query <- Filter(Negate(is.null), query)
-  text <- .intl_get(url, query = query, headers = .NBL_ROSETTA_GATE, retry_500 = TRUE, call = call)
+  resp <- .intl_response(url, query = query, headers = .NBL_ROSETTA_GATE, retry_500 = TRUE, call = call)
+  .intl_check_status(resp, call = call)
+  if (httr2::resp_status(resp) %in% c(204L, 205L)) return(stats::setNames(list(), character()))
   where <- .intl_where(url)
-  body <- .intl_json(text, where = where, simplifyVector = FALSE, call = call)
+  body <- .intl_json(.intl_body_text(resp), where = where, simplifyVector = FALSE, call = call)
   rows <- .nbl_rosetta_check(where, route, groups, body, sent_limit, call)
   if (.nbl_is_arr(body[["data"]])) body[["data"]] <- rows
   body[[.NBL_ROSETTA_REQUEST_KEY]] <- stamp

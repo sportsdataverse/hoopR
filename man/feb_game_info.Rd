@@ -68,6 +68,7 @@ an empty overview window), \code{hoopR_bad_request} (HTTP 400 / 422, or a
 a token the API still rejects after one renewal, a non-JSON or non-HTML
 body, an error or changed envelope, a play-by-play of another game, a page
 for another group or season, or layout drift). All inherit \code{hoopR_error}.
+An HTTP 204 or 205 is a frame with zero rows.
 }
 \examples{
 \donttest{

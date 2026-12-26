@@ -79,10 +79,11 @@
 }
 
 #' A site page: HTTP 200, an HTML content type and a non-empty body.
-#' @return `list(resp, text)`.
+#' @return `list(resp, text)`; `NULL` for a 204 / 205 when `data` (the token page must have content).
 #' @noRd
-.feb_html <- function(url, query = list(), call = rlang::caller_env()) {
+.feb_html <- function(url, query = list(), data = FALSE, call = rlang::caller_env()) {
   resp <- .feb_fetch(url, query = query, call = call)
+  if (data && httr2::resp_status(resp) %in% c(204L, 205L)) return(NULL)
   where <- .intl_where(url)
   .feb_check_status(resp, where, call)
   ctype <- httr2::resp_header(resp, "content-type", default = "")
@@ -225,6 +226,7 @@
   if (httr2::resp_status(resp) == 401L) {
     .feb_fail(paste0(where, " rejected the bearer token (HTTP 401) after a renewal."), call, status = 401L)
   }
+  if (httr2::resp_status(resp) %in% c(204L, 205L)) return(stats::setNames(list(), character()))
   .feb_check_status(resp, where, call)
   ctype <- tolower(httr2::resp_header(resp, "content-type", default = ""))
   if (!grepl("json", ctype, fixed = TRUE) || grepl("problem+json", ctype, fixed = TRUE)) {
@@ -250,7 +252,8 @@
   segment <- c(calendar = "calendario", results = "resultados")[[kind]]
   url <- paste0(.feb_site, "/", segment, ".aspx")
   where <- .intl_where(url)
-  page <- .feb_html(url, query = list(g = .feb_num(g), t = .feb_num(t)), call = call)
+  page <- .feb_html(url, query = list(g = .feb_num(g), t = .feb_num(t)), data = TRUE, call = call)
+  if (is.null(page)) return(list())
   final <- httr2::url_parse(page$resp$url)
   path <- sub("/+$", "", final$path %||% "")
   want <- paste0("/", segment, "/", .feb_num(g), "/", .feb_num(t))

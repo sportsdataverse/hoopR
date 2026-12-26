@@ -43,9 +43,9 @@ stable player key is the Segev player id of the \verb{ibba_segev_*()} family). \
 stable club id (Maccabi = 10). A \code{0} means "all" where an argument says so; every parameter
 of an op is always sent.
 
-\strong{Coverage.} League box scores from 2004-05 (\code{season = 2005}). \code{external_id} and
-\code{segev_game_id} exist only from 2025-26 (earlier games carry no Segev id, so
-\code{segev_game_id} is \code{NA}). The women's league and Liga Leumit are NOT on this host. Every
+\strong{Coverage.} League box scores from 2004-05 (\code{season = 2005}). \code{segev_game_id}
+is filled only from 2020-21 (Segev has given the ids of older games to new ones, so it is
+\code{NA} before). The women's league and Liga Leumit are NOT on this host. Every
 value on the wire is a string and Hebrew text is HTML-entity encoded: ids, counts and dates
 are cast and text is unescaped.
 
@@ -56,7 +56,7 @@ a boolean or a non-empty string as the op needs) and \code{hoopR_asset_fetch} (a
 failure: another status, a transport error, an empty body, which an unknown id answers too, a body
 that is not JSON, an error or changed
 envelope, a row for another season, team, player, board or game, or a box score of a game
-that is not final). All inherit \code{hoopR_error}.
+that is not final). All inherit \code{hoopR_error}. An HTTP 204 or 205 is a frame with zero rows.
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ ibba_configuration(season = 2026)
 }\if{html}{\out{</div>}}

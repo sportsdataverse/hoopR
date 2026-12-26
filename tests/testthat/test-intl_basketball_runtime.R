@@ -97,6 +97,35 @@ test_that("a bot-check refusal passes through the readers that wrap the transpor
   }
 })
 
+test_that("an HTTP 204 or 205 is a frame with zero rows in every reader that checks its own answer", {
+  local_intl()
+  withr::defer(rm(list = ls(.feb_tok), envir = .feb_tok))
+  withr::defer(rm(list = ls(.sportpress_state), envir = .sportpress_state))
+  .sportpress_state$key <- strrep("a", 36)
+  for (code in c(204L, 205L)) {
+    httr2::local_mocked_responses(function(req) httr2::response(code, url = req$url))
+    .feb_tok$value <- "x"
+    .feb_tok$exp <- as.numeric(Sys.time()) + 3600
+    frames <- list(
+      feb_pbp(1),
+      feb_schedule(4, 2026),
+      genius_pbp(1),
+      nbl_rosetta_match_pbp("b217a699-4bef-11f0-bc08-933162362355"),
+      ibba_games(2026),
+      ibba_segev_pbp(1),
+      sportpress_schedule(2026)
+    )
+    expect_identical(vapply(frames, nrow, 0L), integer(7))
+    expect_true(all(lengths(frames) > 5L))
+    # the page that holds the FEB token must have content
+    rm(list = ls(.feb_tok), envir = .feb_tok)
+    expect_error(feb_pbp(1), class = "hoopR_asset_fetch")
+  }
+  # the finished-game check cannot be answered by an empty body
+  .sportpress_state$finished <- NULL
+  expect_error(sportpress_game_leaders(1), class = "hoopR_asset_fetch")
+})
+
 test_that("a retried status that recovers returns the body", {
   local_intl()
   m <- seq_mock(c(503L, 200L))

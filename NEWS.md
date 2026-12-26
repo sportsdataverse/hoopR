@@ -113,8 +113,8 @@ the sections below.
   answer of the IBBA service is a failed fetch (`hoopR_asset_fetch`).
 * `sportpress_game_film()` no longer refuses a game whose period markers name the wrong side.
 * `acb_pbp()` names turnover tag 1 (`TRAVELING`) and play code 600 (`MINUTE_MARKER`), and `acb_standings()` is in table order.
-* An HTTP 204 is a frame with zero rows in `acb_*()` and `scb_*()` (a game outside a playoff series, a box score before
-  2002-03), not `hoopR_no_data`.
+* An HTTP 204 or 205 is a frame with zero rows in `acb_*()` and `scb_*()` (a game outside a playoff series, a box score
+  before 2002-03), `feb_*()`, `ibba_*()`, `sportpress_*()`, `genius_*()` and `nbl_rosetta_*()`, not an error.
 * A bot-check page is refused at once (`hoopR_asset_fetch`), under any HTTP status, instead of being asked for again.
 * The international parsers name each JSON field once per session instead of once per row,
   so a 300-row SCB season table parses in about 1 s instead of 4.5 s (LBA, NBL and the other

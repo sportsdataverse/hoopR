@@ -212,6 +212,7 @@
   resp <- .intl_response(url, query = wire, retry_500 = FALSE, call = call)
   .intl_check_status(resp, where = where, call = call)
   status <- httr2::resp_status(resp)
+  if (status %in% c(204L, 205L)) return(stats::setNames(list(), character()))
   if (status != 200L) .abort_asset_fetch("{where} answered HTTP {status}, not 200.", status = status, call = call)
   text <- .intl_body_text(resp)
   if (!nzchar(trimws(text))) {
@@ -301,6 +302,7 @@
                          call = call)
   .intl_check_status(resp, where = where, call = call)
   status <- httr2::resp_status(resp)
+  if (status %in% c(204L, 205L)) return(stats::setNames(list(), character()))
   if (status != 200L) .abort_asset_fetch("{where} answered HTTP {status}, not 200.", status = status, call = call)
   text <- .intl_body_text(resp)
   if (!nzchar(trimws(text))) .abort_asset_fetch("{where} answered HTTP 200 with an empty body.", call = call)

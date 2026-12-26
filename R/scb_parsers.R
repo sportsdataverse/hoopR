@@ -248,9 +248,9 @@
 #' the 2-point columns get their sum.
 #' @noRd
 .scb_fix_two_points <- function(row) {
-  need <- row[c("two_point_shots_made", "three_point_shots_made", "field_goals_made", "free_throws_made", "points",
-                "two_point_shots_attempted", "field_goals_attempted")]
-  if (!all(vapply(need, function(v) is.integer(v) && length(v) == 1L && !is.na(v), logical(1)))) return(row)
+  need <- lapply(c("two_point_shots_made", "three_point_shots_made", "field_goals_made", "free_throws_made", "points",
+                   "two_point_shots_attempted", "field_goals_attempted"), function(k) .scb_i(row[[k]]))
+  if (anyNA(need)) return(row)
   made <- need[[1]] + need[[3]]
   if (made > 0L && need[[5]] - 3L * need[[2]] - need[[4]] == 2L * made) {
     att <- need[[6]] + need[[7]]

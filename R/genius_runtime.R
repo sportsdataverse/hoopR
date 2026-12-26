@@ -668,6 +668,7 @@
   status <- httr2::resp_status(resp)
   text <- .intl_body_text(resp)
   if (status == 200L) return(text)
+  if (status %in% c(204L, 205L)) return(NULL)
   low <- tolower(text)
   if (status == 403L && grepl("request blocked", low, fixed = TRUE) && grepl("cloudfront", low, fixed = TRUE)) {
     via <- if (!is.null(px)) paste0("the proxy from ", px$source)
@@ -719,6 +720,7 @@
   ids <- route$ids
   where <- .intl_where(url)
   text <- .genius_fetch(url, query = query, call = call)
+  if (is.null(text)) return(stats::setNames(list(), character())) # a 204 / 205
   if (kind == "data") {
     body <- .intl_json(text, where, call = call)
     tm <- if (.genius_is_dict(body)) body[["tm"]] else NULL
