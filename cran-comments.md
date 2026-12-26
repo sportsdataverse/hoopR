@@ -127,6 +127,11 @@ full list of changes is in NEWS.md. The main additions:
 * `ByteCompile: false`: the package is no longer byte-compiled at install
   (the byte code was 2.5 MB of the installed size); R's JIT compiles each
   function on first use.
+* The 32 `tbf_*()` functions (Turkish Basketball Federation) are new in 3.2.0
+  and already call `lifecycle::deprecate_warn()`: the federation's API started
+  to answer every request with HTTP 403 while this version was in development.
+  They will be removed in a later release. Their examples run inside `try()`
+  in `\donttest{}`.
 
 ## Test environments
 

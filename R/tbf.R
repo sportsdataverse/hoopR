@@ -6,6 +6,13 @@
 #' @title
 #' **TBF Seasons**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' The 20 most recent TBF seasons, domestic and international (a server cap), newest first.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Season/get-seasons`
@@ -47,6 +54,13 @@ tbf_seasons <- function() {
 #' @title
 #' **TBF Leagues**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' The featured leagues (league-season activities) of one TBF season: BSL, TBL, KBSL and the others.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/League/get-leagues-for-filter`
@@ -91,6 +105,13 @@ tbf_leagues <- function(season) {
 #' @title
 #' **TBF League Seasons**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Every season of one TBF league (bsl back to 1966-67) with its activity and season ids.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/League/get-leagues-and-seasons-by-prefix`
@@ -135,6 +156,13 @@ tbf_league_seasons <- function(competition = "bsl") {
 #' @title
 #' **TBF Weeks**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' The weeks (rounds) of one league-season, playoff rounds included.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/League/get-league-weeks`
@@ -182,6 +210,13 @@ tbf_weeks <- function(season, competition = "bsl") {
 #' @title
 #' **TBF Standings**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' League table of one league-season after a week (default the latest), one row per team and group.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/League/get-standings-table`
@@ -231,6 +266,13 @@ tbf_standings <- function(season, competition = "bsl", week = NULL) {
 #' @title
 #' **TBF Schedule**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Schedule and results of one league-season: the games of one week, or of every week.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/get-all-matches-for-filter`
@@ -280,6 +322,13 @@ tbf_schedule <- function(season, competition = "bsl", week = NULL) {
 #' @title
 #' **TBF Daily Matches**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Every TBF game played on one date, grouped by competition, optionally for one league-season.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/get-daily-matches`
@@ -330,6 +379,13 @@ tbf_daily_matches <- function(match_date, season = NULL, competition = NULL) {
 #' @title
 #' **TBF Game Header**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Game header of a finished game: teams, coaches, final score, officials, venue and the Genius LiveStats id.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-header`
@@ -373,6 +429,13 @@ tbf_game_header <- function(match_id) {
 #' @title
 #' **TBF Game Players**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Game roster from the header: every listed player of both sides (names and shirt numbers, no usable ids).
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-header`
@@ -416,6 +479,13 @@ tbf_game_players <- function(match_id) {
 #' @title
 #' **TBF Player Box Score**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Player box score of a finished game: minutes, shooting splits, rebounds, assists, +/- and efficiency.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-istatistik`
@@ -459,6 +529,13 @@ tbf_player_box <- function(match_id) {
 #' @title
 #' **TBF Team Box Score**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Team totals of a finished game with the team-credited rebounds, turnovers and fouls.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-istatistik`
@@ -502,6 +579,13 @@ tbf_team_box <- function(match_id) {
 #' @title
 #' **TBF Play-by-Play**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Play-by-play of a finished game (2025-26 onward), in game order, with the running score and an English
 #' gloss.
 #'
@@ -546,6 +630,13 @@ tbf_pbp <- function(match_id) {
 #' @title
 #' **TBF Shots**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Every field-goal attempt of a finished game (2025-26 onward) with its court position.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/shot-chart`
@@ -589,6 +680,13 @@ tbf_shots <- function(match_id) {
 #' @title
 #' **TBF Period Scores**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Points each side scored in each period of a finished game, overtime included.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-ozet`
@@ -632,6 +730,13 @@ tbf_period_scores <- function(match_id) {
 #' @title
 #' **TBF Highlights**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Team comparison of a finished game: rebounds, paint points, fast-break points, lead changes and more.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-ozet`
@@ -675,6 +780,13 @@ tbf_highlights <- function(match_id) {
 #' @title
 #' **TBF Game Leaders**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Game leaders of a finished game per statistic category (top five each).
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Match/mac-leader`
@@ -718,6 +830,13 @@ tbf_game_leaders <- function(match_id) {
 #' @title
 #' **TBF Players**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Every player registered in one league-season (birth dates are not returned).
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-player-list`
@@ -765,6 +884,13 @@ tbf_players <- function(season, competition = "bsl") {
 #' @title
 #' **TBF Player Career**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' One player's career: a row per season and competition with totals (birth date is not returned).
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-player-detail-profile-and-career-info/{player_id}`
@@ -807,6 +933,13 @@ tbf_player_career <- function(player_id) {
 #' @title
 #' **TBF Teams**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Every team registered in one league-season with its team-season id (team_process_id) and club id.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-teams-by-leauge`
@@ -854,6 +987,13 @@ tbf_teams <- function(season, competition = "bsl") {
 #' @title
 #' **TBF Team Player Stats**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Season player statistics of one team-season: totals, percentages and per-game averages.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-team-detail-statistic`
@@ -904,6 +1044,13 @@ tbf_team_player_stats <- function(season, team_process_id, competition = "bsl") 
 #' @title
 #' **TBF Team Games**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Games and results of one team-season, scheduled games included.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-team-detail-matches-by-season-and-league`
@@ -954,6 +1101,13 @@ tbf_team_games <- function(season, team_process_id, competition = "bsl") {
 #' @title
 #' **TBF Team Roster**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Roster of one team-season with games, minutes and per-game points and efficiency (birth dates dropped).
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-team-active-player-list-by-season-and-league`
@@ -1004,6 +1158,13 @@ tbf_team_roster <- function(season, team_process_id, competition = "bsl") {
 #' @title
 #' **TBF Team Staff**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Coaching and club staff of one team-season.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Team/get-team-detail-team-staff-by-season-and-league`
@@ -1054,6 +1215,13 @@ tbf_team_staff <- function(season, team_process_id, competition = "bsl") {
 #' @title
 #' **TBF Leaders: Points**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Season leaders in points: the server's top 20 by season total and by per-game average.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-point-leaders`
@@ -1101,6 +1269,13 @@ tbf_leaders_points <- function(season, competition = "bsl") {
 #' @title
 #' **TBF Leaders: Assists**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Season leaders in assists: the server's top 20 by season total and by per-game average.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-asist-leaders`
@@ -1148,6 +1323,13 @@ tbf_leaders_assists <- function(season, competition = "bsl") {
 #' @title
 #' **TBF Leaders: Blocks**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Season leaders in blocks: the server's top 20 by season total and by per-game average.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-blok-leaders`
@@ -1195,6 +1377,13 @@ tbf_leaders_blocks <- function(season, competition = "bsl") {
 #' @title
 #' **TBF Leaders: Rebounds**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Season leaders in rebounds: the server's top 20 by season total and by per-game average.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-ribound-leaders`
@@ -1242,6 +1431,13 @@ tbf_leaders_rebounds <- function(season, competition = "bsl") {
 #' @title
 #' **TBF Leaders: Steals**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Season leaders in steals: the server's top 20 by season total and by per-game average.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-top-calma-leaders`
@@ -1289,6 +1485,13 @@ tbf_leaders_steals <- function(season, competition = "bsl") {
 #' @title
 #' **TBF Leaders: Minutes**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Season leaders in minutes played: the server's top 20 by season total and by per-game average.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-duration-leaders`
@@ -1336,6 +1539,13 @@ tbf_leaders_minutes <- function(season, competition = "bsl") {
 #' @title
 #' **TBF Leaders: Threes**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Season leaders in three-point field goals made: the server's top 20 by season total and by per-game
 #' average.
 #'
@@ -1384,6 +1594,13 @@ tbf_leaders_threes <- function(season, competition = "bsl") {
 #' @title
 #' **TBF Leaders: Turnovers**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Season leaders in turnovers: the server's top 20 by season total and by per-game average.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-top-kaybi-leaders`
@@ -1431,6 +1648,13 @@ tbf_leaders_turnovers <- function(season, competition = "bsl") {
 #' @title
 #' **TBF Leaders: Efficiency**
 #' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
+#' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
+#'
 #' Season leaders in efficiency rating: the server's top 20 by season total and by per-game average.
 #'
 #' Endpoint: `GET https://miniappapi.tbf.org.tr/webapi-service/api/Player/get-mvp-leaders`
