@@ -1,6 +1,6 @@
 # vtb_parsers.R -- frames of the VTB United League families, at parity with sportsdataverse-py
 # sportsdataverse/basketball/vtb/vtb_frames.py, vtb_infobasket_parsers.py and vtb_league_parsers.py
-# (origin/main e3d232ebc9). sportsdataverse-py's parse_vtb_* functions are not exported here: each wrapper parses its body.
+# (origin/main 9a9d86bb7). sportsdataverse-py's parse_vtb_* functions are not exported here: each wrapper parses its body.
 #
 # A row is a named list of scalars (NA for a JSON null), built the way sportsdataverse-py builds a dict (a later key overwrites
 # an earlier one in place). Wire conversions, applied by .vtb_flat():
@@ -369,6 +369,42 @@
 
 .vtb_teams <- function(raw) .vtb_rows(.vtb_obj(raw)[["GameTeams"]])
 
+#' What the feed's two entries of one player, listed under two shirt numbers, may disagree on.
+#' @noRd
+.VTB_LISTING <- c("PlayerNumber", "DisplayNumber", "PosID")
+
+#' Whether two box-score entries agree on everything but the shirt number and the position (sportsdataverse-py
+#' `same_player`).
+#' @noRd
+.vtb_same_player <- function(a, b) {
+  keys <- setdiff(union(names(a), names(b)), .VTB_LISTING)
+  all(vapply(keys, function(k) identical(a[[k]], b[[k]]), logical(1)))
+}
+
+#' The players with one listed under two shirt numbers as one row; what the two entries disagree on is NA. Entries that
+#' differ in anything else are left alone: the runtime refuses such a game (sportsdataverse-py `_once`).
+#' @noRd
+.vtb_once <- function(players) {
+  out <- list()
+  at <- list()
+  for (p in players) {
+    who <- .vtb_int_or_null(p[["PersonID"]])
+    key <- if (.vtb_truthy(who)) as.character(who) else NULL
+    i <- if (!is.null(key)) at[[key]] else NULL
+    if (!is.null(i) && .vtb_same_player(out[[i]], p)) {
+      for (k in .VTB_LISTING) if (!identical(out[[i]][[k]], p[[k]])) out[[i]][k] <- list(NULL)
+      next
+    }
+    out[[length(out) + 1L]] <- p
+    if (!is.null(key) && is.null(i)) at[[key]] <- length(out)
+  }
+  out
+}
+
+#' Play types that keep the feed's time past the end of a period: the header row, a correction and "clock stopped".
+#' @noRd
+.VTB_NOT_PLAY <- c(0L, 69L, 70L)
+
 #' `TeamNumber -> TeamID` of OnlineTeams (truthy numbers only), later rows overwriting earlier ones.
 #' @noRd
 .vtb_team_ids <- function(body) {
@@ -529,7 +565,7 @@
     gid <- .vtb_online_game_id(raw)
     out <- list()
     for (t in .vtb_teams(raw)) {
-      for (p in .vtb_rows(t[["Players"]])) {
+      for (p in .vtb_once(.vtb_rows(t[["Players"]]))) {
         row <- .vtb_merge(list(game_id = gid, team_id = .vtb_g(t, "TeamID"),
                                is_home = .vtb_is_one(t[["TeamNumber"]])), .vtb_flat(p, birth = TRUE))
         out[[length(out) + 1L]] <- .vtb_tidy(row, counts = TRUE)
@@ -561,7 +597,14 @@
     for (s in .vtb_rows(body[["OnlineStarts"]])) {
       if (.vtb_truthy(s[["StartID"]])) slots[[as.character(s[["StartID"]])]] <- s
     }
-    lapply(.vtb_rows(body[["OnlinePlays"]]), function(p) {
+    ends <- list() # each period's length in seconds, so an overtime ends after 300
+    for (n in .vtb_rows(body[["OnlinePeriods"]])) {
+      period <- .vtb_int_or_null(n[["Period"]])
+      if (.vtb_truthy(period)) ends[[as.character(period)]] <- .vtb_int_or_null(n[["Seconds"]])
+    }
+    # SysStatus 0: canceled by the scorer, so not in the box score or the final score
+    plays <- Filter(function(p) !.vtb_same(p[["SysStatus"]], 0L), .vtb_rows(body[["OnlinePlays"]]))
+    lapply(plays, function(p) {
       sid <- p[["StartID"]]
       slot <- if (.vtb_kind(sid) %in% c("int", "float", "str") && !is.null(slots[[as.character(sid)]])) {
         slots[[as.character(sid)]]
@@ -569,8 +612,13 @@
         structure(list(), names = character())
       }
       st <- slot[["StartType"]]
-      tn <- if (.vtb_same(st, 0L) || .vtb_same(st, 1L)) slot[["TeamNumber"]] else NULL
+      # team, player, coach
+      tn <- if (.vtb_same(st, 0L) || .vtb_same(st, 1L) || .vtb_same(st, 3L)) slot[["TeamNumber"]] else NULL
       ptype <- .vtb_int_or_null(p[["PlayTypeID"]])
+      period <- .vtb_int_or_null(p[["PlayPeriod"]])
+      end <- if (.vtb_truthy(period)) ends[[as.character(period)]] else NULL
+      second <- .vtb_int_or_null(p[["PlaySecond"]])
+      late <- .vtb_truthy(end) && !is.null(second) && second > end * 10 && !isTRUE(ptype %in% .VTB_NOT_PLAY)
       label <- if (!is.null(ptype) && as.character(ptype) %in% names(.vtb_play_types)) {
         .vtb_play_types[[as.character(ptype)]]
       } else {
@@ -579,7 +627,7 @@
       list(
         game_id = gid, play_id = .vtb_g(p, "PlayID"), parent_play_id = .vtb_g(p, "ParentPlayID"),
         play_type_id = .vtb_g(p, "PlayTypeID"), play_type = label, play_period = .vtb_g(p, "PlayPeriod"),
-        play_second = .vtb_g(p, "PlaySecond"), play_sort_order = .vtb_g(p, "PlaySortOrder"),
+        play_second = if (late) NA else .vtb_g(p, "PlaySecond"), play_sort_order = .vtb_g(p, "PlaySortOrder"),
         play_flag = .vtb_g(p, "PlayFlag"), start_id = .vtb_g(p, "StartID"),
         team_number = if (.vtb_truthy(tn)) tn else NA,
         team_id = if (.vtb_truthy(tn)) .vtb_lookup(team_ids, tn) else NA,

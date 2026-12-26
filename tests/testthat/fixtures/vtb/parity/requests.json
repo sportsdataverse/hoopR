@@ -367,5 +367,29 @@
     "compId": "50714"
    }
   }
+ ],
+ "vtb_infobasket_pbp__773878": [
+  {
+   "path": "/Widget/GetOnline/773878",
+   "query": {
+    "format": "json"
+   }
+  }
+ ],
+ "vtb_infobasket_pbp__773747": [
+  {
+   "path": "/Widget/GetOnline/773747",
+   "query": {
+    "format": "json"
+   }
+  }
+ ],
+ "vtb_infobasket_box_score__647293": [
+  {
+   "path": "/Widget/GetOnline/647293",
+   "query": {
+    "format": "json"
+   }
+  }
  ]
 }

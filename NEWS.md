@@ -97,7 +97,12 @@ the sections below.
 * The 32 `tbf_*()` functions (Turkish Basketball Federation) are deprecated and will be removed in a later release, as in
   sportsdataverse-py. The federation's app API answers every request with HTTP 403 and a bot-check page (checked
   2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. Each call warns once per
-  session and then fails with `hoopR_asset_fetch`.
+  session and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid.
+* `vtb_infobasket_pbp()` leaves out plays the scorer canceled (`SysStatus` 0), so made shots add up to the final score,
+  and names the team of coach and bench fouls. `play_second` is `NA` for a play the feed puts after the end of its period.
+* `vtb_infobasket_box_score()` gives one row for a player the feed lists under two shirt numbers, with number and position
+  `NA`. A game whose two entries differ in anything else, or sit under both clubs, is refused as a whole
+  (`hoopR_asset_fetch`), play-by-play included.
 * `tbf_leaders_minutes()` returns `value` in minutes. It was `NA` on every row, because the league sends a clock
   (`01:51:58` is 111.97).
 * The international parsers name each JSON field once per session instead of once per row,

@@ -1,8 +1,7 @@
 # VTB United League fixtures (`api.vtb-league.com/v2` and Infobasket `org.infobasket.su`)
 
 Provenance: sdv-py origin/main `e3d232ebc9`, `tests/fixtures/vtb_league/` and `tests/fixtures/vtb_infobasket/`.
-`captures/` are the sdv-internal-refs samples (refs commit `0697dd9`, `vtb/captures/{api,ib}/`, captured 2026-10-12
-from the droplet, direct, no proxy) with arrays cut to 3 rows and personal data removed by the capture; `full/` are
+`captures/` are samples captured 2026-10-12 with arrays cut to 3 rows and personal data removed by the capture; `full/` are
 untruncated bodies fetched 2026-10-13. Copied byte for byte under shorter names (R CMD check warns on paths over 100
 characters); only the files the tests read. Four files are gzipped here to keep the package small (the bytes inside
 are the sdv-py files unchanged); the two `full/` bodies were already gzipped in sdv-py. Two routes use the `full/`
@@ -22,6 +21,9 @@ body because the runtime refuses the truncated capture: the v2 matches (`meta.co
 | `preview_921391.json.gz` | `vtb_infobasket/captures/Comp__GetTeamStatsForPreview__gameId__2026.json` (gzipped) |
 | `online_921391.json.gz` | `vtb_infobasket/captures/Widget__GetOnline__gameId__2026.json` (gzipped) |
 | `online_684495.json.gz` | `vtb_infobasket/captures/Widget__GetOnline__gameId__2014.json` (gzipped; 2013-14: box score, no plays) |
+| `online_773878.json.gz` | `vtb_infobasket/trimmed/online_773878.json.gz` (2023-24, captured 2026-12-23: two canceled plays, coach fouls), plus the page's `IsOnline`, which the trimmed file lacks |
+| `online_773747.json.gz` | `vtb_infobasket/trimmed/online_773747.json.gz` (2023-24, captured 2026-12-25: plays after the end of the first quarter) |
+| `online_647293.json.gz` | `vtb_infobasket/trimmed/online_647293.json.gz` (2022-23, captured 2026-12-25: a player under two shirt numbers) |
 | `game_page_921391.json` | `vtb_infobasket/captures/Widget__GamePage__gameId__2026.json` |
 | `comp_issue_2026.json` | `vtb_infobasket/captures/Widget__CompIssue__compId__2026.json` |
 | `standings_50720.json` | `vtb_infobasket/captures/Widget__CompTeamResults__compId__2026.json` |
@@ -46,5 +48,6 @@ its transport (`basketball_runtime._get`) faked to answer the fixture of each pa
 season mapping, personal-data scrub, final-game proof and scope checks run too. The season table is seeded in both
 languages with sdv-py's verified `SEASON_COMP_IDS` (the 3-row seasons capture lacks 2026), so no season-table request
 appears. Polars `write_csv`: nulls `\N`, booleans `true` / `false`. `dtypes.json` is each frame's polars schema and
-`requests.json` every path and query sdv-py sent, in order. Generated with `/mnt/sdv_repos/sdv-py/.venv/bin/python` on
-a detached worktree of sdv-py `e3d232ebc9`. A `__2014` suffix is the same wrapper on game 684495 (2013-14).
+`requests.json` every path and query sdv-py sent, in order. Generated with sdv-py
+`e3d232ebc9`. A `__2014` suffix is the same wrapper on game 684495 (2013-14).
+The `__773878`, `__773747` and `__647293` cases are the same wrapper on that game, from sdv-py `9a9d86bb7`.

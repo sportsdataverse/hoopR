@@ -10,7 +10,8 @@
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' The 20 most recent TBF seasons, domestic and international (a server cap), newest first.
 #'
@@ -57,7 +58,8 @@ tbf_seasons <- function() {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' The featured leagues (league-season activities) of one TBF season: BSL, TBL, KBSL and the others.
 #'
@@ -107,7 +109,8 @@ tbf_leagues <- function(season) {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Every season of one TBF league (bsl back to 1966-67) with its activity and season ids.
 #'
@@ -157,7 +160,8 @@ tbf_league_seasons <- function(competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' The weeks (rounds) of one league-season, playoff rounds included.
 #'
@@ -210,7 +214,8 @@ tbf_weeks <- function(season, competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' League table of one league-season after a week (default the latest), one row per team and group.
 #'
@@ -265,7 +270,8 @@ tbf_standings <- function(season, competition = "bsl", week = NULL) {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Schedule and results of one league-season: the games of one week, or of every week.
 #'
@@ -320,7 +326,8 @@ tbf_schedule <- function(season, competition = "bsl", week = NULL) {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Every TBF game played on one date, grouped by competition, optionally for one league-season.
 #'
@@ -376,7 +383,8 @@ tbf_daily_matches <- function(match_date, season = NULL, competition = NULL) {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Game header of a finished game: teams, coaches, final score, officials, venue and the Genius LiveStats id.
 #'
@@ -425,7 +433,8 @@ tbf_game_header <- function(match_id) {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Game roster from the header: every listed player of both sides (names and shirt numbers, no usable ids).
 #'
@@ -474,7 +483,8 @@ tbf_game_players <- function(match_id) {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Player box score of a finished game: minutes, shooting splits, rebounds, assists, +/- and efficiency.
 #'
@@ -523,7 +533,8 @@ tbf_player_box <- function(match_id) {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Team totals of a finished game with the team-credited rebounds, turnovers and fouls.
 #'
@@ -572,7 +583,8 @@ tbf_team_box <- function(match_id) {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Play-by-play of a finished game (2025-26 onward), in game order, with the running score and an English
 #' gloss.
@@ -622,7 +634,8 @@ tbf_pbp <- function(match_id) {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Every field-goal attempt of a finished game (2025-26 onward) with its court position.
 #'
@@ -671,7 +684,8 @@ tbf_shots <- function(match_id) {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Points each side scored in each period of a finished game, overtime included.
 #'
@@ -720,7 +734,8 @@ tbf_period_scores <- function(match_id) {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Team comparison of a finished game: rebounds, paint points, fast-break points, lead changes and more.
 #'
@@ -769,7 +784,8 @@ tbf_highlights <- function(match_id) {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Game leaders of a finished game per statistic category (top five each).
 #'
@@ -818,7 +834,8 @@ tbf_game_leaders <- function(match_id) {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Every player registered in one league-season (birth dates are not returned).
 #'
@@ -871,7 +888,8 @@ tbf_players <- function(season, competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' One player's career: a row per season and competition with totals (birth date is not returned).
 #'
@@ -919,7 +937,8 @@ tbf_player_career <- function(player_id) {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Every team registered in one league-season with its team-season id (team_process_id) and club id.
 #'
@@ -972,7 +991,8 @@ tbf_teams <- function(season, competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Season player statistics of one team-season: totals, percentages and per-game averages.
 #'
@@ -1028,7 +1048,8 @@ tbf_team_player_stats <- function(season, team_process_id, competition = "bsl") 
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Games and results of one team-season, scheduled games included.
 #'
@@ -1084,7 +1105,8 @@ tbf_team_games <- function(season, team_process_id, competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Roster of one team-season with games, minutes and per-game points and efficiency (birth dates dropped).
 #'
@@ -1140,7 +1162,8 @@ tbf_team_roster <- function(season, team_process_id, competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Coaching and club staff of one team-season.
 #'
@@ -1196,7 +1219,8 @@ tbf_team_staff <- function(season, team_process_id, competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Season leaders in points: the server's top 20 by season total and by per-game average.
 #'
@@ -1249,7 +1273,8 @@ tbf_leaders_points <- function(season, competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Season leaders in assists: the server's top 20 by season total and by per-game average.
 #'
@@ -1302,7 +1327,8 @@ tbf_leaders_assists <- function(season, competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Season leaders in blocks: the server's top 20 by season total and by per-game average.
 #'
@@ -1355,7 +1381,8 @@ tbf_leaders_blocks <- function(season, competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Season leaders in rebounds: the server's top 20 by season total and by per-game average.
 #'
@@ -1408,7 +1435,8 @@ tbf_leaders_rebounds <- function(season, competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Season leaders in steals: the server's top 20 by season total and by per-game average.
 #'
@@ -1461,7 +1489,8 @@ tbf_leaders_steals <- function(season, competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Season leaders in minutes played: the server's top 20 by season total and by per-game average.
 #'
@@ -1514,7 +1543,8 @@ tbf_leaders_minutes <- function(season, competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Season leaders in three-point field goals made: the server's top 20 by season total and by per-game
 #' average.
@@ -1568,7 +1598,8 @@ tbf_leaders_threes <- function(season, competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Season leaders in turnovers: the server's top 20 by season total and by per-game average.
 #'
@@ -1621,7 +1652,8 @@ tbf_leaders_turnovers <- function(season, competition = "bsl") {
 #'
 #' Deprecated in hoopR 3.2.0: the federation's app API answers every request with HTTP 403 and a bot-check page
 #' (checked 2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. A call warns
-#' and then fails with `hoopR_asset_fetch`. The `tbf_*()` functions will be removed in a later release.
+#' and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid. The `tbf_*()`
+#' functions will be removed in a later release.
 #'
 #' Season leaders in efficiency rating: the server's top 20 by season total and by per-game average.
 #'
