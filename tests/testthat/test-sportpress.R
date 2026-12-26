@@ -440,3 +440,17 @@ test_that("live: one BNXT schedule and its first game", {
   game <- sportpress_game_find(game_id = sched$game_id[[1]])
   expect_identical(game$game_id, sched$game_id[[1]])
 })
+
+test_that("a game asked for under another competition is out of scope, whatever its page answers", {
+  empty <- function(req) httr2::response(status_code = 204L)
+  routes <- c(FIND, list(`/boxscore/game/24/11295` = empty, `/film/game/24/11295` = empty,
+                         `/boxscore/game/25/11295` = empty, `/film/game/25/11295` = empty))
+  seen <- local_sportpress(routes)
+  for (f in list(sportpress_game_box, sportpress_game_film)) {
+    expect_error(f(competition_id = 24, game_id = 11295), "is of competition 25", class = "hoopR_asset_fetch")
+    expect_length(seen$api, 1L) # refused before the page itself is asked for
+  }
+  for (f in list(sportpress_game_box, sportpress_game_film)) expect_identical(nrow(f(competition_id = 25, game_id = 11295)), 0L)
+  local_sportpress(utils::modifyList(routes, list(`/schedule/find/11295` = empty)))
+  expect_error(sportpress_game_box(competition_id = 25, game_id = 11295), class = "hoopR_asset_fetch")
+})

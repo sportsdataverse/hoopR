@@ -548,10 +548,6 @@
 #' @noRd
 .sportpress_c_box <- function(body, ids, q, where, call) {
   ident <- .sportpress_game(ids$game_id, call)
-  if (!.sportpress_same(ident$competition_id, ids$competition_id)) {
-    .sportpress_fail(paste0(where, ": out of scope: game ", ids$game_id, " is of competition ",
-                            .sportpress_repr(ident$competition_id)), call)
-  }
   rows <- .sportpress_data_list(body, where, call)
   home <- vapply(rows, function(r) isTRUE(r$is_home), logical(1))
   if (length(rows) != 2L || sum(home) != 1L || !all(vapply(rows, function(r) is.logical(r$is_home), logical(1)))) {
@@ -580,10 +576,6 @@
 #' @noRd
 .sportpress_c_film <- function(body, ids, q, where, call) {
   ident <- .sportpress_game(ids$game_id, call)
-  if (!.sportpress_same(ident$competition_id, ids$competition_id)) {
-    .sportpress_fail(paste0(where, ": out of scope: game ", ids$game_id, " is of competition ",
-                            .sportpress_repr(ident$competition_id)), call)
-  }
   rows <- .sportpress_data_list(body, where, call)
   ok <- vapply(rows, function(r) .sportpress_is_int(r$order), logical(1))
   orders <- vapply(rows, function(r) if (.sportpress_is_int(r$order)) r$order else NA_integer_, integer(1))
@@ -684,11 +676,17 @@
   }
   path <- rt[[1]]
   for (n in names(ids)) path <- sub(paste0("{", n, "}"), ids[[n]], path, fixed = TRUE)
-  if (length(rt) > 2L && isTRUE(rt[[3]])) .sportpress_game(ids$game_id, call) # an unfinished game costs one request
+  where <- paste0(httr2::url_parse(.SPORTPRESS_API)$hostname, path)
+  if (length(rt) > 2L && isTRUE(rt[[3]])) { # an unfinished game or another competition's costs one request
+    ident <- .sportpress_game(ids$game_id, call)
+    if (!is.null(ids$competition_id) && !.sportpress_same(ident$competition_id, ids$competition_id)) {
+      .sportpress_fail(paste0(where, ": out of scope: game ", ids$game_id, " is of competition ",
+                              .sportpress_repr(ident$competition_id)), call)
+    }
+  }
   body <- .sportpress_call(path, query, call = call)
   if (isTRUE(attr(body, "no_content"))) return(stats::setNames(list(), character()))
   body <- .sportpress_scrub_personal(body)
-  where <- paste0(httr2::url_parse(.SPORTPRESS_API)$hostname, path)
   rt[[2]](body, ids, query, where, call)
   if (.sportpress_is_array(body)) body <- list(data = body)
   body[[.SPORTPRESS_REQUEST]] <- c(ids, query[intersect(names(query), c("competition_id", "phase_id", "title_id", "month",
