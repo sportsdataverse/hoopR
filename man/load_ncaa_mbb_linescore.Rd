@@ -103,7 +103,7 @@ A \code{hoopR_data} tibble with one row per game and official. When both \code{d
 release: the points each team scored in each period, from the
 stats.ncaa.org box score of each men's college basketball game. \code{final},
 \code{game_date}, \code{venue} and \code{attendance} repeat on every row of a game, so
-take one row per team before adding up \code{final}, and one per game before
+take one row per game and team before adding up \code{final}, and one per game before
 adding up \code{attendance}. Seasons start at 2027 (2026-27), the first one
 published, and hold only the games whose page has been captured.
 
