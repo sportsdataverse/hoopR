@@ -1,7 +1,7 @@
 # **Get ACB Playoff Series**
 
 The playoff series a game belongs to, one row per game of the series
-(HTTP 204 outside a series).
+(zero rows outside a series).
 
 One row per game of the series: `match_id` is that game and
 `requested_match_id` the game asked for (every row repeats it).
@@ -9,7 +9,7 @@ One row per game of the series: `match_id` is that game and
 `series_home_*` the team with home court. `series_home_wins` /
 `series_away_wins` are the series wins, `best_of` the series length as
 sent (0 in the 2016-17 final sample: read it as unknown). A game outside
-a series answers HTTP 204 (`hoopR_no_data`).
+a series answers HTTP 204: a frame with zero rows.
 
 Endpoint: `GET https://api2.acb.com/api/matchdata/Overview/serie`
 

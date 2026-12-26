@@ -179,13 +179,14 @@ and shots from 2016-17 (earlier games answer empty lists, which raise <code>hoop
 come in two systems, split by match id: millimeters from the attacked basket from 2020-21 (<code>coord_system</code>
 mm), a 0-100 full-court percent grid before (grid). A game that is not finished (<code>matchFinished</code> false)
 raises <code>hoopR_asset_fetch</code> for the routes that report it.</p></li>
-<li><p>Errors are classed conditions, all inheriting <code>hoopR_error</code>: <code>hoopR_no_data</code> (HTTP 404 / 204, a route
-whose rows are empty: an unknown id, a game outside a playoff series, play-by-play or shots before 2016-17,
-a club with no games that season), <code>hoopR_bad_request</code> (a missing, unknown or non-integer argument or a
+<li><p>Errors are classed conditions, all inheriting <code>hoopR_error</code>: <code>hoopR_no_data</code> (HTTP 404, a route
+whose rows are empty: an unknown id, play-by-play or shots before 2016-17, a club with no games that
+season), <code>hoopR_bad_request</code> (a missing, unknown or non-integer argument or a
 season before 1984, raised before any request; HTTP 400 / 422) and <code>hoopR_asset_fetch</code> (a key the API still
-rejects after one re-read of the bundle, any other non-200 after three attempts, a non-JSON or
+rejects after one re-read of the bundle, any other status after three attempts, a non-JSON or
 <code>problem+json</code> body, an error envelope or empty stub, a body for another season, round, club, player or
-match, a game that is not finished). Wrappers raise; they never warn and return empty.</p></li>
+match, a game that is not finished). Wrappers raise; only an HTTP 204 or 205
+(the series of a game outside a playoff series, for example) is a frame with zero rows.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -197,7 +198,7 @@ match, a game that is not finished). Wrappers raise; they never warn and return 
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">acb_match_header</span><span class="op">(</span>match_id <span class="op">=</span> <span class="fl">105401</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ACB Match Header from api2.acb.com ─────────────────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 04:12:37 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 04:56:24 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 26</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   match_id competition_id start               status   is_on_half_time time_left</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    </span>

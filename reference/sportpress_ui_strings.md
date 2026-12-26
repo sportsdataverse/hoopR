@@ -39,14 +39,16 @@ article.
   (player x team x season) or the game id (unique across seasons).
   `sportpress_phases(season)` maps a season to its competition id.
 
-- Coverage: schedule and rosters from 2021-22 (2020-21 is empty); box
-  scores for 2021-22, 2024-25, 2025-26 and 2026-27 (2022-23 and 2023-24
-  answer empty); standings and averages for 2021-22 and 2024-25 on;
-  play-by-play ('film', with court x/y) for 2021-22 and 2026-27 only:
-  for 2022-23 to 2025-26 use Genius play-by-play through `genius_id`
-  ([`sportpress_game_slider()`](https://hoopR.sportsdataverse.org/reference/sportpress_game_slider.md),
-  organization BNXT). The game routes (box score, film, overview) refuse
-  a game that is not finished (AssetFetchError).
+- Coverage: schedule, rosters, box scores and play-by-play ('film', with
+  court x/y) from 2021-22 (2020-21 is empty); standings and averages for
+  2021-22 and 2024-25 on. The play-by-play of 2022-23 to 2025-26 and the
+  box scores of 2022-23 and 2023-24 were empty until late 2026. The game
+  routes (box score, film, overview) refuse a game that is not finished
+  (`hoopR_asset_fetch`).
+
+- Play-by-play notes: on a period marker (`event_code` 1101) `team_side`
+  can disagree with the team, in some 2022-23 and 2023-24 games. A line
+  can lack its player (15 of 14,142 sampled lines).
 
 - Data notes: a team's box total can differ from the schedule final
   score on about 18 of 1,246 sampled team boxes (mostly 2024-25, by 2-21
@@ -64,8 +66,9 @@ article.
   renewal, any other non-200, a non-JSON or empty body, an error or
   changed envelope, a game that is not finished, a body for another
   season, competition, team or game), all inheriting `hoopR_error`.
-  Wrappers raise; they never return an empty frame for a failed request.
-  Whole doubles (`24`) are accepted for integer arguments.
+  Wrappers raise; they never return an empty frame for a failed request
+  (an HTTP 204 or 205 is a frame with zero rows). Whole doubles (`24`)
+  are accepted for integer arguments.
 
      sportpress_ui_strings()
 

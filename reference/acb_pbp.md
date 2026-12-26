@@ -4,8 +4,8 @@ Play-by-play of a game (2016-17 onward): every shot, rebound, foul,
 turnover, substitution and time-out.
 
 One row per event. `play_type` is the API's event code and `play_name`
-its bundle name (`acb_codes.PLAY_TYPES`; a code outside the table, such
-as the minute marker 600, has no name); `turnover_type` decodes
+its bundle name (`acb_codes.PLAY_TYPES`; a code outside the table has no
+name, and `MINUTE_MARKER`, for 600, is ours); `turnover_type` decodes
 `play_tag`. The clock counts DOWN: `minute` / `second` are the time left
 in the period and `clock_seconds` the same in seconds. `order` is not
 unique (the starting five share one); `play_index` is the 1-based
@@ -59,7 +59,7 @@ lists every function in this family.
 # \donttest{
   try(acb_pbp(match_id = 105401))
 #> ── ACB Play-by-Play from api2.acb.com ─────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 04:12:40 UTC
+#> ℹ Data updated: 2026-12-26 04:56:27 UTC
 #> # A tibble: 735 × 38
 #>    match_id edition_id season play_index order quarter minute second
 #>       <int>      <int>  <int>      <int> <int>   <int>  <int>  <int>

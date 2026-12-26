@@ -46,8 +46,8 @@ lists every function in this family.
 # \donttest{
   try(nbl_rosetta_match_pbp(match_id = "b217a699-4bef-11f0-bc08-933162362355"))
 #> ── NBL Rosetta match_pbp from prod.rosetta.nbl.com.au ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 04:20:48 UTC
-#> # A tibble: 982 × 29
+#> ℹ Data updated: 2026-12-26 05:04:55 UTC
+#> # A tibble: 982 × 30
 #>    match_id     rosetta_match_id match_status action_id period period_type clock
 #>    <chr>        <chr>            <chr>            <int>  <int> <chr>       <chr>
 #>  1 b217a699-4b… 08bccaee-57ee-4… complete             1      1 regular     NA   
@@ -61,11 +61,11 @@ lists every function in this family.
 #>  9 b217a699-4b… 08bccaee-57ee-4… complete             7      1 regular     10:00
 #> 10 b217a699-4b… 08bccaee-57ee-4… complete             9      1 regular     09:38
 #> # ℹ 972 more rows
-#> # ℹ 22 more variables: clock_seconds <dbl>, shot_clock <chr>,
+#> # ℹ 23 more variables: clock_seconds <dbl>, shot_clock <chr>,
 #> #   shot_clock_seconds <dbl>, score_home <int>, score_away <int>,
 #> #   action_type <chr>, sub_type <chr>, sub_type_key <chr>, success <lgl>,
 #> #   team_id <chr>, team_code <chr>, team_name <chr>, is_home <lgl>,
-#> #   player_id <chr>, player_name <chr>, jersey_number <chr>, x <dbl>, y <dbl>,
-#> #   readable_action_type <chr>, system_action_type <chr>, timestamp <chr>, …
+#> #   player_id <chr>, rosetta_player_id <chr>, player_name <chr>,
+#> #   jersey_number <chr>, x <dbl>, y <dbl>, readable_action_type <chr>, …
 # }
 ```

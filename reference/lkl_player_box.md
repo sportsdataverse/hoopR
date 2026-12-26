@@ -82,9 +82,7 @@ Other LKL Functions:
 # \donttest{
   try(lkl_player_box(game_id = 11446))
 #> Error in lkl_player_box(game_id = 11446) : 
-#>   lkl.lt/rungtynes/11446 answered HTTP 403: <!DOCTYPE html><html
-#> lang="en-US"><head><title>Just a moment...</title><meta
-#> http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta
-#> http-equiv="X-UA-Compatible" content="IE=Edge"><meta nam
+#>   lkl.lt/rungtynes/11446 refused the request: HTTP 403 with a bot-check
+#> page (not retried).
 # }
 ```

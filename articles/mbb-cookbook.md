@@ -297,62 +297,13 @@ game_id <- 401256760
 
 espn_mbb_game_all(game_id = game_id)      # everything, as a named list
 #> $Plays
-#> # A tibble: 353 × 64
-#>    id           play_id sequence_number text  away_score home_score scoring_play
-#>    <chr>        <chr>   <chr>           <chr>      <int>      <int> <lgl>       
-#>  1 40125676010… 401256… 101805901       M.J.…          0          0 FALSE       
-#>  2 40125676010… 401256… 101806301       RaiQ…          0          0 FALSE       
-#>  3 40125676010… 401256… 101806302       RaiQ…          0          2 TRUE        
-#>  4 40125676010… 401256… 101808801       Scot…          0          2 FALSE       
-#>  5 40125676010… 401256… 101809001       Bals…          0          2 FALSE       
-#>  6 40125676010… 401256… 101814501       Bals…          0          2 FALSE       
-#>  7 40125676010… 401256… 101814502       Flor…          0          2 FALSE       
-#>  8 40125676010… 401256… 101817001       Tre …          3          2 TRUE        
-#>  9 40125676010… 401256… 101818201       RaiQ…          3          2 FALSE       
-#> 10 40125676010… 401256… 101818202       Tre …          3          2 FALSE       
-#> # ℹ 343 more rows
-#> # ℹ 57 more variables: score_value <int>, shooting_play <lgl>,
-#> #   points_attempted <int>, short_description <chr>, type_id <int>,
-#> #   type_text <chr>, period_number <int>, period_display_value <chr>,
-#> #   clock_display_value <chr>, team_id <int>, athlete_id_1 <int>,
-#> #   athlete_id_2 <int>, home_team_id <int>, home_team_mascot <chr>,
-#> #   home_team_name <chr>, home_team_abbrev <chr>, home_team_logo <chr>, …
+#> NULL
 #> 
 #> $Team
-#> # A tibble: 2 × 57
-#>     game_id season season_type game_date  game_date_time      team_id team_uid  
-#>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
-#> 1 401256760   2021           2 2020-12-12 2020-12-12 11:00:00      57 s:40~l:41…
-#> 2 401256760   2021           2 2020-12-12 2020-12-12 11:00:00      52 s:40~l:41…
-#> # ℹ 50 more variables: team_slug <chr>, team_location <chr>, team_name <chr>,
-#> #   team_abbreviation <chr>, team_display_name <chr>,
-#> #   team_short_display_name <chr>, team_color <chr>,
-#> #   team_alternate_color <chr>, team_logo <chr>, team_home_away <chr>,
-#> #   team_score <int>, team_winner <lgl>, assists <int>, blocks <int>,
-#> #   defensive_rebounds <int>, fast_break_points <chr>, field_goal_pct <dbl>,
-#> #   field_goals_made <int>, field_goals_attempted <int>, …
+#> NULL
 #> 
 #> $Player
-#> # A tibble: 34 × 54
-#>      game_id season season_type game_date  game_date_time      athlete_id
-#>        <int>  <int>       <int> <date>     <dttm>                   <int>
-#>  1 401256760   2021           2 2020-12-12 2020-12-12 11:00:00    4395714
-#>  2 401256760   2021           2 2020-12-12 2020-12-12 11:00:00    4397204
-#>  3 401256760   2021           2 2020-12-12 2020-12-12 11:00:00    4432819
-#>  4 401256760   2021           2 2020-12-12 2020-12-12 11:00:00    4432812
-#>  5 401256760   2021           2 2020-12-12 2020-12-12 11:00:00    4395713
-#>  6 401256760   2021           2 2020-12-12 2020-12-12 11:00:00    4702251
-#>  7 401256760   2021           2 2020-12-12 2020-12-12 11:00:00    4432825
-#>  8 401256760   2021           2 2020-12-12 2020-12-12 11:00:00    4279008
-#>  9 401256760   2021           2 2020-12-12 2020-12-12 11:00:00    4592827
-#> 10 401256760   2021           2 2020-12-12 2020-12-12 11:00:00    4565449
-#> # ℹ 24 more rows
-#> # ℹ 48 more variables: athlete_display_name <chr>, team_id <int>,
-#> #   team_name <chr>, team_location <chr>, team_short_display_name <chr>,
-#> #   minutes <dbl>, field_goals_made <int>, field_goals_attempted <int>,
-#> #   three_point_field_goals_made <int>,
-#> #   three_point_field_goals_attempted <int>, free_throws_made <int>,
-#> #   free_throws_attempted <int>, offensive_rebounds <int>, …
+#> NULL
 espn_mbb_team_box(game_id = game_id)      # team box
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  

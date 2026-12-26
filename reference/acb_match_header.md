@@ -72,16 +72,17 @@ article.
   report it.
 
 - Errors are classed conditions, all inheriting `hoopR_error`:
-  `hoopR_no_data` (HTTP 404 / 204, a route whose rows are empty: an
-  unknown id, a game outside a playoff series, play-by-play or shots
-  before 2016-17, a club with no games that season), `hoopR_bad_request`
-  (a missing, unknown or non-integer argument or a season before 1984,
-  raised before any request; HTTP 400 / 422) and `hoopR_asset_fetch` (a
-  key the API still rejects after one re-read of the bundle, any other
-  non-200 after three attempts, a non-JSON or `problem+json` body, an
-  error envelope or empty stub, a body for another season, round, club,
-  player or match, a game that is not finished). Wrappers raise; they
-  never warn and return empty.
+  `hoopR_no_data` (HTTP 404, a route whose rows are empty: an unknown
+  id, play-by-play or shots before 2016-17, a club with no games that
+  season), `hoopR_bad_request` (a missing, unknown or non-integer
+  argument or a season before 1984, raised before any request; HTTP 400
+  / 422) and `hoopR_asset_fetch` (a key the API still rejects after one
+  re-read of the bundle, any other status after three attempts, a
+  non-JSON or `problem+json` body, an error envelope or empty stub, a
+  body for another season, round, club, player or match, a game that is
+  not finished). Wrappers raise; only an HTTP 204 or 205 (the series of
+  a game outside a playoff series, for example) is a frame with zero
+  rows.
 
 ## See also
 
@@ -94,7 +95,7 @@ lists every function in this family.
 # \donttest{
   try(acb_match_header(match_id = 105401))
 #> ── ACB Match Header from api2.acb.com ─────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 04:12:37 UTC
+#> ℹ Data updated: 2026-12-26 04:56:24 UTC
 #> # A tibble: 1 × 26
 #>   match_id competition_id start               status   is_on_half_time time_left
 #>      <int>          <int> <dttm>              <chr>    <lgl>           <chr>    

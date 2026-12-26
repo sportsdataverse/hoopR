@@ -154,6 +154,9 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
 <ul><li><p>Unofficial: the JSON proxy behind nbl.com.au (not an API the NBL documents or supports). The terms of use were not reviewed; check them before you republish the data.</p></li>
 <li><p>Gated by a referer, not a key: every request carries Origin / Referer set to nbl.com.au (the runtime sends them); without them the host answers 403 MISSING_API_KEY, which is raised as <code>hoopR_asset_fetch</code>.</p></li>
 <li><p>Fills a hole in ESPN: ESPN's nbl feed has box scores but no plays for the 2025-26 NBL season (the stats provider changed from Genius Sports to Sportradar DataCore that year). nbl_rosetta_match_pbp has the full event log with shot x/y for 2025-26 and, in the same shape, back to 2011-12 (WNBL about 2014-15). Matches from 1979 have box scores only.</p></li>
+<li><p>Older plays are thinner. NBL: many plays name no player or team in 2011-12 (about half) and 2012-13 (about a fifth), and the matches sampled in 2023-24 had no plays. NBL1: from 2021 to 2024 no play names a team, and the only player key is rosetta_player_id, which does not match the box score's ids.</p></li>
+<li><p>Plays are sorted on period, then action_id. Some 2016-17 matches list plays twice; repeats are kept once.</p></li>
+<li><p>A season's matches can hold a preseason exhibition of another of the three leagues; up to two of them (or 1% of the page) are dropped.</p></li>
 <li><p>One host serves three organizations; pass org='nbl' (default), 'wnbl' or 'nbl1'. NBL1 is the second tier (men's and women's conferences, calendar-year seasons).</p></li>
 <li><p>Season = the END year (2026 = 2025-26) everywhere. Rosetta's own year is the START year for the NBL and WNBL from 1998-99 and a calendar year for NBL1 and the 1979-1997 winter seasons; the runtime maps it. Year 1998 holds two seasons (calendar 1998 and 1998-99).</p></li>
 <li><p>Ids: <code>&lt;entity&gt;</code><em>id columns are DataCore ids (UUID v1; join on them), rosetta</em><code>&lt;entity&gt;</code>_id Rosetta's own. match_id is the DataCore fixture id every match route is keyed on.</p></li>
@@ -162,7 +165,8 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
 season id, an org or season type with nothing, or no season in progress); <code>hoopR_asset_fetch</code>
 for the 403 gate body, a stub or error envelope, a page cut by Rosetta's path cache, a body for
 another org, season or entity than the one asked for, or any other failed fetch;
-<code>hoopR_bad_request</code> for an unknown <code>org</code> / <code>season_type</code>, a malformed id, or HTTP 400 / 422.</p>
+<code>hoopR_bad_request</code> for an unknown <code>org</code> / <code>season_type</code>, a malformed id, or HTTP 400 / 422.
+An HTTP 204 or 205 is a frame with zero rows.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -174,7 +178,7 @@ another org, season or entity than the one asked for, or any other failed fetch;
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">nbl_rosetta_seasons</span><span class="op">(</span>org <span class="op">=</span> <span class="st">"nbl"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── NBL Rosetta seasons from prod.rosetta.nbl.com.au ───────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 04:20:54 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 05:05:02 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 75 × 11</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    org   season_id    rosetta_season_id name  season_year season_type start_date</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     </span>

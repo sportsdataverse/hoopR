@@ -173,8 +173,15 @@ logged or written. Requests are spaced at least one second apart per host;
 429 and 5xx answers are retried (three attempts).</p>
 <p><strong>Coverage.</strong> The game routes answer from 2020-21 (Liga Femenina Endesa from
 its first game; Primera FEB from 2021-03-12, so its earlier 2020-21 games
-and every earlier season answer 404). 2020-21 play-by-play is text only. The
+and every earlier season answer 404). Up to 2023-24 a play is text only: no
+player, team id, action or coordinates (27 games sampled; <code>team_side</code> is
+filled in the 2020-21 game checked). The
 schedule pages go back to 1996-97 (<code>season = 1997</code>).</p>
+<p><strong>Standings.</strong> A page can show the in-season table and the final
+classification together (LF2 2020-21 and 2023-24): filter on <code>table</code>. Some
+older tables (Primera and Segunda FEB 2019-20; LF2 2019-20, 2020-21 and
+2023-24) print league points instead of the winning percentage:
+<code>league_points</code> holds them and <code>win_pct</code> is <code>NA</code>.</p>
 <p><strong>Seasons</strong> are END years (<code>season = 2027</code> is 2026-27); the site's own <code>t</code>
 key is the START year, so the request sends <code>t = season - 1</code>.</p>
 <p><strong>Errors</strong> are classed conditions, never a warning plus an empty frame:
@@ -184,7 +191,9 @@ an empty overview window), <code>hoopR_bad_request</code> (HTTP 400 / 422, or a
 <code>hoopR_asset_fetch</code> (any other failure: another status, a transport error,
 a token the API still rejects after one renewal, a non-JSON or non-HTML
 body, an error or changed envelope, a play-by-play of another game, a page
-for another group or season, or layout drift). All inherit <code>hoopR_error</code>.</p>
+for another group or season, or layout drift). All inherit <code>hoopR_error</code>.
+An HTTP 204 or 205 for a data page is a frame with zero rows; the page the
+access token comes from must hold one.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

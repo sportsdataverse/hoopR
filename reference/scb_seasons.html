@@ -168,11 +168,17 @@ signs requests, every call fails with <code>hoopR_asset_fetch</code>.</p></li>
 player per season and per club (a player traded mid-season has two); realPlayerId is the person. playerId
 is ambiguous (the seasonPlayerId in box scores, records and /season-players; the person in /transfers).
 Game ids are strings.</p></li>
-<li><p>Errors are classed conditions: <code>hoopR_no_data</code> (404, 204, a 400 "not a valid" id, no rows, a box score of
+<li><p>Errors are classed conditions: <code>hoopR_no_data</code> (404, a 400 "not a valid" id, no rows, a box score of
 a game not yet started), <code>hoopR_bad_request</code> (a bad argument, another 400 / 422) and <code>hoopR_asset_fetch</code>
 (a refused secret after one re-derive, any other non-2xx, an HTML / non-JSON / error-shaped body, a
 truncated page, a body for another game, season, club or league, a box score still in play), all
-inheriting <code>hoopR_error</code>. Wrappers raise; they never return an empty frame.</p></li>
+inheriting <code>hoopR_error</code>. Wrappers raise; only an HTTP 204 or 205 (a box score before 2002-03, for
+example) and <code><a href="scb_game_actions.html">scb_game_actions()</a></code> of a game without plays (2005-06, for example) are frames with zero rows.</p></li>
+<li><p>Players on plays: from 2017-18 to 2022-23 the API names a player only on made shots and their assists (about
+one play in five). Misses, rebounds, fouls, turnovers, steals, blocks and substitutions carry the team alone.
+Use the box score for player totals in those seasons.</p></li>
+<li><p>Team totals: up to 2016-17 the BBL box score splits a team's 2-point shots between its 2-point and field-goal
+columns; <code><a href="scb_game_teams.html">scb_game_teams()</a></code> adds them up when the points confirm it, and <code>field_goals_recomputed</code> is <code>TRUE</code>.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -184,7 +190,7 @@ inheriting <code>hoopR_error</code>. Wrappers raise; they never return an empty 
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">scb_seasons</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── BBL/DBBL Seasons from the SCB API ──────────────────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 04:23:48 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 05:07:24 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 61 × 4</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    league season season_id is_active</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>    </span>

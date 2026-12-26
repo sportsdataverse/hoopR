@@ -8,8 +8,8 @@ Endpoint:
 
 `table` is `live` (the in-season table) or `final` (the final
 classification: only `position` and the team, every other statistic is
-`NA`); the page shows one of the two. Only the first phase of the group
-is shown.
+`NA`). A page can show both: filter on `table`. Only the first phase of
+the group is shown.
 
 ## Usage
 

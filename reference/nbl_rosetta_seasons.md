@@ -50,6 +50,18 @@ article.
   event log with shot x/y for 2025-26 and, in the same shape, back to
   2011-12 (WNBL about 2014-15). Matches from 1979 have box scores only.
 
+- Older plays are thinner. NBL: many plays name no player or team in
+  2011-12 (about half) and 2012-13 (about a fifth), and the matches
+  sampled in 2023-24 had no plays. NBL1: from 2021 to 2024 no play names
+  a team, and the only player key is rosetta_player_id, which does not
+  match the box score's ids.
+
+- Plays are sorted on period, then action_id. Some 2016-17 matches list
+  plays twice; repeats are kept once.
+
+- A season's matches can hold a preseason exhibition of another of the
+  three leagues; up to two of them (or 1% of the page) are dropped.
+
 - One host serves three organizations; pass org='nbl' (default), 'wnbl'
   or 'nbl1'. NBL1 is the second tier (men's and women's conferences,
   calendar-year seasons).
@@ -74,7 +86,8 @@ no season in progress); `hoopR_asset_fetch` for the 403 gate body, a
 stub or error envelope, a page cut by Rosetta's path cache, a body for
 another org, season or entity than the one asked for, or any other
 failed fetch; `hoopR_bad_request` for an unknown `org` / `season_type`,
-a malformed id, or HTTP 400 / 422.
+a malformed id, or HTTP 400 / 422. An HTTP 204 or 205 is a frame with
+zero rows.
 
 ## See also
 
@@ -87,7 +100,7 @@ lists every function in this family.
 # \donttest{
   try(nbl_rosetta_seasons(org = "nbl"))
 #> ── NBL Rosetta seasons from prod.rosetta.nbl.com.au ───────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 04:20:54 UTC
+#> ℹ Data updated: 2026-12-26 05:05:02 UTC
 #> # A tibble: 75 × 11
 #>    org   season_id    rosetta_season_id name  season_year season_type start_date
 #>    <chr> <chr>        <chr>             <chr>       <int> <chr>       <chr>     

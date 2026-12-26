@@ -79,15 +79,16 @@ in full in the sections below.
   LBA, LKL, P. LEAGUE+, TPBL and VTB, plus the men’s per-competition
   aliases. They share one polite transport (at least 1 s between
   requests to a host) and raise classed conditions instead of returning
-  empty: `hoopR_no_data`, `hoopR_asset_fetch` (with a `transient` field)
-  and `hoopR_bad_request`, all inheriting `hoopR_error`. In all, 667 new
-  exports (23 families plus 148 per-competition aliases). Every route is
-  tested at parity with sportsdataverse-py on the same fixtures (column
-  names, types, every cell and the request sent). Python-only arguments
-  (`return_parsed`, `return_as_pandas`) are not ported, and a
-  whole-number double is accepted wherever sportsdataverse-py takes an
-  integer. Live tests run only with `HOOPR_INTL_LIVE_TESTS=1`; Genius
-  needs `GENIUS_PROXY` and CBA `CBA_PROXY`.
+  empty (but see HTTP 204 below): `hoopR_no_data`, `hoopR_asset_fetch`
+  (with a `transient` field) and `hoopR_bad_request`, all inheriting
+  `hoopR_error`. In all, 667 new exports (23 families plus 148
+  per-competition aliases). Every route is tested at parity with
+  sportsdataverse-py on the same fixtures (column names, types, every
+  cell and the request sent). Python-only arguments (`return_parsed`,
+  `return_as_pandas`) are not ported, and a whole-number double is
+  accepted wherever sportsdataverse-py takes an integer. Live tests run
+  only with `HOOPR_INTL_LIVE_TESTS=1`; Genius needs `GENIUS_PROXY` and
+  CBA `CBA_PROXY`.
 - The 32 `tbf_*()` functions (Turkish Basketball Federation) are
   deprecated and will be removed in a later release, as in
   sportsdataverse-py. The federation’s app API answers every request
@@ -108,6 +109,47 @@ in full in the sections below.
 - [`tbf_leaders_minutes()`](https://hoopR.sportsdataverse.org/reference/tbf_leaders_minutes.md)
   returns `value` in minutes. It was `NA` on every row, because the
   league sends a clock (`01:51:58` is 111.97).
+- [`nbl_rosetta_match_pbp()`](https://hoopR.sportsdataverse.org/reference/nbl_rosetta_match_pbp.md)
+  lists plays in period order and keeps a play the feed sends twice
+  once. A placeholder id is no longer read as a player, and the new
+  `rosetta_player_id` holds the only player key of NBL1 plays from 2021
+  to 2024.
+  [`nbl_rosetta_match_team_box()`](https://hoopR.sportsdataverse.org/reference/nbl_rosetta_match_team_box.md)
+  keeps the team id when the feed sends the team as a bare id.
+- [`nbl_rosetta_matches()`](https://hoopR.sportsdataverse.org/reference/nbl_rosetta_matches.md)
+  drops a stray preseason exhibition of another of the three leagues
+  instead of refusing the season.
+- [`nbl_rosetta_player_game_log()`](https://hoopR.sportsdataverse.org/reference/nbl_rosetta_player_game_log.md)
+  gains `sc_breakdown_double_double_value` and
+  `sc_breakdown_double_double_points`.
+- [`feb_standings()`](https://hoopR.sportsdataverse.org/reference/feb_standings.md)
+  reads the older tables that print league points (2019-20, for one), in
+  the new `league_points`.
+- The new `rosetta_player_id` and `league_points` columns stand in the
+  middle of their tables, so code that picks columns by position must be
+  adjusted.
+- [`scb_game_teams()`](https://hoopR.sportsdataverse.org/reference/scb_game_teams.md)
+  corrects the 2-point and field-goal totals of BBL teams up to 2016-17,
+  which the API splits between two columns, when the points confirm it.
+- [`ibba_games()`](https://hoopR.sportsdataverse.org/reference/ibba_games.md)
+  gives no `segev_game_id` before 2020-21: Segev has since given those
+  ids to other games. An empty HTTP 200 answer of the IBBA service is a
+  failed fetch (`hoopR_asset_fetch`).
+- [`sportpress_game_film()`](https://hoopR.sportsdataverse.org/reference/sportpress_game_film.md)
+  no longer refuses a game whose period markers name the wrong side.
+- [`acb_pbp()`](https://hoopR.sportsdataverse.org/reference/acb_pbp.md)
+  names turnover tag 1 (`TRAVELING`) and play code 600
+  (`MINUTE_MARKER`), and
+  [`acb_standings()`](https://hoopR.sportsdataverse.org/reference/acb_standings.md)
+  is in table order.
+- An HTTP 204 or 205 is a frame with zero rows in `acb_*()` and
+  `scb_*()` (a game outside a playoff series, a box score before
+  2002-03), `feb_*()`, `ibba_*()`, `sportpress_*()`, `genius_*()`,
+  `nbl_rosetta_*()` and `atrium_*()` with its league functions such as
+  [`nbl1_schedule()`](https://hoopR.sportsdataverse.org/reference/nbl1_competition.md),
+  not an error.
+- A bot-check page is refused at once (`hoopR_asset_fetch`), under any
+  HTTP status, instead of being asked for again.
 - The international parsers name each JSON field once per session
   instead of once per row, so a 300-row SCB season table parses in about
   1 s instead of 4.5 s (LBA, NBL and the other families that use the

@@ -76,7 +76,8 @@ unknown: the CloudFront "Request blocked" 403, a rate limit or 5xx, the
 intermittent HTTP 500 "A website error has occurred" page
 (`transient = TRUE`: retry later), a dead connection, an error envelope,
 a cut-off page, an unfinished game, or a body for another match,
-competition or ORG.
+competition or ORG. An HTTP 204 or 205 is a frame with zero rows (with
+`return_parsed = FALSE`, an empty list).
 
 ## See also
 
@@ -106,7 +107,7 @@ Other Genius Functions:
 # \donttest{
   try(genius_game(match_id = 2902690))
 #> ── Genius LiveStats game ──────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 04:16:09 UTC
+#> ℹ Data updated: 2026-12-26 05:00:07 UTC
 #> # A tibble: 1 × 21
 #>   match_id period period_type in_ot clock periods_max period_length_regular
 #>      <int>  <int> <chr>       <int> <chr>       <int>                 <int>

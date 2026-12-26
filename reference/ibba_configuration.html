@@ -165,18 +165,19 @@ Aviv = team 1109 in 2025-26, 2111 in 2026-27); the host has no cross-season pers
 stable player key is the Segev player id of the <code>ibba_segev_*()</code> family). <code>team_uid</code> is the
 stable club id (Maccabi = 10). A <code>0</code> means "all" where an argument says so; every parameter
 of an op is always sent.</p>
-<p><strong>Coverage.</strong> League box scores from 2004-05 (<code>season = 2005</code>). <code>external_id</code> and
-<code>segev_game_id</code> exist only from 2025-26 (earlier games carry no Segev id, so
-<code>segev_game_id</code> is <code>NA</code>). The women's league and Liga Leumit are NOT on this host. Every
+<p><strong>Coverage.</strong> League box scores from 2004-05 (<code>season = 2005</code>). <code>segev_game_id</code>
+is filled only from 2020-21 (Segev has given the ids of older games to new ones, so it is
+<code>NA</code> before). The women's league and Liga Leumit are NOT on this host. Every
 value on the wire is a string and Hebrew text is HTML-entity encoded: ids, counts and dates
 are cast and text is unescaped.</p>
 <p><strong>Errors</strong> are classed conditions, never a warning plus an empty frame: <code>hoopR_no_data</code>
-(HTTP 404, an empty body, which is what an unknown id answers, or an empty row list),
+(HTTP 404 or an empty row list),
 <code>hoopR_bad_request</code> (HTTP 400 / 422, or an argument that is not a non-negative integer,
 a boolean or a non-empty string as the op needs) and <code>hoopR_asset_fetch</code> (any other
-failure: another status, a transport error, a body that is not JSON, an error or changed
+failure: another status, a transport error, an empty body, which an unknown id answers too, a body
+that is not JSON, an error or changed
 envelope, a row for another season, team, player, board or game, or a box score of a game
-that is not final). All inherit <code>hoopR_error</code>.</p>
+that is not final). All inherit <code>hoopR_error</code>. An HTTP 204 or 205 is a frame with zero rows.</p>
 <p></p><div class="sourceCode r"><pre><code><span> <span class="fu"><a href="../reference/ibba_configuration.html">ibba_configuration</a></span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span></span></code></pre><p></p></div>
     </div>
     <div class="section level2">

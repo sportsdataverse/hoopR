@@ -1,7 +1,6 @@
 # **Get BNXT League Game Play-by-Play (Film)**
 
-Play-by-play ('film') of a finished game with court x/y (2021-22 and
-2026-27 only).
+Play-by-play ('film') of a finished game with court x/y (2021-22 on).
 
 Endpoint:
 `GET https://bnxt.sportpress.info/api/v1/film/game/{competition_id}/{game_id}`

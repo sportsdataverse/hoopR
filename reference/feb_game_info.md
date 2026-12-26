@@ -59,8 +59,16 @@ and 5xx answers are retried (three attempts).
 
 **Coverage.** The game routes answer from 2020-21 (Liga Femenina Endesa
 from its first game; Primera FEB from 2021-03-12, so its earlier 2020-21
-games and every earlier season answer 404). 2020-21 play-by-play is text
-only. The schedule pages go back to 1996-97 (`season = 1997`).
+games and every earlier season answer 404). Up to 2023-24 a play is text
+only: no player, team id, action or coordinates (27 games sampled;
+`team_side` is filled in the 2020-21 game checked). The schedule pages
+go back to 1996-97 (`season = 1997`).
+
+**Standings.** A page can show the in-season table and the final
+classification together (LF2 2020-21 and 2023-24): filter on `table`.
+Some older tables (Primera and Segunda FEB 2019-20; LF2 2019-20, 2020-21
+and 2023-24) print league points instead of the winning percentage:
+`league_points` holds them and `win_pct` is `NA`.
 
 **Seasons** are END years (`season = 2027` is 2026-27); the site's own
 `t` key is the START year, so the request sends `t = season - 1`.
@@ -73,7 +81,8 @@ and `hoopR_asset_fetch` (any other failure: another status, a transport
 error, a token the API still rejects after one renewal, a non-JSON or
 non-HTML body, an error or changed envelope, a play-by-play of another
 game, a page for another group or season, or layout drift). All inherit
-`hoopR_error`.
+`hoopR_error`. An HTTP 204 or 205 for a data page is a frame with zero
+rows; the page the access token comes from must hold one.
 
 ## See also
 

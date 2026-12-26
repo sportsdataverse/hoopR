@@ -464,62 +464,13 @@ league-agnostic:</p>
 <span></span>
 <span><span class="fu"><a href="../reference/espn_mbb_game_all.html">espn_mbb_game_all</a></span><span class="op">(</span>game_id <span class="op">=</span> <span class="va">game_id</span><span class="op">)</span>      <span class="co"># everything, as a named list</span></span>
 <span><span class="co">#&gt; $Plays</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 353 × 64</span></span></span>
-<span><span class="co">#&gt;    id           play_id sequence_number text  away_score home_score scoring_play</span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 40125676010… 401256… 101805901       M.J.…          0          0 FALSE       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 40125676010… 401256… 101806301       RaiQ…          0          0 FALSE       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 40125676010… 401256… 101806302       RaiQ…          0          2 TRUE        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 40125676010… 401256… 101808801       Scot…          0          2 FALSE       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 40125676010… 401256… 101809001       Bals…          0          2 FALSE       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 40125676010… 401256… 101814501       Bals…          0          2 FALSE       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 40125676010… 401256… 101814502       Flor…          0          2 FALSE       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 40125676010… 401256… 101817001       Tre …          3          2 TRUE        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 40125676010… 401256… 101818201       RaiQ…          3          2 FALSE       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 40125676010… 401256… 101818202       Tre …          3          2 FALSE       </span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 343 more rows</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 57 more variables: score_value &lt;int&gt;, shooting_play &lt;lgl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   points_attempted &lt;int&gt;, short_description &lt;chr&gt;, type_id &lt;int&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   type_text &lt;chr&gt;, period_number &lt;int&gt;, period_display_value &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   clock_display_value &lt;chr&gt;, team_id &lt;int&gt;, athlete_id_1 &lt;int&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   athlete_id_2 &lt;int&gt;, home_team_id &lt;int&gt;, home_team_mascot &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   home_team_name &lt;chr&gt;, home_team_abbrev &lt;chr&gt;, home_team_logo &lt;chr&gt;, …</span></span></span>
+<span><span class="co">#&gt; NULL</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $Team</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 57</span></span></span>
-<span><span class="co">#&gt;     game_id season season_type game_date  game_date_time      team_id team_uid  </span></span>
-<span><span class="co">#&gt;       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 401<span style="text-decoration: underline;">256</span>760   <span style="text-decoration: underline;">2</span>021           2 2020-12-12 2020-12-12 <span style="color: #949494;">11:00:00</span>      57 s:40~l:41…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 401<span style="text-decoration: underline;">256</span>760   <span style="text-decoration: underline;">2</span>021           2 2020-12-12 2020-12-12 <span style="color: #949494;">11:00:00</span>      52 s:40~l:41…</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 50 more variables: team_slug &lt;chr&gt;, team_location &lt;chr&gt;, team_name &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   team_abbreviation &lt;chr&gt;, team_display_name &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   team_short_display_name &lt;chr&gt;, team_color &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   team_alternate_color &lt;chr&gt;, team_logo &lt;chr&gt;, team_home_away &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   team_score &lt;int&gt;, team_winner &lt;lgl&gt;, assists &lt;int&gt;, blocks &lt;int&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   defensive_rebounds &lt;int&gt;, fast_break_points &lt;chr&gt;, field_goal_pct &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   field_goals_made &lt;int&gt;, field_goals_attempted &lt;int&gt;, …</span></span></span>
+<span><span class="co">#&gt; NULL</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $Player</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 34 × 54</span></span></span>
-<span><span class="co">#&gt;      game_id season season_type game_date  game_date_time      athlete_id</span></span>
-<span><span class="co">#&gt;        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 401<span style="text-decoration: underline;">256</span>760   <span style="text-decoration: underline;">2</span>021           2 2020-12-12 2020-12-12 <span style="color: #949494;">11:00:00</span>    4<span style="text-decoration: underline;">395</span>714</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 401<span style="text-decoration: underline;">256</span>760   <span style="text-decoration: underline;">2</span>021           2 2020-12-12 2020-12-12 <span style="color: #949494;">11:00:00</span>    4<span style="text-decoration: underline;">397</span>204</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 401<span style="text-decoration: underline;">256</span>760   <span style="text-decoration: underline;">2</span>021           2 2020-12-12 2020-12-12 <span style="color: #949494;">11:00:00</span>    4<span style="text-decoration: underline;">432</span>819</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 401<span style="text-decoration: underline;">256</span>760   <span style="text-decoration: underline;">2</span>021           2 2020-12-12 2020-12-12 <span style="color: #949494;">11:00:00</span>    4<span style="text-decoration: underline;">432</span>812</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 401<span style="text-decoration: underline;">256</span>760   <span style="text-decoration: underline;">2</span>021           2 2020-12-12 2020-12-12 <span style="color: #949494;">11:00:00</span>    4<span style="text-decoration: underline;">395</span>713</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 401<span style="text-decoration: underline;">256</span>760   <span style="text-decoration: underline;">2</span>021           2 2020-12-12 2020-12-12 <span style="color: #949494;">11:00:00</span>    4<span style="text-decoration: underline;">702</span>251</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 401<span style="text-decoration: underline;">256</span>760   <span style="text-decoration: underline;">2</span>021           2 2020-12-12 2020-12-12 <span style="color: #949494;">11:00:00</span>    4<span style="text-decoration: underline;">432</span>825</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 401<span style="text-decoration: underline;">256</span>760   <span style="text-decoration: underline;">2</span>021           2 2020-12-12 2020-12-12 <span style="color: #949494;">11:00:00</span>    4<span style="text-decoration: underline;">279</span>008</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 401<span style="text-decoration: underline;">256</span>760   <span style="text-decoration: underline;">2</span>021           2 2020-12-12 2020-12-12 <span style="color: #949494;">11:00:00</span>    4<span style="text-decoration: underline;">592</span>827</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 401<span style="text-decoration: underline;">256</span>760   <span style="text-decoration: underline;">2</span>021           2 2020-12-12 2020-12-12 <span style="color: #949494;">11:00:00</span>    4<span style="text-decoration: underline;">565</span>449</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 24 more rows</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 48 more variables: athlete_display_name &lt;chr&gt;, team_id &lt;int&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   team_name &lt;chr&gt;, team_location &lt;chr&gt;, team_short_display_name &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   minutes &lt;dbl&gt;, field_goals_made &lt;int&gt;, field_goals_attempted &lt;int&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   three_point_field_goals_made &lt;int&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   three_point_field_goals_attempted &lt;int&gt;, free_throws_made &lt;int&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   free_throws_attempted &lt;int&gt;, offensive_rebounds &lt;int&gt;, …</span></span></span>
+<span><span class="co">#&gt; NULL</span></span>
 <span><span class="fu"><a href="../reference/espn_mbb_game_all.html">espn_mbb_team_box</a></span><span class="op">(</span>game_id <span class="op">=</span> <span class="va">game_id</span><span class="op">)</span>      <span class="co"># team box</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 57</span></span></span>
 <span><span class="co">#&gt;     game_id season season_type game_date  game_date_time      team_id team_uid  </span></span>

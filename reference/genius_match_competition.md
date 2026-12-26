@@ -80,7 +80,8 @@ unknown: the CloudFront "Request blocked" 403, a rate limit or 5xx, the
 intermittent HTTP 500 "A website error has occurred" page
 (`transient = TRUE`: retry later), a dead connection, an error envelope,
 a cut-off page, an unfinished game, or a body for another match,
-competition or ORG.
+competition or ORG. An HTTP 204 or 205 is a frame with zero rows (with
+`return_parsed = FALSE`, an empty list).
 
      genius_match_competition(org = "ESAKE", match_id = 2902690)
 

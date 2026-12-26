@@ -117,7 +117,7 @@ lists every function in this family.
 # \donttest{
 try(espn_mbb_scoreboard(season = "20221117"))
 #> ── ESPN MBB Scoreboard Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 04:14:55 UTC
+#> ℹ Data updated: 2026-12-26 04:58:46 UTC
 #> # A tibble: 50 × 36
 #>    matchup         matchup_short season season_type season_slug game_id game_uid
 #>    <chr>           <chr>          <int>       <int> <chr>         <int> <chr>   
@@ -144,7 +144,7 @@ try(espn_mbb_scoreboard(season = "20221117"))
 # \donttest{
 try(espn_nba_scoreboard(season = 20230423))
 #> ── ESPN NBA Scoreboard Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 04:14:55 UTC
+#> ℹ Data updated: 2026-12-26 04:58:47 UTC
 #> # A tibble: 4 × 37
 #>   matchup          matchup_short season season_type season_slug game_id game_uid
 #>   <chr>            <chr>          <int>       <int> <chr>         <int> <chr>   
