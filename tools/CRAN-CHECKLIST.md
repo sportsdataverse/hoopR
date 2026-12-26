@@ -27,7 +27,7 @@ The checklist works for any R package here: `tools/cran_check.sh <package-dir>`.
 | 2.5 | PDF manual | 2.1 on a machine with LaTeX, or `R CMD Rd2pdf` | builds |
 | 2.6 | Examples | the slow-example list of 2.1 | nothing uses more than 5 s of CPU; elapsed time over 5 s is network wait and is named in `cran-comments.md` |
 | 2.7 | Generated files are current | `roxygen2::roxygenise()`, then `git status` | no changes |
-| 2.8 | Links | the url-check workflow on the same commit | passes |
+| 2.8 | Links | the url-check workflow on the same commit | passes, and its annotations name only sites listed in section 3 (it passes with 403s, which it reports as warnings) |
 | 2.9 | Spelling | `spelling::spell_check_package()` | DESCRIPTION is clean; read the rest for real misspellings, most hits are API column names |
 
 ## 3. NOTEs that need no fix
@@ -37,8 +37,8 @@ those CRAN's machines will see too.
 
 | NOTE | Why |
 |---|---|
-| "possibly invalid URLs", 403 from kenpom.com, www.nba.com, barttorvik.com or orcid.org | those sites refuse scripts; the links open in a browser |
-| the same, 403 from github.com, in a cloud container only | the container's proxy refuses repositories it was not given; CRAN won't see it. Confirm with 2.8 |
+| "possibly invalid URLs", 403 from kenpom.com, www.nba.com, barttorvik.com, orcid.org or r-universe.dev | those sites refuse some scripts; the links open in a browser |
+| the same, 403 from github.com, in a cloud container only | the container's proxy refuses repositories it was not given; CRAN won't see it. Confirm that 2.8's annotations don't name the same link |
 | examples over 5 s elapsed with little CPU | network wait in `\donttest{}` examples |
 | "unable to verify current time" | the time server did not answer |
 

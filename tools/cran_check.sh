@@ -60,8 +60,10 @@ echo "== tests =="
 cat "$out"/no-examples/*.Rcheck/tests/*.Rout* 2>/dev/null | grep -E '^\[ FAIL' | tail -1 || true
 echo
 echo "== examples over 5 s (user, system, elapsed) =="
-cat "$out"/no-tests/*.Rcheck/*-Ex.timings 2>/dev/null |
-  awk -F'\t' 'NR > 1 && ($2 + $3 > 5 || $4 > 5) { print "  " $1, $2 + 0, $3 + 0, $4 + 0 }'
+for f in "$out"/no-tests/*.Rcheck/*-Ex.timings; do
+  [ -e "$f" ] || continue # a package without examples has no timings
+  awk -F'\t' 'NR > 1 && ($2 + $3 > 5 || $4 > 5) { print "  " $1, $2 + 0, $3 + 0, $4 + 0 }' "$f"
+done
 echo
 echo "logs in $out"
 exit "$status"

@@ -181,14 +181,14 @@ are not in the tarball). That run gave 1 note:
   them on the same commit
   (https://github.com/sportsdataverse/hoopR/actions/runs/51932680802).
 
-No example used 5 s of CPU in either run. In the first, seven `\donttest{}` examples took over 5 s
-elapsed, all of it network wait: `espn_mbb_team` (3.04 s CPU, 5.21 s
-elapsed), `euroleague_player_stats` (0.08, 8.02), `euroleague_standings`
-(0.07, 7.95), `euroleague_team_stats` (0.07, 7.86; these three wait 4 s
-between requests), `fiba_gamepage_box_players` (0.30, 5.35),
-`nbadraft_mock_draft` (0.08, 7.39) and `scb_game` (0.15, 30.75; the
-league's server is slow: 15 to 41 s in later runs). In the second, six did:
-five of the same, and `euroleague_game_boxscore` (0.06, 6.36).
+No example used 5 s of CPU in either run. In the first, seven `\donttest{}`
+examples took over 5 s elapsed, all of it network wait: `espn_mbb_team` (3.04 s
+CPU, 5.21 s elapsed), `euroleague_player_stats` (0.08, 8.02),
+`euroleague_standings` (0.07, 7.95), `euroleague_team_stats` (0.07, 7.86; these
+three wait 4 s between requests), `fiba_gamepage_box_players` (0.30, 5.35),
+`nbadraft_mock_draft` (0.08, 7.39) and `scb_game` (0.15, 30.75; the league's
+server is slow: 15 to 41 s in later runs). In the second, six did: five of the
+same, and `euroleague_game_boxscore` (0.06, 6.36).
 
 * checking installed package size ... INFO
 
