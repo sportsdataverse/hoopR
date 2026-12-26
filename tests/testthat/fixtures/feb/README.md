@@ -18,6 +18,7 @@ the generator is not in this repo (the parsers on the stamped bodies, as below).
 | `BoxScore.json`, `KeyFacts.json.gz`, `Ranking.json`, `ShotChart.json`, `TeamStats.json`, `overview.json` | `full/` | Full bodies of game 2535725 (Primera FEB 2026-27) and that day's `/overview` |
 | `KeyFacts_2171130.json` | `captures/KeyFacts__gameId@2171130.json` | 2020-21 text-only play-by-play (3 rows), renamed for portable file names |
 | `calendario_g1_t2026.html`, `resultados_g1_t2026.html`, `resultados_g1_t2025.html` | same names | Cut-down real schedule pages; the token input is `TOKEN_REDACTED` |
+| `resultados_g1_t2019.html` | same name, sdv-py `7dec447a2` | Primera FEB 2019-20 results page, saved 2026-12-23: its table prints league points (PT) instead of DIF and %. Scripts and view state removed |
 | `parity/*.csv` (`pbp.csv.gz`) | generated | sdv-py's frame for each route on the fixture above, every cell a string, empty = null |
 
 No file holds a bearer token. `t` in the page names is the site's season START year
@@ -39,4 +40,5 @@ and writes every column as strings: integers as `str`, floats as `repr`, boolean
 `game_info`, `period_scores`, `team_stats` (TeamStats), `player_box` (BoxScore), `pbp`
 (KeyFacts), `pbp_2171130`, `shots` (ShotChart), `leaders` (Ranking), `overview`,
 `schedule` (calendario g1 t2026), `results` and `standings` (resultados g1 t2026),
-`standings_final` (resultados g1 t2025).
+`standings_final` (resultados g1 t2025), `standings_points` (resultados g1 t2019). The three
+standings frames are from sdv-py `7dec447a2`, which added `league_points`.

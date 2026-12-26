@@ -17,4 +17,5 @@ public (acb.com's bundle) and is not stored in any body.
   runtime's checks and the `_request` stamp run too. `parity/dtypes.json` is each frame's polars schema. Instants
   are written `%Y-%m-%dT%H:%M:%SZ` (UTC), dates ISO, nulls empty, booleans `true` / `false`. Regenerate with
   `uv run python` in an sdv-py checkout at `e3d232ebc9`.
+  `pbp.csv` and `standings.csv` are from sdv-py `7dec447a2`, which names codes 600 and 1 and sorts the standings.
   `test-acb.R` compares every cell; NA-vs-value counts as a mismatch.
