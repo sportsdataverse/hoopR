@@ -83,8 +83,11 @@ full list of changes is in NEWS.md. The main additions:
   the error body. A stats.nba.com result set with headers and no rows keeps
   its columns. `nba_defensehub()` and the two box score similarity wrappers
   are defunct: their endpoints answer HTTP 500 or 400 for every parameter set.
-* Eight more release loaders: seven `load_nba_stats_*()` for nba.com's
-  "Inside the Game" tracking data and `load_nba_team_power_index()`.
+* Twenty more release loaders: eight for the NBA model releases (shot value,
+  tracking value, play types, play context), four for season tables (men's
+  college rolling windows and metric curves, men's college and NBA
+  percentiles), seven `load_nba_stats_*()` for nba.com's "Inside the Game"
+  tracking data and `load_nba_team_power_index()`.
 * The NBA crosswalk loaders, and the new `load_nba_stats_metric_curves()`
   and `load_nba_stats_rolling_windows()`, return the NBA Stats team and
   player ids as integer, like the other `load_nba_stats_*()` loaders, and
@@ -108,8 +111,11 @@ full list of changes is in NEWS.md. The main additions:
   that names the function, so `suppressMessages()` no longer hides them
   (use `suppressWarnings(<call>, classes = "hoopR_warning")`);
   `nba_shot_zones()` classes more shots as `restricted_area`;
-  `nba_playerprofilev2()` defaults `league_id` to `"00"`; and the
-  `SeasonHighs`/`CareerHighs` value column is always `STAT_VALUE`. Also
+  `nba_playerprofilev2()` defaults `league_id` to `"00"`; the
+  `SeasonHighs`/`CareerHighs` value column is always `STAT_VALUE`;
+  `espn_nba_injuries()` and `espn_mbb_injuries()` return a row per injured
+  player, not per team; and `kp_opptracker()` names its two free-throw
+  columns `off_ft_pct*`, not `off_blk_pct*`. Also
   visible, though a fix rather than a breaking change: a
   CollegeBasketballData 401 (key
   below the endpoint's tier) or 429 (monthly allowance used up) is now
@@ -124,7 +130,7 @@ full list of changes is in NEWS.md. The main additions:
   `rlang::check_installed()`, to read 64-bit integer columns).
 * The package now ships its `inst/CITATION` file, and three new datasets:
   `parameter_descriptions` (10 KB), `mbb_team_names` (6 KB) and
-  `return_columns` (266 KB, xz): the returned columns of 1,023 functions.
+  `return_columns` (288 KB, xz): the returned columns of 1,035 functions.
   The NBA and ESPN/NCAA men's college basketball help pages keep their
   column tables; the pages of the other 657 functions (647 whose tables
   moved there, and ten new wrappers) point to `return_columns` instead.
@@ -139,88 +145,61 @@ full list of changes is in NEWS.md. The main additions:
 
 ## Test environments
 
-The checks below ran on 9e570bb22 (2026-12-11), the head of main; the
-submitted commit differs from it only in this file and NEWS.md.
+The checks below ran on a1baf26 (2026-12-26). Since then only wording has
+changed: four help pages and the `return_columns` dataset. The Linux container
+check was repeated with those changes, with the same result.
 
-* Local Windows 10 x64 (build 19045), R 4.6.0 (ucrt),
-  `R CMD check --as-cran --timings --run-donttest` with the PDF manual, on
-  the tarball built from `git archive` of 9e570bb22 (4,972,387 bytes), with
-  `_R_CHECK_CRAN_INCOMING_REMOTE_=true` and an empty user `.Renviron` (no
-  API keys; NOT_CRAN and every live-test variable unset), 2026-12-11
-  (US Eastern), while this machine was running other heavy jobs.
-* R-hub v2, R-devel, `--as-cran --no-manual`, on 9e570bb22, 2026-12-11
-  (US Eastern) (https://github.com/sportsdataverse/hoopR/actions/runs/48931608624):
-  `Status: OK` on linux and windows, no test failures or warnings;
-  installed size 8.7 Mb (linux) and 8.6 Mb (windows), reported as INFO.
-  Its macOS job was left out: on every R-hub run this week (hoopR, wehoop,
-  fastRhockey, cfbfastR, cfb4th) it hung in R setup for over an hour
-  before the check started.
-* GitHub Actions R-CMD-check (`--as-cran --no-manual`, R release) on
-  9e570bb22 (https://github.com/sportsdataverse/hoopR/actions/runs/48929235802):
+* R-hub v2, R-devel (2026-12-25 ucrt on windows, 2026-12-24 on linux),
+  `--as-cran --no-manual`
+  (https://github.com/sportsdataverse/hoopR/actions/runs/51934852563):
+  `Status: OK` on linux and windows, no test failures or warnings.
+* GitHub Actions R-CMD-check (`--as-cran --no-manual`, R 4.6.2)
+  (https://github.com/sportsdataverse/hoopR/actions/runs/51932681006):
   `Status: OK` on macos-latest and ubuntu-latest. Those jobs run with
-  `NOT_CRAN=true`, so the tests that skip on CRAN run there too (26,939
+  `NOT_CRAN=true`, so the tests that skip on CRAN run there too (32,638
   passes, 0 failures, 0 warnings).
-* win-builder: not used (unreachable from this machine since 2026-11-24).
+* Linux container (Ubuntu 24.04), R 4.5.3, `R CMD check --as-cran --timings
+  --no-manual`, which also runs the `\donttest{}` examples, on the tarball
+  built from `git archive` (5,546,571 bytes), with
+  `_R_CHECK_CRAN_INCOMING_REMOTE_=true` and no API keys, NOT_CRAN or
+  live-test variables set. The tests and the examples ran as two checks of
+  the same tarball side by side.
 
 ## R CMD check results
 
 0 errors | 0 warnings | 0 notes on R-hub (linux and windows, R-devel;
 R-hub does not run `\donttest{}` examples).
 
-Locally, tests: 0 failures, 0 warnings (333 s in the check: 16,897 passes,
-1,437 skips; the skipped tests need the network, credentials, or files that
-are not in the tarball). The PDF and HTML manuals build. The local R 4.6.0
-run gave 2 notes, both from this machine's network and load on the night of
-the check:
+In the Linux container, tests: 0 failures, 0 warnings (257 s: 20,587 passes,
+1,548 skips; the skipped tests need the network, credentials, or files that
+are not in the tarball). That run gave 1 note:
 
-* checking CRAN incoming feasibility ... NOTE: the README's six
-  `https://sportsdataverse.org/status` links failed with a TLS error
-  (`libcurl error code 35`, schannel `SEC_E_INVALID_TOKEN`). Re-tried on
-  2026-12-12, each answers 200 (a 308 redirect to
-  `https://www.sportsdataverse.org/status`). The same links were OK in the
-  previous local check, on 2026-12-11.
+* checking CRAN incoming feasibility ... NOTE: "possibly invalid URLs", all
+  HTTP 403. kenpom.com, www.nba.com/stats and orcid.org refuse scripts (see
+  "URLs" below). The github.com links were refused by the container's own
+  proxy; the url-check workflow, run from GitHub's machines, reports none of
+  them on the same commit
+  (https://github.com/sportsdataverse/hoopR/actions/runs/51932680802).
 
-* checking examples ... NOTE
-
-  ```
-  Examples with CPU (user + system) or elapsed time > 5s
-                           user system elapsed
-  load_ncaa_mbb_lineups    2.94   4.93   35.20
-  scb_games                3.73   0.06    5.58
-  load_nba_pbp             2.43   0.52   13.94
-  espn_mbb_team            2.71   0.12    9.54
-  espn_mbb_player_overview 2.08   0.28    6.33
-  load_nba_team_crosswalk  0.42   0.07   15.97
-  vtb_infobasket_box_score 0.42   0.00    5.42
-  load_mbb_pbp             0.37   0.03    5.24
-  load_mbb_player_value    0.23   0.03    5.07
-  load_nba_stats_synergy   0.11   0.00    5.18
-  ```
-
-  All ten are networked `\donttest{}` examples, and the time is network
-  wait and machine load. The last three used under 0.5 s of CPU each in
-  the check itself. Re-timed one at a time afterwards with
-  `system.time(example(fn, package = "hoopR", run.donttest = TRUE))`, none
-  used 5 s of CPU: `load_ncaa_mbb_lineups` 0.84 s (11.15 s elapsed),
-  `scb_games` 3.82 s, `load_nba_pbp` 2.86 s (its help page downloads five
-  one-season files: play-by-play, team and player box scores, schedule and
-  shots), `espn_mbb_team` 2.24 s, `espn_mbb_player_overview` 1.56 s,
-  `load_nba_team_crosswalk` 0.27 s and `vtb_infobasket_box_score` 0.38 s
-  (2.27 s elapsed).
-  In the local check of the previous head (cfcd0986f) on 2026-12-11 only
-  `load_nba_pbp` (1.94 s CPU, 5.95 s elapsed) and `lba_box_score` (0.16 s
-  CPU, 8.28 s elapsed) went over 5 s elapsed.
+No example used 5 s of CPU in either run. In the first, seven `\donttest{}`
+examples took over 5 s elapsed, all of it network wait: `espn_mbb_team` (3.04 s
+CPU, 5.21 s elapsed), `euroleague_player_stats` (0.08, 8.02),
+`euroleague_standings` (0.07, 7.95), `euroleague_team_stats` (0.07, 7.86; these
+three wait 4 s between requests), `fiba_gamepage_box_players` (0.30, 5.35),
+`nbadraft_mock_draft` (0.08, 7.39) and `scb_game` (0.15, 30.75; the league's
+server is slow: 15 to 41 s in later runs). In the second, six did: five of the
+same, and `euroleague_game_boxscore` (0.06, 6.36).
 
 * checking installed package size ... INFO
 
   ```
-  installed size is  6.7Mb
+  installed size is  7.2Mb
   sub-directories of 1Mb or more:
+    help   4.4Mb
     R      1.8Mb
-    help   4.1Mb
   ```
 
-  hoopR now documents 1,364 exported functions (621 in 3.1.0), most of the
+  hoopR now documents 1,406 exported functions (621 in 3.1.0), most of the
   new ones the international league families. A plain `R CMD INSTALL` of
   the tarball built from the v3.1.0 tag is 4.4 MB (help 2.4 MB). To keep
   the growth down:
@@ -239,7 +218,7 @@ the check:
   An install that keeps source references (`R_KEEP_PKG_SOURCE=yes`, as on
   GitHub Actions) is larger, because `R/` then holds them as well.
 
-  The tarball is 4.97 MB (3.1.0 was 1.03 MB on CRAN), most of the growth being
+  The tarball is 5.55 MB (3.1.0 was 1.03 MB on CRAN), most of the growth being
   test fixtures. Seven test-fixture folders whose tests skip when the
   folder is absent are left out of it.
 
@@ -323,8 +302,10 @@ tarball.
 ## URLs
 
 kenpom.com and the www.nba.com stats pages answer HTTP 403 to non-browser
-clients (bot protection); the links work in a browser and were present in
-3.1.0. The help pages name Basketball-Reference without linking to it: the
+clients (bot protection), and barttorvik.com does so to some networks
+(GitHub's, not the Linux container's); the links work in a browser and were
+present in 3.1.0. The maintainer's orcid.org link answers 403 to scripts as
+well. The help pages name Basketball-Reference without linking to it: the
 site answers automated requests (such as the incoming URL check) with HTTP
 503.
 
@@ -332,4 +313,4 @@ site answers automated requests (such as the incoming URL check) with HTTP
 
 There are no reverse dependencies on CRAN
 (`tools::package_dependencies("hoopR", reverse = TRUE, which = "most")`,
-and `which = "all"`, against the CRAN cloud mirror, 2026-12-11).
+and `which = "all"`, against the CRAN cloud mirror, 2026-12-26).
