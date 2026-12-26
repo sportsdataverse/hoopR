@@ -1,8 +1,7 @@
 # EASL fixtures (`easl.joshricha.com/api/v1`, an UNOFFICIAL third-party sync server)
 
-Provenance: sdv-py origin/main `e3d232ebc9`, `tests/fixtures/easl/` (the refs captures from sdv-internal-refs `easl/`
-at refs `0fb6793`, captured 2026-10-12 with arrays cut to 3 rows; and the UNTRUNCATED `full/` bodies, fetched live on
-2026-10-13). Copied byte for byte under shorter names (R CMD check warns on paths over 100 characters); only the files
+Provenance: sdv-py `tests/fixtures/easl/` at `7dec447a24` (the maintainers' captures of 2026-10-12 with arrays cut to
+3 rows; and the UNTRUNCATED `full/` bodies, fetched live on 2026-10-13). Copied byte for byte under shorter names (R CMD check warns on paths over 100 characters); only the files
 the tests read. The server is an individual's Express mirror of Sportradar DataCore (organisation `b1e0z`), keyless;
 no personal contact data occurs in these bodies.
 
@@ -16,6 +15,7 @@ no personal contact data occurs in these bodies.
 | `game_2024.json` | `captures/matches__fixtureId@2023.json` (the 2023-24 championship game) |
 | `boxscore.json` | `full/matches__fixtureId__boxscore@2025.json` |
 | `playbyplay.json` | `full/matches__fixtureId__playbyplay@2025.json` |
+| `playbyplay_clock.json` | `full/matches__fixtureId__playbyplay@2025_clock.json` (the first 18 events of another game, with the clock the server sends since late 2026) |
 | `teamstats.json` | `full/matches__fixtureId__teamstats@2025.json` |
 | `teamstats_period.json` | `full/matches__fixtureId__teamstats__by__period@2025.json` |
 | `standings_2026.json` | `captures/standings@2025.json` |
@@ -37,6 +37,7 @@ the play-by-play's last event, the period table); the 3-row captures would be re
 (`sportsdataverse.basketball.easl.<wrapper>`) called with the arguments in `EASL_CASES` of `test-easl.R`, its
 transport (`requests.Session.request`) faked to answer the fixture and its clock fixed at 2026-10-12T23:00Z, so the
 season mapping, the freshness check and the game checks run too. Nulls are written as `\N`. `dtypes.json` is each
-frame's polars schema and `requests.json` the routes and query sdv-py sent, in order. Generated with
-`/mnt/sdv_repos/sdv-py/.venv/bin/python` on a detached worktree of sdv-py `e3d232ebc9`. A `__active` / `__2024` /
+frame's polars schema and `requests.json` the routes and query sdv-py sent, in order. Regenerate with
+`uv run python` in an sdv-py checkout at `7dec447a24`. `parse_pbp_clock.csv` is `parse_easl_pbp` on
+`playbyplay_clock.json`. A `__active` / `__2024` /
 `__roster` suffix is the same wrapper on the active season, the 2023-24 game and `season = 2026, team_id = <Brex>`.
