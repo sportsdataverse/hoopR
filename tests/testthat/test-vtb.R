@@ -580,3 +580,18 @@ test_that("a list in a play is NA with a warning and changes no other row", {
   want$play_period[2] <- NA
   expect_identical(got, want)
 })
+
+test_that("the season's name is its English text, sent as text or in both languages", {
+  # captured 2026-12-26: seasonName and seasonAbbrev came as {"ru": ..., "en": ...}
+  raw <- vtb_body("league_seasons_vtb.json")
+  seasons <- function(r) .vtb_finish(.vtb_shapers$vtb_league_seasons(r), "vtb_league_seasons")
+  want <- seasons(raw)
+  expect_identical(want$season_name[1], "Season 2026/2027")
+  both <- raw
+  for (n in seq_along(both$data)) {
+    both$data[[n]]$seasonName <- list(ru = "\u0421\u0435\u0437\u043e\u043d", en = raw$data[[n]]$seasonName)
+    both$data[[n]]$seasonAbbrev <- list(ru = raw$data[[n]]$seasonAbbrev, en = raw$data[[n]]$seasonAbbrev)
+  }
+  expect_no_warning(got <- seasons(both))
+  expect_identical(got, want)
+})

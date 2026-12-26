@@ -133,10 +133,13 @@ the sections below.
       whole number is `NA`, with a warning.
     * `vtb_infobasket_pbp()` and `vtb_infobasket_game_staff()` find the player and the team when the feed sends ids as text
       or with decimals (`"12"`, `"12.0"`, `12.0`).
+    * In the FIBA functions a whole number sent as text with a decimal (`"12.0"`) is that number.
     * When reading a body fails in `aba_*()`, `acb_*()`, `fiba_*()`, `nbl_rosetta_*()`, `sportpress_*()` or `tbf_*()`, the
       frame with zero rows now comes with a warning.
     * `nbl_rosetta_next_matches()` gives the division and conference of an NBL1 team by name (`"South Men"`) instead of as
       JSON text.
+* `vtb_league_seasons()` gives the English season name and abbreviation as text again. The league's API now sends each in
+  Russian and English, and the columns held the JSON text of both.
 * `acb_competition_current()`, `acb_competition_editions()`, `acb_competition_rounds()` and `acb_competition_weeks()`
   return the Liga when no `competition_ids` is given. ACB's API answers an empty list without an id, so they returned
   nothing by default.

@@ -831,7 +831,7 @@
   vtb_league_seasons = function(raw) {
     lapply(.vtb_league_data(raw), function(r) {
       list(season = .vtb_g(r, "season"), league = .vtb_g(r, "league"), is_current = .vtb_g(r, "isCurrent"),
-           season_name = .vtb_g(r, "seasonName"), season_abbrev = .vtb_g(r, "seasonAbbrev"))
+           season_name = .vtb_en(r[["seasonName"]]), season_abbrev = .vtb_en(r[["seasonAbbrev"]]))
     })
   },
   vtb_league_matches = function(raw) lapply(.vtb_league_data(raw), .vtb_match_row)
@@ -856,6 +856,10 @@
   d <- .vtb_obj(value)
   stats::setNames(list(.vtb_g(d, "en"), .vtb_g(d, "ru")), paste0(name, c("_en", "_ru")))
 }
+
+#' The English text of `{"en": a, "ru": b}`; text alone as sent (the seasons route sent it so until autumn 2026).
+#' @noRd
+.vtb_en <- function(x) (if (.vtb_is_obj(x)) x[["en"]] %||% x[["ru"]]) %||% x %||% NA
 
 .vtb_side <- function(competitor, side) {
   .vtb_merge(
