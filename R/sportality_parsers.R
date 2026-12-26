@@ -348,9 +348,7 @@
         row <- .sportality_merge(row, .sportality_flatten(stats::setNames(list(v), k)))
       }
     }
-    for (key in grep("_score$", names(row), value = TRUE)) { # "" or "N/A" before the game is played
-      if (identical(row[[key]], "") || identical(row[[key]], "N/A")) row[key] <- list(NULL)
-    }
+    for (key in grep("_score$", names(row), value = TRUE)) row[key] <- list(.sportality_blank(row[[key]]))
     rows[[length(rows) + 1L]] <- row
   }
   .sportality_finish(.sportality_frame(rows), schema)

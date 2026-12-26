@@ -133,9 +133,8 @@ the sections below.
   round says which rounds it has. `lba_box_score()` lists a player who changed clubs once when the two clubs meet, for the
   club whose points and minutes prove it. A 403 is not retried.
 * `sportality_pbp()` reads a game in which a team rebound names a player of the other team (the name is dropped) or a play was
-  entered after the game-end line. `sportality_schedule()` reads fixtures without a date, the score of an unplayed game is
-  `NA`, and the season directory is read under its new key. `team_number` and `pno` of `sportality_player_box()` moved next to
-  `pos`.
+  entered after the game-end line. `sportality_schedule()` reads fixtures without a date, and the season directory is read
+  under its new key. `team_number` and `pno` of `sportality_player_box()` moved next to `pos`.
 * An HTTP 400 or 422 of the KBL and EASL servers is `hoopR_bad_request`, as in most other families. It was
   `hoopR_asset_fetch`.
 * In most international families an answer that is only an error code and a message is refused as that HTTP status would be,
