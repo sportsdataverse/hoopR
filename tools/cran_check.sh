@@ -53,7 +53,7 @@ for half in no-tests no-examples; do
   echo
   echo "== $half =="
   grep -E '^Status:' "$out/$half.log" || { echo "did not finish; see $out/$half.log"; status=1; }
-  grep -E '(NOTE|WARNING|ERROR)$' "$out/$half.log" || true
+  grep -E '^\*.*(NOTE|WARNING|ERROR)$' "$out/$half.log" || true
 done
 echo
 echo "== tests =="
