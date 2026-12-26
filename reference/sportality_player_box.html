@@ -159,7 +159,7 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">sportality_player_box</span><span class="op">(</span>game_uuid <span class="op">=</span> <span class="st">"c4hh5nig6t"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── Basketligaen Player Box Score from basketligaen.dk ─────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 05:07:34 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 06:15:12 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 28 × 34</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    team_side row_type player_id team_id team_name    period full_name first_name</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     </span>
@@ -174,12 +174,11 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> home      player     2<span style="text-decoration: underline;">385</span>172      <span style="color: #BB0000;">NA</span> Holbæk-Sten…      0 Malthe A… Malthe    </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> home      player     2<span style="text-decoration: underline;">778</span>538      <span style="color: #BB0000;">NA</span> Holbæk-Sten…      0 Caden Fry Caden     </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 18 more rows</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 26 more variables: last_name &lt;chr&gt;, nr &lt;int&gt;, pos &lt;chr&gt;, mins &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   pts &lt;int&gt;, fg &lt;chr&gt;, fg_perc &lt;dbl&gt;, `2_p` &lt;chr&gt;, `2_p_perc` &lt;dbl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   `3_p` &lt;chr&gt;, `3_p_perc` &lt;dbl&gt;, ft &lt;chr&gt;, ft_perc &lt;dbl&gt;, off &lt;int&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   def &lt;int&gt;, reb &lt;int&gt;, ast &lt;int&gt;, to &lt;int&gt;, stl &lt;int&gt;, blk &lt;int&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   blkr &lt;int&gt;, pf &lt;int&gt;, f_on &lt;int&gt;, plus_minus &lt;int&gt;, team_number &lt;int&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   pno &lt;int&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 26 more variables: last_name &lt;chr&gt;, nr &lt;int&gt;, pos &lt;chr&gt;, team_number &lt;int&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   pno &lt;int&gt;, mins &lt;chr&gt;, pts &lt;int&gt;, fg &lt;chr&gt;, fg_perc &lt;dbl&gt;, `2_p` &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   `2_p_perc` &lt;dbl&gt;, `3_p` &lt;chr&gt;, `3_p_perc` &lt;dbl&gt;, ft &lt;chr&gt;, ft_perc &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   off &lt;int&gt;, def &lt;int&gt;, reb &lt;int&gt;, ast &lt;int&gt;, to &lt;int&gt;, stl &lt;int&gt;, blk &lt;int&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   blkr &lt;int&gt;, pf &lt;int&gt;, f_on &lt;int&gt;, plus_minus &lt;int&gt;</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

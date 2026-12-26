@@ -46,7 +46,7 @@ lists every function in this family.
 # \donttest{
   try(sportality_player_box(game_uuid = "c4hh5nig6t"))
 #> ── Basketligaen Player Box Score from basketligaen.dk ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 05:07:34 UTC
+#> ℹ Data updated: 2026-12-26 06:15:12 UTC
 #> # A tibble: 28 × 34
 #>    team_side row_type player_id team_id team_name    period full_name first_name
 #>    <chr>     <chr>        <int>   <int> <chr>         <int> <chr>     <chr>     
@@ -61,11 +61,10 @@ lists every function in this family.
 #>  9 home      player     2385172      NA Holbæk-Sten…      0 Malthe A… Malthe    
 #> 10 home      player     2778538      NA Holbæk-Sten…      0 Caden Fry Caden     
 #> # ℹ 18 more rows
-#> # ℹ 26 more variables: last_name <chr>, nr <int>, pos <chr>, mins <chr>,
-#> #   pts <int>, fg <chr>, fg_perc <dbl>, `2_p` <chr>, `2_p_perc` <dbl>,
-#> #   `3_p` <chr>, `3_p_perc` <dbl>, ft <chr>, ft_perc <dbl>, off <int>,
-#> #   def <int>, reb <int>, ast <int>, to <int>, stl <int>, blk <int>,
-#> #   blkr <int>, pf <int>, f_on <int>, plus_minus <int>, team_number <int>,
-#> #   pno <int>
+#> # ℹ 26 more variables: last_name <chr>, nr <int>, pos <chr>, team_number <int>,
+#> #   pno <int>, mins <chr>, pts <int>, fg <chr>, fg_perc <dbl>, `2_p` <chr>,
+#> #   `2_p_perc` <dbl>, `3_p` <chr>, `3_p_perc` <dbl>, ft <chr>, ft_perc <dbl>,
+#> #   off <int>, def <int>, reb <int>, ast <int>, to <int>, stl <int>, blk <int>,
+#> #   blkr <int>, pf <int>, f_on <int>, plus_minus <int>
 # }
 ```

@@ -162,16 +162,18 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 druga.aba-liga.com), keyless, with no bot wall.
-www.aba-liga.com/robots.txt is the single line <code>User-agent: *</code> (nothing disallowed, no Crawl-delay) and druga has
-no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.</p>
+No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder <code><a href="aba_shots.html">aba_shots()</a></code>,
+<code><a href="aba_score_flow.html">aba_score_flow()</a></code> and <code><a href="aba_score_difference.html">aba_score_difference()</a></code> read (robots.txt read 2026-12-25).</p>
 <p>Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 minute-by-minute score from 2017-18 (earlier games answer an empty pbp and <code>hoopR_no_data</code> for the helpers). A
 game is keyed by (game_no, season, league_id): game_no restarts at 1 for every season and league. Team and player
 ids are global; the calendar carries club names only. Club names are the club's CURRENT name on every season:
 join on team_id.</p>
 <p>Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-add up to the final score, raises <code>hoopR_asset_fetch</code>, as does a page for another game, season or league than
-asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+add up to the final score, raises <code>hoopR_asset_fetch</code> (when only the site's running score or only its made shots
+miss the final score, the game is served and <code><a href="aba_pbp.html">aba_pbp()</a></code> warns), as does a page for another game, season or league
+than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 page first (one extra request) and checks the helper against it.</p>
 <p>Times: <code>CET</code> means Central European wall-clock time including summer time (the label never changes); ABA League 2
 prints <code>Local time</code>. Officials appear by name only; the player bio (birth date and place, nationality) is the
@@ -206,7 +208,7 @@ game, season or league, an unfinished game, a helper that does not belong to the
 <span class="r-in"><span>  <span class="co"># Interactive only: parsing the box-score page takes 2-4 s.</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">aba_box_teams</span><span class="op">(</span>game_no <span class="op">=</span> <span class="fl">6</span>, season <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── ABA League Team Box ────────────────────────────────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 04:56:12 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 06:02:58 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 2 × 34</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   game_no season league_id league side  team_id team_name  minutes points fg_pct</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
@@ -217,7 +219,7 @@ game, season or league, an unfinished game, a helper that does not belong to the
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ft_pct &lt;dbl&gt;, reb_def &lt;int&gt;, reb_off &lt;int&gt;, reb_tot &lt;int&gt;, assists &lt;int&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   steals &lt;int&gt;, turnovers &lt;int&gt;, blocks &lt;int&gt;, blocks_against &lt;int&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   fouls &lt;int&gt;, fouls_drawn &lt;int&gt;, pts_paint &lt;int&gt;, pts_second_chance &lt;int&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   pts_fast_break &lt;int&gt;, plus_minus &lt;int&gt;, valuation &lt;int&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   pts_fast_break &lt;int&gt;, plus_minus &lt;dbl&gt;, valuation &lt;int&gt;</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

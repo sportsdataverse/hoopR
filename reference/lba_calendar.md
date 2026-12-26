@@ -1,16 +1,16 @@
 # **Get LBA Calendar**
 
-Games of one round of a championship: teams, score, venue, referees and
-broadcasters.
+Games of one round of a championship, or of one stage of its playoffs:
+teams, score, venue, referees and broadcasters.
 
 Endpoint:
 `GET https://www.legabasket.it/api/championships/get-championships-calendar-by-id`
-(`id=<championship_id>&d=<round>`)
+(`id=<championship_id>&d=<round>&ph_id=<stage>`)
 
 ## Usage
 
 ``` r
-lba_calendar(championship_id, round = NULL)
+lba_calendar(championship_id, round = NULL, stage = NULL)
 ```
 
 ## Arguments
@@ -22,8 +22,18 @@ lba_calendar(championship_id, round = NULL)
 
 - round:
 
-  Round number (day_serial, 1, 2, ...). Omitted = the current round (the
-  last played for a finished championship).
+  Round number (`day_serial`; 1, 2, ..., and 2001 = quarterfinals game
+  1, 3001 = semifinals game 1, 4001 = finals game 1 in the playoffs).
+  Omitted = the current round. A finished championship has none
+  (`hoopR_no_data`, which lists the rounds and stages). The 2023-24
+  playoffs number the games of every stage from 1, so a round needs its
+  stage there (`hoopR_asset_fetch` without).
+
+- stage:
+
+  Stage of the playoffs: 5 = quarterfinals, 6 = semifinals, 7 = finals.
+  Without a round: all of its games. Omitted: the round alone decides,
+  and a round that several stages share needs a stage.
 
 ## Value
 
@@ -51,7 +61,7 @@ lists every function in this family.
 # \donttest{
   try(lba_calendar(championship_id = 602, round = 1))
 #> ── LBA Calendar from legabasket.it ────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 05:00:52 UTC
+#> ℹ Data updated: 2026-12-26 06:08:30 UTC
 #> # A tibble: 8 × 38
 #>   season game_id game_status championship_id championships_day_id  year number
 #>    <int>   <int> <chr>                 <int>                <int> <int>  <int>

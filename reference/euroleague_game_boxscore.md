@@ -56,7 +56,8 @@ The live API's codes are space-padded fixed-width strings
 answer is an **empty 200 body**, returned as a zero-row tibble with the
 documented columns (not an error). A 404 raises `hoopR_no_data`, a 400 /
 422 `hoopR_invalid_request`, any other failure `hoopR_fetch_error` (all
-inherit `hoopR_error`).
+inherit `hoopR_error`). Requests to EuroLeague are at least four seconds
+apart, over both hosts.
 
 ## See also
 
@@ -72,7 +73,7 @@ lists every function in this family.
     box[box$row_type == "player", c("team", "player", "minutes", "points", "valuation")]
   })
 #> ── EuroLeague game box score from live.euroleague.net ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 04:59:22 UTC
+#> ℹ Data updated: 2026-12-26 06:06:11 UTC
 #> # A tibble: 24 × 5
 #>    team  player                minutes points valuation
 #>    <chr> <chr>                 <chr>    <int>     <int>

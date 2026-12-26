@@ -17,7 +17,7 @@ sportality_ssgt_provider(ssgt_uuid)
 
   (required) ssgt uuid: one season + series + game type, e.g. xs07bd3fmp
   = 2026/2027 regular season. Directory: `/statistics-v2/layout-info`
-  `seasonSeriesGameTypeTeams[].ssgtUuid`.
+  `originalSeasonSeriesGameTypeTeams[].ssgtUuid`.
 
 ## Value
 

@@ -165,16 +165,18 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 druga.aba-liga.com), keyless, with no bot wall.
-www.aba-liga.com/robots.txt is the single line <code>User-agent: *</code> (nothing disallowed, no Crawl-delay) and druga has
-no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.</p>
+No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder <code><a href="aba_shots.html">aba_shots()</a></code>,
+<code>aba_score_flow()</code> and <code><a href="aba_score_difference.html">aba_score_difference()</a></code> read (robots.txt read 2026-12-25).</p>
 <p>Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 minute-by-minute score from 2017-18 (earlier games answer an empty pbp and <code>hoopR_no_data</code> for the helpers). A
 game is keyed by (game_no, season, league_id): game_no restarts at 1 for every season and league. Team and player
 ids are global; the calendar carries club names only. Club names are the club's CURRENT name on every season:
 join on team_id.</p>
 <p>Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-add up to the final score, raises <code>hoopR_asset_fetch</code>, as does a page for another game, season or league than
-asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+add up to the final score, raises <code>hoopR_asset_fetch</code> (when only the site's running score or only its made shots
+miss the final score, the game is served and <code><a href="aba_pbp.html">aba_pbp()</a></code> warns), as does a page for another game, season or league
+than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 page first (one extra request) and checks the helper against it.</p>
 <p>Times: <code>CET</code> means Central European wall-clock time including summer time (the label never changes); ABA League 2
 prints <code>Local time</code>. Officials appear by name only; the player bio (birth date and place, nationality) is the

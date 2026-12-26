@@ -4,18 +4,42 @@ Endpoint: GET https://live.euroleague.net/api/PlayByPlay?gamecode={game_code}&am
 The body carries one array per period (FirstQuarter, SecondQuarter,
 ThirdQuarter, ForthQuarter (sic), ExtraTime) beside the two team names
 and codes. The arrays are unrolled in game order with a leading quarter
-column (1-4; 5 for every overtime period, which the body does not split
-further) and the team_a / team_b / code_team_a / code_team_b header
+column (1-4; 5 for the first overtime, 6 for the second and so on: the body
+holds them all in ExtraTime) and the team_a / team_b / code_team_a / code_team_b header
 fields repeated on every row. Team A is the home side as measured on one
-game."><meta property="og:description" content="Get the play-by-play of one game from the live API, one row per play.
+game.
+clock / clock_seconds are the time left in the period; markertime stays
+as the feed sends it. The two differ in older seasons. In EuroCup up to
+2014-15 the minute of markertime does not move after the first period
+(10:ss), and in both competitions a play on the exact minute prints one
+minute too high (01:00 for the last second of a period) up to 2015-16, and
+on a few plays since, so the minute is read from minute. NA where the feed
+does not settle the time: rows without one (BP, EP, EG, ND), a play on
+the exact minute that the plays around it do not place (in a live game, until
+a later play does), and every row of a game recorded without seconds (up to
+2010-11, some later). The time is the one the scorer recorded: where the
+scorer's clock stood still or plays were entered late, many plays share one
+second."><meta property="og:description" content="Get the play-by-play of one game from the live API, one row per play.
 Endpoint: GET https://live.euroleague.net/api/PlayByPlay?gamecode={game_code}&amp;amp;seasoncode={season_code}
 The body carries one array per period (FirstQuarter, SecondQuarter,
 ThirdQuarter, ForthQuarter (sic), ExtraTime) beside the two team names
 and codes. The arrays are unrolled in game order with a leading quarter
-column (1-4; 5 for every overtime period, which the body does not split
-further) and the team_a / team_b / code_team_a / code_team_b header
+column (1-4; 5 for the first overtime, 6 for the second and so on: the body
+holds them all in ExtraTime) and the team_a / team_b / code_team_a / code_team_b header
 fields repeated on every row. Team A is the home side as measured on one
-game."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/themes/hoopR_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-rWaW68xCPlDZZOQfwjPGF.js"></script><script>
+game.
+clock / clock_seconds are the time left in the period; markertime stays
+as the feed sends it. The two differ in older seasons. In EuroCup up to
+2014-15 the minute of markertime does not move after the first period
+(10:ss), and in both competitions a play on the exact minute prints one
+minute too high (01:00 for the last second of a period) up to 2015-16, and
+on a few plays since, so the minute is read from minute. NA where the feed
+does not settle the time: rows without one (BP, EP, EG, ND), a play on
+the exact minute that the plays around it do not place (in a live game, until
+a later play does), and every row of a game recorded without seconds (up to
+2010-11, some later). The time is the one the scorer recorded: where the
+scorer's clock stood still or plays were entered late, many plays share one
+second."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/themes/hoopR_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-rWaW68xCPlDZZOQfwjPGF.js"></script><script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
 </script></head><body>
@@ -139,10 +163,22 @@ game."><meta property="og:image" content="https://raw.githubusercontent.com/spor
 <p>The body carries one array per period (<code>FirstQuarter</code>, <code>SecondQuarter</code>,
 <code>ThirdQuarter</code>, <code>ForthQuarter</code> (sic), <code>ExtraTime</code>) beside the two team names
 and codes. The arrays are unrolled in game order with a leading <code>quarter</code>
-column (1-4; 5 for every overtime period, which the body does not split
-further) and the <code>team_a</code> / <code>team_b</code> / <code>code_team_a</code> / <code>code_team_b</code> header
+column (1-4; 5 for the first overtime, 6 for the second and so on: the body
+holds them all in <code>ExtraTime</code>) and the <code>team_a</code> / <code>team_b</code> / <code>code_team_a</code> / <code>code_team_b</code> header
 fields repeated on every row. Team A is the home side as measured on one
 game.</p>
+<p><code>clock</code> / <code>clock_seconds</code> are the time left in the period; <code>markertime</code> stays
+as the feed sends it. The two differ in older seasons. In EuroCup up to
+2014-15 the minute of <code>markertime</code> does not move after the first period
+(<code>10:ss</code>), and in both competitions a play on the exact minute prints one
+minute too high (<code>01:00</code> for the last second of a period) up to 2015-16, and
+on a few plays since, so the minute is read from <code>minute</code>. <code>NA</code> where the feed
+does not settle the time: rows without one (<code>BP</code>, <code>EP</code>, <code>EG</code>, <code>ND</code>), a play on
+the exact minute that the plays around it do not place (in a live game, until
+a later play does), and every row of a game recorded without seconds (up to
+2010-11, some later). The time is the one the scorer recorded: where the
+scorer's clock stood still or plays were entered late, many plays share one
+second.</p>
     </div>
 
     <div class="section level2">
@@ -182,7 +218,8 @@ and snake_case columns, one row per sportsdataverse-py row.</p>
 answer is an <strong>empty 200 body</strong>, returned as a zero-row tibble with the
 documented columns (not an error). A 404 raises <code>hoopR_no_data</code>, a 400 / 422
 <code>hoopR_invalid_request</code>, any other failure <code>hoopR_fetch_error</code> (all inherit
-<code>hoopR_error</code>).</p>
+<code>hoopR_error</code>). Requests to EuroLeague are at least four seconds apart, over
+both hosts.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

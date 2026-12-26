@@ -142,12 +142,15 @@ in full in the sections below.
   (`MINUTE_MARKER`), and
   [`acb_standings()`](https://hoopR.sportsdataverse.org/reference/acb_standings.md)
   is in table order.
-- An HTTP 204 or 205 is a frame with zero rows in `acb_*()` and
-  `scb_*()` (a game outside a playoff series, a box score before
-  2002-03), `feb_*()`, `ibba_*()`, `sportpress_*()`, `genius_*()`,
-  `nbl_rosetta_*()` and `atrium_*()` with its league functions such as
+- An HTTP 204 or 205 to a data request is a frame with zero rows in
+  `acb_*()` and `scb_*()` (a game outside a playoff series, a box score
+  before 2002-03), `feb_*()`, `ibba_*()`, `sportpress_*()`,
+  `genius_*()`, `nbl_rosetta_*()` and `atrium_*()` with its league
+  functions such as
   [`nbl1_schedule()`](https://hoopR.sportsdataverse.org/reference/nbl1_competition.md),
-  not an error.
+  not an error. For what a request needs first (the Atrium season list,
+  the FEB token page, the SCB key page, the BNXT game lookup) it stays
+  an error.
 - A bot-check page is refused at once (`hoopR_asset_fetch`), under any
   HTTP status, instead of being asked for again.
 - The international parsers name each JSON field once per session
@@ -188,6 +191,44 @@ in full in the sections below.
 - [`easl_pbp()`](https://hoopR.sportsdataverse.org/reference/easl_pbp.md)
   gains `clock` and `clock_seconds`, the time left in the period. The
   server sends it since late 2026.
+- `aba_*()` match functions read games they refused: double overtimes, a
+  team +/- with a decimal or in scientific notation, a player row
+  without paint, second-chance and fast-break points, no “game finished”
+  line, or a wrong running score while every play is there.
+  [`aba_pbp()`](https://hoopR.sportsdataverse.org/reference/aba_pbp.md)
+  warns when the site’s running score or made shots miss the final
+  score. `plus_minus` of
+  [`aba_box_teams()`](https://hoopR.sportsdataverse.org/reference/aba_box_teams.md)
+  is a double, and calls in a row for one game parse its page once.
+  [`aba_calendar()`](https://hoopR.sportsdataverse.org/reference/aba_calendar.md)
+  and
+  [`aba_standings()`](https://hoopR.sportsdataverse.org/reference/aba_standings.md)
+  read canceled games, forfeits and provisional tables. Requests are at
+  least 2 seconds apart, as the sites ask.
+- [`euroleague_game_pbp()`](https://hoopR.sportsdataverse.org/reference/euroleague_game_pbp.md)
+  gains `clock` and `clock_seconds`, the time left in the period, and
+  numbers each overtime (`quarter` 5, 6, 7; all were 5). `round` of
+  [`euroleague_game_header()`](https://hoopR.sportsdataverse.org/reference/euroleague_game_header.md)
+  is an integer. Requests are 4 seconds apart over both hosts, and an
+  error sent with HTTP 200 is refused.
+- [`lba_calendar()`](https://hoopR.sportsdataverse.org/reference/lba_calendar.md)
+  takes a `stage` of the playoffs (5 quarterfinals, 6 semifinals, 7
+  finals) and reads playoff rounds (2001 = game 1 of the quarterfinals).
+  A round that several stages share needs its stage, and a finished
+  championship without a round says which rounds it has.
+  [`lba_box_score()`](https://hoopR.sportsdataverse.org/reference/lba_box_score.md)
+  lists a player who changed clubs once when the two clubs meet, for the
+  club whose points and minutes prove it; one who did not play is left
+  out, and a game that proves neither club is refused. A 403 is not
+  retried.
+- [`sportality_pbp()`](https://hoopR.sportsdataverse.org/reference/sportality_pbp.md)
+  reads a game in which a team rebound names a player of the other team
+  (the name is dropped) or a play was entered after the game-end line.
+  [`sportality_schedule()`](https://hoopR.sportsdataverse.org/reference/sportality_schedule.md)
+  reads fixtures without a date, and the season directory is read under
+  its new key. `team_number` and `pno` of
+  [`sportality_player_box()`](https://hoopR.sportsdataverse.org/reference/sportality_player_box.md)
+  moved next to `pos`.
 - An HTTP 400 or 422 of the KBL and EASL servers is `hoopR_bad_request`,
   as in most other families. It was `hoopR_asset_fetch`.
 - In most international families an answer that is only an error code

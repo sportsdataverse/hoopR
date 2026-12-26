@@ -159,9 +159,14 @@ wire). Game and player ids are global; team ids are re-issued every season (join
 club_id); a championship id is one season AND one phase (Regular Season and Play Off differ).</p></li>
 <li><p>Play-by-play starts in 2017-18 and changes shape in 2019-20 (pixel frame to court percent) and 2021-22; see
 lba_pbp. Box scores reach back to 1995-96, where the period scores were not recorded (0 means missing).</p></li>
+<li><p>Running score: the plays carry none from 2017-18 to 2019-20, only scoring plays carry it in 2020-21 and 2021-22,
+and nearly every play does from 2022-23.</p></li>
+<li><p>Box scores: the site can list a player who changed clubs for both when they meet. lba_box_score lists them once,
+for the club whose points and minutes add up only with them, and raises <code>hoopR_asset_fetch</code> when they do not
+prove it. One who did not play is left out.</p></li>
 <li><p>Errors are classed conditions, all inheriting <code>hoopR_error</code>: <code>hoopR_no_data</code> (HTTP 404, or a body with no rows:
 an unknown season, a play-by-play before 2017-18, standings of a finished championship without a round),
-<code>hoopR_bad_request</code> (a season that is not an END year, a bad choice, HTTP 400 / 422) and <code>hoopR_asset_fetch</code>
+<code>hoopR_bad_request</code> (a season that is not an END year, a bad stage or choice, HTTP 400 / 422) and <code>hoopR_asset_fetch</code>
 (any other non-2xx, a connection failure after retries, an empty / non-JSON / error-shaped 200, a game that is
 not final on the box score, play-by-play and shot routes, a truncated page, or a body for another season,
 championship, game, team, player, round or category than the one asked for). An unknown id is HTTP 500, which
@@ -177,7 +182,7 @@ is not retried. A body the parser finds no rows in gives a zero-row tibble with 
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">lba_championships</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2027</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── LBA Championships from legabasket.it ───────────────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 05:00:54 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 06:08:32 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 14</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   season championship_id  year name                  status championship_type_id</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>

@@ -56,18 +56,27 @@ article.
   back to 1995-96, where the period scores were not recorded (0 means
   missing).
 
+- Running score: the plays carry none from 2017-18 to 2019-20, only
+  scoring plays carry it in 2020-21 and 2021-22, and nearly every play
+  does from 2022-23.
+
+- Box scores: the site can list a player who changed clubs for both when
+  they meet. lba_box_score lists them once, for the club whose points
+  and minutes add up only with them, and raises `hoopR_asset_fetch` when
+  they do not prove it. One who did not play is left out.
+
 - Errors are classed conditions, all inheriting `hoopR_error`:
   `hoopR_no_data` (HTTP 404, or a body with no rows: an unknown season,
   a play-by-play before 2017-18, standings of a finished championship
   without a round), `hoopR_bad_request` (a season that is not an END
-  year, a bad choice, HTTP 400 / 422) and `hoopR_asset_fetch` (any other
-  non-2xx, a connection failure after retries, an empty / non-JSON /
-  error-shaped 200, a game that is not final on the box score,
-  play-by-play and shot routes, a truncated page, or a body for another
-  season, championship, game, team, player, round or category than the
-  one asked for). An unknown id is HTTP 500, which is not retried. A
-  body the parser finds no rows in gives a zero-row tibble with these
-  columns.
+  year, a bad stage or choice, HTTP 400 / 422) and `hoopR_asset_fetch`
+  (any other non-2xx, a connection failure after retries, an empty /
+  non-JSON / error-shaped 200, a game that is not final on the box
+  score, play-by-play and shot routes, a truncated page, or a body for
+  another season, championship, game, team, player, round or category
+  than the one asked for). An unknown id is HTTP 500, which is not
+  retried. A body the parser finds no rows in gives a zero-row tibble
+  with these columns.
 
 ## See also
 
@@ -80,7 +89,7 @@ lists every function in this family.
 # \donttest{
   try(lba_championships(season = 2027))
 #> ── LBA Championships from legabasket.it ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 05:00:54 UTC
+#> ℹ Data updated: 2026-12-26 06:08:32 UTC
 #> # A tibble: 1 × 14
 #>   season championship_id  year name                  status championship_type_id
 #>    <int>           <int> <int> <chr>                  <int>                <int>

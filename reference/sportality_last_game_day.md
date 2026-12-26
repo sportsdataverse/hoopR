@@ -48,8 +48,18 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(sportality_last_game_day())
-#> Error in sportality_last_game_day() : 
-#>   www.basketligaen.dk/api/statistics-v2/layout-info: 0 ssgts in the body,
-#> expected the 40+ of 25 seasons.
+#> ── Basketligaen Last Game Day from basketligaen.dk ────────────── hoopR 3.2.0 ──
+#> ℹ Data updated: 2026-12-26 06:15:10 UTC
+#> # A tibble: 1 × 39
+#>   game_uuid  start_date_time  state overtime shootout ssgt_uuid home_team_status
+#>   <chr>      <chr>            <chr> <lgl>    <chr>    <chr>     <chr>           
+#> 1 m1yepyzudv 2026-12-19T13:0… post… FALSE    NA       xs07bd3f… WIN             
+#> # ℹ 32 more variables: home_team_uuid <chr>, home_team_owner_instance_id <chr>,
+#> #   home_team_code <chr>, home_team_names_code <chr>,
+#> #   home_team_names_short <chr>, home_team_names_long <chr>,
+#> #   home_team_names_full <chr>, home_team_names_code_site <chr>,
+#> #   home_team_names_short_site <chr>, home_team_names_full_site <chr>,
+#> #   home_team_names_long_site <chr>, home_team_score <int>,
+#> #   home_team_icon <chr>, away_team_status <chr>, away_team_uuid <chr>, …
 # }
 ```

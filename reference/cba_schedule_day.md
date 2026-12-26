@@ -45,7 +45,7 @@ lists every function in this family.
 # \donttest{
   try(cba_schedule_day(day = "2025-12-12"))
 #> ── CBA Schedule Day from data-server.cbaleague.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 04:57:24 UTC
+#> ℹ Data updated: 2026-12-26 06:04:13 UTC
 #> # A tibble: 1 × 28
 #>   home_team_id home_team_logo      home_team_lose home_team_name home_team_score
 #>          <int> <chr>                        <int> <chr>                    <int>

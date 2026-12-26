@@ -281,21 +281,21 @@ rs_2026 |>
 #> # A tibble: 15 × 8
 #>    player_name          team_abbreviation    gp   min  rapm adj_rapm   bpm   war
 #>    <chr>                <chr>             <int> <dbl> <dbl>    <dbl> <dbl> <dbl>
-#>  1 Shai Gilgeous-Alexa… OKC                  68  2261  7.01     8.09 11.1   22.4
-#>  2 Dyson Daniels        ATL                  76  2523  5.21     4.73  1.5   20.3
-#>  3 Derrick White        BOS                  77  2623  4.97     4.97  3.39  19.2
-#>  4 Kawhi Leonard        LAC                  65  2087  6.4      6.19  5.84  18.7
-#>  5 Victor Wembanyama    SAS                  64  1867  7.01     7.69  7.88  18.6
-#>  6 Chet Holmgren        OKC                  69  1997  6.41     6.2   3.7   18.5
-#>  7 Nikola Jokić         DEN                  65  2265  5.26     7.5  14.0   18.3
-#>  8 Amen Thompson        HOU                  79  2954  3.77     3.73  3.05  18.1
-#>  9 Bam Adebayo          MIA                  73  2363  4.6      4.9   0.8   17.6
-#> 10 Julian Champagnie    SAS                  82  2267  4.46     3.67  0.73  16.3
-#> 11 Donovan Mitchell     CLE                  70  2341  4.08     4.47  4.55  15.9
-#> 12 Donte DiVincenzo     MIN                  82  2497  3.46     3.07  1.31  15.2
-#> 13 Cade Cunningham      DET                  64  2172  4.35     4.49  6.61  15.1
-#> 14 Nickeil Alexander-W… ATL                  78  2603  2.93     2.02  0.67  14.4
-#> 15 OG Anunoby           NYK                  67  2226  3.93     3.41  1.34  14.2
+#>  1 Shai Gilgeous-Alexa… OKC                  68  2261  7.01     8.09 11.1  11.2 
+#>  2 Dyson Daniels        ATL                  76  2523  5.21     4.73  1.5  10.2 
+#>  3 Derrick White        BOS                  77  2623  4.97     4.97  3.39  9.58
+#>  4 Kawhi Leonard        LAC                  65  2087  6.4      6.19  5.84  9.34
+#>  5 Victor Wembanyama    SAS                  64  1867  7.01     7.69  7.88  9.33
+#>  6 Chet Holmgren        OKC                  69  1997  6.41     6.2   3.7   9.26
+#>  7 Nikola Jokić         DEN                  65  2265  5.26     7.5  14.0   9.13
+#>  8 Amen Thompson        HOU                  79  2954  3.77     3.73  3.05  9.07
+#>  9 Bam Adebayo          MIA                  73  2363  4.6      4.9   0.8   8.79
+#> 10 Julian Champagnie    SAS                  82  2267  4.46     3.67  0.73  8.13
+#> 11 Donovan Mitchell     CLE                  70  2341  4.08     4.47  4.55  7.93
+#> 12 Donte DiVincenzo     MIN                  82  2497  3.46     3.07  1.31  7.6 
+#> 13 Cade Cunningham      DET                  64  2172  4.35     4.49  6.61  7.57
+#> 14 Nickeil Alexander-W… ATL                  78  2603  2.93     2.02  0.67  7.22
+#> 15 OG Anunoby           NYK                  67  2226  3.93     3.41  1.34  7.11
 ```
 
 Read the leaderboard as tiers, not a strict ranking (see the uncertainty

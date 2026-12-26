@@ -6,7 +6,7 @@ Endpoint: GET https://live.euroleague.net/api/Points?gamecode={game_code}&amp;am
 Points is the shot-chart source: one row per field-goal attempt
 (id_action 2FGM / 2FGA / 3FGM / 3FGA) and per made free throw
 (FTM), with coord_x / coord_y, zone, the fastbreak /
-second_chance / points_off_turnover flags, the running score
+second_chance / points_off_turnover flags (set on makes only), the running score
 (points_a / points_b), minute, the game clock (console) and a utc
 timestamp. Team A is the home side as measured on one game."><meta property="og:description" content="Get the shot chart of one game from the live API: one row per made / missed
 field goal and per made free throw, with coord_x / coord_y in centimeters
@@ -15,7 +15,7 @@ Endpoint: GET https://live.euroleague.net/api/Points?gamecode={game_code}&amp;am
 Points is the shot-chart source: one row per field-goal attempt
 (id_action 2FGM / 2FGA / 3FGM / 3FGA) and per made free throw
 (FTM), with coord_x / coord_y, zone, the fastbreak /
-second_chance / points_off_turnover flags, the running score
+second_chance / points_off_turnover flags (set on makes only), the running score
 (points_a / points_b), minute, the game clock (console) and a utc
 timestamp. Team A is the home side as measured on one game."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/themes/hoopR_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-rWaW68xCPlDZZOQfwjPGF.js"></script><script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
@@ -143,7 +143,7 @@ from the hoop.</strong></p>
 <p><code>Points</code> is the shot-chart source: one row per field-goal attempt
 (<code>id_action</code> <code>2FGM</code> / <code>2FGA</code> / <code>3FGM</code> / <code>3FGA</code>) and per made free throw
 (<code>FTM</code>), with <code>coord_x</code> / <code>coord_y</code>, <code>zone</code>, the <code>fastbreak</code> /
-<code>second_chance</code> / <code>points_off_turnover</code> flags, the running score
+<code>second_chance</code> / <code>points_off_turnover</code> flags (set on makes only), the running score
 (<code>points_a</code> / <code>points_b</code>), <code>minute</code>, the game clock (<code>console</code>) and a <code>utc</code>
 timestamp. Team A is the home side as measured on one game.</p>
     </div>
@@ -203,7 +203,8 @@ two, H / I three.</p></li>
 answer is an <strong>empty 200 body</strong>, returned as a zero-row tibble with the
 documented columns (not an error). A 404 raises <code>hoopR_no_data</code>, a 400 / 422
 <code>hoopR_invalid_request</code>, any other failure <code>hoopR_fetch_error</code> (all inherit
-<code>hoopR_error</code>).</p>
+<code>hoopR_error</code>). Requests to EuroLeague are at least four seconds apart, over
+both hosts.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -218,7 +219,7 @@ documented columns (not an error). A 404 raises <code>hoopR_no_data</code>, a 40
 <span class="r-in"><span>    <span class="va">shots</span><span class="op">[</span><span class="va">shots</span><span class="op">$</span><span class="va">id_action</span> <span class="op">!=</span> <span class="st">"FTM"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"team"</span>, <span class="st">"id_action"</span>, <span class="st">"coord_x"</span>, <span class="st">"coord_y"</span>, <span class="st">"zone"</span><span class="op">)</span><span class="op">]</span></span></span>
 <span class="r-in"><span>  <span class="op">}</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── EuroLeague game points (shot chart) from live.euroleague.net ────────────────</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 04:59:24 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 06:06:22 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 131 × 5</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    team  id_action coord_x coord_y zone </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>

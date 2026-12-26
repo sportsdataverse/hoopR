@@ -66,7 +66,7 @@ Other CBD Games Functions:
 ``` r
 # \donttest{
   try(cbbd_records(season = 2025, team = "Duke"))
-#> ✖ 2026-12-26 04:57:32.203094: Invalid arguments or no team records data available!
+#> ✖ 2026-12-26 06:04:21.197231: Invalid arguments or no team records data available!
 #> ✖ Args: season = 2025, team = "Duke", conference = NULL, team_id = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows

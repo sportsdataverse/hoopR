@@ -51,7 +51,8 @@ The live API's codes are space-padded fixed-width strings
 answer is an **empty 200 body**, returned as a zero-row tibble with the
 documented columns (not an error). A 404 raises `hoopR_no_data`, a 400 /
 422 `hoopR_invalid_request`, any other failure `hoopR_fetch_error` (all
-inherit `hoopR_error`).
+inherit `hoopR_error`). Requests to EuroLeague are at least four seconds
+apart, over both hosts.
 
 ## See also
 
@@ -66,11 +67,11 @@ lists every function in this family.
     euroleague_game_header(game_code = 1, season_code = "E2025")
   })
 #> ── EuroLeague game header from live.euroleague.net ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 04:59:23 UTC
+#> ℹ Data updated: 2026-12-26 06:06:14 UTC
 #> # A tibble: 1 × 44
 #>   live  round date    hour  stadium capacity team_a team_b code_team_a tv_code_a
-#>   <lgl> <chr> <chr>   <chr> <chr>   <chr>    <chr>  <chr>  <chr>       <chr>    
-#> 1 FALSE 1     30/09/… 19:45 MORACA  2110     ANADO… MACCA… IST         EFS      
+#>   <lgl> <int> <chr>   <chr> <chr>   <chr>    <chr>  <chr>  <chr>       <chr>    
+#> 1 FALSE     1 30/09/… 19:45 MORACA  2110     ANADO… MACCA… IST         EFS      
 #> # ℹ 34 more variables: code_team_b <chr>, tv_code_b <chr>, im_a <chr>,
 #> #   im_b <chr>, score_a <chr>, score_b <chr>, coach_a <chr>, coach_b <chr>,
 #> #   game_time <chr>, remaining_partial_time <chr>, wid <chr>, quarter <chr>,

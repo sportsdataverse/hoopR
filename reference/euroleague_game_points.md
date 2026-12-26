@@ -10,9 +10,10 @@ Endpoint:
 `Points` is the shot-chart source: one row per field-goal attempt
 (`id_action` `2FGM` / `2FGA` / `3FGM` / `3FGA`) and per made free throw
 (`FTM`), with `coord_x` / `coord_y`, `zone`, the `fastbreak` /
-`second_chance` / `points_off_turnover` flags, the running score
-(`points_a` / `points_b`), `minute`, the game clock (`console`) and a
-`utc` timestamp. Team A is the home side as measured on one game.
+`second_chance` / `points_off_turnover` flags (set on makes only), the
+running score (`points_a` / `points_b`), `minute`, the game clock
+(`console`) and a `utc` timestamp. Team A is the home side as measured
+on one game.
 
 ## Usage
 
@@ -79,7 +80,8 @@ The live API's codes are space-padded fixed-width strings
 answer is an **empty 200 body**, returned as a zero-row tibble with the
 documented columns (not an error). A 404 raises `hoopR_no_data`, a 400 /
 422 `hoopR_invalid_request`, any other failure `hoopR_fetch_error` (all
-inherit `hoopR_error`).
+inherit `hoopR_error`). Requests to EuroLeague are at least four seconds
+apart, over both hosts.
 
 ## See also
 
@@ -95,7 +97,7 @@ lists every function in this family.
     shots[shots$id_action != "FTM", c("team", "id_action", "coord_x", "coord_y", "zone")]
   })
 #> ── EuroLeague game points (shot chart) from live.euroleague.net ────────────────
-#> ℹ Data updated: 2026-12-26 04:59:24 UTC
+#> ℹ Data updated: 2026-12-26 06:06:22 UTC
 #> # A tibble: 131 × 5
 #>    team  id_action coord_x coord_y zone 
 #>    <chr> <chr>       <int>   <int> <chr>
