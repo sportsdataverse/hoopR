@@ -345,6 +345,23 @@ test_that("a play-by-play must end on the final score in the final period of the
   expect_error(easl_pbp(EASL_G), class = "hoopR_asset_fetch", regexp = "period table")
 })
 
+test_that("the play-by-play's clock is read, and empty on a body without one", {
+  got <- .easl_parse("pbp", easl_body("playbyplay_clock.json"))
+  want <- utils::read.csv(easl_fixture("parity", "parse_pbp_clock.csv"), colClasses = "character", na.strings = "\\N",
+                          check.names = FALSE, encoding = "UTF-8")
+  expect_identical(names(got), names(want))
+  expect_identical(nrow(got), nrow(want))
+  bad <- vapply(names(got), function(n) easl_mismatches(got[[n]], want[[n]]), numeric(1))
+  expect_identical(names(bad)[bad > 0], character())
+  expect_identical(got$clock_seconds[match("PT8M58S", got$clock)], 538L)
+  before <- easl_run_case("easl_pbp")$out
+  expect_true(all(is.na(before$clock)) && all(is.na(before$clock_seconds)))
+  expect_identical(lapply(c("PT10M", "PT0S", "PT1M2.5S"), .easl_clock_seconds), list(600L, 0L, 62L))
+  for (none in list("PT", "", NULL, 5L, NA_character_, paste0("PT", strrep("9", 5000), "M"))) {
+    expect_null(.easl_clock_seconds(none))
+  }
+})
+
 test_that("team totals and the period table must add up to the score", {
   ts <- easl_body("teamstats.json")
   ts[[1]]$statistics$points <- ts[[1]]$statistics$points + 1L
@@ -355,12 +372,12 @@ test_that("team totals and the period table must add up to the score", {
   expect_error(easl_team_box_by_period(EASL_G), class = "hoopR_asset_fetch", regexp = "period points")
 })
 
-test_that("error envelopes and error statuses are hoopR_asset_fetch; 404 is hoopR_no_data", {
+test_that("error envelopes and statuses are hoopR_asset_fetch; 400 / 422 is hoopR_bad_request, 404 hoopR_no_data", {
   envelope <- list(error = "Internal server error")
   for (status in c(200L, 400L, 422L, 500L, 403L)) {
     local_easl(list("/health" = easl_resp(envelope, status)))
     err <- tryCatch(easl_health(), hoopR_error = function(e) e)
-    expect_s3_class(err, "hoopR_asset_fetch")
+    expect_s3_class(err, if (status %in% c(400L, 422L)) "hoopR_bad_request" else "hoopR_asset_fetch")
     if (status != 200L) expect_identical(err$status, status)
   }
   local_easl(list("/standings" = easl_resp(list(message = "not found"), 404L)))
@@ -369,7 +386,7 @@ test_that("error envelopes and error statuses are hoopR_asset_fetch; 404 is hoop
   expect_error(easl_teams(), class = "hoopR_asset_fetch", regexp = "paging")
   local_easl(list("/teams" = "", "/health" = "true"))
   expect_error(easl_teams(), class = "hoopR_asset_fetch", regexp = "empty body")
-  expect_error(easl_health(), class = "hoopR_asset_fetch", regexp = "expected a JSON object")
+  expect_error(easl_health(), class = "hoopR_asset_fetch", regexp = "not an object or array")
 })
 
 test_that("a 500 is not retried; 502 / 503 are, and every attempt waits its turn", {

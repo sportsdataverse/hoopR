@@ -169,6 +169,11 @@ test_that("the season is sent as seasonId and stamped as both; an empty season s
   expect_identical(kzs_query(seen$reqs[[1]]), list(limit = "10000"))
 })
 
+test_that("an error code sent with HTTP 200 is a failed fetch, as a real HTTP 400 is", {
+  local_mocked_bindings(.intl_get = function(...) '{"code":400,"message":"no"}')
+  expect_error(.kzs_fetch("https://x.y/z"), class = "hoopR_asset_fetch")
+})
+
 test_that("the envelope is unwrapped and a bare list is wrapped as items", {
   seen <- local_kzs(list(`/matches/579/playingDays` = "days_579.json", `/competitions/579` = "competition_579.json"))
   raw <- .kzs_get("/matches/{competition_id}/playingDays", ids = list(competition_id = 579L))

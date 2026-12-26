@@ -182,6 +182,86 @@
    "rows": {
     "standings": 3
    }
+  },
+  "schedule_page_2020_1010": {
+   "fixture": "html/schedule_2020_1010.html.gz",
+   "kind": "page",
+   "request": {
+    "season": 2021,
+    "tab": 1,
+    "month": 10,
+    "day": 10
+   },
+   "rows": {
+    "schedule": 10,
+    "schedule_clubs": 20,
+    "schedule_events": 3,
+    "schedule_days": 13
+   }
+  },
+  "schedule_page_2020_0410": {
+   "fixture": "html/schedule_2020_0410.html.gz",
+   "kind": "page",
+   "request": {
+    "season": 2021,
+    "tab": 1,
+    "month": 4,
+    "day": 10
+   },
+   "rows": {
+    "schedule": 9,
+    "schedule_clubs": 20,
+    "schedule_events": 3,
+    "schedule_days": 15
+   }
+  },
+  "schedule_page_2025_0116": {
+   "fixture": "html/schedule_2025_0116.html.gz",
+   "kind": "page",
+   "request": {
+    "season": 2026,
+    "tab": 1,
+    "month": 1,
+    "day": 16
+   },
+   "rows": {
+    "schedule": 4,
+    "schedule_clubs": 26,
+    "schedule_events": 3,
+    "schedule_days": 8
+   }
+  },
+  "schedule_page_2026_0115": {
+   "fixture": "html/schedule_2026_0115.html.gz",
+   "kind": "page",
+   "request": {
+    "season": 2027,
+    "tab": 1,
+    "month": 1,
+    "day": 15
+   },
+   "rows": {
+    "schedule": 5,
+    "schedule_clubs": 26,
+    "schedule_events": 2,
+    "schedule_days": 15
+   }
+  },
+  "schedule_page_2026_1226": {
+   "fixture": "html/schedule_2026_1226.html.gz",
+   "kind": "page",
+   "request": {
+    "season": 2027,
+    "tab": 1,
+    "month": 12,
+    "day": 26
+   },
+   "rows": {
+    "schedule": 11,
+    "schedule_clubs": 26,
+    "schedule_events": 2,
+    "schedule_days": 15
+   }
   }
  },
  "specs": {

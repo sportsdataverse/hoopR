@@ -31,6 +31,8 @@ local_http_fixtures <- function(env = parent.frame(), dir = "http") {
     "httr2 >= 1.1.0 is needed to replay recorded responses"
   )
   index <- http_fixture_index(dir)
+  # replays test parsing; a soft-deprecated wrapper's lifecycle warning is noise here
+  withr::local_options(lifecycle_verbosity = "quiet", .local_envir = env)
   dir <- testthat::test_path("fixtures", dir)
   # The international runtime spaces requests to one host >= 1 s apart; a replay
   # has nothing to be polite to, so its sleep is a no-op (and the clock is reset).

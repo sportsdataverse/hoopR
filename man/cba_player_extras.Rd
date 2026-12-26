@@ -19,7 +19,7 @@ Its columns are listed in \link{return_columns}
 \description{
 Fast-break points, dunk points and paint points per player of a finished game, one row per player.
 
-Endpoint: \verb{POST https://data-server.cbaleague.com/api/player-match-datas/schedule-other-data} (JSON body)
+Endpoint: \verb{GET https://data-server.cbaleague.com/api/player-match-datas/schedule-other-data}
 }
 \details{
 Source, terms of use, request pacing, seasons, ids, coverage and error classes of this family: see the notes in \code{\link[=cba_seasons]{cba_seasons()}}.

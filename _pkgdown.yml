@@ -649,7 +649,8 @@ reference:
       - starts_with("feb_")
   - subtitle: TBF
     desc: >
-      Turkish Basketball Federation app API: BSL and KBSL.
+      Turkish Basketball Federation app API: BSL and KBSL. Deprecated: the API refuses
+      automated requests.
     contents:
       - starts_with("tbf_")
   - subtitle: ABA League

@@ -1,6 +1,6 @@
 # Offline tests of the CBA family: R/cba.R, R/cba_runtime.R, R/cba_parsers.R. Every request is
 # mocked through httr2 and answered with the fixture body ENCRYPTED under the public key, so the
-# decrypt, the JSON bodies, the scope checks and the error vocabulary run end to end; sleeps are
+# decrypt, the query strings, the scope checks and the error vocabulary run end to end; sleeps are
 # recorded, never slept. Parity: tests/testthat/fixtures/cba/parity/<wrapper>.csv is sdv-py's frame
 # of the same wrapper on the same bodies (see fixtures/cba/README.md).
 
@@ -28,6 +28,7 @@ cba_resp <- function(body, status = 200L, headers = list()) {
   httr2::response(status, headers = c(list("Content-Type" = "application/json;charset=UTF-8"), headers),
                   body = charToRaw(text))
 }
+cba_query <- function(req) httr2::url_parse(req$url)$query
 cba_route <- function(req) {
   path <- sub("^/api/", "", httr2::url_parse(req$url)$path)
   for (p in .CBA_PATH_ID) if (startsWith(path, paste0(p, "/"))) return(p)
@@ -40,7 +41,7 @@ cba_server <- function(overrides = list()) {
     route <- cba_route(req)
     if (!is.null(overrides[[route]])) return(overrides[[route]](req))
     body <- cba_body(CBA_ROUTES[[route]])
-    if (route == "schedule-eventses/filterPage") body <- body[[as.character(req$body$data$quarterNum)]]
+    if (route == "schedule-eventses/filterPage") body <- body[[cba_query(req)$quarterNum]]
     cba_resp(body)
   }
 }
@@ -92,11 +93,6 @@ read_parity <- function(short) {
   utils::read.csv(cba_fixture("parity", name), colClasses = "character", na.strings = "<null>", check.names = FALSE, encoding = "UTF-8")
 }
 
-req_json <- function(x) {
-  if (is.null(x)) return("null")
-  as.character(jsonlite::toJSON(x, auto_unbox = TRUE, null = "null", digits = NA))
-}
-
 test_that("the real wire body decrypts to the match types; anything else is refused", {
   body <- .cba_decrypt_body(cba_read("wire_getMatchType.txt"))
   expect_true(all(c("1", "2", "3", "4", "9") %in% vapply(body, function(r) r$value, "")))
@@ -126,18 +122,19 @@ test_that("every wrapper matches sdv-py's frame on the same bodies (columns, ord
     expect_identical(r_types(got), want_types, label = short)
     bad <- vapply(names(got), function(n) parity_mismatches(got[[n]], want[[n]]), numeric(1))
     expect_identical(names(bad)[bad > 0], character(), label = paste(short, "mismatched columns"))
-    # the same requests sdv-py sends, in the same order: method, URL, query and JSON body
+    # the same requests sdv-py sends, in the same order: a GET, its URL and its query
     want_reqs <- requests[[short]]$requests
     expect_identical(length(seen$reqs), length(want_reqs), label = short)
     for (i in seq_along(want_reqs)) {
       req <- seen$reqs[[i]]
       w <- want_reqs[[i]]
-      expect_identical(if (is.null(req$body)) "GET" else "POST", w$method, label = short)
+      expect_identical(w$method, "GET", label = short)
+      expect_identical(req$method %||% "GET", "GET", label = short)
+      expect_null(req$body, label = short) # the host answers a POST with HTTP 500
       expect_identical(sub("\\?.*$", "", req$url), w$url, label = short)
-      q <- httr2::url_parse(req$url)$query %||% list()
+      q <- cba_query(req) %||% list()
       flat <- function(q) paste(names(q), unlist(q), sep = "=", collapse = "&")
       expect_identical(flat(q), flat(w$query), label = short)
-      expect_identical(req_json(req$body$data), req_json(w$body), label = short)
       expect_identical(req$headers$Referer, "https://www.cbaleague.com/data/")
     }
   }
@@ -164,6 +161,7 @@ test_that("an empty or malformed payload parses to a zero-row frame with the doc
   expect_setequal(names(.cba_routes), names(.cba_dtypes))
   for (short in names(.cba_dtypes)) {
     for (payload in list(list(), stats::setNames(list(), character()), NULL, "x", list(1L, "a"),
+                         list(stats::setNames(list(), character())), # a list of one empty record
                          list(records = list(), total = 0L))) {
       out <- .cba_frame(short, payload)
       expect_identical(nrow(out), 0L, label = short)
@@ -197,7 +195,7 @@ test_that("season is the END year, sent as the START year; ids and seasons must 
   expect_match(seen$reqs[[1]]$url, "season=2025$")
   out <- cba_player_base(season = 2026, team_id = 29128)
   expect_identical(unique(out$season), 2025L) # the wire START year, kept
-  expect_identical(seen$reqs[[2]]$body$data$season, 2025L)
+  expect_identical(cba_query(seen$reqs[[2]])$season, "2025")
 })
 
 test_that("the error vocabulary matches sdv-py", {
@@ -263,6 +261,23 @@ test_that("a connection refused at connect fails fast without a proxy; anything 
   expect_error(cba_teams(), class = "hoopR_asset_fetch")
   expect_length(seen$reqs, 3L)
   expect_identical(seen$reqs[[1]]$options$connecttimeout, 0)
+})
+
+test_that("CBA_DIRECT=1 uses no proxy, even when one is set", {
+  seen <- local_cba()
+  withr::local_envvar(CBA_PROXY = "http://proxy.invalid:10001", CBA_DIRECT = "1")
+  withr::local_options(hoopR.proxy = "http://other.invalid:10001")
+  cba_teams()
+  expect_identical(seen$reqs[[1]]$options$proxy, "") # "" also stops curl from reading https_proxy
+  withr::local_envvar(CBA_DIRECT = NA)
+  cba_teams()
+  expect_identical(seen$reqs[[2]]$options$proxy, "http://other.invalid:10001")
+  # and a failed direct fetch names its cause
+  local_cba(function(req) rlang::abort("refused", class = "curl_error_couldnt_connect"))
+  withr::local_envvar(CBA_PROXY = "http://proxy.invalid:10001", CBA_DIRECT = "1")
+  err <- expect_error(cba_teams(), class = "hoopR_asset_fetch")
+  expect_no_match(conditionMessage(err), "transport failure", fixed = TRUE)
+  expect_match(conditionMessage(err), "curl_error_couldnt_connect|refused")
 })
 
 test_that("a proxy is used, retried like a direct request, and never printed", {
@@ -336,7 +351,7 @@ test_that("a game body for another game or team is refused", {
 test_that("play-by-play: every period, checked; none is no data, a partial set is a failed fetch", {
   pages <- cba_body("pbp.json.gz")
   serve <- function(f) cba_server(list("schedule-eventses/filterPage" = function(req) {
-    cba_resp(f(as.character(req$body$data$quarterNum)))
+    cba_resp(f(cba_query(req)$quarterNum))
   }))
   empty <- list(records = list(), total = 0L)
   local_cba(serve(function(q) empty))

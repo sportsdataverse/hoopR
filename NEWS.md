@@ -94,6 +94,10 @@ the sections below.
   the request sent). Python-only arguments (`return_parsed`, `return_as_pandas`) are not ported, and a
   whole-number double is accepted wherever sportsdataverse-py takes an integer. Live tests run only with
   `HOOPR_INTL_LIVE_TESTS=1`; Genius needs `GENIUS_PROXY` and CBA `CBA_PROXY`.
+* The 32 `tbf_*()` functions (Turkish Basketball Federation) are deprecated and will be removed in a later release, as in
+  sportsdataverse-py. The federation's app API answers every request with HTTP 403 and a bot-check page (checked
+  2026-12-15), hoopR does not solve bot checks, and the federation publishes no other API. Each call warns once per
+  session and then fails with `hoopR_asset_fetch`, or `hoopR_bad_request` when an argument is invalid.
 * `vtb_infobasket_pbp()` leaves out plays the scorer canceled (`SysStatus` 0), so made shots add up to the final score,
   and names the team of coach and bench fouls. `play_second` is `NA` for a play the feed puts after the end of its period.
 * `vtb_infobasket_box_score()` gives one row for a player the feed lists under two shirt numbers, with number and position
@@ -107,6 +111,21 @@ the sections below.
 * The P. LEAGUE+ parsers trim and split each distinct cell text and class list once per
   call instead of once per node, so `pleague_pbp()` for one game takes about 2 s of CPU
   instead of 4 s. The output is unchanged.
+* `cba_*()` works again. The CBA host stopped accepting POST in autumn 2026, so every route is now a GET. An empty record
+  in a list answer gives no row. `CBA_DIRECT=1` uses no proxy, even when one is set.
+* `pleague_standings()`, `pleague_stat_player()`, `pleague_player()` and `pleague_player_seasons()` read the page layouts the
+  site switched to in late 2026, next to the older ones.
+* `kbl_shots()` takes each shooter's club from the box score, because the shot chart can file a player under a former club.
+  It makes one more request per call. `kbl_score_track()` and `kbl_game_leaders()` no longer refuse such a game.
+  `clock_seconds_left` of `kbl_pbp()` is `NA` when the site gives more time than the period has.
+* `bleague_schedule()` reads days with upcoming games, canceled games, All-Star teams or a team not decided yet, and an
+  event that the season does not hold is `hoopR_no_data`. Foul codes 20, 21, 91, 93 and 94 of `bleague_pbp()` have names.
+* `easl_pbp()` gains `clock` and `clock_seconds`, the time left in the period. The server sends it since late 2026.
+* An HTTP 400 or 422 of the KBL and EASL servers is `hoopR_bad_request`, as in most other families. It was
+  `hoopR_asset_fetch`.
+* In most international families an answer that is only an error code and a message is refused as that HTTP status would be,
+  and a bare JSON value as a failed fetch (`hoopR_asset_fetch`), even when it comes with HTTP 200. So is a B.LEAGUE page
+  that is not HTML.
 
 ### **EuroLeague and EuroCup (`euroleague_*`)**
 

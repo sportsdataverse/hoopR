@@ -1,0 +1,363 @@
+{
+ "playbyplay": [
+  {
+   "periodId": 1,
+   "clock": "PT10M0S",
+   "sequence": 8,
+   "description": "Jump ball lost",
+   "receivedTime": 1734523963155,
+   "eventTime": "2024-12-18T12:12:43.052",
+   "teamId": "27492b3f-5ada-11ef-86eb-61fb7e764dd2",
+   "player": {
+    "nameFullLatin": "Christopher McLAUGHLIN",
+    "nameFullLocal": "Christopher McLAUGHLIN",
+    "playerId": "c00f0585-770d-11ef-a951-f716428ab89a",
+    "jerseyNumber": "19"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 0,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 0
+   }
+  },
+  {
+   "periodId": 1,
+   "clock": "PT10M0S",
+   "sequence": 10,
+   "description": "Jump ball won",
+   "receivedTime": 1734523963156,
+   "eventTime": "2024-12-18T12:12:43.052",
+   "teamId": "86625aaf-b0f5-11ed-8cb0-c199a9dea184",
+   "player": {
+    "nameFullLatin": null,
+    "nameFullLocal": "Torren JONES",
+    "playerId": "8b723a99-bd31-11ef-92a2-cd5c42ec310f",
+    "jerseyNumber": "5"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 0,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 0
+   }
+  },
+  {
+   "periodId": 1,
+   "clock": "PT9M42S",
+   "sequence": 17,
+   "description": "Personal foul (shooting) (2 FT)",
+   "receivedTime": 1734523999735,
+   "eventTime": "2024-12-18T12:13:07.538",
+   "teamId": "27492b3f-5ada-11ef-86eb-61fb7e764dd2",
+   "player": {
+    "nameFullLatin": "ZHU Hao",
+    "nameFullLocal": "ZHU Hao",
+    "playerId": "8a572a1a-94e1-11ef-8a87-8bcdf4db739f",
+    "jerseyNumber": "15"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 0,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 0
+   }
+  },
+  {
+   "periodId": 1,
+   "clock": "PT9M42S",
+   "sequence": 16,
+   "description": "Foul drawn",
+   "receivedTime": 1734523999734,
+   "eventTime": "2024-12-18T12:13:18.521",
+   "teamId": "86625aaf-b0f5-11ed-8cb0-c199a9dea184",
+   "player": {
+    "nameFullLatin": "June Mar FAJARDO",
+    "nameFullLocal": "June Mar FAJARDO",
+    "playerId": "8b4f282d-b0f5-11ed-92e6-4d213e1c069d",
+    "jerseyNumber": "15"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 0,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 0
+   }
+  },
+  {
+   "periodId": 1,
+   "clock": "PT9M42S",
+   "sequence": 18,
+   "description": "Free throw 1 of 2 made",
+   "receivedTime": 1734524001678,
+   "eventTime": "2024-12-18T12:13:21.572",
+   "teamId": "86625aaf-b0f5-11ed-8cb0-c199a9dea184",
+   "player": {
+    "nameFullLatin": "June Mar FAJARDO",
+    "nameFullLocal": "June Mar FAJARDO",
+    "playerId": "8b4f282d-b0f5-11ed-92e6-4d213e1c069d",
+    "jerseyNumber": "15"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 0,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 1
+   }
+  },
+  {
+   "periodId": 1,
+   "clock": "PT9M42S",
+   "sequence": 19,
+   "description": "Free throw 2 of 2 made",
+   "receivedTime": 1734524012895,
+   "eventTime": "2024-12-18T12:13:32.804",
+   "teamId": "86625aaf-b0f5-11ed-8cb0-c199a9dea184",
+   "player": {
+    "nameFullLatin": "June Mar FAJARDO",
+    "nameFullLocal": "June Mar FAJARDO",
+    "playerId": "8b4f282d-b0f5-11ed-92e6-4d213e1c069d",
+    "jerseyNumber": "15"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 0,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 2
+   }
+  },
+  {
+   "periodId": 1,
+   "clock": "PT9M27S",
+   "sequence": 26,
+   "description": "2pt Layup missed (blocked) (in the paint)",
+   "receivedTime": 1734524039375,
+   "eventTime": "2024-12-18T12:13:51.386",
+   "teamId": "27492b3f-5ada-11ef-86eb-61fb7e764dd2",
+   "player": {
+    "nameFullLatin": "Blankley, Hayden Joel",
+    "nameFullLocal": "Hayden BLANKLEY",
+    "playerId": "8a735366-b0f5-11ed-a984-4d213e1c069d",
+    "jerseyNumber": "0"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 0,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 2
+   }
+  },
+  {
+   "periodId": 1,
+   "clock": "PT9M27S",
+   "sequence": 25,
+   "description": "Block",
+   "receivedTime": 1734524039374,
+   "eventTime": "2024-12-18T12:13:59.270",
+   "teamId": "86625aaf-b0f5-11ed-8cb0-c199a9dea184",
+   "player": {
+    "nameFullLatin": "June Mar FAJARDO",
+    "nameFullLocal": "June Mar FAJARDO",
+    "playerId": "8b4f282d-b0f5-11ed-92e6-4d213e1c069d",
+    "jerseyNumber": "15"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 0,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 2
+   }
+  },
+  {
+   "periodId": 1,
+   "clock": "PT9M27S",
+   "sequence": 27,
+   "description": "Defensive rebound",
+   "receivedTime": 1734524040263,
+   "eventTime": "2024-12-18T12:14:00.166",
+   "teamId": "86625aaf-b0f5-11ed-8cb0-c199a9dea184",
+   "player": {
+    "nameFullLatin": "Marcio LASSITER",
+    "nameFullLocal": "Marcio LASSITER",
+    "playerId": "8ac5bd3e-b0f5-11ed-87dd-4d213e1c069d",
+    "jerseyNumber": "13"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 0,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 2
+   }
+  },
+  {
+   "periodId": 1,
+   "clock": "PT9M15S",
+   "sequence": 30,
+   "description": "2pt Jump shot missed (in the paint)",
+   "receivedTime": 1734524045434,
+   "eventTime": "2024-12-18T12:14:03.089",
+   "teamId": "86625aaf-b0f5-11ed-8cb0-c199a9dea184",
+   "player": {
+    "nameFullLatin": "June Mar FAJARDO",
+    "nameFullLocal": "June Mar FAJARDO",
+    "playerId": "8b4f282d-b0f5-11ed-92e6-4d213e1c069d",
+    "jerseyNumber": "15"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 0,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 2
+   }
+  },
+  {
+   "periodId": 1,
+   "clock": "PT9M15S",
+   "sequence": 32,
+   "description": "Defensive rebound",
+   "receivedTime": 1734524053394,
+   "eventTime": "2024-12-18T12:14:13.318",
+   "teamId": "27492b3f-5ada-11ef-86eb-61fb7e764dd2",
+   "player": {
+    "nameFullLatin": "ZHU Hao",
+    "nameFullLocal": "ZHU Hao",
+    "playerId": "8a572a1a-94e1-11ef-8a87-8bcdf4db739f",
+    "jerseyNumber": "15"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 0,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 2
+   }
+  },
+  {
+   "periodId": 1,
+   "clock": "PT8M58S",
+   "sequence": 36,
+   "description": "3pt Jump shot missed",
+   "receivedTime": 1734524063653,
+   "eventTime": "2024-12-18T12:14:20.232",
+   "teamId": "27492b3f-5ada-11ef-86eb-61fb7e764dd2",
+   "player": {
+    "nameFullLatin": "Christopher McLAUGHLIN",
+    "nameFullLocal": "Christopher McLAUGHLIN",
+    "playerId": "c00f0585-770d-11ef-a951-f716428ab89a",
+    "jerseyNumber": "19"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 0,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 2
+   }
+  },
+  {
+   "periodId": 4,
+   "clock": "PT0M25S",
+   "sequence": 1105,
+   "description": "Substitution out",
+   "receivedTime": 1734530390977,
+   "eventTime": "2024-12-18T13:59:50.928",
+   "teamId": "86625aaf-b0f5-11ed-8cb0-c199a9dea184",
+   "player": {
+    "nameFullLatin": "June Mar FAJARDO",
+    "nameFullLocal": "June Mar FAJARDO",
+    "playerId": "8b4f282d-b0f5-11ed-92e6-4d213e1c069d",
+    "jerseyNumber": "15"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 71,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 62
+   }
+  },
+  {
+   "periodId": 4,
+   "clock": "PT0M25S",
+   "sequence": 1107,
+   "description": "Substitution out",
+   "receivedTime": 1734530390980,
+   "eventTime": "2024-12-18T13:59:50.931",
+   "teamId": "27492b3f-5ada-11ef-86eb-61fb7e764dd2",
+   "player": {
+    "nameFullLatin": "Christopher McLAUGHLIN",
+    "nameFullLocal": "Christopher McLAUGHLIN",
+    "playerId": "c00f0585-770d-11ef-a951-f716428ab89a",
+    "jerseyNumber": "19"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 71,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 62
+   }
+  },
+  {
+   "periodId": 4,
+   "clock": "PT0M25S",
+   "sequence": 1106,
+   "description": "Substitution in",
+   "receivedTime": 1734530390977,
+   "eventTime": "2024-12-18T13:59:50.931",
+   "teamId": "27492b3f-5ada-11ef-86eb-61fb7e764dd2",
+   "player": {
+    "nameFullLatin": "POK Yuet Yeung",
+    "nameFullLocal": "POK Yuet Yeung",
+    "playerId": "c75ad45f-770c-11ef-8b7a-a512c22315d1",
+    "jerseyNumber": "13"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 71,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 62
+   }
+  },
+  {
+   "periodId": 4,
+   "clock": "PT0M10S",
+   "sequence": 1110,
+   "description": "3pt Jump shot missed",
+   "receivedTime": 1734530420136,
+   "eventTime": "2024-12-18T14:00:18.506",
+   "teamId": "27492b3f-5ada-11ef-86eb-61fb7e764dd2",
+   "player": {
+    "nameFullLatin": "Steven GUINCHARD",
+    "nameFullLocal": "Steven  GUINCHARD",
+    "playerId": "892c2d61-b0f5-11ed-b8fc-4d213e1c069d",
+    "jerseyNumber": "80"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 71,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 62
+   }
+  },
+  {
+   "periodId": 4,
+   "clock": "PT0M10S",
+   "sequence": 1112,
+   "description": "Defensive rebound",
+   "receivedTime": 1734530420973,
+   "eventTime": "2024-12-18T14:00:20.910",
+   "teamId": "86625aaf-b0f5-11ed-8cb0-c199a9dea184",
+   "player": {
+    "nameFullLatin": "Marcio LASSITER",
+    "nameFullLocal": "Marcio LASSITER",
+    "playerId": "8ac5bd3e-b0f5-11ed-87dd-4d213e1c069d",
+    "jerseyNumber": "13"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 71,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 62
+   }
+  },
+  {
+   "periodId": 4,
+   "clock": "PT0M1S",
+   "sequence": 1118,
+   "description": "3pt Jump shot missed",
+   "receivedTime": 1734530445085,
+   "eventTime": "2024-12-18T14:00:39.298",
+   "teamId": "86625aaf-b0f5-11ed-8cb0-c199a9dea184",
+   "player": {
+    "nameFullLatin": null,
+    "nameFullLocal": "Andreas CAHILIG",
+    "playerId": "adff4af9-bd31-11ef-81b3-a92c1f2ecc63",
+    "jerseyNumber": "11"
+   },
+   "scores": {
+    "27492b3f-5ada-11ef-86eb-61fb7e764dd2": 71,
+    "86625aaf-b0f5-11ed-8cb0-c199a9dea184": 62
+   }
+  }
+ ],
+ "teams": [
+  {
+   "nameFullLatin": "Hong Kong Eastern",
+   "nameFullLocal": "Hong Kong Eastern",
+   "teamId": "27492b3f-5ada-11ef-86eb-61fb7e764dd2",
+   "logo": "https://images.dc.connect.sportradar.com/b1e0z/adf60619aed949ffb17b68c344ba8302?size=RAW"
+  },
+  {
+   "nameFullLatin": "San Miguel Beermen",
+   "nameFullLocal": "San Miguel Beermen",
+   "teamId": "86625aaf-b0f5-11ed-8cb0-c199a9dea184",
+   "logo": "https://images.dc.connect.sportradar.com/b1e0z/8c2abae188de4881abb3fb6b1e07a3ed?size=RAW"
+  }
+ ],
+ "_request": {
+  "fixture_id": "a4302f91-5d7d-11ef-bc2b-a3c945aef0ee"
+ }
+}

@@ -22,7 +22,7 @@ Its columns are listed in \link{return_columns}
 \description{
 Play-by-play of a finished game, every period merged, oldest first (Chinese text; no player or team ids).
 
-Endpoint: \verb{POST https://data-server.cbaleague.com/api/schedule-eventses/filterPage} (JSON body)
+Endpoint: \verb{GET https://data-server.cbaleague.com/api/schedule-eventses/filterPage}
 }
 \details{
 Source, terms of use, request pacing, seasons, ids, coverage and error classes of this family: see the notes in \code{\link[=cba_seasons]{cba_seasons()}}.

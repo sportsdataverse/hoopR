@@ -133,7 +133,8 @@
   }
   out <- list()
   if (rule == "list") {
-    if (.cba_is_arr(raw)) out <- lapply(Filter(.cba_is_obj, raw), .cba_flat)
+    # an empty record carries no field: no row
+    if (.cba_is_arr(raw)) out <- lapply(Filter(function(r) .cba_is_obj(r) && length(r), raw), .cba_flat)
   } else if (rule == "records") {
     recs <- if (.cba_is_obj(raw)) raw[["records"]] else NULL
     if (.cba_is_arr(recs)) out <- lapply(Filter(.cba_is_obj, recs), function(r) .cba_merge(extra, .cba_flat(r)))

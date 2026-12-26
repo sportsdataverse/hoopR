@@ -303,7 +303,9 @@
     break
   }
   .intl_check_status(resp, where = where, call = call)
-  body <- .intl_json(.intl_body_text(resp), where = where, call = call)
+  text <- .intl_body_text(resp)
+  # GDAP's bare `null` is its unknown-id answer; .intl_json() refuses a bare value
+  body <- if (identical(trimws(text), "null")) NULL else .intl_json(text, where = where, call = call)
   .fiba_check_gdap(method, body, params, where = where, call = call)
 }
 

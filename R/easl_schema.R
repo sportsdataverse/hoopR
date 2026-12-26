@@ -103,7 +103,7 @@
   ),
   pbp = c(
     fixture_id = "|s", event_number = "|i", sequence = "sequence|i", period_id = "periodId|i", period_label = "|s",
-    event_time = "eventTime|s", received_time = "receivedTime|n", description = "description|s",
+    clock = "clock|s", clock_seconds = "|i", event_time = "eventTime|s", received_time = "receivedTime|n", description = "description|s",
     team_id = "teamId|s", player_id = "player.playerId|s", player_name = "player.nameFullLocal|s",
     player_name_latin = "player.nameFullLatin|s", jersey_number = "player.jerseyNumber|s", team_score = "|i",
     opponent_score = "|i", points_scored = "|i", team1_id = "|s", team1_score = "|i", team2_id = "|s",
