@@ -78,25 +78,25 @@ lists every function in this family.
 # \donttest{
   try(easl_pbp(fixture_id = "10af8fd4-106e-11f1-960b-5798087c7aa3"))
 #> ── EASL Play-by-Play from easl.joshricha.com ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 02:04:05 UTC
-#> # A tibble: 495 × 20
-#>    fixture_id            event_number sequence period_id period_label event_time
-#>    <chr>                        <int>    <int>     <int> <chr>        <chr>     
-#>  1 10af8fd4-106e-11f1-9…            1        7         1 Q1           2026-03-2…
-#>  2 10af8fd4-106e-11f1-9…            2        9         1 Q1           2026-03-2…
-#>  3 10af8fd4-106e-11f1-9…            3       20         1 Q1           2026-03-2…
-#>  4 10af8fd4-106e-11f1-9…            4       21         1 Q1           2026-03-2…
-#>  5 10af8fd4-106e-11f1-9…            5       31         1 Q1           2026-03-2…
-#>  6 10af8fd4-106e-11f1-9…            6       29         1 Q1           2026-03-2…
-#>  7 10af8fd4-106e-11f1-9…            7       37         1 Q1           2026-03-2…
-#>  8 10af8fd4-106e-11f1-9…            8       53         1 Q1           2026-03-2…
-#>  9 10af8fd4-106e-11f1-9…            9       54         1 Q1           2026-03-2…
-#> 10 10af8fd4-106e-11f1-9…           10       43         1 Q1           2026-03-2…
+#> ℹ Data updated: 2026-12-26 04:14:05 UTC
+#> # A tibble: 495 × 22
+#>    fixture_id   event_number sequence period_id period_label clock clock_seconds
+#>    <chr>               <int>    <int>     <int> <chr>        <chr>         <int>
+#>  1 10af8fd4-10…            1        7         1 Q1           PT10…           600
+#>  2 10af8fd4-10…            2        9         1 Q1           PT10…           600
+#>  3 10af8fd4-10…            3       20         1 Q1           PT9M…           577
+#>  4 10af8fd4-10…            4       21         1 Q1           PT9M…           577
+#>  5 10af8fd4-10…            5       31         1 Q1           PT9M…           552
+#>  6 10af8fd4-10…            6       29         1 Q1           PT9M…           552
+#>  7 10af8fd4-10…            7       37         1 Q1           PT8M…           528
+#>  8 10af8fd4-10…            8       53         1 Q1           PT8M…           508
+#>  9 10af8fd4-10…            9       54         1 Q1           PT8M…           508
+#> 10 10af8fd4-10…           10       43         1 Q1           PT8M…           502
 #> # ℹ 485 more rows
-#> # ℹ 14 more variables: received_time <dbl>, description <chr>, team_id <chr>,
-#> #   player_id <chr>, player_name <chr>, player_name_latin <chr>,
-#> #   jersey_number <chr>, team_score <int>, opponent_score <int>,
-#> #   points_scored <int>, team1_id <chr>, team1_score <int>, team2_id <chr>,
-#> #   team2_score <int>
+#> # ℹ 15 more variables: event_time <chr>, received_time <dbl>,
+#> #   description <chr>, team_id <chr>, player_id <chr>, player_name <chr>,
+#> #   player_name_latin <chr>, jersey_number <chr>, team_score <int>,
+#> #   opponent_score <int>, points_scored <int>, team1_id <chr>,
+#> #   team1_score <int>, team2_id <chr>, team2_score <int>
 # }
 ```

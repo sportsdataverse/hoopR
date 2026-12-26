@@ -2,8 +2,7 @@
 
 Season player shot-zone profile (one page).
 
-Endpoint: `POST https://data-server.cbaleague.com/api/player-shoot-list`
-(JSON body)
+Endpoint: `GET https://data-server.cbaleague.com/api/player-shoot-list`
 
 ## Usage
 

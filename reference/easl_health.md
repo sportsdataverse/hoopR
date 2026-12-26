@@ -61,28 +61,29 @@ article.
   arbitrary order: read `home_*` / `away_*`, which the parsers take from
   isHome.
 
-- No shot x/y, no game clock and no lineups exist on this server. The
-  play-by-play text always says 'missed' for field goals and 'Free throw
-  K of M made' for free throws, made or not: use points_scored (the
-  change of the event team's running score), which lags on a minority of
-  events. 301 of 2,444 sampled box rows are players who did not play
-  (null minutes and counting stats; points are 0); player_box.played
-  tells them apart. easl_player_stats ignores a season filter: it is the
-  career line over every season. Names: nameFullLocal is the English
-  display name and nameFullLatin the native-script name, so the columns
-  are name and name_native.
+- No shot x/y and no lineups exist on this server; the play-by-play
+  carries the game clock since late 2026. The play-by-play text always
+  says 'missed' for field goals and 'Free throw K of M made' for free
+  throws, made or not: use points_scored (the change of the event team's
+  running score), which lags on a minority of events. 301 of 2,444
+  sampled box rows are players who did not play (null minutes and
+  counting stats; points are 0); player_box.played tells them apart.
+  easl_player_stats ignores a season filter: it is the career line over
+  every season. Names: nameFullLocal is the English display name and
+  nameFullLatin the native-script name, so the columns are name and
+  name_native.
 
 - Errors are classed conditions, all inheriting `hoopR_error`:
   `hoopR_no_data` (HTTP 404, an empty list or leaders object, a team or
   player without games), `hoopR_bad_request` (a malformed id, or a
   season that is not one of the server's END years, raised before the
-  request that would use it) and `hoopR_asset_fetch` (any other failure:
-  any non-2xx, including the server's HTTP 400 / 422 and the HTTP 500 it
-  answers for an unknown fixture, which is not retried; an error
-  envelope; a game that is not finished or whose box score or
-  play-by-play is incomplete; a stalled sync on the active season; a
-  body for another game, season, team or player than the one asked for).
-  Wrappers raise; they never warn and return an empty frame.
+  request that would use it; also the server's HTTP 400 / 422) and
+  `hoopR_asset_fetch` (any other failure: any other non-2xx, including
+  the HTTP 500 for an unknown fixture, not retried; an error envelope; a
+  game that is not finished or whose box score or play-by-play is
+  incomplete; a stalled sync on the active season; a body for another
+  game, season, team or player than the one asked for). Wrappers raise;
+  they never warn and return an empty frame.
 
      easl_health()
 

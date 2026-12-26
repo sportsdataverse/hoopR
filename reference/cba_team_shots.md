@@ -4,8 +4,7 @@ A team's shot-zone profile, one row per season of the team (zone splits
 from 2017-18).
 
 Endpoint:
-`POST https://data-server.cbaleague.com/api/team-match-datas/team-shoot-list`
-(JSON body)
+`GET https://data-server.cbaleague.com/api/team-match-datas/team-shoot-list`
 
 ## Usage
 

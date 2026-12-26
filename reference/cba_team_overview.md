@@ -4,8 +4,7 @@ A team's overview table (record, pace, per-100 ratings), one row per
 season of the team.
 
 Endpoint:
-`POST https://data-server.cbaleague.com/api/team-match-datas/team-entirety-list`
-(JSON body)
+`GET https://data-server.cbaleague.com/api/team-match-datas/team-entirety-list`
 
 ## Usage
 

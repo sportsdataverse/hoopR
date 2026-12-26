@@ -3,8 +3,7 @@
 A team's four-factors table, one row per season of the team.
 
 Endpoint:
-`POST https://data-server.cbaleague.com/api/teams/four-elements` (JSON
-body)
+`GET https://data-server.cbaleague.com/api/teams/four-elements`
 
 ## Usage
 

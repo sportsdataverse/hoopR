@@ -45,8 +45,18 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(pleague_standings(season = 2025))
-#> Error in pleague_standings(season = 2025) : 
-#>   pleagueofficial.com/standings/2024-25: not the page asked for: layout
-#> drift: standings table not found
+#> ── P. LEAGUE+ Standings from pleagueofficial.com ──────────────── hoopR 3.2.0 ──
+#> ℹ Data updated: 2026-12-26 04:23:01 UTC
+#> # A tibble: 4 × 20
+#>   season season_slug  rank team_id team_zh team_uuid      team_logo games_played
+#>    <int> <chr>       <int>   <int> <chr>   <chr>          <chr>            <int>
+#> 1   2025 2024-25         1       2 領航猿  e865bb20-3d88… https://…           24
+#> 2   2025 2024-25         2       1 勇士    e86394aa-3d88… https://…           24
+#> 3   2025 2024-25         3       7 獵鷹    3c3a601a-358a… https://…           24
+#> 4   2025 2024-25         4       5 鋼鐵人  e86cac11-3d88… https://…           24
+#> # ℹ 12 more variables: wins <int>, losses <int>, win_pct <dbl>,
+#> #   games_behind <dbl>, points_for_avg <dbl>, points_against_avg <dbl>,
+#> #   point_diff_avg <dbl>, home_record <chr>, away_record <chr>, streak <chr>,
+#> #   last_n <int>, last_n_record <chr>
 # }
 ```

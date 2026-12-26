@@ -3,8 +3,7 @@
 Season player offensive rates (one page).
 
 Endpoint:
-`POST https://data-server.cbaleague.com/api/player-offensive-list` (JSON
-body)
+`GET https://data-server.cbaleague.com/api/player-offensive-list`
 
 ## Usage
 

@@ -342,7 +342,7 @@ needs a full season and a penalty.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
 <span><span class="co">#&gt;   players median_off_poss mean_rapm_net sd_rapm_net</span></span>
 <span><span class="co">#&gt;     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    <span style="text-decoration: underline;">4</span>974            758.             0        2.78</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    <span style="text-decoration: underline;">4</span>972            756.        -<span style="color: #BB0000;">0.084</span>        2.86</span></span></code></pre></div>
 <p>Shrinkage is visible directly: players with few possessions sit near
 zero because the data cannot separate them from their lineups, and the
 spread widens as possessions accumulate.</p>
@@ -370,21 +370,21 @@ noise:</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 15 × 6</span></span></span>
 <span><span class="co">#&gt;    player           team           off_poss orapm drapm rapm_net</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> YAXEL.LENDEBORG  Michigan           <span style="text-decoration: underline;">2</span>132  8.7   6.96    15.7 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> FLORY.BIDUNGA    Kansas             <span style="text-decoration: underline;">1</span>867  5.1   7.97    13.1 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> HENRI.VEESAAR    North Carolina     <span style="text-decoration: underline;">1</span>668  6.24  6.47    12.7 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> MJ.COLLINS       Utah St.           <span style="text-decoration: underline;">1</span>869  6.84  4.94    11.8 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> JAKOBI.GILLESPIE Tennessee          <span style="text-decoration: underline;">2</span>183  9.17  2.08    11.2 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> FLETCHER.LOYER   Purdue             <span style="text-decoration: underline;">1</span>882  5.96  4.64    10.6 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> KEATON.WAGLER    Illinois           <span style="text-decoration: underline;">1</span>996  7.65  2.71    10.4 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> JEREMY.FEARS     Michigan St.       <span style="text-decoration: underline;">1</span>937  4.21  5.65     9.86</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> ROBBIE.AVILA     Saint Louis        <span style="text-decoration: underline;">1</span>654  6.02  3.68     9.71</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> JOSHUA.JEFFERSON Iowa St.           <span style="text-decoration: underline;">1</span>857  5.8   3.81     9.6 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> DAME.SARR        Duke               <span style="text-decoration: underline;">1</span>471  3.22  6.31     9.53</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> IZAIYAH.NELSON   South Fla.         <span style="text-decoration: underline;">1</span>649  4.23  5.28     9.51</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> MILAN.MOMCILOVIC Iowa St.           <span style="text-decoration: underline;">1</span>932  3.79  5.67     9.46</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> TREY.MCKENNEY    Michigan           <span style="text-decoration: underline;">1</span>560  4.25  5.12     9.38</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> CAMERON.BOOZER   Duke               <span style="text-decoration: underline;">2</span>103  6.46  2.9      9.36</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> HENRI.VEESAAR    North Carolina     <span style="text-decoration: underline;">1</span>667  7.28  6.69    14.0 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> YAXEL.LENDEBORG  Michigan           <span style="text-decoration: underline;">2</span>128  9.02  4.76    13.8 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> ROBBIE.AVILA     Saint Louis        <span style="text-decoration: underline;">1</span>649  8.56  4.42    13.0 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> JAKOBI.GILLESPIE Tennessee          <span style="text-decoration: underline;">2</span>175 10.2   2.74    12.9 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> FLORY.BIDUNGA    Kansas             <span style="text-decoration: underline;">1</span>869  4.41  8.15    12.6 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> JOSEPH.TUGLER    Houston            <span style="text-decoration: underline;">1</span>417  5.42  6.03    11.4 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> ALEX.KARABAN     UConn              <span style="text-decoration: underline;">2</span>216  6.55  4.47    11.0 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> PRYCE.SANDFORT   Nebraska           <span style="text-decoration: underline;">1</span>962  7.99  3.01    11.0 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> MILAN.MOMCILOVIC Iowa St.           <span style="text-decoration: underline;">1</span>934  4.78  5.68    10.5 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> JOSHUA.JEFFERSON Iowa St.           <span style="text-decoration: underline;">1</span>854  6.34  4.11    10.4 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> JADEN.BRADLEY    Arizona            <span style="text-decoration: underline;">2</span>146  4.91  5.43    10.3 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> THOMAS.HAUGH     Florida            <span style="text-decoration: underline;">2</span>057  5.51  4.48    10   </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> ISAIAH.EVANS     Duke               <span style="text-decoration: underline;">1</span>779  6.43  3.54     9.97</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> JAXON.KOHLER     Michigan St.       <span style="text-decoration: underline;">1</span>621  4.83  5.04     9.87</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> CJ.COX           Purdue             <span style="text-decoration: underline;">1</span>556  6.89  2.93     9.82</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="standard-errors">Standard errors<a class="anchor" aria-label="anchor" href="#standard-errors"></a>
 </h3>
@@ -393,13 +393,12 @@ noise:</p>
 <code>rapm_net_se</code>, so <code>rapm_net ± 2 * rapm_net_se</code>
 gives a deliberately cautious band. The asset
 <code>load_ncaa_mbb_rapm(2026)</code> returned when this article was
-built does not include these columns yet, so check names() on what you
-load. As reported in the model card, the posterior SE is about 4 points
-per 100 for high-possession players and about 5 for the
-lowest-possession players, and a split-half test shows it is
-conservative by roughly 2.5 times relative to how much an estimate moves
-between two halves of a season. At the top of the leaderboard the bands
-overlap almost entirely: treat it as a tier, not a ranking.</p>
+built includes these columns. As reported in the model card, the
+posterior SE is about 4 points per 100 for high-possession players and
+about 5 for the lowest-possession players, and a split-half test shows
+it is conservative by roughly 2.5 times relative to how much an estimate
+moves between two halves of a season. At the top of the leaderboard the
+bands overlap almost entirely: treat it as a tier, not a ranking.</p>
 </div>
 <div class="section level3">
 <h3 id="within-team-versus-league-wide">Within-team versus league-wide<a class="anchor" aria-label="anchor" href="#within-team-versus-league-wide"></a>
@@ -425,8 +424,8 @@ agree only partly:</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">off_poss</span> <span class="op">&gt;=</span> <span class="fl">500</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>players <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">both</span><span class="op">)</span>, r <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">both</span><span class="op">$</span><span class="va">rapm_net</span>, <span class="va">both</span><span class="op">$</span><span class="va">rapm_net_within</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; players       r </span></span>
-<span><span class="co">#&gt; 3026.00    0.83</span></span></code></pre></div>
+<span><span class="co">#&gt;  players        r </span></span>
+<span><span class="co">#&gt; 3025.000    0.791</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -467,7 +466,7 @@ to ESPN team ids:</p>
 <span>    spearman <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">proxy</span><span class="op">$</span><span class="va">team_rapm</span>, <span class="va">proxy</span><span class="op">$</span><span class="va">adj_em</span>, method <span class="op">=</span> <span class="st">"spearman"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="co">#&gt;    teams spearman </span></span>
-<span><span class="co">#&gt;   365.00     0.98</span></span></code></pre></div>
+<span><span class="co">#&gt;  365.000    0.984</span></span></code></pre></div>
 <p>This proxy is not the model card’s gate statistic, and the reference
 ratings are a different model, so treat it as a sanity check rather than
 a validation result. It validates team-level aggregation, not the
@@ -517,7 +516,7 @@ starting with <code>002</code> are regular-season games.)
 <span></span>
 <span><span class="va">fit_time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="va">my_rapm</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/nba_rapm.html">nba_rapm</a></span><span class="op">(</span><span class="va">nba_poss</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">fit_time</span><span class="op">[[</span><span class="st">"elapsed"</span><span class="op">]</span><span class="op">]</span>, <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 9.9</span></span>
+<span><span class="co">#&gt; [1] 8.8</span></span>
 <span></span>
 <span><span class="va">my_rapm</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>players <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
@@ -582,7 +581,7 @@ says little either way. Use a possession floor when ranking.</li>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="college-basketball-rapm-model_files/figure-html/compare_plot-1.png" class="r-plt" alt="Scatter plot comparing RAPM fitted with nba_rapm() against the published NBA player impact RAPM for players with at least 1,000 offensive possessions in 2025-26." width="768"></p>
 <p>The two agree closely for regulars. To control the penalty yourself,
-build the design and call <code><a href="https://glmnet.stanford.edu/reference/glmnet.html" class="external-link">glmnet::glmnet()</a></code> with your own
+build the design and call <code><a href="https://rdrr.io/pkg/glmnet/man/glmnet.html" class="external-link">glmnet::glmnet()</a></code> with your own
 <code>lambda</code>.</p>
 <p>For a single game you can build the possession frame from live NBA
 Stats play-by-play with <code><a href="../reference/nba_possession_lineups.html">nba_possession_lineups()</a></code>. It calls

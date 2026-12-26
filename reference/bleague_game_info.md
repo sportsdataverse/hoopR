@@ -82,14 +82,19 @@ names are Japanese (English names only on the box score and header).
 Game wrappers serve FINISHED games only. Each game wrapper fetches the
 context itself (two requests): fetch once per game per wrapper you need.
 
+**Schedule.** B3 is listed from 2019-20: for 2016-17 to 2018-19 the
+site's page has no such month (`hoopR_asset_fetch`). All-Star teams and
+a team not known yet keep the site's name and have no club id; a
+canceled game has no score.
+
 **Errors** are classed conditions, never a warning plus an empty frame:
 `hoopR_no_data` (no source holds the game, a schedule day without games,
-HTTP 404), `hoopR_bad_request` (a non-integer or out-of-range argument,
-HTTP 400 / 422) and `hoopR_asset_fetch` (any other failure: another
-status, a transport error, a non-JSON or non-HTML body, an error or
-changed body, an unfinished game, a context or page for another game,
-season, tab or day, a truncated schedule list, or layout drift). All
-inherit `hoopR_error`.
+an event not held that season, HTTP 404), `hoopR_bad_request` (a
+non-integer or out-of-range argument, HTTP 400 / 422) and
+`hoopR_asset_fetch` (any other failure: another status, a transport
+error, a non-JSON or non-HTML body, an error or changed body, an
+unfinished game, a context or page for another game, season, tab or day,
+a truncated schedule list, or layout drift). All inherit `hoopR_error`.
 
 ## See also
 
@@ -102,7 +107,7 @@ lists every function in this family.
 # \donttest{
   try(bleague_game_info(schedule_key = 504734))
 #> ── B.LEAGUE game info from b-league.s3.amazonaws.com ──────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 02:03:18 UTC
+#> ℹ Data updated: 2026-12-26 04:13:15 UTC
 #> # A tibble: 1 × 103
 #>   schedule_key season feed   year  code event convention_key convention_class
 #>          <int>  <int> <chr> <int> <int> <int> <chr>                     <int>

@@ -4,8 +4,7 @@ Four-factors table of the two teams of a game. NOT game data: the teams'
 previous season table.
 
 Endpoint:
-`POST https://data-server.cbaleague.com/api/teams/schedule-four-elements`
-(JSON body)
+`GET https://data-server.cbaleague.com/api/teams/schedule-four-elements`
 
 ## Usage
 

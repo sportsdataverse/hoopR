@@ -50,12 +50,27 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(pleague_stat_player(season = 2025, stage_sn = 2))
-#> Error in pleague_stat_player(season = 2025, stage_sn = 2) : 
-#>   pleagueofficial.com/stat-player/2024-25/2: not the page asked for:
-#> layout drift: stat-player header [#排名, PLAYER球員, NO背號, TEAM球隊, GP出賽,
-#> MIN時間, PTS得分, 2PT二分, 2PM二分命中, 2PA二分出手, 2PT%二分%, 3PT三分,
-#> 3PM三分命中, 3PA三分出手, 3PT%三分%, FT罰球, FTM罰球命中, FTA罰球出手,
-#> FT%罰球%, REB籃板, OREB攻板, DREB防板, AST助攻, STL抄截, BLK阻攻, TO失誤,
-#> PF犯規]
+#> ── P. LEAGUE+ Player Stats from pleagueofficial.com ───────────── hoopR 3.2.0 ──
+#> ℹ Data updated: 2026-12-26 04:23:03 UTC
+#> # A tibble: 66 × 44
+#>    season season_slug stage_sn stage player_page_id name_zh jersey team_zh games
+#>     <int> <chr>          <int> <chr> <chr>          <chr>   <chr>  <chr>   <int>
+#>  1   2025 2024-25            2 regu… 0Bx7ebZ2       葛拉漢  24     桃園璞園領航…    16
+#>  2   2025 2024-25            2 regu… 0AxfLxhc       沃特斯  1      臺北富邦勇士…    21
+#>  3   2025 2024-25            2 regu… 00EyPr3Z       威爾    62     高雄鋼鐵人……    10
+#>  4   2025 2024-25            2 regu… 0s67qUMZ       謝宗融  13     台鋼獵鷹……    23
+#>  5   2025 2024-25            2 regu… 0NXRwbFv       白曜誠  30     桃園璞園領航…    24
+#>  6   2025 2024-25            2 regu… 08rizejx       白薩    6      台鋼獵鷹……    24
+#>  7   2025 2024-25            2 regu… 1imawJqL       周桂羽  8      臺北富邦勇士…    21
+#>  8   2025 2024-25            2 regu… 0VvhuhkF       洪楷傑  11     臺北富邦勇士…    24
+#>  9   2025 2024-25            2 regu… 09J2HvwV       谷毛唯嘉…… 3      台鋼獵鷹……    24
+#> 10   2025 2024-25            2 regu… 0AHuDd0Q       莫巴耶  00     臺北富邦勇士…    10
+#> # ℹ 56 more rows
+#> # ℹ 35 more variables: minutes_avg <chr>, minutes_total <chr>,
+#> #   fg2_made_avg <dbl>, fg2_made_total <int>, fg2_att_avg <dbl>,
+#> #   fg2_att_total <int>, fg3_made_avg <dbl>, fg3_made_total <int>,
+#> #   fg3_att_avg <dbl>, fg3_att_total <int>, ft_made_avg <dbl>,
+#> #   ft_made_total <int>, ft_att_avg <dbl>, ft_att_total <int>,
+#> #   points_avg <dbl>, points_total <int>, reb_off_avg <dbl>, …
 # }
 ```

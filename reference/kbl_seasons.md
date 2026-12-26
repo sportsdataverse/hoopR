@@ -67,19 +67,29 @@ article.
   image; basket names the target end and teams switch at half-time, so
   normalize with basket before stacking shots.
 
+- Shot charts: a chart can file a player under his former club, which
+  can also be the other club of the game.
+  [`kbl_shots()`](https://hoopR.sportsdataverse.org/reference/kbl_shots.md)
+  gives each shooter the club that the box score has him in (the chart's
+  own when the box score does not list him), for one more request, and
+  refuses a game whose shooters are of neither club.
+
+- Older plays are not always complete: the running score often misses
+  the final score in games up to 2012-13, and in most of the games up to
+  2005-06. Trust the box score for totals there.
+
 - Errors are classed conditions, all inheriting `hoopR_error`:
   `hoopR_no_data` (HTTP 404, or the API has nothing for the request: an
   empty list, a final game with no box score, no playoff bracket, no
   rounds, no schedule rows in the window), `hoopR_bad_request` (a
   malformed gmkey, a season that is not an END year between 1997 and
   2027, an unknown division or game_code, or bad schedule dates, raised
-  before any request) and `hoopR_asset_fetch` (any other non-2xx
-  including the unknown-id HTTP 500 and the HTTP 400 the API answers
-  without its two headers, the KBL error envelope, an empty or non-JSON
-  body, a game that is not final, or a body for another game, season or
-  window than the one asked for). HTTP 500 is the API's deterministic
-  answer to an unknown id and is not retried. Wrappers raise; they never
-  warn and return empty.
+  before any request; also an HTTP 400 or 422) and `hoopR_asset_fetch`
+  (any other non-2xx including the unknown-id HTTP 500, the KBL error
+  envelope, an empty or non-JSON body, a game that is not final, or a
+  body for another game, season or window than the one asked for). HTTP
+  500 is the API's deterministic answer to an unknown id and is not
+  retried. Wrappers raise; they never warn and return empty.
 
 ## See also
 
@@ -92,7 +102,7 @@ lists every function in this family.
 # \donttest{
   try(kbl_seasons())
 #> ── KBL Seasons from api.kbl.or.kr ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 02:06:17 UTC
+#> ℹ Data updated: 2026-12-26 04:16:33 UTC
 #> # A tibble: 31 × 10
 #>    season season_code glkey  season_name season_name_full season_grade
 #>     <int>       <int> <chr>  <chr>       <chr>                   <int>

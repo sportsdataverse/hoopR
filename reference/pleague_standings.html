@@ -158,9 +158,19 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">pleague_standings</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Error in pleague_standings(season = 2025) : </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   pleagueofficial.com/standings/2024-25: not the page asked for: layout</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drift: standings table not found</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── P. LEAGUE+ Standings from pleagueofficial.com ──────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 04:23:01 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 4 × 20</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   season season_slug  rank team_id team_zh team_uuid      team_logo games_played</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>   <span style="text-decoration: underline;">2</span>025 2024-25         1       2 領航猿  e865bb20-3d88… https://…           24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>   <span style="text-decoration: underline;">2</span>025 2024-25         2       1 勇士    e86394aa-3d88… https://…           24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>   <span style="text-decoration: underline;">2</span>025 2024-25         3       7 獵鷹    3c3a601a-358a… https://…           24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>   <span style="text-decoration: underline;">2</span>025 2024-25         4       5 鋼鐵人  e86cac11-3d88… https://…           24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 12 more variables: wins &lt;int&gt;, losses &lt;int&gt;, win_pct &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   games_behind &lt;dbl&gt;, points_for_avg &lt;dbl&gt;, points_against_avg &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   point_diff_avg &lt;dbl&gt;, home_record &lt;chr&gt;, away_record &lt;chr&gt;, streak &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   last_n &lt;int&gt;, last_n_record &lt;chr&gt;</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

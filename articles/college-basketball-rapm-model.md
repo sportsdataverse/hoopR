@@ -123,7 +123,7 @@ rapm |>
 #> # A tibble: 1 × 4
 #>   players median_off_poss mean_rapm_net sd_rapm_net
 #>     <int>           <dbl>         <dbl>       <dbl>
-#> 1    4974            758.             0        2.78
+#> 1    4972            756.        -0.084        2.86
 ```
 
 Shrinkage is visible directly: players with few possessions sit near
@@ -163,21 +163,21 @@ rapm |>
 #> # A tibble: 15 × 6
 #>    player           team           off_poss orapm drapm rapm_net
 #>    <chr>            <chr>             <int> <dbl> <dbl>    <dbl>
-#>  1 YAXEL.LENDEBORG  Michigan           2132  8.7   6.96    15.7 
-#>  2 FLORY.BIDUNGA    Kansas             1867  5.1   7.97    13.1 
-#>  3 HENRI.VEESAAR    North Carolina     1668  6.24  6.47    12.7 
-#>  4 MJ.COLLINS       Utah St.           1869  6.84  4.94    11.8 
-#>  5 JAKOBI.GILLESPIE Tennessee          2183  9.17  2.08    11.2 
-#>  6 FLETCHER.LOYER   Purdue             1882  5.96  4.64    10.6 
-#>  7 KEATON.WAGLER    Illinois           1996  7.65  2.71    10.4 
-#>  8 JEREMY.FEARS     Michigan St.       1937  4.21  5.65     9.86
-#>  9 ROBBIE.AVILA     Saint Louis        1654  6.02  3.68     9.71
-#> 10 JOSHUA.JEFFERSON Iowa St.           1857  5.8   3.81     9.6 
-#> 11 DAME.SARR        Duke               1471  3.22  6.31     9.53
-#> 12 IZAIYAH.NELSON   South Fla.         1649  4.23  5.28     9.51
-#> 13 MILAN.MOMCILOVIC Iowa St.           1932  3.79  5.67     9.46
-#> 14 TREY.MCKENNEY    Michigan           1560  4.25  5.12     9.38
-#> 15 CAMERON.BOOZER   Duke               2103  6.46  2.9      9.36
+#>  1 HENRI.VEESAAR    North Carolina     1667  7.28  6.69    14.0 
+#>  2 YAXEL.LENDEBORG  Michigan           2128  9.02  4.76    13.8 
+#>  3 ROBBIE.AVILA     Saint Louis        1649  8.56  4.42    13.0 
+#>  4 JAKOBI.GILLESPIE Tennessee          2175 10.2   2.74    12.9 
+#>  5 FLORY.BIDUNGA    Kansas             1869  4.41  8.15    12.6 
+#>  6 JOSEPH.TUGLER    Houston            1417  5.42  6.03    11.4 
+#>  7 ALEX.KARABAN     UConn              2216  6.55  4.47    11.0 
+#>  8 PRYCE.SANDFORT   Nebraska           1962  7.99  3.01    11.0 
+#>  9 MILAN.MOMCILOVIC Iowa St.           1934  4.78  5.68    10.5 
+#> 10 JOSHUA.JEFFERSON Iowa St.           1854  6.34  4.11    10.4 
+#> 11 JADEN.BRADLEY    Arizona            2146  4.91  5.43    10.3 
+#> 12 THOMAS.HAUGH     Florida            2057  5.51  4.48    10   
+#> 13 ISAIAH.EVANS     Duke               1779  6.43  3.54     9.97
+#> 14 JAXON.KOHLER     Michigan St.       1621  4.83  5.04     9.87
+#> 15 CJ.COX           Purdue             1556  6.89  2.93     9.82
 ```
 
 ### Standard errors
@@ -185,13 +185,13 @@ rapm |>
 The model card documents ridge posterior standard errors in `orapm_se`,
 `drapm_se` and `rapm_net_se`, so `rapm_net ± 2 * rapm_net_se` gives a
 deliberately cautious band. The asset `load_ncaa_mbb_rapm(2026)`
-returned when this article was built does not include these columns yet,
-so check names() on what you load. As reported in the model card, the
-posterior SE is about 4 points per 100 for high-possession players and
-about 5 for the lowest-possession players, and a split-half test shows
-it is conservative by roughly 2.5 times relative to how much an estimate
-moves between two halves of a season. At the top of the leaderboard the
-bands overlap almost entirely: treat it as a tier, not a ranking.
+returned when this article was built includes these columns. As reported
+in the model card, the posterior SE is about 4 points per 100 for
+high-possession players and about 5 for the lowest-possession players,
+and a split-half test shows it is conservative by roughly 2.5 times
+relative to how much an estimate moves between two halves of a season.
+At the top of the leaderboard the bands overlap almost entirely: treat
+it as a tier, not a ranking.
 
 ### Within-team versus league-wide
 
@@ -218,8 +218,8 @@ both <- rapm |>
   filter(off_poss >= 500)
 
 c(players = nrow(both), r = round(cor(both$rapm_net, both$rapm_net_within), 3))
-#> players       r 
-#> 3026.00    0.83
+#>  players        r 
+#> 3025.000    0.791
 ```
 
 ## How well does it validate?
@@ -265,7 +265,7 @@ if (nrow(ratings) > 0) {
     spearman = round(cor(proxy$team_rapm, proxy$adj_em, method = "spearman"), 3))
 }
 #>    teams spearman 
-#>   365.00     0.98
+#>  365.000    0.984
 ```
 
 This proxy is not the model card’s gate statistic, and the reference
@@ -312,7 +312,7 @@ c(possessions = nrow(nba_poss), games = n_distinct(nba_poss$game_id))
 
 fit_time <- system.time(my_rapm <- nba_rapm(nba_poss))
 round(fit_time[["elapsed"]], 1)
-#> [1] 9.9
+#> [1] 8.8
 
 my_rapm |>
   summarise(players = n(),
@@ -390,8 +390,8 @@ offensive possessions in
 
 The two agree closely for regulars. To control the penalty yourself,
 build the design and call
-[`glmnet::glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html)
-with your own `lambda`.
+[`glmnet::glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) with
+your own `lambda`.
 
 For a single game you can build the possession frame from live NBA Stats
 play-by-play with

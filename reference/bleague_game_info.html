@@ -207,9 +207,12 @@ is one row where v2 has two. Player and team names are Japanese (English names
 only on the box score and header). Game wrappers serve FINISHED games only.
 Each game wrapper fetches the context itself (two requests): fetch once per
 game per wrapper you need.</p>
+<p><strong>Schedule.</strong> B3 is listed from 2019-20: for 2016-17 to 2018-19 the site's page has
+no such month (<code>hoopR_asset_fetch</code>). All-Star teams and a team not known yet keep
+the site's name and have no club id; a canceled game has no score.</p>
 <p><strong>Errors</strong> are classed conditions, never a warning plus an empty frame:
-<code>hoopR_no_data</code> (no source holds the game, a schedule day without games, HTTP
-404), <code>hoopR_bad_request</code> (a non-integer or out-of-range argument, HTTP 400 /
+<code>hoopR_no_data</code> (no source holds the game, a schedule day without games, an event
+not held that season, HTTP 404), <code>hoopR_bad_request</code> (a non-integer or out-of-range argument, HTTP 400 /
 422) and <code>hoopR_asset_fetch</code> (any other failure: another status, a transport
 error, a non-JSON or non-HTML body, an error or changed body, an unfinished
 game, a context or page for another game, season, tab or day, a truncated
@@ -225,7 +228,7 @@ schedule list, or layout drift). All inherit <code>hoopR_error</code>.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">bleague_game_info</span><span class="op">(</span>schedule_key <span class="op">=</span> <span class="fl">504734</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── B.LEAGUE game info from b-league.s3.amazonaws.com ──────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 02:03:18 UTC</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 04:13:15 UTC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 103</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   schedule_key season feed   year  code event convention_key convention_class</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>

@@ -162,13 +162,28 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">pleague_stat_player</span><span class="op">(</span>season <span class="op">=</span> <span class="fl">2025</span>, stage_sn <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Error in pleague_stat_player(season = 2025, stage_sn = 2) : </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   pleagueofficial.com/stat-player/2024-25/2: not the page asked for:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> layout drift: stat-player header [#排名, PLAYER球員, NO背號, TEAM球隊, GP出賽,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> MIN時間, PTS得分, 2PT二分, 2PM二分命中, 2PA二分出手, 2PT%二分%, 3PT三分,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3PM三分命中, 3PA三分出手, 3PT%三分%, FT罰球, FTM罰球命中, FTA罰球出手,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> FT%罰球%, REB籃板, OREB攻板, DREB防板, AST助攻, STL抄截, BLK阻攻, TO失誤,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> PF犯規]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── P. LEAGUE+ Player Stats from pleagueofficial.com ───────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 04:23:03 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 66 × 44</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    season season_slug stage_sn stage player_page_id name_zh jersey team_zh games</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   <span style="text-decoration: underline;">2</span>025 2024-25            2 regu… 0Bx7ebZ2       葛拉漢  24     桃園璞園領航…    16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>   <span style="text-decoration: underline;">2</span>025 2024-25            2 regu… 0AxfLxhc       沃特斯  1      臺北富邦勇士…    21</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>   <span style="text-decoration: underline;">2</span>025 2024-25            2 regu… 00EyPr3Z       威爾    62     高雄鋼鐵人……    10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>   <span style="text-decoration: underline;">2</span>025 2024-25            2 regu… 0s67qUMZ       謝宗融  13     台鋼獵鷹……    23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>   <span style="text-decoration: underline;">2</span>025 2024-25            2 regu… 0NXRwbFv       白曜誠  30     桃園璞園領航…    24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>   <span style="text-decoration: underline;">2</span>025 2024-25            2 regu… 08rizejx       白薩    6      台鋼獵鷹……    24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>   <span style="text-decoration: underline;">2</span>025 2024-25            2 regu… 1imawJqL       周桂羽  8      臺北富邦勇士…    21</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   <span style="text-decoration: underline;">2</span>025 2024-25            2 regu… 0VvhuhkF       洪楷傑  11     臺北富邦勇士…    24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   <span style="text-decoration: underline;">2</span>025 2024-25            2 regu… 09J2HvwV       谷毛唯嘉…… 3      台鋼獵鷹……    24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   <span style="text-decoration: underline;">2</span>025 2024-25            2 regu… 0AHuDd0Q       莫巴耶  00     臺北富邦勇士…    10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 56 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 35 more variables: minutes_avg &lt;chr&gt;, minutes_total &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   fg2_made_avg &lt;dbl&gt;, fg2_made_total &lt;int&gt;, fg2_att_avg &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   fg2_att_total &lt;int&gt;, fg3_made_avg &lt;dbl&gt;, fg3_made_total &lt;int&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   fg3_att_avg &lt;dbl&gt;, fg3_att_total &lt;int&gt;, ft_made_avg &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ft_made_total &lt;int&gt;, ft_att_avg &lt;dbl&gt;, ft_att_total &lt;int&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   points_avg &lt;dbl&gt;, points_total &lt;int&gt;, reb_off_avg &lt;dbl&gt;, …</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

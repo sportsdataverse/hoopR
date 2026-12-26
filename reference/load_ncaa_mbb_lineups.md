@@ -545,20 +545,20 @@ Saiem Gilani
 # \donttest{
   try(load_ncaa_mbb_rapm(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 5,141 × 14
+#> # A tibble: 5,164 × 14
 #>    season player_id person_id     player     team  orapm drapm rapm_net off_poss
 #>     <int> <chr>     <chr>         <chr>      <chr> <dbl> <dbl>    <dbl>    <int>
-#>  1   2027 11476490  pa460bb65ae77 MOTIEJUS.… Ariz…  5.79  6.68    12.5       641
-#>  2   2027 11475953  p846ff4eb8f1e PRYCE.SAN… Nebr…  9.30  2.99    12.3       713
-#>  3   2027 11472863  p6e9d93df6890 TYLER.TAN… Vand…  5.70  5.81    11.5       652
-#>  4   2027 11483673  p282bb9c701d5 JOSEPH.TU… Hous…  6.04  5.42    11.5       536
-#>  5   2027 11956217  p2004c1baf42d ADAM.CLARK Ole …  4.18  6.10    10.3       671
-#>  6   2027 11956201  pc795a21e83de FLORY.BID… Loui…  4.08  5.76     9.84      658
-#>  7   2027 11479671  p0fec10ae4c09 ANDREJ.ST… Illi…  7.61  2.08     9.69      528
-#>  8   2027 11478793  pe5cb03de1ae3 BRADEN.HU… Gonz…  5.10  4.48     9.58      596
-#>  9   2027 12156176  p342450be86de TREY.KAUF… Kans…  5.34  4.15     9.49      573
-#> 10   2027 11638858  p28cf4217a661 DEDAN.THO… Hous…  5.58  3.89     9.47      660
-#> # ℹ 5,131 more rows
+#>  1   2027 11476490  pa460bb65ae77 MOTIEJUS.… Ariz…  6.50  6.89    13.4       691
+#>  2   2027 11475953  p846ff4eb8f1e PRYCE.SAN… Nebr…  9.53  2.83    12.4       713
+#>  3   2027 11472863  p6e9d93df6890 TYLER.TAN… Vand…  5.53  5.82    11.4       717
+#>  4   2027 11483673  p282bb9c701d5 JOSEPH.TU… Hous…  6.11  5.09    11.2       536
+#>  5   2027 11956217  p2004c1baf42d ADAM.CLARK Ole …  4.14  6.40    10.5       716
+#>  6   2027 11479671  p0fec10ae4c09 ANDREJ.ST… Illi…  7.79  2.17     9.96      528
+#>  7   2027 11956201  pc795a21e83de FLORY.BID… Loui…  4.06  5.77     9.83      658
+#>  8   2027 11478793  pe5cb03de1ae3 BRADEN.HU… Gonz…  5.09  4.54     9.63      596
+#>  9   2027 11476878  pe706f0f5f849 THOMAS.HA… Flor…  6.66  2.85     9.50      708
+#> 10   2027 11638858  p28cf4217a661 DEDAN.THO… Hous…  5.52  3.84     9.36      660
+#> # ℹ 5,154 more rows
 #> # ℹ 5 more variables: def_poss <int>, estimand <chr>, orapm_se <dbl>,
 #> #   drapm_se <dbl>, rapm_net_se <dbl>
 # }

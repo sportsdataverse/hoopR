@@ -39,7 +39,7 @@ article.
   and, from a datacenter, fails within seconds (a 5 s connect timeout,
   no retry of a refused or timed-out connect). Where direct access works
   (a residential IP), set `CBA_DIRECT=1` for the full 60 s timeout and
-  retries.
+  retries; no proxy is used then.
 
 - Seasons: the API's season is the START year; every `season` argument
   here is the END year (2026 = 2025-26) and is sent as `season - 1`.
@@ -54,13 +54,13 @@ article.
   match, advanced rows are box players). Play-by-play is served one
   period per request: every period is fetched, and a partial set, an
   unordered clock or a final score the plays do not reach is refused.
-  Play-by-play is verified on 2017-18 and 2025-26 only and is absent for
-  2009-10 (`hoopR_no_data`). There are NO shot x/y coordinates in this
-  API (shot location exists only as team and player zone splits), and
-  play-by-play has no player or team ids (Chinese sentence text plus
-  surnames). Box data has 12-minute quarters in 2009-10 and 2017-18 and
-  10-minute quarters in 2025-26. The women's CBA is not covered (no
-  official source).
+  Play-by-play exists from 2017-18 on; 2009-10 to 2016-17 raise
+  `hoopR_no_data`. There are NO shot x/y coordinates in this API (shot
+  location exists only as team and player zone splits), and play-by-play
+  has no player or team ids (Chinese sentence text plus surnames). Box
+  data has 12-minute quarters in 2009-10 and 2017-18 and 10-minute
+  quarters in 2025-26. The women's CBA is not covered (no official
+  source).
 
 - Not game data:
   [`cba_game_team_shots()`](https://hoopR.sportsdataverse.org/reference/cba_game_team_shots.md)
@@ -103,8 +103,8 @@ article.
 - Errors are classed conditions: `hoopR_no_data` (HTTP 404, a game
   without play-by-play), `hoopR_bad_request` (a non-integer id or
   season, HTTP 400 / 422) and `hoopR_asset_fetch` (any other non-200,
-  including HTTP 500, which this API answers for a body it dislikes and
-  which is not retried; a dead connection; an empty or undecryptable
+  including HTTP 500, which this API answers for a request it dislikes
+  and which is not retried; a dead connection; an empty or undecryptable
   body; an unfinished game; a body for another game, team, season or
   day), all inheriting `hoopR_error`. HTTP 429 / 502 / 503 / 504 are
   retried, up to three attempts. Wrappers raise; they never warn and
@@ -121,7 +121,7 @@ lists every function in this family.
 # \donttest{
   try(cba_seasons())
 #> ── CBA Seasons from data-server.cbaleague.com ─────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 02:03:40 UTC
+#> ℹ Data updated: 2026-12-26 04:13:39 UTC
 #> # A tibble: 32 × 3
 #>    is_default key       value
 #>         <int> <chr>     <chr>

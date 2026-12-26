@@ -158,6 +158,18 @@
 <code><a href="../reference/tbf_leaders_minutes.html">tbf_leaders_minutes()</a></code> returns <code>value</code> in minutes. It was <code>NA</code> on every row, because the league sends a clock (<code>01:51:58</code> is 111.97).</li>
 <li>The international parsers name each JSON field once per session instead of once per row, so a 300-row SCB season table parses in about 1 s instead of 4.5 s (LBA, NBL and the other families that use the same naming helper speed up too).</li>
 <li>The P. LEAGUE+ parsers trim and split each distinct cell text and class list once per call instead of once per node, so <code><a href="../reference/pleague_pbp.html">pleague_pbp()</a></code> for one game takes about 2 s of CPU instead of 4 s. The output is unchanged.</li>
+<li>
+<code>cba_*()</code> works again. The CBA host stopped accepting POST in autumn 2026, so every route is now a GET. An empty record in a list answer gives no row. <code>CBA_DIRECT=1</code> uses no proxy, even when one is set.</li>
+<li>
+<code><a href="../reference/pleague_standings.html">pleague_standings()</a></code>, <code><a href="../reference/pleague_stat_player.html">pleague_stat_player()</a></code>, <code><a href="../reference/pleague_player.html">pleague_player()</a></code> and <code><a href="../reference/pleague_player_seasons.html">pleague_player_seasons()</a></code> read the page layouts the site switched to in late 2026, next to the older ones.</li>
+<li>
+<code><a href="../reference/kbl_shots.html">kbl_shots()</a></code> takes each shooter’s club from the box score, because the shot chart can file a player under a former club. It makes one more request per call. <code><a href="../reference/kbl_score_track.html">kbl_score_track()</a></code> and <code><a href="../reference/kbl_game_leaders.html">kbl_game_leaders()</a></code> no longer refuse such a game. <code>clock_seconds_left</code> of <code><a href="../reference/kbl_pbp.html">kbl_pbp()</a></code> is <code>NA</code> when the site gives more time than the period has.</li>
+<li>
+<code><a href="../reference/bleague_schedule.html">bleague_schedule()</a></code> reads days with upcoming games, canceled games, All-Star teams or a team not decided yet, and an event that the season does not hold is <code>hoopR_no_data</code>. Foul codes 20, 21, 91, 93 and 94 of <code><a href="../reference/bleague_pbp.html">bleague_pbp()</a></code> have names.</li>
+<li>
+<code><a href="../reference/easl_pbp.html">easl_pbp()</a></code> gains <code>clock</code> and <code>clock_seconds</code>, the time left in the period. The server sends it since late 2026.</li>
+<li>An HTTP 400 or 422 of the KBL and EASL servers is <code>hoopR_bad_request</code>, as in most other families. It was <code>hoopR_asset_fetch</code>.</li>
+<li>In most international families an answer that is only an error code and a message is refused as that HTTP status would be, and a bare JSON value as a failed fetch (<code>hoopR_asset_fetch</code>), even when it comes with HTTP 200. So is a B.LEAGUE page that is not HTML.</li>
 </ul></div>
 <div class="section level4">
 <h4 id="euroleague-and-eurocup-euroleague_-3-2-0"><strong>EuroLeague and EuroCup (<code>euroleague_*</code>)</strong><a class="anchor" aria-label="anchor" href="#euroleague-and-eurocup-euroleague_-3-2-0"></a></h4>

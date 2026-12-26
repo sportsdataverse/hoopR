@@ -117,6 +117,41 @@ in full in the sections below.
   [`pleague_pbp()`](https://hoopR.sportsdataverse.org/reference/pleague_pbp.md)
   for one game takes about 2 s of CPU instead of 4 s. The output is
   unchanged.
+- `cba_*()` works again. The CBA host stopped accepting POST in autumn
+  2026, so every route is now a GET. An empty record in a list answer
+  gives no row. `CBA_DIRECT=1` uses no proxy, even when one is set.
+- [`pleague_standings()`](https://hoopR.sportsdataverse.org/reference/pleague_standings.md),
+  [`pleague_stat_player()`](https://hoopR.sportsdataverse.org/reference/pleague_stat_player.md),
+  [`pleague_player()`](https://hoopR.sportsdataverse.org/reference/pleague_player.md)
+  and
+  [`pleague_player_seasons()`](https://hoopR.sportsdataverse.org/reference/pleague_player_seasons.md)
+  read the page layouts the site switched to in late 2026, next to the
+  older ones.
+- [`kbl_shots()`](https://hoopR.sportsdataverse.org/reference/kbl_shots.md)
+  takes each shooter’s club from the box score, because the shot chart
+  can file a player under a former club. It makes one more request per
+  call.
+  [`kbl_score_track()`](https://hoopR.sportsdataverse.org/reference/kbl_score_track.md)
+  and
+  [`kbl_game_leaders()`](https://hoopR.sportsdataverse.org/reference/kbl_game_leaders.md)
+  no longer refuse such a game. `clock_seconds_left` of
+  [`kbl_pbp()`](https://hoopR.sportsdataverse.org/reference/kbl_pbp.md)
+  is `NA` when the site gives more time than the period has.
+- [`bleague_schedule()`](https://hoopR.sportsdataverse.org/reference/bleague_schedule.md)
+  reads days with upcoming games, canceled games, All-Star teams or a
+  team not decided yet, and an event that the season does not hold is
+  `hoopR_no_data`. Foul codes 20, 21, 91, 93 and 94 of
+  [`bleague_pbp()`](https://hoopR.sportsdataverse.org/reference/bleague_pbp.md)
+  have names.
+- [`easl_pbp()`](https://hoopR.sportsdataverse.org/reference/easl_pbp.md)
+  gains `clock` and `clock_seconds`, the time left in the period. The
+  server sends it since late 2026.
+- An HTTP 400 or 422 of the KBL and EASL servers is `hoopR_bad_request`,
+  as in most other families. It was `hoopR_asset_fetch`.
+- In most international families an answer that is only an error code
+  and a message is refused as that HTTP status would be, and a bare JSON
+  value as a failed fetch (`hoopR_asset_fetch`), even when it comes with
+  HTTP 200. So is a B.LEAGUE page that is not HTML.
 
 #### **EuroLeague and EuroCup (`euroleague_*`)**
 

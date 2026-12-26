@@ -65,7 +65,7 @@ Saiem Gilani
 ``` r
 # \donttest{
   espn_nba_freeagents(season = 2025)
-#> ✖ 2026-12-26 02:05:07.667655: Failed to retrieve ESPN NBA free agents for season 2025
+#> ✖ 2026-12-26 04:15:26.836162: Failed to retrieve ESPN NBA free agents for season 2025
 #> ✖ Args: season = 2025
 #> ✖ Error: HTTP 400 Bad Request from https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/freeagents
 #> data frame with 0 columns and 0 rows

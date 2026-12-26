@@ -3,8 +3,7 @@
 Season player defensive rates (one page).
 
 Endpoint:
-`POST https://data-server.cbaleague.com/api/player-defensive-list` (JSON
-body)
+`GET https://data-server.cbaleague.com/api/player-defensive-list`
 
 ## Usage
 

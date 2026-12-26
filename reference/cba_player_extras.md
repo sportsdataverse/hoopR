@@ -4,8 +4,7 @@ Fast-break points, dunk points and paint points per player of a finished
 game, one row per player.
 
 Endpoint:
-`POST https://data-server.cbaleague.com/api/player-match-datas/schedule-other-data`
-(JSON body)
+`GET https://data-server.cbaleague.com/api/player-match-datas/schedule-other-data`
 
 ## Usage
 

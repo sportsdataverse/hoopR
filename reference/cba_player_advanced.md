@@ -4,8 +4,7 @@ Advanced player box of a finished game (usage, true shooting,
 rebound/steal/block rates, zone splits), one row per player.
 
 Endpoint:
-`POST https://data-server.cbaleague.com/api/player-match-datas/advance-count`
-(JSON body)
+`GET https://data-server.cbaleague.com/api/player-match-datas/advance-count`
 
 ## Usage
 
