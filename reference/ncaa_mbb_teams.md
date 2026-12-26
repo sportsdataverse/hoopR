@@ -1,4 +1,4 @@
-# **Scrape NCAA Men's Baskebtall Teams (Division I, II, and III)**
+# **Scrape NCAA Men's Basketball Teams (Division I, II, and III)**
 
 This function allows the user to obtain NCAA teams by year and division
 

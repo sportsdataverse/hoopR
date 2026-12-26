@@ -272,6 +272,15 @@ When the change touches the API surface (new export, deprecation,
 removal), include a one-line note in your commit message confirming
 you’ve checked all three files.
 
+### Before a CRAN submission
+
+Go through
+[`tools/CRAN-CHECKLIST.md`](https://hoopR.sportsdataverse.org/tools/CRAN-CHECKLIST.md)
+on the exact commit to be submitted. Its main step is
+`tools/cran_check.sh`, which builds the tarball from the committed tree
+and runs `R CMD check --as-cran` on it in two halves at once. Only the
+maintainer submits.
+
 ## Commit Messages
 
 Use [Conventional Commits](https://www.conventionalcommits.org/):

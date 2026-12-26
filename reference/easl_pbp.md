@@ -78,7 +78,7 @@ lists every function in this family.
 # \donttest{
   try(easl_pbp(fixture_id = "10af8fd4-106e-11f1-960b-5798087c7aa3"))
 #> ── EASL Play-by-Play from easl.joshricha.com ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 10:14:37 UTC
+#> ℹ Data updated: 2026-12-26 11:19:46 UTC
 #> # A tibble: 495 × 22
 #>    fixture_id   event_number sequence period_id period_label clock clock_seconds
 #>    <chr>               <int>    <int>     <int> <chr>        <chr>         <int>

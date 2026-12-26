@@ -46,7 +46,7 @@ Other Torvik Functions:
 ``` r
 # \donttest{
   try(torvik_team_factors(year = 2024))
-#> ✖ 2026-12-26 10:27:03.40982: Invalid arguments or no team four factors available for 2024!
+#> ✖ 2026-12-26 11:31:49.964704: Invalid arguments or no team four factors available for 2024!
 #> ✖ Args: year = 2024
 #> ✖ Error: HTTP 403 Forbidden from https://barttorvik.com/2024_fffinal.csv
 #> data frame with 0 columns and 0 rows

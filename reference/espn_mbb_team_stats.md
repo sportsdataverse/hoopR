@@ -259,7 +259,7 @@ A `hoopR_data` tibble with one row per team.
 | offensive_avg48free_throws_made | numeric | The average number of Free Throws made per 48 minutes. |
 | offensive_avg48free_throws_attempted | numeric | The average number of free throws attempted per 48 minutes. |
 | offensive_avg48points | numeric | The average number of points scored per 48 minutes. |
-| offensive_avg48offensive_rebounds | numeric | The average number of offenseive rebounds per 48 minutes. |
+| offensive_avg48offensive_rebounds | numeric | The average number of offensive rebounds per 48 minutes. |
 | offensive_avg48assists | numeric | The average number of assists per 48 minutes. |
 | offensive_avg48turnovers | numeric | The average number of turnovers per 48 minutes. |
 | offensive_p40 | numeric | Points Per 40 Minutes. |
@@ -283,7 +283,7 @@ Saiem Gilani
 # \donttest{
 try(espn_mbb_team_stats(team_id = 150, year = 2020))
 #> ── ESPN MBB Team Season Stats from ESPN.com ───────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 10:15:54 UTC
+#> ℹ Data updated: 2026-12-26 11:21:04 UTC
 #> # A tibble: 1 × 168
 #>   team_id team_guid          team_uid team_sdr team_slug team_location team_name
 #>     <int> <chr>              <chr>       <int> <chr>     <chr>         <chr>    
@@ -299,7 +299,7 @@ try(espn_mbb_team_stats(team_id = 150, year = 2020))
 # \donttest{
 try(espn_nba_team_stats(team_id = 13, year = 2020))
 #> ── ESPN NBA Team Season Stats from ESPN.com ───────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 10:15:54 UTC
+#> ℹ Data updated: 2026-12-26 11:21:04 UTC
 #> # A tibble: 1 × 213
 #>   team_id team_guid team_uid team_slug team_location team_name team_abbreviation
 #>     <int> <chr>     <chr>    <chr>     <chr>         <chr>     <chr>            

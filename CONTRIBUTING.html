@@ -314,6 +314,10 @@
 <li><p><strong><code>_pkgdown.yml</code></strong> — the pkgdown reference index. New exported functions need to land in the right <code>reference:</code> section. The existing hoopR config uses <code>starts_with("nba_")</code> / <code>starts_with("espn_")</code> / <code>starts_with("kp_")</code> / <code>starts_with("ncaa_")</code> selectors so new functions matching those prefixes are picked up automatically; explicitly-listed functions need a manual entry. Functions deprecated via <code><a href="https://lifecycle.r-lib.org/reference/deprecate_soft.html" class="external-link">lifecycle::deprecate_stop()</a></code> + <code>@keywords internal</code> are excluded from the rendered index by default — preview with <code><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">pkgdown::build_site()</a></code> when in doubt.</p></li>
 </ul><p>When the change touches the API surface (new export, deprecation, removal), include a one-line note in your commit message confirming you’ve checked all three files.</p>
 </div>
+<div class="section level3">
+<h3 id="before-a-cran-submission">Before a CRAN submission<a class="anchor" aria-label="anchor" href="#before-a-cran-submission"></a></h3>
+<p>Go through <a href="tools/CRAN-CHECKLIST.html"><code>tools/CRAN-CHECKLIST.md</code></a> on the exact commit to be submitted. Its main step is <code>tools/cran_check.sh</code>, which builds the tarball from the committed tree and runs <code>R CMD check --as-cran</code> on it in two halves at once. Only the maintainer submits.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="commit-messages">Commit Messages<a class="anchor" aria-label="anchor" href="#commit-messages"></a></h2>

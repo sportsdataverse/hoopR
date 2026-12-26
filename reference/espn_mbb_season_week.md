@@ -96,7 +96,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_season_week(week = 5, season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Season Week Detail ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 10:15:40 UTC
+#> ℹ Data updated: 2026-12-26 11:20:48 UTC
 #> # A tibble: 1 × 8
 #>   league         season season_type  week text  start_date end_date rankings_ref
 #>   <chr>           <int>       <int> <int> <chr> <chr>      <chr>    <chr>       
@@ -105,7 +105,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_season_week(week = 5, season = 2025)
 #> ── ESPN NBA Season Week Detail ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 10:15:40 UTC
+#> ℹ Data updated: 2026-12-26 11:20:48 UTC
 #> # A tibble: 1 × 8
 #>   league season season_type  week text   start_date        end_date rankings_ref
 #>   <chr>   <int>       <int> <int> <chr>  <chr>             <chr>    <chr>       

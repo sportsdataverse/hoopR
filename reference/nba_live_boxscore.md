@@ -303,7 +303,7 @@ A `hoopR_data` tibble with one row per play-by-play event.
 | team_tricode | character | Three-letter team code (e.g. 'BOS' / 'NYK'). |
 | descriptor | character | Descriptor. |
 | jump_ball_recovered_name | character | Jump ball recovered name. |
-| jump_ball_recoverd_person_id | integer | Unique identifier for jump ball recoverd person. |
+| jump_ball_recoverd_person_id | integer | Unique identifier of the player who recovered the jump ball. |
 | player_name | character | Player name. |
 | player_name_i | character | Player name i. |
 | jump_ball_won_player_name | character | Jump ball won player name. |

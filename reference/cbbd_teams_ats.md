@@ -63,7 +63,7 @@ Other CBD Teams Functions:
 ``` r
 # \donttest{
   try(cbbd_teams_ats(season = 2025, conference = "ACC"))
-#> ✖ 2026-12-26 10:14:17.21099: Invalid arguments or no team ATS data available!
+#> ✖ 2026-12-26 11:19:25.867176: Invalid arguments or no team ATS data available!
 #> ✖ Args: season = 2025, team = NULL, conference = "ACC", team_id = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
