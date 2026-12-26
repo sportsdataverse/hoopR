@@ -5,13 +5,13 @@ Copied from sdv-py `tests/fixtures/feb/` at sdv-py `origin/main`
 that directory's README).
 
 Captured: the game bodies (game 2535725 and the overview of its day) were fetched 2026-10-12 with the public site
-token; `KeyFacts_2171130.json` (and, in wehoop, `lf/`) are sdv-internal-refs captures of 2026-10-12 (refs commit
-`38e5cf0`); the cut-down schedule pages carry no fetch stamp and were committed to sdv-py on 2026-10-13
+token; `KeyFacts_2171130.json` (and, in wehoop, `lf/`) were captured 2026-10-12;
+the cut-down schedule pages carry no fetch stamp and were committed to sdv-py on 2026-10-13
 (`4636718a57`).
 
-`parity/dtypes.json` is sdv-py's polars dtype per column of each parity frame, from the same fixtures:
-sdv-py e3d232ebc9 (`PYTHONPATH` set to a detached worktree of it) run with `/mnt/sdv_repos/sdv-py/.venv/bin/python`
-by a generator kept outside the repo (the parsers on the stamped bodies, as below). The test asserts each R column's class against it.
+`parity/dtypes.json` is sdv-py's polars dtype per column of each parity frame, from the same fixtures.
+Regenerate with `uv run python` in an sdv-py checkout at e3d232ebc9;
+the generator is not in this repo (the parsers on the stamped bodies, as below). The test asserts each R column's class against it.
 
 | File here | sdv-py source | What |
 |---|---|---|
@@ -25,14 +25,13 @@ No file holds a bearer token. `t` in the page names is the site's season START y
 
 ## Regenerating `parity/`
 
-From a `git worktree` of sdv-py `origin/main` (never install into the venv), with this
-directory as `SRC`:
+From an sdv-py checkout of `origin/main`, with this directory as `SRC` (in Git Bash on Windows, because it needs `gzip`):
 
 ```sh
-PYTHONPATH=<sdv-py worktree> <sdv-py>/.venv/bin/python parity.py "$SRC" "$SRC/parity" && gzip -9 -n "$SRC/parity/pbp.csv"
+uv run python <path>/parity.py "$SRC" "$SRC/parity" && gzip -9 -n "$SRC/parity/pbp.csv"
 ```
 
-where `parity.py` parses each fixture with `sportsdataverse.basketball.feb.feb_parsers`
+`parity.py` is not in this repo; it parses each fixture with `sportsdataverse.basketball.feb.feb_parsers`
 (`parse_feb_<route>(raw, columns=feb._PARSER_COLUMNS[route])`, the game bodies stamped with
 `_request = {"game_id": ...}`, the pages through `feb_parsers._page_record(kind, html, g, t)`)
 and writes every column as strings: integers as `str`, floats as `repr`, booleans as

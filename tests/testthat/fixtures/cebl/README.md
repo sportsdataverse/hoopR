@@ -1,7 +1,7 @@
 # CEBL fixtures (`api.data.cebl.ca`, the CEBL Stats Hub backend)
 
-Provenance: sdv-py origin/main `e3d232ebc9`, `tests/fixtures/cebl/captures/` (refs captures from sdv-internal-refs
-`cebl/` at refs `cb7a95a`, captured live 2026-10-12, arrays cut to 3 rows). Copied byte for byte under shorter names
+Provenance: sdv-py origin/main `e3d232ebc9`, `tests/fixtures/cebl/captures/` (captured
+live 2026-10-12, arrays cut to 3 rows). Copied byte for byte under shorter names
 (R CMD check warns on paths over 100 characters); only the files the tests read. No header key is stored here.
 
 | hoopR file | sdv-py `tests/fixtures/cebl/captures/` file |
@@ -26,6 +26,6 @@ Provenance: sdv-py origin/main `e3d232ebc9`, `tests/fixtures/cebl/captures/` (re
 (`sportsdataverse.basketball.cebl.<wrapper>`) called with the arguments in `CEBL_CASES` of `test-cebl.R`, its
 transport (`cebl_runtime._call`) faked to answer the fixture, so the argument checks, the scope checks and the
 request stamp run too. Timestamps are written as `%Y-%m-%dT%H:%M:%SZ` (UTC). `dtypes.json` is each frame's polars
-schema and `requests.json` the URL and query sdv-py sent. Generated with `/mnt/sdv_repos/sdv-py/.venv/bin/python` on a
-detached worktree of sdv-py `e3d232ebc9`. A `__team20` / `__career` suffix is the same wrapper with `team_id = 20` /
+schema and `requests.json` the URL and query sdv-py sent. Regenerate with `uv run python` in an sdv-py
+checkout at `e3d232ebc9`. A `__team20` / `__career` suffix is the same wrapper with `team_id = 20` /
 `career_only = TRUE`.

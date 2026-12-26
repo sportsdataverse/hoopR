@@ -1,7 +1,7 @@
 # Sportpress fixtures (BNXT League, `bnxt.sportpress.info/api/v1`)
 
-Provenance: sdv-py origin/main `e3d232ebc9`, `tests/fixtures/sportpress/` (see its README: `captures/` are the refs
-samples of sdv-internal-refs `sportpress/captures/` at refs `c6ebad8`, captured 2026-10-12, lists cut to 3 rows;
+Provenance: sdv-py origin/main `e3d232ebc9`, `tests/fixtures/sportpress/` (see its README: `captures/` are samples
+captured 2026-10-12, lists cut to 3 rows;
 `full/` are untruncated bodies fetched live on 2026-10-12, contact fields dropped). Only the files the tests read are
 copied, renamed by route to keep paths short, and compacted (whitespace removed, values untouched); `full/film.json.gz`
 is byte for byte. No file holds the header key.
@@ -36,7 +36,7 @@ is byte for byte. No file holds the header key.
 `sportsdataverse.basketball.bnxt.sportpress_<short>` called with the arguments in `SP_CASES` of `test-sportpress.R`,
 its transport (`bnxt_runtime._fetch`) faked to answer the fixture, so the runtime checks, the finished-game gate,
 the personal-data scrub and the request stamp all run. `manifest.json` holds each frame's polars schema (`dtypes`)
-and the API requests sdv-py sent, in order (`requests`: path under `/api/v1` and query). Written with
-`/mnt/sdv_repos/sdv-py/.venv/bin/python` on a detached worktree of sdv-py `e3d232ebc9` (`PYTHONPATH` set to it).
+and the API requests sdv-py sent, in order (`requests`: path under `/api/v1` and query). Regenerate with
+`uv run python` in an sdv-py checkout at `e3d232ebc9`.
 CSV conventions: nulls are `\N` (so an empty string `""` stays distinct), booleans `true` / `false`, dates ISO,
 datetimes `%Y-%m-%d %H:%M:%S` (league local time; hoopR returns POSIXct in Europe/Brussels).
