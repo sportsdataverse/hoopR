@@ -115,10 +115,10 @@
   ),
   player_box = c(
     team_side = "s", row_type = "s", player_id = "i", team_id = "i", team_name = "s", period = "i",
-      full_name = "s", first_name = "s", last_name = "s", nr = "i", pos = "s", mins = "s", pts = "i",
+      full_name = "s", first_name = "s", last_name = "s", nr = "i", pos = "s", team_number = "i", pno = "i", mins = "s", pts = "i",
       fg = "s", fg_perc = "f", "2_p" = "s", "2_p_perc" = "f", "3_p" = "s", "3_p_perc" = "f", ft = "s",
       ft_perc = "f", off = "i", def = "i", reb = "i", ast = "i", to = "i", stl = "i", blk = "i", blkr = "i",
-      pf = "i", f_on = "i", plus_minus = "i", team_number = "i", pno = "i"
+      pf = "i", f_on = "i", plus_minus = "i"
   ),
   player_h2h = c(
     uuid = "s", first_name = "s", last_name = "s", full_name = "s", nationality = "s", gender = "s",

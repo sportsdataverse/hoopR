@@ -250,7 +250,7 @@ test_that("stats-info refuses a cut table, an unknown module and another ssgt's 
   local_dbl(serve("players_summary.json"))
   expect_error(sportality_stats_info("players_summary", 2027), class = "hoopR_asset_fetch", regexp = "not teams of the ssgt")
   short <- dbl_json("layout.json")
-  short[[1]]$seasonSeriesGameTypeTeams <- short[[1]]$seasonSeriesGameTypeTeams[1:5]
+  short[[1]]$originalSeasonSeriesGameTypeTeams <- short[[1]]$originalSeasonSeriesGameTypeTeams[1:5]
   local_dbl(function(req) stop("unused"), layout = as.character(jsonlite::toJSON(short, auto_unbox = TRUE, null = "null")))
   expect_error(sportality_ssgt_uuid(2026), class = "hoopR_asset_fetch", regexp = "expected the 40")
 })
@@ -320,6 +320,70 @@ test_that("play-by-play must be one whole, finished game", {
   two[[3]]$gameSourceId <- "999"
   local_dbl(serve_body(two))
   expect_error(sportality_pbp(G), class = "hoopR_asset_fetch", regexp = "Genius match ids")
+})
+
+test_that("a team rebound that names an opponent keeps its team and loses the name", {
+  events <- dbl_json("pbp_wrong_rebounder.json")
+  at <- which(vapply(events, function(e) identical(e$eventId, 293L), logical(1)))
+  local_dbl(serve("pbp_wrong_rebounder.json"))
+  df <- sportality_pbp("fasge1muvd")
+  expect_identical(nrow(df), length(events))
+  expect_identical(df$event_place[match(c(293L, 408L), df$event_id)], c("away", "home"))
+  expect_true(all(is.na(df[df$event_id %in% c(293L, 408L), c("player_id", "player_family_name")])))
+  expect_identical(sort(as.integer(table(df$player_id))), c(1L, 3L))
+  # any other event with an opponent's name is still refused
+  for (change in list(list(qualifiers = list()), list(type = "steal"))) {
+    odd <- events
+    odd[[at]][names(change)] <- change
+    local_dbl(serve_body(odd))
+    expect_error(sportality_pbp("fasge1muvd"), class = "hoopR_asset_fetch", regexp = "plays for both teams")
+  }
+  for (change in list(list(qualifiers = 1L), list(player = list(playerId = 1566516L, teamNumber = list(1L))))) {
+    odd <- events[[at]]
+    odd[names(change)] <- change
+    expect_identical(.sportality_parse_pbp(list(odd))$player_id, 1566516L)
+  }
+  own <- Filter(function(e) identical(e$eventId, 314L), events)[[1]]
+  own$qualifiers <- list("team")
+  expect_identical(.sportality_parse_pbp(list(own))$player_id, 1566516L)
+})
+
+test_that("a play entered after the end line does not make the feed unfinished", {
+  events <- dbl_json("pbp_late_play.json")
+  local_dbl(serve("pbp_late_play.json"))
+  expect_identical(nrow(sportality_pbp("ljaosut3ud")), 7L) # the end line is 932 at 98-80; 933 and 934 are at 98-79
+  id <- vapply(events, `[[`, 0L, "eventId")
+  more <- events
+  more[[which(id == 934L)]]$homeTeam$score <- 99L
+  for (unfinished in list(more, events[id != 932L])) { # the game went on, or has no end line
+    local_dbl(serve_body(unfinished))
+    expect_error(sportality_pbp("ljaosut3ud"), class = "hoopR_asset_fetch", regexp = "unfinished game")
+  }
+})
+
+test_that("a fixture without a date does not refuse the season, and an unplayed game has no score", {
+  local_dbl(serve("schedule_undated_2019.json"))
+  df <- sportality_schedule(2020)
+  expect_identical(is.na(df$raw_start_date_time), c(FALSE, FALSE, FALSE, TRUE, TRUE))
+  expect_match(dbl_text("upcoming_games_na_score.json"), "N/A", fixed = TRUE)
+  out <- .sportality_parse_schedule(dbl_json("upcoming_games_na_score.json"), .sportality_schemas$team_upcoming_games)
+  expect_gt(nrow(out), 0L)
+  expect_type(out$home_team_score, "integer")
+  expect_true(all(is.na(c(out$home_team_score, out$away_team_score))))
+})
+
+test_that("layout-info's directory is read under its new and its old key", {
+  old <- sub("originalSeasonSeriesGameTypeTeams", "seasonSeriesGameTypeTeams", dbl_text("layout.json"), fixed = TRUE)
+  local_dbl(function(req) stop("unused"), layout = old)
+  expect_identical(sportality_ssgt_uuid(2027), S)
+  parse <- function(text) .sportality_parse_layout(jsonlite::parse_json(text), .sportality_schemas$layout_info)
+  expect_identical(parse(old), parse(dbl_text("layout.json")))
+  expect_identical(nrow(parse(old)), 49L)
+})
+
+test_that("a standings table of stats-info passes the column check", {
+  local_dbl(serve("standings_standings.json"))
+  expect_gt(nrow(sportality_stats_info("standings_standings", 2026)), 0L)
 })
 
 test_that("box scores need one totals row per side, own-side players and nobody on both sides", {

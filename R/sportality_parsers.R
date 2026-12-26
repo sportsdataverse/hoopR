@@ -348,7 +348,9 @@
         row <- .sportality_merge(row, .sportality_flatten(stats::setNames(list(v), k)))
       }
     }
-    for (key in grep("_score$", names(row), value = TRUE)) row[key] <- list(.sportality_blank(row[[key]]))
+    for (key in grep("_score$", names(row), value = TRUE)) { # "" or "N/A" before the game is played
+      if (identical(row[[key]], "") || identical(row[[key]], "N/A")) row[key] <- list(NULL)
+    }
     rows[[length(rows) + 1L]] <- row
   }
   .sportality_finish(.sportality_frame(rows), schema)
@@ -362,7 +364,18 @@
   .sportality_merge(out, .sportality_flatten(rec[setdiff(names(rec), "playerId")], "player"))
 }
 
-#' `/gameday/play-by-play/{game_uuid}`: one row per event, in upstream order.
+#' A team rebound that names a player of the OTHER team. The box score does not count it for that player.
+#' @noRd
+.sportality_wrong_rebounder <- function(ev) {
+  if (!identical(ev$type, "rebound") || !.sportality_is_dict(ev$eventTeam) || !.sportality_is_dict(ev$player)) return(FALSE)
+  marks <- ev$qualifiers
+  marks <- if (.sportality_is_str(marks)) strsplit(marks, ";", fixed = TRUE)[[1]] else .sportality_list(marks)
+  sides <- list(ev$eventTeam$teamNumber, ev$player$teamNumber)
+  (identical(sides, list(1L, 2L)) || identical(sides, list(2L, 1L))) && "team" %in% marks
+}
+
+#' `/gameday/play-by-play/{game_uuid}`: one row per event, in upstream order. A few team rebounds name a player of the
+#' other team: they stay with their team, and their `player_*` columns are NA.
 #' @noRd
 .sportality_parse_pbp <- function(raw, schema = NULL) {
   rows <- list()
@@ -374,7 +387,7 @@
         keep <- intersect(.SPORTALITY_PBP_TEAM_KEYS, names(v))
         row <- .sportality_merge(row, .sportality_flatten(v[keep], sub("Team$", "", k)))
       } else if (k == "player") {
-        row <- .sportality_merge(row, .sportality_pbp_player(v))
+        if (!.sportality_wrong_rebounder(ev)) row <- .sportality_merge(row, .sportality_pbp_player(v))
       } else if (k == "qualifiers") {
         row["qualifiers"] <- list(if (.sportality_is_array(v)) paste(vapply(v, .sportality_text, ""), collapse = ";") else v)
       } else {
@@ -573,13 +586,21 @@
   .sportality_finish(.sportality_frame(rows), schema)
 }
 
+#' The ssgt list of one layout-info item. Its key was renamed in 2026; the old name stays a fallback.
+#' @noRd
+.sportality_ssgts <- function(body) {
+  body <- .sportality_dict(body)
+  for (key in c("originalSeasonSeriesGameTypeTeams", "seasonSeriesGameTypeTeams")) {
+    if (.sportality_is_array(body[[key]])) return(body[[key]])
+  }
+  list()
+}
+
 #' `/statistics-v2/layout-info`: one row per ssgt; `season` is the END year.
 #' @noRd
 .sportality_parse_layout <- function(raw, schema = NULL) {
-  body <- .sportality_body(raw)
-  ssgts <- if (.sportality_is_dict(body)) body$seasonSeriesGameTypeTeams else NULL
   rows <- list()
-  for (s in Filter(.sportality_is_dict, .sportality_list(ssgts))) {
+  for (s in Filter(.sportality_is_dict, .sportality_ssgts(.sportality_body(raw)))) {
     season <- .sportality_dict(s$season)
     gtype <- .sportality_dict(s$gameType)
     series <- .sportality_dict(s$series)

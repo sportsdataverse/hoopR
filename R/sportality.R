@@ -418,7 +418,7 @@ sportality_player_box <- function(game_uuid) {
 #'
 #' Endpoint: `GET https://www.basketligaen.dk/api/statistics-v2/player-h2h-v2/{ssgt_uuid}/{home_team_uuid}/{away_team_uuid}`
 #' @param ssgt_uuid (required) ssgt uuid: one season + series + game type, e.g. xs07bd3fmp = 2026/2027 regular season.
-#'   Directory: `/statistics-v2/layout-info` `seasonSeriesGameTypeTeams[].ssgtUuid`.
+#'   Directory: `/statistics-v2/layout-info` `originalSeasonSeriesGameTypeTeams[].ssgtUuid`.
 #' @param home_team_uuid (required) Home team uuid of the game.
 #' @param away_team_uuid (required) Away team uuid of the game.
 #' @param game_uuid (default `NULL`) Game uuid; selects the game whose box-score lines the head-to-head carries.
@@ -611,7 +611,7 @@ sportality_season_filter <- function() {
 #'
 #' Endpoint: `GET https://www.basketligaen.dk/api/sports-v2/all-sites/{ssgt_uuid}`
 #' @param ssgt_uuid (required) ssgt uuid: one season + series + game type, e.g. xs07bd3fmp = 2026/2027 regular season.
-#'   Directory: `/statistics-v2/layout-info` `seasonSeriesGameTypeTeams[].ssgtUuid`.
+#'   Directory: `/statistics-v2/layout-info` `originalSeasonSeriesGameTypeTeams[].ssgtUuid`.
 #' @eval .returns_rd("sportality_sites", inline = FALSE, unit = "club")
 #' @eval .intl_details(.sportality_schedule_details)
 #' @examples
@@ -641,7 +641,7 @@ sportality_sites <- function(ssgt_uuid) {
 #'
 #' Endpoint: `GET https://www.basketligaen.dk/api/sports-v2/ssgt/{ssgt_uuid}/provider`
 #' @param ssgt_uuid (required) ssgt uuid: one season + series + game type, e.g. xs07bd3fmp = 2026/2027 regular season.
-#'   Directory: `/statistics-v2/layout-info` `seasonSeriesGameTypeTeams[].ssgtUuid`.
+#'   Directory: `/statistics-v2/layout-info` `originalSeasonSeriesGameTypeTeams[].ssgtUuid`.
 #' @eval .returns_rd("sportality_ssgt_provider", inline = FALSE, unit = "stats provider")
 #' @eval .intl_details(.sportality_schedule_details, 'sportality_ssgt_provider(ssgt_uuid = "xs07bd3fmp")')
 #' @export
@@ -667,7 +667,7 @@ sportality_ssgt_provider <- function(ssgt_uuid) {
 #'
 #' Endpoint: `GET https://www.basketligaen.dk/api/gameday/team-standings/{ssgt_uuid}`
 #' @param ssgt_uuid (required) ssgt uuid: one season + series + game type, e.g. xs07bd3fmp = 2026/2027 regular season.
-#'   Directory: `/statistics-v2/layout-info` `seasonSeriesGameTypeTeams[].ssgtUuid`.
+#'   Directory: `/statistics-v2/layout-info` `originalSeasonSeriesGameTypeTeams[].ssgtUuid`.
 #' @eval .returns_rd("sportality_standings", inline = FALSE, unit = "team in the standings")
 #' @eval .intl_details(.sportality_schedule_details)
 #' @examples
