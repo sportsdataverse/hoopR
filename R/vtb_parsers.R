@@ -1,6 +1,6 @@
 # vtb_parsers.R -- frames of the VTB United League families, at parity with sportsdataverse-py
 # sportsdataverse/basketball/vtb/vtb_frames.py, vtb_infobasket_parsers.py and vtb_league_parsers.py
-# (origin/main e3d232ebc9). sportsdataverse-py's parse_vtb_* functions are not exported here: each wrapper parses its body.
+# (origin/main 9a9d86bb7). sportsdataverse-py's parse_vtb_* functions are not exported here: each wrapper parses its body.
 #
 # A row is a named list of scalars (NA for a JSON null), built the way sportsdataverse-py builds a dict (a later key overwrites
 # an earlier one in place). Wire conversions, applied by .vtb_flat():

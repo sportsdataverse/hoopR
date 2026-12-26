@@ -264,6 +264,13 @@ test_that("a player listed under two shirt numbers is one row; any other second 
     b$GameTeams[[side]]$Players <- c(b$GameTeams[[side]]$Players, list(utils::modifyList(play, list(...))))
     local_vtb(stats::setNames(list(b), path), env = parent.frame())
   }
+  ask(1L, PosID = 9L) # what the two entries agree on stays
+  row <- vtb_infobasket_box_score(G)
+  row <- row[row$person_id == play$PersonID, ]
+  expect_identical(nrow(row), 1L)
+  expect_identical(row$player_number, play$PlayerNumber)
+  expect_identical(row$display_number, play$DisplayNumber)
+  expect_true(is.na(row$pos_id))
   ask(1L, DisplayNumber = "99")
   expect_identical(nrow(vtb_infobasket_box_score(G)), nrow(vtb_run_case("vtb_infobasket_box_score")$out))
   ask(1L, Points = 31L)
@@ -363,7 +370,7 @@ test_that("404 is no_data, an empty list is no_data, a non-list answer to a list
   expect_error(vtb_infobasket_team(TID), "expected an object", class = "hoopR_asset_fetch")
 })
 
-test_that("HTTP 500 and 503 are retried (every attempt waits its turn); 400 is asset_fetch on Infobasket", {
+test_that("HTTP 500 and 503 are retried (every attempt waits its turn); 400 and 422 are bad_request", {
   seen <- local_vtb(list("/Widget/GamePage/921391" = turns(vtb_resp("x", 500L), vtb_resp("x", 503L),
                                                             "game_page_921391.json")))
   expect_identical(nrow(vtb_infobasket_game_page(G)), 1L)
@@ -373,9 +380,10 @@ test_that("HTTP 500 and 503 are retried (every attempt waits its turn); 400 is a
   err <- expect_error(vtb_infobasket_game_page(G), class = "hoopR_asset_fetch")
   expect_true(err$transient)
   expect_length(seen$reqs, 3L)
-  local_vtb(list("/Widget/GamePage/921391" = vtb_resp("x", 400L)))
-  err <- expect_error(vtb_infobasket_game_page(G), class = "hoopR_asset_fetch")
-  expect_identical(err$status, 400L)
+  for (code in c(400L, 422L)) {
+    local_vtb(list("/Widget/GamePage/921391" = vtb_resp("x", code)))
+    expect_error(vtb_infobasket_game_page(G), class = "hoopR_bad_request")
+  }
   local_vtb(list("/v2/leagues" = vtb_resp("x", 400L)))
   expect_error(vtb_league_leagues(), class = "hoopR_bad_request")
 })

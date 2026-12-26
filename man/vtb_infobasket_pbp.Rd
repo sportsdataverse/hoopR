@@ -18,6 +18,7 @@ Its columns are listed in \link{return_columns}
 }
 \description{
 Play-by-play of a finished game with shot x/y (from 2022-23, and for some 2021-22 games; other games have no plays).
+Plays the scorer canceled are left out.
 
 Endpoint: \verb{GET https://org.infobasket.su/Widget/GetOnline/\{game_id\}}
 }

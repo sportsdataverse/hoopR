@@ -1,6 +1,6 @@
 # vtb_runtime.R -- transport, season mapping, personal-data scrub and refusals of the VTB United League families,
 # at parity with sportsdataverse-py sportsdataverse/basketball/vtb/vtb_league_runtime.py and vtb_infobasket_runtime.py
-# (origin/main e3d232ebc9).
+# (origin/main 9a9d86bb7).
 #
 # Two keyless public JSON backends of vtb-league.com, both through the shared R/intl_basketball_runtime.R getter
 # (at least 1 s per host on every attempt, retries included; HTTP 500 retried, the package default policy, because
@@ -10,10 +10,11 @@
 #                                              season-level CompID with /Comp/GetSeasonsForTag (cached per tag).
 #
 # Refusals (sportsdataverse-py vocabulary): hoopR_no_data for HTTP 404 and an empty valid answer; hoopR_bad_request for a bad
-# argument (raised before any request, or after the season table when the END year is not in it); hoopR_asset_fetch
+# argument (raised before any request, or after the season table when the END year is not in it) and for HTTP 400 / 422;
+# hoopR_asset_fetch
 # for everything else: an Infobasket error envelope or bare string (HTTP 200), a game that is not final or a stub, a
-# partial page, a body for another game / person / team / competition / league / season, and (Infobasket only) an
-# HTTP 400 / 422, which sportsdataverse-py maps to AssetFetchError on that host.
+# partial page, a game with conflicting entries for one player, and a body for another game / person / team /
+# competition / league / season.
 
 #' The v2 schedule API host.
 #' @noRd
@@ -202,16 +203,10 @@
 )
 
 #' GET an Infobasket URL; an error envelope, a bare string or a scalar is `hoopR_asset_fetch` (sportsdataverse-py `_fetch`).
-#' HTTP 400 / 422 are asset_fetch on this host too (sportsdataverse-py re-raises them as AssetFetchError).
 #' @noRd
 .vtb_ib_fetch <- function(url, query, call = rlang::caller_env()) {
   where <- .intl_where(url)
-  text <- tryCatch(
-    .intl_get(url, query = query, retry_500 = TRUE, call = call),
-    hoopR_bad_request = function(e) {
-      .abort_asset_fetch("{conditionMessage(e)}", status = e$status, call = call)
-    }
-  )
+  text <- .intl_get(url, query = query, retry_500 = TRUE, call = call)
   body <- .intl_json(text, where = where, call = call)
   if (.vtb_is_obj(body) && all(c("MessageType", "Message") %in% names(body))) {
     msg <- substr(paste(format(body[["Message"]]), collapse = " "), 1, 80)
