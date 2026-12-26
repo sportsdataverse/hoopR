@@ -25,7 +25,7 @@ Its columns are listed in \link{return_columns}
 \description{
 A team's overview table (record, pace, per-100 ratings), one row per season of the team.
 
-Endpoint: \verb{POST https://data-server.cbaleague.com/api/team-match-datas/team-entirety-list} (JSON body)
+Endpoint: \verb{GET https://data-server.cbaleague.com/api/team-match-datas/team-entirety-list}
 }
 \details{
 Source, terms of use, request pacing, seasons, ids, coverage and error classes of this family: see the notes in \code{\link[=cba_seasons]{cba_seasons()}}.

@@ -19,7 +19,7 @@ Its columns are listed in \link{return_columns}
 \description{
 Player box score of a finished game, both sides, plus a team rebounds/turnovers row per side (null player_id).
 
-Endpoint: \verb{POST https://data-server.cbaleague.com/api/player-match-datas/data-count} (JSON body)
+Endpoint: \verb{GET https://data-server.cbaleague.com/api/player-match-datas/data-count}
 }
 \details{
 Source, terms of use, request pacing, seasons, ids, coverage and error classes of this family: see the notes in \code{\link[=cba_seasons]{cba_seasons()}}.

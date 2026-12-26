@@ -50,7 +50,7 @@ Its columns are listed in \link{return_columns}
 \description{
 Season player shot-zone profile (one page).
 
-Endpoint: \verb{POST https://data-server.cbaleague.com/api/player-shoot-list} (JSON body)
+Endpoint: \verb{GET https://data-server.cbaleague.com/api/player-shoot-list}
 }
 \details{
 Source, terms of use, request pacing, seasons, ids, coverage and error classes of this family: see the notes in \code{\link[=cba_seasons]{cba_seasons()}}.

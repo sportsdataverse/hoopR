@@ -19,7 +19,7 @@ Its columns are listed in \link{return_columns}
 \description{
 Shot-zone profile of the two teams of a game. NOT game data: the teams' current season table.
 
-Endpoint: \verb{POST https://data-server.cbaleague.com/api/team-match-datas/schedule-shoot-list} (JSON body)
+Endpoint: \verb{GET https://data-server.cbaleague.com/api/team-match-datas/schedule-shoot-list}
 }
 \details{
 Source, terms of use, request pacing, seasons, ids, coverage and error classes of this family: see the notes in \code{\link[=cba_seasons]{cba_seasons()}}.
