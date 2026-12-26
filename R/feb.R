@@ -24,7 +24,8 @@
   "**Coverage.** The game routes answer from 2020-21 (Liga Femenina Endesa from",
   "its first game; Primera FEB from 2021-03-12, so its earlier 2020-21 games",
   "and every earlier season answer 404). Up to 2023-24 a play is text only: no",
-  "player, team, action or coordinates (27 games sampled). The",
+  "player, team id, action or coordinates (27 games sampled; `team_side` is",
+  "filled in the 2020-21 game checked). The",
   "schedule pages go back to 1996-97 (`season = 1997`).",
   "",
   "**Standings.** A page can show the in-season table and the final",
@@ -44,7 +45,8 @@
   "a token the API still rejects after one renewal, a non-JSON or non-HTML",
   "body, an error or changed envelope, a play-by-play of another game, a page",
   "for another group or season, or layout drift). All inherit `hoopR_error`.",
-  "An HTTP 204 or 205 is a frame with zero rows."
+  "An HTTP 204 or 205 for a data page is a frame with zero rows; the page the",
+  "access token comes from must hold one."
 )
 
 #' @title
@@ -304,8 +306,8 @@ feb_results <- function(group, season) {
 #'
 #' `table` is `live` (the in-season table) or `final` (the final
 #' classification: only `position` and the team, every other statistic is
-#' `NA`); the page shows one of the two. Only the first phase of the group is
-#' shown.
+#' `NA`). A page can show both: filter on `table`. Only the first phase of the
+#' group is shown.
 #' @inheritParams feb_schedule
 #' @eval .intl_details(.feb_game_info_details)
 #' @eval .returns_rd("feb_standings", inline = FALSE, unit = "team in the standings")
