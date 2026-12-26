@@ -1,5 +1,5 @@
 # cba_runtime.R -- transport for the CBA wrappers (data-server.cbaleague.com), the R mirror of sportsdataverse-py
-# sportsdataverse/basketball/cba/cba_runtime.py + cba_aes.py (origin/main e3d232e).
+# sportsdataverse/basketball/cba/cba_runtime.py + cba_aes.py (origin/main 7dec447).
 #
 # * Every body is AES-128-ECB / PKCS#7 encrypted (a JSON string literal holding base64 of the
 #   ciphertext). The 16-character key is a public constant of the site's front-end bundle.
@@ -10,8 +10,10 @@
 # * The host blocks datacenter IPs at TCP. Proxy: getOption("hoopR.proxy"), then env CBA_PROXY (never
 #   printed). Without one the request goes direct and fails FAST: a 5 s connect timeout and no retry
 #   of a refused or timed-out connect (a read timeout or a reset mid-response is still retried).
-#   CBA_DIRECT=1 (a residential IP): direct, the full timeout and retries.
-# * HTTP 500 is NOT retried (the API answers it for a body it dislikes); 429 / 502 / 503 / 504 are,
+#   CBA_DIRECT=1 (a residential IP): direct, the full timeout and retries, and no proxy is used.
+# * Every route is a GET with its fields in the query string. Fifteen of them took a POST with a JSON
+#   body until autumn 2026; the host now answers a POST with HTTP 500.
+# * HTTP 500 is NOT retried (the API answers it for a request it dislikes); 429 / 502 / 503 / 504 are,
 #   three attempts in all, spaced 2 s then 4 s (or Retry-After, capped at 30 s), on top of the
 #   runtime's >= 1 s per host.
 # * Season: the public `season` is the END year; the API takes the START year (season - 1).
@@ -42,13 +44,6 @@
 #' @noRd
 .CBA_MAX_RETRY_AFTER <- 30
 #' @noRd
-.CBA_POST <- c(
-  "player-match-datas/data-count", "player-match-datas/advance-count", "player-match-datas/schedule-other-data",
-  "schedule-quarters/getQuarterInfo", "team-match-datas/schedule-shoot-list", "teams/schedule-four-elements",
-  "schedule-eventses/filterPage", "teams/basic-data", "teams/four-elements", "team-match-datas/team-entirety-list",
-  "team-match-datas/team-shoot-list", "player-base-list", "player-offensive-list", "player-defensive-list",
-  "player-shoot-list"
-)
 #' Game routes whose scheduleId is a path segment.
 #' @noRd
 .CBA_PATH_ID <- c(
@@ -56,9 +51,9 @@
   "team-match-datas/getMatchDataReport/bestPlayer", "team-match-datas/getMatchDataReport/bestDataQuota",
   "team-match-datas/getMatchDataReportStatues"
 )
-#' Game routes whose scheduleId is a body field.
+#' Game routes whose scheduleId is a query field.
 #' @noRd
-.CBA_BODY_ID <- c(
+.CBA_QUERY_ID <- c(
   "player-match-datas/data-count", "player-match-datas/advance-count", "player-match-datas/schedule-other-data",
   "schedule-quarters/getQuarterInfo", "team-match-datas/schedule-shoot-list", "teams/schedule-four-elements",
   "schedule-eventses/filterPage"
@@ -207,16 +202,14 @@
 #'
 #' @param route Path under `/api/` (a game id appended for the path-id routes).
 #' @param query Named list of query parameters.
-#' @param body Named list: the JSON body of a POST route; `NULL` sends a GET.
 #' @noRd
-.cba_fetch <- function(route, query = list(), body = NULL, call = rlang::caller_env()) {
+.cba_fetch <- function(route, query = list(), call = rlang::caller_env()) {
   url <- paste0(.CBA_API, "/api/", route)
   where <- .intl_where(url)
-  px <- .intl_proxy(NULL, .CBA_PROXY_ENV)
-  fast <- is.null(px) && trimws(Sys.getenv(.CBA_DIRECT_ENV, "")) != "1"
-  if (!is.null(body) && !length(body)) body <- structure(list(), names = character()) # {} not []
-  req <- .intl_request(url, query = query, body = body, body_type = if (is.null(body)) "none" else "json",
-                       headers = .CBA_HEADERS, proxy = px$value, timeout = .CBA_TIMEOUT)
+  direct <- trimws(Sys.getenv(.CBA_DIRECT_ENV, "")) == "1"
+  px <- if (!direct) .intl_proxy(NULL, .CBA_PROXY_ENV)
+  fast <- is.null(px) && !direct
+  req <- .intl_request(url, query = query, headers = .CBA_HEADERS, proxy = px$value, timeout = .CBA_TIMEOUT)
   if (fast) req <- httr2::req_options(req, connecttimeout = .CBA_FAST_CONNECT_TIMEOUT)
   resp <- NULL
   for (attempt in seq_len(.CBA_ATTEMPTS)) {
@@ -252,7 +245,7 @@
     .abort_bad_request("{where} rejected the request: HTTP {status}.", status = status, call = call)
   }
   if (status == 500L) {
-    .abort_asset_fetch("{where} answered HTTP 500 (the API refuses a body it dislikes; not retried).",
+    .abort_asset_fetch("{where} answered HTTP 500 (the API refuses a request it dislikes; not retried).",
                        status = status, call = call)
   }
   if (status != 200L) {
@@ -406,14 +399,10 @@
 
 #' Fetch a game route (after the finished-game check) and refuse a body that is not this game's.
 #' @noRd
-.cba_checked <- function(route, sid, fields, path_id = NULL, qkeys = character(), call = rlang::caller_env()) {
+.cba_checked <- function(route, sid, fields, path_id = NULL, call = rlang::caller_env()) {
   info <- .cba_info(sid, call)
   full <- if (!is.null(path_id)) paste0(route, "/", .cba_num_text(path_id)) else route
-  got <- if (route %in% .CBA_POST) {
-    .cba_fetch(full, fields[names(fields) %in% qkeys], fields[!names(fields) %in% qkeys], call = call)
-  } else {
-    .cba_fetch(full, fields, NULL, call = call)
-  }
+  got <- .cba_fetch(full, fields, call = call)
   why <- .cba_scope_error(route, got, sid, info, call)
   if (!is.null(why)) {
     where <- .intl_where(paste0(.CBA_API, "/api/", full))
@@ -437,7 +426,7 @@
   }
   rows <- list()
   for (q in quarters) {
-    page <- .cba_fetch(route, list(startNum = 0L), list(scheduleId = game, quarterNum = q), call = call)
+    page <- .cba_fetch(route, list(startNum = 0L, scheduleId = game, quarterNum = q), call = call)
     recs <- if (.cba_is_obj(page)) page[["records"]] else NULL
     if (!is.list(recs) || (length(recs) && !.cba_is_arr(recs))) {
       .abort_asset_fetch("{where}: period {q} has no records list.", call = call)
@@ -526,29 +515,23 @@
   invisible()
 }
 
-#' GET or POST a CBA route, decrypt it, refuse every wrong answer, return the JSON with the request
+#' GET a CBA route, decrypt it, refuse every wrong answer, return the JSON with the request
 #' stamped (sportsdataverse-py `cba_runtime._get`).
 #'
 #' @param route Path under `/api/` without the game id.
-#' @param params Wire keys for the query string (`pageNumber` / `pageSize` / `startNum` on a POST
-#'   route; every key on a GET route). `NULL` values are dropped.
-#' @param json The JSON body fields of a POST route (`NULL` values dropped). `season` (END year) is
+#' @param params Wire keys for the query string; `NULL` values are dropped. `season` (END year) is
 #'   sent as the START year on the routes that take one; `scheduleId` is sent as a string.
 #' @param path_id The game id of a path-id route.
 #' @return The decrypted JSON. A game route that answers an object carries `_request` =
 #'   `list(schedule_id = id)`; play-by-play is merged over every period into `list(records, total)`.
 #' @noRd
-.cba_get <- function(route, params = list(), json = NULL, path_id = NULL, call = rlang::caller_env()) {
-  params <- Filter(Negate(is.null), params)
-  q <- params
-  for (k in names(json)) q[k] <- list(json[[k]])
-  q <- Filter(Negate(is.null), q)
-  qkeys <- names(params)
+.cba_get <- function(route, params = list(), path_id = NULL, call = rlang::caller_env()) {
+  q <- Filter(Negate(is.null), params)
   if (route %in% .CBA_SEASON_ROUTES && !is.null(q[["season"]])) q[["season"]] <- .cba_wire_season(q[["season"]], call)
   sid <- NULL
   if (!is.null(path_id)) {
     sid <- .cba_int_arg(path_id, "schedule_id", call)
-  } else if (route %in% .CBA_BODY_ID) {
+  } else if (route %in% .CBA_QUERY_ID) {
     if (is.null(q[["scheduleId"]])) .abort_bad_request("a CBA game route needs a schedule id.", call = call)
     sid <- .cba_int_arg(q[["scheduleId"]], "schedule_id", call)
     q[["scheduleId"]] <- .cba_num_text(sid)
@@ -557,13 +540,9 @@
     quarter <- if (!is.null(q[["quarterNum"]])) as.integer(.cba_int_arg(q[["quarterNum"]], "quarter_num", call))
     out <- .cba_pbp(sid, quarter, call)
   } else if (!is.null(sid)) {
-    out <- .cba_checked(route, sid, q, path_id = if (!is.null(path_id)) sid, qkeys = qkeys, call = call)
+    out <- .cba_checked(route, sid, q, path_id = if (!is.null(path_id)) sid, call = call)
   } else {
-    out <- if (route %in% .CBA_POST) {
-      .cba_fetch(route, q[names(q) %in% qkeys], q[!names(q) %in% qkeys], call = call)
-    } else {
-      .cba_fetch(route, q, NULL, call = call)
-    }
+    out <- .cba_fetch(route, q, call = call)
     .cba_scope_list(route, out, q, call)
   }
   if (!is.null(sid) && .cba_is_obj(out)) out[["_request"]] <- list(schedule_id = sid)
