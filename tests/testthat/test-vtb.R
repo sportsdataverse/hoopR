@@ -273,6 +273,9 @@ test_that("a player listed under two shirt numbers is one row; any other second 
   expect_true(is.na(row$pos_id))
   ask(1L, DisplayNumber = "99")
   expect_identical(nrow(vtb_infobasket_box_score(G)), nrow(vtb_run_case("vtb_infobasket_box_score")$out))
+  ask(1L, DisplayNumber = "99", PersonID = paste0(play$PersonID, ".0")) # the same player, the id sent as text
+  row <- vtb_infobasket_box_score(G)
+  expect_identical(sum(row$person_id == play$PersonID), 1L)
   ask(1L, Points = 31L)
   expect_error(vtb_infobasket_pbp(G), "lists person [0-9]+ twice", class = "hoopR_asset_fetch")
   ask(2L)
@@ -280,7 +283,8 @@ test_that("a player listed under two shirt numbers is one row; any other second 
   b <- body
   b$GameTeams[[1]]$Players[[1]]$PersonID <- list(1L)
   local_vtb(stats::setNames(list(b), path))
-  expect_s3_class(vtb_infobasket_box_score(G), "hoopR_data")
+  expect_warning(out <- vtb_infobasket_box_score(G), "a list or object in person_id")
+  expect_type(out$person_id, "integer")
 })
 
 test_that("pre-2022-23 games have a box score but no plays: the pbp frame is zero-row with the documented columns", {
@@ -547,4 +551,94 @@ test_that("live: the season table and a final game answer as the fixtures do", {
   expect_identical(names(box), names(.vtb_specs$vtb_infobasket_box_score))
   m <- vtb_league_seasons("vtb")
   expect_true(2026L %in% m$season)
+})
+
+test_that("ids sent as text or with decimals keep the player and the team", {
+  raw <- vtb_body("online_773878.json.gz")
+  frames <- function(r) lapply(c("vtb_infobasket_pbp", "vtb_infobasket_game_staff"), function(k) .vtb_finish(.vtb_shapers[[k]](r), k))
+  want <- frames(raw)
+  expect_gt(sum(!is.na(want[[1]]$person_id)), 100L)
+  expect_gt(sum(!is.na(want[[2]]$team_id)), 0L)
+  for (as in list(as.character, as.double, function(v) paste0(v, ".0"))) {
+    for (field in c("StartID", "TeamNumber", "PersonID", "StartType")) {
+      r <- raw
+      change <- function(rows) lapply(rows, function(x) {
+        if (is.numeric(x[[field]])) x[[field]] <- as(x[[field]])
+        x
+      })
+      for (part in c("OnlineStarts", "OnlinePlays", "OnlineTeams")) {
+        r[[part]] <- change(r[[part]])
+      }
+      expect_identical(frames(r), want)
+    }
+  }
+})
+
+test_that("a box score's person ids are integers however the feed spells one of them", {
+  raw <- vtb_body("online_921391.json.gz")
+  box <- function(r) .vtb_finish(.vtb_shapers$vtb_infobasket_box_score(r), "vtb_infobasket_box_score")
+  want <- box(raw)
+  expect_type(want$person_id, "integer")
+  first <- raw$GameTeams[[1]]$Players[[1]]
+  text <- utils::modifyList(first, list(PersonID = paste0(first$PersonID, ".0")))
+  for (entries in list(list(text), list(first, text), list(text, first))) {
+    r <- raw
+    r$GameTeams[[1]]$Players <- c(entries, raw$GameTeams[[1]]$Players[-1])
+    expect_identical(box(r), want)
+  }
+})
+
+test_that("a slot whose person id is empty, 0 or FALSE has no player, and the column keeps its type", {
+  raw <- vtb_body("online_773878.json.gz")
+  pbp <- function(r) .vtb_finish(.vtb_shapers$vtb_infobasket_pbp(r), "vtb_infobasket_pbp")
+  want <- pbp(raw)
+  person <- want$person_id[!is.na(want$person_id)][1]
+  slot <- which(vapply(raw$OnlineStarts, function(s) isTRUE(s$PersonID == person), NA))
+  lost <- !is.na(want$person_id) & want$person_id == person
+  expect_gt(sum(lost), 0L)
+  want$person_id[lost] <- NA
+  for (nobody in list("", 0L, "0", FALSE)) {
+    r <- raw
+    for (i in slot) r$OnlineStarts[[i]]$PersonID <- nobody
+    expect_identical(pbp(r)$person_id, want$person_id)
+  }
+})
+
+test_that("a game log row whose team number can't be read has no team, not another row's", {
+  raw <- vtb_body("player_game_log_423011.json")
+  log <- function(r) .vtb_finish(.vtb_shapers$vtb_infobasket_player_game_log(r), "vtb_infobasket_player_game_log")
+  want <- log(raw)
+  expect_false(is.na(want$team_id[1]))
+  raw$GameStats[[1]]$TeamNumber <- NA
+  teams <- raw$GameStats[[1]]$Game$GameTeams
+  raw$GameStats[[1]]$Game$GameTeams <- c(teams, list(utils::modifyList(teams[[1]], list(GameTeamNumber = "?"))))
+  got <- log(raw)
+  expect_true(is.na(got$team_id[1]))
+  expect_identical(got$team_id[-1], want$team_id[-1])
+})
+
+test_that("a list in a play is NA with a warning and changes no other row", {
+  raw <- vtb_body("online_921391.json.gz")
+  pbp <- function(r) .vtb_finish(.vtb_shapers$vtb_infobasket_pbp(r), "vtb_infobasket_pbp")
+  want <- pbp(raw)
+  n <- which(vapply(raw$OnlinePlays, function(p) identical(p$PlayID, want$play_id[2]), NA))
+  raw$OnlinePlays[[n]]$PlayPeriod <- list(7L, 8L)
+  expect_warning(got <- pbp(raw), "^game_id 921391: a list or object in play_period")
+  want$play_period[2] <- NA
+  expect_identical(got, want)
+})
+
+test_that("the season's name is its English text, sent as text or in both languages", {
+  # captured 2026-12-26: seasonName and seasonAbbrev came as {"ru": ..., "en": ...}
+  raw <- vtb_body("league_seasons_vtb.json")
+  seasons <- function(r) .vtb_finish(.vtb_shapers$vtb_league_seasons(r), "vtb_league_seasons")
+  want <- seasons(raw)
+  expect_identical(want$season_name[1], "Season 2026/2027")
+  both <- raw
+  for (n in seq_along(both$data)) {
+    both$data[[n]]$seasonName <- list(ru = "\u0421\u0435\u0437\u043e\u043d", en = raw$data[[n]]$seasonName)
+    both$data[[n]]$seasonAbbrev <- list(ru = raw$data[[n]]$seasonAbbrev, en = raw$data[[n]]$seasonAbbrev)
+  }
+  expect_no_warning(got <- seasons(both))
+  expect_identical(got, want)
 })

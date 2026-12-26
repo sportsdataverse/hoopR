@@ -106,6 +106,7 @@
   ),
   "/seasondata/Search/search" = .acb_route("searchTerm", c("players", "teams", "coaches"), optional = "limit")
 )
+.ACB_LIGA_ID <- 1L
 .ACB_INT_KEYS <- c("matchId", "playerLicense", "playerLicenceId", "clubId", "competitionId", "roundId", "weekId",
                    "numberOfMatches", "numberOfPlayers", "limit", "season")
 
@@ -144,6 +145,10 @@
 .acb_normalise <- function(path, params, call = rlang::caller_env()) {
   route <- .ACB_ROUTES[[path]]
   given <- Filter(Negate(is.null), params)
+  # without an id the API answers an empty competition list, not its default competition
+  if (path == "/matchdata/Menu/competition-data" && is.null(given[["competitionIds"]])) {
+    given[["competitionIds"]] <- .ACB_LIGA_ID
+  }
   unknown <- setdiff(names(given), c(route$required, route$optional))
   if (length(unknown)) .abort_bad_request("Unsupported parameter(s) for {path}: {.val {unknown}}.", call = call)
   missing <- setdiff(route$required, names(given))
@@ -399,9 +404,7 @@
       }
     }
   } else if (path == "/matchdata/Menu/competition-data" && !is.null(q$competitionIds)) {
-    ids <- unlist(lapply(body[["competitions"]] %||% list(), function(cp) {
-      if (.acb_is_dict(cp) && is.integer(cp[["id"]]) && length(cp[["id"]]) == 1L) cp[["id"]]
-    }))
+    ids <- unlist(lapply(body[["competitions"]] %||% list(), function(cp) if (.acb_is_dict(cp)) .acb_i(cp[["id"]])))
     ids <- sort(unique(as.integer(ids)))
     wanted <- sort(unique(q$competitionIds))
     if (!all(wanted %in% ids)) {

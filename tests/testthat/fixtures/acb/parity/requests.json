@@ -225,7 +225,11 @@
   "fixture": "cap/competition-data.json",
   "kwargs": {},
   "url": "https://api2.acb.com/api/matchdata/Menu/competition-data",
-  "query": {}
+  "query": {
+   "competitionIds": [
+    1
+   ]
+  }
  },
  "competition_rounds": {
   "fixture": "cap/competition-data.json",
@@ -243,13 +247,21 @@
   "fixture": "cap/competition-data.json",
   "kwargs": {},
   "url": "https://api2.acb.com/api/matchdata/Menu/competition-data",
-  "query": {}
+  "query": {
+   "competitionIds": [
+    1
+   ]
+  }
  },
  "competition_current": {
   "fixture": "cap/competition-data.json",
   "kwargs": {},
   "url": "https://api2.acb.com/api/matchdata/Menu/competition-data",
-  "query": {}
+  "query": {
+   "competitionIds": [
+    1
+   ]
+  }
  },
  "round_matches": {
   "fixture": "full/matches.json",

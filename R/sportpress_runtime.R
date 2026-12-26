@@ -680,6 +680,8 @@
   if (length(rt) > 2L && isTRUE(rt[[3]])) { # an unfinished game or another competition's costs one request
     ident <- .sportpress_game(ids$game_id, call)
     if (!is.null(ids$competition_id) && !.sportpress_same(ident$competition_id, ids$competition_id)) {
+      # sent without its competition: ask again next time
+      if (is.null(ident$competition_id)) .sportpress_state$finished[[as.character(ids$game_id)]] <- NULL
       .sportpress_fail(paste0(where, ": out of scope: game ", ids$game_id, " is of competition ",
                               .sportpress_repr(ident$competition_id)), call)
     }

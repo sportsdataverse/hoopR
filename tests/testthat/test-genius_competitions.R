@@ -130,3 +130,20 @@ test_that("a shell answered with no content is asked for again", {
   expect_error(esake_pbp(2902690), gc_re("names no competition"), class = "hoopR_asset_fetch")
   expect_identical(nrow(esake_pbp(2902690)), 663L)
 })
+
+test_that("a shell with a blank competition name is asked for again", {
+  org <- list(key = "esake", prefix = "esake", label = "Greek Basket League (ESAKE)",
+              ids = list(org = "ESAKE", live_org = "ESAKE"), gender = "men",
+              season_rule = "END year; Genius year + 1 (2022-23 = 2023)",
+              label_include = "basket league|gbl", label_exclude = "super cup|woman")
+  rm(list = ls(.genius_cache), envir = .genius_cache)
+  sent <- list(list(match_id = 1L, competition_name = " "), list(match_id = 1L, competition_name = "GREEK BASKET LEAGUE"))
+  local_mocked_bindings(genius_match_competition = function(...) {
+    out <- sent[[1]]
+    sent <<- sent[-1]
+    out
+  })
+  expect_error(.genius_check(org, 1L, "genius_pbp"), "names no competition", class = "hoopR_asset_fetch")
+  expect_true(.genius_check(org, 1L, "genius_pbp"))
+  expect_length(sent, 0L)
+})

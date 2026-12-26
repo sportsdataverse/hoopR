@@ -18,4 +18,6 @@ public (acb.com's bundle) and is not stored in any body.
   are written `%Y-%m-%dT%H:%M:%SZ` (UTC), dates ISO, nulls empty, booleans `true` / `false`. Regenerate with
   `uv run python` in an sdv-py checkout at `e3d232ebc9`.
   `pbp.csv` and `standings.csv` are from sdv-py `7dec447a2`, which names codes 600 and 1 and sorts the standings.
+  `requests.json` expects `competitionIds=1` for the three competition cases called without an id: from
+  2026-12-26 both packages ask for the Liga then, because the API answers an empty list without an id.
   `test-acb.R` compares every cell; NA-vs-value counts as a mismatch.

@@ -347,6 +347,28 @@ test_that("scope checks accept the matching bodies (search is accent- and case-i
   expect_identical(nrow(acb_player_data(player_id = 20209407)), 1L)
 })
 
+test_that("the competition functions ask for the Liga when no id is given", {
+  # captured 2026-12-26: without an id the API answers HTTP 200 with `competitions` empty
+  no_id <- acb_json("cap/competition-data.json")
+  no_id$competitions <- list()
+  liga <- acb_json("cap/competition-data.json")
+  for (f in list(acb_competition_current, acb_competition_editions, acb_competition_rounds, acb_competition_weeks)) {
+    seen <- local_acb(function(req) acb_resp(if (grepl("competitionIds=1$", req$url)) liga else no_id))
+    expect_gt(nrow(f()), 0)
+    expect_length(seen$reqs, 1L)
+  }
+})
+
+test_that("a competition id sent as text still answers the competition asked for", {
+  body <- acb_json("cap/competition-data.json")
+  local_acb(function(req) acb_resp(body))
+  want <- acb_competition_current()
+  body$competitions[[1]]$id <- as.character(body$competitions[[1]]$id)
+  expect_identical(acb_competition_current()$competition_id, want$competition_id)
+  body$competitions[[1]]$id <- "2"
+  expect_error(acb_competition_current(), "lack the asked", class = "hoopR_asset_fetch")
+})
+
 test_that("bool and list params are encoded as sdv-py sends them", {
   two <- acb_json("cap/competition-data.json")
   two$competitions <- list(two$competitions[[1]], utils::modifyList(two$competitions[[1]], list(id = 2L)))

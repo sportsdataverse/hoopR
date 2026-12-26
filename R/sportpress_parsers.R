@@ -525,6 +525,6 @@
 #' A body of the wrong shape parses to the zero-row frame with the documented columns.
 #' @noRd
 .sportpress_parse <- function(short, raw, type) {
-  items <- tryCatch(.SPORTPRESS_ITEMS[[short]](raw), error = function(e) list())
+  items <- .intl_rows(.SPORTPRESS_ITEMS[[short]](raw), paste0("sportpress_", short))
   make_hoopR_data(.sportpress_frame(items %||% list(), .SPORTPRESS_SPECS[[short]]), type, Sys.time())
 }

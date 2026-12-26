@@ -399,7 +399,8 @@
   rows <- Filter(function(r) length(r) > 0L, rows)
   if (!length(rows)) return(list())
   nm <- unique(unlist(lapply(rows, names), use.names = FALSE))
-  cols <- lapply(nm, function(n) .fiba_column(lapply(rows, function(r) r[[n]])))
+  page <- .intl_page(rows)
+  cols <- lapply(nm, function(n) .fiba_column(.intl_plain(lapply(rows, function(r) r[[n]]), n, page)))
   names(cols) <- nm
   cols
 }
@@ -418,7 +419,7 @@
     if (is.integer(x)) return(x)
     if (is.logical(x)) return(as.integer(x))
     num <- if (is.character(x)) {
-      if (!all(grepl("^[+-]?[0-9]+$", x[ok]))) return(NULL)
+      if (!all(grepl("^[+-]?[0-9]+([.]0+)?$", x[ok]))) return(NULL) # "12.0" is 12; other text stays text
       as.numeric(x)
     } else x
     if (any(num[ok] != round(num[ok]))) return(NULL) # a fractional number is not an id

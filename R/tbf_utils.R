@@ -897,7 +897,7 @@
 #' @noRd
 .tbf_parse <- function(short, raw) {
   builder <- .tbf_row_builders[[short]] %||% .tbf_row_builders[["list"]]
-  rows <- tryCatch(builder(raw), error = function(e) list())
+  rows <- .intl_rows(builder(raw), paste0("tbf_", short))
   .tbf_frame(short, rows)
 }
 

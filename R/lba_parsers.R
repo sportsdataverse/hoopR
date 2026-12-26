@@ -262,8 +262,9 @@
   }
   cols <- unique(unlist(lapply(rows, names), use.names = FALSE))
   out <- list()
+  page <- .intl_page(rows)
   for (col in cols) {
-    x <- .lba_column(lapply(rows, function(r) if (col %in% names(r)) r[[col]] else NA))
+    x <- .lba_column(lapply(.intl_plain(lapply(rows, `[[`, col), col, page), function(v) v %||% NA))
     if (grepl(.LBA_ID_COL, col)) x <- .lba_id(x)
     if (all(is.na(x)) && is.logical(x)) x <- .lba_cast(x, .lba_type_for(col, character()))
     if (!is.null(num) && is.character(x) && grepl(num, col, perl = TRUE)) x <- .lba_number(x)

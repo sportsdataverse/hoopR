@@ -238,3 +238,63 @@ test_that("live: the World Cup 2023 final play-by-play", {
   expect_gt(nrow(df), 400L)
   expect_identical(names(df), names(.FIBA_DTYPES$fiba_gamepage_pbp))
 })
+
+test_that("a list in a play costs that value and moves no other row", {
+  page <- jsonlite::read_json(gp_fx("fiba_gamepage", "page_elw2025.json"))
+  want <- .fiba_gamepage_parse("pbp", page)
+  period <- which(lengths(lapply(page$playByPlay$items, `[[`, "items")) > 1L)[1]
+  row <- sum(lengths(lapply(page$playByPlay$items[seq_len(period - 1L)], `[[`, "items"))) + 2L
+  for (field in list(c("Id", "action_id"), c("Time", "clock"), c("SA", "score_a"), c("txt", "description"))) {
+    for (odd in list(list(7L, 8L), list("7"), list(), list(a = 1L))) {
+      p <- page
+      p$playByPlay$items[[period]]$items[[2]][[field[[1]]]] <- odd
+      expect_warning(got <- .fiba_gamepage_parse("pbp", p), paste0("^game_id .+: a list or object in ", field[[2]]))
+      expect_identical(got[[field[[2]]]], replace(want[[field[[2]]]], row, NA))
+      expect_identical(got$description[-row], want$description[-row])
+    }
+  }
+  for (odd in list(list("Q", "x"), list("Q"))) {
+    p <- page
+    p$playByPlay$items[[period]]$name <- odd
+    expect_warning(got <- .fiba_gamepage_parse("pbp", p), "a list or object in period")
+    expect_identical(got$period, ifelse(want$period_number == period, NA, want$period))
+    expect_identical(got$action_id, want$action_id)
+  }
+})
+
+test_that("an id sent as a list is NA with a warning", {
+  page <- jsonlite::read_json(gp_fx("fiba_gamepage", "page_elw2025.json"))
+  want <- lapply(c(pbp = "pbp", shots = "shots", box_players = "box_players"), .fiba_gamepage_parse, page = page)
+  period <- which(lengths(lapply(page$playByPlay$items, `[[`, "items")) > 1L)[1]
+  row <- sum(lengths(lapply(page$playByPlay$items[seq_len(period - 1L)], `[[`, "items"))) + 2L
+  for (field in list(c("pId", "player_id"), c("p2Id", "player2_id"), c("oId", "organisation_id"))) {
+    p <- page
+    p$playByPlay$items[[period]]$items[[2]][[field[[1]]]] <- list("P_7")
+    expect_warning(got <- .fiba_gamepage_parse("pbp", p), paste0("^game_id .+: a list or object in ", field[[2]]))
+    expect_identical(got[[field[[2]]]], replace(want$pbp[[field[[2]]]], row, NA))
+  }
+  p <- page
+  p$gameDetails$c[[1]]$Children[[1]]$Id <- list("P_7")
+  expect_warning(got <- .fiba_gamepage_parse("box_players", p), "a list or object in player_id")
+  expect_identical(got$player_id, replace(want$box_players$player_id, 1L, NA))
+  # a play code that is a list: the shots table says why a shot is missing
+  shot <- which(!is.na(want$pbp$shot_type))[1]
+  sizes <- lengths(lapply(page$playByPlay$items, `[[`, "items"))
+  k <- which(cumsum(sizes) >= shot)[1]
+  p <- page
+  p$playByPlay$items[[k]]$items[[shot - sum(sizes[seq_len(k - 1L)])]]$ac <- list("P2")
+  expect_warning(got <- .fiba_gamepage_parse("shots", p), "a list or object in action_code")
+  expect_identical(nrow(got), nrow(want$shots) - 1L)
+})
+
+test_that("a whole number sent as text with a decimal is that number, and other text stays text", {
+  page <- jsonlite::read_json(gp_fx("fiba_gamepage", "page_elw2025.json"))
+  want <- .fiba_gamepage_parse("box_players", page)
+  made <- as.integer(page$gameDetails$c[[1]]$Children[[1]]$Stats$FTM)
+  p <- page
+  p$gameDetails$c[[1]]$Children[[1]]$Stats$FTM <- paste0(made, ".0")
+  expect_identical(.fiba_gamepage_parse("box_players", p), want)
+  expect_identical(.fiba_cast(c("5.0", "3", NA), "i"), c(5L, 3L, NA))
+  expect_null(.fiba_cast(c("5.5", "3"), "i"))
+  expect_null(.fiba_cast(c("DNP", "3"), "i"))
+})

@@ -543,8 +543,9 @@ acb_matchlist <- function(match_id, round_id = NULL, week_id = NULL) {
 #' competition (the Liga is `Liga Nacional` here).
 #'
 #' Endpoint: `GET https://api2.acb.com/api/matchdata/Menu/competition-data`
-#' @param competition_ids (default `NULL`) Competition id (1, 2, 3, 10) or a list of ids for several. Omitted =
-#'   the API's default competition. One or more whole numbers (a vector repeats `competitionIds` in the query).
+#' @param competition_ids (default `NULL`) Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10
+#'   Minicopa Endesa (youth), or a vector of ids for several (it repeats `competitionIds` in the query). Omitted =
+#'   the Liga (1): without an id the API answers an empty list.
 #' @eval .returns_rd("acb_competition_editions", inline = FALSE, unit = "edition")
 #' @eval .intl_details(.acb_match_header_details)
 #' @examples
@@ -569,8 +570,9 @@ acb_competition_editions <- function(competition_ids = NULL) {
 #' the phase and the sub-phase.
 #'
 #' Endpoint: `GET https://api2.acb.com/api/matchdata/Menu/competition-data`
-#' @param competition_ids (default `NULL`) Competition id (1, 2, 3, 10) or a list of ids for several. Omitted =
-#'   the API's default competition. One or more whole numbers (a vector repeats `competitionIds` in the query).
+#' @param competition_ids (default `NULL`) Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10
+#'   Minicopa Endesa (youth), or a vector of ids for several (it repeats `competitionIds` in the query). Omitted =
+#'   the Liga (1): without an id the API answers an empty list.
 #' @eval .returns_rd("acb_competition_rounds", inline = FALSE, unit = "edition and round")
 #' @eval .intl_details(.acb_match_header_details)
 #' @examples
@@ -595,8 +597,9 @@ acb_competition_rounds <- function(competition_ids = NULL) {
 #' `start_date`.
 #'
 #' Endpoint: `GET https://api2.acb.com/api/matchdata/Menu/competition-data`
-#' @param competition_ids (default `NULL`) Competition id (1, 2, 3, 10) or a list of ids for several. Omitted =
-#'   the API's default competition. One or more whole numbers (a vector repeats `competitionIds` in the query).
+#' @param competition_ids (default `NULL`) Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10
+#'   Minicopa Endesa (youth), or a vector of ids for several (it repeats `competitionIds` in the query). Omitted =
+#'   the Liga (1): without an id the API answers an empty list.
 #' @eval .returns_rd("acb_competition_weeks", inline = FALSE, unit = "edition and week")
 #' @eval .intl_details(.acb_match_header_details, "acb_competition_weeks()")
 #' @export
@@ -616,8 +619,9 @@ acb_competition_weeks <- function(competition_ids = NULL) {
 #' One row: the ids the site opens by default, and the current match with its teams.
 #'
 #' Endpoint: `GET https://api2.acb.com/api/matchdata/Menu/competition-data`
-#' @param competition_ids (default `NULL`) Competition id (1, 2, 3, 10) or a list of ids for several. Omitted =
-#'   the API's default competition. One or more whole numbers (a vector repeats `competitionIds` in the query).
+#' @param competition_ids (default `NULL`) Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10
+#'   Minicopa Endesa (youth), or a vector of ids for several (it repeats `competitionIds` in the query). Omitted =
+#'   the Liga (1): without an id the API answers an empty list.
 #' @eval .returns_rd("acb_competition_current", inline = FALSE, unit = "game of the current round")
 #' @eval .intl_details(.acb_match_header_details)
 #' @examples

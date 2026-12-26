@@ -454,3 +454,11 @@ test_that("a game asked for under another competition is out of scope, whatever 
   local_sportpress(utils::modifyList(routes, list(`/schedule/find/11295` = empty)))
   expect_error(sportpress_game_box(competition_id = 25, game_id = 11295), class = "hoopR_asset_fetch")
 })
+
+test_that("a game sent without its competition is asked for again", {
+  bare <- sp_json("full/game_find.json")
+  bare$data["competition"] <- list(NULL)
+  local_sportpress(c(list(`/schedule/find/11295` = bare), SP_CASES$game_box[[2]][-1]))
+  expect_error(sportpress_game_box(competition_id = 25, game_id = 11295), "is of competition", class = "hoopR_asset_fetch")
+  expect_null(.sportpress_state$finished[["11295"]])
+})
