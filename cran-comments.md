@@ -68,6 +68,8 @@ full list of changes is in NEWS.md. The main additions:
 * Four loaders for three new NBA releases: shooting by zone, tracked shots and
   shot defense by season, every player's plus-minus over one to five seasons,
   and men's college seasons linked to the NBA draft and NBA careers.
+* Seven loaders for tables built from the ESPN and NBA Stats releases: officials by season,
+  team and player splits by game, and NBA shots with the ten players on the court.
 * Fixes for ESPN play-by-play, game rosters and prop bets, ESPN wrappers
   that a harmless parse warning emptied, Fox odds, the NBA CDN and G League
   feeds, Torvik, KenPom, `nba_gamerotation()` and `nba_pbp()` on-court players.

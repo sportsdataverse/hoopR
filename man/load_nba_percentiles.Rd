@@ -76,10 +76,17 @@ rung of \code{tov_pct} is a turnover-prone game.
 }
 \seealso{
 Other hoopR Loader Functions:
+\code{\link[=load_mbb_game_player_splits]{load_mbb_game_player_splits()}},
+\code{\link[=load_mbb_game_team_splits]{load_mbb_game_team_splits()}},
+\code{\link[=load_mbb_official_seasons]{load_mbb_official_seasons()}},
 \code{\link[=load_mbb_pbp]{load_mbb_pbp()}},
 \code{\link[=load_mbb_percentiles]{load_mbb_percentiles()}},
 \code{\link[=load_mbb_rolling_windows]{load_mbb_rolling_windows()}},
 \code{\link[=load_nba_depthcharts]{load_nba_depthcharts()}},
-\code{\link[=load_nba_pbp]{load_nba_pbp()}}
+\code{\link[=load_nba_game_player_splits]{load_nba_game_player_splits()}},
+\code{\link[=load_nba_game_team_splits]{load_nba_game_team_splits()}},
+\code{\link[=load_nba_official_seasons]{load_nba_official_seasons()}},
+\code{\link[=load_nba_pbp]{load_nba_pbp()}},
+\code{\link[=load_nba_shot_lineups]{load_nba_shot_lineups()}}
 }
 \concept{hoopR Loader Functions}
