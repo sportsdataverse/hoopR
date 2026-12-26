@@ -87,7 +87,7 @@ the sections below.
   (Rosetta), SCB (BBL), FEB, TBF, ABA, ACB, B.LEAGUE, BNXT, CBA, CEBL, Basketligaen, EASL,
   IBBA, KBL, KZS, LBA, LKL, P. LEAGUE+, TPBL and VTB, plus the men's per-competition
   aliases. They share one polite transport (at least 1 s between requests to a host) and
-  raise classed conditions instead of returning empty: `hoopR_no_data`,
+  raise classed conditions instead of returning empty (but see HTTP 204 below): `hoopR_no_data`,
   `hoopR_asset_fetch` (with a `transient` field) and `hoopR_bad_request`, all
   inheriting `hoopR_error`. In all, 667 new exports (23 families plus 148 per-competition aliases).
   Every route is tested at parity with sportsdataverse-py on the same fixtures (column names, types, every cell and
@@ -108,7 +108,7 @@ the sections below.
 * `nbl_rosetta_player_game_log()` gains `sc_breakdown_double_double_value` and `sc_breakdown_double_double_points`.
 * `feb_standings()` reads the older tables that print league points (2019-20, for one), in the new `league_points`.
 * `scb_game_teams()` corrects the 2-point and field-goal totals of BBL teams up to 2016-17, which the API splits between two
-  columns.
+  columns, when the points confirm it.
 * `ibba_games()` gives no `segev_game_id` before 2020-21: Segev has since given those ids to other games. An empty HTTP 200
   answer of the IBBA service is a failed fetch (`hoopR_asset_fetch`).
 * `sportpress_game_film()` no longer refuses a game whose period markers name the wrong side.

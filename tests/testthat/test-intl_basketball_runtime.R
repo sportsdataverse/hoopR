@@ -82,6 +82,21 @@ test_that("a bot-check page is refused at once under any status", {
   }
 })
 
+test_that("a bot-check refusal passes through the readers that wrap the transport", {
+  fetch <- list(function() .feb_fetch(url), function() .cebl_fetch(url), function() .cba_fetch("season/getAllList"))
+  for (f in fetch) {
+    local_intl()
+    n <- 0L
+    httr2::local_mocked_responses(function(req) {
+      n <<- n + 1L
+      httr2::response(403, url = req$url, headers = list(`cf-mitigated` = "challenge"), body = charToRaw("x"))
+    })
+    err <- expect_error(f(), "bot-check", class = "hoopR_asset_fetch")
+    expect_false(err$transient)
+    expect_identical(list(n, err$status), list(1L, 403L))
+  }
+})
+
 test_that("a retried status that recovers returns the body", {
   local_intl()
   m <- seq_mock(c(503L, 200L))

@@ -50,8 +50,9 @@ team or player id: \code{tno} (1 or 2) and \code{pno} are in-game numbers; only 
 are read.
 
 \strong{Leagues without a game list.} Not every league can be listed. BSN (Puerto Rico), CBFFE
-(Czechia), LNBP (Mexico), NBL (Australia) and POL (Poland) had no usable game list in October
-2026, so a game needs a match id you already know. HKS (Croatia) lists its games only when you
+(Czechia), LNBP (Mexico), NBL (Australia) and POL (Poland) had no usable season list in October
+2026, so a game needs a match id you already know, or one from the short window of recent games of
+\code{\link[=genius_competition_games]{genius_competition_games()}} (Poland's competition is 50175). HKS (Croatia) lists its games only when you
 pass a \code{comp_id}; \code{\link[=genius_competitions]{genius_competitions()}} fails for it. The ids of its top men's league, the
 Premijer liga, by END year: 11905 (2017, then named A-1 liga), 21732 (2019), 25444 (2020), 28342
 (2021), 30793 (2022), 34595 (2023), 36838 (2024), 39516 (2025), 42186 (2026) and 49925 (2027). The

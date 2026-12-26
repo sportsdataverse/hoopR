@@ -412,8 +412,9 @@ genius_match_competition <- function(org, match_id, return_parsed = TRUE) {
 #' are read.
 #'
 #' **Leagues without a game list.** Not every league can be listed. BSN (Puerto Rico), CBFFE
-#' (Czechia), LNBP (Mexico), NBL (Australia) and POL (Poland) had no usable game list in October
-#' 2026, so a game needs a match id you already know. HKS (Croatia) lists its games only when you
+#' (Czechia), LNBP (Mexico), NBL (Australia) and POL (Poland) had no usable season list in October
+#' 2026, so a game needs a match id you already know, or one from the short window of recent games of
+#' [genius_competition_games()] (Poland's competition is 50175). HKS (Croatia) lists its games only when you
 #' pass a `comp_id`; [genius_competitions()] fails for it. The ids of its top men's league, the
 #' Premijer liga, by END year: 11905 (2017, then named A-1 liga), 21732 (2019), 25444 (2020), 28342
 #' (2021), 30793 (2022), 34595 (2023), 36838 (2024), 39516 (2025), 42186 (2026) and 49925 (2027). The
@@ -473,8 +474,9 @@ genius_competitions <- function(org, return_parsed = TRUE) {
 #' are read.
 #'
 #' **Leagues without a game list.** Not every league can be listed. BSN (Puerto Rico), CBFFE
-#' (Czechia), LNBP (Mexico), NBL (Australia) and POL (Poland) had no usable game list in October
-#' 2026, so a game needs a match id you already know. HKS (Croatia) lists its games only when you
+#' (Czechia), LNBP (Mexico), NBL (Australia) and POL (Poland) had no usable season list in October
+#' 2026, so a game needs a match id you already know, or one from the short window of recent games of
+#' [genius_competition_games()] (Poland's competition is 50175). HKS (Croatia) lists its games only when you
 #' pass a `comp_id`; [genius_competitions()] fails for it. The ids of its top men's league, the
 #' Premijer liga, by END year: 11905 (2017, then named A-1 liga), 21732 (2019), 25444 (2020), 28342
 #' (2021), 30793 (2022), 34595 (2023), 36838 (2024), 39516 (2025), 42186 (2026) and 49925 (2027). The
@@ -537,8 +539,9 @@ genius_schedule <- function(org, comp_id, round_number = -1, return_parsed = TRU
 #' are read.
 #'
 #' **Leagues without a game list.** Not every league can be listed. BSN (Puerto Rico), CBFFE
-#' (Czechia), LNBP (Mexico), NBL (Australia) and POL (Poland) had no usable game list in October
-#' 2026, so a game needs a match id you already know. HKS (Croatia) lists its games only when you
+#' (Czechia), LNBP (Mexico), NBL (Australia) and POL (Poland) had no usable season list in October
+#' 2026, so a game needs a match id you already know, or one from the short window of recent games of
+#' [genius_competition_games()] (Poland's competition is 50175). HKS (Croatia) lists its games only when you
 #' pass a `comp_id`; [genius_competitions()] fails for it. The ids of its top men's league, the
 #' Premijer liga, by END year: 11905 (2017, then named A-1 liga), 21732 (2019), 25444 (2020), 28342
 #' (2021), 30793 (2022), 34595 (2023), 36838 (2024), 39516 (2025), 42186 (2026) and 49925 (2027). The

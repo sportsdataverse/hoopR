@@ -31,10 +31,11 @@
   "are cast and text is unescaped.",
   "",
   "**Errors** are classed conditions, never a warning plus an empty frame: `hoopR_no_data`",
-  "(HTTP 404, an empty body, which is what an unknown id answers, or an empty row list),",
+  "(HTTP 404 or an empty row list),",
   "`hoopR_bad_request` (HTTP 400 / 422, or an argument that is not a non-negative integer,",
   "a boolean or a non-empty string as the op needs) and `hoopR_asset_fetch` (any other",
-  "failure: another status, a transport error, a body that is not JSON, an error or changed",
+  "failure: another status, a transport error, an empty body, which an unknown id answers too, a body",
+  "that is not JSON, an error or changed",
   "envelope, a row for another season, team, player, board or game, or a box score of a game",
   "that is not final). All inherit `hoopR_error`."
 )

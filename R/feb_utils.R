@@ -58,7 +58,10 @@
 .feb_fetch <- function(url, query = list(), headers = NULL, call = rlang::caller_env()) {
   tryCatch(
     .intl_response(url, query = query, headers = headers, retry_500 = TRUE, timeout = 60, call = call),
-    hoopR_asset_fetch = function(e) .feb_fail(conditionMessage(e), call, transient = TRUE)
+    hoopR_asset_fetch = function(e) {
+      if (!isTRUE(e$transient)) rlang::cnd_signal(e) # a bot-check page
+      .feb_fail(conditionMessage(e), call, transient = TRUE)
+    }
   )
 }
 

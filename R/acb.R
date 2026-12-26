@@ -24,11 +24,12 @@
   "  raises `hoopR_asset_fetch` for the routes that report it.",
   "* Errors are classed conditions, all inheriting `hoopR_error`: `hoopR_no_data` (HTTP 404, a route",
   "  whose rows are empty: an unknown id, play-by-play or shots before 2016-17, a club with no games that",
-  "  season; HTTP 204, a game outside a playoff series, is a frame with zero rows), `hoopR_bad_request` (a missing, unknown or non-integer argument or a",
+  "  season), `hoopR_bad_request` (a missing, unknown or non-integer argument or a",
   "  season before 1984, raised before any request; HTTP 400 / 422) and `hoopR_asset_fetch` (a key the API still",
-  "  rejects after one re-read of the bundle, any other non-200 after three attempts, a non-JSON or",
+  "  rejects after one re-read of the bundle, any other status after three attempts, a non-JSON or",
   "  `problem+json` body, an error envelope or empty stub, a body for another season, round, club, player or",
-  "  match, a game that is not finished). Wrappers raise; they never warn and return empty."
+  "  match, a game that is not finished). Wrappers raise; only an HTTP 204 or 205",
+  "  (the series of a game outside a playoff series, for example) is a frame with zero rows."
 )
 
 #' @title
@@ -182,7 +183,7 @@ acb_box_info <- function(match_id) {
 #' Play-by-play of a game (2016-17 onward): every shot, rebound, foul, turnover, substitution and time-out.
 #'
 #' One row per event. `play_type` is the API's event code and `play_name` its bundle name
-#' (`acb_codes.PLAY_TYPES`; a code outside the table, such as the minute marker 600, has no name);
+#' (`acb_codes.PLAY_TYPES`; a code outside the table has no name, and `MINUTE_MARKER`, for 600, is ours);
 #' `turnover_type` decodes `play_tag`. The clock counts DOWN: `minute` / `second` are the time left in the
 #' period and `clock_seconds` the same in seconds. `order` is not unique (the starting five share one);
 #' `play_index` is the 1-based position in the feed. `is_home` is true for the home team's events (the feed's
