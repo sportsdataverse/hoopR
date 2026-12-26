@@ -1318,7 +1318,9 @@
    "points_a",
    "points_b",
    "comment",
-   "playinfo"
+   "playinfo",
+   "clock",
+   "clock_seconds"
   ],
   "types": [
    "integer",
@@ -1339,7 +1341,9 @@
    "integer",
    "integer",
    "character",
-   "character"
+   "character",
+   "character",
+   "integer"
   ],
   "nrow": 12
  },
@@ -1366,7 +1370,9 @@
    "points_a",
    "points_b",
    "comment",
-   "playinfo"
+   "playinfo",
+   "clock",
+   "clock_seconds"
   ],
   "types": [
    "integer",
@@ -1387,7 +1393,9 @@
    "integer",
    "integer",
    "character",
-   "character"
+   "character",
+   "character",
+   "integer"
   ],
   "nrow": 12
  },
@@ -1531,7 +1539,7 @@
   ],
   "types": [
    "logical",
-   "character",
+   "integer",
    "character",
    "character",
    "character",

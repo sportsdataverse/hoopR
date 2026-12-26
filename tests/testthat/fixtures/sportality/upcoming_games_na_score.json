@@ -1,0 +1,169 @@
+{
+ "upcomingGames": [
+  {
+   "date": "30 dec",
+   "time": "17:30",
+   "uuid": "t727it7i04",
+   "startDateTime": "2026-12-30T17:30:00.000Z",
+   "state": "pre-game",
+   "overtime": false,
+   "shootout": null,
+   "ssgtUuid": "xs07bd3fmp",
+   "homeTeamInfo": {
+    "status": "N/A",
+    "uuid": "gvvuxe9ysw",
+    "ownerInstanceId": "ran1_ran",
+    "code": "RAN",
+    "names": {
+     "code": "RAN",
+     "short": "Randers Cimbria",
+     "long": "Randers Cimbria",
+     "full": "Randers Cimbria",
+     "codeSite": "RAN",
+     "shortSite": "Randers Cimbria",
+     "fullSite": "Randers Cimbria",
+     "longSite": "Randers Cimbria"
+    },
+    "score": "N/A",
+    "icon": "https://sportality.cdn.s8y.se/team-logos/ran1_ran.svg"
+   },
+   "awayTeamInfo": {
+    "status": "N/A",
+    "uuid": "rfo82vr830",
+    "ownerInstanceId": "hol2_hol",
+    "code": "HOL",
+    "names": {
+     "code": "HOL",
+     "short": "Holbæk-Stenhus",
+     "long": "Holbæk-Stenhus",
+     "full": "Holbæk-Stenhus",
+     "codeSite": "HOL",
+     "shortSite": "Holbæk-Stenhus",
+     "fullSite": "Holbæk-Stenhus",
+     "longSite": "Holbæk-Stenhus"
+    },
+    "score": "N/A",
+    "icon": "https://sportality.cdn.s8y.se/team-logos/hol2_hol.svg"
+   },
+   "venueInfo": {
+    "uuid": "q9772awv2u",
+    "name": "Arena Randers"
+   },
+   "seriesInfo": {
+    "uuid": "m1ay3mpa4t",
+    "code": "DBL",
+    "displayName": "Basketligaen"
+   }
+  },
+  {
+   "date": "3 jan",
+   "time": "13:00",
+   "uuid": "hfqgc35wm2",
+   "startDateTime": "2027-01-03T13:00:00.000Z",
+   "state": "pre-game",
+   "overtime": false,
+   "shootout": null,
+   "ssgtUuid": "xs07bd3fmp",
+   "homeTeamInfo": {
+    "status": "N/A",
+    "uuid": "rfo82vr830",
+    "ownerInstanceId": "hol2_hol",
+    "code": "HOL",
+    "names": {
+     "code": "HOL",
+     "short": "Holbæk-Stenhus",
+     "long": "Holbæk-Stenhus",
+     "full": "Holbæk-Stenhus",
+     "codeSite": "HOL",
+     "shortSite": "Holbæk-Stenhus",
+     "fullSite": "Holbæk-Stenhus",
+     "longSite": "Holbæk-Stenhus"
+    },
+    "score": "N/A",
+    "icon": "https://sportality.cdn.s8y.se/team-logos/hol2_hol.svg"
+   },
+   "awayTeamInfo": {
+    "status": "N/A",
+    "uuid": "hip2m60a45",
+    "ownerInstanceId": "hic1_hic",
+    "code": "HIC",
+    "names": {
+     "code": "HIC",
+     "short": "Horsens IC",
+     "long": "Horsens IC",
+     "full": "Horsens IC",
+     "codeSite": "HIC",
+     "shortSite": "Horsens IC",
+     "fullSite": "Horsens IC",
+     "longSite": "Horsens IC"
+    },
+    "score": "N/A",
+    "icon": "https://sportality.cdn.s8y.se/team-logos/hic1_hic.svg"
+   },
+   "venueInfo": {
+    "uuid": "p9omaxwksu",
+    "name": "Holbæk Sportsby"
+   },
+   "seriesInfo": {
+    "uuid": "m1ay3mpa4t",
+    "code": "DBL",
+    "displayName": "Basketligaen"
+   }
+  },
+  {
+   "date": "9 jan",
+   "time": "15:30",
+   "uuid": "v63yfhhzy1",
+   "startDateTime": "2027-01-09T15:30:00.000Z",
+   "state": "pre-game",
+   "overtime": false,
+   "shootout": null,
+   "ssgtUuid": "xs07bd3fmp",
+   "homeTeamInfo": {
+    "status": "N/A",
+    "uuid": "swr1d65lew",
+    "ownerInstanceId": "bac1_bac",
+    "code": "BAC",
+    "names": {
+     "code": "BAC",
+     "short": "Bears Academy",
+     "long": "Bears Academy",
+     "full": "Bears Academy",
+     "codeSite": "BAC",
+     "shortSite": "Bears Academy",
+     "fullSite": "Bears Academy",
+     "longSite": "Bears Academy"
+    },
+    "score": "N/A",
+    "icon": "https://sportality.cdn.s8y.se/team-logos/bac1_bac.svg"
+   },
+   "awayTeamInfo": {
+    "status": "N/A",
+    "uuid": "rfo82vr830",
+    "ownerInstanceId": "hol2_hol",
+    "code": "HOL",
+    "names": {
+     "code": "HOL",
+     "short": "Holbæk-Stenhus",
+     "long": "Holbæk-Stenhus",
+     "full": "Holbæk-Stenhus",
+     "codeSite": "HOL",
+     "shortSite": "Holbæk-Stenhus",
+     "fullSite": "Holbæk-Stenhus",
+     "longSite": "Holbæk-Stenhus"
+    },
+    "score": "N/A",
+    "icon": "https://sportality.cdn.s8y.se/team-logos/hol2_hol.svg"
+   },
+   "venueInfo": {
+    "uuid": "zt52e5o663",
+    "name": "Sparekassen Danmark Basketball Center"
+   },
+   "seriesInfo": {
+    "uuid": "m1ay3mpa4t",
+    "code": "DBL",
+    "displayName": "Basketligaen"
+   }
+  }
+ ]
+}

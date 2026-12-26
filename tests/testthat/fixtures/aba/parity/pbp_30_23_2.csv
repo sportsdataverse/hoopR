@@ -1,0 +1,17 @@
+game_no,season,league_id,league,seq,period,clock,seconds_left,home_score,away_score,side,team_id,jersey,player_id,player_name,text,action,qualifier
+30,2024,2,aba2,1,1,,,,,,,,,,start of 1. quarter,start of 1. quarter,
+30,2024,2,aba2,2,1,,,,,,,,,,end of 1. quarter,end of 1. quarter,
+30,2024,2,aba2,3,2,,,,,,,,,,start of 2. quarter,start of 2. quarter,
+30,2024,2,aba2,4,2,,,,,,,,,,end of 2. quarter,end of 2. quarter,
+30,2024,2,aba2,5,3,,,,,,,,,,start of 3. quarter,start of 3. quarter,
+30,2024,2,aba2,6,3,,,,,,,,,,end of 3. quarter,end of 3. quarter,
+30,2024,2,aba2,7,4,,,,,,,,,,start of 4. quarter,start of 4. quarter,
+30,2024,2,aba2,8,4,00:03,3,71,68,home,88,13,968,ĐAPA D,made free throw (2 of 2),made free throw,2 of 2
+30,2024,2,aba2,9,4,00:03,3,,,away,75,,,,Timeout,Timeout,
+30,2024,2,aba2,10,4,00:03,3,,,home,88,11,4173,MARTINČIČ N,substitution (out),substitution,out
+30,2024,2,aba2,11,4,00:03,3,,,home,88,13,968,ĐAPA D,substitution (out),substitution,out
+30,2024,2,aba2,12,4,00:03,3,,,home,88,5,4504,KMETIČ P,substitution (in),substitution,in
+30,2024,2,aba2,13,4,00:03,3,,,home,88,16,2966,MALOVČIČ A,substitution (in),substitution,in
+30,2024,2,aba2,14,4,00:03,3,,,away,75,15,4574,MILLER J,missed 3 points (jump shot),missed 3 points,jump shot
+30,2024,2,aba2,15,4,00:00,0,,,away,75,13,4218,BRNOVIĆ D,rebound (offensive),rebound,offensive
+30,2024,2,aba2,16,4,,,,,,,,,,end of 4. quarter,end of 4. quarter,

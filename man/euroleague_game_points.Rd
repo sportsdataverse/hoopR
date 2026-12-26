@@ -29,7 +29,7 @@ Endpoint: \verb{GET https://live.euroleague.net/api/Points?gamecode=\{game_code\
 \code{Points} is the shot-chart source: one row per field-goal attempt
 (\code{id_action} \verb{2FGM} / \verb{2FGA} / \verb{3FGM} / \verb{3FGA}) and per made free throw
 (\code{FTM}), with \code{coord_x} / \code{coord_y}, \code{zone}, the \code{fastbreak} /
-\code{second_chance} / \code{points_off_turnover} flags, the running score
+\code{second_chance} / \code{points_off_turnover} flags (set on makes only), the running score
 (\code{points_a} / \code{points_b}), \code{minute}, the game clock (\code{console}) and a \code{utc}
 timestamp. Team A is the home side as measured on one game.
 }
@@ -66,7 +66,8 @@ The live API's codes are space-padded fixed-width strings
 answer is an \strong{empty 200 body}, returned as a zero-row tibble with the
 documented columns (not an error). A 404 raises \code{hoopR_no_data}, a 400 / 422
 \code{hoopR_invalid_request}, any other failure \code{hoopR_fetch_error} (all inherit
-\code{hoopR_error}).
+\code{hoopR_error}). Requests to EuroLeague are at least four seconds apart, over
+both hosts.
 }
 \examples{
 \donttest{

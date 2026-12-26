@@ -1,5 +1,5 @@
 # lba.R -- Lega Basket Serie A (Italy) wrappers over the site's own JSON API (www.legabasket.it/api), at parity
-# with sportsdataverse-py sportsdataverse/basketball/lba (origin/main e3d232ebc9). Transport, season mapping and refusals:
+# with sportsdataverse-py sportsdataverse/basketball/lba (origin/main 7dec447a24). Transport, season mapping and refusals:
 # R/lba_runtime.R; frames: R/lba_parsers.R; columns: R/lba_schema.R. Generated from sportsdataverse-py
 # tools/codegen/endpoints/legabasket.yaml and manual_column_descriptions.yaml.
 # The @details of every lba topic that shares the lba_championships() notes (roxygen @eval .intl_details()).
@@ -16,9 +16,14 @@
   "  club_id); a championship id is one season AND one phase (Regular Season and Play Off differ).",
   "* Play-by-play starts in 2017-18 and changes shape in 2019-20 (pixel frame to court percent) and 2021-22; see",
   "  lba_pbp. Box scores reach back to 1995-96, where the period scores were not recorded (0 means missing).",
+  "* Running score: the plays carry none from 2017-18 to 2019-20, only scoring plays carry it in 2020-21 and 2021-22,",
+  "  and nearly every play does from 2022-23.",
+  "* Box scores: the site can list a player who changed clubs for both when they meet. lba_box_score lists them once,",
+  "  for the club whose points and minutes add up only with them, and raises `hoopR_asset_fetch` when they do not",
+  "  prove it. One who did not play is left out.",
   "* Errors are classed conditions, all inheriting `hoopR_error`: `hoopR_no_data` (HTTP 404, or a body with no rows:",
   "  an unknown season, a play-by-play before 2017-18, standings of a finished championship without a round),",
-  "  `hoopR_bad_request` (a season that is not an END year, a bad choice, HTTP 400 / 422) and `hoopR_asset_fetch`",
+  "  `hoopR_bad_request` (a season that is not an END year, a bad stage or choice, HTTP 400 / 422) and `hoopR_asset_fetch`",
   "  (any other non-2xx, a connection failure after retries, an empty / non-JSON / error-shaped 200, a game that is",
   "  not final on the box score, play-by-play and shot routes, a truncated page, or a body for another season,",
   "  championship, game, team, player, round or category than the one asked for). An unknown id is HTTP 500, which",
@@ -49,13 +54,18 @@ lba_championships <- function(season = NULL) {
 #' @title
 #' **Get LBA Calendar**
 #' @description
-#' Games of one round of a championship: teams, score, venue, referees and broadcasters.
+#' Games of one round of a championship, or of one stage of its playoffs: teams, score, venue, referees and
+#' broadcasters.
 #'
-#' Endpoint: `GET https://www.legabasket.it/api/championships/get-championships-calendar-by-id` (`id=<championship_id>&d=<round>`)
+#' Endpoint: `GET https://www.legabasket.it/api/championships/get-championships-calendar-by-id` (`id=<championship_id>&d=<round>&ph_id=<stage>`)
 #' @param championship_id (required) Championship id (championship_id in lba_championships): one season AND one
 #'   phase.
-#' @param round Round number (day_serial, 1, 2, ...). Omitted = the current round (the last played for a finished
-#'   championship).
+#' @param round Round number (`day_serial`; 1, 2, ..., and 2001 = quarterfinals game 1, 3001 = semifinals game 1,
+#'   4001 = finals game 1 in the playoffs). Omitted = the current round. A finished championship has none
+#'   (`hoopR_no_data`, which lists the rounds and stages). The 2023-24 playoffs number the games of every stage from
+#'   1, so a round needs its stage there (`hoopR_asset_fetch` without).
+#' @param stage Stage of the playoffs: 5 = quarterfinals, 6 = semifinals, 7 = finals. Without a round: all of its
+#'   games. Omitted: the round alone decides, and a round that several stages share needs a stage.
 #' @eval .returns_rd("lba_calendar", inline = FALSE, unit = "game")
 #' @eval .intl_details(.lba_championships_details)
 #' @examples
@@ -65,9 +75,9 @@ lba_championships <- function(season = NULL) {
 #' @export
 #' @concept LBA Functions
 #' @seealso [family_lba] lists every function in this family.
-lba_calendar <- function(championship_id, round = NULL) {
+lba_calendar <- function(championship_id, round = NULL, stage = NULL) {
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
-  .lba_call("calendar", list(id = championship_id, d = round), call = rlang::current_env())
+  .lba_call("calendar", list(id = championship_id, d = round, ph_id = stage), call = rlang::current_env())
 }
 
 #' @title

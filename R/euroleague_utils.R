@@ -16,6 +16,8 @@
   v3 = "https://api-live.euroleague.net/v3",
   live = "https://live.euroleague.net/api"
 )
+# Seconds between two requests to EuroLeague, both hosts together, retries included.
+.EUROLEAGUE_MIN_INTERVAL <- 4
 
 # Raise one of the family's classed conditions (mirrors sportsdataverse-py's error
 # vocabulary: 404 -> NoDataError, 400/422 -> ValueError, else AssetFetchError).
@@ -27,7 +29,9 @@
 #'
 #' The single HTTP chokepoint of the `euroleague_*()` family. Picks the host,
 #' sends `Accept: application/json` to api-live only (the live API gets no
-#' Accept header), drops `NULL` query params, and classifies the answer:
+#' Accept header), drops `NULL` query params, and classifies the answer.
+#' At least four seconds pass between two requests, over both hosts and retries
+#' included; 408, 429 and 5xx are retried, a 403 never.
 #' 404 -> `hoopR_no_data`; 400 / 422 -> `hoopR_invalid_request`; any other
 #' non-2xx, a transport error, a non-JSON body or an empty api-live body ->
 #' `hoopR_fetch_error` (all inherit `hoopR_error`). The live host's empty 200
@@ -44,11 +48,12 @@
 euroleague_api <- function(path, params = list(), host = c("v2", "v3", "live")) {
   host <- match.arg(host)
   call <- sys.call(-1)
+  force(params) # an error in the caller's arguments is not a failed fetch
   url <- paste0(.euroleague_hosts[[host]], path)
-  params <- params[!vapply(params, is.null, logical(1))]
   headers <- if (host == "live") NULL else c(Accept = "application/json")
   resp <- tryCatch(
-    .retry_request(url, params = params, headers = headers),
+    .intl_response(url, query = params, headers = headers, retry_500 = TRUE, min_interval = .EUROLEAGUE_MIN_INTERVAL,
+                   clock = .euroleague_hosts[["live"]], call = call),
     error = function(cnd) {
       .euroleague_abort(
         "fetch_error",
@@ -73,10 +78,9 @@ euroleague_api <- function(path, params = list(), host = c("v2", "v3", "live")) 
     .euroleague_abort("fetch_error", "EuroLeague API returned an empty {status} body for {.url {url}}", call)
   }
   tryCatch(
-    jsonlite::parse_json(body, simplifyVector = FALSE),
-    error = function(e) {
-      .euroleague_abort("fetch_error", "EuroLeague API returned a non-JSON {status} body for {.url {url}}", call, parent = e)
-    }
+    .intl_json(body, where = "EuroLeague API", call = call),
+    hoopR_bad_request = function(e) .euroleague_abort("invalid_request", "{conditionMessage(e)}", call, parent = e),
+    hoopR_asset_fetch = function(e) .euroleague_abort("fetch_error", "{conditionMessage(e)}", call, parent = e)
   )
 }
 
@@ -211,11 +215,59 @@ euroleague_api <- function(path, params = list(), host = c("v2", "v3", "live")) 
 }
 
 .euroleague_header <- function(raw) {
-  .euroleague_live_frame("game_header", .euroleague_as_rows(raw))
+  df <- .euroleague_live_frame("game_header", .euroleague_as_rows(raw))
+  # the header ships the round as text ("1"); the rounds and games routes carry an integer
+  if ("round" %in% names(df)) {
+    whole <- grepl("^\\s*[+-]?[0-9]+\\s*$", df$round)
+    df$round <- suppressWarnings(as.integer(ifelse(whole, df$round, NA)))
+  }
+  df
 }
 
-# `PlayByPlay` arrays in game order; every overtime period is in `ExtraTime`.
+# `PlayByPlay` arrays in game order; every overtime is in `ExtraTime`, so 5 is only the first one.
 .euroleague_quarters <- c(FirstQuarter = 1L, SecondQuarter = 2L, ThirdQuarter = 3L, ForthQuarter = 4L, ExtraTime = 5L)
+
+.euroleague_playtype <- function(play) trimws(if (.euroleague_is_scalar(play$PLAYTYPE)) as.character(play$PLAYTYPE) else "")
+.euroleague_is_scalar <- function(x) is.atomic(x) && length(x) == 1L && !is.na(x)
+
+# Seconds left in the period for each `PlayByPlay` row, or NA where the feed does not settle it.
+#
+# The minute comes from `MINUTE` and only the seconds from `MARKERTIME`: EuroCup up to 2014-15 prints every clock of
+# periods 2-4 as `10:ss` or `11:00`, and both competitions (always up to 2015-16, rarely since) print a play on the
+# exact minute one minute too high. `MINUTE` is right in both cases. A play on the exact minute can close its minute or
+# open it, so it is timed only when the timed plays of that minute are all before it or all after it. Where the two
+# fields agree the printed time stands, unless every timed play of that minute comes later. A game without a single
+# timed play was recorded without seconds, so all of it stays NA.
+.euroleague_clock_seconds <- function(rows) {
+  n <- length(rows)
+  quarter <- vapply(rows, `[[`, 0L, "Quarter")
+  minute <- vapply(rows, function(r) {
+    m <- r$MINUTE
+    if (is.integer(m) && length(m) == 1L) m else NA_integer_
+  }, 0L)
+  mark <- vapply(rows, function(r) {
+    if (.euroleague_is_scalar(r$MARKERTIME)) trimws(as.character(r$MARKERTIME)) else ""
+  }, "")
+  end <- ifelse(quarter <= 4L, 10L * quarter, 40L + 5L * (quarter - 4L))
+  left <- end - minute
+  ok <- grepl("^[0-9]{1,2}:[0-5][0-9]$", mark) & !is.na(left) & left >= 0L & left < ifelse(quarter <= 4L, 10L, 5L)
+  raw_minute <- seconds <- rep(NA_integer_, n)
+  raw_minute[ok] <- as.integer(sub(":.*", "", mark[ok]))
+  seconds[ok] <- as.integer(sub(".*:", "", mark[ok]))
+  cell <- paste(quarter, left)
+  timed <- which(ok & seconds > 0L)
+  out <- rep(NA_integer_, n)
+  out[timed] <- 60L * left[timed] + seconds[timed]
+  for (i in which(ok & seconds == 0L)) {
+    near <- timed[cell[timed] == cell[i]]
+    if (raw_minute[i] == left[i] && length(timed)) {
+      if (!length(near) || near[1] < i) out[i] <- 60L * left[i]
+    } else if (length(near)) {
+      if (near[length(near)] < i) out[i] <- 60L * left[i] else if (near[1] > i) out[i] <- 60L * (left[i] + 1L)
+    }
+  }
+  out
+}
 
 .euroleague_pbp <- function(raw) {
   rows <- list()
@@ -224,18 +276,35 @@ euroleague_api <- function(path, params = list(), host = c("v2", "v3", "live")) 
     names(head) <- c("TeamA", "TeamB", "CodeTeamA", "CodeTeamB")
     for (key in names(.euroleague_quarters)) {
       plays <- raw[[key]]
+      quarter <- .euroleague_quarters[[key]]
+      closed <- FALSE
       if (!(is.list(plays) && is.null(names(plays)))) next
       for (play in plays) {
         if (is.list(play) && !is.null(names(play))) {
-          rows[[length(rows) + 1L]] <- c(list(Quarter = .euroleague_quarters[[key]]), head, play)
+          code <- .euroleague_playtype(play)
+          # `ExtraTime` holds every overtime, each closed by its own "End Period" row; the "End Game" row
+          # after the last one belongs to it
+          if (closed && code != "EG") quarter <- quarter + 1L
+          closed <- key == "ExtraTime" && code == "EP"
+          row <- c(list(Quarter = quarter), head)
+          row[names(play)] <- play
+          row$Quarter <- quarter # ours, whatever the play itself carries
+          rows[[length(rows) + 1L]] <- row
         }
       }
     }
   }
+  left <- .euroleague_clock_seconds(rows)
+  rows <- Map(function(row, s) {
+    row$clock <- if (is.na(s)) NA_character_ else sprintf("%02d:%02d", s %/% 60L, s %% 60L)
+    row$clock_seconds <- s
+    row
+  }, rows, left)
   df <- .euroleague_live_frame("game_pbp", rows)
   # The running score is an integer on the wire but null on the admin plays that
   # open a period; a truncated or partial body must not drift it to character.
-  for (col in intersect(c("points_a", "points_b"), names(df))) df[[col]] <- suppressWarnings(as.integer(df[[col]]))
+  # `clock_seconds` is all-NA in a game recorded without seconds, which would drift the same way.
+  for (col in intersect(c("points_a", "points_b", "clock_seconds"), names(df))) df[[col]] <- suppressWarnings(as.integer(df[[col]]))
   df
 }
 
@@ -348,7 +417,7 @@ euroleague_api <- function(path, params = list(), host = c("v2", "v3", "live")) 
   ),
   game_header = c(
     live = "logical",
-    round = "character",
+    round = "integer",
     date = "character",
     hour = "character",
     stadium = "character",
@@ -411,7 +480,9 @@ euroleague_api <- function(path, params = list(), host = c("v2", "v3", "live")) 
     points_a = "integer",
     points_b = "integer",
     comment = "character",
-    playinfo = "character"
+    playinfo = "character",
+    clock = "character",
+    clock_seconds = "integer"
   ),
   game_points = c(
     num_anot = "integer",
