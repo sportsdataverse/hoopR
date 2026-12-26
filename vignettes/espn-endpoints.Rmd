@@ -204,21 +204,21 @@ fuller picture.
 ```{r team-detail}
 # Duke at a glance
 duke <- espn_mbb_team(team_id = 150, season = 2025)
-names(uconn)        # Info, Record, NextEvent, StandingSummary, Coaches
+names(duke)        # Info, Record, NextEvent, StandingSummary, Coaches
 
 # Current roster
 duke_roster <- espn_mbb_team_roster(team_id = 150, season = 2025)
-head(uconn_roster[, c("athlete_display_name", "position_name", "jersey")])
+head(duke_roster[, c("full_name", "position_name", "jersey")])
 
 # Regular-season schedule
 duke_sched <- espn_mbb_team_schedule(
   team_id = 150, season = 2025, season_type = 2
 )
-head(uconn_sched[, c("name", "date", "home_away", "score")])
+head(duke_sched[, c("name", "date", "home_away", "team_score", "opponent_score")])
 
 # Statistical leaders for the team
 duke_ldrs <- espn_mbb_team_leaders(team_id = 150, season = 2025)
-head(uconn_ldrs)
+head(duke_ldrs)
 ```
 
 The same shape applies to NBA teams -- `espn_nba_team(17, 2025)` for
@@ -310,7 +310,7 @@ A few things to know about the athlete endpoints:
 
 The combination of `_pbp()` and `_event_probabilities()` is the
 quickest way to chart a game's momentum. Event `'401283399'` below is
-a 2024 NBA regular-season game.
+Oklahoma City at Memphis on February 17, 2021.
 
 ```{r winprob, fig.width=7, fig.height=4}
 library(hoopR)
@@ -356,11 +356,11 @@ odds <- espn_nba_game_odds(event_id = game_id)
 
 # Officials
 officials <- espn_nba_game_officials(event_id = game_id)
-officials[, c("full_name", "position")]
+officials[, c("full_name", "position_name")]
 
 # Broadcast outlets
 broadcasts <- espn_nba_game_broadcasts(event_id = game_id)
-broadcasts[, c("market", "names")]
+broadcasts[, c("market_type", "names")]
 ```
 
 ESPN doesn't carry betting lines for NCAA games, so
@@ -377,7 +377,7 @@ transfer portal isn't part of ESPN's basketball API.
 ```{r nba-roster-events}
 # 2025 NBA draft picks
 draft_2025 <- espn_nba_draft(season = 2025)
-head(draft_2025[, c("pick", "round", "team_name", "athlete_display_name")])
+head(draft_2025[, c("overall", "round", "pick", "team_id", "athlete_id")])
 
 # Transactions of one calendar year (waivers, trades, signings)
 txn <- espn_nba_transactions(season = 2025, limit = 100)
@@ -397,7 +397,9 @@ frames do carry one.
 
 Sometimes you don't have a specific team or athlete in mind -- you want
 the league-wide leaderboard, every venue, every coach, or the full
-athlete index. The catalog endpoints cover that.
+athlete index. The catalog endpoints cover that. ESPN lists venues, coaches,
+athletes and seasons by id alone, so every other column in those four frames
+is `NA`: pass an id to the matching detail wrapper to fill it in.
 
 ```{r catalogs}
 # Statistical leaders (points, rebounds, assists, ...)
@@ -406,11 +408,15 @@ head(nba_ldrs)
 
 # Every NBA arena ESPN tracks
 nba_venues <- espn_nba_venues()
-head(nba_venues[, c("full_name", "city", "state", "capacity")])
+nrow(nba_venues)
+head(nba_venues$venue_id)
 
 # Coaches (current season)
 mbb_coaches <- espn_mbb_coaches(season = 2025)
-head(mbb_coaches[, c("full_name", "team_name", "experience")])
+nrow(mbb_coaches)
+
+# One coach by id
+espn_mbb_coach(coach_id = mbb_coaches$coach_id[1])
 ```
 
 The athlete index is the largest of the catalog endpoints -- expect
@@ -423,11 +429,14 @@ nba_athletes <- espn_nba_athletes_index(
   season = 2025, active = TRUE, limit = 5000
 )
 nrow(nba_athletes)
-head(nba_athletes[, c("display_name", "position_name", "team_name")])
+head(nba_athletes$athlete_id)
+
+# One player by id
+espn_nba_player_info(athlete_id = nba_athletes$athlete_id[1])$Bio
 
 # MBB -- cap at 50 rows just to peek; the default limit is 25,000
 mbb_athletes <- espn_mbb_athletes_index(season = 2025, limit = 50)
-head(mbb_athletes[, c("display_name", "position_name", "team_name")])
+head(mbb_athletes$athlete_id)
 ```
 
 The seasons catalog is mostly handy when you want to know which years
@@ -435,11 +444,11 @@ ESPN has on record before you start a multi-season pull.
 
 ```{r seasons}
 nba_seasons <- espn_nba_seasons()
-head(nba_seasons[, c("year", "start_date", "end_date")])
+range(nba_seasons$season)
 
-# Single-season metadata is mostly $ref URLs to sub-resources, so
-# espn_*_seasons() is usually the more useful starting point
+# One season: dates and names, plus $ref URLs to its sub-resources
 nba_s2025 <- espn_nba_season_info(season = 2025)
+nba_s2025$Info
 ```
 
 ## Core-v2 deep expansion
@@ -512,7 +521,7 @@ library(hoopR)
 # Career stats — long format, one row per (stat_type x category x stat).
 # Default `stat_type = c(0L, 1L)` fetches regular season + postseason and
 # binds them so a single call gives you the player's full career sheet.
-flagg_career <- espn_mbb_player_career_stats(athlete_id = 4432809)
+flagg_career <- espn_mbb_player_career_stats(athlete_id = 5041939)
 lebron_career     <- espn_nba_player_career_stats(athlete_id = 1966)
 
 # Per-(athlete x season) event log -- core-v2 variant. Returns

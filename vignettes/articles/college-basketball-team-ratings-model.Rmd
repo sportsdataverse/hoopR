@@ -97,7 +97,7 @@ ggplot(core_2026, aes(raw_em, adj_em)) +
   sdvplotR::geom_sdv_logos(
     aes(team = team_id),
     data = union(slice_max(core_2026, adj_em, n = 12), slice_min(core_2026, adj_em - raw_em, n = 8)),
-    league = "mbb", id_system = "team_id", width = 0.038
+    league = "mbb", id_system = "team_id", width = 0.032
   ) +
   labs(
     title = "Schedule strength separates raw and adjusted margin",
