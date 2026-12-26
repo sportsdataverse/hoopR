@@ -260,3 +260,78 @@ test_that("espn_mbb_franchises() reads every page of ESPN's list", {
   expect_match(x$franchise_id, "^[0-9]+$")
   expect_identical(nrow(suppressMessages(espn_nba_franchises())), 30L)
 })
+
+test_that("the venue, coach, athlete and season lists carry the details behind ESPN's links", {
+  skip_on_cran()
+  local_http_fixtures()
+  core <- "https://sports.core.api.espn.com/v2/sports/basketball/leagues/"
+  # the recorded answer behind each link of a list, in the list's order
+  details <- function(list_url) {
+    links <- vapply(recorded_json(paste0(core, list_url, "?limit=1000&page=1"))$items, `[[`, "", "$ref")
+    lapply(sub("^http:", "https:", links), recorded_json)
+  }
+  text <- function(x, ...) vapply(x, function(i) as.character(purrr::pluck(i, ...) %||% NA_character_), "")
+  leagues <- c(nba = "nba", mbb = "mens-college-basketball")
+  for (lg in names(leagues)) {
+    wrapper <- function(name, ...) suppressMessages(get(paste0("espn_", lg, "_", name))(...))
+
+    raw <- details(paste0(leagues[[lg]], "/venues"))
+    x <- utils::head(wrapper("venues"), length(raw))
+    expect_identical(x$venue_id, text(raw, "id"))
+    expect_identical(x$full_name, text(raw, "fullName"))
+    expect_identical(x$address_city, text(raw, "address", "city"))
+    expect_identical(x$indoor, vapply(raw, `[[`, NA, "indoor"))
+    expect_false(anyNA(x$name))
+
+    raw <- details(paste0(leagues[[lg]], "/seasons/2025/coaches"))
+    x <- wrapper("coaches", season = 2025)
+    expect_identical(x$coach_id, text(raw, "id"))
+    expect_identical(x$full_name, paste(text(raw, "firstName"), text(raw, "lastName")))
+    expect_identical(x$experience, as.integer(text(raw, "experience")))
+    expect_identical(x$team_id, sub(".*/teams/([0-9]+).*", "\\1", text(raw, "team", "$ref")))
+
+    raw <- details(paste0(leagues[[lg]], "/seasons/2025/athletes"))
+    x <- wrapper("athletes_index", season = 2025, limit = length(raw))
+    expect_identical(x$athlete_id, text(raw, "id"))
+    expect_identical(x$full_name, text(raw, "fullName"))
+    expect_identical(x$position, text(raw, "position", "abbreviation"))
+    expect_identical(x$team_id, sub(".*/teams/([0-9]+).*", "\\1", text(raw, "team", "$ref")))
+    expect_identical(x$status, text(raw, "status", "type"))
+    expect_match(x$link[!is.na(x$link)], paste0("espn.com/", leagues[[lg]], "/player/_/id/"), fixed = TRUE)
+    expect_match(x$ref_url, "sports.core.api.espn.com", fixed = TRUE)
+
+    raw <- details(paste0(leagues[[lg]], "/seasons"))
+    x <- wrapper("seasons")
+    expect_identical(x$season, as.integer(text(raw, "year")))
+    expect_identical(x$start_date, text(raw, "startDate"))
+    expect_identical(x$display_name, text(raw, "displayName"))
+    expect_false(anyNA(x$season_type_count))
+  }
+})
+
+test_that("espn_nba_leaders() names each player and team", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nba_leaders(season = 2024, season_type = 2))
+  expect_identical(x$athlete_name[1:2], c("Joel Embiid", "Luka Doncic"))
+  expect_identical(x$team_abbrev[1:2], c("PHI", "DAL"))
+  expect_false(anyNA(x))
+})
+
+test_that("a link that fails leaves its row's details NA and says why", {
+  list_page <- '{"pageCount": 2, "items": [{"$ref": "http://espn.test/venues/%d?lang=en"}, {"$ref": "http://espn.test/venues/%d?lang=en"}]}'
+  httr2::local_mocked_responses(function(req) {
+    json <- function(body, status = 200L) {
+      httr2::response(status, url = req$url, headers = "Content-Type: application/json", body = charToRaw(body))
+    }
+    if (grepl("page=1$", req$url)) return(json(sprintf(list_page, 1L, 2L)))
+    if (grepl("page=2$", req$url)) return(json(sprintf(list_page, 3L, 1L)))
+    if (grepl("venues/2", req$url)) return(json("{}", 404L))
+    json(sprintf('{"fullName": "Arena %s"}', sub(".*venues/(\\d).*", "\\1", req$url)))
+  })
+  msgs <- capture_messages(x <- espn_nba_venues())
+  # both pages, in order, each venue once
+  expect_identical(x$venue_id, c("1", "2", "3"))
+  expect_identical(x$full_name, c("Arena 1", NA, "Arena 3"))
+  expect_match(paste(msgs, collapse = ""), "HTTP 404")
+})

@@ -53,7 +53,7 @@ A \code{hoopR_data} tibble with one row per calendar entry.
 \description{
 \strong{Get ESPN MBB Calendar}
 
-\strong{Get ESPN Women's College Basketball Calendar}
+\strong{Get ESPN Men's College Basketball Calendar}
 
 \strong{Get ESPN NBA Calendar}
 

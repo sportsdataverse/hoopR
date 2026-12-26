@@ -7,11 +7,11 @@
 # espn_mbb_game_odds
 # ---------------------------------------------------------------------------
 
-#' **Get ESPN Women's College Basketball Event Odds**
+#' **Get ESPN Men's College Basketball Event Odds**
 #' @name espn_mbb_game_odds
 NULL
 #' @title
-#' **Get ESPN Women's College Basketball Event Odds**
+#' **Get ESPN Men's College Basketball Event Odds**
 #' @rdname espn_mbb_game_odds
 #' @author Saiem Gilani
 #' @param event_id ESPN event/game identifier (character or numeric).
@@ -41,11 +41,11 @@ espn_mbb_game_odds <- function(event_id, ...) {
 # espn_mbb_game_probabilities
 # ---------------------------------------------------------------------------
 
-#' **Get ESPN Women's College Basketball Event Win Probabilities**
+#' **Get ESPN Men's College Basketball Event Win Probabilities**
 #' @name espn_mbb_game_probabilities
 NULL
 #' @title
-#' **Get ESPN Women's College Basketball Event Win Probabilities**
+#' **Get ESPN Men's College Basketball Event Win Probabilities**
 #' @rdname espn_mbb_game_probabilities
 #' @author Saiem Gilani
 #' @param event_id ESPN event/game identifier (character or numeric).
@@ -77,7 +77,7 @@ espn_mbb_game_probabilities <- function(event_id, limit = 200, ...) {
 # ---------------------------------------------------------------------------
 
 #' @title
-#' **Get ESPN Women's College Basketball Event Officials**
+#' **Get ESPN Men's College Basketball Event Officials**
 #' @rdname espn_mbb_game_odds
 #' @author Saiem Gilani
 #' @eval .returns_rd("espn_mbb_game_officials", unit = "official assigned to the game")
@@ -104,7 +104,7 @@ espn_mbb_game_officials <- function(event_id, ...) {
 # ---------------------------------------------------------------------------
 
 #' @title
-#' **Get ESPN Women's College Basketball Event Broadcasts**
+#' **Get ESPN Men's College Basketball Event Broadcasts**
 #' @rdname espn_mbb_game_odds
 #' @author Saiem Gilani
 #' @eval .returns_rd("espn_mbb_game_broadcasts", unit = "broadcast outlet for the game")

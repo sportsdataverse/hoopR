@@ -13,7 +13,7 @@
 \alias{espn_nba_player_splits}
 \alias{espn_nba_player_eventlog}
 \alias{espn_nba_player_statisticslog}
-\title{\strong{Get ESPN Women's College Basketball Athlete Overview}}
+\title{\strong{Get ESPN Men's College Basketball Athlete Overview}}
 \usage{
 espn_mbb_player_overview(athlete_id, season = most_recent_mbb_season(), ...)
 
@@ -272,19 +272,19 @@ The player's whole career, whatever the \code{season}: each season has a
 the statistics, which are not fetched.
 }
 \description{
-\strong{Get ESPN Women's College Basketball Athlete Overview}
+\strong{Get ESPN Men's College Basketball Athlete Overview}
 
-\strong{Get ESPN Women's College Basketball Athlete Overview}
+\strong{Get ESPN Men's College Basketball Athlete Overview}
 
-\strong{Get ESPN Women's College Basketball Athlete Stats}
+\strong{Get ESPN Men's College Basketball Athlete Stats}
 
-\strong{Get ESPN Women's College Basketball Athlete Gamelog}
+\strong{Get ESPN Men's College Basketball Athlete Gamelog}
 
-\strong{Get ESPN Women's College Basketball Athlete Splits}
+\strong{Get ESPN Men's College Basketball Athlete Splits}
 
-\strong{Get ESPN Women's College Basketball Athlete Eventlog}
+\strong{Get ESPN Men's College Basketball Athlete Eventlog}
 
-\strong{Get ESPN Women's College Basketball Athlete Statisticslog}
+\strong{Get ESPN Men's College Basketball Athlete Statisticslog}
 
 \strong{Get ESPN NBA Athlete Overview}
 

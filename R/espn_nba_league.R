@@ -64,10 +64,8 @@ NULL
 #' @export
 #' @concept ESPN NBA Functions
 #' @seealso [family_espn_nba] lists every function in this family.
-#' @examples
-#' \donttest{
-#'   espn_nba_venues()
-#' }
+#' @examplesIf interactive()
+#' espn_nba_venues()
 espn_nba_venues <- function(...) {
   .espn_basketball_venues(
     league = "nba",
@@ -122,8 +120,6 @@ NULL
 #' **Get ESPN NBA Athletes Index**
 #' @rdname espn_mbb_athletes_index
 #' @author Saiem Gilani
-#' @param active logical. When `TRUE` (default) only active athletes are
-#'   returned. Set to `FALSE` for the full historical roster.
 #' @param ... Additional arguments; currently unused but retained for
 #'   forward compatibility. Proxy configuration should use
 #'   `options(hoopR.proxy = ...)` -- see `?hoopR` for details.

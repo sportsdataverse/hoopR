@@ -3,7 +3,7 @@
 \name{espn_mbb_season_info}
 \alias{espn_mbb_season_info}
 \alias{espn_nba_season_info}
-\title{\strong{Get ESPN Women's College Basketball Season Info}}
+\title{\strong{Get ESPN Men's College Basketball Season Info}}
 \usage{
 espn_mbb_season_info(season = most_recent_mbb_season(), ...)
 
@@ -75,9 +75,9 @@ A named list of \code{hoopR_data} tibbles: \code{Info}, \code{Types}, \code{Athl
 auto-resolved -- use targeted endpoint functions for details.
 }
 \description{
-\strong{Get ESPN Women's College Basketball Season Info}
+\strong{Get ESPN Men's College Basketball Season Info}
 
-\strong{Get ESPN Women's College Basketball Season Info}
+\strong{Get ESPN Men's College Basketball Season Info}
 
 \strong{Get ESPN NBA Season Info}
 

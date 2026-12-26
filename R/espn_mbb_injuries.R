@@ -1,8 +1,8 @@
-#' **Get ESPN Women's College Basketball Injuries**
+#' **Get ESPN Men's College Basketball Injuries**
 #' @name espn_mbb_injuries
 NULL
 #' @title
-#' **Get ESPN Women's College Basketball Injuries**
+#' **Get ESPN Men's College Basketball Injuries**
 #' @rdname espn_mbb_injuries
 #' @author Saiem Gilani
 #' @param season Numeric or character season year (e.g. `2025`). ESPN serves
@@ -32,11 +32,11 @@ espn_mbb_injuries <- function(season = most_recent_mbb_season(), ...) {
 }
 
 
-#' **Get ESPN Women's College Basketball Team Injuries**
+#' **Get ESPN Men's College Basketball Team Injuries**
 #' @name espn_mbb_team_injuries
 NULL
 #' @title
-#' **Get ESPN Women's College Basketball Team Injuries**
+#' **Get ESPN Men's College Basketball Team Injuries**
 #' @rdname espn_mbb_team_injuries
 #' @author Saiem Gilani
 #' @param team_id ESPN team identifier (character or numeric; passed as-is).

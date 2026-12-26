@@ -14,7 +14,7 @@
 \alias{espn_nba_game_situation}
 \alias{espn_nba_game_predictor}
 \alias{espn_nba_game_powerindex}
-\title{\strong{Get ESPN Women's College Basketball Event Odds}}
+\title{\strong{Get ESPN Men's College Basketball Event Odds}}
 \usage{
 espn_mbb_game_odds(event_id, ...)
 

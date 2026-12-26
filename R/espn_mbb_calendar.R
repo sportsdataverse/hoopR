@@ -2,7 +2,7 @@
 #' @name espn_mbb_calendar
 NULL
 #' @title
-#' **Get ESPN Women's College Basketball Calendar**
+#' **Get ESPN Men's College Basketball Calendar**
 #' @rdname espn_mbb_calendar
 #' @author Saiem Gilani
 #' @param season integer or character. Four-digit season year (e.g. `2025`).

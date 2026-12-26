@@ -50,7 +50,7 @@ A \code{hoopR_data} tibble with one row per news article.
 \description{
 \strong{Get ESPN MBB Team News}
 
-\strong{Get ESPN Women's College Basketball Team News}
+\strong{Get ESPN Men's College Basketball Team News}
 
 \strong{Get ESPN NBA Team News}
 

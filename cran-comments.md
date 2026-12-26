@@ -35,8 +35,9 @@ full list of changes is in NEWS.md. The main additions:
   `nba_gravityleaders()`.
 * Corrections: the KenPom functions follow the site's current pages (four failed, and
   `kp_efficiency()`, `kp_teamstats()` and the player tables returned some values in the
-  wrong column); `espn_*_injuries()`, `espn_*_team_schedule()`, `espn_*_seasons()` and
-  other ESPN functions fill columns that were `NA`; the ESPN player functions (game log,
+  wrong column); `espn_*_injuries()`, `espn_*_team_schedule()`, `espn_*_venues()`,
+  `espn_*_coaches()`, `espn_*_athletes_index()`, `espn_*_seasons()` and other ESPN
+  functions fill columns that were `NA`; the ESPN player functions (game log,
   splits, overview, statistics) return the statistics, which came back empty; `nba_pbp()` returns the right players
   on court when a play and a substitution share a clock time, and with `version = "v2"`
   computes its clock columns correctly.
@@ -268,7 +269,8 @@ These examples run only in interactive sessions (`@examplesIf interactive()`):
 * Slow host: `aba_calendar()` and `aba_game()` (aba-liga.com took 23-30 s
   to answer the first request of a check run, three runs out of five).
 * Many requests: `espn_mbb_teams()` (ESPN's directory of about 360 teams,
-  7 s), `lkl_results()` (pages through a whole season), the
+  7 s), `espn_mbb_venues()` and `espn_nba_venues()` (one request per venue,
+  650 to 1,000), `espn_mbb_leaders()` (one per player, about 200), `lkl_results()` (pages through a whole season), the
   `espn_*_game_rosters()` examples (one request per athlete), and the
   `espn_*_pbp()`, `espn_*_team_box()` and `espn_*_player_box()` examples,
   which make the same summary request as `espn_*_game_all()`;

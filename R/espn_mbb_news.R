@@ -2,7 +2,7 @@
 #' @name espn_mbb_news
 NULL
 #' @title
-#' **Get ESPN Women's College Basketball News**
+#' **Get ESPN Men's College Basketball News**
 #' @rdname espn_mbb_news
 #' @author Saiem Gilani
 #' @param limit integer. Maximum number of articles to return. Default `50`.
@@ -33,7 +33,7 @@ espn_mbb_news <- function(limit = 50) {
 #' @name espn_mbb_team_news
 NULL
 #' @title
-#' **Get ESPN Women's College Basketball Team News**
+#' **Get ESPN Men's College Basketball Team News**
 #' @rdname espn_mbb_team_news
 #' @author Saiem Gilani
 #' @param team_id character or integer. ESPN team ID (e.g. `2509` for UConn).

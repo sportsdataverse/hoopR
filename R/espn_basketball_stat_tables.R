@@ -75,18 +75,44 @@
   dplyr::distinct(rows, .data$event_id, .keep_all = TRUE)
 }
 
+# The links in an ESPN core-v2 list, from every page of it. The list itself holds
+# nothing else: names and other details are behind each link, for .espn_fetch_refs().
+.espn_core_links <- function(url, limit = Inf) {
+  links <- character(0)
+  page <- 1L
+  pages <- 1L
+  while (page <= pages && length(links) < limit) {
+    res <- .retry_request(paste0(url, "?limit=1000&page=", page))
+    check_status(res)
+    raw <- jsonlite::fromJSON(.resp_text(res), simplifyVector = FALSE)
+    pages <- as.integer(raw[["pageCount"]] %||% 1L)
+    links <- c(links, vapply(raw[["items"]], function(item) {
+      as.character(item[["$ref"]] %||% NA_character_)
+    }, character(1)))
+    page <- page + 1L
+  }
+  links <- unique(links[!is.na(links)]) # ESPN repeats one college coach
+  links[seq_len(min(length(links), limit))]
+}
+
 # ESPN's core API lists many things only as `$ref` links. Fetch each distinct
-# link once and return the parsed answers, named by link. A link that fails is
-# NULL, and the failures are reported once, with their causes.
+# link once, ten at a time, and return the parsed answers, named by link. A link
+# that fails is NULL, and the failures are reported once, with their causes.
 .espn_fetch_refs <- function(refs, what) {
   refs <- unique(refs[!is.na(refs)])
+  if (length(refs) == 0L) return(list())
+  # a request that gets no answer comes back as its error, in its place
+  answers <- httr2::req_perform_parallel(
+    lapply(sub("^http://", "https://", refs), .build_request),
+    on_error = "continue", max_active = 10, progress = FALSE
+  )
   causes <- character(0)
-  found <- lapply(refs, function(ref) {
+  found <- lapply(answers, function(answer) {
     tryCatch(
       {
-        res <- .retry_request(sub("^http://", "https://", ref))
-        check_status(res)
-        jsonlite::fromJSON(.resp_text(res), simplifyVector = FALSE)
+        if (inherits(answer, "error")) stop(answer)
+        check_status(answer)
+        jsonlite::fromJSON(.resp_text(answer), simplifyVector = FALSE)
       },
       error = function(e) {
         causes <<- c(causes, conditionMessage(e))
@@ -102,9 +128,10 @@
 }
 
 # One text field from the answers of .espn_fetch_refs(), in the order of `refs`.
+# `field` is a purrr::pluck() path: a name, or several names and positions.
 .espn_ref_field <- function(found, refs, field) {
-  vapply(refs, function(ref) {
-    as.character((if (is.na(ref)) NULL else purrr::pluck(found, ref, !!!field)) %||% NA_character_)
+  vapply(found[match(refs, names(found))], function(answer) {
+    as.character(purrr::pluck(answer, !!!field) %||% NA_character_)
   }, character(1), USE.NAMES = FALSE)
 }
 

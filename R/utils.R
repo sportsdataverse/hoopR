@@ -870,6 +870,13 @@ check_status <- function(res) {
 #' @keywords internal
 .retry_request <- function(url, params = list(), headers = NULL, timeout = 60,
                            proxy = NULL) {
+  .build_request(url, params, headers, timeout, proxy) |> httr2::req_perform()
+}
+
+# The request .retry_request() performs, not yet performed, so that several can
+# be performed at once (.espn_fetch_refs()).
+.build_request <- function(url, params = list(), headers = NULL, timeout = 60,
+                           proxy = NULL) {
   req <- httr2::request(url)
   if (length(params) > 0) {
     req <- req |> httr2::req_url_query(!!!params)
@@ -909,8 +916,7 @@ check_status <- function(res) {
   req |>
     httr2::req_timeout(timeout) |>
     httr2::req_retry(max_tries = 3) |>
-    httr2::req_error(is_error = function(resp) FALSE) |>
-    httr2::req_perform()
+    httr2::req_error(is_error = function(resp) FALSE)
 }
 
 #' Extract response body as text
