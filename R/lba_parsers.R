@@ -296,6 +296,99 @@
   })
 }
 
+#' The numbers of a calendar's rounds (`filters.days`), NA for one without a valid number.
+#' @noRd
+.lba_rounds <- function(days) {
+  vapply(days, function(day) {
+    n <- .lba_obj(day)$event_serial
+    n <- if (is.integer(n) || is.character(n)) as.character(n) else ""
+    n <- if (length(n) == 1L && grepl("^[0-9]{1,9}$", n)) as.integer(n) else 0L
+    if (n > 0L) n else NA_integer_
+  }, 0L)
+}
+
+#' `Semifinale - Gara 1` is in `Semifinali`: most seasons name the round in the singular. Nothing is in a stage without
+#' a name. Known limit: `Quarti` numbered 7 would pass for the finals.
+#' @noRd
+.lba_in_stage <- function(round_name, stage) {
+  nchar(stage) > 1L && is.character(round_name) && startsWith(round_name, substr(stage, 1L, nchar(stage) - 1L))
+}
+
+#' The playoff stages in a calendar's `filters`, named by id: those that its rounds are named for.
+#' @noRd
+.lba_stages <- function(body) {
+  filters <- .lba_obj(.lba_obj(body)$filters)
+  rounds <- lapply(.lba_list(filters$days), `[[`, "name")
+  out <- list()
+  for (phase in .lba_list(filters$phases)) {
+    id <- .lba_int(phase$id)
+    name <- phase$phase_name
+    if (!is.na(id) && is.character(name) && any(vapply(rounds, .lba_in_stage, logical(1), stage = name))) {
+      out[[as.character(id)]] <- name
+    }
+  }
+  unlist(out)
+}
+
+#' Whether any statistic of a player's line is not 0. One that came as text counts: it can't be read as 0.
+#' @noRd
+.lba_played <- function(row) {
+  known <- .LBA_DTYPES$box_score
+  text <- names(known)[vapply(known, identical, logical(1), "s")]
+  row <- row[!names(row) %in% c("player_num", text) & !grepl(.LBA_ID_COL, names(row))]
+  any(vapply(row, function(v) length(v) > 0L && (is.list(v) || (if (is.character(v)) nzchar(v) else v != 0)), logical(1)))
+}
+
+#' The home and the visiting players, each of them once: the site can list one who changed clubs for both.
+#'
+#' The box score proves his club: only with him there do the points of each club's players add up to its final score, and
+#' their minutes to its total (where the body has one). One who did not play is dropped from both clubs.
+#' @noRd
+.lba_one_club <- function(raw, call) {
+  sides <- .lba_side_rows(raw)
+  match <- .lba_obj(.lba_obj(raw)$match)
+  rows <- lapply(sides, function(s) .lba_list(s$block$rows))
+  id <- lapply(rows, function(r) vapply(r, function(p) .lba_int(p$player_id), 0L))
+  both <- unique(id[[1]][!is.na(id[[1]]) & id[[1]] %in% id[[2]]])
+  played <- lapply(rows, function(r) vapply(r, .lba_played, logical(1)))
+  # a repeated id within one club: its last line counts, as in sportsdataverse-py
+  last <- function(n, p) max(which(id[[n]] %in% p))
+  idle <- Filter(function(p) !played[[1]][last(1L, p)] && !played[[2]][last(2L, p)], both)
+  for (n in 1:2) {
+    keep <- !id[[n]] %in% idle
+    rows[[n]] <- rows[[n]][keep]
+    id[[n]] <- id[[n]][keep]
+  }
+  unsure <- setdiff(both, idle)
+  if (!length(unsure)) return(rows)
+  stat <- function(key) lapply(rows, function(r) vapply(r, function(p) .lba_int(p[[key]]), 0L))
+  want <- list(pun = vapply(.LBA_SIDES, function(s) .lba_int(match[[paste0(s[[2]], "_final_score")]]), 0L),
+               min = vapply(sides, function(s) .lba_int(.lba_obj(s$block$totals)$min), 0L))
+  has <- list(pun = stat("pun"), min = stat("min"))
+  proven <- list()
+  # Every way to give these players a side. More than five are two rosters mixed up, no transfers.
+  ways <- if (length(unsure) <= 5L) as.matrix(expand.grid(rep(list(1:2), length(unsure)))) else matrix(0L, 0L, 0L)
+  for (w in seq_len(nrow(ways))) {
+    keep <- lapply(1:2, function(n) {
+      at <- match(id[[n]], unsure)
+      is.na(at) | ways[w, at] %in% n
+    })
+    adds_up <- function(key, n) {
+      total <- want[[key]][n]
+      if (is.na(total)) return(key == "min")
+      sum(has[[key]][[n]][keep[[n]]], na.rm = TRUE) == total
+    }
+    if (adds_up("pun", 1L) && adds_up("pun", 2L) && adds_up("min", 1L) && adds_up("min", 2L)) {
+      proven[[length(proven) + 1L]] <- keep
+    }
+  }
+  if (length(proven) == 1L) return(lapply(1:2, function(n) rows[[n]][proven[[1]][[n]]]))
+  shown <- paste(vapply(unsure, function(p) {
+    paste0(.lba_pystr_value(rows[[1]][[last(1L, p)]]$player_surname), " (", p, ")")
+  }, ""), collapse = ", ")
+  .abort_asset_fetch("game {match$id}: listed for both clubs, and nothing proves which was theirs: {shown}", call = call)
+}
+
 #' The team context of a roster / team-players body.
 #' @noRd
 .lba_team_ctx <- function(raw) {
@@ -308,7 +401,7 @@
 
 #' Shape one route's body into its rows.
 #' @noRd
-.lba_rows <- function(short, raw) {
+.lba_rows <- function(short, raw, call = rlang::caller_env()) {
   body <- .lba_obj(raw)
   req <- .lba_request_season(raw)
   switch(short,
@@ -335,11 +428,9 @@
       row[["broadcasters"]] <- .lba_json(body$broadcasters)
       list(.lba_merge(list(season = .lba_season(match, req)), row))
     },
-    box_score = unlist(lapply(.lba_side_rows(raw), function(s) {
-      lapply(.lba_list(s$block$rows), function(p) {
-        .lba_merge(c(s$ctx, list(side = s$side, team_id = s$team_id)), .lba_flat(p))
-      })
-    }), recursive = FALSE),
+    box_score = unlist(Map(function(s, players) {
+      lapply(players, function(p) .lba_merge(c(s$ctx, list(side = s$side, team_id = s$team_id)), .lba_flat(p)))
+    }, .lba_side_rows(raw), .lba_one_club(raw, call)), recursive = FALSE),
     team_box_score = unlist(lapply(.lba_side_rows(raw), function(s) {
       lines <- lapply(c("team", "totals"), function(kind) {
         line <- .lba_obj(s$block[[kind]])
@@ -449,7 +540,7 @@
 
 #' Parse one route's body into its documented tibble.
 #' @noRd
-.lba_parse <- function(short, raw) {
+.lba_parse <- function(short, raw, call = rlang::caller_env()) {
   num <- switch(short,
     standings = .LBA_NUM$standings,
     player = .LBA_NUM$player,
@@ -457,5 +548,5 @@
     teams_leaderboard = .LBA_NUM$leaderboard,
     NULL
   )
-  .lba_frame(unname(.lba_rows(short, raw) %||% list()), short, num)
+  .lba_frame(unname(.lba_rows(short, raw, call) %||% list()), short, num)
 }

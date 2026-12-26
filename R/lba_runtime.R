@@ -60,7 +60,8 @@
 .LBA_SCOPE <- list(
   "/championships/get-championships" = c("competitions[].year" = "s"),
   "/championships/get-championships-calendar-by-id" = c("competition.id" = "id", "matches[].championship_id" = "id",
-                                                         "matches[].number" = "d"),
+                                                         # not `number`: in the playoffs that is the game of the series
+                                                         "matches[].day_serial" = "d"),
   "/championships/get-championships-matches-by-id" = c("match.id" = "id"),
   "/championships/get-championships-matches-scores-by-id" = c("match.id" = "id"),
   "/championships/get-championships-matches-play-by-play" = c("match.id" = "id"),
@@ -184,13 +185,58 @@
   !any(vapply(value, function(v) !(is.null(v) || identical(v, "") || (is.list(v) && !length(v))), logical(1)))
 }
 
+#' `{5: Quarti, 6: Semifinali}` for a message.
+#' @noRd
+.lba_show_stages <- function(stages) paste0(names(stages), " (", stages, ")", collapse = ", ")
+
+#' The games of a stage of the playoffs are its own; and a round that several stages have needs its stage.
+#' @noRd
+.lba_stage <- function(where, query, body, call) {
+  stages <- .lba_stages(body)
+  if (!is.null(query$ph_id)) {
+    name <- if (as.character(query$ph_id) %in% names(stages)) stages[[as.character(query$ph_id)]]
+    got <- lapply(body$matches, function(m) if (.lba_is_dict(m)) m$day_name)
+    if (!all(vapply(got, function(day) !is.null(name) && .lba_in_stage(day, name), logical(1)))) {
+      shown <- paste(sort(unique(vapply(got, function(day) if (is.null(day)) "no name" else .lba_show(day), ""))), collapse = ", ")
+      known <- if (length(stages)) .lba_show_stages(stages) else "none"
+      .abort_asset_fetch("{where}: asked for stage {query$ph_id} of {known}; the body has {shown}", call = call)
+    }
+  } else if (!is.null(query$d)) {
+    rounds <- .lba_rounds(.lba_list(.lba_obj(body$filters)$days))
+    if (sum(rounds == suppressWarnings(as.integer(query$d)), na.rm = TRUE) > 1L) { # the site answers with one of them
+      known <- if (length(stages)) paste0(", one of ", .lba_show_stages(stages)) else ""
+      .abort_asset_fetch("{where}: several stages have a round {query$d}; pass {.arg stage} too{known}", call = call)
+    }
+  }
+}
+
+#' A championship's calendar without games, asked without a round: a finished one has no current round, but the
+#' body lists its rounds and stages.
+#' @noRd
+.lba_no_current_round <- function(where, query, body, call) {
+  listed <- .lba_values(body, "filters.days")[[1]]
+  if (!is.null(query$d) || !is.null(query$ph_id) || !.lba_is_array(listed) || !length(listed)) return(invisible())
+  if (!.lba_same(.lba_values(body, "competition.id")[[1]], suppressWarnings(as.integer(query$id)))) {
+    .abort_asset_fetch("{where}: not the calendar of championship {query$id}", call = call)
+  }
+  rounds <- .lba_rounds(listed)
+  if (anyNA(rounds)) .abort_asset_fetch("{where}: a round of championship {query$id} has no number", call = call)
+  shown <- paste(sort(unique(rounds)), collapse = ", ")
+  stages <- .lba_stages(body)
+  or <- if (length(stages)) paste0(", or {.arg stage}, one of ", .lba_show_stages(stages)) else ""
+  .abort_no_data(paste0("{where}: no current round; pass {.arg round}, one of {shown}", or), call = call)
+}
+
 #' Raise `hoopR_no_data` for a row-less body, `hoopR_asset_fetch` for a partial or out-of-scope one.
 #' @noRd
 .lba_check <- function(where, route, query, body, call) {
+  calendar <- route == "/championships/get-championships-calendar-by-id"
+  if (calendar) .lba_stage(where, query, body, call)
   path <- .LBA_ROWS[route]
   if (!is.na(path)) {
     got <- .lba_values(body, path)[[1]]
     if (.lba_is_missing(got) || .lba_is_empty(got)) {
+      if (calendar) .lba_no_current_round(where, query, body, call)
       .abort_no_data("{where}: the site answered no rows at '{path}'", call = call)
     }
   }
@@ -272,10 +318,15 @@
   url <- paste0(.LBA_HOST, path)
   where <- .intl_where(url)
   query <- Filter(Negate(is.null), query)
+  stage <- query$ph_id
+  if (!is.null(stage) && !(is.numeric(stage) && length(stage) == 1L && !is.na(stage) && stage == trunc(stage))) {
+    shown <- paste(format(stage), collapse = ", ")
+    .abort_bad_request("{.arg stage} must be a whole number (5, 6 or 7); got {shown}", call = call)
+  }
   mapped <- .lba_to_start(query, call = call)
   query <- mapped$query
   req <- .intl_request(url, query = query)
-  resp <- .intl_perform(req, retry_500 = FALSE, min_interval = .LBA_INTERVAL, statuses = 403L, call = call)
+  resp <- .intl_perform(req, retry_500 = FALSE, min_interval = .LBA_INTERVAL, call = call)
   .intl_check_status(resp, where = where, call = call)
   body <- .intl_json(.intl_body_text(resp), where = where, call = call)
   .lba_error(where, body, call)
@@ -289,7 +340,7 @@
 .lba_call <- function(short, query, call = rlang::caller_env()) {
   route <- .LBA_ROUTES[[short]]
   body <- .lba_get(route$path, c(route$fixed, query), call = call)
-  make_hoopR_data(.lba_parse(short, body), paste("LBA", route$title, "from legabasket.it"), Sys.time())
+  make_hoopR_data(.lba_parse(short, body, call = call), paste("LBA", route$title, "from legabasket.it"), Sys.time())
 }
 
 #' `value` must be one of `choices` (sportsdataverse-py raises ValueError naming the argument).

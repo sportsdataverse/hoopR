@@ -199,14 +199,11 @@ test_that("an unknown id is a 500 that is not retried; 503 is retried with a 2 s
   expect_identical(unlist(seen$waits), c(2, 2, 2))
 })
 
-test_that("a 403 is retried (sdv-py RETRY_STATUSES keeps 403), then raises hoopR_asset_fetch", {
-  seen <- local_lba(list(lba_resp("Forbidden", 403L, "text/plain"), lba_resp(lba_text("teams_2027.json"))))
-  expect_identical(nrow(lba_teams(season = 2027)), 16L)
-  expect_length(seen$reqs, 2L)
+test_that("a 403 is a refusal: hoopR_asset_fetch at once, without a retry", {
   seen <- local_lba(lba_resp("Forbidden", 403L, "text/plain"))
   err <- expect_error(lba_teams(season = 2027), class = "hoopR_asset_fetch", regexp = "403")
   expect_identical(err$status, 403L)
-  expect_length(seen$reqs, 3L)
+  expect_length(seen$reqs, 1L)
 })
 
 test_that("a dead connection is a transient hoopR_asset_fetch after 3 attempts", {
@@ -291,6 +288,156 @@ test_that("wrong season, championship, round, team, player and category are refu
   expect_error(lba_players(season = 2026, page = 2), class = "hoopR_asset_fetch", regexp = "year")
   local_lba(lba_text("championships_2027.json"))
   expect_error(lba_championships(season = 2026), class = "hoopR_asset_fetch", regexp = "competitions")
+})
+
+lba_page <- function(file) jsonlite::parse_json(lba_text(file), simplifyVector = FALSE)
+lba_send <- function(x) jsonlite::toJSON(x, auto_unbox = TRUE, null = "null", digits = NA)
+
+test_that("a playoff round is known by its day_serial: `number` is the game of the series there", {
+  page <- lba_text("calendar_595_2001.json")
+  local_lba(page)
+  games <- lba_calendar(championship_id = 595, round = 2001)
+  expect_identical(games$day_serial, rep(2001L, 4L))
+  expect_identical(games$number, rep(1L, 4L))
+  local_lba(page)
+  expect_error(lba_calendar(championship_id = 595, round = 3001), "day_serial", class = "hoopR_asset_fetch")
+})
+
+test_that("a stage of the playoffs has its own games only, and a shared round needs its stage", {
+  page <- lba_page("calendar_529_stage5.json")
+  seen <- local_lba(lba_send(page))
+  games <- lba_calendar(championship_id = 529, stage = 5)
+  expect_identical(lba_query(seen$reqs[[1]])$ph_id, "5")
+  expect_identical(nrow(games), 17L)
+  expect_true(all(startsWith(games$day_name, "Quarti")))
+  for (stage in c(7, 1)) { # the site answers with another stage, or it has no such stage
+    expect_error(lba_calendar(championship_id = 529, stage = stage), paste("asked for stage", stage),
+                 class = "hoopR_asset_fetch")
+  }
+  page$matches <- list()
+  local_lba(lba_send(page))
+  expect_error(lba_calendar(championship_id = 529, stage = 7), "no rows", class = "hoopR_no_data")
+
+  shared <- lba_text("calendar_529_1.json") # 2023-24: "round 1" answers with the semifinals, as if that were all
+  local_lba(shared)
+  expect_error(lba_calendar(championship_id = 529, round = 1), "several stages have a round 1.*5 \\(Quarti\\)",
+               class = "hoopR_asset_fetch")
+  local_lba(gsub("Semifinali - ", "Semifinale - ", shared, fixed = TRUE)) # most seasons use the singular
+  expect_identical(lba_calendar(championship_id = 529, round = 1, stage = 6)$day_name, rep("Semifinale - Gara  1", 2L))
+  for (phases in list(list(), list(list(id = 6L, phase_name = "SEMIFINALI")), list(list(id = 6L, phase_name = "")))) {
+    odd <- jsonlite::parse_json(shared, simplifyVector = FALSE)
+    odd$filters$phases <- phases
+    local_lba(lba_send(odd))
+    expect_error(lba_calendar(championship_id = 529, round = 1), "pass `stage` too\\.?$", class = "hoopR_asset_fetch")
+    expect_error(lba_calendar(championship_id = 529, stage = 6), "asked for stage 6 of none", class = "hoopR_asset_fetch")
+  }
+  seen <- local_lba("{}")
+  for (stage in list("Finale", "7", list(7), TRUE, 7.5, NA)) {
+    expect_error(lba_calendar(championship_id = 529, stage = stage), "whole number", class = "hoopR_bad_request")
+  }
+  expect_length(seen$reqs, 0L)
+})
+
+test_that("a finished championship has no current round, and the error lists its rounds and stages", {
+  page <- lba_page("calendar_529_stage5.json")
+  page["matches"] <- list(NULL)
+  local_lba(lba_send(page))
+  expect_error(lba_calendar(championship_id = 529),
+               "one of 1, 2, 3, 4, 5, or `stage`, one of 5 \\(Quarti\\), 6 \\(Semifinali\\), 7 \\(Finale\\)", class = "hoopR_no_data")
+  local_lba(lba_text("calendar_596.json"))
+  err <- expect_error(lba_calendar(championship_id = 596), "one of 1, 2, 3.*, 30", class = "hoopR_no_data")
+  expect_no_match(conditionMessage(err), "stage") # its two halves are no stages
+  expect_error(lba_calendar(championship_id = 596, round = 1), "no rows", class = "hoopR_no_data")
+  expect_error(lba_calendar(championship_id = 595), "not the calendar of championship 595", class = "hoopR_asset_fetch")
+  page <- lba_page("calendar_596.json")
+  for (serial in list(NULL, "", "x", TRUE, 0L, -1L, 1.5, list(1L))) {
+    odd <- page
+    odd$filters <- list(days = list(page$filters$days[[1]], list(event_serial = serial)))
+    local_lba(lba_send(odd))
+    expect_error(lba_calendar(championship_id = 596), "has no number", class = "hoopR_asset_fetch")
+  }
+  page$filters <- list(days = list())
+  local_lba(lba_send(page))
+  expect_error(lba_calendar(championship_id = 596), "no rows", class = "hoopR_no_data")
+})
+
+lba_twice <- function(fn = identity) fn(lba_page("scores_24681.json"))
+lba_lines <- function(box, player, fn) { # change both lines of a player: fn(line, n)
+  n <- 0L
+  for (wire in c("ht", "vt")) {
+    box$scores[[wire]]$rows <- lapply(box$scores[[wire]]$rows, function(r) {
+      if (!identical(r$player_id, player)) return(r)
+      n <<- n + 1L
+      utils::modifyList(r, fn(r, n))
+    })
+  }
+  box
+}
+lba_players_of <- function(box) hoopR:::.lba_parse("box_score", box)
+
+test_that("a player listed for both clubs is kept where his points and minutes count", {
+  for (case in list(list(24681L, 7455L, "home"), list(24683L, 7008L, "home"), list(24725L, 1875L, "visitor"))) {
+    box <- lba_page(sprintf("scores_%d.json", case[[1]]))
+    local_lba(lba_send(box))
+    df <- lba_box_score(game_id = case[[1]])
+    expect_identical(df$side[df$player_id == case[[2]]], case[[3]])
+    expect_identical(nrow(df), length(box$scores$ht$rows) + length(box$scores$vt$rows) - 1L)
+    sums <- function(stat) as.integer(tapply(df[[stat]], df$side, sum)[c("home", "visitor")])
+    expect_identical(sums("pun"), c(box$match$home_final_score, box$match$visitor_final_score))
+    expect_identical(sums("min"), c(box$scores$ht$totals$min, box$scores$vt$totals$min))
+  }
+})
+
+test_that("the club of a player listed for both is proven, or the box score is refused", {
+  side <- function(box, player = 7455L) {
+    df <- lba_players_of(box)
+    df$side[df$player_id == player]
+  }
+  scoreless <- function(box) {
+    box$match$home_final_score <- box$match$home_final_score - 13L
+    lba_lines(box, 7455L, function(r, n) list(pun = 0L))
+  }
+  expect_identical(side(lba_twice(scoreless)), "home") # the minutes prove it
+  minutes <- Filter(function(r) r$player_id == 7455L, lba_twice()$scores$ht$rows)[[1]]$min
+  idle <- lba_lines(scoreless(lba_twice()), 7455L, function(r, n) list(min = 0L, player_num = 9L))
+  idle$scores$ht$totals$min <- idle$scores$ht$totals$min - minutes
+  expect_identical(side(idle), character()) # did not play: out of both clubs
+  # his real line counts, whichever club has the zeros
+  expect_identical(side(lba_lines(lba_twice(), 7455L, function(r, n) if (n == 2L) list(pun = 0L, min = 0L) else list())), "home")
+  no_totals <- lba_twice()
+  no_totals$scores$ht$totals <- no_totals$scores$vt$totals <- NULL
+  expect_identical(side(no_totals), "home") # the points are enough
+  more <- function(box, count) { # list more home players for the visitors too
+    rest <- Filter(function(r) r$player_id != 7455L && r$min > 0L, box$scores$ht$rows)
+    rest <- rest[order(-vapply(rest, `[[`, 0L, "pun"))]
+    box$scores$vt$rows <- c(box$scores$vt$rows, utils::head(rest, count))
+    box
+  }
+  expect_false(anyDuplicated(lba_players_of(more(lba_twice(), 4L))$player_id) > 0L)
+
+  foul <- lba_lines(scoreless(lba_twice()), 7455L, function(r, n) list(min = 0L, falli_c = 1L))
+  foul$scores$ht$totals$min <- foul$scores$ht$totals$min - minutes
+  bad <- list(
+    home = lba_twice(function(b) { b$match$home_final_score <- b$match$home_final_score + 1L; b }),
+    visitors = lba_twice(function(b) { b$match$visitor_final_score <- b$match$visitor_final_score + 1L; b }),
+    none = lba_twice(function(b) { b$match$home_final_score <- NULL; b }),
+    minutes = lba_twice(function(b) { b$scores$ht$totals$min <- b$scores$ht$totals$min - minutes; b }),
+    text = lba_lines(lba_twice(), 7455L, function(r, n) list(pun = as.character(r$pun), min = as.character(r$min))),
+    foul = foul,
+    six = more(lba_twice(), 5L)
+  )
+  for (why in names(bad)) {
+    local_lba(lba_send(bad[[why]]))
+    expect_error(lba_box_score(game_id = 24681), "24681: listed for both clubs.*DREZNJAK \\(7455\\)", class = "hoopR_asset_fetch",
+                 info = why)
+    expect_identical(nrow(lba_team_box_score(game_id = 24681)) > 0L, TRUE) # it lists no players
+  }
+  once <- lba_twice(function(b) {
+    b$scores$vt$rows <- Filter(function(r) r$player_id != 7455L, b$scores$vt$rows)
+    b$match$home_final_score <- 1L
+    b
+  })
+  expect_identical(nrow(lba_players_of(once)), length(once$scores$ht$rows) + length(once$scores$vt$rows)) # not checked
 })
 
 test_that("standings must sit on the round asked for", {
