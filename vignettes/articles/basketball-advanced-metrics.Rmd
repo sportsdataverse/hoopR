@@ -28,6 +28,7 @@ If you are new to `hoopR`, start with [Getting Started with hoopR](getting-start
 library(hoopR)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 
 season <- 2026 # the 2025-26 season
 ```

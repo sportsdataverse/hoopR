@@ -56,6 +56,7 @@ Tempo is adjusted the same way. The "features" are the game results themselves a
 library(hoopR)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 
 ratings <- load_mbb_ratings(seasons = 2006:2026) |>
   mutate(team_id = as.character(team_id))

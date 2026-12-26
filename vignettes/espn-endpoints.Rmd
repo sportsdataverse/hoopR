@@ -316,6 +316,7 @@ Oklahoma City at Memphis on February 17, 2021.
 library(hoopR)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 
 game_id <- "401283399"
 

@@ -39,6 +39,7 @@ Because the inputs are game state only, the model treats "down 6 with 4:00 left"
 library(hoopR)
 library(dplyr)
 library(ggplot2)
+# the logos also need sdvplotR: install.packages("sdvplotR")
 
 season <- 2026
 pbp <- load_mbb_pbp(seasons = season) |>
