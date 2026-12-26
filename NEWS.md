@@ -137,6 +137,9 @@ the sections below.
       frame with zero rows now comes with a warning.
     * `nbl_rosetta_next_matches()` gives the division and conference of an NBL1 team by name (`"South Men"`) instead of as
       JSON text.
+* `acb_competition_current()`, `acb_competition_editions()`, `acb_competition_rounds()` and `acb_competition_weeks()`
+  return the Liga when no `competition_ids` is given. ACB's API answers an empty list without an id, so they returned
+  nothing by default.
 * The Genius league functions ask again for a game whose page named no competition, instead of refusing it for an hour, and
   `sportpress_*()` for a finished game that came without its competition, instead of refusing it for the session.
 * A bot-check page is refused at once (`hoopR_asset_fetch`), under any HTTP status, instead of being asked for again.

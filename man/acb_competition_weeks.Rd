@@ -7,8 +7,9 @@
 acb_competition_weeks(competition_ids = NULL)
 }
 \arguments{
-\item{competition_ids}{(default \code{NULL}) Competition id (1, 2, 3, 10) or a list of ids for several. Omitted =
-the API's default competition. One or more whole numbers (a vector repeats \code{competitionIds} in the query).}
+\item{competition_ids}{(default \code{NULL}) Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10
+Minicopa Endesa (youth), or a vector of ids for several (it repeats \code{competitionIds} in the query). Omitted =
+the Liga (1): without an id the API answers an empty list.}
 }
 \value{
 A \code{hoopR_data} tibble with one row per edition and week.
