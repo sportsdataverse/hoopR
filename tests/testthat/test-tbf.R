@@ -1,7 +1,7 @@
 # Offline tests of the TBF family (R/tbf.R, R/tbf_utils.R). Fixtures and the
 # parity CSVs come from sdv-py (see fixtures/tbf/README.md); the transport is
 # mocked at .intl_response(), so the status vocabulary, the envelope checks and
-# every refusal run for real. Live checks at the bottom (HOOPR_INTL_LIVE_TESTS=1).
+# every refusal run for real.
 
 # one-line condition messages, so the expected-message regexes see no wrapping
 withr::local_options(list(cli.width = 400), .local_envir = testthat::teardown_env())
@@ -24,6 +24,8 @@ tbf_stamped <- function(short) {
 # Mock the transport: `routes` maps an API path to a body (a fixture path, a
 # list serialised to JSON, or list(status =, body =)), or to a function(query).
 tbf_mock <- function(routes, env = parent.frame()) {
+  # the family is deprecated; its warning has its own test at the bottom
+  withr::local_options(lifecycle_verbosity = "quiet", .local_envir = env)
   log <- new.env()
   log$calls <- list()
   fake <- function(url, query = list(), body = NULL, body_type = "none", headers = NULL, proxy_env = NULL,
@@ -394,14 +396,31 @@ test_that("team routes and the player profile", {
   expect_error(tbf_player_career(1), class = "hoopR_no_data")
 })
 
-# ------------------------------------------------------------------ live
+# ----------------------------------------------------------- deprecation
 
-test_that("live: TBF app API (a handful of requests)", {
-  skip_intl_live()
-  s <- tbf_seasons()
-  expect_identical(nrow(s), 20L)
-  ls <- tbf_league_seasons("bsl")
-  expect_true(2027L %in% ls$season)
-  h <- tbf_game_header(346279)
-  expect_identical(c(h$home_score, h$away_score), c(90L, 89L))
+test_that("every tbf_* function warns that it is deprecated, by its own name", {
+  withr::local_options(lifecycle_verbosity = "warning")
+  # what the host answers every request with (checked 2026-12-15)
+  tbf_mock_403 <- function(...) httr2::response(403, headers = "content-type: text/html", body = charToRaw(""))
+  local_mocked_bindings(.intl_response = tbf_mock_403, .package = "hoopR")
+  values <- list(season = 2027, match_id = 346279, match_date = "2026-10-11", player_id = 196413,
+                 team_process_id = 265995)
+  fns <- grep("^tbf_", getNamespaceExports("hoopR"), value = TRUE)
+  expect_length(fns, 32L)
+  for (fn in fns) {
+    .tbf_clear_cache()
+    f <- getExportedValue("hoopR", fn)
+    args <- values[intersect(names(formals(f)), names(values))]
+    seen <- NULL
+    expect_error(
+      withCallingHandlers(do.call(f, args), lifecycle_warning_deprecated = function(w) {
+        seen <<- c(seen, conditionMessage(w))
+        invokeRestart("muffleWarning")
+      }),
+      class = "hoopR_asset_fetch", info = fn
+    )
+    expect_length(seen, 1L)
+    expect_match(seen, paste0("`", fn, "()` was deprecated in hoopR 3.2.0"), fixed = TRUE)
+    expect_match(seen, "miniappapi.tbf.org.tr answers every request with HTTP 403", fixed = TRUE)
+  }
 })
