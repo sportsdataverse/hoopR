@@ -424,3 +424,74 @@ test_that("live: NBL Rosetta seasons and a match page", {
   expect_true(all(.NBL_ROSETTA_COLUMNS$match_pbp %in% names(pbp)))
   expect_gt(nrow(pbp), 100)
 })
+
+test_that("one odd value in the plays costs that value, not the table", {
+  raw <- jsonlite::parse_json(nbl_text("live--nbl_2025.json"))
+  read <- function(key, value, n = 1L) {
+    r <- raw
+    r$data[[1]]$play_by_play[[n]][key] <- list(value)
+    .nbl_rosetta_parse(r, "match_pbp")
+  }
+  want <- .nbl_rosetta_parse(raw, "match_pbp")
+  id <- raw$data[[1]]$play_by_play[[1]]$action_id
+  period <- raw$data[[1]]$play_by_play[[1]]$period
+  for (same in list(as.character(id), paste0(id, ".0"), as.double(id))) expect_identical(read("action_id", same), want)
+  expect_identical(read("period", as.character(period)), want)
+  for (odd in list("x", id + 0.5, paste0(id, ".5"))) {
+    expect_warning(got <- read("action_id", odd), "1 action_id value is not a whole number")
+    expect_identical(c(nrow(got), sum(is.na(got$action_id))), c(nrow(want), 1L + sum(is.na(want$action_id))))
+  }
+  for (key in c("action_id", "period", "action_type")) for (odd in list(list(1L, 2L), list(a = 1L))) {
+    expect_warning(got <- read(key, odd), paste("^match_id .+: a list or object in", key))
+    expect_identical(c(nrow(got), sum(is.na(got[[key]]))), c(nrow(want), 1L + sum(is.na(want[[key]]))))
+  }
+  # a repeat that differs only in `5` and `"5"` is one play
+  r <- raw
+  plays <- r$data[[1]]$play_by_play
+  plays[[length(plays) + 1L]] <- utils::modifyList(plays[[1]], list(action_id = as.character(id)))
+  r$data[[1]]$play_by_play <- plays
+  expect_identical(.nbl_rosetta_parse(r, "match_pbp"), want)
+  # a jersey number sent as a list
+  n <- which(!is.na(want$jersey_number))[1]
+  sent <- which(vapply(plays, function(e) identical(e$action_id, want$action_id[n]), NA))[1]
+  r <- raw
+  r$data[[1]]$play_by_play[[sent]]$player$jersey_number <- list(1L, 2L)
+  expect_warning(got <- .nbl_rosetta_parse(r, "match_pbp"), "a list or object in jersey_number")
+  expect_identical(got$jersey_number, replace(want$jersey_number, n, NA))
+})
+
+test_that("a home team sent as its id alone is read", {
+  raw <- jsonlite::parse_json(nbl_text("live--nbl_2025.json"))
+  want <- .nbl_rosetta_parse(raw, "match_pbp")$is_home
+  expect_setequal(want, c(TRUE, FALSE, NA))
+  match <- raw$data[[1]]
+  home <- match$home_team$id
+  for (n in seq_along(match$play_by_play)) {
+    if (identical(match$play_by_play[[n]]$team$id, home)) match$play_by_play[[n]]$team$external_id <- "other"
+  }
+  is_home <- function(...) .nbl_rosetta_parse(list(data = list(utils::modifyList(match, list(...)))), "match_pbp")$is_home
+  match$home_team <- NULL
+  expect_identical(is_home(home_team = home), want)
+  away <- match$away_team$id
+  match$away_team <- NULL
+  expect_identical(is_home(home_team = home, away_team = away), want)
+  expect_true(all(is.na(is_home(home_team = "nobody"))))
+  # an id sent as a list is passed over for the other one
+  side <- list(home_team = list(external_id = list("H"), id = "h1"), away_team = list(id = "a1"))
+  expect_true(.nbl_is_home(list(external_id = "H", id = "h1"), side))
+  expect_false(.nbl_is_home(list(external_id = list(a = 1L), id = "a1"), side))
+  expect_null(.nbl_is_home(list(external_id = list(a = 1L)), side))
+})
+
+test_that("a period sent as text or with decimals reads like a number", {
+  expect_identical(.nbl_typed("period", c("1", "1.0", "2", "1.5", "x"), "s"), list(c(1L, 1L, 2L, NA, NA), "i"))
+})
+
+test_that("next matches give the name of a division sent as an object", {
+  spec <- Filter(function(s) grepl("next_matches", s$fixture), nbl_parity)[[1]]
+  raw <- jsonlite::parse_json(nbl_text(spec$fixture))
+  raw$data <- lapply(raw$data, utils::modifyList, list(division = list(name = "South Men"), conference = list(name = "South")))
+  got <- .nbl_rosetta_parse(raw, "next_matches")
+  expect_identical(unique(got$division), "South Men")
+  expect_identical(unique(got$conference), "South")
+})

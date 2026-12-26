@@ -83,9 +83,14 @@
   k != "none" && k == .vtb_kind(want) && got == want
 }
 
-#' An integer (not a boolean) scalar, else NULL (sportsdataverse-py `int_or_none`).
+#' A whole number sent as a number or as text (`5`, `5.0`, `"5"`, `"5.0"`), else NULL (sportsdataverse-py `int_or_none`).
 #' @noRd
-.vtb_int_or_null <- function(x) if (.vtb_kind(x) == "int") x else NULL
+.vtb_int_or_null <- function(x) {
+  kind <- .vtb_kind(x)
+  if (kind == "int") return(x)
+  if (kind == "str" && grepl("^\\s*[+-]?[0-9]+(\\.0+)?\\s*$", x)) x <- as.numeric(x) else if (kind != "float") return(NULL)
+  if (x != trunc(x)) NULL else if (abs(x) <= .Machine$integer.max) as.integer(x) else x
+}
 
 #' A whole number argument (an id or an END year): a number or a string of digits, never a boolean.
 #' @noRd

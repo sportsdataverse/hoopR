@@ -86,9 +86,13 @@
   x
 }
 
-#' `x[[key]]` of an object as a cell (NA when missing or not an object).
+#' `x[[key]]` of an object (NA when missing or not an object). A list or object stays one: `.vtb_finish()` warns about it.
 #' @noRd
-.vtb_g <- function(x, key) .vtb_cell(if (.vtb_is_obj(x)) x[[key]] else NULL)
+.vtb_g <- function(x, key) (if (.vtb_is_obj(x)) x[[key]]) %||% NA
+
+#' An id cell: `"12.0"` and `12.0` as 12, so that it joins; anything else as sent (sportsdataverse-py `plain_id`).
+#' @noRd
+.vtb_id <- function(x) .vtb_int_or_null(x) %||% x %||% NA
 
 #' The request the runtime stamped under `_request` (an empty object for a bare body).
 #' @noRd
@@ -247,8 +251,9 @@
   if (!length(rows)) return(.empty_tibble(spec))
   cols <- unique(unlist(lapply(rows, names), use.names = FALSE))
   n <- length(rows)
+  page <- .intl_page(rows)
   out <- stats::setNames(lapply(cols, function(col) {
-    x <- .vtb_column(lapply(rows, function(r) .vtb_cell(r[[col]])), col)
+    x <- .vtb_column(lapply(.intl_plain(lapply(rows, `[[`, col), col, page), function(v) v %||% NA), col)
     if (col %in% names(spec)) {
       want <- spec[[col]]
       have <- if (is.character(x)) "character" else if (is.logical(x)) "logical" else if (is.integer(x)) "integer" else "double"
@@ -410,8 +415,8 @@
 .vtb_team_ids <- function(body) {
   out <- list()
   for (t in .vtb_rows(body[["OnlineTeams"]])) {
-    tn <- t[["TeamNumber"]]
-    if (.vtb_truthy(tn)) out[[as.character(tn)]] <- .vtb_cell(t[["TeamID"]])
+    tn <- .vtb_int_or_null(t[["TeamNumber"]])
+    if (.vtb_truthy(tn)) out[[as.character(tn)]] <- t[["TeamID"]] %||% NA
   }
   out
 }
@@ -595,7 +600,8 @@
     team_ids <- .vtb_team_ids(body)
     slots <- list()
     for (s in .vtb_rows(body[["OnlineStarts"]])) {
-      if (.vtb_truthy(s[["StartID"]])) slots[[as.character(s[["StartID"]])]] <- s
+      sid <- .vtb_int_or_null(s[["StartID"]])
+      if (.vtb_truthy(sid)) slots[[as.character(sid)]] <- s
     }
     ends <- list() # each period's length in seconds, so an overtime ends after 300
     for (n in .vtb_rows(body[["OnlinePeriods"]])) {
@@ -605,15 +611,15 @@
     # SysStatus 0: canceled by the scorer, so not in the box score or the final score
     plays <- Filter(function(p) !.vtb_same(p[["SysStatus"]], 0L), .vtb_rows(body[["OnlinePlays"]]))
     lapply(plays, function(p) {
-      sid <- p[["StartID"]]
-      slot <- if (.vtb_kind(sid) %in% c("int", "float", "str") && !is.null(slots[[as.character(sid)]])) {
+      sid <- .vtb_int_or_null(p[["StartID"]])
+      slot <- if (!is.null(sid) && !is.null(slots[[as.character(sid)]])) {
         slots[[as.character(sid)]]
       } else {
         structure(list(), names = character())
       }
-      st <- slot[["StartType"]]
+      st <- .vtb_int_or_null(slot[["StartType"]])
       # team, player, coach
-      tn <- if (.vtb_same(st, 0L) || .vtb_same(st, 1L) || .vtb_same(st, 3L)) slot[["TeamNumber"]] else NULL
+      tn <- if (isTRUE(st %in% c(0L, 1L, 3L))) .vtb_int_or_null(slot[["TeamNumber"]]) else NULL
       ptype <- .vtb_int_or_null(p[["PlayTypeID"]])
       period <- .vtb_int_or_null(p[["PlayPeriod"]])
       end <- if (.vtb_truthy(period)) ends[[as.character(period)]] else NULL
@@ -628,10 +634,10 @@
         game_id = gid, play_id = .vtb_g(p, "PlayID"), parent_play_id = .vtb_g(p, "ParentPlayID"),
         play_type_id = .vtb_g(p, "PlayTypeID"), play_type = label, play_period = .vtb_g(p, "PlayPeriod"),
         play_second = if (late) NA else .vtb_g(p, "PlaySecond"), play_sort_order = .vtb_g(p, "PlaySortOrder"),
-        play_flag = .vtb_g(p, "PlayFlag"), start_id = .vtb_g(p, "StartID"),
+        play_flag = .vtb_g(p, "PlayFlag"), start_id = .vtb_id(p[["StartID"]]),
         team_number = if (.vtb_truthy(tn)) tn else NA,
         team_id = if (.vtb_truthy(tn)) .vtb_lookup(team_ids, tn) else NA,
-        person_id = if (.vtb_same(st, 1L) && .vtb_truthy(slot[["PersonID"]])) slot[["PersonID"]] else NA,
+        person_id = if (identical(st, 1L) && !.vtb_same(slot[["PersonID"]], 0L)) .vtb_id(slot[["PersonID"]]) else NA,
         play_zone = .vtb_g(p, "PlayZone"), play_x = .vtb_g(p, "PlayX"), play_y = .vtb_g(p, "PlayY"),
         video_from = .vtb_g(p, "VideoFrom"), video_to = .vtb_g(p, "VideoTo")
       )
@@ -643,13 +649,14 @@
     team_ids <- .vtb_team_ids(body)
     out <- list()
     for (s in .vtb_rows(body[["OnlineStarts"]])) {
-      st <- s[["StartType"]]
-      if (!(.vtb_same(st, 3L) || .vtb_same(st, 4L))) next
-      tn <- .vtb_cell(s[["TeamNumber"]])
+      st <- .vtb_int_or_null(s[["StartType"]])
+      if (!isTRUE(st %in% c(3L, 4L))) next
+      tn <- .vtb_int_or_null(s[["TeamNumber"]]) %||% NA
       out[[length(out) + 1L]] <- list(
         game_id = gid, team_number = tn, team_id = if (.vtb_truthy(tn)) .vtb_lookup(team_ids, tn) else NA,
-        start_id = .vtb_g(s, "StartID"), start_type = .vtb_g(s, "StartType"),
-        role = .vtb_staff_role(st, s[["PosID"]]), pos_id = .vtb_g(s, "PosID"), person_id = .vtb_g(s, "PersonID"),
+        start_id = .vtb_id(s[["StartID"]]), start_type = st,
+        role = .vtb_staff_role(st, .vtb_int_or_null(s[["PosID"]])), pos_id = .vtb_g(s, "PosID"),
+        person_id = .vtb_id(s[["PersonID"]]),
         person_name_en = .vtb_g(s, "PersonName1"), person_name_ru = .vtb_g(s, "PersonName2"),
         country_code_ioc = .vtb_g(s, "CountryCodeIOC")
       )
@@ -748,11 +755,9 @@
       game <- .vtb_obj(g[["Game"]])
       by_number <- list()
       for (t in .vtb_rows(game[["GameTeams"]])) {
-        k <- t[["GameTeamNumber"]]
-        by_number[[if (is.null(k)) "NULL" else as.character(k)]] <- t
+        by_number[[as.character(.vtb_int_or_null(t[["GameTeamNumber"]]) %||% "NULL")]] <- t
       }
-      tn <- g[["TeamNumber"]]
-      mine <- by_number[[if (is.null(tn)) "NULL" else as.character(tn)]]
+      mine <- by_number[[as.character(.vtb_int_or_null(g[["TeamNumber"]]) %||% "NULL")]]
       a <- .vtb_obj(g[["TeamNameA"]])
       b <- .vtb_obj(g[["TeamNameB"]])
       .vtb_tidy(.vtb_merge(

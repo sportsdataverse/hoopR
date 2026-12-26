@@ -557,10 +557,11 @@
 .nbl_next_matches_shape <- function(raw) {
   r <- .nbl_rows(raw)
   out <- list()
+  plain <- function(x) if (.nbl_is_obj(x)) x[["name"]] else x # NBL1 sends {"name": "South Men"}
   for (team in r$rows) {
     head <- list(
       rosetta_team_id = team[["id"]], team_name = team[["name"]], team_code = team[["team_code"]],
-      division = team[["division"]], conference = team[["conference"]]
+      division = plain(team[["division"]]), conference = plain(team[["conference"]])
     )
     nxts <- team[["nextMatches"]]
     if (!.nbl_truthy(nxts)) nxts <- list(stats::setNames(list(), character()))
@@ -646,6 +647,21 @@
 # DataCore ids that stand for "no player" on plays (they are in no roster or box score)
 .NBL_NO_PLAYER <- c("c13c4279-57d9-11f0-b2f6-6fca221d4a9e", "5dc94621-58b5-11f0-997a-5ba51ae39533")
 
+#' Whether `team` is the home team; `NULL` when the match body does not tell.
+#' @noRd
+.nbl_is_home <- function(team, match) {
+  ids <- function(x) {
+    if (is.character(x)) return(x) # not expanded: the id alone
+    x <- if (.nbl_is_obj(x)) list(x[["external_id"]], x[["id"]])
+    vapply(Filter(function(i) !is.list(i) && .nbl_truthy(i), x), as.character, "")
+  }
+  mine <- ids(team)
+  home <- ids(match[["home_team"]])
+  if (!length(mine) || !length(home)) return(NULL)
+  if (any(home %in% mine)) return(TRUE)
+  if (!is.character(match[["home_team"]]) || any(ids(match[["away_team"]]) %in% mine)) FALSE
+}
+
 #' One play-by-play event.
 #' @noRd
 .nbl_event <- function(e, match) {
@@ -653,8 +669,6 @@
   player <- obj(e[["player"]])
   team <- obj(e[["team"]])
   coords <- obj(e[["coordinates"]])
-  home_team <- obj(match[["home_team"]])
-  home <- .nbl_or(home_team[["external_id"]], home_team[["id"]])
   team_id <- .nbl_or(.nbl_or(team[["external_id"]], team[["id"]]), NULL)
   person <- .nbl_or(.nbl_or(e[["personId"]], player[["external_id"]]), NULL)
   rosetta <- NULL
@@ -686,11 +700,11 @@
     team_id = team_id,
     team_code = team[["team_code"]],
     team_name = team[["name"]],
-    is_home = if (.nbl_truthy(team_id) && .nbl_truthy(home)) .nbl_py_eq(team_id, home) else NULL,
+    is_home = .nbl_is_home(team, match),
     player_id = person,
     rosetta_player_id = rosetta,
     player_name = .nbl_or(player[["full_name"]], NULL),
-    jersey_number = if (is.null(jersey)) NULL else .nbl_py_str(jersey),
+    jersey_number = if (is.null(jersey) || is.list(jersey)) jersey else .nbl_py_str(jersey),
     x = coords[["x"]],
     y = coords[["y"]],
     readable_action_type = e[["readable_action_type"]],
@@ -705,13 +719,27 @@
   match <- .nbl_match_of(raw)$match
   block <- match[["play_by_play"]]
   if (!.nbl_is_arr(block)) return(list())
-  events <- lapply(Filter(.nbl_is_obj, block), .nbl_event, match = match)
-  if (!length(events)) return(events)
-  key <- function(k) vapply(events, function(e) if (is.null(e[[k]])) NA_real_ else as.numeric(e[[k]]), numeric(1))
+  lapply(Filter(.nbl_is_obj, block), .nbl_event, match = match)
+}
+
+#' The typed plays without repeats, in order.
+#' @noRd
+.nbl_pbp_order <- function(df) {
   # some 2016-17 backfills list whole periods twice, every field alike: keep one copy
-  events <- events[is.na(key("action_id")) | !duplicated(events)]
+  repeats <- duplicated(do.call(Map, c(f = list, unname(as.list(df)))))
+  df <- df[is.na(df$action_id) | !repeats, ]
   # a backfill's action_id does not follow the periods, so the period sorts first
-  events[order(key("period"), key("action_id"), method = "radix")]
+  df[order(df$period, df$action_id, method = "radix"), ]
+}
+
+#' `5`, `5.0`, `"5"` and `"5.0"` -> 5; anything else is `NA`, with a warning.
+#' @noRd
+.nbl_action_id <- function(x, type, page) {
+  num <- if (type == "s") .nbl_str_num(x) else as.numeric(x)
+  num[!is.finite(num) | num != round(num)] <- NA
+  lost <- sum(is.na(num)) - sum(is.na(x))
+  if (lost > 0) cli::cli_warn("{page}{lost} action_id value{?s} {?is/are} not a whole number and {?is/are} NA.")
+  .nbl_int(num)
 }
 
 .NBL_SHAPES <- list(
@@ -807,7 +835,7 @@
 #' polars String -> Int64 (non-strict): an integer literal or null ("3.0" is null).
 #' @noRd
 .nbl_str_int <- function(x) {
-  ok <- !is.na(x) & grepl("^[+-]?[0-9]+$", x)
+  ok <- !is.na(x) & grepl("^[+-]?[0-9]+(\\.0+)?$", x)
   out <- rep(NA_real_, length(x))
   out[ok] <- as.numeric(x[ok])
   out
@@ -839,9 +867,9 @@
 
 #' sportsdataverse-py `_typed`: ids -> text, rates and minutes -> double, counts -> integer.
 #' @noRd
-.nbl_typed <- function(col, x, type) {
+.nbl_typed <- function(col, x, type, page = "") {
   if (type == "n") return(list(.nbl_cast(x, "n", .nbl_dtype_for(col)), .nbl_dtype_for(col)))
-  if (col == "action_id") return(list(.nbl_cast(x, type, "i"), "i"))
+  if (col == "action_id") return(list(.nbl_action_id(x, type, page), "i"))
   if (grepl(.NBL_ID_COL, col, perl = TRUE)) {
     if (type == "f") x <- .nbl_cast(x, "f", "i")
     return(list(.nbl_cast(x, if (type == "f") "i" else type, "s"), "s"))
@@ -862,13 +890,13 @@
   rows <- Filter(function(r) length(r) > 0, rows)
   if (!length(rows)) return(list(cols = list(), types = character()))
   names_all <- unique(unlist(lapply(rows, names), use.names = FALSE))
+  page <- .intl_page(rows)
   cols <- list()
   types <- character()
   for (col in names_all) {
-    vals <- lapply(rows, function(r) r[[col]])
-    vals <- lapply(vals, function(v) if (is.list(v)) .nbl_dumps(v) else v)
+    vals <- .intl_plain(lapply(rows, function(r) r[[col]]), col, page)
     type <- .nbl_infer(vals)
-    typed <- .nbl_typed(col, .nbl_column(vals, type), type)
+    typed <- .nbl_typed(col, .nbl_column(vals, type), type, page)
     cols[[col]] <- typed[[1]]
     types[[col]] <- typed[[2]]
   }
@@ -902,6 +930,7 @@
 #' @noRd
 .nbl_rosetta_parse <- function(raw, short) {
   parser <- .NBL_ROSETTA_PARSER[[short]]
-  rows <- tryCatch(.NBL_SHAPES[[parser]](raw), error = function(e) list())
-  .nbl_finish(.nbl_frame(rows), .NBL_ROSETTA_COLUMNS[[short]], parser)
+  rows <- .intl_rows(.NBL_SHAPES[[parser]](raw), paste0("nbl_rosetta_", short))
+  out <- .nbl_finish(.nbl_frame(rows), .NBL_ROSETTA_COLUMNS[[short]], parser)
+  if (parser == "parse_nbl_rosetta_match_pbp" && nrow(out)) .nbl_pbp_order(out) else out
 }

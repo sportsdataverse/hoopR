@@ -115,6 +115,43 @@
   cli::cli_abort(message, ..., class = c("hoopR_bad_request", "hoopR_error"), call = call, .envir = .envir)
 }
 
+#' The values of column `col` with everything that is not one plain value (a list, an object) as `NULL` (missing),
+#' with a warning: a list would shift the rows below it. `page` names the game (`.intl_page()`).
+#' @noRd
+.intl_plain <- function(vals, col, page = "") {
+  odd <- vapply(vals, function(v) is.list(v) || (!is.null(v) && length(v) != 1L), logical(1))
+  if (any(odd)) {
+    vals[odd] <- list(NULL)
+    cli::cli_warn("{page}a list or object in {.field {col}}, where a plain value belongs, is NA.")
+  }
+  vals
+}
+
+#' `"game_id 5: "` when the rows are of one game, else `""`.
+#' @noRd
+.intl_page <- function(rows) {
+  for (key in c("match_id", "game_id")) {
+    id <- unique(Filter(length, lapply(rows, `[[`, key)))
+    if (length(id) == 1L && is.atomic(id[[1L]]) && !anyNA(id[[1L]])) {
+      return(paste0(key, " ", format(id[[1L]], scientific = FALSE), ": "))
+    }
+  }
+  ""
+}
+
+#' `x` as text; a list or object stays one, so that `.intl_plain()` sees it.
+#' @noRd
+.intl_text <- function(x) if (is.null(x) || is.list(x)) x else as.character(x)
+
+#' `rows`, or no rows with a warning when the body of `what` can't be read.
+#' @noRd
+.intl_rows <- function(rows, what) {
+  tryCatch(rows, error = function(e) {
+    cli::cli_warn("{what}: the body could not be read, so the table is empty ({conditionMessage(e)}).")
+    list()
+  })
+}
+
 # ---------------------------------------------------------------------------
 # Transport
 # ---------------------------------------------------------------------------

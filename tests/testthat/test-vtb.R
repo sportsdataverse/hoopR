@@ -548,3 +548,35 @@ test_that("live: the season table and a final game answer as the fixtures do", {
   m <- vtb_league_seasons("vtb")
   expect_true(2026L %in% m$season)
 })
+
+test_that("ids sent as text or with decimals keep the player and the team", {
+  raw <- vtb_body("online_773878.json.gz")
+  frames <- function(r) lapply(c("vtb_infobasket_pbp", "vtb_infobasket_game_staff"), function(k) .vtb_finish(.vtb_shapers[[k]](r), k))
+  want <- frames(raw)
+  expect_gt(sum(!is.na(want[[1]]$person_id)), 100L)
+  expect_gt(sum(!is.na(want[[2]]$team_id)), 0L)
+  for (as in list(as.character, as.double, function(v) paste0(v, ".0"))) {
+    for (field in c("StartID", "TeamNumber", "PersonID", "StartType")) {
+      r <- raw
+      change <- function(rows) lapply(rows, function(x) {
+        if (is.numeric(x[[field]])) x[[field]] <- as(x[[field]])
+        x
+      })
+      for (part in c("OnlineStarts", "OnlinePlays", "OnlineTeams")) {
+        r[[part]] <- change(r[[part]])
+      }
+      expect_identical(frames(r), want)
+    }
+  }
+})
+
+test_that("a list in a play is NA with a warning and changes no other row", {
+  raw <- vtb_body("online_921391.json.gz")
+  pbp <- function(r) .vtb_finish(.vtb_shapers$vtb_infobasket_pbp(r), "vtb_infobasket_pbp")
+  want <- pbp(raw)
+  n <- which(vapply(raw$OnlinePlays, function(p) identical(p$PlayID, want$play_id[2]), NA))
+  raw$OnlinePlays[[n]]$PlayPeriod <- list(7L, 8L)
+  expect_warning(got <- pbp(raw), "^game_id 921391: a list or object in play_period")
+  want$play_period[2] <- NA
+  expect_identical(got, want)
+})
