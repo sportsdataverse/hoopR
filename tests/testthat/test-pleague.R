@@ -483,6 +483,16 @@ test_that("the vendor access key is scrubbed from the body; a survivor is refuse
   expect_false(grepl(key, pl_dump(raw), fixed = TRUE))
   expect_match(raw$data$shot[[1]]$video_url, "\\?key=<redacted>$")
   expect_identical(raw[["_request"]], list(kind = "shots", uuid = PL_UUID, verified = FALSE, gid = NULL))
+  # a refused answer is quoted in the error, so the key goes before the parse, escaped forms included
+  clip <- function(q) paste0("https://clips.invalid/a.mp4", q, "key=", key)
+  for (bad in c(paste0("<html>", clip("?")), paste0('"', clip("\\u003f"), '"'),
+                sprintf('{"code":500,"message":"%s %s"}', clip("?"), clip("\\u0026")))) {
+    local_pleague(stats::setNames(list(list(body = bad, type = JSON)), paste0("/v1/chart-data/id/", PL_UUID)))
+    err <- expect_error(pleague_preciser_shots(uuid = PL_UUID), class = "hoopR_asset_fetch")
+    expect_match(conditionMessage(err), "clips.invalid", fixed = TRUE)
+    expect_no_match(conditionMessage(err), substr(key, 1, 8), fixed = TRUE)
+  }
+  local_pleague(stats::setNames(list(list(body = body, type = JSON)), paste0("/v1/chart-data/id/", PL_UUID)))
   local_mocked_bindings(.pleague_scrub = function(obj) obj, .package = "hoopR")
   expect_error(pleague_preciser_shots(uuid = PL_UUID), "access key survived", class = "hoopR_asset_fetch")
 })

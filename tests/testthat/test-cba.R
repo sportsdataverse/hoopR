@@ -268,7 +268,7 @@ test_that("CBA_DIRECT=1 uses no proxy, even when one is set", {
   withr::local_envvar(CBA_PROXY = "http://proxy.invalid:10001", CBA_DIRECT = "1")
   withr::local_options(hoopR.proxy = "http://other.invalid:10001")
   cba_teams()
-  expect_null(seen$reqs[[1]]$options$proxy)
+  expect_identical(seen$reqs[[1]]$options$proxy, "") # "" also stops curl from reading https_proxy
   withr::local_envvar(CBA_DIRECT = NA)
   cba_teams()
   expect_identical(seen$reqs[[2]]$options$proxy, "http://other.invalid:10001")

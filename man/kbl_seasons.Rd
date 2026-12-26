@@ -47,8 +47,7 @@ site's 726 x 412 full-court image; basket names the target end and teams switch 
 basket before stacking shots.
 \item Shot charts: a chart can file a player under his former club, which can also be the other club of the game.
 \code{kbl_shots()} gives each shooter the club that the box score has him in (the chart's own when the box score does
-not list him). \code{kbl_score_track()} and \code{kbl_game_leaders()} come from the same answer, so all three make one more
-request, for the box score, and refuse a game whose shooters are of neither club.
+not list him), for one more request, and refuses a game whose shooters are of neither club.
 \item Older plays are not always complete: the running score often misses the final score in games up to 2012-13, and in
 most of the games up to 2005-06. Trust the box score for totals there.
 \item Errors are classed conditions, all inheriting \code{hoopR_error}: \code{hoopR_no_data} (HTTP 404, or the API has nothing

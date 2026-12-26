@@ -116,8 +116,8 @@ the sections below.
 * `pleague_standings()`, `pleague_stat_player()`, `pleague_player()` and `pleague_player_seasons()` read the page layouts the
   site switched to in late 2026, next to the older ones.
 * `kbl_shots()` takes each shooter's club from the box score, because the shot chart can file a player under a former club.
-  `kbl_score_track()` and `kbl_game_leaders()` no longer refuse such a game. Each of the three makes one more request per
-  call. `clock_seconds_left` of `kbl_pbp()` is `NA` when the site gives more time than the period has.
+  It makes one more request per call. `kbl_score_track()` and `kbl_game_leaders()` no longer refuse such a game.
+  `clock_seconds_left` of `kbl_pbp()` is `NA` when the site gives more time than the period has.
 * `bleague_schedule()` reads days with upcoming games, canceled games, All-Star teams or a team not decided yet, and an
   event that the season does not hold is `hoopR_no_data`. Foul codes 20, 21, 91, 93 and 94 of `bleague_pbp()` have names.
 * `easl_pbp()` gains `clock` and `clock_seconds`, the time left in the period. The server sends it since late 2026.

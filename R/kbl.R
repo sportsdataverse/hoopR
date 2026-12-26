@@ -33,8 +33,7 @@
   "  basket before stacking shots.",
   "* Shot charts: a chart can file a player under his former club, which can also be the other club of the game.",
   "  `kbl_shots()` gives each shooter the club that the box score has him in (the chart's own when the box score does",
-  "  not list him). `kbl_score_track()` and `kbl_game_leaders()` come from the same answer, so all three make one more",
-  "  request, for the box score, and refuse a game whose shooters are of neither club.",
+  "  not list him), for one more request, and refuses a game whose shooters are of neither club.",
   "* Older plays are not always complete: the running score often misses the final score in games up to 2012-13, and in",
   "  most of the games up to 2005-06. Trust the box score for totals there.",
   "* Errors are classed conditions, all inheriting `hoopR_error`: `hoopR_no_data` (HTTP 404, or the API has nothing",
@@ -256,7 +255,7 @@ kbl_team_box <- function(gmkey) {
 #' @seealso [family_kbl] lists every function in this family.
 kbl_shots <- function(gmkey) {
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
-  raw <- .kbl_game_get("match_chart", gmkey, call = rlang::current_env())
+  raw <- .kbl_game_get("match_chart", gmkey, shooters = TRUE, call = rlang::current_env())
   .kbl_out("shots", raw, "KBL Shots from api.kbl.or.kr")
 }
 
