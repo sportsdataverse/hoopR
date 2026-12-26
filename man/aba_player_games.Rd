@@ -31,8 +31,9 @@ Endpoint: \verb{GET https://www.aba-liga.com/player/\{player_id\}/\{sez\}/\{lea\
 \details{
 Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 druga.aba-liga.com), keyless, with no bot wall.
-www.aba-liga.com/robots.txt is the single line \verb{User-agent: *} (nothing disallowed, no Crawl-delay) and druga has
-no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.
+No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder \code{aba_shots()},
+\code{aba_score_flow()} and \code{aba_score_difference()} read (robots.txt read 2026-12-25).
 
 Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 minute-by-minute score from 2017-18 (earlier games answer an empty pbp and \code{hoopR_no_data} for the helpers). A
@@ -41,8 +42,9 @@ ids are global; the calendar carries club names only. Club names are the club's 
 join on team_id.
 
 Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-add up to the final score, raises \code{hoopR_asset_fetch}, as does a page for another game, season or league than
-asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+add up to the final score, raises \code{hoopR_asset_fetch} (when only the site's running score or only its made shots
+miss the final score, the game is served and \code{aba_pbp()} warns), as does a page for another game, season or league
+than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 page first (one extra request) and checks the helper against it.
 
 Times: \code{CET} means Central European wall-clock time including summer time (the label never changes); ABA League 2

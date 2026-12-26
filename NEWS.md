@@ -119,9 +119,10 @@ the sections below.
   answer of the IBBA service is a failed fetch (`hoopR_asset_fetch`).
 * `sportpress_game_film()` no longer refuses a game whose period markers name the wrong side.
 * `acb_pbp()` names turnover tag 1 (`TRAVELING`) and play code 600 (`MINUTE_MARKER`), and `acb_standings()` is in table order.
-* An HTTP 204 or 205 is a frame with zero rows in `acb_*()` and `scb_*()` (a game outside a playoff series, a box score
-  before 2002-03), `feb_*()`, `ibba_*()`, `sportpress_*()`, `genius_*()`, `nbl_rosetta_*()` and `atrium_*()` with its
-  league functions such as `nbl1_schedule()`, not an error.
+* An HTTP 204 or 205 to a data request is a frame with zero rows in `acb_*()` and `scb_*()` (a game outside a playoff
+  series, a box score before 2002-03), `feb_*()`, `ibba_*()`, `sportpress_*()`, `genius_*()`, `nbl_rosetta_*()` and
+  `atrium_*()` with its league functions such as `nbl1_schedule()`, not an error. For what a request needs first (the
+  Atrium season list, the FEB token page, the SCB key page, the BNXT game lookup) it stays an error.
 * A bot-check page is refused at once (`hoopR_asset_fetch`), under any HTTP status, instead of being asked for again.
 * The international parsers name each JSON field once per session instead of once per row,
   so a 300-row SCB season table parses in about 1 s instead of 4.5 s (LBA, NBL and the other
@@ -139,6 +140,22 @@ the sections below.
 * `bleague_schedule()` reads days with upcoming games, canceled games, All-Star teams or a team not decided yet, and an
   event that the season does not hold is `hoopR_no_data`. Foul codes 20, 21, 91, 93 and 94 of `bleague_pbp()` have names.
 * `easl_pbp()` gains `clock` and `clock_seconds`, the time left in the period. The server sends it since late 2026.
+* `aba_*()` match functions read games they refused: double overtimes, a team +/- with a decimal or in scientific notation, a
+  player row without paint, second-chance and fast-break points, no "game finished" line, or a wrong running score while
+  every play is there. `aba_pbp()` warns when the site's running score or made shots miss the final score. `plus_minus` of
+  `aba_box_teams()` is a double, and calls in a row for one game parse its page once. `aba_calendar()` and `aba_standings()`
+  read canceled games, forfeits and provisional tables. Requests are at least 2 seconds apart, as the sites ask.
+* `euroleague_game_pbp()` gains `clock` and `clock_seconds`, the time left in the period, and numbers each overtime (`quarter`
+  5, 6, 7; all were 5). `round` of `euroleague_game_header()` is an integer. Requests are 4 seconds apart over both hosts, and
+  an error sent with HTTP 200 is refused.
+* `lba_calendar()` takes a `stage` of the playoffs (5 quarterfinals, 6 semifinals, 7 finals) and reads playoff rounds (2001 =
+  game 1 of the quarterfinals). A round that several stages share needs its stage, and a finished championship without a
+  round says which rounds it has. `lba_box_score()` lists a player who changed clubs once when the two clubs meet, for the
+  club whose points and minutes prove it; one who did not play is left out, and a game that proves neither club is
+  refused. A 403 is not retried.
+* `sportality_pbp()` reads a game in which a team rebound names a player of the other team (the name is dropped) or a play was
+  entered after the game-end line. `sportality_schedule()` reads fixtures without a date, and the season directory is read
+  under its new key. `team_number` and `pno` of `sportality_player_box()` moved next to `pos`.
 * An HTTP 400 or 422 of the KBL and EASL servers is `hoopR_bad_request`, as in most other families. It was
   `hoopR_asset_fetch`.
 * In most international families an answer that is only an error code and a message is refused as that HTTP status would be,

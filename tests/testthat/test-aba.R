@@ -48,12 +48,17 @@ aba_mock <- function(site = aba_pages(), env = parent.frame()) {
   log <- new.env()
   log$calls <- list()
   fake <- function(url, query = list(), body = NULL, body_type = "none", headers = NULL, proxy_env = NULL,
-                   retry_500 = FALSE, timeout = 60, proxy = NULL, follow_redirects = TRUE, call = NULL) {
-    log$calls[[length(log$calls) + 1L]] <- list(url = url, query = query, retry_500 = retry_500)
-    r <- if (is.function(site)) site(url, query) else site[[sub("^https://[^/]+", "", url)]]
+                   retry_500 = FALSE, timeout = 60, proxy = NULL, follow_redirects = TRUE, min_interval = 1,
+                   call = NULL) {
+    log$calls[[length(log$calls) + 1L]] <- list(url = url, query = query, retry_500 = retry_500, wait = min_interval)
+    r <- log$moved[[url]] %||% if (is.function(site)) site(url, query) else site[[sub("^https://[^/]+", "", url)]]
     if (is.null(r)) r <- list(status = 404L, body = "not found")
     if (!is.list(r)) r <- list(body = r)
-    httr2::response(status_code = r$status %||% 200L, url = r$url %||% url,
+    if (!is.null(r$url) && r$url != url) { # the site redirects: a 302, then the page at its own address
+      log$moved[[r$url]] <- r
+      return(httr2::response(status_code = 302L, url = url, headers = list(Location = r$url)))
+    }
+    httr2::response(status_code = r$status %||% 200L, url = url,
                     headers = list(`Content-Type` = "text/html; charset=UTF-8"),
                     body = charToRaw(enc2utf8(r$body)))
   }
@@ -83,11 +88,12 @@ aba_mismatches <- function(r, w) {
 # ------------------------------------------------------------------ parsers
 
 test_that("every route matches the sdv-py frame on the same fixture (parity)", {
-  expect_length(aba_manifest, 38L)
+  expect_length(aba_manifest, 78L)
   expect_setequal(unique(vapply(aba_manifest, `[[`, "", "short")), names(hoopR:::.ABA_SPECS))
   for (name in names(aba_manifest)) {
     c <- aba_manifest[[name]]
-    got <- hoopR:::.aba_parse(c$short, aba_case_raw(c))
+    # the cut pages keep few plays, so aba_pbp() warns on them; the warning has its own tests
+    got <- suppressWarnings(hoopR:::.aba_parse(c$short, aba_case_raw(c)))
     want <- intl_read_oracle(aba_fx("parity", paste0(name, ".csv")))
     expect_identical(names(got), names(want), info = name)
     expect_identical(nrow(got), nrow(want), info = name)
@@ -100,7 +106,7 @@ test_that("every route matches the sdv-py frame on the same fixture (parity)", {
 test_that("ids are integers, never stringified floats; types follow the sdv-py dtypes", {
   for (name in names(aba_manifest)) {
     c <- aba_manifest[[name]]
-    got <- hoopR:::.aba_parse(c$short, aba_case_raw(c))
+    got <- suppressWarnings(hoopR:::.aba_parse(c$short, aba_case_raw(c)))
     spec <- hoopR:::.ABA_SPECS[[c$short]]
     expect_identical(vapply(got, function(x) class(x)[1], ""), ifelse(spec == "double", "numeric", spec), info = name)
     for (col in grep("(_id|^game_no|^season)$", names(got), value = TRUE)) expect_type(got[[col]], "integer")
@@ -178,12 +184,14 @@ test_that("wrappers build the site's URL, retry 500 and return hoopR_data", {
   game <- aba_game(game_no = 6, season = 2026)
   expect_s3_class(game, "hoopR_data")
   expect_identical(c(nrow(game), game$season), c(1L, 2026L))
-  expect_identical(nrow(aba_pbp(game_no = 6, season = 2026)), 95L)
+  expect_warning(pbp <- aba_pbp(game_no = 6, season = 2026), "does not match the final score") # a cut page
+  expect_identical(nrow(pbp), 95L)
   expect_identical(nrow(aba_calendar(season = 2026)), 5L)
   expect_identical(nrow(aba_standings(season = "2026")), 36L)
   expect_identical(aba_urls(log), c(rep(paste0(ABA_WWW, "/match/6/25/1/Overview"), 2),
                                     paste0(ABA_WWW, c("/calendar/25/1/", "/standings/25/1/"))))
   expect_true(all(vapply(log$calls, `[[`, NA, "retry_500")))
+  expect_true(all(vapply(log$calls, `[[`, 0, "wait") == 2)) # robots.txt: Crawl-delay: 2
   rec <- hoopR:::.aba_fetch("box_teams", list(game_no = 6, season = 2026, league = "aba"), rlang::current_env())
   expect_identical(rec[["_request"]], list(league = "aba", league_id = 1L, kind = "match", season = 2026L, sez = 25L,
                                            game_no = 6L))
@@ -208,6 +216,14 @@ test_that("a player page may redirect to its slug URL", {
   expect_identical(c(bio$player_id, bio$team_id, bio$season, bio$height_cm), c(4807L, 22L, 2026L, 185L))
   expect_identical(bio$birth_date, as.Date("1997-12-23"))
   expect_identical(nrow(aba_player_games(player_id = 4807, season = 2026)), 2L)
+  # an address that cannot be read, or an odd one, is a refusal with the package's class
+  for (to in c("/player/4807/25/1/\u0161ari\u0107 x/", "http://[", "mailto:a@b", "https://www.aba-liga.com:99999999/x")) {
+    local_mocked_bindings(.intl_response = function(url, ...) {
+      if (grepl("%20x/$", url)) return(httr2::response(url = url, body = charToRaw("x")))
+      httr2::response(status_code = 302L, url = url, headers = list(Location = to))
+    })
+    expect_error(aba_player(player_id = 4807, season = 2026), class = "hoopR_asset_fetch")
+  }
 })
 
 test_that("the status vocabulary and the redirect checks", {
@@ -342,6 +358,131 @@ test_that("a helper with no data is hoopR_no_data; a body for another game is re
 })
 
 # ------------------------------------------------------------------ live
+# ------------------------------------------------------------------ pages the readers used to refuse
+
+aba_page_record <- function(game_no, sez, lea, fn = identity) {
+  hoopR:::.aba_record_for("match", fn(aba_text(sprintf("match_%d_%d_%d.html", game_no, sez, lea))),
+                          list(game_no = game_no, sez = sez, lea = lea))
+}
+aba_team_box <- function(...) hoopR:::.aba_parse("box_teams", aba_page_record(...))
+
+test_that("a double overtime: one-digit team seconds, and one tab for both overtimes", {
+  rec <- aba_page_record(47L, 24L, 2L)
+  expect_identical(aba_team_box(47L, 24L, 2L)$minutes, c("250:00", "250:01"))
+  expect_identical(vapply(rec$periods, `[[`, "", "period"), c("Q1", "Q2", "Q3", "Q4", "OT1", "OT2"))
+  expect_identical(max(vapply(rec$pbp, `[[`, 0L, "period")), 5L)
+  # a player's minutes always have two digits
+  cut <- function(h) sub("(?s)(match_boxscore_team_table.*?>[0-9]{2}:[0-9])[0-9]<", "\\1<", h, perl = TRUE)
+  expect_error(aba_page_record(47L, 24L, 2L, cut), "minutes", class = "hoopR_aba_not_parsed")
+})
+
+test_that("a team plus_minus keeps the site's decimal, and a rounding remainder is zero", {
+  expect_identical(aba_team_box(15L, 25L, 2L)$plus_minus, c(20, -17.4)) # not the margin: the players do not add up
+  cell <- "<td>2.2204460492503E-16</td>"
+  for (sign in c("", "-")) {
+    pm <- aba_team_box(36L, 17L, 2L, function(h) sub(cell, sprintf("<td>%s2.2204460492503E-16</td>", sign), h, fixed = TRUE))
+    expect_identical(format(pm$plus_minus), c(" 0", "-1"))
+    expect_identical(1 / pm$plus_minus[1], Inf) # never -0
+  }
+  for (bad in c("1E309", paste0(strrep("1", 400), "E-16"))) {
+    expect_error(aba_page_record(36L, 17L, 2L, function(h) sub(cell, paste0("<td>", bad, "</td>"), h, fixed = TRUE)),
+                 "not a number", class = "hoopR_aba_not_parsed")
+  }
+})
+
+test_that("a player row three cells short is read only when the advanced trio is what is missing", {
+  box <- hoopR:::.aba_parse("box_players", aba_page_record(4L, 23L, 2L))
+  row <- box[box$side == "away" & box$jersey == 13L, ]
+  expect_true(all(is.na(row[c("pts_paint", "pts_second_chance", "pts_fast_break")])))
+  expect_identical(c(row$points, row$fouls_drawn, row$plus_minus, row$valuation), c(22L, 3L, 4L, 27L))
+  page <- aba_text("match_15_25_2.html")
+  trs <- regmatches(page, gregexpr("(?s)<tr>.*?</tr>", page, perl = TRUE))[[1]]
+  tr <- Filter(function(r) lengths(gregexpr("<td", r)) == 29L && grepl("/player/", r), trs)[[1]]
+  cells <- regmatches(tr, gregexpr("(?s)<td.*?</td>", tr, perl = TRUE))[[1]]
+  expect_length(cells, 29L)
+  read <- Filter(function(i) { # leave out three cells in a row, at every position after the name
+    short <- sub(tr, paste0("<tr>", paste(cells[-(i + 0:2)], collapse = ""), "</tr>"), page, fixed = TRUE)
+    !inherits(try(aba_page_record(15L, 25L, 2L, function(h) short), silent = TRUE), "try-error")
+  }, 3:27)
+  expect_identical(read, 25L) # pts_paint, pts_second_chance, pts_fast_break
+})
+
+test_that("a wrong running score warns while every play is there, and is refused when one is missing", {
+  for (g in list(list(79L, 25L, "89-73", "89-72"), list(90L, 26L, "73-67", "68-67"))) { # a slip; a row out of order
+    rec <- aba_page_record(g[[1]], g[[2]], 1L)
+    w <- rlang::catch_cnd(hoopR:::.aba_parse("pbp", rec), "warning")
+    expect_match(conditionMessage(w), "does not match the final score")
+    expect_match(conditionMessage(w), paste("final score", g[[3]]), fixed = TRUE)
+    expect_match(conditionMessage(w), paste("running score", g[[4]]), fixed = TRUE)
+    withr::with_options(list(warn = 2), expect_error(hoopR:::.aba_parse("pbp", rec), "does not match")) # not an empty table
+  }
+  cut <- function(h) sub("(?s)<tr>(?:(?!</tr>).)*?>89 : 71<.*?</tr>", "", h, perl = TRUE)
+  expect_error(aba_page_record(79L, 25L, 1L, cut), "neither the last play-by-play score nor the made shots",
+               class = "hoopR_aba_not_parsed")
+  full <- aba_read("full/match_6_25_1.json")
+  expect_no_warning(hoopR:::.aba_parse("pbp", full))
+  made <- which(vapply(full$pbp, function(e) identical(e$side, "home") && identical(e$action, "made free throw"), NA))
+  full$pbp <- full$pbp[-made[1]] # a missing play under a right last score
+  expect_warning(hoopR:::.aba_parse("pbp", full), "running score 93-97; made shots add up to 92-97")
+})
+
+test_that("a game without the finished line is final once its last period ended untied", {
+  expect_no_match(aba_text("match_30_23_2.html"), "game finished", fixed = TRUE)
+  rec <- aba_page_record(30L, 23L, 2L)
+  expect_identical(rec$pbp[[length(rec$pbp)]]$text, "end of 4. quarter")
+  expect_error(aba_page_record(30L, 23L, 2L, function(h) gsub("end of 4. quarter", "timeout", h, fixed = TRUE)),
+               "not final", class = "hoopR_aba_not_parsed")
+  level <- function(h) gsub(">71<", ">68<", gsub("7:20", "4:20", gsub("71 : 68", "68 : 68", h, fixed = TRUE), fixed = TRUE), fixed = TRUE)
+  expect_error(aba_page_record(30L, 23L, 2L, level), "not final", class = "hoopR_aba_not_parsed") # overtime is to come
+  line <- function(h) sub("(?s)<tr>(?:(?!</tr>).)*?game finished.*?</tr>", "", h, perl = TRUE)
+  rec <- aba_page_record(47L, 24L, 2L, line)
+  expect_identical(rec$pbp[[length(rec$pbp)]]$text, "end of OT2")
+})
+
+test_that("calendars and tables with forfeits, canceled games and provisional points", {
+  aba_mock(aba_pages(list("/calendar/19/1/" = aba_text("calendar_19_1.html"),
+                          "/calendar/19/2/" = aba_text("calendar_19_2.html"),
+                          "/calendar/20/1/" = aba_text("calendar_20_1.html"),
+                          "/standings/19/1/" = aba_text("standings_19_1.html"),
+                          "/standings/17/2/" = aba_text("standings_17_2.html"))))
+  cal <- aba_calendar(season = 2020)
+  forfeit <- cal[cal$game_no == 78L, ] # printed '20 : 0 (*)'
+  expect_identical(c(forfeit$home_score, forfeit$away_score), c(20L, 0L))
+  off <- cal[cal$when %in% "Match cancelled", ]
+  expect_identical(c(nrow(off), sum(is.na(off$date)), sum(is.na(off$home_score))), c(6L, 6L, 6L))
+  cal2 <- aba_calendar(season = 2020, league = "aba2")
+  expect_identical(cal2$game_no[cal2$when %in% "Match cancelled"], 127L) # its link is the Preview page
+  undated <- aba_calendar(season = 2021)
+  undated <- undated[is.na(undated$date), ]
+  expect_identical(undated$away_score, c(20L, 20L))
+  expect_true(all(is.na(undated$when)))
+  expect_identical(utils::head(aba_standings(season = 2020)$standing_points, 3L), c(38L, 36L, 35L))
+  table <- aba_standings(season = 2018, league = "aba2") # 20 points out: a forfeit printed on one side only
+  expect_identical(sum(table$points_for) - sum(table$points_against), 20L)
+  html <- sub("-85", "-75", sub("1630:1715", "1640:1715", aba_text("standings_17_2.html"), fixed = TRUE), fixed = TRUE)
+  aba_mock(list("/standings/17/2/" = html))
+  expect_error(aba_standings(season = 2018, league = "aba2"), "balance", class = "hoopR_asset_fetch")
+})
+
+test_that("one page is parsed once, and a page that is only text is refused", {
+  aba_mock()
+  assign("last", NULL, envir = hoopR:::.aba_parsed)
+  seen <- 0L
+  dom <- hoopR:::.aba_dom
+  local_mocked_bindings(.aba_dom = function(html) {
+    seen <<- seen + 1L
+    dom(html)
+  }, .package = "hoopR")
+  first <- aba_box_teams(game_no = 6, season = 2026)
+  aba_periods(game_no = 6, season = 2026)
+  expect_identical(c(first), c(aba_box_teams(game_no = 6, season = 2026)))
+  expect_identical(seen, 1L)
+  held <- withr::local_tempfile(lines = aba_text("match_6_25_1.html"))
+  for (body in c(gsub("\\\\", "/", held), "null", "<!-- x -->")) { # rvest opens text without "<" as a file
+    aba_mock(list("/match/6/25/1/Overview" = body))
+    expect_error(aba_game(game_no = 6, season = 2026), class = "hoopR_asset_fetch")
+  }
+})
 
 test_that("live: a finished 2025-26 game and its helper (HOOPR_INTL_LIVE_TESTS=1)", {
   skip_intl_live()

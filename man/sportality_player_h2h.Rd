@@ -13,7 +13,7 @@ sportality_player_h2h(
 }
 \arguments{
 \item{ssgt_uuid}{(required) ssgt uuid: one season + series + game type, e.g. xs07bd3fmp = 2026/2027 regular season.
-Directory: \verb{/statistics-v2/layout-info} \verb{seasonSeriesGameTypeTeams[].ssgtUuid}.}
+Directory: \verb{/statistics-v2/layout-info} \verb{originalSeasonSeriesGameTypeTeams[].ssgtUuid}.}
 
 \item{home_team_uuid}{(required) Home team uuid of the game.}
 

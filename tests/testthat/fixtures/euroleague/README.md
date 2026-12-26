@@ -44,6 +44,10 @@ live.euroleague.net/api (JSON by default, no Accept header; captured 2026-10-06;
 | `game_header.json` | `captures/E2025/api__Header.json` | `/Header?gamecode=1&seasoncode=E2025` |
 | `game_points__U2025.json` | `captures/U2025/api__Points.json` | `/Points?gamecode=1&seasoncode=U2025` (EuroCup) |
 | `game_pbp__U2025.json` | `captures/U2025/api__PlayByPlay.json` | `/PlayByPlay?gamecode=1&seasoncode=U2025` |
+| `full/U2010_1.json.gz` | `full/PlayByPlay__U2010_1.json.gz` | `/PlayByPlay?gamecode=1&seasoncode=U2010` (whole game, recorded without seconds) |
+| `full/U2013_61.json.gz` | `full/PlayByPlay__U2013_61.json.gz` | `/PlayByPlay?gamecode=61&seasoncode=U2013` (whole game, two overtimes, minute of `MARKERTIME` frozen) |
+| `full/E2015_1.json.gz` | `full/PlayByPlay__E2015_1.json.gz` | `/PlayByPlay?gamecode=1&seasoncode=E2015` (whole game, exact minutes one too high) |
+| `full/E2025_168.json.gz` | `full/PlayByPlay__2026_168.json` | `/PlayByPlay?gamecode=168&seasoncode=E2025` (three overtimes, plays cut to the edges of each period) |
 
 ## Parity goldens (generated from sdv-py, not hand-written)
 
@@ -53,11 +57,8 @@ sdv-py's parsers (`sportsdataverse.basketball.euroleague.euroleague_parsers`) on
 writes, per route and `kind` / `mode` section, the frame's column names (asserted equal, in
 order, to `tools/codegen/schemas/native/euroleague/<route>.yaml`), polars dtypes mapped to R
 classes, the row count, and the frame as CSV (`null_value = "NA"`, so a Python null and an
-empty string stay distinct). **Last generated from sdv-py commit `90372b5a46`** (branch
-`fix/frames-null-promotion`: the shared frame builder keeps nullable boolean / integer columns
-and never writes `"nan"`; merged to sdv-py main as `67ee42280f`, PR #712). The generator now imports the parsers from their post-#1020 home, so regenerate from
-an sdv-py checkout at or after `c2031afbc7` (sdv-py PR #1020); `90372b5a46` predates the move and
-had them at `sportsdataverse.euroleague`. From the hoopR root:
+empty string stay distinct). `gold__clock.csv` holds the clock of every play of the games in `full/`. **Last
+generated from sdv-py main at `7dec447a24`.** From the hoopR root:
 
 ```sh
 uv run --project <sdv-py> python data-raw/euroleague_goldens.py --sdv-py <sdv-py>

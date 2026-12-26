@@ -1,6 +1,6 @@
 # sportality_runtime.R -- transport, season mapping and answer checks of the Basketligaen wrappers.
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/dbl/sportality_runtime.py (origin/main e3d232e).
+# R mirror of sportsdataverse-py sportsdataverse/basketball/dbl/sportality_runtime.py (origin/main 7dec447a24).
 # Basketligaen (Denmark) runs on the Sportality platform; the stats are `genius-basketball`, a
 # relay of Genius Sports LiveStats. The API is keyless JSON:
 #
@@ -41,7 +41,7 @@
 #' @noRd
 .SPORTALITY_ROWS <- c(
   "/sports-v2/season-series-game-types-filter" = "season[]",
-  "/statistics-v2/layout-info" = "[].seasonSeriesGameTypeTeams[]",
+  "/statistics-v2/layout-info" = "[].originalSeasonSeriesGameTypeTeams[]",
   "/sports-v2/game-schedule" = "gameInfo[]",
   "/sports-v2/game-info/[^/]+" = "gameInfo",
   "/sports-v2/teams/[^/]+" = "",
@@ -206,7 +206,7 @@
   raw <- .sportality_fetch(url, call = call)
   body <- if (.sportality_is_array(raw) && length(raw) && .sportality_is_dict(raw[[1]])) raw[[1]] else list()
   out <- list()
-  for (s in .sportality_list(body$seasonSeriesGameTypeTeams)) {
+  for (s in .sportality_ssgts(body)) {
     if (!.sportality_is_dict(s)) next
     season <- .sportality_dict(s$season)
     code <- if (is.null(season$code)) "" else .sportality_str(season$code)
@@ -350,7 +350,7 @@
   if (length(intersect(seen$home, seen$away))) .sportality_refuse(where, "a player is on both sides of the box score", call)
 }
 
-#' A whole, finished feed of one game: ids agree, no player on both teams, the game-end line is newest.
+#' A whole, finished feed of one game: ids agree, no player on both teams, and a game-end line that closes it.
 #' @noRd
 .sportality_check_pbp <- function(where, raw, call) {
   if (!.sportality_is_array(raw)) .sportality_refuse(where, "play-by-play is not a list of events", call)
@@ -369,6 +369,7 @@
       .sportality_refuse(where, paste0("eventTeam '", .sportality_str(place), "' has teamId '", .sportality_str(et$teamId),
                                        "', the ", .sportality_str(place), " block '", .sportality_str(block$teamId), "'"), call)
     }
+    if (.sportality_wrong_rebounder(e)) next # one wrong name on a team rebound, not another game's event
     pid <- .sportality_dict(e$player)$playerId
     if (!is.null(pid)) {
       p <- .sportality_str(pid)
@@ -382,7 +383,14 @@
   if (!length(numbered)) .sportality_refuse(where, "no numbered events", call)
   last <- numbered[[which.max(vapply(numbered, function(e) e$eventId, integer(1)))]]
   ends <- Filter(function(e) identical(e$type, "game") && identical(e$subType, "end"), events)
-  if (length(ends) != 1L || !identical(ends[[1]], last) || !identical(last$gameState, "GameEnded")) {
+  end <- if (length(ends) == 1L && .sportality_is_int(ends[[1]]$eventId)) ends[[1]]
+  scores <- function(e) list(.sportality_dict(e$homeTeam)$score, .sportality_dict(e$awayTeam)$score)
+  # a play entered after the final buzzer is numbered after the end line, with the score of its own moment
+  closes <- function(e) {
+    all(mapply(function(s, f) .sportality_is_int(s) && .sportality_is_int(f) && s <= f, scores(e), scores(end)))
+  }
+  late <- Filter(function(e) !is.null(end) && e$eventId > end$eventId, numbered)
+  if (is.null(end) || !identical(end$gameState, "GameEnded") || !all(vapply(late, closes, logical(1)))) {
     score <- function(k) .sportality_str(.sportality_dict(last[[k]])$score)
     .sportality_refuse(where, paste0(
       "unfinished game or truncated feed: the newest event is ", .sportality_str(last$type), "/",
@@ -421,7 +429,8 @@
   }
 }
 
-#' Rows in the season window and a team list equal to layout-info's for the ssgt.
+#' Dated rows in the season window and a team list equal to layout-info's for the ssgt. A fixture that was never played
+#' has no date (2019-20 lists some): it says nothing about the window.
 #' @noRd
 .sportality_check_schedule <- function(where, raw, ssgt, call) {
   entry <- .sportality_by_ssgt(ssgt, call)
@@ -431,6 +440,7 @@
   raw <- .sportality_dict(raw)
   for (g in .sportality_list(raw$gameInfo)) {
     g <- .sportality_dict(g)
+    if (is.null(g$rawStartDateTime)) next
     day <- substr(.sportality_str(g$rawStartDateTime), 1L, 10L)
     if (!(lo <= day && day <= hi)) {
       .sportality_refuse(where, paste0("game '", .sportality_str(g$uuid), "' is on ", day,
@@ -528,6 +538,7 @@
   if (is.null(route)) return(invisible())
   path <- .SPORTALITY_ROWS[[route]]
   rows <- .sportality_pluck(raw, path)
+  if (!length(rows)) rows <- .sportality_pluck(raw, sub("originalSeason", "season", path, fixed = TRUE)) # layout-info's old key
   has_row <- vapply(rows, function(r) .sportality_is_dict(r) && any(!vapply(r, is.null, logical(1))), logical(1))
   if (!any(has_row)) .abort_no_data("{where} answered no rows at '{path}'.", call = call)
   segments <- strsplit(sub("/+$", "", sub("[?#].*$", "", url)), "/", fixed = TRUE)[[1]]

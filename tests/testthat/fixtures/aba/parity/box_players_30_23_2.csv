@@ -1,0 +1,5 @@
+game_no,season,league_id,league,side,team_id,jersey,player_id,player_name,starter,on_court_at_end,played,minutes,points,fg_pct,fg2_made,fg2_att,fg2_pct,fg3_made,fg3_att,fg3_pct,ft_made,ft_att,ft_pct,reb_def,reb_off,reb_tot,assists,steals,turnovers,blocks,blocks_against,fouls,fouls_drawn,pts_paint,pts_second_chance,pts_fast_break,plus_minus,valuation
+30,2024,2,aba2,home,88,0,4501,Čibej M.,false,false,true,12:11,0,0.0,0,0,0.0,0,1,0.0,0,0,0.0,1,0,1,1,0,1,0,0,0,3,0,0,0,-11,3
+30,2024,2,aba2,home,88,2,4219,Novak J.,true,true,true,32:05,6,33.3,3,6,50.0,0,3,0.0,0,0,0.0,4,0,4,9,3,1,0,0,2,0,6,0,2,10,13
+30,2024,2,aba2,away,75,0,4502,Ratknić N.,false,false,false,00:00,,,,,,,,,,,,,,,,,,,,,,,,,,
+30,2024,2,aba2,away,75,2,4541,Kountz D.,false,true,true,29:06,15,46.2,6,11,54.5,0,2,0.0,3,6,50.0,7,1,8,0,2,2,0,0,0,4,12,0,11,11,17

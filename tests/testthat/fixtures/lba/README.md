@@ -26,6 +26,12 @@ are START years on the wire (`s=2026` = 2026-27); the public argument is the END
 | `players_leaderboard_points.json` | `captures/2026/statistics__get-players-statistics.json` |
 | `teams_leaderboard_off.json` | `captures/2026/statistics__get-teams-statistics-by-type.json` |
 
+Copied unchanged from `full/` at sdv-py `7dec447a24` (cut to what the tests read): `calendar_595_2001.json`
+(`calendar__595__d2001`, a playoff round), `calendar_529_stage5.json` (`calendar__529__ph5__cut`) and `calendar_529_1.json`
+(`calendar__529__d1__cut`) of the 2023-24 playoffs, `calendar_596.json` (`calendar__596`, a finished regular season asked
+without a round), and `scores_24681.json`, `scores_24683.json`, `scores_24725.json` (`scores__<game>__cut`), box scores that
+list a player for both clubs.
+
 `parity/` is sdv-py's own output on these files: each `<case>.csv` is the frame of the sdv-py wrapper
 (`sportsdataverse.basketball.lba.<wrapper>`) called with the arguments in `parity/manifest.json`, its transport
 (`basketball_runtime._get`) faked to answer the fixture, so the season mapping, the scope checks and the `_request`

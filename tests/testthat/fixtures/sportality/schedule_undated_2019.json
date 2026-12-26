@@ -1,0 +1,959 @@
+{
+ "gameInfo": [
+  {
+   "uuid": "gwh9dd86ir",
+   "rawStartDateTime": "2019-09-22T12:30:00.000Z",
+   "startDateTime": "2019-09-22 14:30:00",
+   "state": "post-game",
+   "overtime": false,
+   "shootout": null,
+   "ssgtUuid": "umw6kkn15d",
+   "homeTeamInfo": {
+    "status": "WIN",
+    "uuid": "ktcu9aaala",
+    "ownerInstanceId": "bak1_bak",
+    "code": "BAK",
+    "names": {
+     "code": "BAK",
+     "short": "Bakken Bears",
+     "long": "Bakken Bears",
+     "full": "Bakken Bears",
+     "codeSite": "BAK",
+     "shortSite": "Bakken Bears",
+     "fullSite": "Bakken Bears",
+     "longSite": "Bakken Bears"
+    },
+    "score": 104,
+    "icon": "https://sportality.cdn.s8y.se/team-logos/bak1_bak.svg"
+   },
+   "awayTeamInfo": {
+    "status": "LOSE",
+    "uuid": "g88ivr21pw",
+    "ownerInstanceId": "dbl1_dbl",
+    "code": "CPH",
+    "names": {
+     "code": "CPH",
+     "short": "Copenhagen Basketbal",
+     "long": "Copenhagen Basketball",
+     "full": "Copenhagen Basketball"
+    },
+    "score": 75,
+    "icon": "https://sportality.cdn.s8y.se/team-logos/dbl1_dbl.svg"
+   },
+   "venueInfo": {
+    "uuid": ""
+   },
+   "seriesInfo": {
+    "uuid": "m1ay3mpa4t",
+    "code": "Basketligaen",
+    "displayName": "Basketligaen"
+   },
+   "roundNumber": 0,
+   "roundLabel": ""
+  },
+  {
+   "uuid": "bmxegncja0",
+   "rawStartDateTime": "2019-09-25T17:00:00.000Z",
+   "startDateTime": "2019-09-25 19:00:00",
+   "state": "post-game",
+   "overtime": false,
+   "shootout": null,
+   "ssgtUuid": "umw6kkn15d",
+   "homeTeamInfo": {
+    "status": "LOSE",
+    "uuid": "kgmhwo9l5d",
+    "ownerInstanceId": "sve1_sve",
+    "code": "SVE",
+    "names": {
+     "code": "SVE",
+     "short": "Svendborg Rabbits",
+     "long": "Svendborg Rabbits",
+     "full": "Svendborg Rabbits",
+     "codeSite": "SVE",
+     "shortSite": "Svendborg Rabbits",
+     "fullSite": "Svendborg Rabbits",
+     "longSite": "Svendborg Rabbits"
+    },
+    "score": 74,
+    "icon": "https://sportality.cdn.s8y.se/team-logos/sve1_sve.svg"
+   },
+   "awayTeamInfo": {
+    "status": "WIN",
+    "uuid": "gvvuxe9ysw",
+    "ownerInstanceId": "ran1_ran",
+    "code": "RAN",
+    "names": {
+     "code": "RAN",
+     "short": "Randers Cimbria",
+     "long": "Randers Cimbria",
+     "full": "Randers Cimbria",
+     "codeSite": "RAN",
+     "shortSite": "Randers Cimbria",
+     "fullSite": "Randers Cimbria",
+     "longSite": "Randers Cimbria"
+    },
+    "score": 89,
+    "icon": "https://sportality.cdn.s8y.se/team-logos/ran1_ran.svg"
+   },
+   "venueInfo": {
+    "uuid": "gqm5umvaj1",
+    "name": "HK Midt Arena"
+   },
+   "seriesInfo": {
+    "uuid": "m1ay3mpa4t",
+    "code": "Basketligaen",
+    "displayName": "Basketligaen"
+   },
+   "roundNumber": 0,
+   "roundLabel": ""
+  },
+  {
+   "uuid": "db8f3imiua",
+   "rawStartDateTime": "2019-09-27T16:30:00.000Z",
+   "startDateTime": "2019-09-27 18:30:00",
+   "state": "post-game",
+   "overtime": false,
+   "shootout": null,
+   "ssgtUuid": "umw6kkn15d",
+   "homeTeamInfo": {
+    "status": "LOSE",
+    "uuid": "jkemifoql3",
+    "ownerInstanceId": "dbl1_dbl",
+    "code": "EBA",
+    "names": {
+     "code": "EBA",
+     "short": "EBAA",
+     "long": "EBAA",
+     "full": "EBAA"
+    },
+    "score": 68,
+    "icon": "https://sportality.cdn.s8y.se/team-logos/dbl1_dbl.svg"
+   },
+   "awayTeamInfo": {
+    "status": "WIN",
+    "uuid": "iutrlqp3ef",
+    "ownerInstanceId": "tfn1_tfn",
+    "code": "TFN",
+    "names": {
+     "code": "TFN",
+     "short": "Team FOG Næstved",
+     "long": "Team FOG Næstved",
+     "full": "Team FOG Næstved",
+     "codeSite": "TFN",
+     "shortSite": "Team FOG Næstved",
+     "fullSite": "Team FOG Næstved",
+     "longSite": "Team FOG Næstved"
+    },
+    "score": 82,
+    "icon": "https://sportality.cdn.s8y.se/team-logos/tfn1_tfn.svg"
+   },
+   "venueInfo": {
+    "uuid": "rbjd3hfrw1",
+    "name": "Vejlby Risskov Center"
+   },
+   "seriesInfo": {
+    "uuid": "m1ay3mpa4t",
+    "code": "Basketligaen",
+    "displayName": "Basketligaen"
+   },
+   "roundNumber": 0,
+   "roundLabel": ""
+  },
+  {
+   "uuid": "bpxuexjoda",
+   "rawStartDateTime": null,
+   "state": "pre-game",
+   "overtime": false,
+   "shootout": null,
+   "ssgtUuid": "umw6kkn15d",
+   "homeTeamInfo": {
+    "status": "N/A",
+    "uuid": "ozojzoejir",
+    "ownerInstanceId": "vbh1_vbh",
+    "code": "VBH",
+    "names": {
+     "code": "VBH",
+     "short": "Værløse Blue Hawks",
+     "long": "Værløse Blue Hawks",
+     "full": "Værløse Blue Hawks",
+     "codeSite": "VBH",
+     "shortSite": "Værløse Blue Hawks",
+     "fullSite": "Værløse Blue Hawks",
+     "longSite": "Værløse Blue Hawks"
+    },
+    "score": "N/A",
+    "icon": "https://sportality.cdn.s8y.se/team-logos/vbh1_vbh.svg"
+   },
+   "awayTeamInfo": {
+    "status": "N/A",
+    "uuid": "sjbo8mmzi5",
+    "ownerInstanceId": "bka1_bka",
+    "code": "BKA",
+    "names": {
+     "code": "BKA",
+     "short": "BK Amager",
+     "long": "BK Amager",
+     "full": "BK Amager",
+     "codeSite": "BKA",
+     "shortSite": "BK Amager",
+     "fullSite": "BK Amager",
+     "longSite": "BK Amager"
+    },
+    "score": "N/A",
+    "icon": "https://sportality.cdn.s8y.se/team-logos/bka1_bka.svg"
+   },
+   "venueInfo": {
+    "uuid": "t54gs7luft",
+    "name": "Søndersøhallen"
+   },
+   "seriesInfo": {
+    "uuid": "m1ay3mpa4t",
+    "code": "Basketligaen",
+    "displayName": "Basketligaen"
+   },
+   "roundNumber": 0,
+   "roundLabel": ""
+  },
+  {
+   "uuid": "emmq9u5v1a",
+   "rawStartDateTime": null,
+   "state": "pre-game",
+   "overtime": false,
+   "shootout": null,
+   "ssgtUuid": "umw6kkn15d",
+   "homeTeamInfo": {
+    "status": "N/A",
+    "uuid": "hip2m60a45",
+    "ownerInstanceId": "hic1_hic",
+    "code": "HIC",
+    "names": {
+     "code": "HIC",
+     "short": "Horsens IC",
+     "long": "Horsens IC",
+     "full": "Horsens IC",
+     "codeSite": "HIC",
+     "shortSite": "Horsens IC",
+     "fullSite": "Horsens IC",
+     "longSite": "Horsens IC"
+    },
+    "score": "N/A",
+    "icon": "https://sportality.cdn.s8y.se/team-logos/hic1_hic.svg"
+   },
+   "awayTeamInfo": {
+    "status": "N/A",
+    "uuid": "ktcu9aaala",
+    "ownerInstanceId": "bak1_bak",
+    "code": "BAK",
+    "names": {
+     "code": "BAK",
+     "short": "Bakken Bears",
+     "long": "Bakken Bears",
+     "full": "Bakken Bears",
+     "codeSite": "BAK",
+     "shortSite": "Bakken Bears",
+     "fullSite": "Bakken Bears",
+     "longSite": "Bakken Bears"
+    },
+    "score": "N/A",
+    "icon": "https://sportality.cdn.s8y.se/team-logos/bak1_bak.svg"
+   },
+   "venueInfo": {
+    "uuid": "d3mxpsbamb",
+    "name": "Forum Horsens"
+   },
+   "seriesInfo": {
+    "uuid": "m1ay3mpa4t",
+    "code": "Basketligaen",
+    "displayName": "Basketligaen"
+   },
+   "roundNumber": 0,
+   "roundLabel": ""
+  }
+ ],
+ "teamList": [
+  {
+   "uuid": "ktcu9aaala",
+   "createdAt": "2026-06-17T11:18:29.000Z",
+   "createdBy": null,
+   "deleted": false,
+   "gender": "male",
+   "graphicsLibrary": null,
+   "lastModified": "2026-11-05T16:57:40.000Z",
+   "nationality": "DK",
+   "ownerInstanceId": "bak1_bak",
+   "ownersite": null,
+   "teamCode": "BAK",
+   "series": [],
+   "sport": [],
+   "teamMedia": [],
+   "teamNames": {
+    "code": "BAK",
+    "short": "Bakken Bears",
+    "long": "Bakken Bears",
+    "full": "Bakken Bears",
+    "codeSite": "BAK",
+    "shortSite": "Bakken Bears",
+    "fullSite": "Bakken Bears",
+    "longSite": "Bakken Bears"
+   },
+   "clubName": {},
+   "teamInfo": {
+    "founded": "1954",
+    "facebook": "https://www.facebook.com/bakkenbears",
+    "instagram": "https://www.instagram.com/bakkenbears_official"
+   },
+   "teamExtIds": [
+    {
+     "id": 872,
+     "extId": "22248",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "extIds": [
+    {
+     "id": 872,
+     "extId": "22248",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "logo": "https://sportality.cdn.s8y.se/team-logos/bak1_bak.svg",
+   "socialMedia": [],
+   "displayName": "Bakken Bears"
+  },
+  {
+   "uuid": "sjbo8mmzi5",
+   "createdAt": "2026-06-17T11:18:29.000Z",
+   "createdBy": null,
+   "deleted": false,
+   "gender": "male",
+   "graphicsLibrary": null,
+   "lastModified": "2026-08-18T06:42:38.000Z",
+   "nationality": "DK",
+   "ownerInstanceId": "bka1_bka",
+   "ownersite": null,
+   "teamCode": "BKA",
+   "series": [],
+   "sport": [],
+   "teamMedia": [],
+   "teamNames": {
+    "code": "BKA",
+    "short": "BK Amager",
+    "long": "BK Amager",
+    "full": "BK Amager",
+    "codeSite": "BKA",
+    "shortSite": "BK Amager",
+    "fullSite": "BK Amager",
+    "longSite": "BK Amager"
+   },
+   "clubName": {},
+   "teamInfo": {},
+   "teamExtIds": [
+    {
+     "id": 873,
+     "extId": "67370",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    },
+    {
+     "id": 888,
+     "extId": "22243",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "extIds": [
+    {
+     "id": 873,
+     "extId": "67370",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    },
+    {
+     "id": 888,
+     "extId": "22243",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "logo": "https://sportality.cdn.s8y.se/team-logos/bka1_bka.svg",
+   "socialMedia": [],
+   "displayName": "BK Amager"
+  },
+  {
+   "uuid": "g88ivr21pw",
+   "createdAt": "2026-06-18T02:50:07.000Z",
+   "createdBy": null,
+   "deleted": false,
+   "gender": null,
+   "graphicsLibrary": null,
+   "lastModified": null,
+   "nationality": null,
+   "ownerInstanceId": "dbl1_dbl",
+   "ownersite": null,
+   "teamCode": "CPH",
+   "series": [],
+   "sport": [],
+   "teamMedia": [],
+   "teamNames": {
+    "code": "CPH",
+    "short": "Copenhagen Basketbal",
+    "long": "Copenhagen Basketball",
+    "full": "Copenhagen Basketball"
+   },
+   "clubName": {},
+   "teamInfo": null,
+   "teamExtIds": [
+    {
+     "id": 876,
+     "extId": "114933",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "extIds": [
+    {
+     "id": 876,
+     "extId": "114933",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "logo": "https://sportality.cdn.s8y.se/team-logos/dbl1_dbl.svg",
+   "socialMedia": [],
+   "displayName": "Copenhagen Basketbal"
+  },
+  {
+   "uuid": "jkemifoql3",
+   "createdAt": "2026-06-18T02:53:11.000Z",
+   "createdBy": null,
+   "deleted": false,
+   "gender": null,
+   "graphicsLibrary": null,
+   "lastModified": null,
+   "nationality": null,
+   "ownerInstanceId": "dbl1_dbl",
+   "ownersite": null,
+   "teamCode": "EBA",
+   "series": [],
+   "sport": [],
+   "teamMedia": [],
+   "teamNames": {
+    "code": "EBA",
+    "short": "EBAA",
+    "long": "EBAA",
+    "full": "EBAA"
+   },
+   "clubName": {},
+   "teamInfo": null,
+   "teamExtIds": [
+    {
+     "id": 877,
+     "extId": "97386",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "extIds": [
+    {
+     "id": 877,
+     "extId": "97386",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "logo": "https://sportality.cdn.s8y.se/team-logos/dbl1_dbl.svg",
+   "socialMedia": [],
+   "displayName": "EBAA"
+  },
+  {
+   "uuid": "hip2m60a45",
+   "createdAt": "2026-06-17T11:18:29.000Z",
+   "createdBy": null,
+   "deleted": false,
+   "gender": "male",
+   "graphicsLibrary": null,
+   "lastModified": "2026-11-05T16:58:03.000Z",
+   "nationality": "DK",
+   "ownerInstanceId": "hic1_hic",
+   "ownersite": null,
+   "teamCode": "HIC",
+   "series": [],
+   "sport": [],
+   "teamMedia": [],
+   "teamNames": {
+    "code": "HIC",
+    "short": "Horsens IC",
+    "long": "Horsens IC",
+    "full": "Horsens IC",
+    "codeSite": "HIC",
+    "shortSite": "Horsens IC",
+    "fullSite": "Horsens IC",
+    "longSite": "Horsens IC"
+   },
+   "clubName": {},
+   "teamInfo": {},
+   "teamExtIds": [
+    {
+     "id": 865,
+     "extId": "22249",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "extIds": [
+    {
+     "id": 865,
+     "extId": "22249",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "logo": "https://sportality.cdn.s8y.se/team-logos/hic1_hic.svg",
+   "socialMedia": [],
+   "displayName": "Horsens IC"
+  },
+  {
+   "uuid": "gvvuxe9ysw",
+   "createdAt": "2026-06-17T11:18:29.000Z",
+   "createdBy": null,
+   "deleted": false,
+   "gender": "male",
+   "graphicsLibrary": null,
+   "lastModified": "2026-11-05T16:58:21.000Z",
+   "nationality": "DK",
+   "ownerInstanceId": "ran1_ran",
+   "ownersite": null,
+   "teamCode": "RAN",
+   "series": [],
+   "sport": [],
+   "teamMedia": [],
+   "teamNames": {
+    "code": "RAN",
+    "short": "Randers Cimbria",
+    "long": "Randers Cimbria",
+    "full": "Randers Cimbria",
+    "codeSite": "RAN",
+    "shortSite": "Randers Cimbria",
+    "fullSite": "Randers Cimbria",
+    "longSite": "Randers Cimbria"
+   },
+   "clubName": {},
+   "teamInfo": {},
+   "teamExtIds": [
+    {
+     "id": 864,
+     "extId": "22250",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "extIds": [
+    {
+     "id": 864,
+     "extId": "22250",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "logo": "https://sportality.cdn.s8y.se/team-logos/ran1_ran.svg",
+   "socialMedia": [],
+   "displayName": "Randers Cimbria"
+  },
+  {
+   "uuid": "kgmhwo9l5d",
+   "createdAt": "2026-06-17T11:18:29.000Z",
+   "createdBy": null,
+   "deleted": false,
+   "gender": "male",
+   "graphicsLibrary": null,
+   "lastModified": "2026-11-05T16:58:37.000Z",
+   "nationality": "DK",
+   "ownerInstanceId": "sve1_sve",
+   "ownersite": null,
+   "teamCode": "SVE",
+   "series": [],
+   "sport": [],
+   "teamMedia": [],
+   "teamNames": {
+    "code": "SVE",
+    "short": "Svendborg Rabbits",
+    "long": "Svendborg Rabbits",
+    "full": "Svendborg Rabbits",
+    "codeSite": "SVE",
+    "shortSite": "Svendborg Rabbits",
+    "fullSite": "Svendborg Rabbits",
+    "longSite": "Svendborg Rabbits"
+   },
+   "clubName": {},
+   "teamInfo": {
+    "founded": "2006",
+    "facebook": "https://www.facebook.com/rabbits.dk",
+    "instagram": "https://www.instagram.com/svendborgrabbitsofficial/"
+   },
+   "teamExtIds": [
+    {
+     "id": 863,
+     "extId": "22256",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "extIds": [
+    {
+     "id": 863,
+     "extId": "22256",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "logo": "https://sportality.cdn.s8y.se/team-logos/sve1_sve.svg",
+   "socialMedia": [],
+   "displayName": "Svendborg Rabbits"
+  },
+  {
+   "uuid": "iutrlqp3ef",
+   "createdAt": "2026-06-17T11:18:29.000Z",
+   "createdBy": null,
+   "deleted": false,
+   "gender": "male",
+   "graphicsLibrary": null,
+   "lastModified": "2026-11-05T16:58:57.000Z",
+   "nationality": "DK",
+   "ownerInstanceId": "tfn1_tfn",
+   "ownersite": null,
+   "teamCode": "TFN",
+   "series": [],
+   "sport": [],
+   "teamMedia": [],
+   "teamNames": {
+    "code": "TFN",
+    "short": "Team FOG Næstved",
+    "long": "Team FOG Næstved",
+    "full": "Team FOG Næstved",
+    "codeSite": "TFN",
+    "shortSite": "Team FOG Næstved",
+    "fullSite": "Team FOG Næstved",
+    "longSite": "Team FOG Næstved"
+   },
+   "clubName": {},
+   "teamInfo": {
+    "facebook": "https://www.facebook.com/teamfog",
+    "instagram": "https://www.instagram.com/officialteamfog/?hl=da"
+   },
+   "teamExtIds": [
+    {
+     "id": 869,
+     "extId": "22255",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "extIds": [
+    {
+     "id": 869,
+     "extId": "22255",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "logo": "https://sportality.cdn.s8y.se/team-logos/tfn1_tfn.svg",
+   "socialMedia": [],
+   "displayName": "Team FOG Næstved"
+  },
+  {
+   "uuid": "ozojzoejir",
+   "createdAt": "2026-06-17T11:18:29.000Z",
+   "createdBy": null,
+   "deleted": false,
+   "gender": "male",
+   "graphicsLibrary": null,
+   "lastModified": "2026-09-14T19:10:13.000Z",
+   "nationality": "DK",
+   "ownerInstanceId": "vbh1_vbh",
+   "ownersite": null,
+   "teamCode": "VBH",
+   "series": [],
+   "sport": [],
+   "teamMedia": [],
+   "teamNames": {
+    "code": "VBH",
+    "short": "Værløse Blue Hawks",
+    "long": "Værløse Blue Hawks",
+    "full": "Værløse Blue Hawks",
+    "codeSite": "VBH",
+    "shortSite": "Værløse Blue Hawks",
+    "fullSite": "Værløse Blue Hawks",
+    "longSite": "Værløse Blue Hawks"
+   },
+   "clubName": {},
+   "teamInfo": {
+    "founded": "1972",
+    "facebook": "https://www.facebook.com/vbbk.dk",
+    "instagram": "https://www.instagram.com/vaerloesebasketballklub/"
+   },
+   "teamExtIds": [
+    {
+     "id": 868,
+     "extId": "114932",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "extIds": [
+    {
+     "id": 868,
+     "extId": "114932",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "logo": "https://sportality.cdn.s8y.se/team-logos/vbh1_vbh.svg",
+   "socialMedia": [],
+   "displayName": "Værløse Blue Hawks"
+  },
+  {
+   "uuid": "hdeb1ri5ti",
+   "createdAt": "2026-06-18T02:50:07.000Z",
+   "createdBy": null,
+   "deleted": false,
+   "gender": null,
+   "graphicsLibrary": null,
+   "lastModified": null,
+   "nationality": null,
+   "ownerInstanceId": "bms1_bms",
+   "ownersite": null,
+   "teamCode": "Wol",
+   "series": [],
+   "sport": [],
+   "teamMedia": [],
+   "teamNames": {
+    "code": "Wol",
+    "short": "Wolfpack",
+    "long": "BMS Herlev Wolfpack",
+    "full": "BMS Herlev Wolfpack"
+   },
+   "clubName": {},
+   "teamInfo": null,
+   "teamExtIds": [
+    {
+     "id": 875,
+     "extId": "67378",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "extIds": [
+    {
+     "id": 875,
+     "extId": "67378",
+     "locked": false,
+     "extIdType": {
+      "uuid": "552a-c2beuydsj",
+      "code": "genius-basketball",
+      "createdAt": null,
+      "createdBy": "dbl1_dbl",
+      "deleted": false,
+      "lastModified": null,
+      "visible": true,
+      "name": "Genius Sports Basketball"
+     }
+    }
+   ],
+   "logo": "https://sportality.cdn.s8y.se/team-logos/bms1_bms.svg",
+   "socialMedia": [],
+   "displayName": "Wolfpack"
+  }
+ ],
+ "ssgtUuid": "umw6kkn15d"
+}

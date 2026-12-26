@@ -356,5 +356,480 @@
   "source": "record",
   "fixture": "cap/player_4807_25_1.json",
   "rows": 3
+ },
+ "game_47_24_2": {
+  "short": "game",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_47_24_2.html",
+  "want": {
+   "game_no": 47,
+   "sez": 24,
+   "lea": 2
+  },
+  "rows": 1
+ },
+ "periods_47_24_2": {
+  "short": "periods",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_47_24_2.html",
+  "want": {
+   "game_no": 47,
+   "sez": 24,
+   "lea": 2
+  },
+  "rows": 6
+ },
+ "box_players_47_24_2": {
+  "short": "box_players",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_47_24_2.html",
+  "want": {
+   "game_no": 47,
+   "sez": 24,
+   "lea": 2
+  },
+  "rows": 23
+ },
+ "box_teams_47_24_2": {
+  "short": "box_teams",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_47_24_2.html",
+  "want": {
+   "game_no": 47,
+   "sez": 24,
+   "lea": 2
+  },
+  "rows": 2
+ },
+ "pbp_47_24_2": {
+  "short": "pbp",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_47_24_2.html",
+  "want": {
+   "game_no": 47,
+   "sez": 24,
+   "lea": 2
+  },
+  "rows": 20
+ },
+ "game_15_25_2": {
+  "short": "game",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_15_25_2.html",
+  "want": {
+   "game_no": 15,
+   "sez": 25,
+   "lea": 2
+  },
+  "rows": 1
+ },
+ "periods_15_25_2": {
+  "short": "periods",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_15_25_2.html",
+  "want": {
+   "game_no": 15,
+   "sez": 25,
+   "lea": 2
+  },
+  "rows": 4
+ },
+ "box_players_15_25_2": {
+  "short": "box_players",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_15_25_2.html",
+  "want": {
+   "game_no": 15,
+   "sez": 25,
+   "lea": 2
+  },
+  "rows": 22
+ },
+ "box_teams_15_25_2": {
+  "short": "box_teams",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_15_25_2.html",
+  "want": {
+   "game_no": 15,
+   "sez": 25,
+   "lea": 2
+  },
+  "rows": 2
+ },
+ "pbp_15_25_2": {
+  "short": "pbp",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_15_25_2.html",
+  "want": {
+   "game_no": 15,
+   "sez": 25,
+   "lea": 2
+  },
+  "rows": 0
+ },
+ "game_36_17_2": {
+  "short": "game",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_36_17_2.html",
+  "want": {
+   "game_no": 36,
+   "sez": 17,
+   "lea": 2
+  },
+  "rows": 1
+ },
+ "periods_36_17_2": {
+  "short": "periods",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_36_17_2.html",
+  "want": {
+   "game_no": 36,
+   "sez": 17,
+   "lea": 2
+  },
+  "rows": 7
+ },
+ "box_players_36_17_2": {
+  "short": "box_players",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_36_17_2.html",
+  "want": {
+   "game_no": 36,
+   "sez": 17,
+   "lea": 2
+  },
+  "rows": 23
+ },
+ "box_teams_36_17_2": {
+  "short": "box_teams",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_36_17_2.html",
+  "want": {
+   "game_no": 36,
+   "sez": 17,
+   "lea": 2
+  },
+  "rows": 2
+ },
+ "pbp_36_17_2": {
+  "short": "pbp",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_36_17_2.html",
+  "want": {
+   "game_no": 36,
+   "sez": 17,
+   "lea": 2
+  },
+  "rows": 0
+ },
+ "game_4_23_2": {
+  "short": "game",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_4_23_2.html",
+  "want": {
+   "game_no": 4,
+   "sez": 23,
+   "lea": 2
+  },
+  "rows": 1
+ },
+ "periods_4_23_2": {
+  "short": "periods",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_4_23_2.html",
+  "want": {
+   "game_no": 4,
+   "sez": 23,
+   "lea": 2
+  },
+  "rows": 5
+ },
+ "box_players_4_23_2": {
+  "short": "box_players",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_4_23_2.html",
+  "want": {
+   "game_no": 4,
+   "sez": 23,
+   "lea": 2
+  },
+  "rows": 23
+ },
+ "box_teams_4_23_2": {
+  "short": "box_teams",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_4_23_2.html",
+  "want": {
+   "game_no": 4,
+   "sez": 23,
+   "lea": 2
+  },
+  "rows": 2
+ },
+ "pbp_4_23_2": {
+  "short": "pbp",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_4_23_2.html",
+  "want": {
+   "game_no": 4,
+   "sez": 23,
+   "lea": 2
+  },
+  "rows": 0
+ },
+ "game_79_25_1": {
+  "short": "game",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_79_25_1.html",
+  "want": {
+   "game_no": 79,
+   "sez": 25,
+   "lea": 1
+  },
+  "rows": 1
+ },
+ "periods_79_25_1": {
+  "short": "periods",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_79_25_1.html",
+  "want": {
+   "game_no": 79,
+   "sez": 25,
+   "lea": 1
+  },
+  "rows": 4
+ },
+ "box_players_79_25_1": {
+  "short": "box_players",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_79_25_1.html",
+  "want": {
+   "game_no": 79,
+   "sez": 25,
+   "lea": 1
+  },
+  "rows": 4
+ },
+ "box_teams_79_25_1": {
+  "short": "box_teams",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_79_25_1.html",
+  "want": {
+   "game_no": 79,
+   "sez": 25,
+   "lea": 1
+  },
+  "rows": 2
+ },
+ "pbp_79_25_1": {
+  "short": "pbp",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_79_25_1.html",
+  "want": {
+   "game_no": 79,
+   "sez": 25,
+   "lea": 1
+  },
+  "rows": 101
+ },
+ "game_90_26_1": {
+  "short": "game",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_90_26_1.html",
+  "want": {
+   "game_no": 90,
+   "sez": 26,
+   "lea": 1
+  },
+  "rows": 1
+ },
+ "periods_90_26_1": {
+  "short": "periods",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_90_26_1.html",
+  "want": {
+   "game_no": 90,
+   "sez": 26,
+   "lea": 1
+  },
+  "rows": 4
+ },
+ "box_players_90_26_1": {
+  "short": "box_players",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_90_26_1.html",
+  "want": {
+   "game_no": 90,
+   "sez": 26,
+   "lea": 1
+  },
+  "rows": 4
+ },
+ "box_teams_90_26_1": {
+  "short": "box_teams",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_90_26_1.html",
+  "want": {
+   "game_no": 90,
+   "sez": 26,
+   "lea": 1
+  },
+  "rows": 2
+ },
+ "pbp_90_26_1": {
+  "short": "pbp",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_90_26_1.html",
+  "want": {
+   "game_no": 90,
+   "sez": 26,
+   "lea": 1
+  },
+  "rows": 93
+ },
+ "game_30_23_2": {
+  "short": "game",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_30_23_2.html",
+  "want": {
+   "game_no": 30,
+   "sez": 23,
+   "lea": 2
+  },
+  "rows": 1
+ },
+ "periods_30_23_2": {
+  "short": "periods",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_30_23_2.html",
+  "want": {
+   "game_no": 30,
+   "sez": 23,
+   "lea": 2
+  },
+  "rows": 4
+ },
+ "box_players_30_23_2": {
+  "short": "box_players",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_30_23_2.html",
+  "want": {
+   "game_no": 30,
+   "sez": 23,
+   "lea": 2
+  },
+  "rows": 4
+ },
+ "box_teams_30_23_2": {
+  "short": "box_teams",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_30_23_2.html",
+  "want": {
+   "game_no": 30,
+   "sez": 23,
+   "lea": 2
+  },
+  "rows": 2
+ },
+ "pbp_30_23_2": {
+  "short": "pbp",
+  "source": "html",
+  "kind": "match",
+  "fixture": "match_30_23_2.html",
+  "want": {
+   "game_no": 30,
+   "sez": 23,
+   "lea": 2
+  },
+  "rows": 16
+ },
+ "calendar_19_1": {
+  "short": "calendar",
+  "source": "html",
+  "kind": "calendar",
+  "fixture": "calendar_19_1.html",
+  "want": {
+   "sez": 19,
+   "lea": 1
+  },
+  "rows": 8
+ },
+ "calendar_19_2": {
+  "short": "calendar",
+  "source": "html",
+  "kind": "calendar",
+  "fixture": "calendar_19_2.html",
+  "want": {
+   "sez": 19,
+   "lea": 2
+  },
+  "rows": 2
+ },
+ "calendar_20_1": {
+  "short": "calendar",
+  "source": "html",
+  "kind": "calendar",
+  "fixture": "calendar_20_1.html",
+  "want": {
+   "sez": 20,
+   "lea": 1
+  },
+  "rows": 4
+ },
+ "standings_19_1": {
+  "short": "standings",
+  "source": "html",
+  "kind": "standings",
+  "fixture": "standings_19_1.html",
+  "want": {
+   "sez": 19,
+   "lea": 1
+  },
+  "rows": 12
+ },
+ "standings_17_2": {
+  "short": "standings",
+  "source": "html",
+  "kind": "standings",
+  "fixture": "standings_17_2.html",
+  "want": {
+   "sez": 17,
+   "lea": 2
+  },
+  "rows": 12
  }
 }

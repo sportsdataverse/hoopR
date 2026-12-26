@@ -4,14 +4,19 @@
 \alias{lba_calendar}
 \title{\strong{Get LBA Calendar}}
 \usage{
-lba_calendar(championship_id, round = NULL)
+lba_calendar(championship_id, round = NULL, stage = NULL)
 }
 \arguments{
 \item{championship_id}{(required) Championship id (championship_id in lba_championships): one season AND one
 phase.}
 
-\item{round}{Round number (day_serial, 1, 2, ...). Omitted = the current round (the last played for a finished
-championship).}
+\item{round}{Round number (\code{day_serial}; 1, 2, ..., and 2001 = quarterfinals game 1, 3001 = semifinals game 1,
+4001 = finals game 1 in the playoffs). Omitted = the current round. A finished championship has none
+(\code{hoopR_no_data}, which lists the rounds and stages). The 2023-24 playoffs number the games of every stage from
+1, so a round needs its stage there (\code{hoopR_asset_fetch} without).}
+
+\item{stage}{Stage of the playoffs: 5 = quarterfinals, 6 = semifinals, 7 = finals. Without a round: all of its
+games. Omitted: the round alone decides, and a round that several stages share needs a stage.}
 }
 \value{
 A \code{hoopR_data} tibble with one row per game.
@@ -20,9 +25,10 @@ Its columns are listed in \link{return_columns}
 \href{https://hoopR.sportsdataverse.org/articles/return-columns.html}{return columns} article.
 }
 \description{
-Games of one round of a championship: teams, score, venue, referees and broadcasters.
+Games of one round of a championship, or of one stage of its playoffs: teams, score, venue, referees and
+broadcasters.
 
-Endpoint: \verb{GET https://www.legabasket.it/api/championships/get-championships-calendar-by-id} (\verb{id=<championship_id>&d=<round>})
+Endpoint: \verb{GET https://www.legabasket.it/api/championships/get-championships-calendar-by-id} (\verb{id=<championship_id>&d=<round>&ph_id=<stage>})
 }
 \details{
 Source, terms of use, request pacing, seasons, ids, coverage and error classes of this family: see the notes in \code{\link[=lba_championships]{lba_championships()}}.
