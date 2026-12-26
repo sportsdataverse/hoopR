@@ -208,6 +208,10 @@
   rec
 }
 
+#' A page's document. The bytes, never the string: `read_html()` opens a string without `<` as a file or URL.
+#' @noRd
+.bleague_dom <- function(html) rvest::read_html(charToRaw(enc2utf8(html)), encoding = "UTF-8")
+
 #' The object a game_detail page assigns to `_contexts_s3id.data` (sportsdataverse-py `_embed_context`).
 #' @noRd
 .bleague_embed_context <- function(html) {
@@ -424,7 +428,7 @@
 #' One game day of one competition and division (sportsdataverse-py `_schedule_record`). Fails closed.
 #' @noRd
 .bleague_schedule_record <- function(html, tab, year, event, mon, day, call) {
-  root <- rvest::read_html(html)
+  root <- .bleague_dom(html)
   .bleague_check("active tab", .bleague_active_tabs(root), as.character(tab))
   .bleague_check("selected year", .bleague_selected(root, "year"), as.character(year))
   # A page for an event not held that season lists the season's events and selects none. A blank list, or a page cut in
@@ -554,7 +558,7 @@
 #' Standings of one season and division (sportsdataverse-py `_standings_record`). Fails closed.
 #' @noRd
 .bleague_standings_record <- function(html, year, tab) {
-  root <- rvest::read_html(html)
+  root <- .bleague_dom(html)
   .bleague_check("active tab", .bleague_active_tabs(root), as.character(tab))
   .bleague_check("selected year", .bleague_selected(root, paste0("year-b", tab)), as.character(year))
   rows <- list()

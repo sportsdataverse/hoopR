@@ -444,7 +444,8 @@ test_that("vendor statuses follow the vocabulary; 500 is not retried; [] and emp
 test_that("non-JSON, wrong-shape and off-host vendor answers are refused", {
   shots <- paste0("/v1/chart-data/id/", PL_UUID)
   for (case in list(list(list(body = "<html>", type = "text/html"), "not JSON"),
-                    list(list(body = "not json{", type = JSON), "not JSON"),
+                    list(list(body = "not json{", type = JSON), "non-JSON body"),
+                    list(list(body = '{"code":500,"message":"no"}', type = JSON), "2xx error envelope"),
                     list(list(body = "{}", type = JSON), "one-element list"),
                     list(list(body = "[1]", type = JSON), "one-element list"),
                     list(list(body = "[{}]", type = JSON, url = "https://example.com/v1"), "off the Preciser host"))) {

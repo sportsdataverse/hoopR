@@ -1545,9 +1545,7 @@ names(.PLEAGUE_OBSERVED)[names(.PLEAGUE_OBSERVED) == " "] <- ""
   if (!grepl("json", tolower(httr2::resp_header(resp, "content-type", default = "")), fixed = TRUE)) {
     .abort_asset_fetch("{where} answered a body that is not JSON", call = call)
   }
-  body <- tryCatch(jsonlite::parse_json(.intl_body_text(resp), simplifyVector = FALSE), error = function(e) {
-    .abort_asset_fetch("{where} answered a body that is not JSON", parent = e, call = call)
-  })
+  body <- .intl_json(.intl_body_text(resp), where = where, call = call)
   if (.pleague_is_arr(body) && !length(body)) {
     .abort_no_data("{where}: the vendor answered [] (an unknown uuid, or a game with no data)", call = call)
   }
