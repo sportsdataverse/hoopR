@@ -17,9 +17,10 @@ acb_competition_rounds(competition_ids = NULL)
 
 - competition_ids:
 
-  (default `NULL`) Competition id (1, 2, 3, 10) or a list of ids for
-  several. Omitted = the API's default competition. One or more whole
-  numbers (a vector repeats `competitionIds` in the query).
+  (default `NULL`) Competition id: 1 Liga Endesa, 2 Copa del Rey, 3
+  Supercopa Endesa, 10 Minicopa Endesa (youth), or a vector of ids for
+  several (it repeats `competitionIds` in the query). Omitted = the Liga
+  (1): without an id the API answers an empty list.
 
 ## Value
 
@@ -47,8 +48,22 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(acb_competition_rounds())
-#> Error in acb_competition_rounds() : 
-#>   api2.acb.com/api/matchdata/Menu/competition-data: the answer holds no
-#> rows (competitions is empty).
+#> ── ACB Competition Rounds from api2.acb.com ───────────────────── hoopR 3.2.0 ──
+#> ℹ Data updated: 2026-12-26 12:56:21 UTC
+#> # A tibble: 1,987 × 7
+#>    competition_id edition_id season round_id round_number subphase_id
+#>             <int>      <int>  <int>    <int>        <int>       <int>
+#>  1              1         48   1984      914            1          NA
+#>  2              1         48   1984      915            2          NA
+#>  3              1         48   1984      916            3          NA
+#>  4              1         48   1984      917            4          NA
+#>  5              1         48   1984      918            5          NA
+#>  6              1         48   1984      919            6          NA
+#>  7              1         48   1984      920            7          NA
+#>  8              1         48   1984      921            8          NA
+#>  9              1         48   1984      922            9          NA
+#> 10              1         48   1984      923           10          NA
+#> # ℹ 1,977 more rows
+#> # ℹ 1 more variable: subphase_number <int>
 # }
 ```

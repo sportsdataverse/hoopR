@@ -50,12 +50,12 @@ lists every function in this family.
 # \donttest{
   try(vtb_league_seasons(league_slug = "vtb"))
 #> ── VTB League Seasons from api.vtb-league.com ─────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 11:32:25 UTC
+#> ℹ Data updated: 2026-12-26 13:10:54 UTC
 #> # A tibble: 3 × 5
-#>   season league is_current season_name                             season_abbrev
-#>    <int> <chr>  <lgl>      <chr>                                   <chr>        
-#> 1   2027 vtb    TRUE       "{\"ru\": \"Сезон 2026/2027\", \"en\":… "{\"ru\": \"…
-#> 2   2026 vtb    FALSE      "{\"ru\": \"Сезон 2025/2026\", \"en\":… "{\"ru\": \"…
-#> 3   2025 vtb    FALSE      "{\"ru\": \"Сезон 2024/2025\", \"en\":… "{\"ru\": \"…
+#>   season league is_current season_name      season_abbrev
+#>    <int> <chr>  <lgl>      <chr>            <chr>        
+#> 1   2027 vtb    TRUE       Season 2026/2027 26/27        
+#> 2   2026 vtb    FALSE      Season 2025/2026 25/26        
+#> 3   2025 vtb    FALSE      Season 2024/2025 24/25        
 # }
 ```

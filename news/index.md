@@ -151,6 +151,48 @@ in full in the sections below.
   not an error. For what a request needs first (the Atrium season list,
   the FEB token page, the SCB key page, the BNXT game lookup) it stays
   an error.
+- One odd value in the answer of a league site no longer empties or
+  shifts a table:
+  - In the plays, box scores and lineups of `fiba_*()`, the plays of
+    [`nbl_rosetta_match_pbp()`](https://hoopR.sportsdataverse.org/reference/nbl_rosetta_match_pbp.md)
+    and the tables of `vtb_*()`, `lba_*()` and `kzs_*()`, a list or
+    object where a plain value belongs is `NA`, with a warning that
+    names the game when the table is of one game. In the FIBA functions
+    such a list could move the values below it to another row. Lists
+    nested in a flattened record stay JSON text.
+  - [`nbl_rosetta_match_pbp()`](https://hoopR.sportsdataverse.org/reference/nbl_rosetta_match_pbp.md)
+    reads an `action_id` sent as `"5"`, `"5.0"` or `5.0` as 5, counts
+    plays that differ only in that as one, reads a period sent as
+    `"1.0"`, and reads a home team sent as its id alone. An `action_id`
+    that is no whole number is `NA`, with a warning.
+  - [`vtb_infobasket_pbp()`](https://hoopR.sportsdataverse.org/reference/vtb_infobasket_pbp.md)
+    and
+    [`vtb_infobasket_game_staff()`](https://hoopR.sportsdataverse.org/reference/vtb_infobasket_game_staff.md)
+    find the player and the team when the feed sends ids as text or with
+    decimals (`"12"`, `"12.0"`, `12.0`).
+  - In the FIBA functions a count sent as text with a decimal (`"12.0"`)
+    is that whole number. An id sent that way is still `NA`.
+  - When reading a body fails in `aba_*()`, `acb_*()`, `fiba_*()`,
+    `nbl_rosetta_*()`, `sportpress_*()` or `tbf_*()`, the frame with
+    zero rows now comes with a warning.
+  - [`nbl_rosetta_next_matches()`](https://hoopR.sportsdataverse.org/reference/nbl_rosetta_next_matches.md)
+    gives the division and conference of an NBL1 team by name
+    (`"South Men"`) instead of as JSON text.
+- [`vtb_league_seasons()`](https://hoopR.sportsdataverse.org/reference/vtb_league_seasons.md)
+  gives the English season name and abbreviation as text again. The
+  league’s API now sends each in Russian and English, and the columns
+  held the JSON text of both.
+- [`acb_competition_current()`](https://hoopR.sportsdataverse.org/reference/acb_competition_current.md),
+  [`acb_competition_editions()`](https://hoopR.sportsdataverse.org/reference/acb_competition_editions.md),
+  [`acb_competition_rounds()`](https://hoopR.sportsdataverse.org/reference/acb_competition_rounds.md)
+  and
+  [`acb_competition_weeks()`](https://hoopR.sportsdataverse.org/reference/acb_competition_weeks.md)
+  return the Liga when no `competition_ids` is given. ACB’s API answers
+  an empty list without an id, so they returned nothing by default.
+- The Genius league functions ask again for a game whose page named no
+  competition, instead of refusing it for an hour, and `sportpress_*()`
+  for a finished game that came without its competition, instead of
+  refusing it for the session.
 - A bot-check page is refused at once (`hoopR_asset_fetch`), under any
   HTTP status, instead of being asked for again.
 - The international parsers name each JSON field once per session

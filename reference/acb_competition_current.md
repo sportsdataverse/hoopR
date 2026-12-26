@@ -17,9 +17,10 @@ acb_competition_current(competition_ids = NULL)
 
 - competition_ids:
 
-  (default `NULL`) Competition id (1, 2, 3, 10) or a list of ids for
-  several. Omitted = the API's default competition. One or more whole
-  numbers (a vector repeats `competitionIds` in the query).
+  (default `NULL`) Competition id: 1 Liga Endesa, 2 Copa del Rey, 3
+  Supercopa Endesa, 10 Minicopa Endesa (youth), or a vector of ids for
+  several (it repeats `competitionIds` in the query). Omitted = the Liga
+  (1): without an id the API answers an empty list.
 
 ## Value
 
@@ -47,8 +48,15 @@ lists every function in this family.
 ``` r
 # \donttest{
   try(acb_competition_current())
-#> Error in acb_competition_current() : 
-#>   api2.acb.com/api/matchdata/Menu/competition-data: the answer holds no
-#> rows (competitions is empty).
+#> ── ACB Competition Current from api2.acb.com ──────────────────── hoopR 3.2.0 ──
+#> ℹ Data updated: 2026-12-26 12:56:19 UTC
+#> # A tibble: 1 × 17
+#>   competition_id edition_id season week_id round_id match_grouping match_id
+#>            <int>      <int>  <int>   <int>    <int> <chr>             <int>
+#> 1              1         91   2027    3000     6028 round            105492
+#> # ℹ 10 more variables: status <chr>, start <dttm>, home_team_id <int>,
+#> #   home_club_id <int>, home_team <chr>, home_team_abbr <chr>,
+#> #   away_team_id <int>, away_club_id <int>, away_team <chr>,
+#> #   away_team_abbr <chr>
 # }
 ```

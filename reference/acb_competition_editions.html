@@ -143,8 +143,9 @@ competition (the Liga is <code>Liga Nacional</code> here).</p>
 
 
 <dl><dt id="arg-competition-ids">competition_ids<a class="anchor" aria-label="anchor" href="#arg-competition-ids"></a></dt>
-<dd><p>(default <code>NULL</code>) Competition id (1, 2, 3, 10) or a list of ids for several. Omitted =
-the API's default competition. One or more whole numbers (a vector repeats <code>competitionIds</code> in the query).</p></dd>
+<dd><p>(default <code>NULL</code>) Competition id: 1 Liga Endesa, 2 Copa del Rey, 3 Supercopa Endesa, 10
+Minicopa Endesa (youth), or a vector of ids for several (it repeats <code>competitionIds</code> in the query). Omitted =
+the Liga (1): without an id the API answers an empty list.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -167,9 +168,23 @@ Its columns are listed in <a href="return_columns.html">return_columns</a>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">acb_competition_editions</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Error in acb_competition_editions() : </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   api2.acb.com/api/matchdata/Menu/competition-data: the answer holds no</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> rows (competitions is empty).</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ── ACB Competition Editions from api2.acb.com ─────────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Data updated: <span style="color: #00BB00;">2026-12-26 12:56:20 UTC</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 44 × 7</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    competition_id competition_name edition_id season_start_year season n_rounds</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>              1 Liga Nacional            48              <span style="text-decoration: underline;">1</span>983   <span style="text-decoration: underline;">1</span>984       40</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>              1 Liga Nacional            49              <span style="text-decoration: underline;">1</span>984   <span style="text-decoration: underline;">1</span>985       40</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>              1 Liga Nacional            50              <span style="text-decoration: underline;">1</span>985   <span style="text-decoration: underline;">1</span>986       40</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>              1 Liga Nacional            51              <span style="text-decoration: underline;">1</span>986   <span style="text-decoration: underline;">1</span>987       42</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>              1 Liga Nacional            52              <span style="text-decoration: underline;">1</span>987   <span style="text-decoration: underline;">1</span>988       45</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>              1 Liga Nacional            53              <span style="text-decoration: underline;">1</span>988   <span style="text-decoration: underline;">1</span>989       53</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>              1 Liga Nacional            54              <span style="text-decoration: underline;">1</span>989   <span style="text-decoration: underline;">1</span>990       47</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>              1 Liga Nacional            55              <span style="text-decoration: underline;">1</span>990   <span style="text-decoration: underline;">1</span>991       49</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>              1 Liga Nacional            56              <span style="text-decoration: underline;">1</span>991   <span style="text-decoration: underline;">1</span>992       51</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>              1 Liga Nacional            57              <span style="text-decoration: underline;">1</span>992   <span style="text-decoration: underline;">1</span>993       48</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 34 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 1 more variable: n_weeks &lt;int&gt;</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

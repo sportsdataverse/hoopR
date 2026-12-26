@@ -99,7 +99,7 @@ Other CBD Stats Functions:
 ``` r
 # \donttest{
   try(cbbd_stats_player_summary(season = 2025, team = "Duke"))
-#> ✖ 2026-12-26 11:19:25.004092: Invalid arguments or no player season summary available!
+#> ✖ 2026-12-26 12:57:31.662517: Invalid arguments or no player season summary available!
 #> ✖ Args: season = 2025, athlete_id = NULL, team = "Duke", conference = NULL, position = NULL, min_minutes = NULL, min_attempts = NULL, cursor = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
