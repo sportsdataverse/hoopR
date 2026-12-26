@@ -161,6 +161,7 @@ test_that("an empty or malformed payload parses to a zero-row frame with the doc
   expect_setequal(names(.cba_routes), names(.cba_dtypes))
   for (short in names(.cba_dtypes)) {
     for (payload in list(list(), stats::setNames(list(), character()), NULL, "x", list(1L, "a"),
+                         list(stats::setNames(list(), character())), # a list of one empty record
                          list(records = list(), total = 0L))) {
       out <- .cba_frame(short, payload)
       expect_identical(nrow(out), 0L, label = short)
