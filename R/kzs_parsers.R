@@ -210,8 +210,9 @@
   rows <- Filter(length, rows)
   cols <- unique(unlist(lapply(rows, names), use.names = FALSE))
   out <- list()
+  page <- .intl_page(rows)
   for (col in cols) {
-    cells <- lapply(rows, function(r) if (col %in% names(r)) r[[col]] else NA)
+    cells <- lapply(.intl_plain(lapply(rows, `[[`, col), col, page), function(v) v %||% NA)
     present <- Filter(function(v) !is.na(v), cells)
     is_id <- grepl(.KZS_ID_COL, col)
     if (!length(present)) {

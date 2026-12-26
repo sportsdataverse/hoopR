@@ -235,12 +235,12 @@
 .acb_emit <- function(short, pairs) {
   ft <- .acb_fields[[short]]
   src <- which(!is.na(ft$path))
-  rows <- tryCatch(lapply(pairs, function(p) {
+  rows <- .intl_rows(lapply(pairs, function(p) {
     row <- list()
     for (j in src) row[ft$col[[j]]] <- list(.acb_cast(ft$type[[j]], .acb_dig(p$rec, ft$path[[j]])))
     for (n in names(p$ctx)) row[n] <- list(p$ctx[[n]])
     row
-  }), error = function(e) list())
+  }), paste0("acb_", short))
   cols <- lapply(seq_along(ft$col), function(j) {
     .acb_column(lapply(rows, function(r) r[[ft$col[[j]]]]), ft$type[[j]])
   })
@@ -251,7 +251,7 @@
 #' Parse a stamped body into the `short` frame; an odd body is a zero-row frame, never an error.
 #' @noRd
 .acb_parse <- function(short, raw) {
-  pairs <- tryCatch(.ACB_EXTRACT()[[short]](raw), error = function(e) list())
+  pairs <- .intl_rows(.ACB_EXTRACT()[[short]](raw), paste0("acb_", short))
   .acb_emit(short, pairs)
 }
 

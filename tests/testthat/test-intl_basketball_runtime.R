@@ -381,3 +381,58 @@ test_that("full-width digits read as ASCII, as sdv-py's \\d and int() do", {
   expect_identical(c(.genius_int("\uff11\uff12"), .genius_seconds("\uff11\uff12:\uff10\uff15"), .tbf_i("\uff11\uff12"), .tbf_score("3-\uff11\uff12", 2L)),
                    c(12L, 725L, 12L, 12L))
 })
+
+test_that("text from a page is shown in a message, never run", {
+  withr::local_options(hoopR.ran = NULL)
+  page <- "{options(hoopR.ran = TRUE)} {.val {options(hoopR.ran = TRUE)}}"
+  for (abort in list(.abort_no_data, .abort_asset_fetch, .abort_bad_request)) {
+    e <- expect_error(abort("the body says {page} and {.val {page}}"), class = "hoopR_error")
+    expect_match(conditionMessage(e), "options(hoopR.ran", fixed = TRUE)
+  }
+  expect_warning(.intl_plain(list(1L, list(2L)), page), "options(hoopR.ran", fixed = TRUE)
+  expect_warning(.intl_rows(stop(page), page), "options(hoopR.ran", fixed = TRUE)
+  expect_null(getOption("hoopR.ran"))
+})
+
+test_that("a list among plain values is NA and shifts no other row", {
+  col <- function(...) .fiba_frame(lapply(list(...), function(v) list(a = v)))$a
+  expect_warning(x <- col(1L, list(7L, 8L), 3L), "a list or object in a")
+  expect_identical(x, c(1L, NA, 3L))
+  expect_warning(x <- col("a", list(), list(b = 1), "c"), "a list or object in a")
+  expect_identical(x, c("a", NA, NA, "c"))
+  expect_warning(x <- col("a", c("7", "8"), "c"), "a list or object in a") # a list made text before it gets here
+  expect_identical(x, c("a", NA, "c"))
+  # the warning names a game only when all rows are of that game
+  expect_identical(.intl_page(list(list(game_id = 1e5), list(a = 1L), list(game_id = 1e5))), "game_id 100000: ")
+  expect_identical(.intl_page(list(list(game_id = 1L), list(game_id = 2L))), "")
+  expect_identical(.intl_page(list()), "")
+  expect_no_warning(col(1L, NULL, 3L))
+})
+
+test_that("a body that can't be read is an empty table with a warning", {
+  expect_warning(x <- .intl_rows(stop("odd"), "some_table"), "some_table: the body could not be read.*odd")
+  expect_identical(x, list())
+  local_mocked_bindings(.nbl_match_of = function(...) stop("odd"), .fiba_pbp_rows = function(...) stop("odd"))
+  expect_warning(x <- .nbl_rosetta_parse(list(), "match_pbp"), "nbl_rosetta_match_pbp: the body")
+  expect_identical(nrow(x), 0L)
+  expect_warning(x <- .fiba_gamepage_parse("pbp", list()), "fiba_gamepage_pbp: the body")
+  expect_identical(nrow(x), 0L)
+  local_mocked_bindings(.fiba_gdap_shaper = function(...) stop("odd"), .tbf_row_builders = list(list = function(...) stop("odd")))
+  expect_warning(x <- .fiba_gdap_parse("schedule", list()), "fiba_gdap_schedule: the body")
+  expect_identical(nrow(x), 0L)
+  expect_warning(x <- .tbf_parse("team_games", list()), "tbf_team_games: the body")
+  expect_identical(nrow(x), 0L)
+})
+
+test_that("an ABA, ACB or BNXT body that can't be read is an empty table with a warning", {
+  local_mocked_bindings(
+    .aba_rows = function(...) stop("odd"), .ACB_EXTRACT = function() list(standings = function(...) stop("odd")),
+    .SPORTPRESS_ITEMS = list(schedule = function(...) stop("odd"))
+  )
+  expect_warning(x <- .aba_parse("schedule", list()), "aba_schedule: the body could not be read.*odd")
+  expect_identical(nrow(x), 0L)
+  expect_warning(x <- .acb_parse("standings", list()), "acb_standings: the body could not be read.*odd")
+  expect_identical(nrow(x), 0L)
+  expect_warning(x <- .sportpress_parse("schedule", list(), "x"), "sportpress_schedule: the body could not be read.*odd")
+  expect_identical(nrow(x), 0L)
+})

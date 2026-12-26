@@ -456,3 +456,11 @@ test_that("live: the seasons list is the 39 seasons the runtime maps", {
   expect_setequal(df$season_id, unname(.KZS_SEASON_IDS))
   expect_identical(df$season[match(26L, df$season_id)], 2026L)
 })
+
+test_that("a list among plain values is NA with a warning and changes no other row", {
+  col <- function(...) .kzs_frame(lapply(list(...), function(v) list(match_id = 5L, points = v)), "box_score")$points
+  expect_warning(x <- col(1L, list(7L, 8L), 3L), "^match_id 5: a list or object in points")
+  expect_identical(as.integer(x), c(1L, NA, 3L))
+  expect_warning(x <- col(1L, list(), 3L), "a list or object in points")
+  expect_identical(as.integer(x), c(1L, NA, 3L))
+})

@@ -1329,7 +1329,7 @@
 #' A malformed record is a typed zero-row tibble, never an error.
 #' @noRd
 .aba_parse <- function(short, raw) {
-  rows <- tryCatch(.aba_rows(short, raw), error = function(e) list())
+  rows <- .intl_rows(.aba_rows(short, raw), paste0("aba_", short))
   odds <- if (short == "pbp") tryCatch(.aba_pbp_odds(raw), error = function(e) NULL)
   if (!is.null(odds)) { # outside the tryCatch: with options(warn = 2) it must stop, not empty the table
     cli::cli_warn(c(

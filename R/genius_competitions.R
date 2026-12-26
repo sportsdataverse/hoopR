@@ -121,6 +121,7 @@
   }
   name <- rec$competition_name
   if (!(is.character(name) && length(name) == 1L && !is.na(name) && nzchar(trimws(name)))) {
+    rm(list = intersect(paste("genius-u", org, match_id, sep = "|"), ls(.genius_cache)), envir = .genius_cache) # ask again
     msg <- paste0("match ", match_id, ": the ", shell, " shell names no competition, so it cannot be checked as a ",
                   label, " game; ", unchecked)
     .abort_asset_fetch("{msg}", call = call)

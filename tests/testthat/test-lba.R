@@ -496,3 +496,13 @@ test_that("live: one game and one round of the 2026-27 Serie A answer at parity 
   expect_true(all(box$game_id == 25602L))
   expect_identical(unique(box$season), 2027L)
 })
+
+test_that("a list among plain values is NA with a warning and changes no other row", {
+  col <- function(...) .lba_frame(lapply(list(...), function(v) list(game_id = 5L, points = v)), "box_score")$points
+  for (odd in list(list(7L, 8L), list(7L), list())) {
+    expect_warning(x <- col(1L, odd, 3L), "^game_id 5: a list or object in points")
+    expect_identical(as.integer(x), c(1L, NA, 3L))
+    expect_warning(x <- col("a", odd, "c"), "a list or object in points")
+    expect_identical(x, c("a", NA, "c"))
+  }
+})
