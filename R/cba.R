@@ -1,6 +1,6 @@
 # cba.R -- CBA (Chinese Basketball Association) wrappers over data-server.cbaleague.com, at parity
-# with sportsdataverse-py sportsdataverse/basketball/cba (origin/main e3d232e). 27 wrappers: 12 GET routes and 15
-# POST routes sent with a JSON body, exactly as sportsdataverse-py sends them. Transport, decryption and refusals:
+# with sportsdataverse-py sportsdataverse/basketball/cba (origin/main 7dec447). 27 wrappers, one GET
+# route each, sent exactly as sportsdataverse-py sends them. Transport, decryption and refusals:
 # R/cba_runtime.R; frames: R/cba_parsers.R. Generated from tools/codegen/endpoints/cba.yaml and
 # manual_column_descriptions.yaml of that sportsdataverse-py commit (ASCII only: Chinese text is glossed or elided).
 
@@ -15,7 +15,8 @@
   "  datacenter IPs at TCP: set the environment variable `CBA_PROXY` (or `options(hoopR.proxy = ...)`) to a",
   "  residential proxy URL; it is never printed or put in a condition. Without a proxy the request goes direct and,",
   "  from a datacenter, fails within seconds (a 5 s connect timeout, no retry of a refused or timed-out connect).",
-  "  Where direct access works (a residential IP), set `CBA_DIRECT=1` for the full 60 s timeout and retries.",
+  "  Where direct access works (a residential IP), set `CBA_DIRECT=1` for the full 60 s timeout and retries;",
+  "  no proxy is used then.",
   "* Seasons: the API's season is the START year; every `season` argument here is the END year (2026 = 2025-26) and",
   "  is sent as `season - 1`. Columns named `season` keep the wire value (the START year, so the sdv END year is",
   "  `season + 1`). The season list reaches 1995-96; box data before 2009-10 is unverified.",
@@ -23,8 +24,8 @@
   "  session), and an unfinished game raises `hoopR_asset_fetch`. Box, period, roster and best-player bodies are",
   "  checked against that header (points sum to the score, team ids match, advanced rows are box players).",
   "  Play-by-play is served one period per request: every period is fetched, and a partial set, an unordered clock",
-  "  or a final score the plays do not reach is refused. Play-by-play is verified on 2017-18 and 2025-26 only and is",
-  "  absent for 2009-10 (`hoopR_no_data`). There are NO shot x/y coordinates in this API (shot location exists only",
+  "  or a final score the plays do not reach is refused. Play-by-play exists from 2017-18 on; 2009-10 to 2016-17",
+  "  raise `hoopR_no_data`. There are NO shot x/y coordinates in this API (shot location exists only",
   "  as team and player zone splits), and play-by-play has no player or team ids (Chinese sentence text plus",
   "  surnames). Box data has 12-minute quarters in 2009-10 and 2017-18 and 10-minute quarters in 2025-26. The",
   "  women's CBA is not covered (no official source).",
@@ -46,7 +47,7 @@
   "  exact digits (character).",
   "* Errors are classed conditions: `hoopR_no_data` (HTTP 404, a game without play-by-play), `hoopR_bad_request` (a",
   "  non-integer id or season, HTTP 400 / 422) and `hoopR_asset_fetch` (any other non-200, including HTTP 500, which",
-  "  this API answers for a body it dislikes and which is not retried; a dead connection; an empty or undecryptable",
+  "  this API answers for a request it dislikes and which is not retried; a dead connection; an empty or undecryptable",
   "  body; an unfinished game; a body for another game, team, season or day), all inheriting `hoopR_error`. HTTP 429",
   "  / 502 / 503 / 504 are retried, up to three attempts. Wrappers raise; they never warn and return empty."
 )
@@ -236,7 +237,7 @@ cba_game_info <- function(schedule_id) {
 #' @description
 #' Player box score of a finished game, both sides, plus a team rebounds/turnovers row per side (null player_id).
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/player-match-datas/data-count` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/player-match-datas/data-count`
 #' @param schedule_id (required) Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 =
 #'   2025-26 round 1). Only a finished game is served.
 #' @eval .returns_rd("cba_player_box", inline = FALSE, unit = "player, plus a team row per side")
@@ -252,7 +253,7 @@ cba_player_box <- function(schedule_id) {
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "player-match-datas/data-count",
-    json = list(scheduleId = schedule_id),
+    params = list(scheduleId = schedule_id),
     call = rlang::current_env()
   )
   .cba_out("player_box", raw, "CBA Player Box from data-server.cbaleague.com")
@@ -263,7 +264,7 @@ cba_player_box <- function(schedule_id) {
 #' @description
 #' Points each side scored in each period of a finished game (up to seven periods).
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/schedule-quarters/getQuarterInfo` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/schedule-quarters/getQuarterInfo`
 #' @param schedule_id (required) Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 =
 #'   2025-26 round 1). Only a finished game is served.
 #' @eval .returns_rd("cba_period_scores", inline = FALSE, unit = "side and played period")
@@ -279,7 +280,7 @@ cba_period_scores <- function(schedule_id) {
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "schedule-quarters/getQuarterInfo",
-    json = list(scheduleId = schedule_id),
+    params = list(scheduleId = schedule_id),
     call = rlang::current_env()
   )
   .cba_out("period_scores", raw, "CBA Period Scores from data-server.cbaleague.com")
@@ -290,7 +291,7 @@ cba_period_scores <- function(schedule_id) {
 #' @description
 #' Shot-zone profile of the two teams of a game. NOT game data: the teams' current season table.
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/team-match-datas/schedule-shoot-list` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/team-match-datas/schedule-shoot-list`
 #' @param schedule_id (required) Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 =
 #'   2025-26 round 1). Only a finished game is served.
 #' @eval .returns_rd("cba_game_team_shots", inline = FALSE, unit = "team")
@@ -306,7 +307,7 @@ cba_game_team_shots <- function(schedule_id) {
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "team-match-datas/schedule-shoot-list",
-    json = list(scheduleId = schedule_id),
+    params = list(scheduleId = schedule_id),
     call = rlang::current_env()
   )
   .cba_out("game_team_shots", raw, "CBA Game Team Shots from data-server.cbaleague.com")
@@ -318,7 +319,7 @@ cba_game_team_shots <- function(schedule_id) {
 #' Advanced player box of a finished game (usage, true shooting, rebound/steal/block rates, zone splits), one row
 #' per player.
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/player-match-datas/advance-count` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/player-match-datas/advance-count`
 #' @param schedule_id (required) Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 =
 #'   2025-26 round 1). Only a finished game is served.
 #' @eval .returns_rd("cba_player_advanced", inline = FALSE, unit = "player")
@@ -330,7 +331,7 @@ cba_player_advanced <- function(schedule_id) {
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "player-match-datas/advance-count",
-    json = list(scheduleId = schedule_id),
+    params = list(scheduleId = schedule_id),
     call = rlang::current_env()
   )
   .cba_out("player_advanced", raw, "CBA Player Advanced from data-server.cbaleague.com")
@@ -341,7 +342,7 @@ cba_player_advanced <- function(schedule_id) {
 #' @description
 #' Fast-break points, dunk points and paint points per player of a finished game, one row per player.
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/player-match-datas/schedule-other-data` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/player-match-datas/schedule-other-data`
 #' @param schedule_id (required) Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 =
 #'   2025-26 round 1). Only a finished game is served.
 #' @eval .returns_rd("cba_player_extras", inline = FALSE, unit = "player")
@@ -353,7 +354,7 @@ cba_player_extras <- function(schedule_id) {
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "player-match-datas/schedule-other-data",
-    json = list(scheduleId = schedule_id),
+    params = list(scheduleId = schedule_id),
     call = rlang::current_env()
   )
   .cba_out("player_extras", raw, "CBA Player Extras from data-server.cbaleague.com")
@@ -364,7 +365,7 @@ cba_player_extras <- function(schedule_id) {
 #' @description
 #' Four-factors table of the two teams of a game. NOT game data: the teams' previous season table.
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/teams/schedule-four-elements` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/teams/schedule-four-elements`
 #' @param schedule_id (required) Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 =
 #'   2025-26 round 1). Only a finished game is served.
 #' @eval .returns_rd("cba_game_team_four", inline = FALSE, unit = "team")
@@ -376,7 +377,7 @@ cba_game_team_four <- function(schedule_id) {
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "teams/schedule-four-elements",
-    json = list(scheduleId = schedule_id),
+    params = list(scheduleId = schedule_id),
     call = rlang::current_env()
   )
   .cba_out("game_team_four", raw, "CBA Game Team Four from data-server.cbaleague.com")
@@ -483,7 +484,7 @@ cba_report_status <- function(schedule_id) {
 #' @description
 #' Play-by-play of a finished game, every period merged, oldest first (Chinese text; no player or team ids).
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/schedule-eventses/filterPage` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/schedule-eventses/filterPage`
 #' @param schedule_id (required) Required. CBA game id (integer), the global 9-digit sequence 100xxxxxx (100105799 =
 #'   2025-26 round 1). Only a finished game is served.
 #' @param quarter_num (optional) Optional period number. Omitted = every period (the API serves one period per
@@ -502,8 +503,7 @@ cba_pbp <- function(schedule_id, quarter_num = NULL) {
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "schedule-eventses/filterPage",
-    params = list(startNum = 0),
-    json = list(scheduleId = schedule_id, quarterNum = quarter_num),
+    params = list(startNum = 0, scheduleId = schedule_id, quarterNum = quarter_num),
     call = rlang::current_env()
   )
   .cba_out("pbp", raw, "CBA Play-by-Play from data-server.cbaleague.com")
@@ -537,7 +537,7 @@ cba_team_counts <- function(season) {
 #' @description
 #' A team's per-game averages or totals, one row per season of the team.
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/teams/basic-data` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/teams/basic-data`
 #' @param team_id (required) Required. CBA team id (clubs, stable across seasons and renames).
 #' @param match_type_id (default `1`) Match type id: 1 regular season (default), 2 playoffs, 3 preseason, 4
 #'   all-star, 9 relegation play-off (cba_match_types).
@@ -557,10 +557,8 @@ cba_team_basic <- function(team_id, match_type_id = 1, statistical_dimension = 1
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "teams/basic-data",
-    json = list(
-      targetId = team_id,
-      matchTypeId = match_type_id,
-      statisticalDimension = statistical_dimension,
+    params = list(
+      targetId = team_id, matchTypeId = match_type_id, statisticalDimension = statistical_dimension,
       selfOrOther = self_or_other
     ),
     call = rlang::current_env()
@@ -573,7 +571,7 @@ cba_team_basic <- function(team_id, match_type_id = 1, statistical_dimension = 1
 #' @description
 #' A team's four-factors table, one row per season of the team.
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/teams/four-elements` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/teams/four-elements`
 #' @param team_id (required) Required. CBA team id (clubs, stable across seasons and renames).
 #' @param match_type_id (default `1`) Match type id: 1 regular season (default), 2 playoffs, 3 preseason, 4
 #'   all-star, 9 relegation play-off (cba_match_types).
@@ -586,7 +584,7 @@ cba_team_four <- function(team_id, match_type_id = 1) {
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "teams/four-elements",
-    json = list(targetId = team_id, matchTypeId = match_type_id),
+    params = list(targetId = team_id, matchTypeId = match_type_id),
     call = rlang::current_env()
   )
   .cba_out("team_four", raw, "CBA Team Four from data-server.cbaleague.com")
@@ -597,7 +595,7 @@ cba_team_four <- function(team_id, match_type_id = 1) {
 #' @description
 #' A team's overview table (record, pace, per-100 ratings), one row per season of the team.
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/team-match-datas/team-entirety-list` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/team-match-datas/team-entirety-list`
 #' @param team_id (required) Required. CBA team id (clubs, stable across seasons and renames).
 #' @param match_type_id (default `1`) Match type id: 1 regular season (default), 2 playoffs, 3 preseason, 4
 #'   all-star, 9 relegation play-off (cba_match_types).
@@ -612,8 +610,7 @@ cba_team_overview <- function(team_id, match_type_id = 1, page_number = 1, page_
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "team-match-datas/team-entirety-list",
-    params = list(pageNumber = page_number, pageSize = page_size),
-    json = list(teamId = team_id, matchTypeId = match_type_id),
+    params = list(teamId = team_id, matchTypeId = match_type_id, pageNumber = page_number, pageSize = page_size),
     call = rlang::current_env()
   )
   .cba_out("team_overview", raw, "CBA Team Overview from data-server.cbaleague.com")
@@ -624,7 +621,7 @@ cba_team_overview <- function(team_id, match_type_id = 1, page_number = 1, page_
 #' @description
 #' A team's shot-zone profile, one row per season of the team (zone splits from 2017-18).
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/team-match-datas/team-shoot-list` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/team-match-datas/team-shoot-list`
 #' @param team_id (required) Required. CBA team id (clubs, stable across seasons and renames).
 #' @param match_type_id (default `1`) Match type id: 1 regular season (default), 2 playoffs, 3 preseason, 4
 #'   all-star, 9 relegation play-off (cba_match_types).
@@ -639,8 +636,7 @@ cba_team_shots <- function(team_id, match_type_id = 1, page_number = 1, page_siz
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "team-match-datas/team-shoot-list",
-    params = list(pageNumber = page_number, pageSize = page_size),
-    json = list(teamId = team_id, matchTypeId = match_type_id),
+    params = list(teamId = team_id, matchTypeId = match_type_id, pageNumber = page_number, pageSize = page_size),
     call = rlang::current_env()
   )
   .cba_out("team_shots", raw, "CBA Team Shots from data-server.cbaleague.com")
@@ -651,7 +647,7 @@ cba_team_shots <- function(team_id, match_type_id = 1, page_number = 1, page_siz
 #' @description
 #' Season player box (one page of the season player table).
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/player-base-list` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/player-base-list`
 #' @param season (required) Required. Season END year (2026 = the 2025-26 season). The API takes the START year
 #'   (2025), so cba_runtime sends season - 1.
 #' @param match_type_id (default `1`) Match type id: 1 regular season (default), 2 playoffs, 3 preseason, 4
@@ -677,13 +673,9 @@ cba_player_base <- function(season, match_type_id = 1, count_ranger = 1, player_
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "player-base-list",
-    params = list(pageNumber = page_number, pageSize = page_size),
-    json = list(
-      season = season,
-      matchTypeId = match_type_id,
-      countRanger = count_ranger,
-      playerRanger = player_ranger,
-      teamId = team_id
+    params = list(
+      season = season, matchTypeId = match_type_id, countRanger = count_ranger, playerRanger = player_ranger,
+      teamId = team_id, pageNumber = page_number, pageSize = page_size
     ),
     call = rlang::current_env()
   )
@@ -695,7 +687,7 @@ cba_player_base <- function(season, match_type_id = 1, count_ranger = 1, player_
 #' @description
 #' Season player offensive rates (one page).
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/player-offensive-list` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/player-offensive-list`
 #' @param season (required) Required. Season END year (2026 = the 2025-26 season). The API takes the START year
 #'   (2025), so cba_runtime sends season - 1.
 #' @param match_type_id (default `1`) Match type id: 1 regular season (default), 2 playoffs, 3 preseason, 4
@@ -721,15 +713,9 @@ cba_player_offensive <- function(season, match_type_id = 1, count_ranger = 1, pl
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "player-offensive-list",
-    params = list(pageNumber = page_number, pageSize = page_size),
-    json = list(
-      season = season,
-      matchTypeId = match_type_id,
-      countRanger = count_ranger,
-      playerRanger = player_ranger,
-      teamId = team_id,
-      sort = sort,
-      rank = rank
+    params = list(
+      season = season, matchTypeId = match_type_id, countRanger = count_ranger, playerRanger = player_ranger,
+      teamId = team_id, sort = sort, rank = rank, pageNumber = page_number, pageSize = page_size
     ),
     call = rlang::current_env()
   )
@@ -741,7 +727,7 @@ cba_player_offensive <- function(season, match_type_id = 1, count_ranger = 1, pl
 #' @description
 #' Season player defensive rates (one page).
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/player-defensive-list` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/player-defensive-list`
 #' @param season (required) Required. Season END year (2026 = the 2025-26 season). The API takes the START year
 #'   (2025), so cba_runtime sends season - 1.
 #' @param match_type_id (default `1`) Match type id: 1 regular season (default), 2 playoffs, 3 preseason, 4
@@ -767,15 +753,9 @@ cba_player_defensive <- function(season, match_type_id = 1, count_ranger = 1, pl
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "player-defensive-list",
-    params = list(pageNumber = page_number, pageSize = page_size),
-    json = list(
-      season = season,
-      matchTypeId = match_type_id,
-      countRanger = count_ranger,
-      playerRanger = player_ranger,
-      teamId = team_id,
-      sort = sort,
-      rank = rank
+    params = list(
+      season = season, matchTypeId = match_type_id, countRanger = count_ranger, playerRanger = player_ranger,
+      teamId = team_id, sort = sort, rank = rank, pageNumber = page_number, pageSize = page_size
     ),
     call = rlang::current_env()
   )
@@ -787,7 +767,7 @@ cba_player_defensive <- function(season, match_type_id = 1, count_ranger = 1, pl
 #' @description
 #' Season player shot-zone profile (one page).
 #'
-#' Endpoint: `POST https://data-server.cbaleague.com/api/player-shoot-list` (JSON body)
+#' Endpoint: `GET https://data-server.cbaleague.com/api/player-shoot-list`
 #' @param season (required) Required. Season END year (2026 = the 2025-26 season). The API takes the START year
 #'   (2025), so cba_runtime sends season - 1.
 #' @param match_type_id (default `1`) Match type id: 1 regular season (default), 2 playoffs, 3 preseason, 4
@@ -813,15 +793,9 @@ cba_player_shots <- function(season, match_type_id = 1, count_ranger = 1, player
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
   raw <- .cba_get(
     "player-shoot-list",
-    params = list(pageNumber = page_number, pageSize = page_size),
-    json = list(
-      season = season,
-      matchTypeId = match_type_id,
-      countRanger = count_ranger,
-      playerRanger = player_ranger,
-      teamId = team_id,
-      sort = sort,
-      rank = rank
+    params = list(
+      season = season, matchTypeId = match_type_id, countRanger = count_ranger, playerRanger = player_ranger,
+      teamId = team_id, sort = sort, rank = rank, pageNumber = page_number, pageSize = page_size
     ),
     call = rlang::current_env()
   )

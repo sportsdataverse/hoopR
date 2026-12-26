@@ -42,7 +42,7 @@ Its columns are listed in \link{return_columns}
 \description{
 Season player box (one page of the season player table).
 
-Endpoint: \verb{POST https://data-server.cbaleague.com/api/player-base-list} (JSON body)
+Endpoint: \verb{GET https://data-server.cbaleague.com/api/player-base-list}
 }
 \details{
 Source, terms of use, request pacing, seasons, ids, coverage and error classes of this family: see the notes in \code{\link[=cba_seasons]{cba_seasons()}}.

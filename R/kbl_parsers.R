@@ -225,10 +225,13 @@
     team <- .kbl_s(r$t)
     m <- .kbl_i(r$m)
     s <- .kbl_i(r$s)
+    left <- if (!is.na(m) && !is.na(s)) m * 60L + s
+    # the site has a few impossible times (10:36 left of a 10-minute quarter)
+    if (!is.null(left) && !is.null(p[[1]]) && left > (if (p[[1]] <= 4L) 600L else 300L)) left <- NULL
     team <- if (is.na(team)) NULL else .kbl_or(trimws(team, whitespace = "[\\h\\v]"), NULL)
     do.call(.kbl_src, c(list(r), ctx, list(
       action_number = n, period = p[[1]], period_label = p[[2]],
-      clock_seconds_left = if (!is.na(m) && !is.na(s)) m * 60L + s,
+      clock_seconds_left = left,
       team_code = team,
       action = .kbl_lookup(.kbl_action_en, action), action_ko = .kbl_lookup(.kbl_action_ko, action),
       points = .kbl_lookup(.kbl_action_points, action),

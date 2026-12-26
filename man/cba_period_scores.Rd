@@ -19,7 +19,7 @@ Its columns are listed in \link{return_columns}
 \description{
 Points each side scored in each period of a finished game (up to seven periods).
 
-Endpoint: \verb{POST https://data-server.cbaleague.com/api/schedule-quarters/getQuarterInfo} (JSON body)
+Endpoint: \verb{GET https://data-server.cbaleague.com/api/schedule-quarters/getQuarterInfo}
 }
 \details{
 Source, terms of use, request pacing, seasons, ids, coverage and error classes of this family: see the notes in \code{\link[=cba_seasons]{cba_seasons()}}.

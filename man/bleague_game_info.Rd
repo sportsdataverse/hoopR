@@ -67,9 +67,13 @@ only on the box score and header). Game wrappers serve FINISHED games only.
 Each game wrapper fetches the context itself (two requests): fetch once per
 game per wrapper you need.
 
+\strong{Schedule.} B3 is listed from 2019-20: for 2016-17 to 2018-19 the site's page has
+no such month (\code{hoopR_asset_fetch}). All-Star teams and a team not known yet keep
+the site's name and have no club id; a canceled game has no score.
+
 \strong{Errors} are classed conditions, never a warning plus an empty frame:
-\code{hoopR_no_data} (no source holds the game, a schedule day without games, HTTP
-404), \code{hoopR_bad_request} (a non-integer or out-of-range argument, HTTP 400 /
+\code{hoopR_no_data} (no source holds the game, a schedule day without games, an event
+not held that season, HTTP 404), \code{hoopR_bad_request} (a non-integer or out-of-range argument, HTTP 400 /
 422) and \code{hoopR_asset_fetch} (any other failure: another status, a transport
 error, a non-JSON or non-HTML body, an error or changed body, an unfinished
 game, a context or page for another game, season, tab or day, a truncated

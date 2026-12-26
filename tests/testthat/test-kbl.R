@@ -141,6 +141,8 @@ test_that("every wrapper matches sdv-py's frame on the same fixture (columns, or
     flat <- function(q) sort(paste(names(q), vapply(q, as.character, ""), sep = "="))
     got_req <- lapply(res$seen$reqs, function(r) list(kbl_path(r), flat(httr2::url_parse(r$url)$query %||% list())))
     want_req <- lapply(requests[[case]], function(r) list(r$path, flat(r$query)))
+    # sdv-py also asks for the box score here, which only the clubs of the shooters need
+    if (case %in% c("kbl_score_track", "kbl_game_leaders")) want_req <- utils::head(want_req, -1L)
     expect_identical(got_req, want_req, label = case)
   }
 })
@@ -200,17 +202,18 @@ test_that("an empty valid answer raises hoopR_no_data", {
   expect_error(kbl_players(), class = "hoopR_no_data")
 })
 
-test_that("the error envelope, a 400 and a 500 are hoopR_asset_fetch; a 500 is not retried, a 503 is", {
+test_that("the error envelope and a 500 are hoopR_asset_fetch, a 400 hoopR_bad_request; a 503 is retried", {
   env <- list(resultCode = "Fail", message = "x", object = -1L, errorCode = 500L)
-  for (status in c(200L, 400L, 500L)) {
+  for (status in c(200L, 500L)) {
     seen <- local_kbl(list(`/season/list` = kbl_resp(env, status)))
     expect_error(kbl_seasons(), class = "hoopR_asset_fetch")
     expect_length(seen$reqs, 1L)
   }
   seen <- local_kbl(list(`/season/list` = kbl_resp(env, 400L)))
   err <- tryCatch(kbl_seasons(), error = identity)
-  expect_false(inherits(err, "hoopR_bad_request"))
+  expect_s3_class(err, "hoopR_bad_request")
   expect_identical(err$status, 400L)
+  expect_length(seen$reqs, 1L)
   seen <- local_kbl(list(`/season/list` = turns(kbl_resp("{}", 503L), "seasons.json")))
   expect_identical(nrow(kbl_seasons()), 3L)
   expect_identical(seen$waits, 2L)
@@ -241,9 +244,9 @@ test_that("a final game's header is fetched once per session", {
   kbl_team_box(GM)
   kbl_shots(GM)
   expect_identical(vapply(seen$reqs, kbl_path, ""),
-                   paste0("/match/", GM, c("", "/player-stat", "/team-record", "/match-chart")))
+                   paste0("/match/", GM, c("", "/player-stat", "/team-record", "/match-chart", "/player-stat")))
   expect_identical(nrow(kbl_game(GM)), 1L) # the header route re-reads and re-checks it
-  expect_identical(kbl_path(seen$reqs[[5]]), paste0("/match/", GM))
+  expect_identical(kbl_path(seen$reqs[[6]]), paste0("/match/", GM))
 })
 
 test_that("a malformed gmkey, season, division or game_code is hoopR_bad_request before any request", {
@@ -345,6 +348,7 @@ test_that("a game that is not final, or a body for another game, is hoopR_asset_
   local_kbl(game_routes(`/match/S47G01N49/team-record` = list(a = 1L)))
   expect_error(kbl_team_box(GM), "JSON list", class = "hoopR_asset_fetch")
   chart <- kbl_body(KBL_GAME[[5]])
+  chart$shootLog[[1]]$pcode <- "000000" # not in the box score, so his club can't be told
   chart$shootLog[[1]]$tcode <- "99"
   local_kbl(game_routes(`/match/S47G01N49/match-chart` = chart))
   expect_error(kbl_shots(GM), "shot team", class = "hoopR_asset_fetch")
@@ -354,6 +358,45 @@ test_that("a game that is not final, or a body for another game, is hoopR_asset_
   expect_error(kbl_score_track(GM), "scoreChart home", class = "hoopR_asset_fetch")
   local_kbl(game_routes(`/match/S47G01N49/match-chart` = list(1L, 2L)))
   expect_error(kbl_game_leaders(GM), "not an object", class = "hoopR_asset_fetch")
+})
+
+test_that("a shooter gets the club that the box score has him in", {
+  right <- kbl_run_case("kbl_shots")$out
+  track <- kbl_run_case("kbl_score_track")$out
+  leaders <- kbl_run_case("kbl_game_leaders")$out
+  chart <- kbl_body(KBL_GAME[[5]])
+  first <- chart$shootLog[[1]]$tcode
+  teams <- unique(vapply(chart$shootLog, function(r) r$tcode, ""))
+  # filed under a third club (his former one), or under the other club of the game
+  for (wrong in c("99", setdiff(teams, first))) {
+    chart$shootLog[[1]]$tcode <- wrong
+    local_kbl(game_routes(`/match/S47G01N49/match-chart` = chart))
+    expect_identical(kbl_shots(GM)$team_code, right$team_code)
+    # these two show no shooter, so a former club does not matter to them
+    expect_identical(c(kbl_score_track(GM)), c(track))
+    expect_identical(c(kbl_game_leaders(GM)), c(leaders))
+  }
+  # a chart without a box score is an incomplete answer, not "no data", and only the shooters need it
+  local_kbl(game_routes(`/match/S47G01N49/player-stat` = list()))
+  err <- tryCatch(kbl_shots(GM), error = identity)
+  expect_s3_class(err, "hoopR_asset_fetch")
+  expect_match(conditionMessage(err), "no box score to tell the clubs")
+  expect_identical(c(kbl_score_track(GM)), c(track))
+  expect_identical(c(kbl_game_leaders(GM)), c(leaders))
+})
+
+test_that("a clock beyond the period is empty", {
+  cast <- kbl_body(KBL_GAME[[2]])
+  cast[[2]]$m <- 10L
+  cast[[2]]$s <- 36L
+  cast[[3]]$m <- 10L
+  cast[[3]]$s <- 0L
+  pbp <- .kbl_parse("pbp", list(body = cast, req = list(gmkey = GM)))
+  expect_identical(pbp$clock_seconds_left[2:3], c(NA, 600L))
+  expect_identical(pbp$minutes_left[[2]], 10L) # the site's own number stays
+  cast[[2]]$q <- "X1"
+  cast[[2]]$m <- 5L
+  expect_identical(.kbl_parse("pbp", list(body = cast, req = list(gmkey = GM)))$clock_seconds_left[[2]], NA_integer_)
 })
 
 test_that("a season body for another season or window is hoopR_asset_fetch", {

@@ -33,4 +33,4 @@ sdv-py wrapper (`sportsdataverse.basketball.kbl.<wrapper>`) called with the argu
 argument checks, season mapping, final-game proof and scope checks run too. Polars `write_csv`: nulls `\N`, dates
 ISO, booleans `true` / `false`. `dtypes.json` is each frame's polars schema and `requests.json` every path and query
 sdv-py sent, in order. Regenerate with `uv run python` in an sdv-py
-checkout at `e3d232ebc9`. A `__2024` suffix is the same wrapper with `season = 2024` (the old-format bracket, seasonCode 43).
+checkout at `7dec447a24`. A `__2024` suffix is the same wrapper with `season = 2024` (the old-format bracket, seasonCode 43).

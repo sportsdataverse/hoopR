@@ -1,5 +1,5 @@
 # kbl.R -- KBL (Korean Basketball League) wrappers over api.kbl.or.kr, the data API behind www.kbl.or.kr,
-# at parity with sportsdataverse-py sportsdataverse/basketball/kbl (origin/main e3d232ebc9). Transport, scope checks and
+# at parity with sportsdataverse-py sportsdataverse/basketball/kbl (origin/main 7dec447a24). Transport, scope checks and
 # refusals: R/kbl_runtime.R; frames: R/kbl_parsers.R; columns and code tables: R/kbl_tables.R.
 # WKBL (the women's league) is not covered.
 
@@ -31,14 +31,19 @@
   "  included), fgt all field goals, and a made dunk is its own row in the play-by-play. Shot x/y are pixels on the",
   "  site's 726 x 412 full-court image; basket names the target end and teams switch at half-time, so normalize with",
   "  basket before stacking shots.",
+  "* Shot charts: a chart can file a player under his former club, which can also be the other club of the game.",
+  "  `kbl_shots()` gives each shooter the club that the box score has him in (the chart's own when the box score does",
+  "  not list him), for one more request, and refuses a game whose shooters are of neither club.",
+  "* Older plays are not always complete: the running score often misses the final score in games up to 2012-13, and in",
+  "  most of the games up to 2005-06. Trust the box score for totals there.",
   "* Errors are classed conditions, all inheriting `hoopR_error`: `hoopR_no_data` (HTTP 404, or the API has nothing",
   "  for the request: an empty list, a final game with no box score, no playoff bracket, no rounds, no schedule rows",
   "  in the window), `hoopR_bad_request` (a malformed gmkey, a season that is not an END year between 1997 and 2027,",
-  "  an unknown division or game_code, or bad schedule dates, raised before any request) and `hoopR_asset_fetch` (any",
-  "  other non-2xx including the unknown-id HTTP 500 and the HTTP 400 the API answers without its two headers, the KBL",
-  "  error envelope, an empty or non-JSON body, a game that is not final, or a body for another game, season or window",
-  "  than the one asked for). HTTP 500 is the API's deterministic answer to an unknown id and is not retried. Wrappers",
-  "  raise; they never warn and return empty."
+  "  an unknown division or game_code, or bad schedule dates, raised before any request; also an HTTP 400 or 422) and",
+  "  `hoopR_asset_fetch` (any other non-2xx including the unknown-id HTTP 500, the KBL error envelope, an empty or",
+  "  non-JSON body, a game that is not final, or a body for another game, season or window than the one asked for).",
+  "  HTTP 500 is the API's deterministic answer to an unknown id and is not retried. Wrappers raise; they never warn",
+  "  and return empty."
 )
 
 #' @title
@@ -250,7 +255,7 @@ kbl_team_box <- function(gmkey) {
 #' @seealso [family_kbl] lists every function in this family.
 kbl_shots <- function(gmkey) {
   withr::local_options(list(scipen = 999, stringsAsFactors = FALSE))
-  raw <- .kbl_game_get("match_chart", gmkey, call = rlang::current_env())
+  raw <- .kbl_game_get("match_chart", gmkey, shooters = TRUE, call = rlang::current_env())
   .kbl_out("shots", raw, "KBL Shots from api.kbl.or.kr")
 }
 

@@ -2087,55 +2087,55 @@
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/player-base-list?pageNumber=1&pageSize=100": {
+  "https://data-server.cbaleague.com/api/player-base-list?season=2025&matchTypeId=1&countRanger=1&playerRanger=1&teamId=29128&pageNumber=1&pageSize=100": {
     "file": "6321e9777ca68bd8.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/player-defensive-list?pageNumber=1&pageSize=100": {
+  "https://data-server.cbaleague.com/api/player-defensive-list?season=2025&matchTypeId=1&countRanger=1&playerRanger=1&teamId=29128&sort=3&rank=1&pageNumber=1&pageSize=100": {
     "file": "c47146dbedbccbdc.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/player-match-datas/advance-count": {
+  "https://data-server.cbaleague.com/api/player-match-datas/advance-count?scheduleId=100105799": {
     "file": "fa1d431d4a2005b0.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/player-match-datas/data-count": {
+  "https://data-server.cbaleague.com/api/player-match-datas/data-count?scheduleId=100105799": {
     "file": "07a283a4eba67ff4.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/player-match-datas/schedule-other-data": {
+  "https://data-server.cbaleague.com/api/player-match-datas/schedule-other-data?scheduleId=100105799": {
     "file": "b20ec504779c5141.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/player-offensive-list?pageNumber=1&pageSize=100": {
+  "https://data-server.cbaleague.com/api/player-offensive-list?season=2025&matchTypeId=1&countRanger=1&playerRanger=1&teamId=29128&sort=3&rank=1&pageNumber=1&pageSize=100": {
     "file": "03ea85211066be17.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/player-shoot-list?pageNumber=1&pageSize=100": {
+  "https://data-server.cbaleague.com/api/player-shoot-list?season=2025&matchTypeId=1&countRanger=1&playerRanger=1&teamId=29128&sort=3&rank=1&pageNumber=1&pageSize=100": {
     "file": "1a54ef85050d87cf.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/schedule-eventses/filterPage?startNum=0": {
+  "https://data-server.cbaleague.com/api/schedule-eventses/filterPage?startNum=0&scheduleId=100105799&quarterNum=1": {
     "file": "23ab12d6c254be62.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/schedule-quarters/getQuarterInfo": {
+  "https://data-server.cbaleague.com/api/schedule-quarters/getQuarterInfo?scheduleId=100105799": {
     "file": "1f2f3f21ec752528.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
@@ -2189,37 +2189,37 @@
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/team-match-datas/schedule-shoot-list": {
+  "https://data-server.cbaleague.com/api/team-match-datas/schedule-shoot-list?scheduleId=100105799": {
     "file": "d224bf12d181cd80.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/team-match-datas/team-entirety-list?pageNumber=1&pageSize=100": {
+  "https://data-server.cbaleague.com/api/team-match-datas/team-entirety-list?teamId=29128&matchTypeId=1&pageNumber=1&pageSize=100": {
     "file": "2a6c820acca9d361.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/team-match-datas/team-shoot-list?pageNumber=1&pageSize=100": {
+  "https://data-server.cbaleague.com/api/team-match-datas/team-shoot-list?teamId=29128&matchTypeId=1&pageNumber=1&pageSize=100": {
     "file": "84d9e46472094e1c.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/teams/basic-data": {
+  "https://data-server.cbaleague.com/api/teams/basic-data?targetId=29128&matchTypeId=1&statisticalDimension=1&selfOrOther=1": {
     "file": "3f7cb6ddfe6805c2.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/teams/four-elements": {
+  "https://data-server.cbaleague.com/api/teams/four-elements?targetId=29128&matchTypeId=1": {
     "file": "a9786d683aeaf0d5.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "https://data-server.cbaleague.com/api/teams/schedule-four-elements": {
+  "https://data-server.cbaleague.com/api/teams/schedule-four-elements?scheduleId=100105799": {
     "file": "fb7fbcaaa6c02d03.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
