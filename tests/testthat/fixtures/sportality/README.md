@@ -1,7 +1,7 @@
 # Basketligaen fixtures (`www.basketligaen.dk/api`, Sportality platform)
 
-Provenance: sdv-py origin/main `e3d232ebc9`, `tests/fixtures/sportality/` (see its README: 3-row route samples copied
-from sdv-internal-refs `sportality/captures/` at refs `cb7a95a`; `full/` bodies fetched on 2026-10-13). Personal keys
+Provenance: sdv-py origin/main `e3d232ebc9`, `tests/fixtures/sportality/` (see its README: 3-row route samples
+captured 2026-10-12; `full/` bodies fetched on 2026-10-13). Personal keys
 are removed or read `<redacted>`. Only the files the tests read are here.
 
 | File | Source |
@@ -20,5 +20,5 @@ are removed or read `<redacted>`. Only the files the tests read are here.
 (`sportsdataverse.basketball.dbl.sportality_<case>`, the part before `__`) called with the arguments in `DBL_CASES` of
 `test-sportality.R`, its transport (`sportality_runtime.download`) faked to answer the fixture (and `layout.json` for
 layout-info), so the season mapping and the runtime checks run too; `dtypes.json` is each frame's polars schema and
-`requests.json` the URL and query sdv-py sent (the last request other than layout-info). Generated with
-`/mnt/sdv_repos/sdv-py/.venv/bin/python` on a detached worktree of sdv-py `e3d232ebc9` (`PYTHONPATH` set to it).
+`requests.json` the URL and query sdv-py sent (the last request other than layout-info). Regenerate with
+`uv run python` in an sdv-py checkout at `e3d232ebc9`.

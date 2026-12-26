@@ -4,8 +4,7 @@
 sdv-py `tests/fixtures/atrium/` at sdv-py commit `e3d232ebc9bf9e9f98225666a67707b8e554f9b7` (see that
 directory's README for how each body was captured):
 
-- `<websiteId>__<type>[__<sub>].json`: per-route captures (copied there from sdv-internal-refs
-  `atrium-embed/captures/`, refs commit `40142b0`, 2026-10-12), truncated to 3 entries per array.
+- `<websiteId>__<type>[__<sub>].json`: per-route captures of the embed API (2026-10-12), truncated to 3 entries per array.
 - `full/12__fixture_detail__statistics.json`, `full/14__fixture_detail__statistics.json`: whole LNB and LNBP box
   score bodies (fetched live 2026-10-12).
 - `refusals/14__fixture_detail__pbp__other_site.json`: the LNB game `5423072b-...` asked under site 14 (LNBP):

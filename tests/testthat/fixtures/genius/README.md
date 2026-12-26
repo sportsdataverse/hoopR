@@ -9,21 +9,21 @@ empty string is `""`, a null is `<NA>`). `test-genius.R` compares the R tibble t
 NA-vs-value as a mismatch. Regenerate by running the same wrappers on these files from a sdv-py checkout; never edit
 them by hand.
 
-`parity/dtypes.json` is sdv-py's polars dtype per column of each parity frame, from the same fixtures:
-sdv-py e3d232ebc9 (`PYTHONPATH` set to a detached worktree of it) run with `/mnt/sdv_repos/sdv-py/.venv/bin/python`
-by a generator kept outside the repo (the same wrappers, `genius_runtime._fetch` stubbed). The test asserts each R column's class against it.
+`parity/dtypes.json` is sdv-py's polars dtype per column of each parity frame, from the same fixtures.
+Regenerate with `uv run python` in an sdv-py checkout at e3d232ebc9;
+the generator is not in this repo (the same wrappers, `genius_runtime._fetch` stubbed). The test asserts each R column's class against it.
 
 ---
 
 Genius Sports / FIBA LiveStats (`fibalivestats.dcd.shared.geniussports.com`, `hosted.dcd.shared.geniussports.com`,
-`widget.wh.geniussports.com`), fetched 2026-10-12 through the proxy pool (the droplet IP is refused by CloudFront).
-The tests read only these files, never the private `sdv-internal-refs` checkout.
+`widget.wh.geniussports.com`), fetched 2026-10-12 through a proxy (CloudFront can refuse
+data-center addresses). The tests read only these files.
 
 | Path | What | Source |
 |---|---|---|
 | `full/data_2902690.json.gz` | FULL, untruncated `data.json` of ESAKE match 2902690 (Peristeri - Iraklis, overtime). Gzipped because the raw body is 516 KB (33 KB gzipped); every numeric dtype of the five game frames comes from it | `GET /data/2902690/data.json` |
 | `full/data_12248.json` | FULL `data.json` of WBBL match 12248, the 2014-15 era (string scores, no `actionNumber`, no `clock`) | `GET /data/12248/data.json` |
-| `captures/*.json` | the sdv-internal-refs 3-row captures (commit of `genius-livestats/captures`, 2026-10-12) used as per-route fixtures: recent-games window, `/u/` record, chooser records, a schedule record, the embed record, the widget record, and BSN 2080988 (integer `s1`/`s2`) | `sdv-internal-refs/genius-livestats/captures` |
+| `captures/*.json` | captures of 2026-10-12, arrays cut to 3 rows, used as per-route fixtures: recent-games window, `/u/` record, chooser records, a schedule record, the embed record, the widget record, and BSN 2080988 (integer `s1`/`s2`) | the three hosts above |
 | `html/u_ESAKE_2902690.html` | the real `/u/ESAKE/2902690/` shell | `GET /u/ESAKE/2902690/` |
 | `html/hosted_ESAKE_schedule.html` | the real hosted competition chooser of ESAKE (47 competitions) | `GET /ESAKE/en/schedule` |
 | `html/hosted_ESAKE_28567_schedule.html` | a real hosted competition page that lists no matches (the "nothing here" case) | `GET /ESAKE/en/competition/28567/schedule?roundNumber=-1` |

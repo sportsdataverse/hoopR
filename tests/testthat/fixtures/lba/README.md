@@ -1,7 +1,7 @@
 # Lega Basket Serie A fixtures (`www.legabasket.it/api`)
 
-Provenance: sdv-py origin/main `e3d232ebc9`, `tests/fixtures/legabasket/` (the refs captures from sdv-internal-refs
-`legabasket/` at refs `35e209b`, captured live 2026-10-12, arrays cut to 3 rows; `full/` one untruncated body per
+Provenance: sdv-py origin/main `e3d232ebc9`, `tests/fixtures/legabasket/` (captured live
+2026-10-12, arrays cut to 3 rows; `full/` one untruncated body per
 route, fetched 2026-10-12). Copied byte for byte under shorter names; only the files the tests read. Season parameters
 are START years on the wire (`s=2026` = 2026-27); the public argument is the END year (`season = 2027`).
 
@@ -31,5 +31,5 @@ are START years on the wire (`s=2026` = 2026-27); the public argument is the END
 (`basketball_runtime._get`) faked to answer the fixture, so the season mapping, the scope checks and the `_request`
 stamp of `lba_runtime._get` run too. Polars `write_csv` with `null_value = "<NA>"` (so a null is distinct from an
 empty string), booleans `true` / `false`. `manifest.json` also holds each frame's row count, polars schema, and the
-URL and wire query sdv-py sent. Generated with `/mnt/sdv_repos/sdv-py/.venv/bin/python` on a detached worktree of
-sdv-py `e3d232ebc9`. A `__1995` / `__2017` suffix is the same wrapper on that season's capture.
+URL and wire query sdv-py sent. Regenerate with `uv run python` in an sdv-py
+checkout at `e3d232ebc9`. A `__1995` / `__2017` suffix is the same wrapper on that season's capture.
