@@ -412,6 +412,8 @@ test_that("a B.LEAGUE team that is not known yet has no club id", {
   expect_identical(c(row$away_team, row$away_team_id), c(undecided, NA))
   # a club against an All-Star team, or an unknown team with points, is a mistake
   expect_refused(get(list("/s/a9.png", "/s/at.png"), list("/s/tbd.png", "/s/a7.png")), paste0("'", star, "' not in"))
+  expect_refused(get(list(star, paste(nagasaki, "UNITED")), list("/s/tbd.png", "/s/ng.png"),
+                     list(undecided, "\u4eac\u90fd")), "UNITED' not in") # its name begins like a club's
   for (points in c(71, 0)) {
     played <- paste0('<span class="away-score">', points, '</span><span class="point">')
     expect_refused(get(list('<span class="point font-blg">', played)), paste0("'", undecided, "' not in"))

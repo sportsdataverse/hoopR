@@ -141,6 +141,8 @@ test_that("every wrapper matches sdv-py's frame on the same fixture (columns, or
     flat <- function(q) sort(paste(names(q), vapply(q, as.character, ""), sep = "="))
     got_req <- lapply(res$seen$reqs, function(r) list(kbl_path(r), flat(httr2::url_parse(r$url)$query %||% list())))
     want_req <- lapply(requests[[case]], function(r) list(r$path, flat(r$query)))
+    # sdv-py also asks for the box score here, which only the clubs of the shooters need
+    if (case %in% c("kbl_score_track", "kbl_game_leaders")) want_req <- utils::head(want_req, -1L)
     expect_identical(got_req, want_req, label = case)
   }
 })
@@ -370,15 +372,17 @@ test_that("a shooter gets the club that the box score has him in", {
     chart$shootLog[[1]]$tcode <- wrong
     local_kbl(game_routes(`/match/S47G01N49/match-chart` = chart))
     expect_identical(kbl_shots(GM)$team_code, right$team_code)
-    # these two show no shooter, but the same answer is checked, so a former club must not refuse them
+    # these two show no shooter, so a former club does not matter to them
     expect_identical(c(kbl_score_track(GM)), c(track))
     expect_identical(c(kbl_game_leaders(GM)), c(leaders))
   }
-  # a chart without a box score is an incomplete answer, not "no data"
+  # a chart without a box score is an incomplete answer, not "no data", and only the shooters need it
   local_kbl(game_routes(`/match/S47G01N49/player-stat` = list()))
   err <- tryCatch(kbl_shots(GM), error = identity)
   expect_s3_class(err, "hoopR_asset_fetch")
   expect_match(conditionMessage(err), "no box score to tell the clubs")
+  expect_identical(c(kbl_score_track(GM)), c(track))
+  expect_identical(c(kbl_game_leaders(GM)), c(leaders))
 })
 
 test_that("a clock beyond the period is empty", {

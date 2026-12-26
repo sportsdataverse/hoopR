@@ -210,6 +210,7 @@
   px <- if (!direct) .intl_proxy(NULL, .CBA_PROXY_ENV)
   fast <- is.null(px) && !direct
   req <- .intl_request(url, query = query, headers = .CBA_HEADERS, proxy = px$value, timeout = .CBA_TIMEOUT)
+  if (direct) req <- httr2::req_options(req, proxy = "") # curl would read https_proxy
   if (fast) req <- httr2::req_options(req, connecttimeout = .CBA_FAST_CONNECT_TIMEOUT)
   resp <- NULL
   for (attempt in seq_len(.CBA_ATTEMPTS)) {

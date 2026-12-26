@@ -497,7 +497,7 @@
     for (side in names(kinds)) {
       name <- names[[side]]
       # .bleague_club would take an All-Star team named after a city for that city's club
-      club <- if (!no_club) .bleague_club(name, clubs)
+      club <- if (!no_club && kinds[[side]] %in% c(NA, "tbd")) .bleague_club(name, clubs)
       score <- rvest::html_element(li, paste0("span.", side, "-score"))
       points <- if (inherits(score, "xml_missing")) NA_integer_ else .bleague_i(.bleague_text(score))
       unknown <- kinds[[side]] %in% "tbd"

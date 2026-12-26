@@ -1232,7 +1232,9 @@ names(.PLEAGUE_OBSERVED)[names(.PLEAGUE_OBSERVED) == " "] <- ""
 # the vendor's clip access key (?key=<hex>) is never kept
 .PLEAGUE_SECRET <- "[?&]key=[0-9a-fA-F]{16,}"
 .pleague_scrub <- function(obj) {
-  if (is.character(obj)) return(gsub("([?&]key=)[0-9a-fA-F]{16,}", "\\1<redacted>", obj, perl = TRUE))
+  if (is.character(obj)) { # raw JSON text can hold ? and & as \u003f and \u0026
+    return(gsub("((?:[?&]|\\\\u003[fF]|\\\\u0026)key=)[0-9a-fA-F]{16,}", "\\1<redacted>", obj, perl = TRUE))
+  }
   if (is.list(obj)) {
     out <- lapply(obj, .pleague_scrub)
     attributes(out) <- attributes(obj)
@@ -1545,7 +1547,8 @@ names(.PLEAGUE_OBSERVED)[names(.PLEAGUE_OBSERVED) == " "] <- ""
   if (!grepl("json", tolower(httr2::resp_header(resp, "content-type", default = "")), fixed = TRUE)) {
     .abort_asset_fetch("{where} answered a body that is not JSON", call = call)
   }
-  body <- .intl_json(.intl_body_text(resp), where = where, call = call)
+  # redacted before parsing: .intl_json() quotes a refused body in its message
+  body <- .intl_json(.pleague_scrub(.intl_body_text(resp)), where = where, call = call)
   if (.pleague_is_arr(body) && !length(body)) {
     .abort_no_data("{where}: the vendor answered [] (an unknown uuid, or a game with no data)", call = call)
   }

@@ -474,10 +474,10 @@
 }
 
 #' @noRd
-.kbl_check_match_chart <- function(where, ctx, body, call) {
+.kbl_check_match_chart <- function(where, ctx, body, shooters, call) {
   if (!.kbl_is_dict(body)) .abort_asset_fetch("{where}: the match chart is not an object", call = call)
   teams <- c(ctx$home, ctx$away)
-  for (row in .kbl_rows(body$shootLog)) {
+  for (row in if (shooters) .kbl_rows(body$shootLog)) {
     if (!.kbl_key(row$tcode) %in% teams) {
       got <- .kbl_repr(row$tcode)
       .abort_asset_fetch("{where}: shot team {got} is not in {.val {teams}}", call = call)
@@ -497,9 +497,11 @@
 }
 
 #' A game route of a FINAL game, checked against its header.
+#' @param shooters The caller shows the shooters of the match chart: take their clubs from the box score (one more
+#'   request) and check them.
 #' @return `list(body =, req = list(gmkey =))`.
 #' @noRd
-.kbl_game_get <- function(name, gmkey, call = rlang::caller_env()) {
+.kbl_game_get <- function(name, gmkey, shooters = FALSE, call = rlang::caller_env()) {
   if (!(is.character(gmkey) && length(gmkey) == 1L && !is.na(gmkey) && grepl("^S[0-9]+G[0-9]{2}N[0-9]+$", gmkey))) {
     got <- .kbl_repr(gmkey)
     .abort_bad_request("gmkey must look like S47G01N49 (S<seasonCode>G<gameCode>N<gameNo>); got {got}", call = call)
@@ -526,7 +528,7 @@
       if (name == "player_stat") .kbl_check_player_stat(where, ctx, body, call) else .kbl_check_team_record(where, ctx, body, call)
     } else {
       shots <- .kbl_rows(.kbl_obj(body)$shootLog)
-      if (length(shots)) {
+      if (shooters && length(shots)) {
         box <- tryCatch(.kbl_game_get("player_stat", gmkey, call = call)$body, # checked against the final score
                         hoopR_no_data = function(e) {
                           msg <- conditionMessage(e) # there is a chart, so this is not "no data"
@@ -534,7 +536,7 @@
                         })
         body$shootLog <- .kbl_box_teams(shots, box)
       }
-      .kbl_check_match_chart(where, ctx, body, call)
+      .kbl_check_match_chart(where, ctx, body, shooters, call)
     }
   }
   list(body = body, req = list(gmkey = gmkey))
