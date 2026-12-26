@@ -11051,7 +11051,7 @@
 "kbl_pbp",,"period_label","character","Period label: Q1-Q4, then OT1, OT2, ... (normalized from the wire's X1 / EQ1 / eq1)."
 "kbl_pbp",,"minutes_left","integer","Minutes remaining in the period (10-minute quarters, 5-minute overtimes)."
 "kbl_pbp",,"seconds_left","integer","Seconds part of the time remaining (0-59)."
-"kbl_pbp",,"clock_seconds_left","integer","Seconds left in the period (minutes_left * 60 + seconds_left); quarters are 10 minutes, overtimes 5."
+"kbl_pbp",,"clock_seconds_left","integer","Seconds left in the period (minutes_left * 60 + seconds_left); quarters are 10 minutes, overtimes 5. Empty where the site gives a time beyond the period."
 "kbl_pbp",,"team_code","character","Team code of the acting team (the KBL team code, as `tcodeH`/`tcodeA`); '' (or ' ' in 1997-98) on game events such as period start/end."
 "kbl_pbp",,"player_name","character","Player name in Korean; absent on team and game events."
 "kbl_pbp",,"player_name_en","character","Player name in English / romanized; absent on team and game events."
