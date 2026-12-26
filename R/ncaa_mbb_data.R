@@ -49,7 +49,7 @@ ncaa_mbb_NET_rankings <- function() {
   return(x)
 }
 
-#' @title **Scrape NCAA Men's Baskebtall Teams (Division I, II, and III)**
+#' @title **Scrape NCAA Men's Basketball Teams (Division I, II, and III)**
 #' @description This function allows the user to obtain NCAA teams by year and division
 #' @param year The season for which data should be returned, in the form of "YYYY". Years currently available: 2002 onward.
 #' @param division Division - 1, 2, 3

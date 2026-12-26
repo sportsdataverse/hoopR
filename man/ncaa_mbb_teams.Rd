@@ -2,7 +2,7 @@
 % Please edit documentation in R/ncaa_mbb_data.R
 \name{ncaa_mbb_teams}
 \alias{ncaa_mbb_teams}
-\title{\strong{Scrape NCAA Men's Baskebtall Teams (Division I, II, and III)}}
+\title{\strong{Scrape NCAA Men's Basketball Teams (Division I, II, and III)}}
 \usage{
 ncaa_mbb_teams(year = most_recent_mbb_season(), division = 1, ...)
 }
