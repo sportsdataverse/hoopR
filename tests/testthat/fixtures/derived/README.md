@@ -13,6 +13,9 @@ downloaded from the sportsdataverse-data releases on 2026-12-22:
 
 Ids are character there; the loaders return them as integers.
 
+`ncaa_mbb_blended_rating.rds` holds three rows of the 4,978 in the season-2026 file (a rated player, one under 1,000
+possessions and one whose class the roster leaves out), downloaded 2026-12-26.
+
 `mbb_team_adjustment_ledger.parquet` holds every row of three teams from the
 published season-2026 file (Parquet only, 64 rows: USC, Yale and a team with a single
 game), downloaded 2026-12-22 and written with polars, so each column keeps the producer's type.

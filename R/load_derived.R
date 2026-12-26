@@ -94,6 +94,55 @@ load_ncaa_mbb_metric_curves <- function(seasons = most_recent_mbb_season(), ...,
 }
 
 
+#' **Load blended men's college basketball player ratings**
+#' @name load_ncaa_mbb_blended_rating
+NULL
+#' @title
+#' **Load blended men's college basketball player ratings from the data repo**
+#' @rdname load_ncaa_mbb_blended_rating
+#' @description Loads the `ncaa_mbb_blended_rating` release: men's college
+#'   basketball players rated season by season, in points per 100 possessions
+#'   against an average Division I player, from the box score and on-court
+#'   results together. `offense`, `defense` and `rating` are all better when
+#'   higher. One row per player per season; those under 1,000 possessions have
+#'   no rating (`has_rating` is `FALSE`).
+#'
+#'   `person_id` follows a player from season to season, though about 2 in 100
+#'   returning players have a new one. `player_id` and `team_id` are the
+#'   stats.ncaa.org ids, which are new every season; they are integers, as in
+#'   the other `load_ncaa_mbb_*()` loaders. [load_ncaa_mbb_rapm()] is a
+#'   different rating that reads on-court results only, so don't rank the two
+#'   together.
+#'
+#'   The 2027 file is a snapshot of games through December 23, 2026 and is
+#'   not updated daily.
+#' @param seasons A vector of 4-digit years, the season's **END** year (2026 = 2025-26).
+#'   Published coverage starts at 2013 (2012-13). Pass `seasons = TRUE` for
+#'   every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_ncaa_mbb_blended_rating", unit = "player-season")
+#' @source The `ncaa_mbb_blended_rating` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_blended_rating>, published by <https://github.com/sportsdataverse/sportsdataverse-data>.
+#' @export
+#' @family NCAA MBB loader functions
+#' @examples
+#' \donttest{
+#'   try(load_ncaa_mbb_blended_rating(seasons = most_recent_mbb_season()))
+#' }
+load_ncaa_mbb_blended_rating <- function(seasons = most_recent_mbb_season(), ...,
+                                         dbConnection = NULL, tablename = NULL) {
+  .load_release_assets(
+    "load_ncaa_mbb_blended_rating", "ncaa_mbb_blended_rating",
+    list(list(stem = "ncaa_mbb_blended_rating", stamps = list())), seasons,
+    first = 2013, last = most_recent_mbb_season(), default = missing(seasons),
+    offset = 0L, ext = "rds", id_cols = c("player_id", "team_id"),
+    dbConnection = dbConnection, tablename = tablename, ...
+  )
+}
+
+
 #' **Load men's college basketball team-game percentiles**
 #' @name load_mbb_percentiles
 NULL
