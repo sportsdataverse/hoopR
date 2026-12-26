@@ -184,7 +184,8 @@ test_that("wrappers build the site's URL, retry 500 and return hoopR_data", {
   game <- aba_game(game_no = 6, season = 2026)
   expect_s3_class(game, "hoopR_data")
   expect_identical(c(nrow(game), game$season), c(1L, 2026L))
-  expect_identical(nrow(aba_pbp(game_no = 6, season = 2026)), 95L)
+  expect_warning(pbp <- aba_pbp(game_no = 6, season = 2026), "does not match the final score") # a cut page
+  expect_identical(nrow(pbp), 95L)
   expect_identical(nrow(aba_calendar(season = 2026)), 5L)
   expect_identical(nrow(aba_standings(season = "2026")), 36L)
   expect_identical(aba_urls(log), c(rep(paste0(ABA_WWW, "/match/6/25/1/Overview"), 2),
@@ -216,7 +217,7 @@ test_that("a player page may redirect to its slug URL", {
   expect_identical(bio$birth_date, as.Date("1997-12-23"))
   expect_identical(nrow(aba_player_games(player_id = 4807, season = 2026)), 2L)
   # an address that cannot be read, or an odd one, is a refusal with the package's class
-  for (to in c("/player/4807/25/1/\u0161ari\u0107 x/", "http://[")) {
+  for (to in c("/player/4807/25/1/\u0161ari\u0107 x/", "http://[", "mailto:a@b", "https://www.aba-liga.com:99999999/x")) {
     local_mocked_bindings(.intl_response = function(url, ...) {
       if (grepl("%20x/$", url)) return(httr2::response(url = url, body = charToRaw("x")))
       httr2::response(status_code = 302L, url = url, headers = list(Location = to))

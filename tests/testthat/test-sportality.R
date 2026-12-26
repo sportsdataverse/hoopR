@@ -377,6 +377,8 @@ test_that("layout-info's directory is read under its new and its old key", {
   local_dbl(function(req) stop("unused"), layout = old)
   expect_identical(sportality_ssgt_uuid(2027), S)
   expect_identical(nrow(sportality_layout_info()), 49L)
+  local_dbl(function(req) stop("unused"), layout = sub("[{", "[{\"originalSeasonSeriesGameTypeTeams\": [],", old, fixed = TRUE))
+  expect_identical(nrow(sportality_layout_info()), 49L)
   parse <- function(text) .sportality_parse_layout(jsonlite::parse_json(text), .sportality_schemas$layout_info)
   expect_identical(parse(old), parse(dbl_text("layout.json")))
   expect_identical(nrow(parse(old)), 49L)

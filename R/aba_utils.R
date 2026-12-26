@@ -1002,9 +1002,8 @@
     to <- httr2::resp_header(resp, "location")
     if (!httr2::resp_status(resp) %in% c(301L, 302L, 303L, 307L, 308L) || is.null(to)) break
     url <- xml2::url_absolute(utils::URLencode(enc2utf8(to)), url)
-    if (is.na(url)) .abort_asset_fetch("{where}: redirected to {to}, which is no address.", call = call)
     query <- list()
-    off <- httr2::url_parse(url)$hostname %||% "an unknown host"
+    off <- tryCatch(httr2::url_parse(url)$hostname, error = function(e) NULL) %||% "an unknown host"
     if (!off %in% hosts) .abort_asset_fetch("{where}: redirected off the ABA sites to {off}.", call = call)
   }
   .intl_check_status(resp, where = where, call = call)

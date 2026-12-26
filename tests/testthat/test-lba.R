@@ -335,11 +335,16 @@ test_that("a stage of the playoffs has its own games only, and a shared round ne
   for (filters in list(NULL, list(days = list()))) {
     odd$filters <- filters
     local_lba(lba_send(odd))
-    expect_error(lba_calendar(championship_id = 529, round = 1), "lists no rounds", class = "hoopR_asset_fetch")
+    expect_error(lba_calendar(championship_id = 529, round = 1), "doesn't list round 1", class = "hoopR_asset_fetch")
   }
+  odd <- jsonlite::parse_json(shared, simplifyVector = FALSE)
+  odd$filters$days <- lapply(odd$filters$days, function(d) stats::setNames(d, sub("event_serial", "serial", names(d))))
+  local_lba(lba_send(odd))
+  expect_error(lba_calendar(championship_id = 529, round = 1), "doesn't list round 1", class = "hoopR_asset_fetch")
   seen <- local_lba("{}")
-  for (round in list("x", NA, 1.9, TRUE, c(1, 2))) {
+  for (round in list("x", NA, 1.9, TRUE, c(1, 2), Inf, 3e9, list(list(1, 2)))) {
     expect_error(lba_calendar(championship_id = 529, round = round), "whole number", class = "hoopR_bad_request")
+    expect_error(lba_standings(championship_id = 529, round = round), "whole number", class = "hoopR_bad_request")
   }
   for (stage in list("Finale", "7", list(7), TRUE, 7.5, NA)) {
     expect_error(lba_calendar(championship_id = 529, stage = stage), "whole number", class = "hoopR_bad_request")

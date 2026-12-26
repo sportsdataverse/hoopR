@@ -589,7 +589,7 @@
 .sportality_ssgts <- function(body) {
   body <- .sportality_dict(body)
   for (key in c("originalSeasonSeriesGameTypeTeams", "seasonSeriesGameTypeTeams")) {
-    if (.sportality_is_array(body[[key]])) return(body[[key]])
+    if (.sportality_is_array(body[[key]]) && length(body[[key]])) return(body[[key]])
   }
   list()
 }
