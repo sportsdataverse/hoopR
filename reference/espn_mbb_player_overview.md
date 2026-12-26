@@ -305,7 +305,7 @@ Saiem Gilani
   espn_mbb_player_overview(athlete_id = "4593919", season = 2025)
 #> $Statistics
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Overview Statistics from ESPN.com ──────
-#> ℹ Data updated: 2026-12-25 13:02:13 UTC
+#> ℹ Data updated: 2026-12-26 00:26:52 UTC
 #> # A tibble: 3 × 13
 #>   split_name games_played avg_minutes field_goal_pct three_point_field_goal_pct
 #>   <chr>             <dbl>       <dbl>          <dbl>                      <dbl>
@@ -318,7 +318,7 @@ Saiem Gilani
 #> 
 #> $NextGame
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Overview NextGame from ESPN.com ────────
-#> ℹ Data updated: 2026-12-25 13:02:13 UTC
+#> ℹ Data updated: 2026-12-26 00:26:52 UTC
 #> # A tibble: 1 × 4
 #>   id        date                          name                        short_name
 #>   <chr>     <chr>                         <chr>                       <chr>     
@@ -326,7 +326,7 @@ Saiem Gilani
 #> 
 #> $Last5Games
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Overview Last5Games from ESPN.com ──────
-#> ℹ Data updated: 2026-12-25 13:02:13 UTC
+#> ℹ Data updated: 2026-12-26 00:26:52 UTC
 #> # A tibble: 5 × 37
 #>   id       week  at_vs game_date score home_team_id away_team_id home_team_score
 #>   <chr>    <chr> <chr> <chr>     <chr> <chr>        <chr>        <chr>          
@@ -345,7 +345,7 @@ Saiem Gilani
 #> 
 #> $Headlines
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Overview Headlines from ESPN.com ───────
-#> ℹ Data updated: 2026-12-25 13:02:13 UTC
+#> ℹ Data updated: 2026-12-26 00:26:52 UTC
 #> # A tibble: 13 × 5
 #>    headline                                   description published byline type 
 #>    <chr>                                      <chr>       <chr>     <chr>  <chr>
@@ -365,7 +365,7 @@ Saiem Gilani
 #> 
 #> $FantasyOutlook
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Overview FantasyOutlook from ESPN.com ──
-#> ℹ Data updated: 2026-12-25 13:02:13 UTC
+#> ℹ Data updated: 2026-12-26 00:26:52 UTC
 #> # A tibble: 0 × 0
 #> 
 # }
@@ -373,7 +373,7 @@ Saiem Gilani
   espn_mbb_player_stats_v3(athlete_id = "4593919", season = 2025)
 #> $`Season Averages`
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:52 UTC
 #> # A tibble: 3 × 25
 #>   season team_id team_slug       position games_played games_started avg_minutes
 #>    <int> <chr>   <chr>           <chr>           <dbl>         <dbl>       <dbl>
@@ -390,7 +390,7 @@ Saiem Gilani
 #> 
 #> $`Season Totals`
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:52 UTC
 #> # A tibble: 3 × 22
 #>   season team_id team_slug       position field_goals_made field_goals_attempted
 #>    <int> <chr>   <chr>           <chr>               <dbl>                 <dbl>
@@ -407,7 +407,7 @@ Saiem Gilani
 #> 
 #> $`Season Misc Totals`
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 3 × 15
 #>   season team_id team_slug              position double_double triple_double
 #>    <int> <chr>   <chr>                  <chr>            <dbl>         <dbl>
@@ -421,57 +421,57 @@ Saiem Gilani
 #> 
 #> $General
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Offensive
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Defensive
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Rebounding
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Shooting
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Misc
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Stats from ESPN.com ───── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 #> 
 # }
 # \donttest{
   espn_mbb_player_gamelog(athlete_id = "4593919", season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Gamelog from ESPN.com ─── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 # }
 # \donttest{
   espn_mbb_player_splits(athlete_id = "4593919", season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Splits from ESPN.com ──── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 # }
 # \donttest{
   espn_mbb_player_eventlog(athlete_id = "4593919", season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Eventlog from ESPN.com ── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 # }
 # \donttest{
   espn_mbb_player_statisticslog(athlete_id = "4593919", season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athlete Statisticslog from ESPN.com ────────────
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 6 × 4
 #>   season type  team_id statistics_ref                                           
 #>    <int> <chr> <chr>   <chr>                                                    
@@ -486,7 +486,7 @@ Saiem Gilani
   espn_nba_player_overview(athlete_id = "1966", season = 2024)
 #> $Statistics
 #> ── ESPN NBA Athlete Overview Statistics from ESPN.com ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 2 × 13
 #>   split_name     games_played avg_minutes field_goal_pct three_point_pct
 #>   <chr>                 <dbl>       <dbl>          <dbl>           <dbl>
@@ -498,7 +498,7 @@ Saiem Gilani
 #> 
 #> $NextGame
 #> ── ESPN NBA Athlete Overview NextGame from ESPN.com ───────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:14 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 1 × 4
 #>   id        date                          name                        short_name
 #>   <chr>     <chr>                         <chr>                       <chr>     
@@ -506,7 +506,7 @@ Saiem Gilani
 #> 
 #> $Last5Games
 #> ── ESPN NBA Athlete Overview Last5Games from ESPN.com ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:15 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 5 × 35
 #>   id        at_vs game_date      score home_team_id away_team_id home_team_score
 #>   <chr>     <chr> <chr>          <chr> <chr>        <chr>        <chr>          
@@ -525,38 +525,38 @@ Saiem Gilani
 #> 
 #> $Headlines
 #> ── ESPN NBA Athlete Overview Headlines from ESPN.com ──────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:15 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 13 × 5
 #>    headline                                   description published byline type 
 #>    <chr>                                      <chr>       <chr>     <chr>  <chr>
-#>  1 NBA on Christmas Day: Key storylines, bol… "Here's ev… 2026-12-… NBA I… Story
-#>  2 Which NBA father-son duos have the most p… "In 2024, … 2026-12-… Keith… Story
-#>  3 LeBron James dissolving interest in compe… "LeBron Ja… 2026-12-… Kris … Head…
-#>  4 Luka looks back at time with LeBron ahead… "Luka look… 2026-12-… NA     Media
-#>  5 Why Philly embraced LeBron -- and how it … "Philly's … 2026-12-… Dave … Story
-#>  6 76ers, already without Joel Embiid, rule … "The 76ers… 2026-12-… Kris … Head…
-#>  7 Kevin Durant's attorney rips Nike for 'im… "An attorn… 2026-12-… NA     Head…
-#>  8 Sources: LeBron James expected to remove … "LeBron Ja… 2026-12-… NA     Head…
-#>  9 Stephen A. has some words for KD over Nik… "Stephen A… 2026-12-… NA     Media
-#> 10 NBA All-Value Team: 15 players wildly out… "Bobby Mar… 2026-12-… Bobby… Story
-#> 11 Which NBA players have the most triple-do… "Russell W… 2026-12-… Keith… Story
-#> 12 LeBron hits from near the logo for his fo… "LeBron hi… 2026-12-… NA     Media
-#> 13 76ers tough defense leads to an Anfernee … "76ers tou… 2026-12-… NA     Media
+#>  1 LeBron James rocks the rim with fierce jam "LeBron Ja… 2026-12-… NA     Media
+#>  2 NBA Christmas Day: LeBron James, Victor W… "The top f… 2026-12-… ESPN … Story
+#>  3 LeBron welcomed back to L.A. with tribute… "LeBron we… 2026-12-… NA     Media
+#>  4 NBA Christmas jerseys: Why they're gone a… "For a bri… 2026-12-… Brian… Story
+#>  5 NBA on Christmas Day: Key storylines, bol… "Here's ev… 2026-12-… NBA I… Story
+#>  6 Which NBA father-son duos have the most p… "In 2024, … 2026-12-… Keith… Story
+#>  7 LeBron James dissolving interest in compe… "LeBron Ja… 2026-12-… Kris … Head…
+#>  8 Luka looks back at time with LeBron ahead… "Luka look… 2026-12-… NA     Media
+#>  9 Why Philly embraced LeBron -- and how it … "Philly's … 2026-12-… Dave … Story
+#> 10 76ers, already without Joel Embiid, rule … "The 76ers… 2026-12-… Kris … Head…
+#> 11 Kevin Durant's attorney rips Nike for 'im… "An attorn… 2026-12-… NA     Head…
+#> 12 Sources: LeBron James expected to remove … "LeBron Ja… 2026-12-… NA     Head…
+#> 13 Stephen A. has some words for KD over Nik… "Stephen A… 2026-12-… NA     Media
 #> 
 #> $FantasyOutlook
 #> ── ESPN NBA Athlete Overview FantasyOutlook from ESPN.com ─────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:15 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 1 × 5
 #>   outlook                      draft_rank position_rank percent_owned last7_days
 #>   <chr>                             <dbl>         <dbl>         <dbl>      <dbl>
-#> 1 James willingly accepted a …         38            16          99.2      -0.01
+#> 1 James willingly accepted a …         38            16          99.2          0
 #> 
 # }
 # \donttest{
   espn_nba_player_stats_v3(athlete_id = "1966", season = 2024)
 #> $`Regular Season Averages`
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:15 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 24 × 25
 #>    season team_id team_slug      position games_played games_started avg_minutes
 #>     <int> <chr>   <chr>          <chr>           <dbl>         <dbl>       <dbl>
@@ -580,7 +580,7 @@ Saiem Gilani
 #> 
 #> $`Regular Season Totals`
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:15 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 24 × 22
 #>    season team_id team_slug      position field_goals_made field_goals_attempted
 #>     <int> <chr>   <chr>          <chr>               <dbl>                 <dbl>
@@ -604,7 +604,7 @@ Saiem Gilani
 #> 
 #> $`Regular Season Misc Totals`
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:15 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 24 × 14
 #>    season team_id team_slug           position double_double triple_double
 #>     <int> <chr>   <chr>               <chr>            <dbl>         <dbl>
@@ -626,39 +626,39 @@ Saiem Gilani
 #> 
 #> $General
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:15 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Offensive
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:15 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Defensive
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:15 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Rebounding
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:15 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Shooting
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:15 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 #> 
 #> $Misc
 #> ── ESPN NBA Athlete Stats from ESPN.com ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:15 UTC
+#> ℹ Data updated: 2026-12-26 00:26:53 UTC
 #> # A tibble: 0 × 0
 #> 
 # }
 # \donttest{
   espn_nba_player_gamelog(athlete_id = "1966", season = 2024)
 #> ── ESPN NBA Athlete Gamelog from ESPN.com ─────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:16 UTC
+#> ℹ Data updated: 2026-12-26 00:26:54 UTC
 #> # A tibble: 82 × 43
 #>    id        at_vs game_date     score home_team_id away_team_id home_team_score
 #>    <chr>     <chr> <chr>         <chr> <chr>        <chr>        <chr>          
@@ -683,7 +683,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_player_splits(athlete_id = "1966", season = 2024)
 #> ── ESPN NBA Athlete Splits from ESPN.com ──────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:17 UTC
+#> ℹ Data updated: 2026-12-26 00:26:54 UTC
 #> # A tibble: 53 × 23
 #>    category split_name     split_abbreviation games_played avg_minutes
 #>    <chr>    <chr>          <chr>                     <dbl>       <dbl>
@@ -708,7 +708,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_player_eventlog(athlete_id = "1966", season = 2024)
 #> ── ESPN NBA Athlete Eventlog from ESPN.com ────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:17 UTC
+#> ℹ Data updated: 2026-12-26 00:26:55 UTC
 #> # A tibble: 85 × 6
 #>    event_ref              competition_ref team_ref statistics_ref team_id played
 #>    <chr>                  <chr>           <chr>    <chr>          <chr>   <lgl> 
@@ -727,7 +727,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_player_statisticslog(athlete_id = "1966", season = 2024)
 #> ── ESPN NBA Athlete Statisticslog from ESPN.com ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:02:17 UTC
+#> ℹ Data updated: 2026-12-26 00:26:55 UTC
 #> # A tibble: 48 × 4
 #>    season type  team_id statistics_ref                                          
 #>     <int> <chr> <chr>   <chr>                                                   

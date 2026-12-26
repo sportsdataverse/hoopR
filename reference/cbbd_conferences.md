@@ -44,13 +44,13 @@ article.
 ``` r
 # \donttest{
   try(cbbd_conferences())
-#> ✖ 2026-12-25 13:01:00.10813: Invalid arguments or no conferences data available!
+#> ✖ 2026-12-26 00:25:54.661821: Invalid arguments or no conferences data available!
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(cbbd_conferences_history(conference = "B1G"))
-#> ✖ 2026-12-25 13:01:00.123565: Invalid arguments or no conference history available!
+#> ✖ 2026-12-26 00:25:54.66689: Invalid arguments or no conference history available!
 #> ✖ Args: conference = "B1G"
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows

@@ -46,20 +46,20 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_team_gamelog("1"))
 #> ── Fox Sports NBA gamelog ─────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:03:49 UTC
+#> ℹ Data updated: 2026-12-26 00:28:05 UTC
 #> # A tibble: 165 × 8
 #>    team_id season_type    category game_id game_date opponent stat         value
 #>    <chr>   <chr>          <chr>    <chr>   <chr>     <chr>    <chr>        <chr>
-#>  1 1       REGULAR SEASON scoring  106945  12/23     POR      fgm          37   
-#>  2 1       REGULAR SEASON scoring  106945  12/23     POR      fga          107  
-#>  3 1       REGULAR SEASON scoring  106945  12/23     POR      fg_percent   34.6 
-#>  4 1       REGULAR SEASON scoring  106945  12/23     POR      ftm          20   
-#>  5 1       REGULAR SEASON scoring  106945  12/23     POR      fta          23   
-#>  6 1       REGULAR SEASON scoring  106945  12/23     POR      ft_percent   87.0 
-#>  7 1       REGULAR SEASON scoring  106945  12/23     POR      x3fgm        13   
-#>  8 1       REGULAR SEASON scoring  106945  12/23     POR      x3fga        50   
-#>  9 1       REGULAR SEASON scoring  106945  12/23     POR      x3fg_percent 26.0 
-#> 10 1       REGULAR SEASON scoring  106945  12/23     POR      pts          107  
+#>  1 1       REGULAR SEASON scoring  106955  12/25     MIA      fgm          49   
+#>  2 1       REGULAR SEASON scoring  106955  12/25     MIA      fga          94   
+#>  3 1       REGULAR SEASON scoring  106955  12/25     MIA      fg_percent   52.1 
+#>  4 1       REGULAR SEASON scoring  106955  12/25     MIA      ftm          12   
+#>  5 1       REGULAR SEASON scoring  106955  12/25     MIA      fta          17   
+#>  6 1       REGULAR SEASON scoring  106955  12/25     MIA      ft_percent   70.6 
+#>  7 1       REGULAR SEASON scoring  106955  12/25     MIA      x3fgm        21   
+#>  8 1       REGULAR SEASON scoring  106955  12/25     MIA      x3fga        47   
+#>  9 1       REGULAR SEASON scoring  106955  12/25     MIA      x3fg_percent 44.7 
+#> 10 1       REGULAR SEASON scoring  106955  12/25     MIA      pts          131  
 #> # ℹ 155 more rows
 # }
 ```

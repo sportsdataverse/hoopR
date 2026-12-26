@@ -34,11 +34,18 @@ article.
   account, key or payment is needed.
 
 - Unofficial and unsupported: both hosts are keyless public JSON
-  backends of vtb-league.com. No terms of use are published; robots.txt
-  is a 404 on api.vtb-league.com and org.infobasket.su (no rules;
-  vtb-league.com disallows only /wp/wp-admin/). The runtime waits at
-  least 1 s before every request, retries included, and honors
-  Retry-After on 429 / 503. No key, cookie or proxy is used.
+  backends of vtb-league.com.
+
+- Terms: the league publishes terms of use for vtb-league.com, in
+  Russian
+  (https://vtb-league.com/documents/ru/2023-2024/07/terms-of-use-07-2023.pdf).
+  Read them before you use or share the data.
+
+- Requests: robots.txt is a 404 on api.vtb-league.com and
+  org.infobasket.su (no rules; vtb-league.com disallows only
+  /wp/wp-admin/). The runtime waits at least 1 s before every request,
+  retries included, and honors Retry-After on 429 / 503. No key, cookie
+  or proxy is used.
 
 - Seasons are END years (2026 = 2025-26) on both backends. Infobasket
   keys everything by competition id: vtb_infobasket_seasons maps the END
@@ -62,15 +69,21 @@ article.
   plays and header need GameStatus 1) and a partial GetTeamStats page.
   An empty list is `hoopR_no_data`.
 
+- Players listed twice: one player under two shirt numbers is one
+  box-score row, with the number and position the two entries disagree
+  on as `NA`. A game that lists a player under both clubs, or twice with
+  entries that disagree on anything else, is refused as a whole
+  (`hoopR_asset_fetch`), play-by-play included.
+
 - Coverage: calendars and box scores from 2009-10; play-by-play and shot
-  x/y from 2022-23 only (earlier games give an empty pbp frame),
-  officials in the line-ups from 2022-23. Shot x/y are decimeters from
-  the basket center (orientation unverified). Counting statistics are
-  null instead of 0 on the wire (the parsers fill 0), percentages and
-  averages are comma-decimal strings (the parsers return floats), the
-  paint statistics are broken and dropped, and dates come in three
-  encodings (the parsers return ISO strings; .NET instants as Moscow
-  time with its +03:00 offset).
+  x/y from 2022-23, and for some 2021-22 games (other games give an
+  empty pbp frame), officials in the line-ups from 2022-23. Shot x/y are
+  decimeters from the basket center (orientation unverified). Counting
+  statistics are null instead of 0 on the wire (the parsers fill 0),
+  percentages and averages are comma-decimal strings (the parsers return
+  floats), the paint statistics are broken and dropped, and dates come
+  in three encodings (the parsers return ISO strings; .NET instants as
+  Moscow time with its +03:00 offset).
 
 - Personal data: the runtime removes license numbers, contact and
   operator-account fields for everyone and the birth dates, birth years
@@ -86,13 +99,14 @@ article.
   `hoopR_no_data` (HTTP 404, or the host has nothing for the request: an
   empty list, a v2 season with no rows, a season without team totals),
   `hoopR_bad_request` (a malformed id or league slug, a lang other than
-  en or ru, or a season the competition tag does not have) and
-  `hoopR_asset_fetch` (any other non-2xx, an empty or non-JSON body, an
-  error envelope or string, a game that is not final or a stub, a
-  partial or possibly truncated page, or a body for another game,
-  person, team, competition, league or season). HTTP 500 is retried
-  (neither host answers 500 for an unknown id). Wrappers raise; they
-  never warn and return empty.
+  en or ru, a season the competition tag does not have, or HTTP 400
+  or 422) and `hoopR_asset_fetch` (any other non-2xx, an empty or
+  non-JSON body, an error envelope or string, a game that is not final
+  or a stub, a game with conflicting entries for one player, a partial
+  or possibly truncated page, or a body for another game, person, team,
+  competition, league or season). HTTP 500 is retried (neither host
+  answers 500 for an unknown id). Wrappers raise; they never warn and
+  return empty.
 
 ## See also
 
@@ -105,7 +119,7 @@ lists every function in this family.
 # \donttest{
   try(vtb_infobasket_seasons())
 #> ── VTB Infobasket Seasons from org.infobasket.su ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:14:00 UTC
+#> ℹ Data updated: 2026-12-26 00:35:30 UTC
 #> # A tibble: 18 × 6
 #>    season comp_id name_ru         name_en          db    tag  
 #>     <int>   <int> <chr>           <chr>            <chr> <chr>

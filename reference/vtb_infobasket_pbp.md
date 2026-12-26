@@ -1,7 +1,8 @@
 # **Get VTB Infobasket Play-by-Play**
 
-Play-by-play of a finished game with shot x/y (2022-23 onwards; earlier
-games have no plays).
+Play-by-play of a finished game with shot x/y (from 2022-23, and for
+some 2021-22 games; other games have no plays). Plays the scorer
+canceled are left out.
 
 Endpoint: `GET https://org.infobasket.su/Widget/GetOnline/{game_id}`
 
@@ -45,7 +46,7 @@ lists every function in this family.
 # \donttest{
   try(vtb_infobasket_pbp(game_id = 921391))
 #> ── VTB Infobasket Play-by-Play from org.infobasket.su ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-25 13:13:54 UTC
+#> ℹ Data updated: 2026-12-26 00:35:24 UTC
 #> # A tibble: 1,152 × 18
 #>    game_id play_id parent_play_id play_type_id play_type play_period play_second
 #>      <int>   <int>          <int>        <int> <chr>           <int>       <int>

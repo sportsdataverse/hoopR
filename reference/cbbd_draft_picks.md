@@ -70,19 +70,19 @@ article.
 ``` r
 # \donttest{
   try(cbbd_draft_teams())
-#> ✖ 2026-12-25 13:01:00.330686: Invalid arguments or no draft teams available!
+#> ✖ 2026-12-26 00:25:54.795695: Invalid arguments or no draft teams available!
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(cbbd_draft_positions())
-#> ✖ 2026-12-25 13:01:00.338294: Invalid arguments or no draft positions available!
+#> ✖ 2026-12-26 00:25:54.799925: Invalid arguments or no draft positions available!
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
 # }
 # \donttest{
   try(cbbd_draft_picks(year = 2024))
-#> ✖ 2026-12-25 13:01:00.345439: Invalid arguments or no draft picks available!
+#> ✖ 2026-12-26 00:25:54.8039: Invalid arguments or no draft picks available!
 #> ✖ Args: year = 2024, draft_team = NULL, source_team = NULL, position = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows
