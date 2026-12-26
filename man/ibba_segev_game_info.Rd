@@ -36,7 +36,8 @@ are retried three times, a 500 is not); only finished games are read.
 \strong{Games and ids.} \code{game_id} is one flat Segev id space across seasons AND competitions
 (men's Winner League, Winner Cup, women's, Leumit, youth, school and pre-season games), so
 read \code{competition} from \code{\link[=ibba_segev_game_info]{ibba_segev_game_info()}}. There is no game list: league game ids
-come from \code{\link[=ibba_games]{ibba_games()}} \code{segev_game_id} (2025-26 on; see \code{\link[=ibba_segev_game_crosswalk]{ibba_segev_game_crosswalk()}}).
+come from \code{\link[=ibba_games]{ibba_games()}} \code{segev_game_id} (see \code{\link[=ibba_segev_game_crosswalk]{ibba_segev_game_crosswalk()}}). That column is
+\code{NA} before 2020-21: Segev has since given the ids of older games to new ones.
 Segev team and player ids are stable across seasons (Jaylen Hoard = player 1000 in games 50
 and 419), unlike the IBBA season registrations, and are not IBBA ids.
 

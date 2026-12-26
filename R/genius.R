@@ -1,5 +1,5 @@
 # genius.R -- Genius Sports LiveStats wrappers (exported). Generated once from sportsdataverse-py
-# sportsdataverse/basketball/genius/genius.py + basketball_crosswalk.py (origin/main e3d232e);
+# sportsdataverse/basketball/genius/genius.py + basketball_crosswalk.py (origin/main 7dec447a2);
 # maintained by hand from here. Transport, page records and parsers: R/genius_runtime.R.
 
 #' Wrap a Genius frame as a `hoopR_data` tibble.
@@ -411,6 +411,14 @@ genius_match_competition <- function(org, match_id, return_parsed = TRUE) {
 #' team or player id: `tno` (1 or 2) and `pno` are in-game numbers; only finished games
 #' are read.
 #'
+#' **Leagues without a game list.** Not every league can be listed. BSN (Puerto Rico), CBFFE
+#' (Czechia), LNBP (Mexico), NBL (Australia) and POL (Poland) had no usable game list in October
+#' 2026, so a game needs a match id you already know. HKS (Croatia) lists its games only when you
+#' pass a `comp_id`; [genius_competitions()] fails for it. The ids of its top men's league, the
+#' Premijer liga, by END year: 11905 (2017, then named A-1 liga), 21732 (2019), 25444 (2020), 28342
+#' (2021), 30793 (2022), 34595 (2023), 36838 (2024), 39516 (2025), 42186 (2026) and 49925 (2027). The
+#' site's menu lacks 2017-18 and has nothing before 2016-17; 49946 is the second tier, 2026-27.
+#'
 #' **Errors** (classed conditions, all inheriting `hoopR_error`): `hoopR_no_data` when
 #' Genius has nothing for the request (HTTP 404, the S3 `AccessDenied` 403, an empty 200
 #' from the hosted host, an empty recent-games window, a schedule or widget with no
@@ -463,6 +471,14 @@ genius_competitions <- function(org, return_parsed = TRUE) {
 #' ids are one global sequence across every Genius customer. `data.json` carries no global
 #' team or player id: `tno` (1 or 2) and `pno` are in-game numbers; only finished games
 #' are read.
+#'
+#' **Leagues without a game list.** Not every league can be listed. BSN (Puerto Rico), CBFFE
+#' (Czechia), LNBP (Mexico), NBL (Australia) and POL (Poland) had no usable game list in October
+#' 2026, so a game needs a match id you already know. HKS (Croatia) lists its games only when you
+#' pass a `comp_id`; [genius_competitions()] fails for it. The ids of its top men's league, the
+#' Premijer liga, by END year: 11905 (2017, then named A-1 liga), 21732 (2019), 25444 (2020), 28342
+#' (2021), 30793 (2022), 34595 (2023), 36838 (2024), 39516 (2025), 42186 (2026) and 49925 (2027). The
+#' site's menu lacks 2017-18 and has nothing before 2016-17; 49946 is the second tier, 2026-27.
 #'
 #' **Errors** (classed conditions, all inheriting `hoopR_error`): `hoopR_no_data` when
 #' Genius has nothing for the request (HTTP 404, the S3 `AccessDenied` 403, an empty 200
@@ -519,6 +535,14 @@ genius_schedule <- function(org, comp_id, round_number = -1, return_parsed = TRU
 #' ids are one global sequence across every Genius customer. `data.json` carries no global
 #' team or player id: `tno` (1 or 2) and `pno` are in-game numbers; only finished games
 #' are read.
+#'
+#' **Leagues without a game list.** Not every league can be listed. BSN (Puerto Rico), CBFFE
+#' (Czechia), LNBP (Mexico), NBL (Australia) and POL (Poland) had no usable game list in October
+#' 2026, so a game needs a match id you already know. HKS (Croatia) lists its games only when you
+#' pass a `comp_id`; [genius_competitions()] fails for it. The ids of its top men's league, the
+#' Premijer liga, by END year: 11905 (2017, then named A-1 liga), 21732 (2019), 25444 (2020), 28342
+#' (2021), 30793 (2022), 34595 (2023), 36838 (2024), 39516 (2025), 42186 (2026) and 49925 (2027). The
+#' site's menu lacks 2017-18 and has nothing before 2016-17; 49946 is the second tier, 2026-27.
 #'
 #' **Errors** (classed conditions, all inheriting `hoopR_error`): `hoopR_no_data` when
 #' Genius has nothing for the request (HTTP 404, the S3 `AccessDenied` 403, an empty 200

@@ -279,6 +279,7 @@
   "points_against": "Int64",
   "point_diff": "Int64",
   "win_pct": "Float64",
+  "league_points": "Int64",
   "streak": "Int64",
   "streak_text": "String"
  },
@@ -298,6 +299,27 @@
   "points_against": "Int64",
   "point_diff": "Int64",
   "win_pct": "Float64",
+  "league_points": "Int64",
+  "streak": "Int64",
+  "streak_text": "String"
+ },
+ "standings_points": {
+  "group": "Int64",
+  "season": "Int64",
+  "competition": "String",
+  "comp_id": "Int64",
+  "table": "String",
+  "position": "Int64",
+  "team_id": "Int64",
+  "team": "String",
+  "played": "Int64",
+  "won": "Int64",
+  "lost": "Int64",
+  "points_for": "Int64",
+  "points_against": "Int64",
+  "point_diff": "Int64",
+  "win_pct": "Float64",
+  "league_points": "Int64",
   "streak": "Int64",
   "streak_text": "String"
  }

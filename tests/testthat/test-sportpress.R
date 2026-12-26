@@ -361,6 +361,26 @@ test_that("the game routes need a finished game of the asked competition, both s
   local_sportpress(c(FIND, list(`/film/game/25/11295` = film)))
   expect_error(sportpress_game_film(competition_id = 25, game_id = 11295), "truncated or foreign",
                class = "hoopR_asset_fetch")
+  # some 2022-23 and 2023-24 games put the home team on every period marker with is_home FALSE
+  film <- sp_json("full/film.json.gz")
+  code <- vapply(film$data, function(r) r$event_code, 1L)
+  home <- Filter(function(r) isTRUE(r$is_home), film$data)[[1]]$team
+  markers <- which(code == 1101L)
+  for (i in markers) {
+    film$data[[i]]$team <- home
+    film$data[[i]]$is_home <- FALSE
+  }
+  local_sportpress(c(FIND, list(`/film/game/25/11295` = film)))
+  expect_identical(nrow(sportpress_game_film(competition_id = 25, game_id = 11295)), length(film$data))
+  bad <- film
+  bad$data[[markers[1]]]$team$id <- 1L # a team that is not playing
+  local_sportpress(c(FIND, list(`/film/game/25/11295` = bad)))
+  expect_error(sportpress_game_film(competition_id = 25, game_id = 11295), "of a team outside", class = "hoopR_asset_fetch")
+  bad <- film
+  shot <- which(code == 1000L)[1]
+  bad$data[[shot]]$is_home <- !bad$data[[shot]]$is_home # a shot must be of its own side
+  local_sportpress(c(FIND, list(`/film/game/25/11295` = bad)))
+  expect_error(sportpress_game_film(competition_id = 25, game_id = 11295), "of a team outside", class = "hoopR_asset_fetch")
   ov <- sp_json("full/overview.json")
   ov$data$team_totals[[1]]$competitor$finalScore <- 1L
   local_sportpress(c(FIND, list(`/schedule/overview/11295` = ov)))

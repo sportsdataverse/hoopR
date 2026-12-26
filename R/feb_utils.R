@@ -330,10 +330,14 @@
 
 .feb_cells <- function(tr) rvest::html_elements(tr, xpath = "./td|./th")
 
+.feb_header_texts <- function(table) {
+  vapply(.feb_cells(rvest::html_element(table, xpath = ".//tr")), .feb_text, character(1))
+}
+
 .feb_rows <- function(table, header, what) {
   trs <- rvest::html_elements(table, xpath = ".//tr")
   if (!length(trs)) .feb_not_parsed(paste0(what, ": no rows"))
-  got <- vapply(.feb_cells(trs[[1]]), .feb_text, character(1))
+  got <- .feb_header_texts(table)
   if (!identical(got, header)) {
     .feb_not_parsed(sprintf("%s: header drift [%s] != [%s]", what, paste(got, collapse = ", "),
                             paste(header, collapse = ", ")))
@@ -473,15 +477,24 @@
   standings <- list()
   st <- .feb_find_end(root, "table", "id", "_clasificacionDataGrid")
   if (!is.null(st)) {
-    for (c in .feb_rows(st, c("Po", "Equipo", "PJ", "PG", "PP", "PF", "PC", "DIF", "%", "R"), "standings")) {
+    # some past seasons (Primera and Segunda FEB 2019-20, LF2 2019-20, 2020-21 and 2023-24) print league points instead
+    # of the difference and the winning percentage
+    by_points <- "PT" %in% .feb_header_texts(st)
+    head <- c("Po", "Equipo", "PJ", "PG", "PP", "PF", "PC", if (by_points) "PT" else c("DIF", "%"), "R")
+    for (c in .feb_rows(st, head, "standings")) {
       tm <- .feb_link(c[[2]], "Equipo.aspx", "i", what = "team")
       tx <- vapply(c, .feb_text, character(1))
+      scored <- .feb_int_text(tx[[6]])
+      conceded <- .feb_int_text(tx[[7]])
+      streak <- tx[[length(tx)]]
       standings[[length(standings) + 1L]] <- c(ctx, list(
         table = "live", position = .feb_int_text(tx[[1]]), team_id = tm$id, team = .feb_s(tm$text),
         played = .feb_int_text(tx[[3]]), won = .feb_int_text(tx[[4]]), lost = .feb_int_text(tx[[5]]),
-        points_for = .feb_int_text(tx[[6]]), points_against = .feb_int_text(tx[[7]]),
-        point_diff = .feb_int_text(tx[[8]]), win_pct = .feb_pct_text(tx[[9]]), streak = .feb_int_text(tx[[10]]),
-        streak_text = .feb_s(tx[[10]])
+        points_for = scored, points_against = conceded,
+        point_diff = if (by_points) scored - conceded else .feb_int_text(tx[[8]]),
+        win_pct = if (by_points) NA_real_ else .feb_pct_text(tx[[9]]),
+        league_points = if (by_points) .feb_int_text(tx[[8]]) else NA_integer_, streak = .feb_int_text(streak),
+        streak_text = .feb_s(streak)
       ))
     }
   }
@@ -905,6 +918,6 @@
     group = "integer", season = "integer", competition = "character", comp_id = "integer", table = "character",
     position = "integer", team_id = "integer", team = "character", played = "integer", won = "integer",
     lost = "integer", points_for = "integer", points_against = "integer", point_diff = "integer", win_pct = "double",
-    streak = "integer", streak_text = "character"
+    league_points = "integer", streak = "integer", streak_text = "character"
   )
 )

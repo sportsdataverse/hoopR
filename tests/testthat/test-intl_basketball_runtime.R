@@ -65,6 +65,23 @@ test_that("408/429/502/503/504 are retried 3 times and end transient", {
   }
 })
 
+test_that("a bot-check page is refused at once under any status", {
+  page <- "<html><head><TITLE>Just a moment...</title></head></html>"
+  for (st in c(200L, 403L, 429L, 503L)) {
+    for (marked in c(TRUE, FALSE)) {
+      local_intl()
+      n <- 0L
+      httr2::local_mocked_responses(function(req) {
+        n <<- n + 1L
+        httr2::response(st, url = url, headers = if (marked) list(`cf-mitigated` = "challenge") else list(),
+                        body = charToRaw(if (marked) "x" else page))
+      })
+      expect_error(.intl_get(url), "bot-check", class = "hoopR_asset_fetch")
+      expect_identical(n, 1L)
+    }
+  }
+})
+
 test_that("a retried status that recovers returns the body", {
   local_intl()
   m <- seq_mock(c(503L, 200L))

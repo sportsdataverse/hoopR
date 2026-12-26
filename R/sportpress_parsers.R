@@ -1,6 +1,6 @@
 # sportpress_parsers.R -- frames of the BNXT League (Sportpress) wrappers.
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/bnxt/bnxt_parsers.py (origin/main e3d232e): every frame
+# R mirror of sportsdataverse-py sportsdataverse/basketball/bnxt/bnxt_parsers.py (origin/main 7dec447a2): every frame
 # has a fixed column list with types pinned by name (`.SPORTPRESS_SPECS`, sportsdataverse-py `SPECS`), filled from
 # the items an extractor builds (`.SPORTPRESS_ITEMS`, sportsdataverse-py `ITEMS`) by a dotted path per column.
 # Types: i integer (sportsdataverse-py Int64), f double (Float64), s character (Utf8), b logical (Boolean), d Date,

@@ -59,6 +59,7 @@ SCB_CASES <- list(
   scb_game_actions = list("full/bbl_game_stats_2006920.json", list(game_id = "2006920")),
   scb_game_players__2005 = list("bbl/games__gameId__stats__2005.json", list(game_id = "2729")),
   scb_game_teams__2005 = list("bbl/games__gameId__stats__2005.json", list(game_id = "2729")),
+  scb_game_teams__2008 = list("bbl/games__gameId__stats__2008.json", list(game_id = "5992")),
   scb_standings = list("dbbl/standings__2024.json", list(league = "dbbl", season = 2025)),
   scb_season_player = list("bbl/season-players__seasonPlayerId.json", list(season_player_id = "56414")),
   scb_team = list("bbl/teams__teamId.json", list(team_id = "413")),
@@ -197,10 +198,29 @@ test_that("an echo of the key or the secret in a body is redacted", {
   expect_match(conditionMessage(err), "<redacted>", fixed = TRUE)
 })
 
+test_that("the split 2-point shots of older BBL team lines are added up", {
+  attempts <- list(scb_game_teams__2005 = c(39L, 36L), scb_game_teams__2008 = c(42L, 37L))
+  for (case in names(attempts)) {
+    df <- run_case(case)$out
+    expect_identical(df$two_point_shots_attempted, attempts[[case]])
+    expect_identical(2L * df$two_point_shots_made + 3L * df$three_point_shots_made + df$free_throws_made, df$points)
+    expect_identical(df$field_goals_made, df$two_point_shots_made + df$three_point_shots_made)
+    expect_identical(df$field_goals_attempted, df$two_point_shots_attempted + df$three_point_shots_attempted)
+    expect_equal(df$two_point_shot_success_percent,
+                 round(100 * df$two_point_shots_made / df$two_point_shots_attempted, 1))
+  }
+})
+
+test_that("an HTTP 204 is a frame with zero rows (a box score from before 2002-03)", {
+  local_scb(function(req) httr2::response(204))
+  df <- scb_game_teams(game_id = "1")
+  expect_identical(nrow(df), 0L)
+  expect_true(all(c("two_point_shots_made", "points") %in% names(df)))
+})
+
 test_that("the error vocabulary matches sdv-py", {
   cases <- list(
     list(json_resp("nope", 404L), "hoopR_no_data", "/games/10130"),
-    list(httr2::response(204), "hoopR_no_data", "/games/10130"),
     list(json_resp('"not a valid gameId"', 400L), "hoopR_no_data", "/games/10130"),
     list(json_resp('"currentPage is required and needs to be a number"', 400L), "hoopR_bad_request", "/games/10130"),
     list(json_resp('"bad"', 422L), "hoopR_bad_request", "/games/10130"),

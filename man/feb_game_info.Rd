@@ -47,8 +47,15 @@ logged or written. Requests are spaced at least one second apart per host;
 
 \strong{Coverage.} The game routes answer from 2020-21 (Liga Femenina Endesa from
 its first game; Primera FEB from 2021-03-12, so its earlier 2020-21 games
-and every earlier season answer 404). 2020-21 play-by-play is text only. The
+and every earlier season answer 404). Up to 2023-24 a play is text only: no
+player, team, action or coordinates (27 games sampled). The
 schedule pages go back to 1996-97 (\code{season = 1997}).
+
+\strong{Standings.} A page can show the in-season table and the final
+classification together (LF2 2020-21 and 2023-24): filter on \code{table}. Some
+older tables (Primera and Segunda FEB 2019-20; LF2 2019-20, 2020-21 and
+2023-24) print league points instead of the winning percentage:
+\code{league_points} holds them and \code{win_pct} is \code{NA}.
 
 \strong{Seasons} are END years (\code{season = 2027} is 2026-27); the site's own \code{t}
 key is the START year, so the request sends \code{t = season - 1}.

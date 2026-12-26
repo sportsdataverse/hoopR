@@ -49,6 +49,14 @@ ids are one global sequence across every Genius customer. \code{data.json} carri
 team or player id: \code{tno} (1 or 2) and \code{pno} are in-game numbers; only finished games
 are read.
 
+\strong{Leagues without a game list.} Not every league can be listed. BSN (Puerto Rico), CBFFE
+(Czechia), LNBP (Mexico), NBL (Australia) and POL (Poland) had no usable game list in October
+2026, so a game needs a match id you already know. HKS (Croatia) lists its games only when you
+pass a \code{comp_id}; \code{\link[=genius_competitions]{genius_competitions()}} fails for it. The ids of its top men's league, the
+Premijer liga, by END year: 11905 (2017, then named A-1 liga), 21732 (2019), 25444 (2020), 28342
+(2021), 30793 (2022), 34595 (2023), 36838 (2024), 39516 (2025), 42186 (2026) and 49925 (2027). The
+site's menu lacks 2017-18 and has nothing before 2016-17; 49946 is the second tier, 2026-27.
+
 \strong{Errors} (classed conditions, all inheriting \code{hoopR_error}): \code{hoopR_no_data} when
 Genius has nothing for the request (HTTP 404, the S3 \code{AccessDenied} 403, an empty 200
 from the hosted host, an empty recent-games window, a schedule or widget with no

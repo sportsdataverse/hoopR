@@ -1,5 +1,5 @@
 # sportpress.R -- BNXT League (Belgium + the Netherlands) wrappers over the Sportpress CMS API
-# (bnxt.sportpress.info/api/v1), at parity with sportsdataverse-py sportsdataverse/basketball/bnxt (origin/main e3d232e).
+# (bnxt.sportpress.info/api/v1), at parity with sportsdataverse-py sportsdataverse/basketball/bnxt (origin/main 7dec447a2).
 # Transport and refusals: R/sportpress_runtime.R; frames: R/sportpress_parsers.R.
 
 # The @details of every sportpress topic that shares the sportpress_ui_strings() notes (roxygen @eval .intl_details()).
@@ -14,11 +14,12 @@
   "  24 = 2025-26, 25 = 2026-27), the competition-team id (new every season; `uu_team_id` is the stable club), the",
   "  roster id (player x team x season) or the game id (unique across seasons). `sportpress_phases(season)` maps a",
   "  season to its competition id.",
-  "* Coverage: schedule and rosters from 2021-22 (2020-21 is empty); box scores for 2021-22, 2024-25, 2025-26 and",
-  "  2026-27 (2022-23 and 2023-24 answer empty); standings and averages for 2021-22 and 2024-25 on; play-by-play",
-  "  ('film', with court x/y) for 2021-22 and 2026-27 only: for 2022-23 to 2025-26 use Genius play-by-play through",
-  "  `genius_id` ([sportpress_game_slider()], organization BNXT). The game routes (box score, film, overview) refuse a",
-  "  game that is not finished (AssetFetchError).",
+  "* Coverage: schedule, rosters, box scores and play-by-play ('film', with court x/y) from 2021-22 (2020-21 is",
+  "  empty); standings and averages for 2021-22 and 2024-25 on. The play-by-play of 2022-23 to 2025-26 and the box",
+  "  scores of 2022-23 and 2023-24 were empty until late 2026. The game routes (box score, film, overview) refuse a",
+  "  game that is not finished (`hoopR_asset_fetch`).",
+  "* Play-by-play notes: on a period marker (`event_code` 1101) `team_side` can disagree with the team, in some",
+  "  2022-23 and 2023-24 games. A line can lack its player (15 of 14,142 sampled lines).",
   "* Data notes: a team's box total can differ from the schedule final score on about 18 of 1,246 sampled team boxes",
   "  (mostly 2024-25, by 2-21 points); the frames report what the API serves. `nationality_code` is dirty (lower case,",
   "  `USA/BEL` pairs, empty, `HOL`). Names differ by language and sponsor: join on ids. Contact and social fields are",
@@ -710,7 +711,7 @@ sportpress_game_team_box <- function(competition_id, game_id) {
 #' @title
 #' **Get BNXT League Game Play-by-Play (Film)**
 #' @description
-#' Play-by-play ('film') of a finished game with court x/y (2021-22 and 2026-27 only).
+#' Play-by-play ('film') of a finished game with court x/y (2021-22 on).
 #'
 #' Endpoint: `GET https://bnxt.sportpress.info/api/v1/film/game/{competition_id}/{game_id}`
 #' @param competition_id (required) Competition id (integer), ONE per season of the league: 24 = 2025-26, 25 = 2026-27

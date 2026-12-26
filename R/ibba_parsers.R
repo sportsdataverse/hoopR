@@ -235,7 +235,9 @@
     cols$row_type[j %in% "TOTAL"] <- "total"
   } else if (short %in% c("games", "games_by_team")) {
     ext <- cols$external_id
-    cols$segev_game_id <- .ibba_int_chr(ifelse(!is.na(ext) & grepl("^[0-9]+$", ext), ext, NA_character_))
+    # Segev has given the ids of older games to new ones; no date: the id may be an old one
+    current <- !is.na(cols$game_date) & cols$game_date >= as.Date("2020-09-01")
+    cols$segev_game_id <- .ibba_int_chr(ifelse(current & !is.na(ext) & grepl("^[0-9]+$", ext), ext, NA_character_))
     cols$is_external <- cols$board_id >= 1001L
   }
   .ibba_out(cols, gsub("_", " ", short))

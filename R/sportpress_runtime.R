@@ -1,7 +1,7 @@
 # sportpress_runtime.R -- transport for the BNXT League wrappers (bnxt.sportpress.info/api/v1, the
 # Sportpress CMS behind bnxtleague.com).
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/bnxt/bnxt_runtime.py (origin/main e3d232e):
+# R mirror of sportsdataverse-py sportsdataverse/basketball/bnxt/bnxt_runtime.py (origin/main 7dec447a2):
 #
 # * Header key: every route needs `X-Authorization: <key>` (401 without it). The key is public (hard-coded
 #   in the bnxtleague.com bundle `js/app.<hash>.js`); it is read from the bundle once per R session
@@ -572,6 +572,10 @@
   }
 }
 
+#' The event code of a period marker (start or end of a period).
+#' @noRd
+.SPORTPRESS_PERIOD_MARKER <- 1101L
+
 #' @noRd
 .sportpress_c_film <- function(body, ids, q, where, call) {
   ident <- .sportpress_game(ids$game_id, call)
@@ -587,8 +591,12 @@
   }
   for (r in rows) {
     home <- r$is_home
+    tid <- .sportpress_get_in(r, "team", "id")
+    # a period marker belongs to no side: some 2022-23 and 2023-24 games give it the home team and is_home false
+    marker <- .sportpress_same(r$event_code, .SPORTPRESS_PERIOD_MARKER)
     if (!is.logical(home) || length(home) != 1L || is.na(home) ||
-          !.sportpress_same(.sportpress_get_in(r, "team", "id"), if (home) ident$home else ident$away)) {
+          !(.sportpress_same(tid, if (home) ident$home else ident$away) ||
+              (marker && .sportpress_same(tid, if (home) ident$away else ident$home)))) {
       .sportpress_fail(paste0(where, ": out of scope: event ", .sportpress_repr(r$order), " is of a team outside game ",
                               ids$game_id), call)
     }

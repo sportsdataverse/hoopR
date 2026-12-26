@@ -1,5 +1,5 @@
 # scb.R -- BBL and DBBL (Germany) wrappers over the SCB API, at parity with sportsdataverse-py
-# sportsdataverse/basketball/scb (origin/main e3d232e). One API on two hosts:
+# sportsdataverse/basketball/scb (origin/main 7dec447a2). One API on two hosts:
 # api.basketball-bundesliga.de (BBL, men) and api-1.dbbl.scb.world (DBBL, women); `league`
 # picks the host. Transport and refusals: R/scb_runtime.R; frames: R/scb_parsers.R.
 
@@ -21,11 +21,17 @@
   "  player per season and per club (a player traded mid-season has two); realPlayerId is the person. playerId",
   "  is ambiguous (the seasonPlayerId in box scores, records and /season-players; the person in /transfers).",
   "  Game ids are strings.",
-  '* Errors are classed conditions: `hoopR_no_data` (404, 204, a 400 "not a valid" id, no rows, a box score of',
+  '* Errors are classed conditions: `hoopR_no_data` (404, a 400 "not a valid" id, no rows, a box score of',
   "  a game not yet started), `hoopR_bad_request` (a bad argument, another 400 / 422) and `hoopR_asset_fetch`",
   "  (a refused secret after one re-derive, any other non-2xx, an HTML / non-JSON / error-shaped body, a",
   "  truncated page, a body for another game, season, club or league, a box score still in play), all",
-  "  inheriting `hoopR_error`. Wrappers raise; they never return an empty frame."
+  "  inheriting `hoopR_error`. Wrappers raise; only an HTTP 204 (the box score of a game before 2002-03) is a",
+  "  frame with zero rows.",
+  "* Players on plays: from 2017-18 to 2022-23 the API names a player only on made shots and their assists (about",
+  "  one play in five). Misses, rebounds, fouls, turnovers, steals, blocks and substitutions carry the team alone.",
+  "  Use the box score for player totals in those seasons.",
+  "* Team totals: up to 2016-17 the BBL box score splits a team's 2-point shots between its 2-point and field-goal",
+  "  columns; [scb_game_teams()] adds them up when the points confirm it, and `field_goals_recomputed` is `TRUE`."
 )
 
 #' @title
