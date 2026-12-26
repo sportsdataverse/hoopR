@@ -1,0 +1,94 @@
+game_no,season,league_id,league,seq,period,clock,seconds_left,home_score,away_score,side,team_id,jersey,player_id,player_name,text,action,qualifier
+90,2027,1,aba,1,1,,,,,,,,,,start of 1. quarter,start of 1. quarter,
+90,2027,1,aba,2,1,09:21,561,2,0,home,1,11,5727,PERRY R,made 2 points (fadeaway),made 2 points,fadeaway
+90,2027,1,aba,3,1,07:43,463,2,2,away,92,8,1175,MURIĆ E,made 2 points (reverselayup),made 2 points,reverselayup
+90,2027,1,aba,4,1,07:24,444,5,2,home,1,4,5624,GHOLSTON D,made 3 points (pullupjump shot),made 3 points,pullupjump shot
+90,2027,1,aba,5,1,06:28,388,5,4,away,92,55,5260,BOISA L,made 2 points (drivinglayup),made 2 points,drivinglayup
+90,2027,1,aba,6,1,06:05,365,5,6,away,92,7,5708,TODOROVIĆ S,made 2 points (drivinglayup),made 2 points,drivinglayup
+90,2027,1,aba,7,1,05:23,323,5,8,away,92,18,5484,DEAN H,made 2 points (floatingjump shot),made 2 points,floatingjump shot
+90,2027,1,aba,8,1,04:26,266,8,8,home,1,14,5728,BROWNE RAMIREZ G,made 3 points (pullupjump shot),made 3 points,pullupjump shot
+90,2027,1,aba,9,1,03:52,232,10,8,home,1,21,3717,POPOVIĆ N,made 2 points (reverselayup),made 2 points,reverselayup
+90,2027,1,aba,10,1,03:30,210,10,10,away,92,18,5484,DEAN H,made 2 points (layup),made 2 points,layup
+90,2027,1,aba,11,1,02:45,165,12,10,home,1,21,3717,POPOVIĆ N,made 2 points (drivinglayup),made 2 points,drivinglayup
+90,2027,1,aba,12,1,02:29,149,14,10,home,1,4,5624,GHOLSTON D,made 2 points (drivinglayup),made 2 points,drivinglayup
+90,2027,1,aba,13,1,00:05,5,14,13,away,92,7,5708,TODOROVIĆ S,made 3 points (jump shot),made 3 points,jump shot
+90,2027,1,aba,14,1,,,,,,,,,,end of 1. quarter,end of 1. quarter,
+90,2027,1,aba,15,2,,,,,,,,,,start of 2. quarter,start of 2. quarter,
+90,2027,1,aba,16,2,09:38,578,16,13,home,1,21,3717,POPOVIĆ N,made 2 points (floatingjump shot),made 2 points,floatingjump shot
+90,2027,1,aba,17,2,09:15,555,16,16,away,92,7,5708,TODOROVIĆ S,made 3 points (pullupjump shot),made 3 points,pullupjump shot
+90,2027,1,aba,18,2,08:59,539,17,16,home,1,19,2496,TALIĆ D,made free throw (1 of 2),made free throw,1 of 2
+90,2027,1,aba,19,2,08:59,539,18,16,home,1,19,2496,TALIĆ D,made free throw (2 of 2),made free throw,2 of 2
+90,2027,1,aba,20,2,07:11,431,18,18,away,92,5,4501,ČIBEJ M,made 2 points (layup),made 2 points,layup
+90,2027,1,aba,21,2,06:54,414,20,18,home,1,2,5700,PIPES JR S,made 2 points (layup),made 2 points,layup
+90,2027,1,aba,22,2,06:42,402,20,20,away,92,5,4501,ČIBEJ M,made 2 points (pullupjump shot),made 2 points,pullupjump shot
+90,2027,1,aba,23,2,06:13,373,20,22,away,92,11,5581,HRABAR V,made 2 points (tip inlayup),made 2 points,tip inlayup
+90,2027,1,aba,24,2,05:50,350,23,22,home,1,2,5700,PIPES JR S,made 3 points (fadeaway),made 3 points,fadeaway
+90,2027,1,aba,25,2,03:57,237,,,away,92,24,4525,COPOT J,substitution (in),substitution,in
+90,2027,1,aba,26,2,03:48,228,25,22,home,1,1,5637,BANKS III J,made 2 points (drivinglayup),made 2 points,drivinglayup
+90,2027,1,aba,27,2,03:38,218,25,25,away,92,5,4501,ČIBEJ M,made 3 points (pullupjump shot),made 3 points,pullupjump shot
+90,2027,1,aba,28,2,03:22,202,27,25,home,1,11,5727,PERRY R,made 2 points (layup),made 2 points,layup
+90,2027,1,aba,29,2,03:22,202,28,25,home,1,11,5727,PERRY R,made free throw (1of1),made free throw,1of1
+90,2027,1,aba,30,2,03:03,183,,,away,92,24,4525,COPOT J,missed 3 points (jump shot),missed 3 points,jump shot
+90,2027,1,aba,31,2,02:58,178,28,27,away,92,7,5708,TODOROVIĆ S,made 2 points (jump shot),made 2 points,jump shot
+90,2027,1,aba,32,2,02:36,156,29,27,home,1,11,5727,PERRY R,made free throw (1 of 2),made free throw,1 of 2
+90,2027,1,aba,33,2,02:36,156,30,27,home,1,11,5727,PERRY R,made free throw (2 of 2),made free throw,2 of 2
+90,2027,1,aba,34,2,02:08,128,,,away,92,24,4525,COPOT J,foul on,foul on,
+90,2027,1,aba,35,2,02:00,120,30,28,away,92,11,5581,HRABAR V,made free throw (2 of 2),made free throw,2 of 2
+90,2027,1,aba,36,2,01:16,76,30,30,away,92,7,5708,TODOROVIĆ S,made 2 points (tip inlayup),made 2 points,tip inlayup
+90,2027,1,aba,37,2,01:07,67,32,30,home,1,4,5624,GHOLSTON D,made 2 points (pullupjump shot),made 2 points,pullupjump shot
+90,2027,1,aba,38,2,00:38,38,34,30,home,1,1,5637,BANKS III J,made 2 points (tip inlayup),made 2 points,tip inlayup
+90,2027,1,aba,39,2,,,,,,,,,,end of 2. quarter,end of 2. quarter,
+90,2027,1,aba,40,3,10:00,600,,,away,92,24,4525,COPOT J,substitution (out),substitution,out
+90,2027,1,aba,41,3,,,,,,,,,,start of 3. quarter,start of 3. quarter,
+90,2027,1,aba,42,3,09:19,559,34,32,away,92,7,5708,TODOROVIĆ S,made 2 points (turnaroundjump shot),made 2 points,turnaroundjump shot
+90,2027,1,aba,43,3,08:37,517,36,32,home,1,44,5698,HAWKINS R,made 2 points (drivinglayup),made 2 points,drivinglayup
+90,2027,1,aba,44,3,07:53,473,38,32,home,1,14,5728,BROWNE RAMIREZ G,made 2 points (jump shot),made 2 points,jump shot
+90,2027,1,aba,45,3,07:44,464,38,35,away,92,7,5708,TODOROVIĆ S,made 3 points (jump shot),made 3 points,jump shot
+90,2027,1,aba,46,3,07:20,440,38,37,away,92,55,5260,BOISA L,made 2 points (drivinglayup),made 2 points,drivinglayup
+90,2027,1,aba,47,3,06:48,408,38,38,away,92,7,5708,TODOROVIĆ S,made free throw (1of1),made free throw,1of1
+90,2027,1,aba,48,3,05:52,352,40,38,home,1,4,5624,GHOLSTON D,made 2 points (layup),made 2 points,layup
+90,2027,1,aba,49,3,05:12,312,40,41,away,92,20,4434,SHELTON C,made 3 points (jump shot),made 3 points,jump shot
+90,2027,1,aba,50,3,04:55,295,41,41,home,1,14,5728,BROWNE RAMIREZ G,made free throw (2 of 2),made free throw,2 of 2
+90,2027,1,aba,51,3,04:36,276,41,44,away,92,11,5581,HRABAR V,made 3 points (jump shot),made 3 points,jump shot
+90,2027,1,aba,52,3,03:49,229,43,44,home,1,5,3215,ATIĆ E,made 2 points (layup),made 2 points,layup
+90,2027,1,aba,53,3,03:07,187,45,44,home,1,11,5727,PERRY R,made 2 points (jump shot),made 2 points,jump shot
+90,2027,1,aba,54,3,02:51,171,45,46,away,92,5,4501,ČIBEJ M,made 2 points (floatingjump shot),made 2 points,floatingjump shot
+90,2027,1,aba,55,3,02:30,150,47,46,home,1,21,3717,POPOVIĆ N,made 2 points (layup),made 2 points,layup
+90,2027,1,aba,56,3,02:00,120,49,46,home,1,11,5727,PERRY R,made 2 points (tip inlayup),made 2 points,tip inlayup
+90,2027,1,aba,57,3,02:00,120,50,46,home,1,11,5727,PERRY R,made free throw (1of1),made free throw,1of1
+90,2027,1,aba,58,3,01:42,102,50,48,away,92,7,5708,TODOROVIĆ S,made 2 points (layup),made 2 points,layup
+90,2027,1,aba,59,3,01:26,86,52,48,home,1,7,2504,VRABAC A,made 2 points (layup),made 2 points,layup
+90,2027,1,aba,60,3,01:01,61,52,50,away,92,13,5620,HARGROVE C,made 2 points (dunk),made 2 points,dunk
+90,2027,1,aba,61,3,00:40,40,54,50,home,1,11,5727,PERRY R,made 2 points (dunk),made 2 points,dunk
+90,2027,1,aba,62,3,,,,,,,,,,end of 3. quarter,end of 3. quarter,
+90,2027,1,aba,63,4,,,,,,,,,,start of 4. quarter,start of 4. quarter,
+90,2027,1,aba,64,4,08:43,523,54,52,away,92,13,5620,HARGROVE C,made 2 points (drivinglayup),made 2 points,drivinglayup
+90,2027,1,aba,65,4,08:11,491,54,55,away,92,7,5708,TODOROVIĆ S,made 3 points (fadeaway),made 3 points,fadeaway
+90,2027,1,aba,66,4,07:48,468,,,away,92,24,4525,COPOT J,substitution (in),substitution,in
+90,2027,1,aba,67,4,07:48,468,55,55,home,1,7,2504,VRABAC A,made free throw (2 of 2),made free throw,2 of 2
+90,2027,1,aba,68,4,07:28,448,,,away,92,24,4525,COPOT J,missed 2 points (floatingjump shot),missed 2 points,floatingjump shot
+90,2027,1,aba,69,4,07:10,430,58,55,home,1,11,5727,PERRY R,made 3 points (jump shot),made 3 points,jump shot
+90,2027,1,aba,70,4,06:56,416,58,57,away,92,8,1175,MURIĆ E,made 2 points (reverselayup),made 2 points,reverselayup
+90,2027,1,aba,71,4,06:42,402,59,57,home,1,11,5727,PERRY R,made free throw (1 of 2),made free throw,1 of 2
+90,2027,1,aba,72,4,06:42,402,60,57,home,1,11,5727,PERRY R,made free throw (2 of 2),made free throw,2 of 2
+90,2027,1,aba,73,4,04:24,264,62,57,home,1,11,5727,PERRY R,made 2 points (layup),made 2 points,layup
+90,2027,1,aba,74,4,04:24,264,63,57,home,1,11,5727,PERRY R,made free throw (1of1),made free throw,1of1
+90,2027,1,aba,75,4,03:43,223,,,away,92,24,4525,COPOT J,steal,steal,
+90,2027,1,aba,76,4,03:24,204,,,away,92,24,4525,COPOT J,substitution (out),substitution,out
+90,2027,1,aba,77,4,02:31,151,65,57,home,1,19,2496,TALIĆ D,made 2 points (jump shot),made 2 points,jump shot
+90,2027,1,aba,78,4,02:17,137,65,59,away,92,18,5484,DEAN H,made 2 points (jump shot),made 2 points,jump shot
+90,2027,1,aba,79,4,01:42,102,65,62,away,92,8,1175,MURIĆ E,made 3 points (jump shot),made 3 points,jump shot
+90,2027,1,aba,80,4,00:06,6,65,64,away,92,18,5484,DEAN H,made 2 points (dunk),made 2 points,dunk
+90,2027,1,aba,81,4,00:06,6,66,64,home,1,4,5624,GHOLSTON D,made free throw (2 of 2),made free throw,2 of 2
+90,2027,1,aba,82,4,00:06,6,66,65,away,92,8,1175,MURIĆ E,made free throw (1 of 3),made free throw,1 of 3
+90,2027,1,aba,83,4,00:06,6,66,66,away,92,8,1175,MURIĆ E,made free throw (2 of 3),made free throw,2 of 3
+90,2027,1,aba,84,4,00:06,6,66,67,away,92,8,1175,MURIĆ E,made free throw (3 of 3),made free throw,3 of 3
+90,2027,1,aba,85,4,00:02,2,67,67,home,1,2,5700,PIPES JR S,made free throw (1 of 2),made free throw,1 of 2
+90,2027,1,aba,86,4,00:02,2,69,67,home,1,2,5700,PIPES JR S,made free throw (1 of 2),made free throw,1 of 2
+90,2027,1,aba,87,4,00:02,2,70,67,home,1,2,5700,PIPES JR S,made free throw (2 of 2),made free throw,2 of 2
+90,2027,1,aba,88,4,00:02,2,71,67,home,1,2,5700,PIPES JR S,made free throw (1 of 3),made free throw,1 of 3
+90,2027,1,aba,89,4,00:02,2,72,67,home,1,2,5700,PIPES JR S,made free throw (2 of 3),made free throw,2 of 3
+90,2027,1,aba,90,4,00:02,2,73,67,home,1,2,5700,PIPES JR S,made free throw (3 of 3),made free throw,3 of 3
+90,2027,1,aba,91,4,00:02,2,68,67,home,1,2,5700,PIPES JR S,made free throw (2 of 2),made free throw,2 of 2
+90,2027,1,aba,92,4,,,,,,,,,,end of 4. quarter,end of 4. quarter,
+90,2027,1,aba,93,4,,,,,,,,,,game finished,game finished,

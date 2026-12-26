@@ -1,6 +1,6 @@
 # aba.R -- the ABA League `aba_*()` family: the Adriatic leagues' own sites (ABA League, ABA League 2).
 #
-# R mirror of sportsdataverse-py sportsdataverse/basketball/aba (e3d232e): same names, arguments, defaults
+# R mirror of sportsdataverse-py sportsdataverse/basketball/aba (7dec447a24): same names, arguments, defaults
 # and columns. Runtime and parsers: R/aba_utils.R. Roxygen text generated once from sportsdataverse-py's
 # aba.yaml and manual_column_descriptions.yaml.
 
@@ -23,8 +23,9 @@
 #' @details
 #' Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 #' druga.aba-liga.com), keyless, with no bot wall.
-#' www.aba-liga.com/robots.txt is the single line `User-agent: *` (nothing disallowed, no Crawl-delay) and druga has
-#' no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.
+#' No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+#' that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder `aba_shots()`,
+#' `aba_score_flow()` and `aba_score_difference()` read (robots.txt read 2026-12-25).
 #'
 #' Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 #' minute-by-minute score from 2017-18 (earlier games answer an empty pbp and `hoopR_no_data` for the helpers). A
@@ -33,8 +34,9 @@
 #' join on team_id.
 #'
 #' Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-#' add up to the final score, raises `hoopR_asset_fetch`, as does a page for another game, season or league than
-#' asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+#' add up to the final score, raises `hoopR_asset_fetch` (when only the site's running score or only its made shots
+#' miss the final score, the game is served and `aba_pbp()` warns), as does a page for another game, season or league
+#' than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 #' page first (one extra request) and checks the helper against it.
 #'
 #' Times: `CET` means Central European wall-clock time including summer time (the label never changes); ABA League 2
@@ -78,8 +80,9 @@ aba_game <- function(game_no, season, league = "aba") {
 #' @details
 #' Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 #' druga.aba-liga.com), keyless, with no bot wall.
-#' www.aba-liga.com/robots.txt is the single line `User-agent: *` (nothing disallowed, no Crawl-delay) and druga has
-#' no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.
+#' No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+#' that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder `aba_shots()`,
+#' `aba_score_flow()` and `aba_score_difference()` read (robots.txt read 2026-12-25).
 #'
 #' Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 #' minute-by-minute score from 2017-18 (earlier games answer an empty pbp and `hoopR_no_data` for the helpers). A
@@ -88,8 +91,9 @@ aba_game <- function(game_no, season, league = "aba") {
 #' join on team_id.
 #'
 #' Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-#' add up to the final score, raises `hoopR_asset_fetch`, as does a page for another game, season or league than
-#' asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+#' add up to the final score, raises `hoopR_asset_fetch` (when only the site's running score or only its made shots
+#' miss the final score, the game is served and `aba_pbp()` warns), as does a page for another game, season or league
+#' than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 #' page first (one extra request) and checks the helper against it.
 #'
 #' Times: `CET` means Central European wall-clock time including summer time (the label never changes); ABA League 2
@@ -133,8 +137,9 @@ aba_periods <- function(game_no, season, league = "aba") {
 #' @details
 #' Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 #' druga.aba-liga.com), keyless, with no bot wall.
-#' www.aba-liga.com/robots.txt is the single line `User-agent: *` (nothing disallowed, no Crawl-delay) and druga has
-#' no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.
+#' No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+#' that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder `aba_shots()`,
+#' `aba_score_flow()` and `aba_score_difference()` read (robots.txt read 2026-12-25).
 #'
 #' Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 #' minute-by-minute score from 2017-18 (earlier games answer an empty pbp and `hoopR_no_data` for the helpers). A
@@ -143,8 +148,9 @@ aba_periods <- function(game_no, season, league = "aba") {
 #' join on team_id.
 #'
 #' Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-#' add up to the final score, raises `hoopR_asset_fetch`, as does a page for another game, season or league than
-#' asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+#' add up to the final score, raises `hoopR_asset_fetch` (when only the site's running score or only its made shots
+#' miss the final score, the game is served and `aba_pbp()` warns), as does a page for another game, season or league
+#' than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 #' page first (one extra request) and checks the helper against it.
 #'
 #' Times: `CET` means Central European wall-clock time including summer time (the label never changes); ABA League 2
@@ -188,8 +194,9 @@ aba_box_players <- function(game_no, season, league = "aba") {
 #' @details
 #' Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 #' druga.aba-liga.com), keyless, with no bot wall.
-#' www.aba-liga.com/robots.txt is the single line `User-agent: *` (nothing disallowed, no Crawl-delay) and druga has
-#' no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.
+#' No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+#' that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder `aba_shots()`,
+#' `aba_score_flow()` and `aba_score_difference()` read (robots.txt read 2026-12-25).
 #'
 #' Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 #' minute-by-minute score from 2017-18 (earlier games answer an empty pbp and `hoopR_no_data` for the helpers). A
@@ -198,8 +205,9 @@ aba_box_players <- function(game_no, season, league = "aba") {
 #' join on team_id.
 #'
 #' Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-#' add up to the final score, raises `hoopR_asset_fetch`, as does a page for another game, season or league than
-#' asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+#' add up to the final score, raises `hoopR_asset_fetch` (when only the site's running score or only its made shots
+#' miss the final score, the game is served and `aba_pbp()` warns), as does a page for another game, season or league
+#' than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 #' page first (one extra request) and checks the helper against it.
 #'
 #' Times: `CET` means Central European wall-clock time including summer time (the label never changes); ABA League 2
@@ -244,8 +252,9 @@ aba_box_teams <- function(game_no, season, league = "aba") {
 #' @details
 #' Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 #' druga.aba-liga.com), keyless, with no bot wall.
-#' www.aba-liga.com/robots.txt is the single line `User-agent: *` (nothing disallowed, no Crawl-delay) and druga has
-#' no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.
+#' No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+#' that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder `aba_shots()`,
+#' `aba_score_flow()` and `aba_score_difference()` read (robots.txt read 2026-12-25).
 #'
 #' Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 #' minute-by-minute score from 2017-18 (earlier games answer an empty pbp and `hoopR_no_data` for the helpers). A
@@ -254,8 +263,9 @@ aba_box_teams <- function(game_no, season, league = "aba") {
 #' join on team_id.
 #'
 #' Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-#' add up to the final score, raises `hoopR_asset_fetch`, as does a page for another game, season or league than
-#' asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+#' add up to the final score, raises `hoopR_asset_fetch` (when only the site's running score or only its made shots
+#' miss the final score, the game is served and `aba_pbp()` warns), as does a page for another game, season or league
+#' than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 #' page first (one extra request) and checks the helper against it.
 #'
 #' Times: `CET` means Central European wall-clock time including summer time (the label never changes); ABA League 2
@@ -300,8 +310,9 @@ aba_pbp <- function(game_no, season, league = "aba") {
 #' @details
 #' Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 #' druga.aba-liga.com), keyless, with no bot wall.
-#' www.aba-liga.com/robots.txt is the single line `User-agent: *` (nothing disallowed, no Crawl-delay) and druga has
-#' no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.
+#' No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+#' that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder `aba_shots()`,
+#' `aba_score_flow()` and `aba_score_difference()` read (robots.txt read 2026-12-25).
 #'
 #' Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 #' minute-by-minute score from 2017-18 (earlier games answer an empty pbp and `hoopR_no_data` for the helpers). A
@@ -310,8 +321,9 @@ aba_pbp <- function(game_no, season, league = "aba") {
 #' join on team_id.
 #'
 #' Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-#' add up to the final score, raises `hoopR_asset_fetch`, as does a page for another game, season or league than
-#' asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+#' add up to the final score, raises `hoopR_asset_fetch` (when only the site's running score or only its made shots
+#' miss the final score, the game is served and `aba_pbp()` warns), as does a page for another game, season or league
+#' than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 #' page first (one extra request) and checks the helper against it.
 #'
 #' Times: `CET` means Central European wall-clock time including summer time (the label never changes); ABA League 2
@@ -355,8 +367,9 @@ aba_shots <- function(game_no, season, league = "aba") {
 #' @details
 #' Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 #' druga.aba-liga.com), keyless, with no bot wall.
-#' www.aba-liga.com/robots.txt is the single line `User-agent: *` (nothing disallowed, no Crawl-delay) and druga has
-#' no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.
+#' No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+#' that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder `aba_shots()`,
+#' `aba_score_flow()` and `aba_score_difference()` read (robots.txt read 2026-12-25).
 #'
 #' Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 #' minute-by-minute score from 2017-18 (earlier games answer an empty pbp and `hoopR_no_data` for the helpers). A
@@ -365,8 +378,9 @@ aba_shots <- function(game_no, season, league = "aba") {
 #' join on team_id.
 #'
 #' Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-#' add up to the final score, raises `hoopR_asset_fetch`, as does a page for another game, season or league than
-#' asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+#' add up to the final score, raises `hoopR_asset_fetch` (when only the site's running score or only its made shots
+#' miss the final score, the game is served and `aba_pbp()` warns), as does a page for another game, season or league
+#' than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 #' page first (one extra request) and checks the helper against it.
 #'
 #' Times: `CET` means Central European wall-clock time including summer time (the label never changes); ABA League 2
@@ -411,8 +425,9 @@ aba_score_flow <- function(game_no, season, league = "aba") {
 #' @details
 #' Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 #' druga.aba-liga.com), keyless, with no bot wall.
-#' www.aba-liga.com/robots.txt is the single line `User-agent: *` (nothing disallowed, no Crawl-delay) and druga has
-#' no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.
+#' No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+#' that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder `aba_shots()`,
+#' `aba_score_flow()` and `aba_score_difference()` read (robots.txt read 2026-12-25).
 #'
 #' Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 #' minute-by-minute score from 2017-18 (earlier games answer an empty pbp and `hoopR_no_data` for the helpers). A
@@ -421,8 +436,9 @@ aba_score_flow <- function(game_no, season, league = "aba") {
 #' join on team_id.
 #'
 #' Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-#' add up to the final score, raises `hoopR_asset_fetch`, as does a page for another game, season or league than
-#' asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+#' add up to the final score, raises `hoopR_asset_fetch` (when only the site's running score or only its made shots
+#' miss the final score, the game is served and `aba_pbp()` warns), as does a page for another game, season or league
+#' than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 #' page first (one extra request) and checks the helper against it.
 #'
 #' Times: `CET` means Central European wall-clock time including summer time (the label never changes); ABA League 2
@@ -463,8 +479,9 @@ aba_score_difference <- function(game_no, season, league = "aba") {
 #' @details
 #' Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 #' druga.aba-liga.com), keyless, with no bot wall.
-#' www.aba-liga.com/robots.txt is the single line `User-agent: *` (nothing disallowed, no Crawl-delay) and druga has
-#' no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.
+#' No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+#' that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder `aba_shots()`,
+#' `aba_score_flow()` and `aba_score_difference()` read (robots.txt read 2026-12-25).
 #'
 #' Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 #' minute-by-minute score from 2017-18 (earlier games answer an empty pbp and `hoopR_no_data` for the helpers). A
@@ -473,8 +490,9 @@ aba_score_difference <- function(game_no, season, league = "aba") {
 #' join on team_id.
 #'
 #' Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-#' add up to the final score, raises `hoopR_asset_fetch`, as does a page for another game, season or league than
-#' asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+#' add up to the final score, raises `hoopR_asset_fetch` (when only the site's running score or only its made shots
+#' miss the final score, the game is served and `aba_pbp()` warns), as does a page for another game, season or league
+#' than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 #' page first (one extra request) and checks the helper against it.
 #'
 #' Times: `CET` means Central European wall-clock time including summer time (the label never changes); ABA League 2
@@ -516,8 +534,9 @@ aba_calendar <- function(season, league = "aba") {
 #' @details
 #' Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 #' druga.aba-liga.com), keyless, with no bot wall.
-#' www.aba-liga.com/robots.txt is the single line `User-agent: *` (nothing disallowed, no Crawl-delay) and druga has
-#' no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.
+#' No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+#' that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder `aba_shots()`,
+#' `aba_score_flow()` and `aba_score_difference()` read (robots.txt read 2026-12-25).
 #'
 #' Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 #' minute-by-minute score from 2017-18 (earlier games answer an empty pbp and `hoopR_no_data` for the helpers). A
@@ -526,8 +545,9 @@ aba_calendar <- function(season, league = "aba") {
 #' join on team_id.
 #'
 #' Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-#' add up to the final score, raises `hoopR_asset_fetch`, as does a page for another game, season or league than
-#' asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+#' add up to the final score, raises `hoopR_asset_fetch` (when only the site's running score or only its made shots
+#' miss the final score, the game is served and `aba_pbp()` warns), as does a page for another game, season or league
+#' than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 #' page first (one extra request) and checks the helper against it.
 #'
 #' Times: `CET` means Central European wall-clock time including summer time (the label never changes); ABA League 2
@@ -571,8 +591,9 @@ aba_standings <- function(season, league = "aba") {
 #' @details
 #' Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 #' druga.aba-liga.com), keyless, with no bot wall.
-#' www.aba-liga.com/robots.txt is the single line `User-agent: *` (nothing disallowed, no Crawl-delay) and druga has
-#' no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.
+#' No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+#' that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder `aba_shots()`,
+#' `aba_score_flow()` and `aba_score_difference()` read (robots.txt read 2026-12-25).
 #'
 #' Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 #' minute-by-minute score from 2017-18 (earlier games answer an empty pbp and `hoopR_no_data` for the helpers). A
@@ -581,8 +602,9 @@ aba_standings <- function(season, league = "aba") {
 #' join on team_id.
 #'
 #' Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-#' add up to the final score, raises `hoopR_asset_fetch`, as does a page for another game, season or league than
-#' asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+#' add up to the final score, raises `hoopR_asset_fetch` (when only the site's running score or only its made shots
+#' miss the final score, the game is served and `aba_pbp()` warns), as does a page for another game, season or league
+#' than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 #' page first (one extra request) and checks the helper against it.
 #'
 #' Times: `CET` means Central European wall-clock time including summer time (the label never changes); ABA League 2
@@ -625,8 +647,9 @@ aba_player <- function(player_id, season, league = "aba") {
 #' @details
 #' Unofficial use of a public source: these wrappers read the leagues' own PHP sites (www.aba-liga.com,
 #' druga.aba-liga.com), keyless, with no bot wall.
-#' www.aba-liga.com/robots.txt is the single line `User-agent: *` (nothing disallowed, no Crawl-delay) and druga has
-#' no robots.txt; no terms page was found. The runtime waits at least 1 s per host before every request.
+#' No terms page was found. Both hosts' robots.txt ask for 2 s between requests (Crawl-delay: 2), and the runtime waits
+#' that long before every request to a host. They also disallow /live-match/rezultati-1718/, the folder `aba_shots()`,
+#' `aba_score_flow()` and `aba_score_difference()` read (robots.txt read 2026-12-25).
 #'
 #' Coverage: box scores from 2001-02; play-by-play, the starter and on-court markers, the shot chart and the
 #' minute-by-minute score from 2017-18 (earlier games answer an empty pbp and `hoopR_no_data` for the helpers). A
@@ -635,8 +658,9 @@ aba_player <- function(player_id, season, league = "aba") {
 #' join on team_id.
 #'
 #' Only finished games are served: an unplayed game, or one whose period scores, team totals or play-by-play do not
-#' add up to the final score, raises `hoopR_asset_fetch`, as does a page for another game, season or league than
-#' asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
+#' add up to the final score, raises `hoopR_asset_fetch` (when only the site's running score or only its made shots
+#' miss the final score, the game is served and `aba_pbp()` warns), as does a page for another game, season or league
+#' than asked. The three live-match helpers echo nothing about the game, so the runtime fetches the same game's match
 #' page first (one extra request) and checks the helper against it.
 #'
 #' Times: `CET` means Central European wall-clock time including summer time (the label never changes); ABA League 2

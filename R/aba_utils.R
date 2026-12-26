@@ -2,13 +2,13 @@
 # Adriatic leagues' own PHP sites, www.aba-liga.com and druga.aba-liga.com).
 #
 # R mirror of sportsdataverse-py sportsdataverse/basketball/aba/ (aba_runtime.py +
-# aba_parsers.py, e3d232e): same routes, same refusals, same column specs.
+# aba_parsers.py, 7dec447a24): same routes, same refusals, same column specs.
 #
 # * Season = END year; the site's `sez` is the START year minus 2000, so
 #   sez = season - 2001 (2026 -> 25). league "aba" -> lea 1 on www, "aba2" ->
 #   lea 2 on druga (one database behind both hosts).
-# * Plain GETs through .intl_response() (>= 1 s per host on every attempt; 429 /
-#   5xx retried, 500 included: retry_500 = TRUE as in sportsdataverse-py). Only HTTP 200 on
+# * Plain GETs through .intl_response() (>= 2 s per host on every attempt, the
+#   Crawl-delay both hosts' robots.txt ask for; 429 / 5xx retried, 500 included: retry_500 = TRUE as in sportsdataverse-py). Only HTTP 200 on
 #   one of the two ABA hosts is an answer.
 # * Silent wrong answers are refused, fail closed: the match page's hidden echo
 #   (match_data_id / _sez / _lea) and every team / player link must carry the
@@ -30,6 +30,7 @@
 .ABA_HOSTS <- c(aba = "https://www.aba-liga.com", aba2 = "https://druga.aba-liga.com")
 .ABA_LEAGUE_IDS <- c(aba = 1L, aba2 = 2L)
 .ABA_LIVE <- "/live-match/rezultati-1718"
+.ABA_MIN_INTERVAL <- 2 # seconds between two requests to one host (robots.txt Crawl-delay)
 .ABA_HELPER_FILES <- c(shots = "create_shooting_chart.php", flow = "create_json.php",
                        scorediff = "create_scoredifference.php")
 .ABA_SHOT_PLAYER_SLACK <- 1L
@@ -49,7 +50,7 @@
 .aba_int1 <- function(x) is.numeric(x) && length(x) == 1L && !is.na(x) && x == trunc(x)
 
 # Python's re.sub(r"\s+", " ", s).strip()
-.aba_squish <- function(x) trimws(gsub(.ABA_WS, " ", x, perl = TRUE), whitespace = "[\\h\\v]")
+.aba_squish <- function(x) gsub("^ | $", "", gsub(.ABA_WS, " ", x, perl = TRUE), perl = TRUE)
 
 # regmatches() of one string: the full match then the groups ("" for an unset group), or NULL
 .aba_match <- function(pattern, x) {
@@ -94,12 +95,12 @@
   "(?: \\(([0-9]{2}:[0-9]{2}) (.+?) local time\\))?$"
 )
 
-# "Monday, 06.10.2025 17:00 CET (19:00 Dubai local time)" -> date / time fields; "TBA" -> all NA
+# "Monday, 06.10.2025 17:00 CET (19:00 Dubai local time)" -> date / time fields; "TBA" and "Match cancelled" -> all NA
 .aba_when <- function(text) {
   text <- .aba_squish(text)
   out <- list(when = text, date = NA_character_, date_to = NA_character_, time = NA_character_,
               time_zone = NA_character_, local_time = NA_character_, local_place = NA_character_)
-  if (identical(text, "TBA")) return(out)
+  if (text %in% c("TBA", "Match cancelled")) return(out)
   m <- .aba_match(.ABA_WHEN, text)
   .aba_need(!is.null(m), sprintf("unreadable date/time '%s'", text))
   na_if_empty <- function(v) if (nzchar(v)) v else NA_character_
@@ -184,7 +185,12 @@
   paste(vapply(kids, function(c) if (.aba_is_text(c)) .aba_raw_text(c) else .aba_text(c), ""), collapse = "")
 }
 
-.aba_dom <- function(html) rvest::read_html(html, encoding = "UTF-8")
+# bytes: rvest::read_html() opens a string without "<" as a file name or a URL
+.aba_dom <- function(html) {
+  doc <- rvest::read_html(charToRaw(enc2utf8(html)), encoding = "UTF-8")
+  .aba_need(inherits(doc, "xml_node"), "no HTML element on the page") # only a comment, for one
+  doc
+}
 
 # ---------------------------------------------------------------------------
 # Season select
@@ -278,15 +284,18 @@
 .aba_box_players <- function(table, side, team_id, want) {
   what <- paste(side, "box")
   cols <- .aba_box_header(table, what)
+  # the site leaves the AdvStats trio out of the row of a player it has none for, under the full header (seen on
+  # ABA League 2 2023-24 game 4); .aba_check_short_rows() refuses a row that lost other cells
+  short <- cols[!cols$token %in% .ABA_ADV, , drop = FALSE]
   tbody <- .aba_find(table, "tbody")
   .aba_need(!is.null(tbody), paste0(what, ": no tbody"))
   out <- list()
   for (tr in .aba_kids(tbody, "tr")) {
     cells <- .aba_cells(tr)
     # a did-not-play row: the minutes cell '00:00' plus one empty cell spanning the other stat columns
-    dnp <- length(cells) == 4L && identical(.aba_attr(cells[[4]], "colspan"), as.character(nrow(cols) - 1L)) &&
-      !nzchar(.aba_text(cells[[4]]))
-    .aba_need(dnp || length(cells) == 2L + nrow(cols),
+    dnp <- length(cells) == 4L && !nzchar(.aba_text(cells[[4]])) &&
+      .aba_attr(cells[[4]], "colspan") %in% as.character(c(nrow(cols), nrow(short)) - 1L)
+    .aba_need(dnp || length(cells) %in% (2L + c(nrow(cols), nrow(short))),
               sprintf("%s: row width %d != %d", what, length(cells), 2L + nrow(cols)))
     a <- .aba_find(cells[[2]], "a")
     .aba_need(!is.null(a), paste0(what, ": no player link"))
@@ -296,15 +305,30 @@
     row <- list(side = side, team_id = team_id, jersey = .aba_int_text(.aba_text(cells[[1]])), player_id = ids[1],
                 player_name = .aba_text(a), starter = grepl("*", .aba_text(cells[[2]]), fixed = TRUE),
                 on_court_at_end = !is.null(.aba_find(cells[[2]], "strong")), played = !dnp)
-    for (i in seq_len(nrow(cols))) {
-      row[[cols$key[i]]] <- if (!dnp || i == 1L) .aba_stat(cells[[2L + i]], cols$kind[i], what) else NULL
-    }
+    row[cols$key] <- list(NULL)
+    shown <- if (dnp) cols[1L, ] else if (length(cells) == 2L + nrow(cols)) cols else short
+    for (i in seq_len(nrow(shown))) row[[shown$key[i]]] <- .aba_stat(cells[[2L + i]], shown$kind[i], what)
     .aba_need(!dnp || identical(row$minutes, "00:00"),
               sprintf("%s: did-not-play row with minutes '%s'", what, row$minutes))
     out[[length(out) + 1L]] <- row
   }
   .aba_need(length(out) > 0L, paste0(what, ": no player rows"))
   out
+}
+
+# A played row three cells short is read as missing the AdvStats trio. Had it lost other cells, its values would sit in
+# the wrong columns, so every count of that side must add up to the team row (it always does on a whole box).
+.aba_check_short_rows <- function(players, teams) {
+  keys <- .ABA_BOX$key[.ABA_BOX$kind == "i" & !.ABA_BOX$token %in% .ABA_ADV]
+  for (team in teams) {
+    side <- Filter(function(p) p$side == team$side, players)
+    if (!any(vapply(side, function(p) p$played && "pts_paint" %in% names(p) && is.null(p$pts_paint), NA))) next
+    for (k in keys) {
+      total <- sum(vapply(side, function(p) p[[k]] %||% 0L, 0L))
+      want <- if (k == "plus_minus") round(team[[k]] * 5) else team[[k]]
+      .aba_need(total == want, sprintf("%s box: a row is short and %s adds up to %s, not %s", team$side, k, total, want))
+    }
+  }
 }
 
 .aba_box_teams <- function(table, want) {
@@ -320,7 +344,17 @@
     ids <- .aba_path_ids(.aba_attr(a, "href"), "team")
     .aba_need(!is.null(ids) && identical(ids[2:3], c(want$sez, want$lea)), "team compare: team link outside sez/lea")
     row <- list(side = c("home", "away")[k], team_id = ids[1], team_name = .aba_text(a))
-    for (i in seq_len(nrow(cols))) row[[cols$key[i]]] <- .aba_stat(cells[[1L + i]], cols$kind[i], "team compare")
+    for (i in seq_len(nrow(cols))) {
+      key <- cols$key[i]
+      text <- .aba_text(cells[[1L + i]])
+      row[[key]] <- if (key == "minutes" && grepl("^[0-9]{1,3}:[0-9]$", text, perl = TRUE)) {
+        sub(":", ":0", text, fixed = TRUE) # double overtime: '250:1' is 250 minutes 1 second
+      } else if (key == "plus_minus" && grepl("^[+-]?[0-9](?:\\.[0-9]+)?E-[0-9]+$", text, perl = TRUE)) {
+        round(as.numeric(text), 1) + 0 # '2.2204460492503E-16' for some zeros
+      } else { # plus_minus is the players' sum divided by 5: '-17.4' when they do not add up
+        .aba_stat(cells[[1L + i]], if (key == "plus_minus") "f" else cols$kind[i], "team compare")
+      }
+    }
     out[[length(out) + 1L]] <- row
   }
   .aba_need(length(out) == 2L, sprintf("team compare: %d rows", length(out)))
@@ -425,6 +459,26 @@
   }
   for (i in seq_along(out)) out[[i]]$seq <- i
   out
+}
+
+# The points of the made shots and free throws in the play-by-play, c(home, away)
+.aba_made_points <- function(pbp) {
+  worth <- c("made free throw" = 1L, "made 2 points" = 2L, "made 3 points" = 3L)
+  pts <- c(0L, 0L)
+  for (e in pbp) {
+    i <- if (.aba_str1(e$side)) match(e$side, c("home", "away")) else NA
+    w <- if (.aba_str1(e$action)) worth[e$action] else NA
+    if (!is.na(i) && !is.na(w)) pts[i] <- pts[i] + w[[1]]
+  }
+  pts
+}
+
+# The running score printed on the last scoring play, c(home, away)
+.aba_last_score <- function(pbp) {
+  scored <- Filter(function(e) .aba_int1(e$home_score), pbp)
+  if (!length(scored)) return(c(NA_integer_, NA_integer_))
+  last <- scored[[length(scored)]]
+  c(last$home_score, if (.aba_int1(last$away_score)) last$away_score else NA_integer_)
 }
 
 # ---------------------------------------------------------------------------
@@ -562,18 +616,24 @@
             "team compare is not home then away")
   .aba_need(identical(vapply(tteams, `[[`, 0L, "points"), c(game$home_score, game$away_score)),
             "team totals differ from the final score")
+  .aba_check_short_rows(players, tteams)
   for (flag in c("starter", "on_court_at_end")) { # '*' and bold exist only with play-by-play (2017-18 on)
     if (!any(vapply(players, `[[`, NA, flag))) for (i in seq_along(players)) players[[i]][flag] <- list(NULL)
   }
   pbp <- .aba_pbp(root, game$home_team_id, game$away_team_id)
   if (length(pbp)) {
-    .aba_need(any(vapply(pbp, function(e) identical(e$text, "game finished"), logical(1))),
+    final <- c(game$home_score, game$away_score)
+    # a page can lack the 'game finished' line: the end of the fourth quarter or an overtime ends an untied game
+    ended <- grepl("^end of (?:4\\. quarter|OT[0-9]+)$", pbp[[length(pbp)]]$text, perl = TRUE) && final[1] != final[2]
+    .aba_need(ended || any(vapply(pbp, function(e) identical(e$text, "game finished"), logical(1))),
               "play-by-play without 'game finished': not final")
-    scored <- Filter(function(e) !is.na(e$home_score), pbp)
-    last <- if (length(scored)) scored[[length(scored)]] else NULL
-    .aba_need(!is.null(last) && last$home_score == game$home_score && last$away_score == game$away_score,
-              "last play-by-play score differs from the final score")
-    .aba_need(max(vapply(pbp, `[[`, 0L, "period")) == length(periods), "play-by-play periods differ from the quarters")
+    # The site's running score can slip or a row can sit out of order while every play is there: the made shots then
+    # still add up to the final score. aba_pbp() warns about it.
+    .aba_need(identical(.aba_last_score(pbp), final) || identical(.aba_made_points(pbp), final),
+              "neither the last play-by-play score nor the made shots match the final score")
+    # one tab (#q5) holds every overtime
+    .aba_need(max(vapply(pbp, `[[`, 0L, "period")) == min(length(periods), 5L),
+              "play-by-play periods differ from the quarters")
   }
   list(game = game, periods = periods, players = players, teams = tteams, pbp = pbp)
 }
@@ -610,8 +670,8 @@
       cells <- .aba_cells(tr)
       .aba_need(length(cells) == length(head), sprintf("calendar row width %d", length(cells)))
       a <- .aba_find(.aba_find(cells[[1]], "p", cls = "hidden-xs"), "a")
-      m <- if (is.null(a)) NULL else .aba_match("/match/([0-9]+)/([0-9]+)/([0-9]+)/Overview", .aba_attr(a, "href"))
-      .aba_need(!is.null(m), "calendar: no match link")
+      m <- if (is.null(a)) NULL else .aba_match("/match/([0-9]+)/([0-9]+)/([0-9]+)/(?:Overview|Preview)", .aba_attr(a, "href"))
+      .aba_need(!is.null(m), "calendar: no match link") # a canceled ABA League 2 game links its Preview page
       ids <- as.integer(m[2:4])
       .aba_need(identical(ids[2:3], c(want$sez, want$lea)),
                 sprintf("calendar: game link %d/%d outside the season", ids[2], ids[3]))
@@ -620,13 +680,17 @@
       .aba_need(!is.null(sa), "calendar: no abbreviations")
       abbr <- .aba_pair(sa, "abbreviations")
       res <- .aba_text(cells[[2]])
-      rm <- .aba_match("^([0-9]+) : ([0-9]+)$", res)
+      rm <- .aba_match("^([0-9]+) : ([0-9]+)(?: \\(\\*\\))?$", res) # (*): a forfeit "waiting for official registration"
       .aba_need(!is.null(rm) || res == "", sprintf("calendar: result '%s'", res))
       g <- list(round = rnd, game_no = ids[1], sez = ids[2], lea = ids[3], home_team = names_[1], away_team = names_[2],
                 home_abbr = abbr[1], away_abbr = abbr[2],
                 home_score = if (is.null(rm)) NA_integer_ else as.integer(rm[2]),
                 away_score = if (is.null(rm)) NA_integer_ else as.integer(rm[3]))
-      g <- c(g, .aba_when(.aba_text(cells[[3]])))
+      when <- .aba_text(cells[[3]])
+      # the games a club forfeited after leaving mid-season (2020-21) have a result and a blank date cell
+      blank <- !nzchar(when) && !is.null(rm)
+      g <- c(g, .aba_when(if (blank) "TBA" else when))
+      if (blank) g$when <- NA_character_
       if (length(head) == 5L) {
         grp <- .aba_text(cells[[5]])
         g$group <- if (nzchar(grp)) grp else NA_character_
@@ -681,7 +745,7 @@
                 wins = .aba_int_text(.aba_text(cells[[4]])), losses = .aba_int_text(.aba_text(cells[[5]])),
                 points_for = as.integer(pm[2]), points_against = as.integer(pm[3]),
                 point_diff = .aba_int_text(.aba_text(cells[[7]])),
-                standing_points = .aba_int_text(.aba_text(cells[[8]])))
+                standing_points = .aba_int_text(sub(" (*)", "", .aba_text(cells[[8]]), fixed = TRUE))) # (*): a result pending
       .aba_need(!anyNA(unlist(r[c("rank", "games", "wins", "losses", "point_diff", "standing_points")])),
                 "standings: non-numeric cell")
       rows[[length(rows) + 1L]] <- r
@@ -699,7 +763,11 @@
     stage_k <- grp[[1]]$table
     if (!is.na(stage_k) && startsWith(stage_k, "Regular Season")) { # a closed round robin
       sum_of <- function(f) sum(vapply(grp, `[[`, 0L, f))
-      .aba_need(sum_of("wins") == sum_of("losses") && sum_of("points_for") == sum_of("points_against"),
+      gap <- abs(sum_of("points_for") - sum_of("points_against"))
+      # A forfeit is worth 0 table points, not 1, and scores 20-0. The site can leave those 20 out of one side (ABA
+      # League 2 2017-18), so a gap of 20 per forfeit the table shows is its own, not a missing row.
+      forfeits <- 2L * sum_of("wins") + sum_of("losses") - sum_of("standing_points")
+      .aba_need(sum_of("wins") == sum_of("losses") && (gap == 0L || (gap %% 20L == 0L && gap <= 20L * forfeits)),
                 sprintf("standings: %s wins/losses or points for/against do not balance (a row is missing)",
                         gsub("\r", " / ", k, fixed = TRUE)))
     }
@@ -927,17 +995,31 @@
 # GET; HTTP 200 on one of the two ABA hosts -> list(path = <final path>, text = <body>)
 .aba_body <- function(url, query = list(), call) {
   where <- .intl_where(url)
-  resp <- .intl_response(url, query = query, retry_500 = TRUE, timeout = 60, call = call)
+  hosts <- vapply(.ABA_HOSTS, function(h) httr2::url_parse(h)$hostname, "")
+  for (hop in 1:5) { # redirects are followed here, so each hop waits its turn too
+    resp <- .intl_response(url, query = query, retry_500 = TRUE, timeout = 60, follow_redirects = FALSE,
+                           min_interval = .ABA_MIN_INTERVAL, call = call)
+    to <- httr2::resp_header(resp, "location")
+    if (!httr2::resp_status(resp) %in% c(301L, 302L, 303L, 307L, 308L) || is.null(to)) break
+    url <- xml2::url_absolute(to, url)
+    query <- list()
+    off <- httr2::url_parse(url)$hostname %||% "an unknown host"
+    if (!off %in% hosts) .abort_asset_fetch("{where}: redirected off the ABA sites to {off}.", call = call)
+  }
   .intl_check_status(resp, where = where, call = call)
   status <- httr2::resp_status(resp)
   if (status != 200L) .abort_asset_fetch("{where} answered HTTP {status}, not 200.", status = status, call = call)
-  final <- httr2::url_parse(resp$url %||% url)
-  hosts <- vapply(.ABA_HOSTS, function(h) httr2::url_parse(h)$hostname, "")
-  if (!isTRUE(final$hostname %in% hosts)) {
-    off <- final$hostname %||% "an unknown host"
-    .abort_asset_fetch("{where}: redirected off the ABA sites to {off}.", call = call)
-  }
-  list(path = final$path %||% "/", text = .intl_body_text(resp))
+  list(path = httr2::url_parse(url)$path %||% "/", text = .intl_body_text(resp))
+}
+
+# .aba_record_for(), keeping the last two pages: the match wrappers share one page, which is then parsed once
+.aba_parsed <- new.env(parent = emptyenv())
+.aba_record_once <- function(kind, html, want) {
+  key <- list(kind, html, want)
+  for (hit in .aba_parsed$last) if (identical(hit$key, key)) return(hit$record)
+  record <- .aba_record_for(kind, html, want)
+  .aba_parsed$last <- utils::head(c(list(list(key = key, record = record)), .aba_parsed$last), 2L)
+  record
 }
 
 .aba_page <- function(kind, url, want, final_ok, call) {
@@ -949,7 +1031,7 @@
   }
   if (!grepl(final_ok, path, perl = TRUE)) .abort_asset_fetch("{where}: final path {.val {path}} is not the page asked for.", call = call)
   if (!nzchar(trimws(b$text, whitespace = "[\\h\\v]"))) .abort_asset_fetch("{where} answered HTTP 200 with an empty body.", call = call)
-  tryCatch(.aba_record_for(kind, b$text, want), hoopR_aba_not_parsed = function(e) {
+  tryCatch(.aba_record_once(kind, b$text, want), hoopR_aba_not_parsed = function(e) {
     msg <- conditionMessage(e)
     if (isTRUE(e$empty)) .abort_no_data("{where}: {msg}", call = call)
     .abort_asset_fetch("{where}: not the page asked for: {msg}", call = call)
@@ -1038,7 +1120,8 @@
   box_players = c(.ABA_CTX_SPEC, side = "character", team_id = "integer", jersey = "integer", player_id = "integer",
                   player_name = "character", starter = "logical", on_court_at_end = "logical", played = "logical",
                   .ABA_STAT_SPEC),
-  box_teams = c(.ABA_CTX_SPEC, side = "character", team_id = "integer", team_name = "character", .ABA_STAT_SPEC),
+  box_teams = c(.ABA_CTX_SPEC, side = "character", team_id = "integer", team_name = "character",
+                replace(.ABA_STAT_SPEC, "plus_minus", "double")),
   pbp = c(.ABA_CTX_SPEC, seq = "integer", period = "integer", clock = "character", seconds_left = "integer",
           home_score = "integer", away_score = "integer", side = "character", team_id = "integer",
           jersey = "integer", player_id = "integer", player_name = "character", text = "character",
@@ -1143,6 +1226,19 @@
        league = if (.aba_int1(lea) && lea %in% 1:2) c("aba", "aba2")[lea] else NA_character_)
 }
 
+# Warn when the site's last running score, or the points of the made shots, miss the final score.
+.aba_warn_pbp <- function(ctx, game, pbp) {
+  final <- c(game$home_score %||% NA_integer_, game$away_score %||% NA_integer_)
+  last <- .aba_last_score(pbp)
+  made <- .aba_made_points(pbp)
+  if (isTRUE(all(final == last)) && isTRUE(all(final == made))) return(invisible())
+  say <- function(s) paste(s, collapse = "-")
+  cli::cli_warn(c(
+    "ABA {ctx$league} {ctx$season} game {ctx$game_no}: the site's play-by-play does not match the final score {say(final)}.",
+    i = "Last running score {say(last)}; made shots add up to {say(made)}."
+  ))
+}
+
 .aba_rows <- function(short, raw) {
   switch(short,
     game = {
@@ -1170,7 +1266,9 @@
     box_teams = lapply(.aba_lists(raw, "teams"), function(p) .aba_merge(.aba_match_ctx(raw), p)),
     pbp = {
       ctx <- .aba_match_ctx(raw)
-      lapply(.aba_lists(raw, "pbp"), function(e) .aba_merge(.aba_merge(ctx, e), list(seconds_left = .aba_seconds(e$clock))))
+      pbp <- .aba_lists(raw, "pbp")
+      if (length(pbp)) .aba_warn_pbp(ctx, .aba_record(raw, "game"), pbp)
+      lapply(pbp, function(e) .aba_merge(.aba_merge(ctx, e), list(seconds_left = .aba_seconds(e$clock))))
     },
     shots = {
       ctx <- .aba_helper_ctx(raw)

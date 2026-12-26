@@ -1,0 +1,9 @@
+game_no,season,league_id,league,season_label,round,group,home_team,away_team,home_abbr,away_abbr,home_score,away_score,when,date,date_to,time,time_zone,local_time,local_place
+73,2020,1,aba,Season 2019/20,ROUND 13,,Partizan Mozzart Bet,Koper Primorska,PAR,PRI,81,62,"Sunday, 29.12.2019 21:00 CET",2019-12-29,,21:00,CET,,
+78,2020,1,aba,Season 2019/20,ROUND 13,,Budućnost VOLI,Crvena zvezda Meridianbet,BUD,CZV,20,0,"Monday, 30.12.2019 18:00 CET",2019-12-30,,18:00,CET,,
+127,2020,1,aba,Season 2019/20,ROUND 22,,Koper Primorska,Igokea m:tel,PRI,IGO,,,Match cancelled,,,,,,
+128,2020,1,aba,Season 2019/20,ROUND 22,,Cibona,Partizan Mozzart Bet,CIB,PAR,,,Match cancelled,,,,,,
+129,2020,1,aba,Season 2019/20,ROUND 22,,Mega Superbet,Mornar-Barsko zlato,MEG,MOR,,,Match cancelled,,,,,,
+130,2020,1,aba,Season 2019/20,ROUND 22,,Krka,Cedevita Olimpija,KRK,COL,,,Match cancelled,,,,,,
+131,2020,1,aba,Season 2019/20,ROUND 22,,Budućnost VOLI,FMP MrBit,BUD,FMP,,,Match cancelled,,,,,,
+132,2020,1,aba,Season 2019/20,ROUND 22,,Crvena zvezda Meridianbet,Zadar,CZV,ZAD,,,Match cancelled,,,,,,

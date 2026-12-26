@@ -1,0 +1,102 @@
+game_no,season,league_id,league,seq,period,clock,seconds_left,home_score,away_score,side,team_id,jersey,player_id,player_name,text,action,qualifier
+79,2026,1,aba,1,1,,,,,,,,,,start of 1. quarter,start of 1. quarter,
+79,2026,1,aba,2,1,09:50,590,1,0,home,66,0,4485,STEWART JR D,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,3,1,08:21,501,3,0,home,66,4,5325,MCNAIR JR W,made 2 points (dunk),made 2 points,dunk
+79,2026,1,aba,4,1,07:12,432,3,2,away,1,2,5153,YOUNG JR M,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,5,1,06:27,387,5,2,home,66,24,4772,ŠKARA D,made 2 points (tip inlayup),made 2 points,tip inlayup
+79,2026,1,aba,6,1,05:32,332,7,2,home,66,0,4485,STEWART JR D,made 2 points (dunk),made 2 points,dunk
+79,2026,1,aba,7,1,04:59,299,7,4,away,1,14,3551,KOVAČEVIĆ P,made 2 points (drivinglayup),made 2 points,drivinglayup
+79,2026,1,aba,8,1,03:39,219,7,6,away,1,,4544,WEST II J,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,9,1,03:22,202,9,6,home,66,33,5087,CHOUGKAZ N,made 2 points (dunk),made 2 points,dunk
+79,2026,1,aba,10,1,02:57,177,11,6,home,66,54,5203,KENNEDY T,made 2 points (dunk),made 2 points,dunk
+79,2026,1,aba,11,1,02:23,143,12,6,home,66,,3124,NIKOLIĆ A,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,12,1,01:40,100,12,7,away,1,9,4152,DELALIĆ H,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,13,1,01:40,100,12,8,away,1,9,4152,DELALIĆ H,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,14,1,01:28,88,15,8,home,66,33,5087,CHOUGKAZ N,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,15,1,00:47,47,15,10,away,1,14,3551,KOVAČEVIĆ P,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,16,1,00:04,4,15,11,away,1,5,3215,ATIĆ E,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,17,1,,,,,,,,,,end of 1. quarter,end of 1. quarter,
+79,2026,1,aba,18,2,,,,,,,,,,start of 2. quarter,start of 2. quarter,
+79,2026,1,aba,19,2,09:36,576,15,14,away,1,0,5440,LOPEZ L,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,20,2,08:44,524,17,14,home,66,4,5325,MCNAIR JR W,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,21,2,08:44,524,18,14,home,66,4,5325,MCNAIR JR W,made free throw (1of1),made free throw,1of1
+79,2026,1,aba,22,2,08:29,509,20,14,home,66,0,4485,STEWART JR D,made 2 points (dunk),made 2 points,dunk
+79,2026,1,aba,23,2,07:52,472,22,14,home,66,1,4907,GIBSON U,made 2 points (drivinglayup),made 2 points,drivinglayup
+79,2026,1,aba,24,2,07:52,472,23,14,home,66,1,4907,GIBSON U,made free throw (1of1),made free throw,1of1
+79,2026,1,aba,25,2,06:44,404,24,14,home,66,11,2077,BLAŽIČ J,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,26,2,06:44,404,25,14,home,66,11,2077,BLAŽIČ J,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,27,2,06:28,388,28,14,home,66,11,2077,BLAŽIČ J,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,28,2,06:01,361,28,17,away,1,,4544,WEST II J,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,29,2,05:38,338,28,19,away,1,5,3215,ATIĆ E,made 2 points (drivinglayup),made 2 points,drivinglayup
+79,2026,1,aba,30,2,05:03,303,30,19,home,66,11,2077,BLAŽIČ J,made 2 points (drivinglayup),made 2 points,drivinglayup
+79,2026,1,aba,31,2,04:47,287,30,21,away,1,16,2321,ŠALIĆ Đ,made 2 points (drivinglayup),made 2 points,drivinglayup
+79,2026,1,aba,32,2,04:47,287,30,22,away,1,16,2321,ŠALIĆ Đ,made free throw (1of1),made free throw,1of1
+79,2026,1,aba,33,2,04:19,259,30,23,away,1,16,2321,ŠALIĆ Đ,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,34,2,04:10,250,31,23,home,66,0,4485,STEWART JR D,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,35,2,04:10,250,32,23,home,66,0,4485,STEWART JR D,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,36,2,03:52,232,32,26,away,1,5,3215,ATIĆ E,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,37,2,03:34,214,34,26,home,66,0,4485,STEWART JR D,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,38,2,03:12,192,34,28,away,1,14,3551,KOVAČEVIĆ P,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,39,2,02:10,130,34,30,away,1,14,3551,KOVAČEVIĆ P,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,40,2,01:46,106,36,30,home,66,1,4907,GIBSON U,made 2 points (layup),made 2 points,layup
+79,2026,1,aba,41,2,01:46,106,37,30,home,66,1,4907,GIBSON U,made free throw (1of1),made free throw,1of1
+79,2026,1,aba,42,2,00:47,47,39,30,home,66,20,2957,CERKVENIK M,made 2 points (dunk),made 2 points,dunk
+79,2026,1,aba,43,2,00:36,36,39,31,away,1,31,2850,ZUBAC J,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,44,2,00:36,36,39,32,away,1,31,2850,ZUBAC J,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,45,2,00:10,10,42,32,home,66,,3124,NIKOLIĆ A,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,46,2,00:00,0,42,34,away,1,,4544,WEST II J,made 2 points (drivinglayup),made 2 points,drivinglayup
+79,2026,1,aba,47,2,,,,,,,,,,end of 2. quarter,end of 2. quarter,
+79,2026,1,aba,48,3,,,,,,,,,,start of 3. quarter,start of 3. quarter,
+79,2026,1,aba,49,3,09:46,586,42,36,away,1,99,5449,PLUMMER TORRES A,made 2 points (drivinglayup),made 2 points,drivinglayup
+79,2026,1,aba,50,3,09:32,572,44,36,home,66,0,4485,STEWART JR D,made 2 points (layup),made 2 points,layup
+79,2026,1,aba,51,3,08:34,514,45,36,home,66,1,4907,GIBSON U,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,52,3,08:01,481,47,36,home,66,54,5203,KENNEDY T,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,53,3,06:45,405,49,36,home,66,2,5105,GIRARD III J,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,54,3,05:54,354,49,38,away,1,14,3551,KOVAČEVIĆ P,made 2 points (layup),made 2 points,layup
+79,2026,1,aba,55,3,05:38,338,51,38,home,66,4,5325,MCNAIR JR W,made 2 points (dunk),made 2 points,dunk
+79,2026,1,aba,56,3,04:35,275,51,39,away,1,99,5449,PLUMMER TORRES A,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,57,3,04:35,275,51,40,away,1,99,5449,PLUMMER TORRES A,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,58,3,04:18,258,53,40,home,66,20,2957,CERKVENIK M,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,59,3,04:00,240,53,43,away,1,2,5153,YOUNG JR M,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,60,3,03:42,222,56,43,home,66,,3124,NIKOLIĆ A,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,61,3,03:14,194,58,43,home,66,2,5105,GIRARD III J,made 2 points (drivinglayup),made 2 points,drivinglayup
+79,2026,1,aba,62,3,02:17,137,58,44,away,1,9,4152,DELALIĆ H,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,63,3,01:58,118,61,44,home,66,,3124,NIKOLIĆ A,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,64,3,01:44,104,61,46,away,1,31,2850,ZUBAC J,made 2 points (layup),made 2 points,layup
+79,2026,1,aba,65,3,01:25,85,62,46,home,66,20,2957,CERKVENIK M,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,66,3,01:25,85,63,46,home,66,20,2957,CERKVENIK M,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,67,3,01:06,66,64,46,home,66,,3124,NIKOLIĆ A,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,68,3,01:06,66,65,46,home,66,,3124,NIKOLIĆ A,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,69,3,00:51,51,65,47,away,1,0,5440,LOPEZ L,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,70,3,00:51,51,65,48,away,1,0,5440,LOPEZ L,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,71,3,00:36,36,66,48,home,66,1,4907,GIBSON U,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,72,3,00:05,5,67,48,home,66,11,2077,BLAŽIČ J,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,73,3,00:05,5,68,48,home,66,11,2077,BLAŽIČ J,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,74,3,,,,,,,,,,end of 3. quarter,end of 3. quarter,
+79,2026,1,aba,75,4,,,,,,,,,,start of 4. quarter,start of 4. quarter,
+79,2026,1,aba,76,4,09:53,593,70,48,home,66,54,5203,KENNEDY T,made 2 points (dunk),made 2 points,dunk
+79,2026,1,aba,77,4,09:25,565,70,51,away,1,99,5449,PLUMMER TORRES A,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,78,4,08:46,526,70,54,away,1,99,5449,PLUMMER TORRES A,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,79,4,08:21,501,73,54,home,66,20,2957,CERKVENIK M,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,80,4,07:56,476,73,57,away,1,16,2321,ŠALIĆ Đ,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,81,4,07:34,454,75,57,home,66,0,4485,STEWART JR D,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,82,4,06:14,374,75,60,away,1,,4544,WEST II J,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,83,4,05:50,350,77,60,home,66,1,4907,GIBSON U,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,84,4,05:50,350,78,60,home,66,1,4907,GIBSON U,made free throw (1of1),made free throw,1of1
+79,2026,1,aba,85,4,05:26,326,78,62,away,1,16,2321,ŠALIĆ Đ,made 2 points (layup),made 2 points,layup
+79,2026,1,aba,86,4,05:01,301,81,62,home,66,2,5105,GIRARD III J,made 3 points (jump shot),made 3 points,jump shot
+79,2026,1,aba,87,4,04:30,270,81,64,away,1,16,2321,ŠALIĆ Đ,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,88,4,04:30,270,81,65,away,1,16,2321,ŠALIĆ Đ,made free throw (1of1),made free throw,1of1
+79,2026,1,aba,89,4,03:42,222,82,65,home,66,24,4772,ŠKARA D,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,90,4,03:42,222,83,65,home,66,24,4772,ŠKARA D,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,91,4,03:08,188,85,65,home,66,33,5087,CHOUGKAZ N,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,92,4,02:45,165,85,67,away,1,14,3551,KOVAČEVIĆ P,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,93,4,02:21,141,87,67,home,66,,3124,NIKOLIĆ A,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,94,4,01:59,119,87,69,away,1,14,3551,KOVAČEVIĆ P,made 2 points (jump shot),made 2 points,jump shot
+79,2026,1,aba,95,4,00:50,50,87,70,away,1,0,5440,LOPEZ L,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,96,4,00:42,42,87,72,away,1,,5304,MANOJLOVIĆ N,made 2 points (layup),made 2 points,layup
+79,2026,1,aba,97,4,00:38,38,88,71,home,66,41,3317,DANEU Ž,made free throw (1 of 2),made free throw,1 of 2
+79,2026,1,aba,98,4,00:38,38,89,71,home,66,41,3317,DANEU Ž,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,99,4,00:32,32,89,72,away,1,0,5440,LOPEZ L,made free throw (2 of 2),made free throw,2 of 2
+79,2026,1,aba,100,4,,,,,,,,,,end of 4. quarter,end of 4. quarter,
+79,2026,1,aba,101,4,,,,,,,,,,game finished,game finished,

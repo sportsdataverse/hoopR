@@ -1,0 +1,5 @@
+game_no,season,league_id,league,season_label,round,group,home_team,away_team,home_abbr,away_abbr,home_score,away_score,when,date,date_to,time,time_zone,local_time,local_place
+78,2021,1,aba,Season 2020/21,ROUND 12,,Borac Mozzart,Split,BOR,SPL,90,69,"Sunday, 27.12.2020 21:00 CET",2020-12-27,,21:00,CET,,
+79,2021,1,aba,Season 2020/21,ROUND 12,,Koper Primorska,Partizan Mozzart Bet,PRI,PAR,0,20,,,,,,,
+85,2021,1,aba,Season 2020/21,ROUND 13,,Cibona,Borac Mozzart,CIB,BOR,69,64,"Wednesday, 27.01.2021 14:00 CET",2021-01-27,,14:00,CET,,
+90,2021,1,aba,Season 2020/21,ROUND 13,,Koper Primorska,Budućnost VOLI,PRI,BUD,0,20,,,,,,,

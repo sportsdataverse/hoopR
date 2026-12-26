@@ -1,0 +1,21 @@
+game_no,season,league_id,league,seq,period,clock,seconds_left,home_score,away_score,side,team_id,jersey,player_id,player_name,text,action,qualifier
+47,2025,2,aba2,1,1,,,,,,,,,,start of 1. quarter,start of 1. quarter,
+47,2025,2,aba2,2,1,,,,,,,,,,end of 1. quarter,end of 1. quarter,
+47,2025,2,aba2,3,2,,,,,,,,,,start of 2. quarter,start of 2. quarter,
+47,2025,2,aba2,4,2,,,,,,,,,,end of 2. quarter,end of 2. quarter,
+47,2025,2,aba2,5,3,,,,,,,,,,start of 3. quarter,start of 3. quarter,
+47,2025,2,aba2,6,3,,,,,,,,,,end of 3. quarter,end of 3. quarter,
+47,2025,2,aba2,7,4,,,,,,,,,,start of 4. quarter,start of 4. quarter,
+47,2025,2,aba2,8,4,,,,,,,,,,end of 4. quarter,end of 4. quarter,
+47,2025,2,aba2,9,5,,,,,,,,,,start of OT1,start of OT1,
+47,2025,2,aba2,10,5,,,,,,,,,,end of OT1,end of OT1,
+47,2025,2,aba2,11,5,,,,,,,,,,start of OT2,start of OT2,
+47,2025,2,aba2,12,5,00:29,29,,,away,70,10,2498,ĐUKANOVIĆ B,substitution (out),substitution,out
+47,2025,2,aba2,13,5,00:29,29,,,away,70,9,4389,TERZIĆ B,substitution (in),substitution,in
+47,2025,2,aba2,14,5,00:29,29,85,91,away,70,4,4739,BERNARD M,made free throw (1 of 2),made free throw,1 of 2
+47,2025,2,aba2,15,5,00:29,29,,,away,70,4,4739,BERNARD M,missed free throw (2 of 2),missed free throw,2 of 2
+47,2025,2,aba2,16,5,00:29,29,,,home,76,12,3273,SIMANIĆ S,rebound (defensive),rebound,defensive
+47,2025,2,aba2,17,5,00:19,19,,,home,76,27,4737,ŠARIĆ N,missed 2 points (floatingjump shot),missed 2 points,floatingjump shot
+47,2025,2,aba2,18,5,00:16,16,,,away,70,6,2726,VUJAČIĆ P,rebound (defensive),rebound,defensive
+47,2025,2,aba2,19,5,,,,,,,,,,end of OT2,end of OT2,
+47,2025,2,aba2,20,5,,,,,,,,,,game finished,game finished,
