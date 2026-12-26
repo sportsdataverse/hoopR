@@ -210,7 +210,7 @@
   }
   if (!failed) return(resp)
   where <- .intl_where(req$url)
-  if (!is.null(req$options$proxy)) {
+  if (nzchar(req$options$proxy %||% "")) { # "" tells curl to use none
     # the transport message can quote the proxy URL (credentials included): class only, no parent
     via <- proxy_label %||% "a proxy"
     cause <- class(resp)[[1]]
