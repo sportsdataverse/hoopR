@@ -471,7 +471,7 @@ A \code{hoopR_data} tibble with one row per athlete on a game roster.
   slug \tab character \tab URL-safe identifier. \cr
   headshot_href \tab character \tab Headshot image URL. \cr
   headshot_alt \tab character \tab Alternative-text label for the headshot. \cr
-  jersey \tab character \tab Jersey number worn by the player. \cr
+  jersey \tab character \tab Jersey number on the game's roster; \code{NA} where ESPN lists none (older games). \cr
   hand_type \tab character \tab Hand type. \cr
   hand_abbreviation \tab character \tab Hand abbreviation. \cr
   hand_display_value \tab character \tab Hand display value. \cr
@@ -520,6 +520,7 @@ A \code{hoopR_data} tibble with one row per athlete on a game roster.
   home_away \tab character \tab Game venue label ('home' or 'away'). \cr
   winner \tab logical \tab Winner. \cr
   roster_href \tab character \tab URL for roster. \cr
+  athlete_jersey_number \tab character \tab Jersey number on the player's current ESPN profile. Older games have no \code{jersey} of their own; this number may be from another season. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_game_rosters")} for the column table.}
 
@@ -1044,7 +1045,7 @@ A \code{hoopR_data} tibble with one row per athlete on a game roster.
   slug \tab character \tab URL-safe identifier. \cr
   headshot_href \tab character \tab Headshot image URL. \cr
   headshot_alt \tab character \tab Alternative-text label for the headshot. \cr
-  jersey \tab character \tab Jersey number worn by the player. \cr
+  jersey \tab character \tab Jersey number on the game's roster; \code{NA} where ESPN lists none (older games). \cr
   position_id \tab integer \tab Unique position identifier. \cr
   position_name \tab character \tab Listed roster position ('Guard', 'Forward', 'Center'). \cr
   position_display_name \tab character \tab Position display name. \cr
@@ -1054,8 +1055,8 @@ A \code{hoopR_data} tibble with one row per athlete on a game roster.
   years \tab integer \tab Years. \cr
   active \tab logical \tab TRUE when ESPN lists the player as active today: it comes from the player's current profile, not from this game. \cr
   contract_bird_status \tab integer \tab Contract bird status. \cr
-  contract_active \tab logical \tab Contract active. \cr
-  contract_active_1 \tab logical \tab Contract active 1. \cr
+  contract_active \tab logical \tab TRUE when base-year compensation applies to the contract; the same flag as \code{contract_base_year_compensation_active}. \cr
+  contract_active_1 \tab logical \tab TRUE when the contract has an active poison pill provision. \cr
   contract_incoming_trade_value \tab integer \tab Contract incoming trade value. \cr
   contract_outgoing_trade_value \tab integer \tab Contract outgoing trade value. \cr
   contract_minimum_salary_exception \tab logical \tab Contract minimum salary exception. \cr
@@ -1069,7 +1070,7 @@ A \code{hoopR_data} tibble with one row per athlete on a game roster.
   contract_trade_kicker_trade_value \tab integer \tab Contract trade kicker trade value. \cr
   contract_trade_restriction \tab logical \tab Contract trade restriction. \cr
   contract_unsigned_foreign_pick \tab logical \tab Contract unsigned foreign pick. \cr
-  contract_active_2 \tab logical \tab Contract active 2. \cr
+  contract_active_2 \tab logical \tab TRUE when the contract itself is active. \cr
   draft_display_text \tab character \tab Draft display text. \cr
   draft_round \tab integer \tab Round of the draft selection. \cr
   draft_year \tab integer \tab Draft year (4-digit). \cr
@@ -1111,6 +1112,7 @@ A \code{hoopR_data} tibble with one row per athlete on a game roster.
   hand_type \tab character \tab Hand type. \cr
   hand_abbreviation \tab character \tab Hand abbreviation. \cr
   hand_display_value \tab character \tab Hand display value. \cr
+  athlete_jersey_number \tab character \tab Jersey number on the player's current ESPN profile. Older games have no \code{jersey} of their own; this number may be from another season. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_game_rosters")} for the column table.}
 

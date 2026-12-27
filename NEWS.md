@@ -569,6 +569,14 @@ the sections below.
       row per season and team. The element names are ESPN's; the old ones are kept but stay empty.
     * `espn_*_player_statisticslog()` has a row per season total and per team, `espn_*_player_eventlog()` adds
       `team_id` and `played`, and `espn_*_player_awards()` fills `name` and `description`.
+* `espn_nba_game_rosters()` and `espn_mbb_game_rosters()` return the roster again. ESPN leaves a field out when it has
+  no value for it (a jersey, a birthplace, a team color, the statistics link), and one such gap emptied the whole
+  game. A missing field is now `NA` and the documented columns are always there.
+    * A listed player whose ESPN profile is gone (HTTP 404) is left out with a warning; any other failed request is
+      reported and the result is empty, so a roster is never silently short.
+    * The number on the player's profile is in `athlete_jersey_number`, now documented; `jersey` is the number on the
+      game's roster, which older games do not have.
+    * `contract_active` and `contract_active_1` held a neighbouring field when a contract listed an expiration date.
 * `espn_*_team_leaders()` ranks the players of the team and `season` asked for. `category` is ESPN's key for the
   statistic, such as `pointsPerGame`. `rank` is ESPN's order, which puts players with enough games first.
 * `espn_*_team_injuries()` reads the league's injury report, because ESPN's page for one team is always empty.

@@ -81,6 +81,7 @@ full list of changes is in NEWS.md. The main additions:
   `update_mbb_db()` and `update_nba_db()` build every published season, add
   the seasons an existing table lacks, and leave the table as it was when the
   schedules cannot be read.
+  `espn_*_game_rosters()` return a roster when ESPN leaves out a player or team field.
   The wrappers that make their own request (ESPN win probability, the NBA
   and G League CDN feeds, `nba_schedule()`, `ncaa_mbb_teams()`, RotoWire,
   Torvik tournament results) report an HTTP error status instead of parsing
