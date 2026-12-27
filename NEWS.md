@@ -764,7 +764,9 @@ the sections below.
   (also with two G League alumni), and HTTP 400 from `boxscoresimilarityscore`,
   which rejects every `Person1Season` / `Person2Season` value, a year or a season
   string. nba_api lists the first two as not working and dropped the third in
-  v1.6.0. Use `nba_leagueleaders()` for the league leaders by stat.
+  v1.6.0. Use `nba_leagueleaders()` for the league leaders by stat. The three
+  share one help page, `` ?`hoopR-defunct` ``, without the old return tables and
+  examples. (#286)
 * `nba_playerprofilev2()` sends `LeagueID=00` by default, as its help says. It
   sent an empty `LeagueID`, for which stats.nba.com answers with no season or
   career totals and placeholder `SeasonHighs` and `CareerHighs` rows.
@@ -1021,6 +1023,9 @@ integer. HTTP and payload failures (a 404, a blocked fetch, a 200 whose body is
 not the expected report) raise classed conditions (`hoopR_no_data` /
 `hoopR_fetch_error`, both inheriting `hoopR_error`) instead of returning an
 empty result, mirroring sportsdataverse-py's `NoDataError`/`AssetFetchError` vocabulary.
+`nba_referee_assignments()` returns zero rows for a league the feed holds
+nothing on that day: the G League and WNBA in 2015-16 and 2016-17, or a date
+whose crews are not posted yet.
 
 ### **Release loaders: season floors, play ids, join ids**
 

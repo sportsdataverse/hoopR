@@ -444,57 +444,6 @@ nba_leaderstiles <- function(
 }
 
 
-#' **Get NBA Stats API Defense Hub**
-#' @rdname nba_alltimeleadersgrids
-#' @name nba_defensehub
-NULL
-#' @title
-#' **Get NBA Stats API Defense Hub**
-#' @rdname nba_alltimeleadersgrids
-#' @author Saiem Gilani
-#' @description
-#' `nba_defensehub()`: `r lifecycle::badge("deprecated")`
-#'
-#' stats.nba.com answers `defensehub` with HTTP 500 for every parameter set tried
-#' (2026-11-24 and 2026-11-25, residential IP; nba_api lists it as not working), so
-#' `nba_defensehub()` now errors when called. Use `nba_leagueleaders()` for the
-#' league leaders by stat.
-#' @param game_scope Game Scope - Season, Last 10, ,Yesterday, Finals
-#' @param player_or_team Player or Team
-#' @param player_scope Player Scope - All Players, Rookies
-#' @param league_id League - default: '00'. Other options include '10': WNBA, '20': G-League
-#' @param ... Additional arguments passed to an underlying function like httr.
-#' @return Returns a named list of data frames: DefenseHubStat1, DefenseHubStat10, DefenseHubStat2, DefenseHubStat3, DefenseHubStat4, DefenseHubStat5, DefenseHubStat6,
-#' DefenseHubStat7, DefenseHubStat8, DefenseHubStat9
-#' @importFrom jsonlite fromJSON toJSON
-#' @importFrom dplyr filter select rename bind_cols bind_rows as_tibble
-#' @import rvest
-#' @export
-#' @family NBA Leaders Functions
-#' @details
-#' ```r
-#'  nba_defensehub(league_id = '00', player_or_team = "Player")
-#'  nba_defensehub(league_id = '00', player_or_team = "Team")
-#' ```
-nba_defensehub <- function(
-    league_id = '00',
-    game_scope = 'Season',
-    player_or_team = 'Team',
-    player_scope = 'All Players',
-    season = year_to_season(most_recent_nba_season() - 2),
-    season_type = 'Regular Season',
-    ...){
-  lifecycle::deprecate_stop(
-    when = "3.2.0",
-    what = "nba_defensehub()",
-    with = "nba_leagueleaders()",
-    details = "Live re-probes (2026-11-24 and 2026-11-25, residential IP) returned HTTP 500 for every parameter set tried; nba_api also lists the endpoint as not working."
-  )
-}
-
-
-
-
 #' **Get NBA Stats API League Leaders**
 #' @rdname nba_alltimeleadersgrids
 #' @name nba_leagueleaders

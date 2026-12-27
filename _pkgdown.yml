@@ -511,6 +511,12 @@ reference:
     desc: Functions exported by hoopR to access the NBA Stats API
     contents:
       - starts_with("nba_")
+  - subtitle: Defunct Functions
+    desc: >
+      Functions that stop with an error, because stats.nba.com answers every
+      request to their endpoints with one.
+    contents:
+      - '`hoopR-defunct`'
   - subtitle: NBA G-League Stats API
     desc: Functions exported by hoopR to access the NBA G-League Stats API
     contents:
@@ -1138,7 +1144,7 @@ redirects:
 - ["reference/nba_assisttracker.html", "reference/nba_alltimeleadersgrids.html"]
 - ["reference/nba_boxscoredefensive.html", "reference/nba_boxscoretraditionalv2.html"]
 - ["reference/nba_boxscorehustlev2.html", "reference/nba_boxscoretraditionalv3.html"]
-- ["reference/nba_boxscoresimilarityscore.html", "reference/nba_boxscoretraditionalv2.html"]
+- ["reference/nba_boxscoresimilarityscore.html", "reference/hoopR-defunct.html"]
 - ["reference/nba_boxscoresummaryv3.html", "reference/nba_boxscoretraditionalv3.html"]
 - ["reference/nba_commonplayerinfo.html", "reference/nba_commonallplayers.html"]
 - ["reference/nba_commonplayoffseries.html", "reference/nba_commonallplayers.html"]
@@ -1147,7 +1153,7 @@ redirects:
 - ["reference/nba_cumestatsplayergames.html", "reference/nba_cumestatsplayer.html"]
 - ["reference/nba_cumestatsteam.html", "reference/nba_cumestatsplayer.html"]
 - ["reference/nba_cumestatsteamgames.html", "reference/nba_cumestatsplayer.html"]
-- ["reference/nba_defensehub.html", "reference/nba_alltimeleadersgrids.html"]
+- ["reference/nba_defensehub.html", "reference/hoopR-defunct.html"]
 - ["reference/nba_draftboard.html", "reference/nba_draftcombinestats.html"]
 - ["reference/nba_drafthistory.html", "reference/nba_draftcombinestats.html"]
 - ["reference/nba_dunkscoreleaders.html", "reference/nba_alltimeleadersgrids.html"]
@@ -1155,7 +1161,7 @@ redirects:
 - ["reference/nba_franchiseleaderswrank.html", "reference/nba_franchisehistory.html"]
 - ["reference/nba_franchiseplayers.html", "reference/nba_franchisehistory.html"]
 - ["reference/nba_gamerotation.html", "reference/nba_boxscoretraditionalv3.html"]
-- ["reference/nba_glalumboxscoresimilarityscore.html", "reference/nba_boxscoretraditionalv2.html"]
+- ["reference/nba_glalumboxscoresimilarityscore.html", "reference/hoopR-defunct.html"]
 - ["reference/nba_gravityleaders.html", "reference/nba_alltimeleadersgrids.html"]
 - ["reference/nba_handlescore.html", "reference/nba_alltimeleadersgrids.html"]
 - ["reference/nba_homepageleaders.html", "reference/nba_alltimeleadersgrids.html"]

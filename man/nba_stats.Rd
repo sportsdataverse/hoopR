@@ -20,8 +20,8 @@ See \code{\link[=nba_boxscoreadvancedv2]{nba_boxscoreadvancedv2()}}, \code{\link
 \code{\link[=nba_boxscoredefensivev2]{nba_boxscoredefensivev2()}}, \code{\link[=nba_boxscorefourfactorsv2]{nba_boxscorefourfactorsv2()}},
 \code{\link[=nba_boxscorematchups]{nba_boxscorematchups()}}, \code{\link[=nba_boxscoremiscv2]{nba_boxscoremiscv2()}},
 \code{\link[=nba_boxscoreplayertrackv2]{nba_boxscoreplayertrackv2()}}, \code{\link[=nba_boxscorescoringv2]{nba_boxscorescoringv2()}},
-\code{\link[=nba_boxscoresimilarityscore]{nba_boxscoresimilarityscore()}}, \code{\link[=nba_boxscoresummaryv2]{nba_boxscoresummaryv2()}},
-\code{\link[=nba_boxscoreusagev2]{nba_boxscoreusagev2()}}, \code{\link[=nba_hustlestatsboxscore]{nba_hustlestatsboxscore()}}.
+\code{\link[=nba_boxscoresummaryv2]{nba_boxscoresummaryv2()}}, \code{\link[=nba_boxscoreusagev2]{nba_boxscoreusagev2()}},
+\code{\link[=nba_hustlestatsboxscore]{nba_hustlestatsboxscore()}}.
 }
 
 \subsection{\strong{Boxscores (V3)}}{

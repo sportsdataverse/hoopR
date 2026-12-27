@@ -12,8 +12,6 @@
 \alias{nba_boxscorematchups}
 \alias{nba_boxscoreplayertrackv2}
 \alias{nba_hustlestatsboxscore}
-\alias{nba_boxscoresimilarityscore}
-\alias{nba_glalumboxscoresimilarityscore}
 \title{\strong{Get NBA Stats API Boxscore Traditional V2}}
 \usage{
 nba_boxscoretraditionalv2(
@@ -85,30 +83,6 @@ nba_boxscorematchups(game_id, ...)
 nba_boxscoreplayertrackv2(game_id, ...)
 
 nba_hustlestatsboxscore(game_id, ...)
-
-nba_boxscoresimilarityscore(
-  person_1_id = "202691",
-  person_1_league_id = "00",
-  person_1_season = most_recent_nba_season() - 3,
-  person_1_season_type = "Regular Season",
-  person_2_id = "1626164",
-  person_2_league_id = "00",
-  person_2_season = most_recent_nba_season() - 3,
-  person_2_season_type = "Regular Season",
-  ...
-)
-
-nba_glalumboxscoresimilarityscore(
-  person_1_id,
-  person_1_league_id,
-  person_1_season,
-  person_1_season_type,
-  person_2_id,
-  person_2_league_id,
-  person_2_season,
-  person_2_season_type,
-  ...
-)
 }
 \arguments{
 \item{game_id}{Game ID}
@@ -124,22 +98,6 @@ nba_glalumboxscoresimilarityscore(
 \item{range_type}{range_type}
 
 \item{...}{Additional arguments passed to an underlying function like httr.}
-
-\item{person_1_id}{person_1_id}
-
-\item{person_1_league_id}{person_1_league_id}
-
-\item{person_1_season}{person_1_season}
-
-\item{person_1_season_type}{person_1_season_type}
-
-\item{person_2_id}{person_2_id}
-
-\item{person_2_league_id}{person_2_league_id}
-
-\item{person_2_season}{person_2_season}
-
-\item{person_2_season_type}{person_2_season_type}
 }
 \value{
 A named list of tibbles: \code{PlayerStats}, \code{TeamStats}, \code{TeamStarterBenchStats}.
@@ -870,10 +828,6 @@ A named list of tibbles: \code{HustleStatsAvailable}, \code{PlayerStats}, \code{
   BOX_OUTS \tab character \tab Box-outs executed. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "nba_hustlestatsboxscore")} for the column table.}
-
-Returns a named list of data frames: BoxScoreSimilarityScores
-
-Returns a named list of data frames: GLeagueAlumBoxScoreSimilarityScores
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
@@ -905,19 +859,6 @@ Use \code{nba_boxscoreusagev3()} instead.
 NBA Stats no longer returns stable data for this V2 endpoint.
 This function is deprecated and now errors when called.
 Use \code{nba_boxscoreplayertrackv3()} instead.
-
-\code{nba_boxscoresimilarityscore()}: \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
-
-stats.nba.com answers \code{boxscoresimilarityscore} with HTTP 400 for every parameter set tried: it rejects
-every \code{Person1Season} / \code{Person2Season} value, a year or a season string
-(2026-11-24 and 2026-11-25, residential IP; nba_api dropped it in v1.6.0), so
-\code{nba_boxscoresimilarityscore()} now errors when called. There is no replacement.
-
-\code{nba_glalumboxscoresimilarityscore()}: \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
-
-stats.nba.com answers \code{glalumboxscoresimilarityscore} with HTTP 500 for every parameter set tried
-(2026-11-24 and 2026-11-25, residential IP; nba_api lists it as not working), so
-\code{nba_glalumboxscoresimilarityscore()} now errors when called. There is no replacement.
 }
 \details{
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_boxscoretraditionalv2(game_id = "0022200021")
@@ -962,20 +903,6 @@ the wrapper stays exported/active rather than deprecated.
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_hustlestatsboxscore(game_id = "0022200021")
 }\if{html}{\out{</div>}}
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{z <- nba_commonallplayers()$CommonAllPlayers
-klay <- z \%>\% dplyr::filter(DISPLAY_FIRST_LAST == 'Klay Thompson')
-book <- z \%>\% dplyr::filter(DISPLAY_FIRST_LAST == 'Devin Booker')
-nba_boxscoresimilarityscore(person_1_id = klay$PERSON_ID,
-  person_1_league_id = '00',
-  person_1_season = year_to_season(most_recent_nba_season() - 2),
-  person_1_season_type = 'Regular Season',
-  person_2_id = book$PERSON_ID,
-  person_2_league_id = '00',
-  person_2_season = year_to_season(most_recent_nba_season() - 2),
-  person_2_season_type = 'Regular Season'
-)
-}\if{html}{\out{</div>}}
 }
 \seealso{
 Other NBA Boxscore Functions:
@@ -995,6 +922,5 @@ Other NBA Hustle Functions:
 Saiem Gilani
 }
 \concept{NBA Boxscore Functions}
-\concept{NBA Boxscore Similarity Functions}
 \concept{NBA Hustle Functions}
 \concept{NBA Player Tracking Functions}
