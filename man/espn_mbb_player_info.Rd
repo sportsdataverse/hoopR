@@ -3,7 +3,7 @@
 \name{espn_mbb_player_info}
 \alias{espn_mbb_player_info}
 \alias{espn_nba_player_info}
-\title{\strong{Get ESPN Women's College Basketball Athlete Info}}
+\title{\strong{Get ESPN Men's College Basketball Athlete Info}}
 \usage{
 espn_mbb_player_info(athlete_id, ...)
 
@@ -150,9 +150,9 @@ A named list of \code{hoopR_data} tibbles: \code{Bio}, \code{Team}, \code{Positi
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_player_info")} for the column table.}
 }
 \description{
-\strong{Get ESPN Women's College Basketball Athlete Info}
+\strong{Get ESPN Men's College Basketball Athlete Info}
 
-\strong{Get ESPN Women's College Basketball Athlete Info}
+\strong{Get ESPN Men's College Basketball Athlete Info}
 
 \strong{Get ESPN NBA Athlete Info}
 

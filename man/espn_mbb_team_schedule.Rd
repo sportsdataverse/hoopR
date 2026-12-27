@@ -4,7 +4,7 @@
 \name{espn_mbb_team_schedule}
 \alias{espn_mbb_team_schedule}
 \alias{espn_nba_team_schedule}
-\title{\strong{Get ESPN Women's College Basketball Team Schedule}}
+\title{\strong{Get ESPN Men's College Basketball Team Schedule}}
 \usage{
 espn_mbb_team_schedule(
   team_id,
@@ -88,9 +88,9 @@ A \code{hoopR_data} tibble with one row per event.
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_team_schedule")} for the column table.}
 }
 \description{
-\strong{Get ESPN Women's College Basketball Team Schedule}
+\strong{Get ESPN Men's College Basketball Team Schedule}
 
-\strong{Get ESPN Women's College Basketball Team Schedule}
+\strong{Get ESPN Men's College Basketball Team Schedule}
 
 \strong{Get ESPN NBA Team Schedule}
 

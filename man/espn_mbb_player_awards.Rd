@@ -3,7 +3,7 @@
 \name{espn_mbb_player_awards}
 \alias{espn_mbb_player_awards}
 \alias{espn_nba_player_awards}
-\title{\strong{Get ESPN Women's College Basketball Athlete Awards}}
+\title{\strong{Get ESPN Men's College Basketball Athlete Awards}}
 \usage{
 espn_mbb_player_awards(athlete_id, ...)
 
@@ -50,9 +50,9 @@ An athlete with no awards gives an empty tibble with the same columns.
 \code{name} and \code{description} take one more request per distinct award.
 }
 \description{
-\strong{Get ESPN Women's College Basketball Athlete Awards}
+\strong{Get ESPN Men's College Basketball Athlete Awards}
 
-\strong{Get ESPN Women's College Basketball Athlete Awards}
+\strong{Get ESPN Men's College Basketball Athlete Awards}
 
 \strong{Get ESPN NBA Athlete Awards}
 

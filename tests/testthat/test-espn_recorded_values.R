@@ -260,3 +260,139 @@ test_that("espn_mbb_franchises() reads every page of ESPN's list", {
   expect_match(x$franchise_id, "^[0-9]+$")
   expect_identical(nrow(suppressMessages(espn_nba_franchises())), 30L)
 })
+
+test_that("the venue, coach, athlete and season lists carry the details behind ESPN's links", {
+  skip_on_cran()
+  local_http_fixtures()
+  core <- "https://sports.core.api.espn.com/v2/sports/basketball/leagues/"
+  # the recorded answer behind each link of a list, in the list's order
+  details <- function(list_url) {
+    links <- vapply(recorded_json(paste0(core, list_url, "?limit=1000&page=1"))$items, `[[`, "", "$ref")
+    lapply(sub("^http:", "https:", links), recorded_json)
+  }
+  text <- function(x, ...) vapply(x, function(i) as.character(purrr::pluck(i, ...) %||% NA_character_), "")
+  leagues <- c(nba = "nba", mbb = "mens-college-basketball")
+  for (lg in names(leagues)) {
+    wrapper <- function(name, ...) suppressMessages(get(paste0("espn_", lg, "_", name))(...))
+
+    raw <- details(paste0(leagues[[lg]], "/venues"))
+    x <- utils::head(wrapper("venues"), length(raw))
+    expect_identical(x$venue_id, text(raw, "id"))
+    expect_identical(x$full_name, text(raw, "fullName"))
+    expect_identical(x$address_city, text(raw, "address", "city"))
+    expect_identical(x$indoor, vapply(raw, `[[`, NA, "indoor"))
+    expect_false(anyNA(x$name))
+
+    raw <- details(paste0(leagues[[lg]], "/seasons/2025/coaches"))
+    x <- wrapper("coaches", season = 2025)
+    expect_identical(x$coach_id, text(raw, "id"))
+    expect_identical(x$full_name, paste(text(raw, "firstName"), text(raw, "lastName")))
+    expect_identical(x$experience, as.integer(text(raw, "experience")))
+    expect_identical(x$team_id, sub(".*/teams/([0-9]+).*", "\\1", text(raw, "team", "$ref")))
+
+    raw <- details(paste0(leagues[[lg]], "/seasons/2025/athletes"))
+    x <- wrapper("athletes_index", season = 2025, limit = length(raw))
+    expect_identical(x$athlete_id, text(raw, "id"))
+    expect_identical(x$full_name, text(raw, "fullName"))
+    expect_identical(x$position, text(raw, "position", "abbreviation"))
+    expect_identical(x$team_id, sub(".*/teams/([0-9]+).*", "\\1", text(raw, "team", "$ref")))
+    expect_identical(x$status, text(raw, "status", "type"))
+    expect_match(x$link[!is.na(x$link)], paste0("espn.com/", leagues[[lg]], "/player/_/id/"), fixed = TRUE)
+    expect_match(x$ref_url, "sports.core.api.espn.com", fixed = TRUE)
+
+    raw <- details(paste0(leagues[[lg]], "/seasons"))
+    x <- wrapper("seasons")
+    expect_identical(x$season, as.integer(text(raw, "year")))
+    expect_identical(x$start_date, text(raw, "startDate"))
+    expect_identical(x$display_name, text(raw, "displayName"))
+    expect_false(anyNA(x$season_type_count))
+  }
+})
+
+test_that("espn_nba_leaders() names each player and team", {
+  skip_on_cran()
+  local_http_fixtures()
+  x <- suppressMessages(espn_nba_leaders(season = 2024, season_type = 2))
+  expect_identical(x$athlete_name[1:2], c("Joel Embiid", "Luka Doncic"))
+  expect_identical(x$team_abbrev[1:2], c("PHI", "DAL"))
+  expect_false(anyNA(x))
+})
+
+test_that("a link that fails leaves its row's details NA and says why", {
+  list_page <- '{"pageCount": 2, "items": [{"$ref": "http://espn.test/venues/%d?lang=en"}, {"$ref": "http://espn.test/venues/%d?lang=en"}]}'
+  httr2::local_mocked_responses(function(req) {
+    json <- function(body, status = 200L) {
+      httr2::response(status, url = req$url, headers = "Content-Type: application/json", body = charToRaw(body))
+    }
+    if (grepl("page=1$", req$url)) return(json(sprintf(list_page, 1L, 2L)))
+    if (grepl("page=2$", req$url)) return(json(sprintf(list_page, 3L, 1L)))
+    if (grepl("venues/2", req$url)) return(json("{}", 404L))
+    json(sprintf('{"fullName": "Arena %s"}', sub(".*venues/(\\d).*", "\\1", req$url)))
+  })
+  msgs <- capture_messages(x <- espn_nba_venues())
+  # both pages, in order, each venue once
+  expect_identical(x$venue_id, c("1", "2", "3"))
+  expect_identical(x$full_name, c("Arena 1", NA, "Arena 3"))
+  expect_match(paste(msgs, collapse = ""), "HTTP 404")
+})
+
+test_that("a link that fails in passing is tried again, three times in all", {
+  waits <- integer()
+  local_mocked_bindings(.espn_wait = function(try, answers) waits <<- c(waits, try))
+  asked <- list()
+  httr2::local_mocked_responses(function(req) {
+    asked[[req$url]] <<- (asked[[req$url]] %||% 0L) + 1L
+    name <- basename(req$url)
+    n <- asked[[req$url]]
+    status <- switch(name, down = 503L, busy = if (n < 3L) 521L else 200L, limited = if (n < 2L) 429L else 200L,
+                     gone = 404L, 200L)
+    httr2::response(status, url = req$url, headers = "Content-Type: application/json",
+                    body = charToRaw(sprintf('{"name": "%s"}', name)))
+  })
+  # answers in full, a 5xx twice, a 429 once, a 503 every time, and a 404
+  refs <- paste0("http://espn.test/", c("fine", "busy", "limited", "down", "gone"))
+  msgs <- capture_messages(found <- .espn_fetch_refs(refs, "venue"))
+  # each answer stays with its link
+  expect_identical(.espn_ref_field(found, refs, "name"), c("fine", "busy", "limited", NA, NA))
+  expect_identical(unlist(asked[sub("^http:", "https:", refs)], use.names = FALSE), c(1L, 3L, 2L, 3L, 1L))
+  expect_identical(waits, 1:2)
+  expect_match(paste(msgs, collapse = ""), "HTTP 503")
+  expect_match(paste(msgs, collapse = ""), "HTTP 404")
+})
+
+test_that("a request that gets no answer is tried again", {
+  local_mocked_bindings(.espn_wait = function(try, answers) NULL)
+  rounds <- list()
+  local_mocked_bindings(
+    req_perform_parallel = function(reqs, ...) {
+      rounds[[length(rounds) + 1L]] <<- vapply(reqs, `[[`, "", "url")
+      if (length(rounds) == 1L) return(list(httr2::response(200L), simpleError("connection reset")))
+      list(httr2::response(200L))
+    },
+    .package = "httr2"
+  )
+  answers <- .espn_perform_parallel(lapply(c("https://espn.test/1", "https://espn.test/2"), .build_request))
+  expect_identical(vapply(answers, httr2::resp_status, 1L), c(200L, 200L))
+  expect_identical(rounds, list(c("https://espn.test/1", "https://espn.test/2"), "https://espn.test/2"))
+})
+
+test_that("a limit counts each link once", {
+  local_mocked_bindings(.retry_request = function(url, ...) {
+    page <- if (grepl("page=1$", url)) c(1L, 1L, 2L) else c(3L, 4L, 5L)
+    items <- paste0('{"$ref": "http://espn.test/venues/', page, '"}', collapse = ",")
+    httr2::response(200L, headers = "Content-Type: application/json",
+                    body = charToRaw(sprintf('{"pageCount": 2, "items": [%s]}', items)))
+  })
+  expect_identical(.espn_core_links("https://espn.test/venues", limit = 3), paste0("http://espn.test/venues/", 1:3))
+})
+
+test_that(".espn_wait() waits as long as ESPN asks, a minute at most", {
+  slept <- numeric()
+  local_mocked_bindings(Sys.sleep = function(time) slept <<- c(slept, time), .package = "base")
+  ask <- function(after) httr2::response(429L, headers = paste0("Retry-After: ", after))
+  .espn_wait(1L, list(ask("7"), simpleError("no connection")))
+  .espn_wait(1L, list(ask("7200")))
+  .espn_wait(2L, list(httr2::response(503L)))
+  expect_identical(slept[1:2], c(7, 60))
+  expect_true(slept[3] >= 2 && slept[3] <= 6)
+})

@@ -3,7 +3,7 @@
 \name{espn_mbb_athletes_index}
 \alias{espn_mbb_athletes_index}
 \alias{espn_nba_athletes_index}
-\title{\strong{Get ESPN Women's College Basketball Athletes Index}}
+\title{\strong{Get ESPN Men's College Basketball Athletes Index}}
 \usage{
 espn_mbb_athletes_index(
   season = most_recent_mbb_season(),
@@ -23,8 +23,8 @@ espn_nba_athletes_index(
 \item{season}{Season year (numeric, e.g. 2025). Defaults to the most
 recent MBB season.}
 
-\item{active}{logical. When \code{TRUE} (default) only active athletes are
-returned. Set to \code{FALSE} for the full historical roster.}
+\item{active}{Not used: ESPN's list has no such filter. Filter the result by
+its \code{status} column.}
 
 \item{limit}{integer. Maximum number of rows to return. Default 25000.
 MBB can return 6,000-12,000 athletes per season; increase if needed.
@@ -41,12 +41,13 @@ A \code{hoopR_data} tibble with one row per athlete.
   col_name \tab types \tab description \cr
   athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
   full_name \tab character \tab Player's full name. \cr
-  jersey \tab character \tab Jersey number worn by the player. \cr
-  position \tab character \tab Listed roster position (G, F, C, etc.). \cr
-  team_id \tab character \tab Unique team identifier. \cr
-  headshot \tab character \tab Headshot image URL. \cr
-  status \tab character \tab Status label. \cr
-  link \tab character \tab Address of the player's record in ESPN's API. \cr
+  jersey \tab character \tab Jersey number on the player's latest team. \cr
+  position \tab character \tab Position of the player, abbreviated (G, F, C, ...). \cr
+  team_id \tab character \tab ESPN id of the player's latest team, which may not be the team of \code{season}. \cr
+  headshot \tab character \tab Address of the player's headshot; \code{NA} when ESPN has none. \cr
+  status \tab character \tab Status of the player today: \code{active}, \code{inactive} or \code{free-agent}. \cr
+  link \tab character \tab Address of the player's page on ESPN.com. \cr
+  ref_url \tab character \tab Address of the player's record in ESPN's API. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_athletes_index")} for the column table.}
 
@@ -56,23 +57,34 @@ A \code{hoopR_data} tibble with one row per athlete.
   col_name \tab types \tab description \cr
   athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
   full_name \tab character \tab Player's full name. \cr
-  jersey \tab character \tab Jersey number worn by the player. \cr
-  position \tab character \tab Listed roster position (G, F, C, etc.). \cr
-  team_id \tab character \tab Unique team identifier. \cr
-  headshot \tab character \tab Headshot image URL. \cr
-  status \tab character \tab Status label. \cr
-  link \tab character \tab Address of the player's record in ESPN's API. \cr
+  jersey \tab character \tab Jersey number on the player's latest team. \cr
+  position \tab character \tab Position of the player, abbreviated (G, F, C, ...). \cr
+  team_id \tab character \tab ESPN id of the player's latest team, which may not be the team of \code{season}. \cr
+  headshot \tab character \tab Address of the player's headshot; \code{NA} when ESPN has none. \cr
+  status \tab character \tab Status of the player today: \code{active}, \code{inactive} or \code{free-agent}. \cr
+  link \tab character \tab Address of the player's page on ESPN.com. \cr
+  ref_url \tab character \tab Address of the player's record in ESPN's API. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_athletes_index")} for the column table.}
 }
 \description{
-\strong{Get ESPN Women's College Basketball Athletes Index}
+\strong{Get ESPN Men's College Basketball Athletes Index}
 
-\strong{Get ESPN Women's College Basketball Athletes Index}
-
-\strong{Get ESPN NBA Athletes Index}
+\strong{Get ESPN Men's College Basketball Athletes Index}
 
 \strong{Get ESPN NBA Athletes Index}
+
+\strong{Get ESPN NBA Athletes Index}
+}
+\details{
+ESPN lists only links, so each athlete is a request of its own, ten
+at a time. A full college season is 6,000 or more athletes and takes about a
+minute; a small \code{limit} is quick. ESPN answers every NBA season with today's
+players, about 800, in a few seconds.
+
+\code{team_id}, \code{jersey} and \code{status} are ESPN's latest, not those of \code{season}.
+For the team a player had in a season use \code{\link[=load_mbb_player_box]{load_mbb_player_box()}} or
+\code{\link[=load_nba_player_box]{load_nba_player_box()}}.
 }
 \examples{
 \donttest{

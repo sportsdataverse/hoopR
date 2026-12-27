@@ -48,14 +48,14 @@ A \code{hoopR_data} tibble with one row per news article.
 \description{
 \strong{Get ESPN MBB News}
 
-\strong{Get ESPN Women's College Basketball News}
+\strong{Get ESPN Men's College Basketball News}
 
 \strong{Get ESPN NBA News}
 
 \strong{Get ESPN NBA News}
 }
 \details{
-Retrieve ESPN women's college basketball news. Uses
+Retrieve ESPN men's college basketball news. Uses
 \code{getOption("hoopR.proxy")} or \code{http_proxy}/\code{https_proxy} environment
 variables for proxy configuration (per-call proxy override is not
 supported for ESPN wrappers).

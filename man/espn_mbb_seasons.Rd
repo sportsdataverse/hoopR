@@ -3,7 +3,7 @@
 \name{espn_mbb_seasons}
 \alias{espn_mbb_seasons}
 \alias{espn_nba_seasons}
-\title{\strong{Get ESPN Women's College Basketball Seasons}}
+\title{\strong{Get ESPN Men's College Basketball Seasons}}
 \usage{
 espn_mbb_seasons(...)
 
@@ -19,11 +19,11 @@ A \code{hoopR_data} tibble with one row per season.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  start_date \tab character \tab Start date (YYYY-MM-DD). \cr
-  end_date \tab character \tab End date (YYYY-MM-DD). \cr
-  display_name \tab character \tab Display name. \cr
-  season_type_count \tab integer \tab Number of parts the season has, such as preseason and regular season; empty when ESPN does not send it. \cr
+  season \tab integer \tab Season, by the year it ends. \cr
+  start_date \tab character \tab Start of the season, a time in UTC such as \code{2024-09-24T07:00Z}. \cr
+  end_date \tab character \tab End of the season, a time in UTC such as \code{2025-06-27T06:59Z}. \cr
+  display_name \tab character \tab Name of the season, such as \code{2024-25}. \cr
+  season_type_count \tab integer \tab Number of parts the season has, such as preseason and regular season. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_mbb_seasons")} for the column table.}
 
@@ -31,22 +31,26 @@ A \code{hoopR_data} tibble with one row per season.
 
 \if{html}{\tabular{lll}{
   col_name \tab types \tab description \cr
-  season \tab integer \tab Season identifier (4-digit year or 'YYYY-YY' string). \cr
-  start_date \tab character \tab Start date (YYYY-MM-DD). \cr
-  end_date \tab character \tab End date (YYYY-MM-DD). \cr
-  display_name \tab character \tab Display name. \cr
-  season_type_count \tab integer \tab Number of parts the season has, such as preseason and regular season; empty when ESPN does not send it. \cr
+  season \tab integer \tab Season, by the year it ends. \cr
+  start_date \tab character \tab Start of the season, a time in UTC such as \code{2024-09-24T07:00Z}. \cr
+  end_date \tab character \tab End of the season, a time in UTC such as \code{2025-06-27T06:59Z}. \cr
+  display_name \tab character \tab Name of the season, such as \code{2024-25}. \cr
+  season_type_count \tab integer \tab Number of parts the season has, such as preseason and regular season. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_seasons")} for the column table.}
 }
 \description{
-\strong{Get ESPN Women's College Basketball Seasons}
+\strong{Get ESPN Men's College Basketball Seasons}
 
-\strong{Get ESPN Women's College Basketball Seasons}
-
-\strong{Get ESPN NBA Seasons}
+\strong{Get ESPN Men's College Basketball Seasons}
 
 \strong{Get ESPN NBA Seasons}
+
+\strong{Get ESPN NBA Seasons}
+}
+\details{
+ESPN lists only links, so each season is a request of its own, ten at a
+time.
 }
 \examples{
 \donttest{

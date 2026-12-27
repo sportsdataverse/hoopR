@@ -7,11 +7,11 @@
 # espn_mbb_player_info
 # ---------------------------------------------------------------------------
 
-#' **Get ESPN Women's College Basketball Athlete Info**
+#' **Get ESPN Men's College Basketball Athlete Info**
 #' @name espn_mbb_player_info
 NULL
 #' @title
-#' **Get ESPN Women's College Basketball Athlete Info**
+#' **Get ESPN Men's College Basketball Athlete Info**
 #' @rdname espn_mbb_player_info
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
@@ -41,11 +41,11 @@ espn_mbb_player_info <- function(athlete_id, ...) {
 # espn_mbb_player_overview
 # ---------------------------------------------------------------------------
 
-#' **Get ESPN Women's College Basketball Athlete Overview**
+#' **Get ESPN Men's College Basketball Athlete Overview**
 #' @name espn_mbb_player_overview
 NULL
 #' @title
-#' **Get ESPN Women's College Basketball Athlete Overview**
+#' **Get ESPN Men's College Basketball Athlete Overview**
 #' @rdname espn_mbb_player_overview
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
@@ -78,7 +78,7 @@ espn_mbb_player_overview <- function(athlete_id,
 # ---------------------------------------------------------------------------
 
 #' @title
-#' **Get ESPN Women's College Basketball Athlete Stats**
+#' **Get ESPN Men's College Basketball Athlete Stats**
 #' @rdname espn_mbb_player_overview
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
@@ -118,7 +118,7 @@ espn_mbb_player_stats_v3 <- function(athlete_id,
 # ---------------------------------------------------------------------------
 
 #' @title
-#' **Get ESPN Women's College Basketball Athlete Gamelog**
+#' **Get ESPN Men's College Basketball Athlete Gamelog**
 #' @rdname espn_mbb_player_overview
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
@@ -156,7 +156,7 @@ espn_mbb_player_gamelog <- function(athlete_id,
 # ---------------------------------------------------------------------------
 
 #' @title
-#' **Get ESPN Women's College Basketball Athlete Splits**
+#' **Get ESPN Men's College Basketball Athlete Splits**
 #' @rdname espn_mbb_player_overview
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
@@ -192,7 +192,7 @@ espn_mbb_player_splits <- function(athlete_id,
 # ---------------------------------------------------------------------------
 
 #' @title
-#' **Get ESPN Women's College Basketball Athlete Eventlog**
+#' **Get ESPN Men's College Basketball Athlete Eventlog**
 #' @rdname espn_mbb_player_overview
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
@@ -226,11 +226,11 @@ espn_mbb_player_eventlog <- function(athlete_id,
 # espn_mbb_player_awards
 # ---------------------------------------------------------------------------
 
-#' **Get ESPN Women's College Basketball Athlete Awards**
+#' **Get ESPN Men's College Basketball Athlete Awards**
 #' @name espn_mbb_player_awards
 NULL
 #' @title
-#' **Get ESPN Women's College Basketball Athlete Awards**
+#' **Get ESPN Men's College Basketball Athlete Awards**
 #' @rdname espn_mbb_player_awards
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
@@ -261,7 +261,7 @@ espn_mbb_player_awards <- function(athlete_id, ...) {
 # ---------------------------------------------------------------------------
 
 #' @title
-#' **Get ESPN Women's College Basketball Athlete Statisticslog**
+#' **Get ESPN Men's College Basketball Athlete Statisticslog**
 #' @rdname espn_mbb_player_overview
 #' @author Saiem Gilani
 #' @param athlete_id ESPN athlete identifier (character or numeric).
