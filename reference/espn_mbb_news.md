@@ -83,7 +83,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 03:25:16 UTC
+#> ℹ Data updated: 2026-12-27 05:13:55 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
@@ -96,14 +96,14 @@ Saiem Gilani
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 03:25:16 UTC
+#> ℹ Data updated: 2026-12-27 05:13:55 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Recap Desmond… — Desmond … 2026-12-… FALSE   NA     http://… 46       
-#> 2  5.09e7 Media Toronto… Toronto Ra… 2026-12-… FALSE   NA     https:/… 46       
-#> 3  5.09e7 Recap Julius … — Julius R… 2026-12-… FALSE   NA     http://… 46       
-#> 4  5.09e7 Head… Pistons… Already wi… 2026-12-… FALSE   Jamal… https:/… 46       
-#> 5  5.09e7 Media New Orl… New Orlean… 2026-12-… FALSE   NA     https:/… 46       
+#> 1  5.09e7 Head… Bulls' … Bulls rook… 2026-12-… FALSE   Jamal… https:/… 46       
+#> 2  5.09e7 Media Dyson D… Dyson Dani… 2026-12-… FALSE   NA     https:/… 46       
+#> 3  5.09e7 Recap Cooper … — Cooper F… 2026-12-… FALSE   NA     http://… 46       
+#> 4  5.09e7 Recap Joe hit… — Isaiah J… 2026-12-… FALSE   NA     http://… 46       
+#> 5  5.09e7 Media Phoenix… Phoenix Su… 2026-12-… FALSE   NA     https:/… 46       
 # }
 ```

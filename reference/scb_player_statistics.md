@@ -60,7 +60,7 @@ lists every function in this family.
 # \donttest{
   try(scb_player_statistics(season = 2026))
 #> ── BBL/DBBL Season Player Statistics from the SCB API ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 03:33:59 UTC
+#> ℹ Data updated: 2026-12-27 05:24:55 UTC
 #> # A tibble: 316 × 72
 #>    league season display_type season_player_id real_player_id first_name 
 #>    <chr>   <int> <chr>        <chr>                     <int> <chr>      

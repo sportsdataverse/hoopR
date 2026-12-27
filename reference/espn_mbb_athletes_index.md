@@ -116,7 +116,7 @@ Saiem Gilani
   espn_mbb_athletes_index(season = 2025, limit = 50)
 #> Fetching 50 athletes for mens-college-basketball (season=2025)...
 #> ── ESPN MENS-COLLEGE-BASKETBALL Athletes Index from ESPN.com ──── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 03:24:52 UTC
+#> ℹ Data updated: 2026-12-27 05:13:23 UTC
 #> # A tibble: 50 × 9
 #>    athlete_id full_name    jersey position team_id headshot status link  ref_url
 #>    <chr>      <chr>        <chr>  <chr>    <chr>   <chr>    <chr>  <chr> <chr>  
@@ -136,7 +136,7 @@ Saiem Gilani
   espn_nba_athletes_index(season = 2025, limit = 50)
 #> Fetching 50 athletes for nba (season=2025)...
 #> ── ESPN NBA Athletes Index from ESPN.com ──────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 03:24:52 UTC
+#> ℹ Data updated: 2026-12-27 05:13:23 UTC
 #> # A tibble: 50 × 9
 #>    athlete_id full_name    jersey position team_id headshot status link  ref_url
 #>    <chr>      <chr>        <chr>  <chr>    <chr>   <chr>    <chr>  <chr> <chr>  

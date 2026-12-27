@@ -315,6 +315,13 @@
 <li>
 <code>espn_*_player_statisticslog()</code> has a row per season total and per team, <code>espn_*_player_eventlog()</code> adds <code>team_id</code> and <code>played</code>, and <code>espn_*_player_awards()</code> fills <code>name</code> and <code>description</code>.</li>
 </ul></li>
+<li>
+<p><code><a href="../reference/espn_mbb_game_all.html">espn_nba_game_rosters()</a></code> and <code><a href="../reference/espn_mbb_game_all.html">espn_mbb_game_rosters()</a></code> return the roster again. ESPN leaves a field out when it has no value for it (a jersey, a birthplace, a team color, the statistics link), and one such gap emptied the whole game. A missing field is now <code>NA</code> and the documented columns are always there.</p>
+<ul><li>A listed player whose ESPN profile is gone (HTTP 404) is left out with a warning; any other failed request is reported and the result is empty, so a roster is never silently short.</li>
+<li>The number on the player’s profile is in <code>athlete_jersey_number</code>, now documented; <code>jersey</code> is the number on the game’s roster, which older games do not have.</li>
+<li>
+<code>contract_active</code> and <code>contract_active_1</code> held a neighbouring field when a contract listed an expiration date.</li>
+</ul></li>
 <li><p><code>espn_*_team_leaders()</code> ranks the players of the team and <code>season</code> asked for. <code>category</code> is ESPN’s key for the statistic, such as <code>pointsPerGame</code>. <code>rank</code> is ESPN’s order, which puts players with enough games first.</p></li>
 <li><p><code>espn_*_team_injuries()</code> reads the league’s injury report, because ESPN’s page for one team is always empty.</p></li>
 <li><p><code><a href="../reference/espn_mbb_conferences.html">espn_nba_conferences()</a></code> lists the conferences, with the league’s group id in <code>parent_group_id</code>; the ESPN list it read is empty for the NBA.</p></li>
