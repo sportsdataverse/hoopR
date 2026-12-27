@@ -6,11 +6,11 @@
 # espn_mbb_team
 # ---------------------------------------------------------------------------
 
-#' **Get ESPN Women's College Basketball Team Detail**
+#' **Get ESPN Men's College Basketball Team Detail**
 #' @name espn_mbb_team
 NULL
 #' @title
-#' **Get ESPN Women's College Basketball Team Detail**
+#' **Get ESPN Men's College Basketball Team Detail**
 #' @rdname espn_mbb_team
 #' @author Saiem Gilani
 #' @param team_id ESPN team identifier (character or numeric).
@@ -46,7 +46,7 @@ espn_mbb_team <- function(team_id,
 # ---------------------------------------------------------------------------
 
 #' @title
-#' **Get ESPN Women's College Basketball Team Roster**
+#' **Get ESPN Men's College Basketball Team Roster**
 #' @rdname espn_mbb_team
 #' @author Saiem Gilani
 #' @param team_id ESPN team identifier (character or numeric).
@@ -80,11 +80,11 @@ espn_mbb_team_roster <- function(team_id,
 # espn_mbb_team_schedule
 # ---------------------------------------------------------------------------
 
-#' **Get ESPN Women's College Basketball Team Schedule**
+#' **Get ESPN Men's College Basketball Team Schedule**
 #' @name espn_mbb_team_schedule
 NULL
 #' @title
-#' **Get ESPN Women's College Basketball Team Schedule**
+#' **Get ESPN Men's College Basketball Team Schedule**
 #' @rdname espn_mbb_team_schedule
 #' @author Saiem Gilani
 #' @param team_id ESPN team identifier (character or numeric).
@@ -121,7 +121,7 @@ espn_mbb_team_schedule <- function(team_id,
 # ---------------------------------------------------------------------------
 
 #' @title
-#' **Get ESPN Women's College Basketball Team Leaders**
+#' **Get ESPN Men's College Basketball Team Leaders**
 #' @rdname espn_mbb_team
 #' @author Saiem Gilani
 #' @param team_id ESPN team identifier (character or numeric).

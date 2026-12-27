@@ -3,7 +3,7 @@
 \name{espn_mbb_injuries}
 \alias{espn_mbb_injuries}
 \alias{espn_nba_injuries}
-\title{\strong{Get ESPN Women's College Basketball Injuries}}
+\title{\strong{Get ESPN Men's College Basketball Injuries}}
 \usage{
 espn_mbb_injuries(season = most_recent_mbb_season(), ...)
 
@@ -66,9 +66,9 @@ A named list of \code{hoopR_data} tibbles: \code{Injuries}.
 An empty tibble (zero rows) when no injuries are reported.
 }
 \description{
-\strong{Get ESPN Women's College Basketball Injuries}
+\strong{Get ESPN Men's College Basketball Injuries}
 
-\strong{Get ESPN Women's College Basketball Injuries}
+\strong{Get ESPN Men's College Basketball Injuries}
 
 \strong{Get ESPN NBA Injuries}
 

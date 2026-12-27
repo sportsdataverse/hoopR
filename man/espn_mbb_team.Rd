@@ -10,7 +10,7 @@
 \alias{espn_nba_team_roster}
 \alias{espn_nba_team_leaders}
 \alias{espn_nba_team_season_profile}
-\title{\strong{Get ESPN Women's College Basketball Team Detail}}
+\title{\strong{Get ESPN Men's College Basketball Team Detail}}
 \usage{
 espn_mbb_team(team_id, season = most_recent_mbb_season(), ...)
 

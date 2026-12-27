@@ -5,17 +5,17 @@
     "type": "application/json;charset=UTF-8",
     "4": {}
   },
-  "http://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard/conferences?seasontype=2": {
-    "file": "9a226bad7f31df9a.gz",
-    "status": 200,
-    "type": "application/json",
-    "4": {}
-  },
   "http://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=100&limit=1000&dates=20221117": {
     "file": "3e03d7987e563724.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "4": {}
+  },
+  "http://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=100&limit=1000&dates=20250208": {
+    "file": "3d7f85f28bb1bdd2.gz",
+    "status": 200,
+    "type": "application/json;charset=UTF-8",
+    "trimmed": true
   },
   "http://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=100&limit=1000&dates=20261107": {
     "file": "74c1a76f7c794a82.gz",
@@ -59,6 +59,12 @@
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
+  "http://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard/conferences?seasontype=2": {
+    "file": "9a226bad7f31df9a.gz",
+    "status": 200,
+    "type": "application/json",
+    "4": {}
+  },
   "http://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401256760": {
     "file": "e9944fcc268d525c.gz",
     "status": 200,
@@ -70,6 +76,24 @@
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": false
+  },
+  "http://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401638636": {
+    "file": "94363d862d8343f2.gz",
+    "status": 200,
+    "type": "application/json;charset=UTF-8",
+    "trimmed": true
+  },
+  "http://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams?groups=50&limit=1000": {
+    "file": "369a64058454e6ea.gz",
+    "status": 200,
+    "type": "application/json",
+    "trimmed": false
+  },
+  "http://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams?limit=1000": {
+    "file": "93472bb5da9fcc8e.gz",
+    "status": 200,
+    "type": "application/json",
+    "4": {}
   },
   "http://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/139": {
     "file": "42091e46372ee90f.gz",
@@ -227,23 +251,17 @@
     "type": "application/json",
     "4": {}
   },
-  "http://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams?groups=50&limit=1000": {
-    "file": "369a64058454e6ea.gz",
-    "status": 200,
-    "type": "application/json",
-    "trimmed": false
-  },
-  "http://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams?limit=1000": {
-    "file": "93472bb5da9fcc8e.gz",
-    "status": 200,
-    "type": "application/json",
-    "4": {}
-  },
   "http://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=1000&dates=20230423": {
     "file": "657d15ea56bba81d.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "4": {}
+  },
+  "http://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=1000&dates=20250704": {
+    "file": "d43dc3c019b05ccf.gz",
+    "status": 200,
+    "type": "application/json;charset=UTF-8",
+    "trimmed": true
   },
   "http://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=1000&dates=20261107": {
     "file": "db5cdd215b56e47f.gz",
@@ -263,16 +281,16 @@
     "type": "application/json;charset=UTF-8",
     "4": {}
   },
-  "http://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909938": {
-    "file": "32881be45b99b6f7.gz",
+  "http://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401585183": {
+    "file": "14a9a573bf0cee40.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
-  "http://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/13?enable=roster": {
-    "file": "8a3dd7747f4cbedd.gz",
+  "http://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909938": {
+    "file": "32881be45b99b6f7.gz",
     "status": 200,
-    "type": "application/json",
+    "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
   "http://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams?limit=1000": {
@@ -280,6 +298,12 @@
     "status": 200,
     "type": "application/json",
     "4": {}
+  },
+  "http://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/13?enable=roster": {
+    "file": "8a3dd7747f4cbedd.gz",
+    "status": 200,
+    "type": "application/json",
+    "trimmed": true
   },
   "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2020/teams/150?lang=en&region=us": {
     "file": "211da6c4dae6709c.gz",
@@ -653,6 +677,12 @@
     "type": "application/json; charset=utf-8",
     "trimmed": true
   },
+  "https://api.basketball-bundesliga.de/games?currentPage=1&pageSize=500": {
+    "file": "72a27635ad063f6b.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": false
+  },
   "https://api.basketball-bundesliga.de/games/2006920": {
     "file": "89c1319e5ac7d3bb.gz",
     "status": 200,
@@ -670,12 +700,6 @@
     "status": 200,
     "type": "application/json; charset=utf-8",
     "trimmed": true
-  },
-  "https://api.basketball-bundesliga.de/games?currentPage=1&pageSize=500": {
-    "file": "72a27635ad063f6b.gz",
-    "status": 200,
-    "type": "application/json; charset=utf-8",
-    "trimmed": false
   },
   "https://api.basketball-bundesliga.de/records/per-game/2025": {
     "file": "27f3dacaf1024231.gz",
@@ -767,6 +791,12 @@
     "type": "application/json; charset=utf-8",
     "trimmed": true
   },
+  "https://api.collegebasketballdata.com/games?season=2024&team=Duke": {
+    "file": "4db99951ad7a5dae.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
   "https://api.collegebasketballdata.com/games/373256/preview": {
     "file": "fef32733229c1617.gz",
     "status": 200,
@@ -803,26 +833,20 @@
     "type": "application/json; charset=utf-8",
     "trimmed": true
   },
-  "https://api.collegebasketballdata.com/games?season=2024&team=Duke": {
-    "file": "4db99951ad7a5dae.gz",
-    "status": 200,
-    "type": "application/json; charset=utf-8",
-    "trimmed": true
-  },
   "https://api.collegebasketballdata.com/info": {
     "file": "336566dbc9703686.gz",
     "status": 200,
     "type": "application/json; charset=utf-8",
     "trimmed": true
   },
-  "https://api.collegebasketballdata.com/lines/providers": {
-    "file": "c91e4677389462e7.gz",
+  "https://api.collegebasketballdata.com/lines?season=2024&team=Duke": {
+    "file": "919370e2b43c7690.gz",
     "status": 200,
     "type": "application/json; charset=utf-8",
     "trimmed": true
   },
-  "https://api.collegebasketballdata.com/lines?season=2024&team=Duke": {
-    "file": "919370e2b43c7690.gz",
+  "https://api.collegebasketballdata.com/lines/providers": {
+    "file": "c91e4677389462e7.gz",
     "status": 200,
     "type": "application/json; charset=utf-8",
     "trimmed": true
@@ -983,6 +1007,12 @@
     "type": "application/json; charset=utf-8",
     "trimmed": true
   },
+  "https://api.collegebasketballdata.com/teams?conference=ACC&season=2027": {
+    "file": "32532344fcbb6cff.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
   "https://api.collegebasketballdata.com/teams/72/season/2025/overview": {
     "file": "cf82e03da4f39844.gz",
     "status": 200,
@@ -997,12 +1027,6 @@
   },
   "https://api.collegebasketballdata.com/teams/roster?season=2024&team=Duke": {
     "file": "a0c3ff840253b02f.gz",
-    "status": 200,
-    "type": "application/json; charset=utf-8",
-    "trimmed": true
-  },
-  "https://api.collegebasketballdata.com/teams?conference=ACC&season=2027": {
-    "file": "32532344fcbb6cff.gz",
     "status": 200,
     "type": "application/json; charset=utf-8",
     "trimmed": true
@@ -2381,6 +2405,12 @@
     "type": "application/json; charset=utf-8",
     "trimmed": true
   },
+  "https://easl.joshricha.com/api/v1/matches?seasonId=77441bb3-9759-11f0-b659-0561c09a0222": {
+    "file": "a9a2dff6e2364b6b.gz",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "trimmed": true
+  },
   "https://easl.joshricha.com/api/v1/matches/10af8fd4-106e-11f1-960b-5798087c7aa3": {
     "file": "df143adeb5115766.gz",
     "status": 200,
@@ -2407,12 +2437,6 @@
   },
   "https://easl.joshricha.com/api/v1/matches/10af8fd4-106e-11f1-960b-5798087c7aa3/teamstats/by/period": {
     "file": "2eea3757f35129d1.gz",
-    "status": 200,
-    "type": "application/json; charset=utf-8",
-    "trimmed": true
-  },
-  "https://easl.joshricha.com/api/v1/matches?seasonId=77441bb3-9759-11f0-b659-0561c09a0222": {
-    "file": "a9a2dff6e2364b6b.gz",
     "status": 200,
     "type": "application/json; charset=utf-8",
     "trimmed": true
@@ -3155,14 +3179,14 @@
     "type": "application/json; charset=utf-8",
     "trimmed": true
   },
-  "https://prod.rosetta.nbl.com.au/get/nbl/seasons/current": {
-    "file": "6faeddfd8334f98d.gz",
+  "https://prod.rosetta.nbl.com.au/get/nbl/seasons?limit=1000": {
+    "file": "92586c6f44f2ffbe.gz",
     "status": 200,
     "type": "application/json; charset=utf-8",
     "trimmed": true
   },
-  "https://prod.rosetta.nbl.com.au/get/nbl/seasons?limit=1000": {
-    "file": "92586c6f44f2ffbe.gz",
+  "https://prod.rosetta.nbl.com.au/get/nbl/seasons/current": {
+    "file": "6faeddfd8334f98d.gz",
     "status": 200,
     "type": "application/json; charset=utf-8",
     "trimmed": true
@@ -3191,6 +3215,12 @@
     "type": "application/json; charset=utf-8",
     "trimmed": true
   },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/injuries": {
+    "file": "d90373b4ec17504f.gz",
+    "status": 200,
+    "type": "application/json;charset=UTF-8",
+    "trimmed": true
+  },
   "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/news?limit=5": {
     "file": "43100078535c3469.gz",
     "status": 200,
@@ -3209,6 +3239,12 @@
     "type": "application/json;charset=UTF-8",
     "4": {}
   },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/150?enable=roster,projection,stats&season=2025": {
+    "file": "84993f9defa6fcee.gz",
+    "status": 200,
+    "type": "application/json",
+    "4": {}
+  },
   "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/150/roster": {
     "file": "fecf2bfe65b2bc64.gz",
     "status": 200,
@@ -3219,12 +3255,6 @@
     "file": "6db65fc3e265735f.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
-    "4": {}
-  },
-  "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/150?enable=roster,projection,stats&season=2025": {
-    "file": "84993f9defa6fcee.gz",
-    "status": 200,
-    "type": "application/json",
     "4": {}
   },
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries": {
@@ -3251,6 +3281,12 @@
     "type": "application/json;charset=UTF-8",
     "4": {}
   },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/13?enable=roster,projection,stats&season=2025": {
+    "file": "e53ff2851c043fa4.gz",
+    "status": 200,
+    "type": "application/json",
+    "4": {}
+  },
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/13/roster": {
     "file": "b3091fface2b8b1c.gz",
     "status": 200,
@@ -3261,12 +3297,6 @@
     "file": "26bed60c259ab459.gz",
     "status": 200,
     "type": "application/json;charset=UTF-8",
-    "4": {}
-  },
-  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/13?enable=roster,projection,stats&season=2025": {
-    "file": "e53ff2851c043fa4.gz",
-    "status": 200,
-    "type": "application/json",
     "4": {}
   },
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/transactions?season=2025&limit=10": {
@@ -3299,6 +3329,12 @@
     "type": "application/json;charset=UTF-8",
     "trimmed": true
   },
+  "https://site.web.api.espn.com/apis/common/v3/sports/basketball/mens-college-basketball/athletes/5041939/splits?season=2025": {
+    "file": "eda29ed721fca0ee.gz",
+    "status": 200,
+    "type": "application/json;charset=UTF-8",
+    "trimmed": true
+  },
   "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1966/gamelog?season=2024": {
     "file": "dd1ed78ba414fac1.gz",
     "status": 200,
@@ -3322,6 +3358,18 @@
     "status": 200,
     "type": "application/json;charset=UTF-8",
     "4": {}
+  },
+  "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/150/athletes/statistics?season=2025": {
+    "file": "82d79f72799f56c6.gz",
+    "status": 200,
+    "type": "application/json;charset=UTF-8",
+    "trimmed": false
+  },
+  "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/13/athletes/statistics?season=2025": {
+    "file": "868bdeaf646f2d10.gz",
+    "status": 200,
+    "type": "application/json;charset=UTF-8",
+    "trimmed": false
   },
   "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?region=us&lang=en&contentorigin=espn&type=0&level=3&sort=winpercent%3Adesc%2Cwins%3Adesc%2Cgamesbehind%3Aasc&season=2021": {
     "file": "8ac0ae362f686669.gz",
@@ -3353,14 +3401,20 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/coaches/32116/record/2?lang=en&region=us": {
-    "file": "89a187e8ce3ca5dd.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/athletes/5041939/awards?limit=1000": {
+    "file": "bba2bd9c5a1259c2.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/coaches/32116?lang=en&region=us": {
+    "file": "0d42d5ba0ceed8b8.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/coaches/32116?lang=en&region=us": {
-    "file": "0d42d5ba0ceed8b8.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/coaches/32116/record/2?lang=en&region=us": {
+    "file": "89a187e8ce3ca5dd.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -3401,8 +3455,8 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/events/401256760/competitions/401256760/competitors/52/roster/4277850/statistics/0?lang=en&region=us": {
-    "file": "f5d8923bfa9f220f.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/events/401256760/competitions/401256760/competitors/52/roster?limit=100&lang=en&region=us": {
+    "file": "d00e1924038923a2.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -3413,8 +3467,8 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/events/401256760/competitions/401256760/competitors/52/roster?limit=100&lang=en&region=us": {
-    "file": "d00e1924038923a2.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/events/401256760/competitions/401256760/competitors/52/roster/4277850/statistics/0?lang=en&region=us": {
+    "file": "f5d8923bfa9f220f.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -3527,8 +3581,38 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/events/401638636/competitions/401638636/odds": {
+    "file": "d5c48831c7e3510d.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/events/401638636/competitions/401638636/odds/58/propBets?limit=100&page=1&lang=en&region=us": {
+    "file": "4fde6f3d63247819.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/franchises?limit=1000&lang=en&region=us": {
+    "file": "dd38322728aa7b8e.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": false
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/franchises?limit=1000&lang=en&region=us&page=2": {
+    "file": "82f3b3e7797f7018.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": false
+  },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/franchises/150?lang=en&region=us": {
     "file": "31407f6c9b419eba.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "4": {}
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/positions?limit=200&lang=en&region=us": {
+    "file": "15c4f6b17c171cbe.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -3539,11 +3623,11 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/positions?limit=200&lang=en&region=us": {
-    "file": "15c4f6b17c171cbe.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons?limit=1000&page=1": {
+    "file": "adf0d7ed213f94f7.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2020/types/2/teams/150/statistics/": {
     "file": "e4b1d9895e454b7a.gz",
@@ -3563,14 +3647,26 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2024/awards/344?lang=en&region=us": {
-    "file": "37d687b309f1af45.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2023?lang=en&region=us": {
+    "file": "b9a8ddaf90e8dc2b.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2024?lang=en&region=us": {
+    "file": "814f1017f7880de4.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2024/awards?lang=en&region=us": {
+    "file": "9aafdde538768279.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2024/awards?lang=en&region=us": {
-    "file": "9aafdde538768279.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2024/awards/344?lang=en&region=us": {
+    "file": "37d687b309f1af45.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -3593,71 +3689,497 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025?lang=en&region=us": {
+    "file": "bd3a930f14e4800e.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=1000&page=1": {
+    "file": "736fb6113eda265a.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=1000&page=2": {
+    "file": "e5bbda55e4e8ae9d.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=1000&page=3": {
+    "file": "50a999dd888d85ab.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=1000&page=4": {
+    "file": "862bf280fad0f142.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=1000&page=5": {
+    "file": "3d23f52e928c2a93.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=1000&page=6": {
+    "file": "06712463183249b8.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=1000&page=7": {
+    "file": "05cc80ad308f7e27.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=1000&page=8": {
+    "file": "bef58a1e1db6cd85.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/23574?lang=en&region=us": {
+    "file": "9ec9506c7a84699c.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/2571?lang=en&region=us": {
+    "file": "d308861270f757e8.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4433629?lang=en&region=us": {
+    "file": "c99a6d56083325a3.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4602999?lang=en&region=us": {
+    "file": "0549470c99f8ccf7.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4682856?lang=en&region=us": {
+    "file": "a3f19622a50d11b0.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4682883?lang=en&region=us": {
+    "file": "ad35eb9d904b433f.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4683134?lang=en&region=us": {
+    "file": "9e384646c9876605.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4683135?lang=en&region=us": {
+    "file": "72fe63199803d3a2.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4683146?lang=en&region=us": {
+    "file": "760c1c0b58eebb0a.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4683735/eventlog?lang=en&region=us": {
     "file": "299f346120284a74.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=100&page=1": {
-    "file": "c7d0dbb5da32cea1.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4702120?lang=en&region=us": {
+    "file": "981bd4f0029fbf33.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=100&page=10": {
-    "file": "44ae6b19c1e4d7df.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4711256/eventlog?limit=1000": {
+    "file": "04d0a184900ec4b7.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=100&page=2": {
-    "file": "b55a4d085afce9c6.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4869767?lang=en&region=us": {
+    "file": "7fb1ae39def16292.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=100&page=3": {
-    "file": "875ea7acb76fb992.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4869768?lang=en&region=us": {
+    "file": "416c69911b0639a7.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=100&page=4": {
-    "file": "b1cff7d8629c0451.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4869769?lang=en&region=us": {
+    "file": "047562ba8dd4d273.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=100&page=5": {
-    "file": "4938f6e2eb597b3b.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4869770?lang=en&region=us": {
+    "file": "b3f73fc67f944113.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=100&page=6": {
-    "file": "e9b8d3162f8beee2.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4869777?lang=en&region=us": {
+    "file": "923fbadfbb45b441.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=100&page=7": {
-    "file": "8936a3c71792772b.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4902033?lang=en&region=us": {
+    "file": "0211e47768d06db1.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=100&page=8": {
-    "file": "0f4a203c67beea1d.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/50600?lang=en&region=us": {
+    "file": "0d129e23d07b54ec.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes?limit=100&page=9": {
-    "file": "3b488edda6dd5e85.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5102799?lang=en&region=us": {
+    "file": "b047a650fcec0476.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5103571?lang=en&region=us": {
+    "file": "cf4b1f665263fcf6.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5103583?lang=en&region=us": {
+    "file": "ef723e602cae1dec.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5103584?lang=en&region=us": {
+    "file": "f35d3dbc51b7fa88.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5103589?lang=en&region=us": {
+    "file": "95b86772819015a3.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5105493?lang=en&region=us": {
+    "file": "62ee42b37948cace.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5105854?lang=en&region=us": {
+    "file": "8fe402d376487512.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5108000?lang=en&region=us": {
+    "file": "081f0173c3c19294.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5108006?lang=en&region=us": {
+    "file": "5605c2becebd8d12.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5108009?lang=en&region=us": {
+    "file": "c6fd90c2dd979d39.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5108010?lang=en&region=us": {
+    "file": "7d258164a8aad201.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5108011?lang=en&region=us": {
+    "file": "c015558258bc6e45.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5110002?lang=en&region=us": {
+    "file": "5cad4db1f2ee2cb3.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5174973?lang=en&region=us": {
+    "file": "891671093e432811.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5175973?lang=en&region=us": {
+    "file": "50b9f84b85884dc2.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5176248?lang=en&region=us": {
+    "file": "7d5b0f5542c5b421.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5176249?lang=en&region=us": {
+    "file": "50cb257c8671631f.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5176251?lang=en&region=us": {
+    "file": "15a49a49216c661d.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5176252?lang=en&region=us": {
+    "file": "d9ced5e5fe3df265.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5176253?lang=en&region=us": {
+    "file": "a5f65e70c1785665.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5180674?lang=en&region=us": {
+    "file": "b908335afa3f03c3.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5182519?lang=en&region=us": {
+    "file": "8692b52946464583.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5184438?lang=en&region=us": {
+    "file": "2834a574b5daf167.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5185529?lang=en&region=us": {
+    "file": "7426847a77481f51.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5189060?lang=en&region=us": {
+    "file": "353dc634d418b622.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5191621?lang=en&region=us": {
+    "file": "4d9a39823018ae18.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5239586?lang=en&region=us": {
+    "file": "3b1f8d5232c75878.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5239587?lang=en&region=us": {
+    "file": "a50e61f8b9929a14.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5239588?lang=en&region=us": {
+    "file": "96f814d1f6ec7420.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5239589?lang=en&region=us": {
+    "file": "a3a4f301605306c9.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5239590?lang=en&region=us": {
+    "file": "9726cc9532b52bd2.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5242908?lang=en&region=us": {
+    "file": "a7165783c8e35ce7.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5242909?lang=en&region=us": {
+    "file": "6c16bbccd931cb69.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5242911?lang=en&region=us": {
+    "file": "234a0f5d028e0281.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5242912?lang=en&region=us": {
+    "file": "47bd02fe13d756d7.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5242913?lang=en&region=us": {
+    "file": "09ac110aa0a72170.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5248001?lang=en&region=us": {
+    "file": "b1aaa927b1dad08d.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5250293?lang=en&region=us": {
+    "file": "7a027743ee683bb8.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5252523?lang=en&region=us": {
+    "file": "b074a944fc6bdbdb.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5254132?lang=en&region=us": {
+    "file": "8a6facd8f270da74.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5254987?lang=en&region=us": {
+    "file": "43b5b6663867a1f4.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5257358?lang=en&region=us": {
+    "file": "b55d2aafc8440c32.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5258436?lang=en&region=us": {
+    "file": "d65d2efcfc171e1f.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5259028?lang=en&region=us": {
+    "file": "72b2359c78991924.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5260123?lang=en&region=us": {
+    "file": "e7029ee55b990255.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/5260541?lang=en&region=us": {
+    "file": "e7c612555bd58be2.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/71520?lang=en&region=us": {
+    "file": "279f56897465b613.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/71896?lang=en&region=us": {
+    "file": "9cfaf3fd8cd228b8.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/awards/337?lang=en&region=us": {
+    "file": "ac6707c59104f6de.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/awards/338?lang=en&region=us": {
+    "file": "7c576e890314a06e.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/awards/339?lang=en&region=us": {
+    "file": "59f685dcb496e0a7.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/awards/340?lang=en&region=us": {
+    "file": "265ad65c7a1c4a99.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/awards/342?lang=en&region=us": {
+    "file": "bcdcf2bfca9fdeea.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/coaches?limit=1000&page=1": {
+    "file": "ad34609e802ca105.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
   },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/coaches/32116?lang=en&region=us": {
     "file": "b8a6a5042cc8e98f.gz",
@@ -3665,29 +4187,29 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/coaches?limit=100&page=1": {
-    "file": "5ebe8ed42ee196f7.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/coaches/6256?lang=en&region=us": {
+    "file": "5f74690714da5b2d.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/coaches?limit=100&page=2": {
-    "file": "8e690ffd91c71a3c.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/coaches/71288?lang=en&region=us": {
+    "file": "f1af587f09aa37fd.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/coaches?limit=100&page=3": {
-    "file": "0a5f5d5f406d5084.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/coaches/71345?lang=en&region=us": {
+    "file": "0e3b1490949a0ddc.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/coaches?limit=100&page=4": {
-    "file": "9f50e572af7ea279.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/coaches/71389?lang=en&region=us": {
+    "file": "1958c1bf604122ae.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/futures?limit=200&lang=en&region=us": {
     "file": "9d57d270563a4445.gz",
@@ -3701,14 +4223,26 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/rankings?lang=en&region=us": {
+    "file": "73b73484ee9f2806.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "4": {}
+  },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/rankings/1?lang=en&region=us": {
     "file": "e0612415085dfeaf.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/rankings?lang=en&region=us": {
-    "file": "73b73484ee9f2806.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/122196?lang=en&region=us": {
+    "file": "de53bfa509c39253.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&region=us": {
+    "file": "2355756c744f94d4.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -3719,14 +4253,164 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&region=us": {
-    "file": "2355756c744f94d4.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2040?lang=en&region=us": {
+    "file": "5f0fd29ac93c2e66.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2123?lang=en&region=us": {
+    "file": "f00b16e630277395.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2145?lang=en&region=us": {
+    "file": "8465c33b8dd9bca8.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2202?lang=en&region=us": {
+    "file": "dff7f4f0542ba7a2.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2250?lang=en&region=us": {
+    "file": "98861f88633fdd2c.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2348?lang=en&region=us": {
+    "file": "56193db4a2121a9b.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2380?lang=en&region=us": {
+    "file": "b7b888e451d8543c.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2384?lang=en&region=us": {
+    "file": "a04bc4b1ba376c5b.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2392?lang=en&region=us": {
+    "file": "cf643d65f079e035.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2424?lang=en&region=us": {
+    "file": "6ff22211315d9800.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2464?lang=en&region=us": {
+    "file": "0c355db36cdea49c.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2509?lang=en&region=us": {
+    "file": "4c905597429718a3.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2548?lang=en&region=us": {
+    "file": "0672ca5e3122d9fd.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2571?lang=en&region=us": {
+    "file": "f70c953366c9730d.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2590?lang=en&region=us": {
+    "file": "17c6ee2248543ece.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2658?lang=en&region=us": {
+    "file": "f09b14eeb1a371a1.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2758?lang=en&region=us": {
+    "file": "2ea41223c4b96ebe.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2862?lang=en&region=us": {
+    "file": "090cd1a69830ef31.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/2905?lang=en&region=us": {
+    "file": "0a40b5d8c777d9dd.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/3078?lang=en&region=us": {
+    "file": "0fdcd8f11f70b646.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/3081?lang=en&region=us": {
+    "file": "6b85caa430e67462.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/3106?lang=en&region=us": {
+    "file": "cfe882e3d1df21e5.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/524?lang=en&region=us": {
+    "file": "2919758744680fb0.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/619?lang=en&region=us": {
+    "file": "f5f7458b5bbf5c4b.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types?lang=en&region=us": {
+    "file": "53d5d5b5e9028314.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/groups/5/teams?limit=200&lang=en&region=us": {
-    "file": "52ca595ea1996daa.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2?lang=en&region=us": {
+    "file": "58eed00a04634565.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "4": {}
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/groups?limit=200&lang=en&region=us": {
+    "file": "4afe33d1dd7c84b5.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -3737,11 +4421,17 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/groups?limit=200&lang=en&region=us": {
-    "file": "4afe33d1dd7c84b5.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/groups/5/teams?limit=200&lang=en&region=us": {
+    "file": "52ca595ea1996daa.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/groups/50/children?limit=200&lang=en&region=us": {
+    "file": "124d6018cfe4dba9.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
   },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/leaders": {
     "file": "f07c017a9e7d7157.gz",
@@ -3755,26 +4445,14 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/teams/150/leaders": {
+    "file": "e13a9ca415d5f732.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": false
+  },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/teams/150/record?lang=en&region=us": {
     "file": "ee081a262548455c.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "4": {}
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/weeks/5/rankings/1?lang=en&region=us": {
-    "file": "e6799b8c3810c463.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "4": {}
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/weeks/5/rankings?lang=en&region=us": {
-    "file": "ef1864274028122d.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "4": {}
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/weeks/5?lang=en&region=us": {
-    "file": "e3b5ada8544d73c6.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -3785,8 +4463,20 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2?lang=en&region=us": {
-    "file": "58eed00a04634565.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/weeks/5?lang=en&region=us": {
+    "file": "e3b5ada8544d73c6.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "4": {}
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/weeks/5/rankings?lang=en&region=us": {
+    "file": "ef1864274028122d.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "4": {}
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/weeks/5/rankings/1?lang=en&region=us": {
+    "file": "e6799b8c3810c463.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -3815,26 +4505,20 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types?lang=en&region=us": {
-    "file": "53d5d5b5e9028314.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2026?lang=en&region=us": {
+    "file": "d2257cf726e0480c.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons?limit=200": {
-    "file": "e3bf4f7c7642a79c.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027?lang=en&region=us": {
+    "file": "ff9fd753eee36636.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/tournaments/3/seasons/2024?lang=en&region=us": {
-    "file": "9b054d4706659c1b.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "4": {}
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/tournaments/3/seasons?limit=200&lang=en&region=us": {
-    "file": "9eb52a580a712452.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/tournaments?limit=200&lang=en&region=us": {
+    "file": "210e25110812954c.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -3845,77 +4529,83 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/tournaments?limit=200&lang=en&region=us": {
-    "file": "210e25110812954c.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/tournaments/3/seasons?limit=200&lang=en&region=us": {
+    "file": "9eb52a580a712452.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues?limit=100&page=1": {
-    "file": "3f016b7fecda2755.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/tournaments/3/seasons/2024?lang=en&region=us": {
+    "file": "9b054d4706659c1b.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues?limit=100&page=10": {
-    "file": "ff27f4bedc74d321.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues?limit=1000&page=1": {
+    "file": "5542396c36aa4702.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues?limit=100&page=11": {
-    "file": "20a42d42c5a29f4b.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues?limit=1000&page=2": {
+    "file": "7e72dae9a9e53114.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues?limit=100&page=2": {
-    "file": "34603363795905d8.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues/12707?lang=en&region=us": {
+    "file": "599adb2a1221b861.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues?limit=100&page=3": {
-    "file": "7be05c62435e0982.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues/12825?lang=en&region=us": {
+    "file": "33d3a84a5d99a8cb.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues?limit=100&page=4": {
-    "file": "408e6b473a18a4ff.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues/12826?lang=en&region=us": {
+    "file": "15575a04303924c0.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues?limit=100&page=5": {
-    "file": "13712186eeabaaa6.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues/13021?lang=en&region=us": {
+    "file": "2ac61f994722df9e.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues?limit=100&page=6": {
-    "file": "1e99a98b20c15c24.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues/14?lang=en&region=us": {
+    "file": "5bb16f6cc4465c5b.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues?limit=100&page=7": {
-    "file": "966bc1d0d7ac0993.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues/20?lang=en&region=us": {
+    "file": "4ce8ddfd1bf4df27.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues?limit=100&page=8": {
-    "file": "293f45970e61cc27.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues/21?lang=en&region=us": {
+    "file": "df9e166118718f80.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues?limit=100&page=9": {
-    "file": "21d26d7a289b638b.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues/26?lang=en&region=us": {
+    "file": "42308c1b47e0eef1.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/venues/45?lang=en&region=us": {
+    "file": "c4bfd444287a370f.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
   },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/1966": {
     "file": "ee6663e6e6add9df.gz",
@@ -3923,14 +4613,20 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/1966/contracts/2025?lang=en&region=us": {
-    "file": "c2f7c5e5c9ccbdde.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/1966/awards?limit=1000": {
+    "file": "ca0367e385a02574.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/1966/contracts?lang=en&region=us": {
+    "file": "429803b3d8af3236.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/1966/contracts?lang=en&region=us": {
-    "file": "429803b3d8af3236.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/1966/contracts/2025?lang=en&region=us": {
+    "file": "c2f7c5e5c9ccbdde.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -3953,14 +4649,14 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/coaches/52120/record/2?lang=en&region=us": {
-    "file": "2f82b3796cf95bca.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/coaches/52120?lang=en&region=us": {
+    "file": "0c090913fde7857a.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/coaches/52120?lang=en&region=us": {
-    "file": "0c090913fde7857a.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/coaches/52120/record/2?lang=en&region=us": {
+    "file": "2f82b3796cf95bca.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -4001,8 +4697,8 @@
     "type": "application/json;charset=utf-8",
     "trimmed": false
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/401283399/competitions/401283399/competitors/29/roster/2993874/statistics/0?lang=en&region=us": {
-    "file": "5e9b8d595f0dac1d.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/401283399/competitions/401283399/competitors/29/roster?limit=100&lang=en&region=us": {
+    "file": "2cdabf2e18298f56.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -4013,8 +4709,8 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/401283399/competitions/401283399/competitors/29/roster?limit=100&lang=en&region=us": {
-    "file": "2cdabf2e18298f56.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/401283399/competitions/401283399/competitors/29/roster/2993874/statistics/0?lang=en&region=us": {
+    "file": "5e9b8d595f0dac1d.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "trimmed": true
@@ -4133,6 +4829,12 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/401585183/competitions/401585183/odds": {
+    "file": "ed2325bfaccb1d1c.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/401909938/competitions/401909938/broadcasts": {
     "file": "59bfe349841fd717.gz",
     "status": 200,
@@ -4229,8 +4931,20 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/franchises?limit=1000&lang=en&region=us": {
+    "file": "16073f769e1ac62f.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": false
+  },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/franchises/13?lang=en&region=us": {
     "file": "6ff993488dc3a43f.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "4": {}
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/positions?limit=200&lang=en&region=us": {
+    "file": "445dd52a67550325.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -4241,11 +4955,11 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/positions?limit=200&lang=en&region=us": {
-    "file": "445dd52a67550325.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons?limit=1000&page=1": {
+    "file": "0e9e7454fb16378d.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2020/types/2/teams/13/statistics/": {
     "file": "6f195a0d5d6f2eb2.gz",
@@ -4265,14 +4979,188 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2023?lang=en&region=us": {
+    "file": "1a1b318c5527c06f.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024?lang=en&region=us": {
+    "file": "fd6d602bef1db549.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/1966/eventlog?limit=1000": {
+    "file": "f638f4d78790db72.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/2990992?lang=en&region=us": {
+    "file": "71eded4e9b2a6b3e.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/3032976?lang=en&region=us": {
+    "file": "8f256c5af3a8292f.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/3032977?lang=en&region=us": {
+    "file": "54eac482a898ca1a.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/3059318?lang=en&region=us": {
+    "file": "ab9d2b76e6d0a85e.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/3112335?lang=en&region=us": {
+    "file": "e21dd8a087f4385f.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/3155942?lang=en&region=us": {
+    "file": "dc853194ae35a883.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/3908809?lang=en&region=us": {
+    "file": "39be21fa14de63b7.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/3934672?lang=en&region=us": {
+    "file": "4c1c2aef2ad18184.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/3945274?lang=en&region=us": {
+    "file": "d5577a41f46cb22a.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/3992?lang=en&region=us": {
+    "file": "6457fababf008c5d.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/4017837?lang=en&region=us": {
+    "file": "ca8d7a1d4ac54af6.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/4066259?lang=en&region=us": {
+    "file": "d6b0be1720602c7c.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/4066328?lang=en&region=us": {
+    "file": "932f37f7dfee13b4.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/4277905?lang=en&region=us": {
+    "file": "d1b6b01e32dda788.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/4278049?lang=en&region=us": {
+    "file": "28d8ecb04c3424f7.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/4278067?lang=en&region=us": {
+    "file": "0a51b8e90a2ad52f.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/4278073?lang=en&region=us": {
+    "file": "5a8679640b9e7e0a.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/4396993?lang=en&region=us": {
+    "file": "63b40f9282005512.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/4432816?lang=en&region=us": {
+    "file": "ec2dd5ef89889bd2.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/4433621?lang=en&region=us": {
+    "file": "ab106982c1035e1a.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/6583?lang=en&region=us": {
+    "file": "0c228928bb2ede2c.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/awards?lang=en&region=us": {
+    "file": "54079843b5da195d.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "4": {}
+  },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/awards/33?lang=en&region=us": {
     "file": "37f0809256ca6967.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/awards?lang=en&region=us": {
-    "file": "54079843b5da195d.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/awards/377?lang=en&region=us": {
+    "file": "4600fa30b5e53170.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/awards/378?lang=en&region=us": {
+    "file": "370fe2d9d64a0901.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/awards/46?lang=en&region=us": {
+    "file": "86018ad3b6f146b1.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/draft?lang=en&region=us": {
+    "file": "81f5b5388c74201b.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "4": {}
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/draft/athletes?limit=200&lang=en&region=us": {
+    "file": "5dac77ee609f8f33.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -4283,20 +5171,8 @@
     "type": "application/json;charset=utf-8",
     "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/draft/athletes?limit=200&lang=en&region=us": {
-    "file": "5dac77ee609f8f33.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "4": {}
-  },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/draft/rounds": {
     "file": "069358cf87f46c1e.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "4": {}
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/draft/rounds/1/picks/1?lang=en&region=us": {
-    "file": "23f0bb39fca8cc3e.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -4307,17 +5183,119 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/draft/rounds/1/picks/1?lang=en&region=us": {
+    "file": "23f0bb39fca8cc3e.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "4": {}
+  },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/draft/status?lang=en&region=us": {
     "file": "081a05fcb6693fa6.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/draft?lang=en&region=us": {
-    "file": "81f5b5388c74201b.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/1?lang=en&region=us": {
+    "file": "9154dfea3edc5101.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/11?lang=en&region=us": {
+    "file": "6b72a8fcb68c53be.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/12?lang=en&region=us": {
+    "file": "443dfde13885a1c4.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/13?lang=en&region=us": {
+    "file": "869a161fd4fecb56.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/15?lang=en&region=us": {
+    "file": "58bc1ed82ca62f5b.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/16?lang=en&region=us": {
+    "file": "3801bcff0d9fabe5.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/17?lang=en&region=us": {
+    "file": "beb971b050bcd4fd.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/18?lang=en&region=us": {
+    "file": "bf4e6d2fc3b24202.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/20?lang=en&region=us": {
+    "file": "d7e6a47f8ac206dc.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/23?lang=en&region=us": {
+    "file": "02ba60852561e882.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/25?lang=en&region=us": {
+    "file": "e63b36e04db6189e.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/29?lang=en&region=us": {
+    "file": "9d09b3d0c5fc01b6.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/30?lang=en&region=us": {
+    "file": "b4503b6c1c9c7c6f.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/5?lang=en&region=us": {
+    "file": "9130a0cb47cd42dd.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/6?lang=en&region=us": {
+    "file": "7cde2c59506e60cc.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/7?lang=en&region=us": {
+    "file": "90082bf4fb9702b5.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/teams/8?lang=en&region=us": {
+    "file": "b3e4792385440bb2.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
   },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/types/2/leaders": {
     "file": "03fc4a5bcfbd7820.gz",
@@ -4343,59 +5321,83 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025?lang=en&region=us": {
+    "file": "50e495518ca4f3c7.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes?limit=1000&page=1": {
+    "file": "0d27f0175c185be2.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes/1966/eventlog?lang=en&region=us": {
     "file": "c87a7dcf9b8d2936.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes?limit=100&page=1": {
-    "file": "b1b8c395c98ca6cd.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes/2991235?lang=en&region=us": {
+    "file": "ef98f0d4d38939b1.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes?limit=100&page=2": {
-    "file": "3e7ea89145eb2a9c.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes/4066261?lang=en&region=us": {
+    "file": "c603c7ff96c47e59.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes?limit=100&page=3": {
-    "file": "c2ce7aaf7b29acd1.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes/4431679?lang=en&region=us": {
+    "file": "7a647bb287753e55.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes?limit=100&page=4": {
-    "file": "b88d4c99a79ff545.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes/5142620?lang=en&region=us": {
+    "file": "fd8c35222be1fa9f.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes?limit=100&page=5": {
-    "file": "e3c3d27f0034f21f.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes/6576?lang=en&region=us": {
+    "file": "bdc4fd63f83c4621.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes?limit=100&page=6": {
-    "file": "21b49c8d9db2e74d.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/awards/45?lang=en&region=us": {
+    "file": "c2c871a97542c6d8.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes?limit=100&page=7": {
-    "file": "cb14442015739352.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/coaches?limit=1000&page=1": {
+    "file": "7d840978600ea266.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/athletes?limit=100&page=8": {
-    "file": "6bf5c296186f7780.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/coaches/2232684?lang=en&region=us": {
+    "file": "5cd1fa3530357f94.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/coaches/2529241?lang=en&region=us": {
+    "file": "47e5d56d0b9eb422.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/coaches/3233?lang=en&region=us": {
+    "file": "9d296d8510c5e858.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
   },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/coaches/52120?lang=en&region=us": {
     "file": "a0f935b28ba1bd6e.gz",
@@ -4403,11 +5405,11 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/coaches?limit=100&page=1": {
-    "file": "7811827d9ebed761.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/coaches/6809?lang=en&region=us": {
+    "file": "7b65bdabbf400641.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/futures?limit=200&lang=en&region=us": {
     "file": "1f548cd1906fef98.gz",
@@ -4417,6 +5419,12 @@
   },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/powerindex?limit=100&page=1&lang=en&region=us": {
     "file": "958d4338c1a6a62b.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "4": {}
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/teams/13?lang=en&region=us": {
+    "file": "fcead946005ca382.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -4433,8 +5441,26 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/teams/13?lang=en&region=us": {
-    "file": "fcead946005ca382.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types?lang=en&region=us": {
+    "file": "5bca70de32d82144.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "4": {}
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2?lang=en&region=us": {
+    "file": "16592a76a2682406.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "4": {}
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/groups?limit=200&lang=en&region=us": {
+    "file": "717bebd98910ab1f.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "4": {}
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/groups/5?lang=en&region=us": {
+    "file": "ac929775a444724c.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -4451,32 +5477,20 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/groups/5?lang=en&region=us": {
-    "file": "ac929775a444724c.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "4": {}
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/groups?limit=200&lang=en&region=us": {
-    "file": "717bebd98910ab1f.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "4": {}
-  },
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/leaders?lang=en&region=us": {
     "file": "bb4339c6f1ec2e8d.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/teams/13/record?lang=en&region=us": {
-    "file": "c7bcf8bc61ff1fa3.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/teams/13/leaders": {
+    "file": "2cc89b98a3b60d34.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": false
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/weeks/5?lang=en&region=us": {
-    "file": "e8996ef013a050b2.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/teams/13/record?lang=en&region=us": {
+    "file": "c7bcf8bc61ff1fa3.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -4487,8 +5501,8 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2?lang=en&region=us": {
-    "file": "16592a76a2682406.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/weeks/5?lang=en&region=us": {
+    "file": "e8996ef013a050b2.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -4517,26 +5531,38 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types?lang=en&region=us": {
-    "file": "5bca70de32d82144.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2026?lang=en&region=us": {
+    "file": "adc5158d21b541a1.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons?limit=200": {
-    "file": "b0479bcee916aa58.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027?lang=en&region=us": {
+    "file": "425cd58942bd6f42.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/tournaments/1/seasons/2024?lang=en&region=us": {
-    "file": "a82aceb8658a4bf5.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/groups?limit=200": {
+    "file": "baea8c0f7db05ecd.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/tournaments/1/seasons?limit=200&lang=en&region=us": {
-    "file": "a5d628c36405eed0.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/groups/5?lang=en&region=us": {
+    "file": "1853138a2ec3c132.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/groups/6?lang=en&region=us": {
+    "file": "dd2656ab12c773d3.gz",
+    "status": 200,
+    "type": "application/json;charset=utf-8",
+    "trimmed": true
+  },
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/tournaments?limit=200&lang=en&region=us": {
+    "file": "f4a3be4a4fbe0b17.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
@@ -4547,53 +5573,53 @@
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/tournaments?limit=200&lang=en&region=us": {
-    "file": "f4a3be4a4fbe0b17.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/tournaments/1/seasons?limit=200&lang=en&region=us": {
+    "file": "a5d628c36405eed0.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues?limit=100&page=1": {
-    "file": "d4e9462bbfbe75bb.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/tournaments/1/seasons/2024?lang=en&region=us": {
+    "file": "a82aceb8658a4bf5.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
     "4": {}
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues?limit=100&page=2": {
-    "file": "77630ef84e098907.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues?limit=1000&page=1": {
+    "file": "7f444bca1071e144.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues?limit=100&page=3": {
-    "file": "0d8f52914cca85c5.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues/14?lang=en&region=us": {
+    "file": "938558a138af474c.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues?limit=100&page=4": {
-    "file": "e589fedcafdf1dd1.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues/20?lang=en&region=us": {
+    "file": "8d08db092b88fd1b.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues?limit=100&page=5": {
-    "file": "a5652d63d046f5cb.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues/26?lang=en&region=us": {
+    "file": "336bffd48a9cbfc4.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues?limit=100&page=6": {
-    "file": "3bc1d409d6d64bb2.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues/45?lang=en&region=us": {
+    "file": "581d119dd8604b56.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues?limit=100&page=7": {
-    "file": "70ffa79e00c15078.gz",
+  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/venues/64?lang=en&region=us": {
+    "file": "66ca11a552fb6e5e.gz",
     "status": 200,
     "type": "application/json;charset=utf-8",
-    "4": {}
+    "trimmed": true
   },
   "https://stats.segevstats.com/realtimestat_heb/api/?method=getActions&game_id=50": {
     "file": "e0efc1540e52a761.gz",
@@ -4858,203 +5884,5 @@
     "status": 200,
     "type": "text/html; charset=UTF-8",
     "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/athletes/1966/eventlog?limit=1000": {
-    "file": "f638f4d78790db72.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/1966/awards?limit=1000": {
-    "file": "ca0367e385a02574.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/awards/45?lang=en&region=us": {
-    "file": "c2c871a97542c6d8.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/awards/46?lang=en&region=us": {
-    "file": "86018ad3b6f146b1.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/awards/377?lang=en&region=us": {
-    "file": "4600fa30b5e53170.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/awards/378?lang=en&region=us": {
-    "file": "370fe2d9d64a0901.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://site.web.api.espn.com/apis/common/v3/sports/basketball/mens-college-basketball/athletes/5041939/splits?season=2025": {
-    "file": "eda29ed721fca0ee.gz",
-    "status": 200,
-    "type": "application/json;charset=UTF-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/athletes/4711256/eventlog?limit=1000": {
-    "file": "04d0a184900ec4b7.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/teams/13/leaders": {
-    "file": "2cc89b98a3b60d34.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": false
-  },
-  "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/13/athletes/statistics?season=2025": {
-    "file": "868bdeaf646f2d10.gz",
-    "status": 200,
-    "type": "application/json;charset=UTF-8",
-    "trimmed": false
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/teams/150/leaders": {
-    "file": "e13a9ca415d5f732.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": false
-  },
-  "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/150/athletes/statistics?season=2025": {
-    "file": "82d79f72799f56c6.gz",
-    "status": 200,
-    "type": "application/json;charset=UTF-8",
-    "trimmed": false
-  },
-  "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/injuries": {
-    "file": "d90373b4ec17504f.gz",
-    "status": 200,
-    "type": "application/json;charset=UTF-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/groups?limit=200": {
-    "file": "baea8c0f7db05ecd.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/groups/5?lang=en&region=us": {
-    "file": "1853138a2ec3c132.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/groups/6?lang=en&region=us": {
-    "file": "dd2656ab12c773d3.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "http://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=1000&dates=20250704": {
-    "file": "d43dc3c019b05ccf.gz",
-    "status": 200,
-    "type": "application/json;charset=UTF-8",
-    "trimmed": true
-  },
-  "http://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=100&limit=1000&dates=20250208": {
-    "file": "3d7f85f28bb1bdd2.gz",
-    "status": 200,
-    "type": "application/json;charset=UTF-8",
-    "trimmed": true
-  },
-  "http://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401585183": {
-    "file": "14a9a573bf0cee40.gz",
-    "status": 200,
-    "type": "application/json;charset=UTF-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/401585183/competitions/401585183/odds": {
-    "file": "ed2325bfaccb1d1c.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "http://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401638636": {
-    "file": "94363d862d8343f2.gz",
-    "status": 200,
-    "type": "application/json;charset=UTF-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/events/401638636/competitions/401638636/odds": {
-    "file": "d5c48831c7e3510d.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/types/2/groups/50/children?limit=200&lang=en&region=us": {
-    "file": "124d6018cfe4dba9.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/events/401638636/competitions/401638636/odds/58/propBets?limit=100&page=1&lang=en&region=us": {
-    "file": "4fde6f3d63247819.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/athletes/5041939/awards?limit=1000": {
-    "file": "bba2bd9c5a1259c2.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/awards/337?lang=en&region=us": {
-    "file": "ac6707c59104f6de.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/awards/338?lang=en&region=us": {
-    "file": "7c576e890314a06e.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/awards/339?lang=en&region=us": {
-    "file": "59f685dcb496e0a7.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/awards/340?lang=en&region=us": {
-    "file": "265ad65c7a1c4a99.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/awards/342?lang=en&region=us": {
-    "file": "bcdcf2bfca9fdeea.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": true
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/franchises?limit=1000&lang=en&region=us": {
-    "file": "dd38322728aa7b8e.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": false
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/franchises?limit=1000&lang=en&region=us&page=2": {
-    "file": "82f3b3e7797f7018.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": false
-  },
-  "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/franchises?limit=1000&lang=en&region=us": {
-    "file": "16073f769e1ac62f.gz",
-    "status": 200,
-    "type": "application/json;charset=utf-8",
-    "trimmed": false
   }
 }

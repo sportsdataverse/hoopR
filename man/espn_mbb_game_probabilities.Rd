@@ -4,7 +4,7 @@
 \name{espn_mbb_game_probabilities}
 \alias{espn_mbb_game_probabilities}
 \alias{espn_nba_game_probabilities}
-\title{\strong{Get ESPN Women's College Basketball Event Win Probabilities}}
+\title{\strong{Get ESPN Men's College Basketball Event Win Probabilities}}
 \usage{
 espn_mbb_game_probabilities(event_id, limit = 200, ...)
 
@@ -54,9 +54,9 @@ A \code{hoopR_data} tibble with one row per play-level win-probability entry.
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_game_probabilities")} for the column table.}
 }
 \description{
-\strong{Get ESPN Women's College Basketball Event Win Probabilities}
+\strong{Get ESPN Men's College Basketball Event Win Probabilities}
 
-\strong{Get ESPN Women's College Basketball Event Win Probabilities}
+\strong{Get ESPN Men's College Basketball Event Win Probabilities}
 
 \strong{Get ESPN NBA Event Win Probabilities}
 

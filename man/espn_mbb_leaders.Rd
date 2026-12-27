@@ -3,7 +3,7 @@
 \name{espn_mbb_leaders}
 \alias{espn_mbb_leaders}
 \alias{espn_nba_leaders}
-\title{\strong{Get ESPN Women's College Basketball League Leaders}}
+\title{\strong{Get ESPN Men's College Basketball League Leaders}}
 \usage{
 espn_mbb_leaders(season = most_recent_mbb_season(), season_type = 2, ...)
 
@@ -30,9 +30,9 @@ A \code{hoopR_data} tibble with one row per category-athlete pair.
   category \tab character \tab Category label. \cr
   abbreviation \tab character \tab Short abbreviation. \cr
   athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
-  athlete_name \tab character \tab Athlete display name (ESPN). \cr
-  team_id \tab character \tab Unique team identifier. \cr
-  team_abbrev \tab character \tab Abbreviation of the team; empty when ESPN sends the team as a link only. \cr
+  athlete_name \tab character \tab Name of the player. \cr
+  team_id \tab character \tab ESPN id of the player's team. \cr
+  team_abbrev \tab character \tab Abbreviation of the player's team. \cr
   value \tab numeric \tab Numeric or string value field. \cr
   rank \tab integer \tab Rank. \cr
   display_value \tab character \tab Human-readable display value. \cr
@@ -48,9 +48,9 @@ A \code{hoopR_data} tibble with one row per category-athlete pair.
   category \tab character \tab Category label. \cr
   abbreviation \tab character \tab Short abbreviation. \cr
   athlete_id \tab character \tab Unique athlete identifier (ESPN). \cr
-  athlete_name \tab character \tab Athlete display name (ESPN). \cr
-  team_id \tab character \tab Unique team identifier. \cr
-  team_abbrev \tab character \tab Abbreviation of the team; empty when ESPN sends the team as a link only. \cr
+  athlete_name \tab character \tab Name of the player. \cr
+  team_id \tab character \tab ESPN id of the player's team. \cr
+  team_abbrev \tab character \tab Abbreviation of the player's team. \cr
   value \tab numeric \tab Numeric or string value field. \cr
   rank \tab integer \tab Rank. \cr
   display_value \tab character \tab Human-readable display value. \cr
@@ -58,18 +58,18 @@ A \code{hoopR_data} tibble with one row per category-athlete pair.
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "espn_nba_leaders")} for the column table.}
 }
 \description{
-\strong{Get ESPN Women's College Basketball League Leaders}
+\strong{Get ESPN Men's College Basketball League Leaders}
 
-\strong{Get ESPN Women's College Basketball League Leaders}
+\strong{Get ESPN Men's College Basketball League Leaders}
 
 \strong{Get ESPN NBA League Leaders}
 
 \strong{Get ESPN NBA League Leaders}
 }
 \examples{
-\donttest{
-  espn_mbb_leaders(season = 2025, season_type = 2)
-}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+espn_mbb_leaders(season = 2025, season_type = 2)
+\dontshow{\}) # examplesIf}
 \donttest{
   espn_nba_leaders(season = 2024, season_type = 2)
 }

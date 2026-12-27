@@ -591,10 +591,22 @@ the sections below.
   score, winner, season type and broadcast columns, and `espn_nba_game_odds()` /
   `espn_mbb_game_odds()` the money lines (with the opening and closing ones where ESPN has
   them). All of these were `NA`.
-* Where ESPN lists links only, the id in the link is read: `season` in `espn_*_seasons()`
-  (which returned one row in all), `venue_id` in `espn_*_venues()`, `coach_id` in
-  `espn_*_coaches()`, `season` and `award_id` in `espn_*_player_awards()`, and `play_id`
-  in `espn_*_game_probabilities()`. `espn_*_player_overview()` finds the next game again.
+* `espn_*_venues()`, `espn_*_coaches()`, `espn_*_athletes_index()` and `espn_*_seasons()`
+  return the details, not only ids: venue names and cities, coach names and teams, player
+  names, positions and headshots, season dates. ESPN now lists all four as links only, so
+  every other column was `NA` and `espn_*_seasons()` had one row. Each link is now read, ten
+  at a time: most lists take under 5 seconds, the college venues up to 15 and a full college
+  season of athletes about 45 (`limit` reads fewer). An athlete's `link` is the player's page
+  on ESPN.com; it was the address in ESPN's API, which stays in `ref_url`. The athletes'
+  `team_id`, `jersey` and `status` are ESPN's latest, not those of `season`, and `active` has
+  no effect: filter by `status`. ESPN no longer sends a venue's `capacity`.
+* `espn_*_leaders()` fills `athlete_name` and `team_abbrev`, which were `NA` for the same
+  reason.
+* Where ESPN lists links only, the id in the link is read: `season` and `award_id` in
+  `espn_*_player_awards()`, and `play_id` in `espn_*_game_probabilities()`.
+  `espn_*_player_overview()` finds the next game again.
+* The help pages of 21 `espn_mbb_*()` functions no longer call them women's college
+  basketball functions.
 * Every ESPN play-by-play result carries `play_id`, a character copy of the play `id`,
   right after it: `espn_mbb_pbp()`, `espn_nba_pbp()`, the `Plays` frame of
   `espn_mbb_game_all()` / `espn_nba_game_all()`, and `load_mbb_pbp()` / `load_nba_pbp()`.
@@ -1134,8 +1146,8 @@ whose crews are not posted yet.
   unused Suggests furrr, future, ggrepel, rmarkdown and yaml are gone.
 * withr is a new import, and xml2 moved from Suggests to Imports (several parsers call it
   directly). digest is a new Suggests, needed only by the CBA wrappers.
-* Minimum versions raised: cli (>= 3.0.0), httr2 (>= 1.0.4), rlang (>= 1.0.0) and, for
-  the tests, testthat (>= 3.1.9).
+* Minimum versions raised: cli (>= 3.0.0), httr2 (>= 1.2.0, to make
+  several requests at once), rlang (>= 1.0.0) and, for the tests, testthat (>= 3.1.9).
 * tibble and glue moved from Suggests to Imports: the ESPN parsers and the NBA schedule
   code call them on normal code paths (both already arrive with dplyr, so nothing new is
   installed). arrow stays in Suggests; the parquet loaders now warn that arrow is needed and
