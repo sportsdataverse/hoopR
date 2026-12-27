@@ -326,7 +326,7 @@ A \code{hoopR_data} tibble with one row per player-game.
   points \tab integer \tab Points scored. \cr
   starter \tab logical \tab TRUE if the player was in the starting lineup; FALSE otherwise. \cr
   ejected \tab logical \tab TRUE if the player was ejected from the game. \cr
-  did_not_play \tab logical \tab TRUE if the player did not appear in the game. \cr
+  did_not_play \tab logical \tab TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes. \cr
   athlete_jersey \tab character \tab Athlete jersey number. \cr
   athlete_short_name \tab character \tab Athlete short display name. \cr
   athlete_headshot_href \tab character \tab Athlete headshot image URL. \cr
@@ -351,7 +351,7 @@ A \code{hoopR_data} tibble with one row per player-game.
   opponent_team_color \tab character \tab Opponent team primary color (hex). \cr
   opponent_team_alternate_color \tab character \tab Opponent team alternate color (hex). \cr
   opponent_team_score \tab integer \tab Opponent team's score. \cr
-  active \tab logical \tab TRUE if the row represents an active record (player / team / season). \cr
+  active \tab logical \tab TRUE for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is FALSE. Reliable from the 2026 season: before it ESPN marks only part of the games (to 2013) or none. \cr
 }}
 \if{text,latex}{See the HTML help, the pkgdown reference or \code{subset(return_columns, fn == "load_mbb_player_box")} for the column table.}
 

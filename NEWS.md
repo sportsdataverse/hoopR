@@ -1160,6 +1160,12 @@ whose crews are not posted yet.
 
 ### **Documentation**
 
+* `load_nba_stats_coaches()` says when each staff list was taken: usually after the
+  season, so it can hold the next season's hires. `is_assistant` is documented as the
+  role code it is, with `coach_type` the column to filter on.
+* The ESPN NBA and men's college box score and game roster functions say what
+  `active`, `did_not_play` and `reason` hold: `active` marks who was on the floor at
+  the end, not who was active for the game.
 * Every returned column now has a description. 2,204 columns of 130 functions had none, most
   of them `nba_*()` ranks, splits and box score columns; the rank texts say which end is 1,
   read from real responses. 621 descriptions that gave WNBA teams, players or league ids as

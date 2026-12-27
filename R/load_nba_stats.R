@@ -33,6 +33,12 @@ NULL
 #'   `hoopR-nba-stats-data` pipeline that reads raw JSONs from
 #'   `hoopR-nba-stats-raw` and publishes csv/parquet/rds artifacts to the
 #'   `nba_stats_coaches` release tag.
+#'
+#'   Each file is the staff list stats.nba.com gave when the season was
+#'   captured. For a finished season that is usually after it ended, so the
+#'   list can hold the next season's hires and leave out a coach replaced
+#'   during the season: `seasons = 2020` lists Ime Udoka at Boston, who took
+#'   over for 2021-22. Don't use it to say who coached a season's games.
 #' @param seasons A vector of 4-digit years -- the season's **START** year
 #'   (e.g. `2024` for the 2024-25 season), matching sportsdataverse-py's `load_nba_stats_*`
 #'   convention (see the file-level note in `R/load_nba_stats.R`). Published
