@@ -734,7 +734,8 @@ NULL
 #'   10-digit `game_id`, or a `Table1` row without a `replaycenter_official`
 #'   name, included). The feed carries every league's block on every
 #'   date, with zero rows on a day without games, so a missing block is never
-#'   an empty day.
+#'   an empty day. The one exception is the block it sends for a league it holds
+#'   nothing on, which has `Table1` inside an empty `Table`: that is zero rows.
 #'
 #' An invalid argument, including an impossible date such as `"2026-02-31"`,
 #' is an ordinary error, raised before any request.

@@ -96,7 +96,8 @@ JSON, is JSON that is not an object, or has the league's
 10-digit \code{game_id}, or a \code{Table1} row without a \code{replaycenter_official}
 name, included). The feed carries every league's block on every
 date, with zero rows on a day without games, so a missing block is never
-an empty day.
+an empty day. The one exception is the block it sends for a league it holds
+nothing on, which has \code{Table1} inside an empty \code{Table}: that is zero rows.
 }
 
 An invalid argument, including an impossible date such as \code{"2026-02-31"},
