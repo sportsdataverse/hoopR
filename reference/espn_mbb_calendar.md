@@ -2,7 +2,7 @@
 
 **Get ESPN MBB Calendar**
 
-**Get ESPN Women's College Basketball Calendar**
+**Get ESPN Men's College Basketball Calendar**
 
 **Get ESPN NBA Calendar**
 
@@ -62,8 +62,8 @@ A `hoopR_data` tibble with one row per calendar entry.
 
 ## Details
 
-Retrieve the ESPN women's college basketball schedule calendar for a
-given season. The underlying scoreboard response contains a
+Retrieve the ESPN men's college basketball schedule calendar for a given
+season. The underlying scoreboard response contains a
 `leagues[[1]]$calendar` block with season-type entries (pre-season,
 regular, post). Uses `getOption("hoopR.proxy")` or
 `http_proxy`/`https_proxy` environment variables for proxy configuration
@@ -94,7 +94,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_calendar(season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Calendar from ESPN.com ────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 22:49:36 UTC
+#> ℹ Data updated: 2026-12-27 01:23:33 UTC
 #> # A tibble: 131 × 12
 #>    season season_type season_type_label season_start_date season_end_date  
 #>    <chr>  <chr>       <chr>             <chr>             <chr>            
@@ -115,7 +115,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_calendar(season = 2025)
 #> ── ESPN NBA Calendar from ESPN.com ────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 22:49:37 UTC
+#> ℹ Data updated: 2026-12-27 01:23:35 UTC
 #> # A tibble: 230 × 12
 #>    season season_type season_type_label season_start_date season_end_date  
 #>    <chr>  <chr>       <chr>             <chr>             <chr>            

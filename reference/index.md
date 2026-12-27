@@ -497,7 +497,7 @@ Functions exported by hoopR to access ESPN Men’s College Basketball Data
   [`espn_nba_athletes_index()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_athletes_index.md)
   :
 
-  **Get ESPN Women's College Basketball Athletes Index**
+  **Get ESPN Men's College Basketball Athletes Index**
 
 - [`espn_mbb_award()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_award.md)
   [`espn_nba_award()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_award.md)
@@ -533,7 +533,7 @@ Functions exported by hoopR to access ESPN Men’s College Basketball Data
   [`espn_nba_coaches()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_coaches.md)
   :
 
-  **Get ESPN Women's College Basketball Coaches**
+  **Get ESPN Men's College Basketball Coaches**
 
 - [`espn_mbb_conferences()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_conferences.md)
   [`espn_nba_conferences()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_conferences.md)
@@ -589,7 +589,7 @@ Functions exported by hoopR to access ESPN Men’s College Basketball Data
   [`espn_nba_game_powerindex()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_odds.md)
   :
 
-  **Get ESPN Women's College Basketball Event Odds**
+  **Get ESPN Men's College Basketball Event Odds**
 
 - [`espn_mbb_game_official_detail()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_official_detail.md)
   [`espn_nba_game_official_detail()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_official_detail.md)
@@ -619,7 +619,7 @@ Functions exported by hoopR to access ESPN Men’s College Basketball Data
   [`espn_nba_game_probabilities()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_probabilities.md)
   :
 
-  **Get ESPN Women's College Basketball Event Win Probabilities**
+  **Get ESPN Men's College Basketball Event Win Probabilities**
 
 - [`espn_mbb_game_propbets()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_propbets.md)
   [`espn_nba_game_propbets()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_propbets.md)
@@ -654,13 +654,13 @@ Functions exported by hoopR to access ESPN Men’s College Basketball Data
   [`espn_nba_injuries()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_injuries.md)
   :
 
-  **Get ESPN Women's College Basketball Injuries**
+  **Get ESPN Men's College Basketball Injuries**
 
 - [`espn_mbb_leaders()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_leaders.md)
   [`espn_nba_leaders()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_leaders.md)
   :
 
-  **Get ESPN Women's College Basketball League Leaders**
+  **Get ESPN Men's College Basketball League Leaders**
 
 - [`espn_mbb_news()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_news.md)
   [`espn_nba_news()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_news.md)
@@ -672,7 +672,7 @@ Functions exported by hoopR to access ESPN Men’s College Basketball Data
   [`espn_nba_player_awards()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_awards.md)
   :
 
-  **Get ESPN Women's College Basketball Athlete Awards**
+  **Get ESPN Men's College Basketball Athlete Awards**
 
 - [`espn_mbb_player_career_stats()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_career_stats.md)
   [`espn_nba_player_career_stats()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_career_stats.md)
@@ -690,7 +690,7 @@ Functions exported by hoopR to access ESPN Men’s College Basketball Data
   [`espn_nba_player_info()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_info.md)
   :
 
-  **Get ESPN Women's College Basketball Athlete Info**
+  **Get ESPN Men's College Basketball Athlete Info**
 
 - [`espn_mbb_player_overview()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_overview.md)
   [`espn_mbb_player_stats_v3()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_overview.md)
@@ -706,7 +706,7 @@ Functions exported by hoopR to access ESPN Men’s College Basketball Data
   [`espn_nba_player_statisticslog()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_overview.md)
   :
 
-  **Get ESPN Women's College Basketball Athlete Overview**
+  **Get ESPN Men's College Basketball Athlete Overview**
 
 - [`espn_mbb_player_seasons()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_seasons.md)
   [`espn_nba_player_seasons()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_seasons.md)
@@ -776,7 +776,7 @@ Functions exported by hoopR to access ESPN Men’s College Basketball Data
   [`espn_nba_season_info()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_season_info.md)
   :
 
-  **Get ESPN Women's College Basketball Season Info**
+  **Get ESPN Men's College Basketball Season Info**
 
 - [`espn_mbb_season_leaders()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_season_leaders.md)
   [`espn_nba_season_leaders()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_season_leaders.md)
@@ -824,7 +824,7 @@ Functions exported by hoopR to access ESPN Men’s College Basketball Data
   [`espn_nba_seasons()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_seasons.md)
   :
 
-  **Get ESPN Women's College Basketball Seasons**
+  **Get ESPN Men's College Basketball Seasons**
 
 - [`espn_mbb_standings()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_standings.md)
   [`espn_nba_standings()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_standings.md)
@@ -842,7 +842,7 @@ Functions exported by hoopR to access ESPN Men’s College Basketball Data
   [`espn_nba_team_season_profile()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team.md)
   :
 
-  **Get ESPN Women's College Basketball Team Detail**
+  **Get ESPN Men's College Basketball Team Detail**
 
 - [`espn_mbb_team_current_roster()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_current_roster.md)
   [`espn_nba_team_current_roster()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_current_roster.md)
@@ -854,7 +854,7 @@ Functions exported by hoopR to access ESPN Men’s College Basketball Data
   [`espn_nba_team_injuries()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_injuries.md)
   :
 
-  **Get ESPN Women's College Basketball Team Injuries**
+  **Get ESPN Men's College Basketball Team Injuries**
 
 - [`espn_mbb_team_news()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_news.md)
   [`espn_nba_team_news()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_news.md)
@@ -884,7 +884,7 @@ Functions exported by hoopR to access ESPN Men’s College Basketball Data
   [`espn_nba_team_schedule()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_schedule.md)
   :
 
-  **Get ESPN Women's College Basketball Team Schedule**
+  **Get ESPN Men's College Basketball Team Schedule**
 
 - [`espn_mbb_team_season_roster()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_season_roster.md)
   [`espn_nba_team_season_roster()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_season_roster.md)
@@ -938,7 +938,7 @@ Functions exported by hoopR to access ESPN Men’s College Basketball Data
   [`espn_nba_venues()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_venues.md)
   :
 
-  **Get ESPN Women's College Basketball Venues**
+  **Get ESPN Men's College Basketball Venues**
 
 - [`espn_mbb_week_ranking()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_week_ranking.md)
   [`espn_nba_week_ranking()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_week_ranking.md)
@@ -966,7 +966,7 @@ Functions exported by hoopR to access ESPN’s NBA Data
   [`espn_nba_athletes_index()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_athletes_index.md)
   :
 
-  **Get ESPN Women's College Basketball Athletes Index**
+  **Get ESPN Men's College Basketball Athletes Index**
 
 - [`espn_mbb_award()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_award.md)
   [`espn_nba_award()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_award.md)
@@ -1002,7 +1002,7 @@ Functions exported by hoopR to access ESPN’s NBA Data
   [`espn_nba_coaches()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_coaches.md)
   :
 
-  **Get ESPN Women's College Basketball Coaches**
+  **Get ESPN Men's College Basketball Coaches**
 
 - [`espn_mbb_conferences()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_conferences.md)
   [`espn_nba_conferences()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_conferences.md)
@@ -1058,7 +1058,7 @@ Functions exported by hoopR to access ESPN’s NBA Data
   [`espn_nba_game_powerindex()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_odds.md)
   :
 
-  **Get ESPN Women's College Basketball Event Odds**
+  **Get ESPN Men's College Basketball Event Odds**
 
 - [`espn_mbb_game_official_detail()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_official_detail.md)
   [`espn_nba_game_official_detail()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_official_detail.md)
@@ -1088,7 +1088,7 @@ Functions exported by hoopR to access ESPN’s NBA Data
   [`espn_nba_game_probabilities()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_probabilities.md)
   :
 
-  **Get ESPN Women's College Basketball Event Win Probabilities**
+  **Get ESPN Men's College Basketball Event Win Probabilities**
 
 - [`espn_mbb_game_propbets()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_propbets.md)
   [`espn_nba_game_propbets()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_propbets.md)
@@ -1123,13 +1123,13 @@ Functions exported by hoopR to access ESPN’s NBA Data
   [`espn_nba_injuries()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_injuries.md)
   :
 
-  **Get ESPN Women's College Basketball Injuries**
+  **Get ESPN Men's College Basketball Injuries**
 
 - [`espn_mbb_leaders()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_leaders.md)
   [`espn_nba_leaders()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_leaders.md)
   :
 
-  **Get ESPN Women's College Basketball League Leaders**
+  **Get ESPN Men's College Basketball League Leaders**
 
 - [`espn_mbb_news()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_news.md)
   [`espn_nba_news()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_news.md)
@@ -1141,7 +1141,7 @@ Functions exported by hoopR to access ESPN’s NBA Data
   [`espn_nba_player_awards()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_awards.md)
   :
 
-  **Get ESPN Women's College Basketball Athlete Awards**
+  **Get ESPN Men's College Basketball Athlete Awards**
 
 - [`espn_mbb_player_career_stats()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_career_stats.md)
   [`espn_nba_player_career_stats()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_career_stats.md)
@@ -1159,7 +1159,7 @@ Functions exported by hoopR to access ESPN’s NBA Data
   [`espn_nba_player_info()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_info.md)
   :
 
-  **Get ESPN Women's College Basketball Athlete Info**
+  **Get ESPN Men's College Basketball Athlete Info**
 
 - [`espn_mbb_player_overview()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_overview.md)
   [`espn_mbb_player_stats_v3()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_overview.md)
@@ -1175,7 +1175,7 @@ Functions exported by hoopR to access ESPN’s NBA Data
   [`espn_nba_player_statisticslog()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_overview.md)
   :
 
-  **Get ESPN Women's College Basketball Athlete Overview**
+  **Get ESPN Men's College Basketball Athlete Overview**
 
 - [`espn_mbb_player_seasons()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_seasons.md)
   [`espn_nba_player_seasons()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_seasons.md)
@@ -1239,7 +1239,7 @@ Functions exported by hoopR to access ESPN’s NBA Data
   [`espn_nba_season_info()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_season_info.md)
   :
 
-  **Get ESPN Women's College Basketball Season Info**
+  **Get ESPN Men's College Basketball Season Info**
 
 - [`espn_mbb_season_leaders()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_season_leaders.md)
   [`espn_nba_season_leaders()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_season_leaders.md)
@@ -1287,7 +1287,7 @@ Functions exported by hoopR to access ESPN’s NBA Data
   [`espn_nba_seasons()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_seasons.md)
   :
 
-  **Get ESPN Women's College Basketball Seasons**
+  **Get ESPN Men's College Basketball Seasons**
 
 - [`espn_mbb_standings()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_standings.md)
   [`espn_nba_standings()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_standings.md)
@@ -1305,7 +1305,7 @@ Functions exported by hoopR to access ESPN’s NBA Data
   [`espn_nba_team_season_profile()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team.md)
   :
 
-  **Get ESPN Women's College Basketball Team Detail**
+  **Get ESPN Men's College Basketball Team Detail**
 
 - [`espn_mbb_team_current_roster()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_current_roster.md)
   [`espn_nba_team_current_roster()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_current_roster.md)
@@ -1317,7 +1317,7 @@ Functions exported by hoopR to access ESPN’s NBA Data
   [`espn_nba_team_injuries()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_injuries.md)
   :
 
-  **Get ESPN Women's College Basketball Team Injuries**
+  **Get ESPN Men's College Basketball Team Injuries**
 
 - [`espn_mbb_team_news()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_news.md)
   [`espn_nba_team_news()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_news.md)
@@ -1347,7 +1347,7 @@ Functions exported by hoopR to access ESPN’s NBA Data
   [`espn_nba_team_schedule()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_schedule.md)
   :
 
-  **Get ESPN Women's College Basketball Team Schedule**
+  **Get ESPN Men's College Basketball Team Schedule**
 
 - [`espn_mbb_team_season_roster()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_season_roster.md)
   [`espn_nba_team_season_roster()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_team_season_roster.md)
@@ -1401,7 +1401,7 @@ Functions exported by hoopR to access ESPN’s NBA Data
   [`espn_nba_venues()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_venues.md)
   :
 
-  **Get ESPN Women's College Basketball Venues**
+  **Get ESPN Men's College Basketball Venues**
 
 - [`espn_mbb_week_ranking()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_week_ranking.md)
   [`espn_nba_week_ranking()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_week_ranking.md)

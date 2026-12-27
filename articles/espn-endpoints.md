@@ -334,11 +334,11 @@ glimpse(bio)
 #>   ..$ birth_city    : chr "New Castle"
 #>   ..$ birth_state   : chr "IN"
 #>   ..$ birth_country : chr "USA"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-27 01:39:49"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
 #>  $ Team    : hoopR_dt [1 × 1] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&region=us"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-27 01:39:49"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
 #>  $ Position: hoopR_dt [1 × 5] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
@@ -346,22 +346,22 @@ glimpse(bio)
 #>   ..$ display_name: chr "Forward"
 #>   ..$ abbreviation: chr "F"
 #>   ..$ leaf        : logi FALSE
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-27 01:39:49"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
 #>  $ Status  : hoopR_dt [1 × 4] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
 #>   ..$ name        : chr "Inactive"
 #>   ..$ type        : chr "inactive"
 #>   ..$ abbreviation: chr "Inactive"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-27 01:39:49"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
 #>  $ College : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-27 01:39:49"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
 #>  $ Draft   : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-26 23:40:34"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-27 01:39:49"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)
@@ -548,14 +548,9 @@ free-agent frames do carry one.
 Sometimes you don’t have a specific team or athlete in mind – you want
 the league-wide leaderboard, every venue, every coach, or the full
 athlete index. The catalog endpoints cover that. ESPN lists venues,
-coaches, athletes and seasons by id alone, so the other columns in those
-four frames are `NA`, apart from the athletes’ `link` and `ref_url`.
-Pass a coach, athlete or season id to
-[`espn_mbb_coach()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_coach.md),
-[`espn_nba_player_info()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_player_info.md)
-or
-[`espn_nba_season_info()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_season_info.md)
-for the details; venues have no detail wrapper.
+coaches, athletes and seasons as links, so these functions read each
+link to fill in the details, ten at a time. Most take a few seconds; the
+college venues and athletes are the slow ones.
 
 ``` r
 
@@ -563,14 +558,14 @@ for the details; venues have no detail wrapper.
 nba_ldrs <- espn_nba_leaders(season = 2024, season_type = 2)
 head(nba_ldrs)
 #> # A tibble: 6 × 11
-#>   season season_type category      abbreviation athlete_id athlete_name team_id
-#>    <int>       <int> <chr>         <chr>        <chr>      <chr>        <chr>  
-#> 1   2024           2 pointsPerGame PTS          3059318    NA           20     
-#> 2   2024           2 pointsPerGame PTS          3945274    NA           6      
-#> 3   2024           2 pointsPerGame PTS          3032977    NA           15     
-#> 4   2024           2 pointsPerGame PTS          4278073    NA           25     
-#> 5   2024           2 pointsPerGame PTS          3934672    NA           18     
-#> 6   2024           2 pointsPerGame PTS          3202       NA           21     
+#>   season season_type category      abbreviation athlete_id athlete_name  team_id
+#>    <int>       <int> <chr>         <chr>        <chr>      <chr>         <chr>  
+#> 1   2024           2 pointsPerGame PTS          3059318    Joel Embiid   20     
+#> 2   2024           2 pointsPerGame PTS          3945274    Luka Doncic   6      
+#> 3   2024           2 pointsPerGame PTS          3032977    Giannis Ante… 15     
+#> 4   2024           2 pointsPerGame PTS          4278073    Shai Gilgeou… 25     
+#> 5   2024           2 pointsPerGame PTS          3934672    Jalen Brunson 18     
+#> 6   2024           2 pointsPerGame PTS          3202       Kevin Durant  21     
 #> # ℹ 4 more variables: team_abbrev <chr>, value <dbl>, rank <int>,
 #> #   display_value <chr>
 
@@ -578,13 +573,31 @@ head(nba_ldrs)
 nba_venues <- espn_nba_venues()
 nrow(nba_venues)
 #> [1] 648
-head(nba_venues$venue_id)
-#> [1] "14" "20" "26" "45" "64" "83"
+head(nba_venues[c("venue_id", "name", "address_city", "address_state")])
+#> # A tibble: 6 × 4
+#>   venue_id name                       address_city address_state
+#>   <chr>    <chr>                      <chr>        <chr>        
+#> 1 14       Harold Alfond Sports Arena Orono        ME           
+#> 2 20       MVP Arena                  Albany       NY           
+#> 3 26       Norfolk Scope Arena        Norfolk      VA           
+#> 4 45       Richmond Coliseum          Richmond     VA           
+#> 5 64       PeoplesBank Arena          Hartford     CT           
+#> 6 83       Roanoke Civic Center       Roanoke      VA
 
-# Coaches (current season)
+# Today's head coaches, with the team each led in 2024-25 (NA for none)
 mbb_coaches <- espn_mbb_coaches(season = 2025)
 nrow(mbb_coaches)
-#> [1] 372
+#> [1] 371
+head(mbb_coaches[c("coach_id", "full_name", "experience", "team_id")])
+#> # A tibble: 6 × 4
+#>   coach_id full_name     experience team_id
+#>   <chr>    <chr>              <int> <chr>  
+#> 1 32116    Steven Pearl          NA NA     
+#> 2 71345    Andy Kennedy          NA 5      
+#> 3 6256     Richie Riley          NA 6      
+#> 4 71288    John Calipari         NA 8      
+#> 5 71389    Randy Bennett         12 2608   
+#> 6 4811732  Tommy Lloyd           NA 12
 
 # One coach by id
 espn_mbb_coach(coach_id = mbb_coaches$coach_id[1])
@@ -598,18 +611,26 @@ espn_mbb_coach(coach_id = mbb_coaches$coach_id[1])
 
 The athlete index is the largest of the catalog endpoints – expect
 6,000+ rows for a recent MBB season. Pagination is handled internally,
-but for exploratory pulls you’ll usually want a small `limit`.
+but every athlete is a request of its own, so for exploratory pulls
+you’ll usually want a small `limit`. `team_id`, `jersey` and `status`
+are ESPN’s latest, not those of the season asked for.
 
 ``` r
 
-# NBA -- a couple hundred active players
-nba_athletes <- espn_nba_athletes_index(
-  season = 2025, active = TRUE, limit = 5000
-)
+# NBA -- today's players, whatever the season
+nba_athletes <- espn_nba_athletes_index(season = 2025)
 nrow(nba_athletes)
 #> [1] 770
-head(nba_athletes$athlete_id)
-#> [1] "4431679" "5142620" "6576"    "2991235" "4066261" "4397018"
+head(nba_athletes[c("athlete_id", "full_name", "position", "team_id", "status")])
+#> # A tibble: 6 × 5
+#>   athlete_id full_name        position team_id status    
+#>   <chr>      <chr>            <chr>    <chr>   <chr>     
+#> 1 4431679    Precious Achiuwa F        18      active    
+#> 2 5142620    Darius Acuff Jr. G        23      active    
+#> 3 6576       Quincy Acy       F        6       inactive  
+#> 4 2991235    Steven Adams     C        10      active    
+#> 5 4066261    Bam Adebayo      C        14      active    
+#> 6 4397018    Ochai Agbaji     G        28      free-agent
 
 # One player by id
 espn_nba_player_info(athlete_id = nba_athletes$athlete_id[1])$Bio
@@ -624,8 +645,16 @@ espn_nba_player_info(athlete_id = nba_athletes$athlete_id[1])$Bio
 
 # MBB -- cap at 50 rows just to peek; the default limit is 25,000
 mbb_athletes <- espn_mbb_athletes_index(season = 2025, limit = 50)
-head(mbb_athletes$athlete_id)
-#> [1] "2571"  "23574" "50600" "71520" "71896" "71897"
+head(mbb_athletes[c("athlete_id", "full_name", "position", "team_id")])
+#> # A tibble: 6 × 4
+#>   athlete_id full_name          position team_id
+#>   <chr>      <chr>              <chr>    <chr>  
+#> 1 2571       Kevin Welch        C        2083   
+#> 2 23574      Marcus Watson Jr.  G        2296   
+#> 3 50600      Joe Comer          G        2698   
+#> 4 71520      Corliss Williamson F        8      
+#> 5 71896      Jeff Sheppard      G        96     
+#> 6 71897      Tony Delk          G        96
 ```
 
 The seasons catalog is mostly handy when you want to know which years
@@ -636,6 +665,16 @@ ESPN has on record before you start a multi-season pull.
 nba_seasons <- espn_nba_seasons()
 range(nba_seasons$season)
 #> [1] 1947 2027
+head(nba_seasons)
+#> # A tibble: 6 × 5
+#>   season start_date        end_date          display_name season_type_count
+#>    <int> <chr>             <chr>             <chr>                    <int>
+#> 1   2027 2026-09-30T07:00Z 2027-06-26T06:59Z 2026-27                      5
+#> 2   2026 2025-10-01T07:00Z 2026-06-27T06:59Z 2025-26                      5
+#> 3   2025 2024-09-24T07:00Z 2025-06-27T06:59Z 2024-25                      5
+#> 4   2024 2023-10-05T07:00Z 2024-06-21T06:59Z 2023-24                      5
+#> 5   2023 2022-08-30T07:00Z 2023-06-24T06:59Z 2022-23                      5
+#> 6   2022 2021-09-22T07:00Z 2022-06-20T06:59Z 2021-22                      5
 
 # One season: dates and names, plus $ref URLs to its sub-resources
 nba_s2025 <- espn_nba_season_info(season = 2025)
@@ -1003,11 +1042,11 @@ espn_mbb_coach_record(coach_id = 32116, record_type = 2)
 #> # A tibble: 5 × 12
 #>   league          coach_id record_type_id record_name record_type record_summary
 #>   <chr>           <chr>             <int> <chr>       <chr>       <chr>         
-#> 1 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
-#> 2 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
-#> 3 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
-#> 4 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
-#> 5 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
+#> 1 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
+#> 2 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
+#> 3 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
+#> 4 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
+#> 5 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
 #> # ℹ 6 more variables: record_display <chr>, stat_name <chr>, stat_abbrev <chr>,
 #> #   stat_display <chr>, value <dbl>, stat_display_value <chr>
 ```

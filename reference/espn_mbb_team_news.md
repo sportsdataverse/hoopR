@@ -2,7 +2,7 @@
 
 **Get ESPN MBB Team News**
 
-**Get ESPN Women's College Basketball Team News**
+**Get ESPN Men's College Basketball Team News**
 
 **Get ESPN NBA Team News**
 
@@ -60,7 +60,7 @@ A `hoopR_data` tibble with one row per news article.
 
 ## Details
 
-Retrieve ESPN women's college basketball news for a specific team. Uses
+Retrieve ESPN men's college basketball news for a specific team. Uses
 `getOption("hoopR.proxy")` or `http_proxy`/`https_proxy` environment
 variables for proxy configuration (per-call proxy override is not
 supported for ESPN wrappers).
@@ -88,7 +88,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_news(team_id = "150", limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team News (team_id=150) from ESPN.com ──────────
-#> ℹ Data updated: 2026-12-26 22:50:20 UTC
+#> ℹ Data updated: 2026-12-27 01:24:34 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
@@ -101,7 +101,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_news(team_id = "13", limit = 5)
 #> ── ESPN NBA Team News (team_id=13) from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 22:50:21 UTC
+#> ℹ Data updated: 2026-12-27 01:24:34 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    

@@ -2,7 +2,7 @@
 
 **Get ESPN MBB News**
 
-**Get ESPN Women's College Basketball News**
+**Get ESPN Men's College Basketball News**
 
 **Get ESPN NBA News**
 
@@ -56,7 +56,7 @@ A `hoopR_data` tibble with one row per news article.
 
 ## Details
 
-Retrieve ESPN women's college basketball news. Uses
+Retrieve ESPN men's college basketball news. Uses
 `getOption("hoopR.proxy")` or `http_proxy`/`https_proxy` environment
 variables for proxy configuration (per-call proxy override is not
 supported for ESPN wrappers).
@@ -83,7 +83,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 22:49:55 UTC
+#> ℹ Data updated: 2026-12-27 01:24:01 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
@@ -96,14 +96,14 @@ Saiem Gilani
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 22:49:55 UTC
+#> ℹ Data updated: 2026-12-27 01:24:01 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Head… Pistons… Pistons st… 2026-12-… FALSE   Jamal… https:/… 46       
-#> 2  5.09e7 Recap Dybants… — AJ Dyban… 2026-12-… FALSE   NA     http://… 46       
-#> 3  5.09e7 Media Portlan… Portland T… 2026-12-… FALSE   NA     https:/… 46       
-#> 4  5.09e7 Head… Travel-… Gary Trent… 2026-12-… FALSE   NA     https:/… 46       
-#> 5  5.09e7 Story Fantasy… Jim McCorm… 2026-12-… FALSE   Jim M… https:/… 22000    
+#> 1  5.09e7 Recap Pacers … — Pascal S… 2026-12-… FALSE   NA     http://… 46       
+#> 2  5.09e7 Media Indiana… Indiana Pa… 2026-12-… FALSE   NA     https:/… 46       
+#> 3  5.09e7 Recap Naz Rei… — Naz Reid… 2026-12-… FALSE   NA     http://… 46       
+#> 4  5.09e7 Media Charlot… Charlotte … 2026-12-… FALSE   NA     https:/… 46       
+#> 5  5.09e7 Head… Pistons… Pistons st… 2026-12-… FALSE   Jamal… https:/… 46       
 # }
 ```

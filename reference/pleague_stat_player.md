@@ -51,7 +51,7 @@ lists every function in this family.
 # \donttest{
   try(pleague_stat_player(season = 2025, stage_sn = 2))
 #> ── P. LEAGUE+ Player Stats from pleagueofficial.com ───────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 23:00:45 UTC
+#> ℹ Data updated: 2026-12-27 01:34:23 UTC
 #> # A tibble: 66 × 44
 #>    season season_slug stage_sn stage player_page_id name_zh jersey team_zh games
 #>     <int> <chr>          <int> <chr> <chr>          <chr>   <chr>  <chr>   <int>

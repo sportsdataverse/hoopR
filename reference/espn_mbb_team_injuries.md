@@ -1,8 +1,8 @@
-# **Get ESPN Women's College Basketball Team Injuries**
+# **Get ESPN Men's College Basketball Team Injuries**
 
-**Get ESPN Women's College Basketball Team Injuries**
+**Get ESPN Men's College Basketball Team Injuries**
 
-**Get ESPN Women's College Basketball Team Injuries**
+**Get ESPN Men's College Basketball Team Injuries**
 
 **Get ESPN NBA Team Injuries**
 
@@ -93,7 +93,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_injuries(team_id = "13")
 #> ── ESPN NBA Team Injury Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 22:50:20 UTC
+#> ℹ Data updated: 2026-12-27 01:24:33 UTC
 #> # A tibble: 1 × 11
 #>   team_id athlete_id athlete_name position status   date  type  side  returns_at
 #>   <chr>   <chr>      <chr>        <chr>    <chr>    <chr> <chr> <chr> <chr>     

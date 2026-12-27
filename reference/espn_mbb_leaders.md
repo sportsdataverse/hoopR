@@ -1,8 +1,8 @@
-# **Get ESPN Women's College Basketball League Leaders**
+# **Get ESPN Men's College Basketball League Leaders**
 
-**Get ESPN Women's College Basketball League Leaders**
+**Get ESPN Men's College Basketball League Leaders**
 
-**Get ESPN Women's College Basketball League Leaders**
+**Get ESPN Men's College Basketball League Leaders**
 
 **Get ESPN NBA League Leaders**
 
@@ -48,9 +48,9 @@ A `hoopR_data` tibble with one row per category-athlete pair.
 | category | character | Category label. |
 | abbreviation | character | Short abbreviation. |
 | athlete_id | character | Unique athlete identifier (ESPN). |
-| athlete_name | character | Athlete display name (ESPN). |
-| team_id | character | Unique team identifier. |
-| team_abbrev | character | Abbreviation of the team; empty when ESPN sends the team as a link only. |
+| athlete_name | character | Name of the player. |
+| team_id | character | ESPN id of the player's team. |
+| team_abbrev | character | Abbreviation of the player's team. |
 | value | numeric | Numeric or string value field. |
 | rank | integer | Rank. |
 | display_value | character | Human-readable display value. |
@@ -65,9 +65,9 @@ A `hoopR_data` tibble with one row per category-athlete pair.
 | category | character | Category label. |
 | abbreviation | character | Short abbreviation. |
 | athlete_id | character | Unique athlete identifier (ESPN). |
-| athlete_name | character | Athlete display name (ESPN). |
-| team_id | character | Unique team identifier. |
-| team_abbrev | character | Abbreviation of the team; empty when ESPN sends the team as a link only. |
+| athlete_name | character | Name of the player. |
+| team_id | character | ESPN id of the player's team. |
+| team_abbrev | character | Abbreviation of the player's team. |
 | value | numeric | Numeric or string value field. |
 | rank | integer | Rank. |
 | display_value | character | Human-readable display value. |
@@ -87,44 +87,42 @@ Saiem Gilani
 ## Examples
 
 ``` r
-# \donttest{
-  espn_mbb_leaders(season = 2025, season_type = 2)
+espn_mbb_leaders(season = 2025, season_type = 2)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Leaders from ESPN.com ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 22:49:55 UTC
+#> ℹ Data updated: 2026-12-27 01:23:59 UTC
 #> # A tibble: 350 × 11
 #>    season season_type category      abbreviation athlete_id athlete_name team_id
 #>     <int>       <int> <chr>         <chr>        <chr>      <chr>        <chr>  
-#>  1   2025           2 pointsPerGame PTS          5252523    NA           3106   
-#>  2   2025           2 pointsPerGame PTS          5110002    NA           2590   
-#>  3   2025           2 pointsPerGame PTS          5260123    NA           2392   
-#>  4   2025           2 pointsPerGame PTS          4602999    NA           2380   
-#>  5   2025           2 pointsPerGame PTS          5250293    NA           2905   
-#>  6   2025           2 pointsPerGame PTS          4431718    NA           222    
-#>  7   2025           2 pointsPerGame PTS          4896538    NA           2464   
-#>  8   2025           2 pointsPerGame PTS          4904121    NA           49     
-#>  9   2025           2 pointsPerGame PTS          5180670    NA           3078   
-#> 10   2025           2 pointsPerGame PTS          5192144    NA           60     
+#>  1   2025           2 pointsPerGame PTS          5252523    Spivey Word  3106   
+#>  2   2025           2 pointsPerGame PTS          5110002    Walter Pegg… 2590   
+#>  3   2025           2 pointsPerGame PTS          5260123    Marcus Toma… 2392   
+#>  4   2025           2 pointsPerGame PTS          4602999    Jonathan Gr… 2380   
+#>  5   2025           2 pointsPerGame PTS          5250293    Peyton Dulin 2905   
+#>  6   2025           2 pointsPerGame PTS          4431718    Eric Dixon   222    
+#>  7   2025           2 pointsPerGame PTS          4896538    Trent McLau… 2464   
+#>  8   2025           2 pointsPerGame PTS          4904121    Jaylin McCa… 49     
+#>  9   2025           2 pointsPerGame PTS          5180670    Ja'Maris Bl… 3078   
+#> 10   2025           2 pointsPerGame PTS          5192144    Jaden Gray   60     
 #> # ℹ 340 more rows
 #> # ℹ 4 more variables: team_abbrev <chr>, value <dbl>, rank <int>,
 #> #   display_value <chr>
-# }
 # \donttest{
   espn_nba_leaders(season = 2024, season_type = 2)
 #> ── ESPN NBA Leaders from ESPN.com ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 22:49:55 UTC
+#> ℹ Data updated: 2026-12-27 01:24:01 UTC
 #> # A tibble: 400 × 11
 #>    season season_type category      abbreviation athlete_id athlete_name team_id
 #>     <int>       <int> <chr>         <chr>        <chr>      <chr>        <chr>  
-#>  1   2024           2 pointsPerGame PTS          3059318    NA           20     
-#>  2   2024           2 pointsPerGame PTS          3945274    NA           6      
-#>  3   2024           2 pointsPerGame PTS          3032977    NA           15     
-#>  4   2024           2 pointsPerGame PTS          4278073    NA           25     
-#>  5   2024           2 pointsPerGame PTS          3934672    NA           18     
-#>  6   2024           2 pointsPerGame PTS          3202       NA           21     
-#>  7   2024           2 pointsPerGame PTS          3136193    NA           21     
-#>  8   2024           2 pointsPerGame PTS          4065648    NA           2      
-#>  9   2024           2 pointsPerGame PTS          3908809    NA           5      
-#> 10   2024           2 pointsPerGame PTS          4066259    NA           23     
+#>  1   2024           2 pointsPerGame PTS          3059318    Joel Embiid  20     
+#>  2   2024           2 pointsPerGame PTS          3945274    Luka Doncic  6      
+#>  3   2024           2 pointsPerGame PTS          3032977    Giannis Ant… 15     
+#>  4   2024           2 pointsPerGame PTS          4278073    Shai Gilgeo… 25     
+#>  5   2024           2 pointsPerGame PTS          3934672    Jalen Bruns… 18     
+#>  6   2024           2 pointsPerGame PTS          3202       Kevin Durant 21     
+#>  7   2024           2 pointsPerGame PTS          3136193    Devin Booker 21     
+#>  8   2024           2 pointsPerGame PTS          4065648    Jayson Tatum 2      
+#>  9   2024           2 pointsPerGame PTS          3908809    Donovan Mit… 5      
+#> 10   2024           2 pointsPerGame PTS          4066259    De'Aaron Fox 23     
 #> # ℹ 390 more rows
 #> # ℹ 4 more variables: team_abbrev <chr>, value <dbl>, rank <int>,
 #> #   display_value <chr>

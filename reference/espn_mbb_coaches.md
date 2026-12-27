@@ -1,8 +1,8 @@
-# **Get ESPN Women's College Basketball Coaches**
+# **Get ESPN Men's College Basketball Coaches**
 
-**Get ESPN Women's College Basketball Coaches**
+**Get ESPN Men's College Basketball Coaches**
 
-**Get ESPN Women's College Basketball Coaches**
+**Get ESPN Men's College Basketball Coaches**
 
 **Get ESPN NBA Coaches**
 
@@ -35,27 +35,33 @@ espn_nba_coaches(season = most_recent_nba_season(), ...)
 
 A `hoopR_data` tibble with one row per coach.
 
-|            |           |                                   |
-|------------|-----------|-----------------------------------|
-| col_name   | types     | description                       |
-| coach_id   | character | ESPN id of the coach.             |
-| first_name | character | Player's first name.              |
-| last_name  | character | Player's last name.               |
-| full_name  | character | Player's full name.               |
-| experience | integer   | Years of professional experience. |
-| team_id    | character | Unique team identifier.           |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| coach_id | character | ESPN id of the coach. |
+| first_name | character | First name of the coach. |
+| last_name | character | Last name of the coach. |
+| full_name | character | First and last name of the coach. |
+| experience | integer | Years of experience as a head coach; `NA` for most college and WNBA coaches. |
+| team_id | character | ESPN id of the team the coach led in `season`; `NA` when the coach led none. |
 
 A `hoopR_data` tibble with one row per coach.
 
-|            |           |                                   |
-|------------|-----------|-----------------------------------|
-| col_name   | types     | description                       |
-| coach_id   | character | ESPN id of the coach.             |
-| first_name | character | Player's first name.              |
-| last_name  | character | Player's last name.               |
-| full_name  | character | Player's full name.               |
-| experience | integer   | Years of professional experience. |
-| team_id    | character | Unique team identifier.           |
+|  |  |  |
+|----|----|----|
+| col_name | types | description |
+| coach_id | character | ESPN id of the coach. |
+| first_name | character | First name of the coach. |
+| last_name | character | Last name of the coach. |
+| full_name | character | First and last name of the coach. |
+| experience | integer | Years of experience as a head coach; `NA` for most college and WNBA coaches. |
+| team_id | character | ESPN id of the team the coach led in `season`; `NA` when the coach led none. |
+
+## Details
+
+ESPN lists today's head coaches whatever the `season`; `team_id` and
+`experience` are those of the season asked for. Each coach is a request
+of its own, ten at a time.
 
 ## See also
 
@@ -75,39 +81,39 @@ Saiem Gilani
 # \donttest{
   espn_mbb_coaches(season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Coaches from ESPN.com ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 22:49:39 UTC
-#> # A tibble: 372 × 6
-#>    coach_id first_name last_name full_name experience team_id
-#>    <chr>    <chr>      <chr>     <chr>          <int> <chr>  
-#>  1 32116    NA         NA        NA                NA NA     
-#>  2 71345    NA         NA        NA                NA NA     
-#>  3 6256     NA         NA        NA                NA NA     
-#>  4 71288    NA         NA        NA                NA NA     
-#>  5 71389    NA         NA        NA                NA NA     
-#>  6 4811732  NA         NA        NA                NA NA     
-#>  7 5215295  NA         NA        NA                NA NA     
-#>  8 71647    NA         NA        NA                NA NA     
-#>  9 4207405  NA         NA        NA                NA NA     
-#> 10 71359    NA         NA        NA                NA NA     
-#> # ℹ 362 more rows
+#> ℹ Data updated: 2026-12-27 01:23:37 UTC
+#> # A tibble: 371 × 6
+#>    coach_id first_name last_name full_name     experience team_id
+#>    <chr>    <chr>      <chr>     <chr>              <int> <chr>  
+#>  1 32116    Steven     Pearl     Steven Pearl          NA NA     
+#>  2 71345    Andy       Kennedy   Andy Kennedy          NA 5      
+#>  3 6256     Richie     Riley     Richie Riley          NA 6      
+#>  4 71288    John       Calipari  John Calipari         NA 8      
+#>  5 71389    Randy      Bennett   Randy Bennett         12 2608   
+#>  6 4811732  Tommy      Lloyd     Tommy Lloyd           NA 12     
+#>  7 5215295  Mike       DeGeorge  Mike DeGeorge         NA 13     
+#>  8 71647    Mike       Bibby     Mike Bibby            NA 16     
+#>  9 4207405  Brian      Dutcher   Brian Dutcher          0 21     
+#> 10 71359    Tim        Miles     Tim Miles             18 23     
+#> # ℹ 361 more rows
 # }
 # \donttest{
   espn_nba_coaches(season = 2025)
 #> ── ESPN NBA Coaches from ESPN.com ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-26 22:49:40 UTC
+#> ℹ Data updated: 2026-12-27 01:23:38 UTC
 #> # A tibble: 30 × 6
-#>    coach_id first_name last_name full_name experience team_id
-#>    <chr>    <chr>      <chr>     <chr>          <int> <chr>  
-#>  1 52120    NA         NA        NA                NA NA     
-#>  2 2232684  NA         NA        NA                NA NA     
-#>  3 2529241  NA         NA        NA                NA NA     
-#>  4 3233     NA         NA        NA                NA NA     
-#>  5 6809     NA         NA        NA                NA NA     
-#>  6 4391222  NA         NA        NA                NA NA     
-#>  7 3067059  NA         NA        NA                NA NA     
-#>  8 2613478  NA         NA        NA                NA NA     
-#>  9 425      NA         NA        NA                NA NA     
-#> 10 866      NA         NA        NA                NA NA     
+#>    coach_id first_name last_name   full_name        experience team_id
+#>    <chr>    <chr>      <chr>       <chr>                 <int> <chr>  
+#>  1 52120    Quin       Snyder      Quin Snyder              12 1      
+#>  2 2232684  Joe        Mazzulla    Joe Mazzulla              4 2      
+#>  3 2529241  Jamahl     Mosley      Jamahl Mosley             5 19     
+#>  4 3233     Tiago      Splitter    Tiago Splitter            1 NA     
+#>  5 6809     Kenny      Atkinson    Kenny Atkinson            6 5      
+#>  6 4391222  Dusty      May         Dusty May                 0 NA     
+#>  7 3067059  David      Adelman     David Adelman             2 7      
+#>  8 2613478  J.B.       Bickerstaff J.B. Bickerstaff         10 8      
+#>  9 425      Steve      Kerr        Steve Kerr               12 9      
+#> 10 866      Ime        Udoka       Ime Udoka                 4 10     
 #> # ℹ 20 more rows
 # }
 ```
