@@ -89,9 +89,9 @@
     links <- c(links, vapply(raw[["items"]], function(item) {
       as.character(item[["$ref"]] %||% NA_character_)
     }, character(1)))
+    links <- unique(links[!is.na(links)]) # ESPN repeats one college coach
     page <- page + 1L
   }
-  links <- unique(links[!is.na(links)]) # ESPN repeats one college coach
   links[seq_len(min(length(links), limit))]
 }
 
@@ -107,7 +107,7 @@
       reqs[todo], on_error = "continue", max_active = 10, progress = FALSE
     )
     passing <- vapply(answers[todo], function(answer) {
-      inherits(answer, "error") || httr2::resp_status(answer) %in% c(429L, 500L, 502L, 503L, 504L)
+      inherits(answer, "error") || httr2::resp_status(answer) == 429L || httr2::resp_status(answer) >= 500L
     }, logical(1))
     todo <- todo[passing]
     if (length(todo) == 0L || try == max_tries) break
@@ -119,8 +119,7 @@
 # Wait before another try: about 2, then 4 seconds, or as long as ESPN asks (a minute at most).
 .espn_wait <- function(try, answers) {
   asked <- vapply(answers, function(answer) {
-    after <- if (inherits(answer, "error")) NULL else httr2::resp_header(answer, "Retry-After")
-    suppressWarnings(as.numeric(after %||% NA_character_))
+    if (inherits(answer, "error")) NA_real_ else as.numeric(httr2::resp_retry_after(answer))
   }, numeric(1))
   Sys.sleep(min(60, max(stats::runif(1, 0.5, 1.5) * 2^try, asked, na.rm = TRUE)))
 }

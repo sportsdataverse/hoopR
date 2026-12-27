@@ -342,17 +342,48 @@ test_that("a link that fails in passing is tried again, three times in all", {
   asked <- list()
   httr2::local_mocked_responses(function(req) {
     asked[[req$url]] <<- (asked[[req$url]] %||% 0L) + 1L
-    down <- grepl("down", req$url) || (grepl("busy", req$url) && asked[[req$url]] < 3L)
-    httr2::response(if (down) 503L else 200L, url = req$url, headers = "Content-Type: application/json",
-                    body = charToRaw(sprintf('{"name": "%s"}', basename(req$url))))
+    name <- basename(req$url)
+    n <- asked[[req$url]]
+    status <- switch(name, down = 503L, busy = if (n < 3L) 521L else 200L, limited = if (n < 2L) 429L else 200L,
+                     gone = 404L, 200L)
+    httr2::response(status, url = req$url, headers = "Content-Type: application/json",
+                    body = charToRaw(sprintf('{"name": "%s"}', name)))
   })
-  refs <- paste0("http://espn.test/", c("fine", "busy", "down"))
+  # answers in full, a 5xx twice, a 429 once, a 503 every time, and a 404
+  refs <- paste0("http://espn.test/", c("fine", "busy", "limited", "down", "gone"))
   msgs <- capture_messages(found <- .espn_fetch_refs(refs, "venue"))
   # each answer stays with its link
-  expect_identical(.espn_ref_field(found, refs, "name"), c("fine", "busy", NA))
-  expect_identical(unlist(asked, use.names = FALSE), c(1L, 3L, 3L))
+  expect_identical(.espn_ref_field(found, refs, "name"), c("fine", "busy", "limited", NA, NA))
+  expect_identical(unlist(asked[sub("^http:", "https:", refs)], use.names = FALSE), c(1L, 3L, 2L, 3L, 1L))
   expect_identical(waits, 1:2)
   expect_match(paste(msgs, collapse = ""), "HTTP 503")
+  expect_match(paste(msgs, collapse = ""), "HTTP 404")
+})
+
+test_that("a request that gets no answer is tried again", {
+  local_mocked_bindings(.espn_wait = function(try, answers) NULL)
+  rounds <- list()
+  local_mocked_bindings(
+    req_perform_parallel = function(reqs, ...) {
+      rounds[[length(rounds) + 1L]] <<- vapply(reqs, `[[`, "", "url")
+      if (length(rounds) == 1L) return(list(httr2::response(200L), simpleError("connection reset")))
+      list(httr2::response(200L))
+    },
+    .package = "httr2"
+  )
+  answers <- .espn_perform_parallel(lapply(c("https://espn.test/1", "https://espn.test/2"), .build_request))
+  expect_identical(vapply(answers, httr2::resp_status, 1L), c(200L, 200L))
+  expect_identical(rounds, list(c("https://espn.test/1", "https://espn.test/2"), "https://espn.test/2"))
+})
+
+test_that("a limit counts each link once", {
+  local_mocked_bindings(.retry_request = function(url, ...) {
+    page <- if (grepl("page=1$", url)) c(1L, 1L, 2L) else c(3L, 4L, 5L)
+    items <- paste0('{"$ref": "http://espn.test/venues/', page, '"}', collapse = ",")
+    httr2::response(200L, headers = "Content-Type: application/json",
+                    body = charToRaw(sprintf('{"pageCount": 2, "items": [%s]}', items)))
+  })
+  expect_identical(.espn_core_links("https://espn.test/venues", limit = 3), paste0("http://espn.test/venues/", 1:3))
 })
 
 test_that(".espn_wait() waits as long as ESPN asks, a minute at most", {
