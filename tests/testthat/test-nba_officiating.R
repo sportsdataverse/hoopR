@@ -382,6 +382,10 @@ test_that("nba_referee_assignments(): a missing league block is a fetch error, a
               # rows as an object of row objects, not an array of them
               '{"wnba":{"Table":{"rows":{"a":{"game_id":"1"}}},"Table1":{"rows":[]}}}',
               '{"wnba":{"Table":{"rows":[1,2]},"Table1":{"rows":[]}}}',
+              # the no-record block, but with a game in it or without its pair
+              '{"wnba":{"Table":{"rows":[{"game_id":"1022600097"}],"Table1":["rows",[]]}}}',
+              '{"wnba":{"Table":{"rows":[],"Table1":["rows",[{"replaycenter_official":"A Ref"}]]}}}',
+              '{"wnba":{"Table":{"rows":[],"Table1":[]}}}',
               # every replay-center row names its official (sdv-py parity)
               '{"wnba":{"Table":{"rows":[]},"Table1":{"rows":[{}]}}}',
               '{"wnba":{"Table":{"rows":[]},"Table1":{"rows":[{"game_date":"06/13/2026","official":"A Ref"}]}}}',
@@ -409,6 +413,32 @@ test_that("nba_referee_assignments(): a missing league block is a fetch error, a
   out <- nba_referee_assignments("2026-06-13", league = "wnba")
   expect_equal(nrow(out$officials), 0)
   expect_equal(nrow(out$replay_center), 0)
+})
+
+test_that("a league the feed holds nothing on is zero rows, not a fetch error", {
+  # Two real days: the NBA's first in the feed, with nothing on the other two
+  # leagues, and one asked for before its crews were posted.
+  nba_games <- c("2015-12-02" = 9L, "2026-12-27" = 0L)
+  # The schema of a day with games, from the other real capture.
+  full <- .parse_nba_referee_assignments(
+    jsonlite::fromJSON(file.path(fx, "referee_assignments_2026-06-13.json"), simplifyVector = FALSE), "nba"
+  )
+  body <- NULL
+  local_mocked_bindings(.official_nba_get = function(url, params = list(), proxy = NULL) body)
+  for (day in names(nba_games)) {
+    path <- file.path(fx, paste0("referee_assignments_", day, ".json"))
+    body <- paste(readLines(path, warn = FALSE), collapse = "\n")
+    nba <- nba_referee_assignments(day)
+    expect_length(unique(nba$officials$game_id), nba_games[[day]])
+    expect_equal(nrow(nba$officials), 3L * nba_games[[day]], info = day)
+    for (lg in c("gl", "wnba")) {
+      out <- nba_referee_assignments(day, league = lg)
+      for (tbl in c("officials", "replay_center")) {
+        expect_equal(nrow(out[[tbl]]), 0, info = paste(day, lg, tbl))
+        expect_identical(vapply(out[[tbl]], class, ""), vapply(full[[tbl]], class, ""), info = paste(day, lg, tbl))
+      }
+    }
+  }
 })
 
 test_that("replay_center is per date: the real fixture's gl block has no games but one replay row", {

@@ -606,6 +606,13 @@ nba_l2m_games <- function(season, proxy = NULL) {
   official_id = integer(), official_name = character()
 )
 
+# What the feed sends for a league it holds nothing on for a date: `Table1`
+# inside `Table`, as a pair, instead of two empty tables. Seen for the G League
+# and WNBA in 2015-16 and 2016-17, for the days before the feed's first
+# (2015-12-02), for April 2020, and for a date whose crews are not posted yet.
+# As read with simplifyVector = FALSE.
+.ASSIGN_NO_RECORD_BLOCK <- list(Table = list(rows = list(), Table1 = list("rows", list())))
+
 #' Parse a referee-assignments payload (internal)
 #'
 #' @param x list. Result of `jsonlite::fromJSON(path, simplifyVector = FALSE)`
@@ -711,7 +718,10 @@ NULL
 #'   block (`league` only records which block was read), and they can be present
 #'   when the league has no games. A date with no games for the league is not an
 #'   error: `officials` comes back zero-row rather than raising, while
-#'   `replay_center` can still hold that date's replay-center officials.
+#'   `replay_center` can still hold that date's replay-center officials. Both
+#'   tables are zero-row for a league the feed does not cover that far back, and
+#'   for a date whose crews are not posted yet (the league posts them the morning
+#'   of the games).
 #' @section Errors:
 #' Raises a classed condition instead of returning on failure. Both classes
 #' inherit from `hoopR_error`, so one handler can catch either:
@@ -758,8 +768,9 @@ nba_referee_assignments <- function(date, league = "nba", proxy = NULL) {
   body <- .official_nba_get(url, params = list(date = day), proxy = proxy)
   x <- .official_nba_json(body, url, simplifyVector = FALSE, call = call)
   # The feed always carries nba, gl and wnba blocks, each with Table and Table1
-  # (zero rows on a day without games), so a missing block is a changed schema
-  # or an error envelope, not an empty day.
+  # (zero rows on a day without games), or exactly .ASSIGN_NO_RECORD_BLOCK where
+  # it holds nothing. Anything else is a changed schema or an error envelope, not
+  # an empty day.
   block <- if (is.list(x)) x[[league]] else NULL
   # Each table must hold a rows array of row objects: with simplifyVector = FALSE a
   # JSON array is an unnamed list and an object a named one. A null table, missing
@@ -785,9 +796,10 @@ nba_referee_assignments <- function(date, league = "nba", proxy = NULL) {
     v <- r[["replaycenter_official"]]
     length(v) > 0L && !(is.character(v) && length(v) == 1L && (is.na(v) || !nzchar(stringr::str_trim(v))))
   }
-  if (!is.list(block) || !has_rows("Table") || !has_rows("Table1") ||
-      !all(vapply(block[["Table"]][["rows"]], has_gid, logical(1))) ||
-      !all(vapply(block[["Table1"]][["rows"]], has_replay_name, logical(1)))) {
+  if (!identical(block, .ASSIGN_NO_RECORD_BLOCK) &&
+      (!is.list(block) || !has_rows("Table") || !has_rows("Table1") ||
+        !all(vapply(block[["Table"]][["rows"]], has_gid, logical(1))) ||
+        !all(vapply(block[["Table1"]][["rows"]], has_replay_name, logical(1))))) {
     cli::cli_abort(
       "official.nba.com returned a missing or malformed {.val {league}} Table/Table1 block for {.val {day}}",
       class = c("hoopR_fetch_error", "hoopR_error"),

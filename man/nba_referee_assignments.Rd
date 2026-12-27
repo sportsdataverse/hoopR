@@ -63,7 +63,10 @@ tied to a game or a league: the feed can repeat the same rows in every league
 block (\code{league} only records which block was read), and they can be present
 when the league has no games. A date with no games for the league is not an
 error: \code{officials} comes back zero-row rather than raising, while
-\code{replay_center} can still hold that date's replay-center officials.
+\code{replay_center} can still hold that date's replay-center officials. Both
+tables are zero-row for a league the feed does not cover that far back, and
+for a date whose crews are not posted yet (the league posts them the morning
+of the games).
 }
 \description{
 Retrieves referee crew assignments and replay-center officials for every
