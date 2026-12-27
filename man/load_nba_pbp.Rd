@@ -338,9 +338,9 @@ A \code{hoopR_data} tibble with one row per player-game.
   points \tab integer \tab Points scored. \cr
   starter \tab logical \tab TRUE if the player was in the starting lineup; FALSE otherwise. \cr
   ejected \tab logical \tab TRUE if the player was ejected from the game. \cr
-  did_not_play \tab logical \tab TRUE if the player did not appear in the game. \cr
-  reason \tab character \tab Reason. \cr
-  active \tab logical \tab TRUE if the row represents an active record (player / team / season). \cr
+  did_not_play \tab logical \tab TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes, thousands a season from 2006 to 2012. \cr
+  reason \tab character \tab ESPN's reason for not playing, such as an injury (2013 season on). Read it only when \code{did_not_play} is TRUE: ESPN writes COACH'S DECISION for nearly every player who did play. \cr
+  active \tab logical \tab TRUE for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is FALSE. Nobody is marked before the 2002 season. \cr
   athlete_jersey \tab character \tab Athlete jersey number. \cr
   athlete_short_name \tab character \tab Athlete short display name. \cr
   athlete_headshot_href \tab character \tab Athlete headshot image URL. \cr

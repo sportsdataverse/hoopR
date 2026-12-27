@@ -18,8 +18,8 @@
 #' [nba_boxscoredefensivev2()], [nba_boxscorefourfactorsv2()],
 #' [nba_boxscorematchups()], [nba_boxscoremiscv2()],
 #' [nba_boxscoreplayertrackv2()], [nba_boxscorescoringv2()],
-#' [nba_boxscoresimilarityscore()], [nba_boxscoresummaryv2()],
-#' [nba_boxscoreusagev2()], [nba_hustlestatsboxscore()].
+#' [nba_boxscoresummaryv2()], [nba_boxscoreusagev2()],
+#' [nba_hustlestatsboxscore()].
 #'
 #' ## **Boxscores (V3)**
 #'

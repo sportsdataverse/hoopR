@@ -209,7 +209,7 @@ A \code{hoopR_data} tibble with one row per coach-team-season.
   first_name \tab character \tab Coach's first name. \cr
   last_name \tab character \tab Coach's last name. \cr
   coach_name \tab character \tab Coach's full name. \cr
-  is_assistant \tab integer \tab Whether the coach is an assistant coach (1) or head coach (0). \cr
+  is_assistant \tab integer \tab Staff-role code: 1 head coach, 2 assistant coach (0 in 1996-97 to 1998-99). Higher codes include other coaches (15 interim head coach, 9 associate head coach) and trainers, so filter on \code{coach_type}, which names the role. \cr
   coach_type \tab character \tab Coaching role (e.g. 'Head Coach', 'Assistant Coach'). \cr
   sort_sequence \tab integer \tab Display sort order within the coaching staff. \cr
   sub_sort_sequence \tab integer \tab Secondary display sort order within the coaching staff. \cr
@@ -656,6 +656,12 @@ NBA Stats API. One row per coach-team-season triple. Backed by the
 \code{hoopR-nba-stats-data} pipeline that reads raw JSONs from
 \code{hoopR-nba-stats-raw} and publishes csv/parquet/rds artifacts to the
 \code{nba_stats_coaches} release tag.
+
+Each file is the staff list stats.nba.com gave when the season was
+captured. For a finished season that is usually after it ended, so the
+list can hold the next season's hires and leave out a coach replaced
+during the season: \code{seasons = 2020} lists Ime Udoka at Boston, who took
+over for 2021-22. Don't use it to say who coached a season's games.
 
 Loads season-level NBA draft picks scraped from the NBA
 Stats API (\code{drafthistory}-style outputs). One row per pick. Backed by

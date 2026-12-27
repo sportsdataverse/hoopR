@@ -213,8 +213,8 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}, \code{Team}, \code{Play
   points \tab integer \tab Points scored. \cr
   starter \tab logical \tab TRUE if the player was in the starting lineup; FALSE otherwise. \cr
   ejected \tab logical \tab TRUE if the player was ejected from the game. \cr
-  did_not_play \tab logical \tab TRUE if the player did not appear in the game. \cr
-  active \tab logical \tab TRUE if the row represents an active record (player / team / season). \cr
+  did_not_play \tab logical \tab TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes. \cr
+  active \tab logical \tab TRUE for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is FALSE. Reliable from the 2026 season: before it ESPN marks only part of the games (to 2013) or none. \cr
   athlete_jersey \tab character \tab Athlete jersey number. \cr
   athlete_short_name \tab character \tab Athlete short display name. \cr
   athlete_headshot_href \tab character \tab Athlete headshot image URL. \cr
@@ -416,8 +416,8 @@ A named list of \code{hoopR_data} tibbles: \code{Player}.
   points \tab integer \tab Points scored. \cr
   starter \tab logical \tab TRUE if the player was in the starting lineup; FALSE otherwise. \cr
   ejected \tab logical \tab TRUE if the player was ejected from the game. \cr
-  did_not_play \tab logical \tab TRUE if the player did not appear in the game. \cr
-  active \tab logical \tab TRUE if the row represents an active record (player / team / season). \cr
+  did_not_play \tab logical \tab TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes. \cr
+  active \tab logical \tab TRUE for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is FALSE. Reliable from the 2026 season: before it ESPN marks only part of the games (to 2013) or none. \cr
   athlete_jersey \tab character \tab Athlete jersey number. \cr
   athlete_short_name \tab character \tab Athlete short display name. \cr
   athlete_headshot_href \tab character \tab Athlete headshot image URL. \cr
@@ -484,7 +484,7 @@ A \code{hoopR_data} tibble with one row per athlete on a game roster.
   experience_years \tab integer \tab Experience years. \cr
   experience_display_value \tab character \tab Experience display value. \cr
   experience_abbreviation \tab character \tab Experience abbreviation. \cr
-  active \tab logical \tab TRUE if the row represents an active record (player / team / season). \cr
+  active \tab logical \tab TRUE when ESPN lists the player as active today: it comes from the player's current profile, not from this game. \cr
   draft_display_text \tab character \tab Draft display text. \cr
   draft_round \tab integer \tab Round of the draft selection. \cr
   draft_year \tab integer \tab Draft year (4-digit). \cr
@@ -495,7 +495,7 @@ A \code{hoopR_data} tibble with one row per athlete on a game roster.
   status_abbreviation \tab character \tab Status abbreviation. \cr
   starter \tab logical \tab TRUE if the player was in the starting lineup; FALSE otherwise. \cr
   valid \tab logical \tab Valid. \cr
-  did_not_play \tab logical \tab TRUE if the player did not appear in the game. \cr
+  did_not_play \tab logical \tab TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes. \cr
   display_name \tab character \tab Display name. \cr
   ejected \tab logical \tab TRUE if the player was ejected from the game. \cr
   team_id \tab integer \tab Unique team identifier. \cr
@@ -773,9 +773,9 @@ A named list of \code{hoopR_data} tibbles: \code{Plays}, \code{Team}, \code{Play
   points \tab integer \tab Points scored. \cr
   starter \tab logical \tab TRUE if the player was in the starting lineup; FALSE otherwise. \cr
   ejected \tab logical \tab TRUE if the player was ejected from the game. \cr
-  did_not_play \tab logical \tab TRUE if the player did not appear in the game. \cr
-  reason \tab character \tab Reason. \cr
-  active \tab logical \tab TRUE if the row represents an active record (player / team / season). \cr
+  did_not_play \tab logical \tab TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes, thousands a season from 2006 to 2012. \cr
+  reason \tab character \tab ESPN's reason for not playing, such as an injury (2013 season on). Read it only when \code{did_not_play} is TRUE: ESPN writes COACH'S DECISION for nearly every player who did play. \cr
+  active \tab logical \tab TRUE for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is FALSE. Nobody is marked before the 2002 season. \cr
   athlete_jersey \tab character \tab Athlete jersey number. \cr
   athlete_short_name \tab character \tab Athlete short display name. \cr
   athlete_headshot_href \tab character \tab Athlete headshot image URL. \cr
@@ -987,9 +987,9 @@ A named list of \code{hoopR_data} tibbles: \code{Player}.
   points \tab integer \tab Points scored. \cr
   starter \tab logical \tab TRUE if the player was in the starting lineup; FALSE otherwise. \cr
   ejected \tab logical \tab TRUE if the player was ejected from the game. \cr
-  did_not_play \tab logical \tab TRUE if the player did not appear in the game. \cr
-  reason \tab character \tab Reason. \cr
-  active \tab logical \tab TRUE if the row represents an active record (player / team / season). \cr
+  did_not_play \tab logical \tab TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes, thousands a season from 2006 to 2012. \cr
+  reason \tab character \tab ESPN's reason for not playing, such as an injury (2013 season on). Read it only when \code{did_not_play} is TRUE: ESPN writes COACH'S DECISION for nearly every player who did play. \cr
+  active \tab logical \tab TRUE for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is FALSE. Nobody is marked before the 2002 season. \cr
   athlete_jersey \tab character \tab Athlete jersey number. \cr
   athlete_short_name \tab character \tab Athlete short display name. \cr
   athlete_headshot_href \tab character \tab Athlete headshot image URL. \cr
@@ -1052,7 +1052,7 @@ A \code{hoopR_data} tibble with one row per athlete on a game roster.
   position_leaf \tab logical \tab Position leaf. \cr
   linked \tab logical \tab TRUE if the record is linked to a related entity. \cr
   years \tab integer \tab Years. \cr
-  active \tab logical \tab TRUE if the row represents an active record (player / team / season). \cr
+  active \tab logical \tab TRUE when ESPN lists the player as active today: it comes from the player's current profile, not from this game. \cr
   contract_bird_status \tab integer \tab Contract bird status. \cr
   contract_active \tab logical \tab Contract active. \cr
   contract_active_1 \tab logical \tab Contract active 1. \cr
@@ -1080,9 +1080,9 @@ A \code{hoopR_data} tibble with one row per athlete on a game roster.
   status_abbreviation \tab character \tab Status abbreviation. \cr
   starter \tab logical \tab TRUE if the player was in the starting lineup; FALSE otherwise. \cr
   valid \tab logical \tab Valid. \cr
-  did_not_play \tab logical \tab TRUE if the player did not appear in the game. \cr
+  did_not_play \tab logical \tab TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes, thousands a season from 2006 to 2012. \cr
   display_name \tab character \tab Display name. \cr
-  reason \tab character \tab Reason. \cr
+  reason \tab character \tab ESPN's reason for not playing, such as an injury (2013 season on). Read it only when \code{did_not_play} is TRUE: ESPN writes COACH'S DECISION for nearly every player who did play. \cr
   ejected \tab logical \tab TRUE if the player was ejected from the game. \cr
   team_id \tab integer \tab Unique team identifier. \cr
   team_guid \tab character \tab ESPN team GUID. \cr

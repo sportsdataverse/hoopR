@@ -32,15 +32,21 @@ Returns a logical value (TRUE/FALSE)
 }
 \description{
 \code{update_mbb_db()} updates or creates a database with \code{hoopR}
-play by play data of all completed and available games since 2006.
+play by play data of all completed and available games since 2003 (the 2004
+and 2005 seasons were never published).
 }
 \details{
 This function creates and updates a data table with the name \code{tblname}
 within a SQLite database (other drivers via \code{db_connection}) located in
 \code{dbdir} and named \code{dbname}.
 The data table combines all play by play data for every available game back
-to the 2006 season and adds the most recent completed games as soon as they
+to the 2003 season and adds the most recent completed games as soon as they
 are available for \code{hoopR}.
+
+A new table downloads every published season (more than 1 GB; the table takes about 17 GB),
+and writes one season at a time. On an existing table, each season that lacks a
+published game is downloaded again and replaced; a season whose download fails
+keeps its rows, with a warning.
 
 The argument \code{force_rebuild} is of hybrid type. It can rebuild the play
 by play data table either for the whole hoopR era (with \code{force_rebuild = TRUE})

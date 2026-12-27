@@ -7,7 +7,6 @@
 \alias{nba_homepageleaders}
 \alias{nba_homepagev2}
 \alias{nba_leaderstiles}
-\alias{nba_defensehub}
 \alias{nba_leagueleaders}
 \alias{nba_dunkscoreleaders}
 \alias{nba_gravityleaders}
@@ -72,16 +71,6 @@ nba_leaderstiles(
   season = year_to_season(most_recent_nba_season() - 2),
   season_type = "Regular Season",
   stat = "PTS",
-  ...
-)
-
-nba_defensehub(
-  league_id = "00",
-  game_scope = "Season",
-  player_or_team = "Team",
-  player_scope = "All Players",
-  season = year_to_season(most_recent_nba_season() - 2),
-  season_type = "Regular Season",
   ...
 )
 
@@ -599,9 +588,6 @@ Same columns as the \strong{LeadersTiles} table above.
 
 Same columns as the \strong{AllTimeSeasonHigh} table above.
 
-Returns a named list of data frames: DefenseHubStat1, DefenseHubStat10, DefenseHubStat2, DefenseHubStat3, DefenseHubStat4, DefenseHubStat5, DefenseHubStat6,
-DefenseHubStat7, DefenseHubStat8, DefenseHubStat9
-
 A named list of tibbles: \code{LeagueLeaders}.
 
 \strong{LeagueLeaders}
@@ -969,13 +955,6 @@ Use \code{nba_leagueleaders()} instead.
 NBA Stats no longer returns stable data for this endpoint.
 This function is deprecated and now errors when called.
 Use \code{nba_leagueleaders()} instead.
-
-\code{nba_defensehub()}: \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
-
-stats.nba.com answers \code{defensehub} with HTTP 500 for every parameter set tried
-(2026-11-24 and 2026-11-25, residential IP; nba_api lists it as not working), so
-\code{nba_defensehub()} now errors when called. Use \code{nba_leagueleaders()} for the
-league leaders by stat.
 }
 \details{
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_alltimeleadersgrids(league_id = '00')
@@ -998,10 +977,6 @@ league leaders by stat.
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_leaderstiles(league_id = '00', player_or_team = "Player")
  nba_leaderstiles(league_id = '00', player_or_team = "Team")
-}\if{html}{\out{</div>}}
-
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{ nba_defensehub(league_id = '00', player_or_team = "Player")
- nba_defensehub(league_id = '00', player_or_team = "Team")
 }\if{html}{\out{</div>}}
 
 \href{https://www.nba.com/stats/leaders}{League Leaders}

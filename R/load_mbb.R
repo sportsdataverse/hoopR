@@ -68,14 +68,10 @@ load_mbb_pbp <- function(
     in_db <- FALSE
   }
 
-  url_for <- function(seasons) paste0(
-    "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_pbp/play_by_play_",
-    seasons, ".rds"
-  )
-  seasons <- .loader_seasons(seasons, 2003, most_recent_mbb_season(), gaps = 2004:2005, fn = "load_mbb_pbp", url_for = url_for, default = missing(seasons), parquet = TRUE)
+  seasons <- .mbb_pbp_seasons(seasons, default = missing(seasons))
 
   # pbp_from_url() appends .parquet or .rds itself
-  urls <- sub("\\.rds$", "", url_for(seasons))
+  urls <- sub("\\.rds$", "", .mbb_pbp_url(seasons))
 
   p <- NULL
   if (is_installed("progressr")) {
@@ -85,13 +81,23 @@ load_mbb_pbp <- function(
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
-    .db_add_play_id(dbConnection, tablename)
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    .db_append_pbp(dbConnection, tablename, out, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")
   }
   out
+}
+
+.mbb_pbp_url <- function(seasons) {
+  paste0("https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_pbp/play_by_play_", seasons, ".rds")
+}
+
+# The play-by-play seasons the release publishes (`TRUE`), or `seasons` checked
+# against them.
+.mbb_pbp_seasons <- function(seasons = TRUE, default = FALSE) {
+  .loader_seasons(seasons, 2003, most_recent_mbb_season(), gaps = 2004:2005,
+                  fn = "load_mbb_pbp", url_for = .mbb_pbp_url, default = default, parquet = TRUE)
 }
 
 #' @title
@@ -257,10 +263,11 @@ load_mbb_schedule <- function(
   out
 }
 
-# load games file
-.mbb_games_index_url <- "https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/mbb/mbb_games_in_data_repo.csv"
-load_mbb_games <- function(strict = FALSE) {
-  .release_csv_from_url(.mbb_games_index_url, strict = strict)
+# Every game with published play-by-play (see .pbp_games_index()).
+load_mbb_games <- function(seasons = .mbb_pbp_seasons()) {
+  .pbp_games_index(seasons, function(s) {
+    paste0("https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/mbb_schedule_", s, ".rds")
+  })
 }
 
 #' **Update or create a hoopR MBB play-by-play database**
@@ -270,14 +277,20 @@ NULL
 #' **Update or create a hoopR MBB play-by-play database**
 #' @rdname update_mbb_db
 #' @description `update_mbb_db()` updates or creates a database with `hoopR`
-#' play by play data of all completed and available games since 2006.
+#' play by play data of all completed and available games since 2003 (the 2004
+#' and 2005 seasons were never published).
 #'
 #' @details This function creates and updates a data table with the name `tblname`
 #' within a SQLite database (other drivers via `db_connection`) located in
 #' `dbdir` and named `dbname`.
 #' The data table combines all play by play data for every available game back
-#' to the 2006 season and adds the most recent completed games as soon as they
+#' to the 2003 season and adds the most recent completed games as soon as they
 #' are available for `hoopR`.
+#'
+#' A new table downloads every published season (more than 1 GB; the table takes about 17 GB),
+#' and writes one season at a time. On an existing table, each season that lacks a
+#' published game is downloaded again and replaced; a season whose download fails
+#' keeps its rows, with a warning.
 #'
 #' The argument `force_rebuild` is of hybrid type. It can rebuild the play
 #' by play data table either for the whole hoopR era (with `force_rebuild = TRUE`)
@@ -360,48 +373,9 @@ update_mbb_db <- function(
     connection <- db_connection
   }
 
-  # create db if it doesn't exist or user forces rebuild
-  if (!DBI::dbExistsTable(connection, tblname)) {
-    build_mbb_db(tblname, connection, rebuild = "NEW")
-  } else if (
-    DBI::dbExistsTable(connection, tblname) & all(force_rebuild != FALSE)
-  ) {
-    build_mbb_db(tblname, connection, rebuild = force_rebuild)
-  }
-
-  user_message("Checking for missing completed games...", "todo")
-  completed_games <- load_mbb_games() %>%
-    # completed games since 2006, excluding the broken games
-    dplyr::filter(.data$season >= 2006) %>%
-    dplyr::pull("game_id")
-
-  # function below
-  missing <- get_missing_mbb_games(completed_games, connection, tblname)
-
-  # rebuild db if number of missing games is too large
-  if (length(missing) > 16) {
-    # limit set to >16 to make sure this doesn't get triggered on gameday (e.g. week 17)
-    # message("The number of missing games is so large that rebuilding the database is more efficient.")
-    build_mbb_db(
-      tblname,
-      connection,
-      show_message = FALSE,
-      rebuild = as.numeric(unique(stringr::str_sub(missing, 1, 4)))
-    )
-    missing <- get_missing_mbb_games(completed_games, connection, tblname)
-  }
-
-  # # if there's missing games, scrape and write to db
-  # if (length(missing) > 0) {
-  #   new_pbp <- build_hoopR_pbp(missing, rules = FALSE)
-  #
-  #   if (nrow(new_pbp) == 0) {
-  #     user_message("Raw data of new games are not yet ready. Please try again in about 10 minutes.", "oops")
-  #   } else {
-  #     user_message("Appending new data to database...", "todo")
-  #     DBI::dbWriteTable(connection, tblname, new_pbp, append = TRUE)
-  #   }
-  # }
+  # Read in full before anything is changed.
+  games <- load_mbb_games()
+  .update_pbp_table(connection, tblname, force_rebuild, games, load_pbp = function(s) load_mbb_pbp(s))
 
   message_completed("Database update completed", in_builder = TRUE)
   cli::cli_alert_info(
@@ -409,103 +383,6 @@ update_mbb_db <- function(
   )
   # rule_footer("DONE")
   invisible(TRUE)
-}
-
-# this is a helper function to build hoopR database from Scratch
-build_mbb_db <- function(
-    tblname = "hoopR_mbb_pbp",
-    db_conn,
-    rebuild = FALSE,
-    show_message = TRUE) {
-  old <- options(list(stringsAsFactors = FALSE, scipen = 999))
-  on.exit(options(old))
-  # The index decides which seasons are rebuilt after the purge below, so it is
-  # read strictly and before anything is dropped: a partial index would lose
-  # the missing seasons from the user's table.
-  games <- tryCatch(
-    load_mbb_games(strict = TRUE),
-    error = function(e) {
-      cli::cli_abort(c(
-        "{my_time()} | Could not read the games index {.url {(.mbb_games_index_url)}}.",
-        "i" = "Nothing was written to the data table {.val {tblname}}.",
-        "x" = "{conditionMessage(e)}"
-      ), call = NULL)
-    }
-  )
-  valid_seasons <- games %>%
-    dplyr::filter(.data$season >= 2006) %>%
-    dplyr::group_by(.data$season) %>%
-    dplyr::summarise() %>%
-    dplyr::ungroup()
-
-  if (all(rebuild == TRUE)) {
-    cli::cli_ul(
-      "{my_time()} | Purging the complete data table {.val {tblname}} in your connected database..."
-    )
-    DBI::dbRemoveTable(db_conn, tblname)
-    seasons <- valid_seasons %>% dplyr::pull("season")
-    cli::cli_ul(
-      "{my_time()} | Starting download of {length(seasons)} seasons between {min(seasons)} and {max(seasons)}..."
-    )
-  } else if (is.numeric(rebuild) & all(rebuild %in% valid_seasons$season)) {
-    string <- paste0(rebuild, collapse = ", ")
-    if (show_message) {
-      cli::cli_ul(
-        "{my_time()} | Purging {string} season(s) from the data table {.val {tblname}} in your connected database..."
-      )
-    }
-    DBI::dbExecute(
-      db_conn,
-      paste0(
-        "DELETE FROM ", DBI::dbQuoteIdentifier(db_conn, tblname),
-        " WHERE season IN (",
-        paste(rep("?", length(rebuild)), collapse = ", "),
-        ")"
-      ),
-      params = as.list(rebuild)
-    )
-    seasons <- valid_seasons %>%
-      dplyr::filter(.data$season %in% rebuild) %>%
-      dplyr::pull("season")
-    cli::cli_ul(
-      "{my_time()} | Starting download of the {string} season(s)..."
-    )
-  } else if (all(rebuild == "NEW")) {
-    cli::cli_alert_info(
-      "{my_time()} | Can't find the data table {.val {tblname}} in your database. Will load the play by play data from scratch."
-    )
-    seasons <- valid_seasons %>% dplyr::pull("season")
-    cli::cli_ul(
-      "{my_time()} | Starting download of {length(seasons)} seasons between {min(seasons)} and {max(seasons)}..."
-    )
-  } else {
-    seasons <- NULL
-    cli::cli_alert_danger(
-      "{my_time()} | At least one invalid value passed to argument {.code force_rebuild}. Please try again with valid input."
-    )
-  }
-
-  if (!is.null(seasons)) {
-    # this function lives in R/utils.R
-    load_mbb_pbp(seasons, dbConnection = db_conn, tablename = tblname)
-  }
-}
-
-# this is a helper function to check a list of completed games
-# against the games that exist in a database connection
-get_missing_mbb_games <- function(completed_games, dbConnection, tablename) {
-  # Plain DBI: dplyr::tbl() on a connection needs dbplyr, which hoopR does not declare.
-  db_ids <- DBI::dbGetQuery(
-    dbConnection,
-    paste0("SELECT DISTINCT game_id FROM ", DBI::dbQuoteIdentifier(dbConnection, tablename))
-  )[["game_id"]]
-
-  need_scrape <- completed_games[!completed_games %in% db_ids]
-
-  cli::cli_alert_info(
-    "{my_time()} | You have {length(db_ids)} games and are missing {length(need_scrape)}."
-  )
-  return(need_scrape)
 }
 
 #' @title
