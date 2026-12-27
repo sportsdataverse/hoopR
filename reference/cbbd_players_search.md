@@ -45,7 +45,7 @@ article.
 ``` r
 # \donttest{
   try(cbbd_players_search(search_term = "Flagg"))
-#> ✖ 2026-12-27 01:22:58.778116: Invalid arguments or no matching players available!
+#> ✖ 2026-12-27 03:24:23.729867: Invalid arguments or no matching players available!
 #> ✖ Args: search_term = "Flagg", season = NULL, team = NULL, position = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows

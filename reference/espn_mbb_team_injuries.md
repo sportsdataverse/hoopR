@@ -93,11 +93,12 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_injuries(team_id = "13")
 #> ── ESPN NBA Team Injury Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:24:33 UTC
-#> # A tibble: 1 × 11
+#> ℹ Data updated: 2026-12-27 03:25:41 UTC
+#> # A tibble: 2 × 11
 #>   team_id athlete_id athlete_name position status   date  type  side  returns_at
 #>   <chr>   <chr>      <chr>        <chr>    <chr>    <chr> <chr> <chr> <chr>     
-#> 1 13      3945274    Luka Doncic  G        Day-To-… 2026… Quad… Right 2026-12-27
+#> 1 13      5113969    Cameron Carr G        Day-To-… 2026… Hip   Right 2026-12-27
+#> 2 13      3945274    Luka Doncic  G        Day-To-… 2026… Quad… Right 2026-12-27
 #> # ℹ 2 more variables: short_comment <chr>, long_comment <chr>
 # }
 ```

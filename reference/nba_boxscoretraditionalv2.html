@@ -18,16 +18,7 @@ Use nba_boxscoreusagev3() instead.
 
 NBA Stats no longer returns stable data for this V2 endpoint.
 This function is deprecated and now errors when called.
-Use nba_boxscoreplayertrackv3() instead.
-nba_boxscoresimilarityscore():
-stats.nba.com answers boxscoresimilarityscore with HTTP 400 for every parameter set tried: it rejects
-every Person1Season / Person2Season value, a year or a season string
-(2026-11-24 and 2026-11-25, residential IP; nba_api dropped it in v1.6.0), so
-nba_boxscoresimilarityscore() now errors when called. There is no replacement.
-nba_glalumboxscoresimilarityscore():
-stats.nba.com answers glalumboxscoresimilarityscore with HTTP 500 for every parameter set tried
-(2026-11-24 and 2026-11-25, residential IP; nba_api lists it as not working), so
-nba_glalumboxscoresimilarityscore() now errors when called. There is no replacement."><meta property="og:description" content="
+Use nba_boxscoreplayertrackv3() instead."><meta property="og:description" content="
 NBA Stats no longer returns stable data for this V2 endpoint.
 This function is deprecated and now errors when called.
 Use nba_boxscorefourfactorsv3() instead.
@@ -46,16 +37,7 @@ Use nba_boxscoreusagev3() instead.
 
 NBA Stats no longer returns stable data for this V2 endpoint.
 This function is deprecated and now errors when called.
-Use nba_boxscoreplayertrackv3() instead.
-nba_boxscoresimilarityscore():
-stats.nba.com answers boxscoresimilarityscore with HTTP 400 for every parameter set tried: it rejects
-every Person1Season / Person2Season value, a year or a season string
-(2026-11-24 and 2026-11-25, residential IP; nba_api dropped it in v1.6.0), so
-nba_boxscoresimilarityscore() now errors when called. There is no replacement.
-nba_glalumboxscoresimilarityscore():
-stats.nba.com answers glalumboxscoresimilarityscore with HTTP 500 for every parameter set tried
-(2026-11-24 and 2026-11-25, residential IP; nba_api lists it as not working), so
-nba_glalumboxscoresimilarityscore() now errors when called. There is no replacement."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/themes/hoopR_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-rWaW68xCPlDZZOQfwjPGF.js"></script><script>
+Use nba_boxscoreplayertrackv3() instead."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/themes/hoopR_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-rWaW68xCPlDZZOQfwjPGF.js"></script><script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
 </script></head><body>
@@ -194,15 +176,6 @@ Use <code><a href="nba_boxscoretraditionalv3.html">nba_boxscoreusagev3()</a></co
 <p>NBA Stats no longer returns stable data for this V2 endpoint.
 This function is deprecated and now errors when called.
 Use <code><a href="nba_boxscoretraditionalv3.html">nba_boxscoreplayertrackv3()</a></code> instead.</p>
-<p><code>nba_boxscoresimilarityscore()</code>: <a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" class="external-link"><img src="figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a></p>
-<p>stats.nba.com answers <code>boxscoresimilarityscore</code> with HTTP 400 for every parameter set tried: it rejects
-every <code>Person1Season</code> / <code>Person2Season</code> value, a year or a season string
-(2026-11-24 and 2026-11-25, residential IP; nba_api dropped it in v1.6.0), so
-<code>nba_boxscoresimilarityscore()</code> now errors when called. There is no replacement.</p>
-<p><code>nba_glalumboxscoresimilarityscore()</code>: <a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" class="external-link"><img src="figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a></p>
-<p>stats.nba.com answers <code>glalumboxscoresimilarityscore</code> with HTTP 500 for every parameter set tried
-(2026-11-24 and 2026-11-25, residential IP; nba_api lists it as not working), so
-<code>nba_glalumboxscoresimilarityscore()</code> now errors when called. There is no replacement.</p>
     </div>
 
     <div class="section level2">
@@ -275,31 +248,7 @@ every <code>Person1Season</code> / <code>Person2Season</code> value, a year or a
 <span></span>
 <span><span class="fu">nba_boxscoreplayertrackv2</span><span class="op">(</span><span class="va">game_id</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">nba_hustlestatsboxscore</span><span class="op">(</span><span class="va">game_id</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">nba_boxscoresimilarityscore</span><span class="op">(</span></span>
-<span>  person_1_id <span class="op">=</span> <span class="st">"202691"</span>,</span>
-<span>  person_1_league_id <span class="op">=</span> <span class="st">"00"</span>,</span>
-<span>  person_1_season <span class="op">=</span> <span class="fu"><a href="most_recent_nba_season.html">most_recent_nba_season</a></span><span class="op">(</span><span class="op">)</span> <span class="op">-</span> <span class="fl">3</span>,</span>
-<span>  person_1_season_type <span class="op">=</span> <span class="st">"Regular Season"</span>,</span>
-<span>  person_2_id <span class="op">=</span> <span class="st">"1626164"</span>,</span>
-<span>  person_2_league_id <span class="op">=</span> <span class="st">"00"</span>,</span>
-<span>  person_2_season <span class="op">=</span> <span class="fu"><a href="most_recent_nba_season.html">most_recent_nba_season</a></span><span class="op">(</span><span class="op">)</span> <span class="op">-</span> <span class="fl">3</span>,</span>
-<span>  person_2_season_type <span class="op">=</span> <span class="st">"Regular Season"</span>,</span>
-<span>  <span class="va">...</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">nba_glalumboxscoresimilarityscore</span><span class="op">(</span></span>
-<span>  <span class="va">person_1_id</span>,</span>
-<span>  <span class="va">person_1_league_id</span>,</span>
-<span>  <span class="va">person_1_season</span>,</span>
-<span>  <span class="va">person_1_season_type</span>,</span>
-<span>  <span class="va">person_2_id</span>,</span>
-<span>  <span class="va">person_2_league_id</span>,</span>
-<span>  <span class="va">person_2_season</span>,</span>
-<span>  <span class="va">person_2_season_type</span>,</span>
-<span>  <span class="va">...</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">nba_hustlestatsboxscore</span><span class="op">(</span><span class="va">game_id</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -332,38 +281,6 @@ every <code>Person1Season</code> / <code>Person2Season</code> value, a year or a
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Additional arguments passed to an underlying function like httr.</p></dd>
-
-
-<dt id="arg-person-id">person_1_id<a class="anchor" aria-label="anchor" href="#arg-person-id"></a></dt>
-<dd><p>person_1_id</p></dd>
-
-
-<dt id="arg-person-league-id">person_1_league_id<a class="anchor" aria-label="anchor" href="#arg-person-league-id"></a></dt>
-<dd><p>person_1_league_id</p></dd>
-
-
-<dt id="arg-person-season">person_1_season<a class="anchor" aria-label="anchor" href="#arg-person-season"></a></dt>
-<dd><p>person_1_season</p></dd>
-
-
-<dt id="arg-person-season-type">person_1_season_type<a class="anchor" aria-label="anchor" href="#arg-person-season-type"></a></dt>
-<dd><p>person_1_season_type</p></dd>
-
-
-<dt id="arg-person-id">person_2_id<a class="anchor" aria-label="anchor" href="#arg-person-id"></a></dt>
-<dd><p>person_2_id</p></dd>
-
-
-<dt id="arg-person-league-id">person_2_league_id<a class="anchor" aria-label="anchor" href="#arg-person-league-id"></a></dt>
-<dd><p>person_2_league_id</p></dd>
-
-
-<dt id="arg-person-season">person_2_season<a class="anchor" aria-label="anchor" href="#arg-person-season"></a></dt>
-<dd><p>person_2_season</p></dd>
-
-
-<dt id="arg-person-season-type">person_2_season_type<a class="anchor" aria-label="anchor" href="#arg-person-season-type"></a></dt>
-<dd><p>person_2_season_type</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -406,9 +323,7 @@ every <code>Person1Season</code> / <code>Person2Season</code> value, a year or a
 <p><strong>HustleStatsAvailable</strong></p>
 <p></p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>LEAGUE_ID</td><td>character</td><td>League identifier ('00' = NBA, '20' = G League, '15' = Summer League).</td></tr><tr><td>TEAM_ID</td><td>character</td><td>Unique team identifier.</td></tr><tr><td>TEAM_ABBREVIATION</td><td>character</td><td>Short team abbreviation (e.g. 'BOS').</td></tr><tr><td>TEAM_CITY</td><td>character</td><td>Team city or region (e.g. 'Boston').</td></tr><tr><td>PTS_PAINT</td><td>character</td><td>Points scored in the paint.</td></tr><tr><td>PTS_2ND_CHANCE</td><td>character</td><td>Second-chance points.</td></tr><tr><td>PTS_FB</td><td>character</td><td>Fast-break points.</td></tr><tr><td>LARGEST_LEAD</td><td>character</td><td>Largest lead during the game.</td></tr><tr><td>LEAD_CHANGES</td><td>character</td><td>Lead changes.</td></tr><tr><td>TIMES_TIED</td><td>character</td><td>Times tied.</td></tr><tr><td>TEAM_TURNOVERS</td><td>character</td><td>Team turnovers (turnovers credited to the team rather than a player).</td></tr><tr><td>TOTAL_TURNOVERS</td><td>character</td><td>Total turnovers (player + team).</td></tr><tr><td>TEAM_REBOUNDS</td><td>character</td><td>Team rebounds (rebounds credited to the team rather than a player).</td></tr><tr><td>PTS_OFF_TO</td><td>character</td><td>Points scored off turnovers.</td></tr></table><p><strong>PlayerStats</strong></p>
 <p></p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>GAME_ID</td><td>character</td><td>Unique game identifier.</td></tr><tr><td>TEAM_ID</td><td>character</td><td>Unique team identifier.</td></tr><tr><td>TEAM_ABBREVIATION</td><td>character</td><td>Short team abbreviation (e.g. 'BOS').</td></tr><tr><td>TEAM_CITY</td><td>character</td><td>Team city or region (e.g. 'Boston').</td></tr><tr><td>PLAYER_ID</td><td>character</td><td>Unique player identifier.</td></tr><tr><td>PLAYER_NAME</td><td>character</td><td>Player name.</td></tr><tr><td>START_POSITION</td><td>character</td><td>Starting position: "G", "F" or "C"; blank for a player who did not start.</td></tr><tr><td>COMMENT</td><td>character</td><td>Player status / inactive reason (e.g. 'DNP - Coach's Decision', 'Inactive').</td></tr><tr><td>MINUTES</td><td>character</td><td>Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2).</td></tr><tr><td>PTS</td><td>character</td><td>Points scored.</td></tr><tr><td>CONTESTED_SHOTS</td><td>character</td><td>Defensively contested shots.</td></tr><tr><td>CONTESTED_SHOTS_2PT</td><td>character</td><td>Contested two-point shots.</td></tr><tr><td>CONTESTED_SHOTS_3PT</td><td>character</td><td>Contested three-point shots.</td></tr><tr><td>DEFLECTIONS</td><td>character</td><td>Defensive deflections.</td></tr><tr><td>CHARGES_DRAWN</td><td>character</td><td>Charges drawn.</td></tr><tr><td>SCREEN_ASSISTS</td><td>character</td><td>Screen assists (resulting in a basket).</td></tr><tr><td>SCREEN_AST_PTS</td><td>character</td><td>Points teammates scored off screen assists.</td></tr><tr><td>OFF_LOOSE_BALLS_RECOVERED</td><td>character</td><td>Loose balls recovered on offense.</td></tr><tr><td>DEF_LOOSE_BALLS_RECOVERED</td><td>character</td><td>Loose balls recovered on defense.</td></tr><tr><td>LOOSE_BALLS_RECOVERED</td><td>character</td><td>Loose balls recovered.</td></tr><tr><td>OFF_BOXOUTS</td><td>character</td><td>Box-outs on offense.</td></tr><tr><td>DEF_BOXOUTS</td><td>character</td><td>Box-outs on defense.</td></tr><tr><td>BOX_OUT_PLAYER_TEAM_REBS</td><td>character</td><td>Box-outs by the player that ended in a rebound for the team.</td></tr><tr><td>BOX_OUT_PLAYER_REBS</td><td>character</td><td>Box-outs by the player that ended in a rebound for the player boxing out.</td></tr><tr><td>BOX_OUTS</td><td>character</td><td>Box-outs executed.</td></tr></table><p><strong>TeamStats</strong></p>
-<p></p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>GAME_ID</td><td>character</td><td>Unique game identifier.</td></tr><tr><td>TEAM_ID</td><td>character</td><td>Unique team identifier.</td></tr><tr><td>TEAM_NAME</td><td>character</td><td>Full team display name (e.g. 'Boston Celtics').</td></tr><tr><td>TEAM_ABBREVIATION</td><td>character</td><td>Short team abbreviation (e.g. 'BOS').</td></tr><tr><td>TEAM_CITY</td><td>character</td><td>Team city or region (e.g. 'Boston').</td></tr><tr><td>MINUTES</td><td>character</td><td>Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2).</td></tr><tr><td>PTS</td><td>character</td><td>Points scored.</td></tr><tr><td>CONTESTED_SHOTS</td><td>character</td><td>Defensively contested shots.</td></tr><tr><td>CONTESTED_SHOTS_2PT</td><td>character</td><td>Contested two-point shots.</td></tr><tr><td>CONTESTED_SHOTS_3PT</td><td>character</td><td>Contested three-point shots.</td></tr><tr><td>DEFLECTIONS</td><td>character</td><td>Defensive deflections.</td></tr><tr><td>CHARGES_DRAWN</td><td>character</td><td>Charges drawn.</td></tr><tr><td>SCREEN_ASSISTS</td><td>character</td><td>Screen assists (resulting in a basket).</td></tr><tr><td>SCREEN_AST_PTS</td><td>character</td><td>Points teammates scored off screen assists.</td></tr><tr><td>OFF_LOOSE_BALLS_RECOVERED</td><td>character</td><td>Loose balls recovered on offense.</td></tr><tr><td>DEF_LOOSE_BALLS_RECOVERED</td><td>character</td><td>Loose balls recovered on defense.</td></tr><tr><td>LOOSE_BALLS_RECOVERED</td><td>character</td><td>Loose balls recovered.</td></tr><tr><td>OFF_BOXOUTS</td><td>character</td><td>Box-outs on offense.</td></tr><tr><td>DEF_BOXOUTS</td><td>character</td><td>Box-outs on defense.</td></tr><tr><td>BOX_OUT_PLAYER_TEAM_REBS</td><td>character</td><td>Box-outs by the team that ended in a rebound for the team.</td></tr><tr><td>BOX_OUT_PLAYER_REBS</td><td>character</td><td>Box-outs by the team that ended in a rebound for the player boxing out.</td></tr><tr><td>BOX_OUTS</td><td>character</td><td>Box-outs executed.</td></tr></table><p>Returns a named list of data frames: BoxScoreSimilarityScores</p>
-<p>Returns a named list of data frames: GLeagueAlumBoxScoreSimilarityScores</p>
-    </div>
+<p></p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>GAME_ID</td><td>character</td><td>Unique game identifier.</td></tr><tr><td>TEAM_ID</td><td>character</td><td>Unique team identifier.</td></tr><tr><td>TEAM_NAME</td><td>character</td><td>Full team display name (e.g. 'Boston Celtics').</td></tr><tr><td>TEAM_ABBREVIATION</td><td>character</td><td>Short team abbreviation (e.g. 'BOS').</td></tr><tr><td>TEAM_CITY</td><td>character</td><td>Team city or region (e.g. 'Boston').</td></tr><tr><td>MINUTES</td><td>character</td><td>Minutes played, formatted MM:SS (V3 PT-duration parsed) or decimal minutes (V2).</td></tr><tr><td>PTS</td><td>character</td><td>Points scored.</td></tr><tr><td>CONTESTED_SHOTS</td><td>character</td><td>Defensively contested shots.</td></tr><tr><td>CONTESTED_SHOTS_2PT</td><td>character</td><td>Contested two-point shots.</td></tr><tr><td>CONTESTED_SHOTS_3PT</td><td>character</td><td>Contested three-point shots.</td></tr><tr><td>DEFLECTIONS</td><td>character</td><td>Defensive deflections.</td></tr><tr><td>CHARGES_DRAWN</td><td>character</td><td>Charges drawn.</td></tr><tr><td>SCREEN_ASSISTS</td><td>character</td><td>Screen assists (resulting in a basket).</td></tr><tr><td>SCREEN_AST_PTS</td><td>character</td><td>Points teammates scored off screen assists.</td></tr><tr><td>OFF_LOOSE_BALLS_RECOVERED</td><td>character</td><td>Loose balls recovered on offense.</td></tr><tr><td>DEF_LOOSE_BALLS_RECOVERED</td><td>character</td><td>Loose balls recovered on defense.</td></tr><tr><td>LOOSE_BALLS_RECOVERED</td><td>character</td><td>Loose balls recovered.</td></tr><tr><td>OFF_BOXOUTS</td><td>character</td><td>Box-outs on offense.</td></tr><tr><td>DEF_BOXOUTS</td><td>character</td><td>Box-outs on defense.</td></tr><tr><td>BOX_OUT_PLAYER_TEAM_REBS</td><td>character</td><td>Box-outs by the team that ended in a rebound for the team.</td></tr><tr><td>BOX_OUT_PLAYER_REBS</td><td>character</td><td>Box-outs by the team that ended in a rebound for the player boxing out.</td></tr><tr><td>BOX_OUTS</td><td>character</td><td>Box-outs executed.</td></tr></table></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p></p><div class="sourceCode r"><pre><code><span> <span class="fu"><a href="../reference/nba_boxscoretraditionalv2.html">nba_boxscoretraditionalv2</a></span><span class="op">(</span>game_id <span class="op">=</span> <span class="st">"0022200021"</span><span class="op">)</span></span></code></pre><p></p></div>
@@ -429,18 +344,6 @@ the wrapper stays exported/active rather than deprecated.</p>
 <p></p><div class="sourceCode r"><pre><code><span> <span class="fu"><a href="../reference/nba_boxscoretraditionalv2.html">nba_boxscorematchups</a></span><span class="op">(</span>game_id <span class="op">=</span> <span class="st">"0022200021"</span><span class="op">)</span></span></code></pre><p></p></div>
 <p></p><div class="sourceCode r"><pre><code><span> <span class="fu"><a href="../reference/nba_boxscoretraditionalv2.html">nba_boxscoreplayertrackv2</a></span><span class="op">(</span>game_id <span class="op">=</span> <span class="st">"0022200021"</span><span class="op">)</span></span></code></pre><p></p></div>
 <p></p><div class="sourceCode r"><pre><code><span> <span class="fu"><a href="../reference/nba_boxscoretraditionalv2.html">nba_hustlestatsboxscore</a></span><span class="op">(</span>game_id <span class="op">=</span> <span class="st">"0022200021"</span><span class="op">)</span></span></code></pre><p></p></div>
-<p></p><div class="sourceCode r"><pre><code><span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/nba_commonallplayers.html">nba_commonallplayers</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">CommonAllPlayers</span></span>
-<span><span class="va">klay</span> <span class="op">&lt;-</span> <span class="va">z</span> <span class="op">%&gt;%</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">DISPLAY_FIRST_LAST</span> <span class="op">==</span> <span class="st">'Klay Thompson'</span><span class="op">)</span></span>
-<span><span class="va">book</span> <span class="op">&lt;-</span> <span class="va">z</span> <span class="op">%&gt;%</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">DISPLAY_FIRST_LAST</span> <span class="op">==</span> <span class="st">'Devin Booker'</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/nba_boxscoretraditionalv2.html">nba_boxscoresimilarityscore</a></span><span class="op">(</span>person_1_id <span class="op">=</span> <span class="va">klay</span><span class="op">$</span><span class="va">PERSON_ID</span>,</span>
-<span>  person_1_league_id <span class="op">=</span> <span class="st">'00'</span>,</span>
-<span>  person_1_season <span class="op">=</span> <span class="fu"><a href="../reference/year_to_season.html">year_to_season</a></span><span class="op">(</span><span class="fu"><a href="../reference/most_recent_nba_season.html">most_recent_nba_season</a></span><span class="op">(</span><span class="op">)</span> <span class="op">-</span> <span class="fl">2</span><span class="op">)</span>,</span>
-<span>  person_1_season_type <span class="op">=</span> <span class="st">'Regular Season'</span>,</span>
-<span>  person_2_id <span class="op">=</span> <span class="va">book</span><span class="op">$</span><span class="va">PERSON_ID</span>,</span>
-<span>  person_2_league_id <span class="op">=</span> <span class="st">'00'</span>,</span>
-<span>  person_2_season <span class="op">=</span> <span class="fu"><a href="../reference/year_to_season.html">year_to_season</a></span><span class="op">(</span><span class="fu"><a href="../reference/most_recent_nba_season.html">most_recent_nba_season</a></span><span class="op">(</span><span class="op">)</span> <span class="op">-</span> <span class="fl">2</span><span class="op">)</span>,</span>
-<span>  person_2_season_type <span class="op">=</span> <span class="st">'Regular Season'</span></span>
-<span><span class="op">)</span></span></code></pre><p></p></div>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

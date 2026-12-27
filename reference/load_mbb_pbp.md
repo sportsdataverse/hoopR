@@ -427,7 +427,7 @@ A `hoopR_data` tibble with one row per player-game.
 | points | integer | Points scored. |
 | starter | logical | TRUE if the player was in the starting lineup; FALSE otherwise. |
 | ejected | logical | TRUE if the player was ejected from the game. |
-| did_not_play | logical | TRUE if the player did not appear in the game. |
+| did_not_play | logical | TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes. |
 | athlete_jersey | character | Athlete jersey number. |
 | athlete_short_name | character | Athlete short display name. |
 | athlete_headshot_href | character | Athlete headshot image URL. |
@@ -452,7 +452,7 @@ A `hoopR_data` tibble with one row per player-game.
 | opponent_team_color | character | Opponent team primary color (hex). |
 | opponent_team_alternate_color | character | Opponent team alternate color (hex). |
 | opponent_team_score | integer | Opponent team's score. |
-| active | logical | TRUE if the row represents an active record (player / team / season). |
+| active | logical | TRUE for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is FALSE. Reliable from the 2026 season: before it ESPN marks only part of the games (to 2013) or none. |
 
 A `hoopR_data` tibble with one row per game.
 

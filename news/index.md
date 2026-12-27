@@ -35,10 +35,10 @@ in full in the sections below.
   The live crosswalk builders
   ([`nba_team_crosswalk()`](https://hoopR.sportsdataverse.org/reference/nba_team_crosswalk.md)
   and friends) still return character NBA Stats ids.
-- [`nba_defensehub()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md),
-  [`nba_boxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv2.md)
+- [`nba_defensehub()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md),
+  [`nba_boxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md)
   and
-  [`nba_glalumboxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv2.md)
+  [`nba_glalumboxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md)
   are defunct and error when called; the stats.nba.com endpoints answer
   HTTP 500 or 400 for every parameter set tried.
 - [`nba_schedule()`](https://hoopR.sportsdataverse.org/reference/nba_schedule.md)
@@ -1217,10 +1217,10 @@ in full in the sections below.
   have no `LastNGames` filter, so the argument is now deprecated and
   warns when supplied.
 
-- [`nba_defensehub()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md),
-  [`nba_boxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv2.md)
+- [`nba_defensehub()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md),
+  [`nba_boxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md)
   and
-  [`nba_glalumboxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv2.md)
+  [`nba_glalumboxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md)
   turned spaces in `player_scope` and the season types into `+` before
   the request encoded them, so stats.nba.com got `All%2BPlayers` and
   `Regular%2BSeason` and answered HTTP 400. They now send the values as
@@ -1231,10 +1231,10 @@ in full in the sections below.
   HTTP 500 and `boxscoresimilarityscore` with HTTP 400, so the three
   wrappers are now defunct (below).
 
-- [`nba_defensehub()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md),
-  [`nba_boxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv2.md)
+- [`nba_defensehub()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md),
+  [`nba_boxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md)
   and
-  [`nba_glalumboxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv2.md)
+  [`nba_glalumboxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md)
   are defunct: they stop in
   [`lifecycle::deprecate_stop()`](https://lifecycle.r-lib.org/reference/deprecate_soft.html)
   before any request. Live calls on 2026-11-24 and 2026-11-25
@@ -1246,7 +1246,10 @@ in full in the sections below.
   nba_api lists the first two as not working and dropped the third in
   v1.6.0. Use
   [`nba_leagueleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
-  for the league leaders by stat.
+  for the league leaders by stat. The three share one help page,
+  [`` ?`hoopR-defunct` ``](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md),
+  without the old return tables and examples.
+  ([\#286](https://github.com/sportsdataverse/hoopR/issues/286))
 
 - [`nba_playerprofilev2()`](https://hoopR.sportsdataverse.org/reference/nba_infographicfanduelplayer.md)
   sends `LeagueID=00` by default, as its help says. It sent an empty
@@ -1630,6 +1633,10 @@ report) raise classed conditions (`hoopR_no_data` / `hoopR_fetch_error`,
 both inheriting `hoopR_error`) instead of returning an empty result,
 mirroring sportsdataverse-py’s `NoDataError`/`AssetFetchError`
 vocabulary.
+[`nba_referee_assignments()`](https://hoopR.sportsdataverse.org/reference/nba_referee_assignments.md)
+returns zero rows for a league the feed holds nothing on that day: the G
+League and WNBA in 2015-16 and 2016-17, or a date whose crews are not
+posted yet.
 
 #### **Release loaders: season floors, play ids, join ids**
 
@@ -1735,25 +1742,33 @@ vocabulary.
   (a larger `options(timeout)` is kept, and the option is restored
   afterwards) and retry a failed download twice. A 404 is not retried.
   If a file still fails, the warning names its URL and says the result
-  is incomplete; the seasons that loaded are still returned. The
-  games-index csv files behind
-  [`update_mbb_db()`](https://hoopR.sportsdataverse.org/reference/update_mbb_db.md)
+  is incomplete; the seasons that loaded are still returned.
+- [`update_mbb_db()`](https://hoopR.sportsdataverse.org/reference/update_mbb_db.md)
   and
   [`update_nba_db()`](https://hoopR.sportsdataverse.org/reference/update_nba_db.md)
-  are now read the same way.
-- `update_mbb_db(force_rebuild = TRUE)` /
-  `update_nba_db(force_rebuild = TRUE)` no longer lose seasons when the
-  games index reads only partly. The index decides which seasons are
-  rebuilt after the table is dropped, but
-  [`data.table::fread()`](https://rdrr.io/pkg/data.table/man/fread.html)
-  can stop early on a malformed row and return the rows before it with
-  only a warning, and with `options(download.file.method = "curl")` it
-  fetched the url through curl, which ignores R’s `timeout` and saves an
-  HTTP 503 error page as the csv. The index is now downloaded with
-  libcurl to a temporary file and read from there, a `fread()` warning
-  on it is an error (not retried: the file is the same on every try),
-  and the rebuild stops with an error naming the index url before
-  anything is dropped, leaving the table unchanged.
+  build from the published releases. They took their seasons from two
+  old lists of games, so a new men’s college table held 2006-2010, 2022
+  and 2023 only and a new NBA table stopped at 2023. A new table now
+  holds every published season: 2003 and 2006 onward for men’s college,
+  2002 onward for the NBA.
+- [`update_mbb_db()`](https://hoopR.sportsdataverse.org/reference/update_mbb_db.md)
+  and
+  [`update_nba_db()`](https://hoopR.sportsdataverse.org/reference/update_nba_db.md)
+  bring an existing table up to date. The check for missing games read
+  the first four digits of a game id as its season, so it never added
+  anything. Each season that lacks a published game is now downloaded
+  again and replaced. The first run on a table built before this release
+  adds every season it lacks, more than 1 GB of downloads for men’s
+  college.
+- The same two functions write one season at a time, since the full
+  men’s college table (33 million plays, about 17 GB) does not fit in
+  memory, and they,
+  [`load_mbb_pbp()`](https://hoopR.sportsdataverse.org/reference/load_mbb_pbp.md)
+  and
+  [`load_nba_pbp()`](https://hoopR.sportsdataverse.org/reference/load_nba_pbp.md)
+  add the columns an existing table lacks. A season’s old rows go only
+  once its new ones are downloaded, and nothing is changed when a
+  schedule cannot be read.
 - A column no row of a season’s release file fills now has its
   documented type instead of the class the file stored it as. The
   draft-combine loaders (`load_nba_stats_draft_combine_*()`) returned
@@ -1792,9 +1807,9 @@ vocabulary.
   they called
   [`dplyr::tbl()`](https://dplyr.tidyverse.org/reference/tbl.html),
   which needs dbplyr, a package hoopR does not declare.
-- data.table must now be 1.15.0 or later (was 1.14.0): the release csv
-  reads pass the url as `fread(file =)`, which downloads urls only from
-  1.15.0 on.
+- data.table must now be 1.15.0 or later (was 1.14.0), the first version
+  whose `fread(file =)` downloads a url, as `csv_from_url(file = )` may
+  be asked to.
 - Imports trimmed so `R CMD check` no longer notes too many non-default
   packages. glmnet and Matrix moved to Suggests:
   [`nba_rapm()`](https://hoopR.sportsdataverse.org/reference/nba_rapm.md)
@@ -1830,6 +1845,18 @@ vocabulary.
 
 #### **Documentation**
 
+- [`load_nba_stats_coaches()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_coaches.md)
+  says when each staff list was taken: usually after the season, so it
+  can hold the next season’s hires. `is_assistant` is documented as the
+  role code it is, with `coach_type` the column to filter on.
+- The ESPN NBA and men’s college box score and game roster functions say
+  what `active`, `did_not_play` and `reason` hold. In a box score
+  `active` marks who was on the floor at the end, not who was active for
+  the game; in
+  [`espn_nba_game_rosters()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md)
+  and
+  [`espn_mbb_game_rosters()`](https://hoopR.sportsdataverse.org/reference/espn_mbb_game_all.md)
+  it is the player’s status today.
 - Every returned column now has a description. 2,204 columns of 130
   functions had none, most of them `nba_*()` ranks, splits and box score
   columns; the rank texts say which end is 1, read from real responses.

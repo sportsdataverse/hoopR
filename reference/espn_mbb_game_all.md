@@ -229,8 +229,8 @@ A named list of `hoopR_data` tibbles: `Plays`, `Team`, `Player`.
 | points | integer | Points scored. |
 | starter | logical | TRUE if the player was in the starting lineup; FALSE otherwise. |
 | ejected | logical | TRUE if the player was ejected from the game. |
-| did_not_play | logical | TRUE if the player did not appear in the game. |
-| active | logical | TRUE if the row represents an active record (player / team / season). |
+| did_not_play | logical | TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes. |
+| active | logical | TRUE for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is FALSE. Reliable from the 2026 season: before it ESPN marks only part of the games (to 2013) or none. |
 | athlete_jersey | character | Athlete jersey number. |
 | athlete_short_name | character | Athlete short display name. |
 | athlete_headshot_href | character | Athlete headshot image URL. |
@@ -429,8 +429,8 @@ A named list of `hoopR_data` tibbles: `Player`.
 | points | integer | Points scored. |
 | starter | logical | TRUE if the player was in the starting lineup; FALSE otherwise. |
 | ejected | logical | TRUE if the player was ejected from the game. |
-| did_not_play | logical | TRUE if the player did not appear in the game. |
-| active | logical | TRUE if the row represents an active record (player / team / season). |
+| did_not_play | logical | TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes. |
+| active | logical | TRUE for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is FALSE. Reliable from the 2026 season: before it ESPN marks only part of the games (to 2013) or none. |
 | athlete_jersey | character | Athlete jersey number. |
 | athlete_short_name | character | Athlete short display name. |
 | athlete_headshot_href | character | Athlete headshot image URL. |
@@ -496,7 +496,7 @@ A `hoopR_data` tibble with one row per athlete on a game roster.
 | experience_years | integer | Experience years. |
 | experience_display_value | character | Experience display value. |
 | experience_abbreviation | character | Experience abbreviation. |
-| active | logical | TRUE if the row represents an active record (player / team / season). |
+| active | logical | TRUE when ESPN lists the player as active today: it comes from the player's current profile, not from this game. |
 | draft_display_text | character | Draft display text. |
 | draft_round | integer | Round of the draft selection. |
 | draft_year | integer | Draft year (4-digit). |
@@ -507,7 +507,7 @@ A `hoopR_data` tibble with one row per athlete on a game roster.
 | status_abbreviation | character | Status abbreviation. |
 | starter | logical | TRUE if the player was in the starting lineup; FALSE otherwise. |
 | valid | logical | Valid. |
-| did_not_play | logical | TRUE if the player did not appear in the game. |
+| did_not_play | logical | TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes. |
 | display_name | character | Display name. |
 | ejected | logical | TRUE if the player was ejected from the game. |
 | team_id | integer | Unique team identifier. |
@@ -780,9 +780,9 @@ A named list of `hoopR_data` tibbles: `Plays`, `Team`, `Player`.
 | points | integer | Points scored. |
 | starter | logical | TRUE if the player was in the starting lineup; FALSE otherwise. |
 | ejected | logical | TRUE if the player was ejected from the game. |
-| did_not_play | logical | TRUE if the player did not appear in the game. |
-| reason | character | Reason. |
-| active | logical | TRUE if the row represents an active record (player / team / season). |
+| did_not_play | logical | TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes, thousands a season from 2006 to 2012. |
+| reason | character | ESPN's reason for not playing, such as an injury (2013 season on). Read it only when `did_not_play` is TRUE: ESPN writes COACH'S DECISION for nearly every player who did play. |
+| active | logical | TRUE for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is FALSE. Nobody is marked before the 2002 season. |
 | athlete_jersey | character | Athlete jersey number. |
 | athlete_short_name | character | Athlete short display name. |
 | athlete_headshot_href | character | Athlete headshot image URL. |
@@ -991,9 +991,9 @@ A named list of `hoopR_data` tibbles: `Player`.
 | points | integer | Points scored. |
 | starter | logical | TRUE if the player was in the starting lineup; FALSE otherwise. |
 | ejected | logical | TRUE if the player was ejected from the game. |
-| did_not_play | logical | TRUE if the player did not appear in the game. |
-| reason | character | Reason. |
-| active | logical | TRUE if the row represents an active record (player / team / season). |
+| did_not_play | logical | TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes, thousands a season from 2006 to 2012. |
+| reason | character | ESPN's reason for not playing, such as an injury (2013 season on). Read it only when `did_not_play` is TRUE: ESPN writes COACH'S DECISION for nearly every player who did play. |
+| active | logical | TRUE for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is FALSE. Nobody is marked before the 2002 season. |
 | athlete_jersey | character | Athlete jersey number. |
 | athlete_short_name | character | Athlete short display name. |
 | athlete_headshot_href | character | Athlete headshot image URL. |
@@ -1055,7 +1055,7 @@ A `hoopR_data` tibble with one row per athlete on a game roster.
 | position_leaf | logical | Position leaf. |
 | linked | logical | TRUE if the record is linked to a related entity. |
 | years | integer | Years. |
-| active | logical | TRUE if the row represents an active record (player / team / season). |
+| active | logical | TRUE when ESPN lists the player as active today: it comes from the player's current profile, not from this game. |
 | contract_bird_status | integer | Contract bird status. |
 | contract_active | logical | Contract active. |
 | contract_active_1 | logical | Contract active 1. |
@@ -1083,9 +1083,9 @@ A `hoopR_data` tibble with one row per athlete on a game roster.
 | status_abbreviation | character | Status abbreviation. |
 | starter | logical | TRUE if the player was in the starting lineup; FALSE otherwise. |
 | valid | logical | Valid. |
-| did_not_play | logical | TRUE if the player did not appear in the game. |
+| did_not_play | logical | TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes, thousands a season from 2006 to 2012. |
 | display_name | character | Display name. |
-| reason | character | Reason. |
+| reason | character | ESPN's reason for not playing, such as an injury (2013 season on). Read it only when `did_not_play` is TRUE: ESPN writes COACH'S DECISION for nearly every player who did play. |
 | ejected | logical | TRUE if the player was ejected from the game. |
 | team_id | integer | Unique team identifier. |
 | team_guid | character | ESPN team GUID. |
@@ -1203,7 +1203,7 @@ Saiem Gilani
 try(espn_mbb_game_all(game_id = 401479672))
 #> $Plays
 #> ── ESPN MBB Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:41 UTC
+#> ℹ Data updated: 2026-12-27 03:25:00 UTC
 #> # A tibble: 360 × 69
 #>    id           play_id sequence_number text  away_score home_score scoring_play
 #>    <chr>        <chr>   <chr>           <chr>      <int>      <int> <lgl>       
@@ -1227,7 +1227,7 @@ try(espn_mbb_game_all(game_id = 401479672))
 #> 
 #> $Team
 #> ── ESPN MBB Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:42 UTC
+#> ℹ Data updated: 2026-12-27 03:25:00 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1243,7 +1243,7 @@ try(espn_mbb_game_all(game_id = 401479672))
 #> 
 #> $Player
 #> ── ESPN MBB Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:42 UTC
+#> ℹ Data updated: 2026-12-27 03:25:00 UTC
 #> # A tibble: 30 × 54
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1270,7 +1270,7 @@ try(espn_mbb_game_all(game_id = 401479672))
 # Same summary request as espn_mbb_game_all() above.
 try(espn_mbb_pbp(game_id = 401479672))
 #> ── ESPN MBB Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:43 UTC
+#> ℹ Data updated: 2026-12-27 03:25:01 UTC
 #> # A tibble: 360 × 69
 #>    id           play_id sequence_number text  away_score home_score scoring_play
 #>    <chr>        <chr>   <chr>           <chr>      <int>      <int> <lgl>       
@@ -1296,7 +1296,7 @@ try(espn_mbb_pbp(game_id = 401479672))
 # Same summary request as espn_mbb_game_all() above.
 try(espn_mbb_team_box(game_id = 401479672))
 #> ── ESPN MBB Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:43 UTC
+#> ℹ Data updated: 2026-12-27 03:25:01 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1314,7 +1314,7 @@ try(espn_mbb_team_box(game_id = 401479672))
 # Same summary request as espn_mbb_game_all() above.
 try(espn_mbb_player_box(game_id = 401479672))
 #> ── ESPN MBB Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:44 UTC
+#> ℹ Data updated: 2026-12-27 03:25:02 UTC
 #> # A tibble: 30 × 54
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1340,7 +1340,7 @@ try(espn_mbb_player_box(game_id = 401479672))
 # One request per athlete on both rosters.
 try(espn_mbb_game_rosters(game_id = 401256760))
 #> ── ESPN MBB Game Roster Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:46 UTC
+#> ℹ Data updated: 2026-12-27 03:25:03 UTC
 #> # A tibble: 34 × 151
 #>    athlete_id athlete_uid  athlete_guid athlete_type    sdr first_name last_name
 #>         <int> <chr>        <chr>        <chr>         <int> <chr>      <chr>    
@@ -1366,7 +1366,7 @@ try(espn_mbb_game_rosters(game_id = 401256760))
 try(espn_mbb_betting(game_id = 401256760))
 #> $pickcenter
 #> ── ESPN MBB Pickcenter Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:46 UTC
+#> ℹ Data updated: 2026-12-27 03:25:03 UTC
 #> # A tibble: 3 × 66
 #>   details  over_under spread over_odds under_odds provider_id provider_name
 #> * <chr>         <dbl>  <dbl>     <dbl>      <dbl>       <int> <chr>        
@@ -1383,7 +1383,7 @@ try(espn_mbb_betting(game_id = 401256760))
 #> 
 #> $againstTheSpread
 #> ── ESPN MBB Against the Spread Information from ESPN.com ──────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:46 UTC
+#> ℹ Data updated: 2026-12-27 03:25:03 UTC
 #> # A tibble: 2 × 9
 #>      id uid        display_name abbreviation logo  logos records game_id team_id
 #> * <int> <chr>      <chr>        <chr>        <chr> <lis> <list>    <int>   <int>
@@ -1398,7 +1398,7 @@ try(espn_mbb_betting(game_id = 401256760))
 try(espn_nba_game_all(game_id = 401283399))
 #> $Plays
 #> ── ESPN NBA Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:47 UTC
+#> ℹ Data updated: 2026-12-27 03:25:04 UTC
 #> # A tibble: 472 × 75
 #>    id          play_id  sequence_number text  away_score home_score scoring_play
 #>    <chr>       <chr>    <chr>           <chr>      <int>      <int> <lgl>       
@@ -1422,7 +1422,7 @@ try(espn_nba_game_all(game_id = 401283399))
 #> 
 #> $Team
 #> ── ESPN NBA Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:47 UTC
+#> ℹ Data updated: 2026-12-27 03:25:04 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1438,7 +1438,7 @@ try(espn_nba_game_all(game_id = 401283399))
 #> 
 #> $Player
 #> ── ESPN NBA Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:47 UTC
+#> ℹ Data updated: 2026-12-27 03:25:04 UTC
 #> # A tibble: 24 × 57
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1466,7 +1466,7 @@ try(espn_nba_game_all(game_id = 401283399))
 # The same summary request espn_nba_game_all() makes.
 try(espn_nba_pbp(game_id = 401071880))
 #> ── ESPN NBA Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:49 UTC
+#> ℹ Data updated: 2026-12-27 03:25:05 UTC
 #> # A tibble: 475 × 75
 #>    id          play_id  sequence_number text  away_score home_score scoring_play
 #>    <chr>       <chr>    <chr>           <chr>      <int>      <int> <lgl>       
@@ -1492,7 +1492,7 @@ try(espn_nba_pbp(game_id = 401071880))
 # The same summary request espn_nba_game_all() makes.
 try(espn_nba_team_box(game_id = 401071880))
 #> ── ESPN NBA Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:49 UTC
+#> ℹ Data updated: 2026-12-27 03:25:06 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1510,7 +1510,7 @@ try(espn_nba_team_box(game_id = 401071880))
 # The same summary request espn_nba_game_all() makes.
 try(espn_nba_player_box(game_id = 401071880))
 #> ── ESPN NBA Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:49 UTC
+#> ℹ Data updated: 2026-12-27 03:25:06 UTC
 #> # A tibble: 26 × 57
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1536,7 +1536,7 @@ try(espn_nba_player_box(game_id = 401071880))
 # One request per athlete on both rosters.
 try(espn_nba_game_rosters(game_id = 401283399))
 #> ── ESPN NBA Game Roster Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:51 UTC
+#> ℹ Data updated: 2026-12-27 03:25:07 UTC
 #> # A tibble: 24 × 175
 #>    athlete_id athlete_uid  athlete_guid athlete_type    sdr first_name last_name
 #>         <int> <chr>        <chr>        <chr>         <int> <chr>      <chr>    
@@ -1562,7 +1562,7 @@ try(espn_nba_game_rosters(game_id = 401283399))
 try(espn_nba_betting(game_id = 401283399))
 #> $pickcenter
 #> ── ESPN NBA Pickcenter Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:51 UTC
+#> ℹ Data updated: 2026-12-27 03:25:08 UTC
 #> # A tibble: 3 × 66
 #>   details over_under spread over_odds under_odds provider_id provider_name
 #> * <chr>        <int>  <int>     <dbl>      <dbl>       <int> <chr>        
@@ -1579,7 +1579,7 @@ try(espn_nba_betting(game_id = 401283399))
 #> 
 #> $againstTheSpread
 #> ── ESPN NBA Against the Spread Information from ESPN.com ──────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:23:51 UTC
+#> ℹ Data updated: 2026-12-27 03:25:08 UTC
 #> # A tibble: 2 × 9
 #>      id uid        display_name abbreviation logo  logos records game_id team_id
 #> * <int> <chr>      <chr>        <chr>        <chr> <lis> <list>    <int>   <int>

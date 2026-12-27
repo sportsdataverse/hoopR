@@ -6,6 +6,12 @@ API. One row per coach-team-season triple. Backed by the
 `hoopR-nba-stats-raw` and publishes csv/parquet/rds artifacts to the
 `nba_stats_coaches` release tag.
 
+Each file is the staff list stats.nba.com gave when the season was
+captured. For a finished season that is usually after it ended, so the
+list can hold the next season's hires and leave out a coach replaced
+during the season: `seasons = 2020` lists Ime Udoka at Boston, who took
+over for 2021-22. Don't use it to say who coached a season's games.
+
 Loads season-level NBA draft picks scraped from the NBA Stats API
 (`drafthistory`-style outputs). One row per pick. Backed by the
 `hoopR-nba-stats-data` pipeline that reads raw JSONs from
@@ -356,7 +362,7 @@ A `hoopR_data` tibble with one row per coach-team-season.
 | first_name | character | Coach's first name. |
 | last_name | character | Coach's last name. |
 | coach_name | character | Coach's full name. |
-| is_assistant | integer | Whether the coach is an assistant coach (1) or head coach (0). |
+| is_assistant | integer | Staff-role code: 1 head coach, 2 assistant coach (0 in 1996-97 to 1998-99). Higher codes include other coaches (15 interim head coach, 9 associate head coach) and trainers, so filter on `coach_type`, which names the role. |
 | coach_type | character | Coaching role (e.g. 'Head Coach', 'Assistant Coach'). |
 | sort_sequence | integer | Display sort order within the coaching staff. |
 | sub_sort_sequence | integer | Secondary display sort order within the coaching staff. |

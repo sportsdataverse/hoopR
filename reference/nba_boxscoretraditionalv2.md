@@ -35,22 +35,6 @@ function is deprecated and now errors when called. Use
 [`nba_boxscoreplayertrackv3()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv3.md)
 instead.
 
-`nba_boxscoresimilarityscore()`: **\[deprecated\]**
-
-stats.nba.com answers `boxscoresimilarityscore` with HTTP 400 for every
-parameter set tried: it rejects every `Person1Season` / `Person2Season`
-value, a year or a season string (2026-11-24 and 2026-11-25, residential
-IP; nba_api dropped it in v1.6.0), so `nba_boxscoresimilarityscore()`
-now errors when called. There is no replacement.
-
-`nba_glalumboxscoresimilarityscore()`: **\[deprecated\]**
-
-stats.nba.com answers `glalumboxscoresimilarityscore` with HTTP 500 for
-every parameter set tried (2026-11-24 and 2026-11-25, residential IP;
-nba_api lists it as not working), so
-`nba_glalumboxscoresimilarityscore()` now errors when called. There is
-no replacement.
-
 ## Usage
 
 ``` r
@@ -123,30 +107,6 @@ nba_boxscorematchups(game_id, ...)
 nba_boxscoreplayertrackv2(game_id, ...)
 
 nba_hustlestatsboxscore(game_id, ...)
-
-nba_boxscoresimilarityscore(
-  person_1_id = "202691",
-  person_1_league_id = "00",
-  person_1_season = most_recent_nba_season() - 3,
-  person_1_season_type = "Regular Season",
-  person_2_id = "1626164",
-  person_2_league_id = "00",
-  person_2_season = most_recent_nba_season() - 3,
-  person_2_season_type = "Regular Season",
-  ...
-)
-
-nba_glalumboxscoresimilarityscore(
-  person_1_id,
-  person_1_league_id,
-  person_1_season,
-  person_1_season_type,
-  person_2_id,
-  person_2_league_id,
-  person_2_season,
-  person_2_season_type,
-  ...
-)
 ```
 
 ## Arguments
@@ -178,38 +138,6 @@ nba_glalumboxscoresimilarityscore(
 - ...:
 
   Additional arguments passed to an underlying function like httr.
-
-- person_1_id:
-
-  person_1_id
-
-- person_1_league_id:
-
-  person_1_league_id
-
-- person_1_season:
-
-  person_1_season
-
-- person_1_season_type:
-
-  person_1_season_type
-
-- person_2_id:
-
-  person_2_id
-
-- person_2_league_id:
-
-  person_2_league_id
-
-- person_2_season:
-
-  person_2_season
-
-- person_2_season_type:
-
-  person_2_season_type
 
 ## Value
 
@@ -919,10 +847,6 @@ A named list of tibbles: `HustleStatsAvailable`, `PlayerStats`,
 | BOX_OUT_PLAYER_REBS | character | Box-outs by the team that ended in a rebound for the player boxing out. |
 | BOX_OUTS | character | Box-outs executed. |
 
-Returns a named list of data frames: BoxScoreSimilarityScores
-
-Returns a named list of data frames: GLeagueAlumBoxScoreSimilarityScores
-
 ## Details
 
      nba_boxscoretraditionalv2(game_id = "0022200021")
@@ -958,19 +882,6 @@ rather than deprecated.
      nba_boxscoreplayertrackv2(game_id = "0022200021")
 
      nba_hustlestatsboxscore(game_id = "0022200021")
-
-    z <- nba_commonallplayers()$CommonAllPlayers
-    klay <- z %>% dplyr::filter(DISPLAY_FIRST_LAST == 'Klay Thompson')
-    book <- z %>% dplyr::filter(DISPLAY_FIRST_LAST == 'Devin Booker')
-    nba_boxscoresimilarityscore(person_1_id = klay$PERSON_ID,
-      person_1_league_id = '00',
-      person_1_season = year_to_season(most_recent_nba_season() - 2),
-      person_1_season_type = 'Regular Season',
-      person_2_id = book$PERSON_ID,
-      person_2_league_id = '00',
-      person_2_season = year_to_season(most_recent_nba_season() - 2),
-      person_2_season_type = 'Regular Season'
-    )
 
 ## See also
 

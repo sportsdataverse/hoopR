@@ -19,13 +19,6 @@ NBA Stats no longer returns stable data for this endpoint. This function
 is deprecated and now errors when called. Use `nba_leagueleaders()`
 instead.
 
-`nba_defensehub()`: **\[deprecated\]**
-
-stats.nba.com answers `defensehub` with HTTP 500 for every parameter set
-tried (2026-11-24 and 2026-11-25, residential IP; nba_api lists it as
-not working), so `nba_defensehub()` now errors when called. Use
-`nba_leagueleaders()` for the league leaders by stat.
-
 ## Usage
 
 ``` r
@@ -84,16 +77,6 @@ nba_leaderstiles(
   season = year_to_season(most_recent_nba_season() - 2),
   season_type = "Regular Season",
   stat = "PTS",
-  ...
-)
-
-nba_defensehub(
-  league_id = "00",
-  game_scope = "Season",
-  player_or_team = "Team",
-  player_scope = "All Players",
-  season = year_to_season(most_recent_nba_season() - 2),
-  season_type = "Regular Season",
   ...
 )
 
@@ -628,10 +611,6 @@ Same columns as the **LeadersTiles** table above.
 
 Same columns as the **AllTimeSeasonHigh** table above.
 
-Returns a named list of data frames: DefenseHubStat1, DefenseHubStat10,
-DefenseHubStat2, DefenseHubStat3, DefenseHubStat4, DefenseHubStat5,
-DefenseHubStat6, DefenseHubStat7, DefenseHubStat8, DefenseHubStat9
-
 A named list of tibbles: `LeagueLeaders`.
 
 **LeagueLeaders**
@@ -990,9 +969,6 @@ A named list of `hoopR_data` tibbles: `HandleScore`.
 
      nba_leaderstiles(league_id = '00', player_or_team = "Player")
      nba_leaderstiles(league_id = '00', player_or_team = "Team")
-
-     nba_defensehub(league_id = '00', player_or_team = "Player")
-     nba_defensehub(league_id = '00', player_or_team = "Team")
 
 [League Leaders](https://www.nba.com/stats/leaders)
 

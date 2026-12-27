@@ -11,12 +11,7 @@ Use nba_leagueleaders() instead.
 
 NBA Stats no longer returns stable data for this endpoint.
 This function is deprecated and now errors when called.
-Use nba_leagueleaders() instead.
-nba_defensehub():
-stats.nba.com answers defensehub with HTTP 500 for every parameter set tried
-(2026-11-24 and 2026-11-25, residential IP; nba_api lists it as not working), so
-nba_defensehub() now errors when called. Use nba_leagueleaders() for the
-league leaders by stat."><meta property="og:description" content="
+Use nba_leagueleaders() instead."><meta property="og:description" content="
 NBA Stats no longer returns stable data for this endpoint.
 This function is deprecated and now errors when called.
 Use nba_leagueleaders() instead. Note: stat_category = &quot;Defense&quot; was
@@ -28,12 +23,7 @@ Use nba_leagueleaders() instead.
 
 NBA Stats no longer returns stable data for this endpoint.
 This function is deprecated and now errors when called.
-Use nba_leagueleaders() instead.
-nba_defensehub():
-stats.nba.com answers defensehub with HTTP 500 for every parameter set tried
-(2026-11-24 and 2026-11-25, residential IP; nba_api lists it as not working), so
-nba_defensehub() now errors when called. Use nba_leagueleaders() for the
-league leaders by stat."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/themes/hoopR_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-rWaW68xCPlDZZOQfwjPGF.js"></script><script>
+Use nba_leagueleaders() instead."><meta property="og:image" content="https://raw.githubusercontent.com/sportsdataverse/hoopR-data/main/themes/hoopR_gh.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@saiemgilani"><meta name="twitter:site" content="@sportsdataverse"><!-- Privacy-friendly analytics by Plausible --><script async src="https://plausible.io/js/pa-rWaW68xCPlDZZOQfwjPGF.js"></script><script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
   plausible.init()
 </script></head><body>
@@ -165,11 +155,6 @@ Use <code>nba_leagueleaders()</code> instead.</p>
 <p>NBA Stats no longer returns stable data for this endpoint.
 This function is deprecated and now errors when called.
 Use <code>nba_leagueleaders()</code> instead.</p>
-<p><code>nba_defensehub()</code>: <a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" class="external-link"><img src="figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a></p>
-<p>stats.nba.com answers <code>defensehub</code> with HTTP 500 for every parameter set tried
-(2026-11-24 and 2026-11-25, residential IP; nba_api lists it as not working), so
-<code>nba_defensehub()</code> now errors when called. Use <code>nba_leagueleaders()</code> for the
-league leaders by stat.</p>
     </div>
 
     <div class="section level2">
@@ -229,16 +214,6 @@ league leaders by stat.</p>
 <span>  season <span class="op">=</span> <span class="fu"><a href="year_to_season.html">year_to_season</a></span><span class="op">(</span><span class="fu"><a href="most_recent_nba_season.html">most_recent_nba_season</a></span><span class="op">(</span><span class="op">)</span> <span class="op">-</span> <span class="fl">2</span><span class="op">)</span>,</span>
 <span>  season_type <span class="op">=</span> <span class="st">"Regular Season"</span>,</span>
 <span>  stat <span class="op">=</span> <span class="st">"PTS"</span>,</span>
-<span>  <span class="va">...</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">nba_defensehub</span><span class="op">(</span></span>
-<span>  league_id <span class="op">=</span> <span class="st">"00"</span>,</span>
-<span>  game_scope <span class="op">=</span> <span class="st">"Season"</span>,</span>
-<span>  player_or_team <span class="op">=</span> <span class="st">"Team"</span>,</span>
-<span>  player_scope <span class="op">=</span> <span class="st">"All Players"</span>,</span>
-<span>  season <span class="op">=</span> <span class="fu"><a href="year_to_season.html">year_to_season</a></span><span class="op">(</span><span class="fu"><a href="most_recent_nba_season.html">most_recent_nba_season</a></span><span class="op">(</span><span class="op">)</span> <span class="op">-</span> <span class="fl">2</span><span class="op">)</span>,</span>
-<span>  season_type <span class="op">=</span> <span class="st">"Regular Season"</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -425,8 +400,6 @@ league leaders by stat.</p>
 <p>Same columns as the <strong>LeadersTiles</strong> table above.</p>
 <p><strong>LowSeasonHigh</strong></p>
 <p>Same columns as the <strong>AllTimeSeasonHigh</strong> table above.</p>
-<p>Returns a named list of data frames: DefenseHubStat1, DefenseHubStat10, DefenseHubStat2, DefenseHubStat3, DefenseHubStat4, DefenseHubStat5, DefenseHubStat6,
-DefenseHubStat7, DefenseHubStat8, DefenseHubStat9</p>
 <p>A named list of tibbles: <code>LeagueLeaders</code>.</p>
 <p><strong>LeagueLeaders</strong></p>
 <p></p><table class="table table"><tr><td>col_name</td><td>types</td><td>description</td></tr><tr><td>PLAYER_ID</td><td>character</td><td>Unique player identifier.</td></tr><tr><td>RANK</td><td>character</td><td>Rank.</td></tr><tr><td>PLAYER</td><td>character</td><td>Player.</td></tr><tr><td>TEAM_ID</td><td>character</td><td>Unique team identifier.</td></tr><tr><td>TEAM</td><td>character</td><td>Team-side label or team identifier.</td></tr><tr><td>GP</td><td>character</td><td>Games played.</td></tr><tr><td>MIN</td><td>character</td><td>Minutes played.</td></tr><tr><td>FGM</td><td>character</td><td>Field goals made.</td></tr><tr><td>FGA</td><td>character</td><td>Field goal attempts.</td></tr><tr><td>FG_PCT</td><td>character</td><td>Field goal percentage (0-1).</td></tr><tr><td>FG3M</td><td>character</td><td>Three-point field goals made.</td></tr><tr><td>FG3A</td><td>character</td><td>Three-point field goal attempts.</td></tr><tr><td>FG3_PCT</td><td>character</td><td>Three-point field goal percentage (0-1).</td></tr><tr><td>FTM</td><td>character</td><td>Free throws made.</td></tr><tr><td>FTA</td><td>character</td><td>Free throw attempts.</td></tr><tr><td>FT_PCT</td><td>character</td><td>Free throw percentage (0-1).</td></tr><tr><td>OREB</td><td>character</td><td>Offensive rebounds.</td></tr><tr><td>DREB</td><td>character</td><td>Defensive rebounds.</td></tr><tr><td>REB</td><td>character</td><td>Total rebounds.</td></tr><tr><td>AST</td><td>character</td><td>Assists.</td></tr><tr><td>STL</td><td>character</td><td>Steals.</td></tr><tr><td>BLK</td><td>character</td><td>Blocks.</td></tr><tr><td>TOV</td><td>character</td><td>Turnovers.</td></tr><tr><td>PF</td><td>character</td><td>Personal fouls.</td></tr><tr><td>PTS</td><td>character</td><td>Points scored.</td></tr><tr><td>EFF</td><td>character</td><td>Eff.</td></tr><tr><td>AST_TOV</td><td>character</td><td>Assists per turnover.</td></tr><tr><td>STL_TOV</td><td>character</td><td>Steals per turnover.</td></tr></table><p>A named list of <code>hoopR_data</code> tibbles: <code>DunkScoreLeaders</code>.</p>
@@ -454,8 +427,6 @@ DefenseHubStat7, DefenseHubStat8, DefenseHubStat9</p>
 <span> <span class="fu"><a href="../reference/nba_alltimeleadersgrids.html">nba_homepagev2</a></span><span class="op">(</span>league_id <span class="op">=</span> <span class="st">'00'</span>, player_or_team <span class="op">=</span> <span class="st">"Team"</span><span class="op">)</span></span></code></pre><p></p></div>
 <p></p><div class="sourceCode r"><pre><code><span> <span class="fu"><a href="../reference/nba_alltimeleadersgrids.html">nba_leaderstiles</a></span><span class="op">(</span>league_id <span class="op">=</span> <span class="st">'00'</span>, player_or_team <span class="op">=</span> <span class="st">"Player"</span><span class="op">)</span></span>
 <span> <span class="fu"><a href="../reference/nba_alltimeleadersgrids.html">nba_leaderstiles</a></span><span class="op">(</span>league_id <span class="op">=</span> <span class="st">'00'</span>, player_or_team <span class="op">=</span> <span class="st">"Team"</span><span class="op">)</span></span></code></pre><p></p></div>
-<p></p><div class="sourceCode r"><pre><code><span> <span class="fu"><a href="../reference/nba_alltimeleadersgrids.html">nba_defensehub</a></span><span class="op">(</span>league_id <span class="op">=</span> <span class="st">'00'</span>, player_or_team <span class="op">=</span> <span class="st">"Player"</span><span class="op">)</span></span>
-<span> <span class="fu"><a href="../reference/nba_alltimeleadersgrids.html">nba_defensehub</a></span><span class="op">(</span>league_id <span class="op">=</span> <span class="st">'00'</span>, player_or_team <span class="op">=</span> <span class="st">"Team"</span><span class="op">)</span></span></code></pre><p></p></div>
 <p><a href="https://www.nba.com/stats/leaders" class="external-link">League Leaders</a></p>
 <p></p><div class="sourceCode r"><pre><code><span> <span class="fu"><a href="../reference/nba_alltimeleadersgrids.html">nba_leagueleaders</a></span><span class="op">(</span>league_id <span class="op">=</span> <span class="st">'00'</span><span class="op">)</span></span></code></pre><p></p></div>
 <p><code>nba_dunkscoreleaders()</code> returns one row per dunk. NBA data starts in

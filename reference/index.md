@@ -1791,7 +1791,6 @@ Functions exported by hoopR to access the NBA Stats API
   [`nba_homepageleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
   [`nba_homepagev2()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
   [`nba_leaderstiles()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
-  [`nba_defensehub()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
   [`nba_leagueleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
   [`nba_dunkscoreleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
   [`nba_gravityleaders()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md)
@@ -1829,8 +1828,6 @@ Functions exported by hoopR to access the NBA Stats API
   [`nba_boxscorematchups()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv2.md)
   [`nba_boxscoreplayertrackv2()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv2.md)
   [`nba_hustlestatsboxscore()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv2.md)
-  [`nba_boxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv2.md)
-  [`nba_glalumboxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv2.md)
   **\[deprecated\]** :
 
   **Get NBA Stats API Boxscore Traditional V2**
@@ -2264,6 +2261,18 @@ Functions exported by hoopR to access the NBA Stats API
   **\[deprecated\]** :
 
   **Get NBA Stats API Video Details**
+
+### Defunct Functions
+
+Functions that stop with an error, because stats.nba.com answers every
+request to their endpoints with one.
+
+- [`nba_defensehub()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md)
+  [`nba_boxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md)
+  [`nba_glalumboxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md)
+  **\[defunct\]** :
+
+  **Defunct functions in hoopR**
 
 ### NBA G-League Stats API
 

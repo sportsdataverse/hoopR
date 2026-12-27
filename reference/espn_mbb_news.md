@@ -83,7 +83,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:24:01 UTC
+#> ℹ Data updated: 2026-12-27 03:25:16 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
@@ -96,14 +96,14 @@ Saiem Gilani
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:24:01 UTC
+#> ℹ Data updated: 2026-12-27 03:25:16 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Recap Pacers … — Pascal S… 2026-12-… FALSE   NA     http://… 46       
-#> 2  5.09e7 Media Indiana… Indiana Pa… 2026-12-… FALSE   NA     https:/… 46       
-#> 3  5.09e7 Recap Naz Rei… — Naz Reid… 2026-12-… FALSE   NA     http://… 46       
-#> 4  5.09e7 Media Charlot… Charlotte … 2026-12-… FALSE   NA     https:/… 46       
-#> 5  5.09e7 Head… Pistons… Pistons st… 2026-12-… FALSE   Jamal… https:/… 46       
+#> 1  5.09e7 Recap Desmond… — Desmond … 2026-12-… FALSE   NA     http://… 46       
+#> 2  5.09e7 Media Toronto… Toronto Ra… 2026-12-… FALSE   NA     https:/… 46       
+#> 3  5.09e7 Recap Julius … — Julius R… 2026-12-… FALSE   NA     http://… 46       
+#> 4  5.09e7 Head… Pistons… Already wi… 2026-12-… FALSE   Jamal… https:/… 46       
+#> 5  5.09e7 Media New Orl… New Orlean… 2026-12-… FALSE   NA     https:/… 46       
 # }
 ```

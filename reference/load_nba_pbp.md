@@ -441,9 +441,9 @@ A `hoopR_data` tibble with one row per player-game.
 | points | integer | Points scored. |
 | starter | logical | TRUE if the player was in the starting lineup; FALSE otherwise. |
 | ejected | logical | TRUE if the player was ejected from the game. |
-| did_not_play | logical | TRUE if the player did not appear in the game. |
-| reason | character | Reason. |
-| active | logical | TRUE if the row represents an active record (player / team / season). |
+| did_not_play | logical | TRUE when ESPN lists the player and they did not play. Some rows are FALSE for a player with no minutes, thousands a season from 2006 to 2012. |
+| reason | character | ESPN's reason for not playing, such as an injury (2013 season on). Read it only when `did_not_play` is TRUE: ESPN writes COACH'S DECISION for nearly every player who did play. |
+| active | logical | TRUE for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is FALSE. Nobody is marked before the 2002 season. |
 | athlete_jersey | character | Athlete jersey number. |
 | athlete_short_name | character | Athlete short display name. |
 | athlete_headshot_href | character | Athlete headshot image URL. |

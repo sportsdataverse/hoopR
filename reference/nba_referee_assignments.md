@@ -80,7 +80,9 @@ the same rows in every league block (`league` only records which block
 was read), and they can be present when the league has no games. A date
 with no games for the league is not an error: `officials` comes back
 zero-row rather than raising, while `replay_center` can still hold that
-date's replay-center officials.
+date's replay-center officials. Both tables are zero-row for a league
+the feed does not cover that far back, and for a date whose crews are
+not posted yet (the league posts them the morning of the games).
 
 ## Details
 
@@ -105,7 +107,9 @@ inherit from `hoopR_error`, so one handler can catch either:
   10-digit `game_id`, or a `Table1` row without a
   `replaycenter_official` name, included). The feed carries every
   league's block on every date, with zero rows on a day without games,
-  so a missing block is never an empty day.
+  so a missing block is never an empty day. The one exception is the
+  block it sends for a league it holds nothing on, which has `Table1`
+  inside an empty `Table`: that is zero rows.
 
 An invalid argument, including an impossible date such as
 `"2026-02-31"`, is an ordinary error, raised before any request.
@@ -129,7 +133,7 @@ Saiem Gilani
     head(refs$officials)
   })
 #> ── NBA referee assignments -- officials (official.nba.com) ────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 01:30:54 UTC
+#> ℹ Data updated: 2026-12-27 03:31:27 UTC
 #> # A tibble: 4 × 14
 #>   league game_id    game_date  season season_type game_code       home_team_id
 #>   <chr>  <chr>      <date>      <int> <chr>       <chr>                  <int>

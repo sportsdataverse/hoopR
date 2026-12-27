@@ -205,10 +205,10 @@ hoopR 3.2.0 changes what some 3.1.0 code gets back:
   return the play `id` as exact character.
 - ESPN `game_id` / `athlete_id` in the roster and crosswalk loaders, and
   the NBA Stats ids in `load_nba_*_crosswalk()`, are integer.
-- [`nba_defensehub()`](https://hoopR.sportsdataverse.org/reference/nba_alltimeleadersgrids.md),
-  [`nba_boxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv2.md)
+- [`nba_defensehub()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md),
+  [`nba_boxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md)
   and
-  [`nba_glalumboxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/nba_boxscoretraditionalv2.md)
+  [`nba_glalumboxscoresimilarityscore()`](https://hoopR.sportsdataverse.org/reference/hoopR-defunct.md)
   are defunct and error when called; their stats.nba.com endpoints
   answer HTTP 500 or 400 for every parameter set tried.
 - [`nba_schedule()`](https://hoopR.sportsdataverse.org/reference/nba_schedule.md)
