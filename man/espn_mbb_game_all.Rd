@@ -484,7 +484,7 @@ A \code{hoopR_data} tibble with one row per athlete on a game roster.
   experience_years \tab integer \tab Experience years. \cr
   experience_display_value \tab character \tab Experience display value. \cr
   experience_abbreviation \tab character \tab Experience abbreviation. \cr
-  active \tab logical \tab TRUE for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is FALSE. Reliable from the 2026 season: before it ESPN marks only part of the games (to 2013) or none. \cr
+  active \tab logical \tab TRUE when ESPN lists the player as active today: it comes from the player's current profile, not from this game. \cr
   draft_display_text \tab character \tab Draft display text. \cr
   draft_round \tab integer \tab Round of the draft selection. \cr
   draft_year \tab integer \tab Draft year (4-digit). \cr
@@ -1052,7 +1052,7 @@ A \code{hoopR_data} tibble with one row per athlete on a game roster.
   position_leaf \tab logical \tab Position leaf. \cr
   linked \tab logical \tab TRUE if the record is linked to a related entity. \cr
   years \tab integer \tab Years. \cr
-  active \tab logical \tab TRUE for the players ESPN has on the floor when the game ended, normally five a team. It does not mean active for the game: a player who finished on the bench is FALSE. Nobody is marked before the 2002 season. \cr
+  active \tab logical \tab TRUE when ESPN lists the player as active today: it comes from the player's current profile, not from this game. \cr
   contract_bird_status \tab integer \tab Contract bird status. \cr
   contract_active \tab logical \tab Contract active. \cr
   contract_active_1 \tab logical \tab Contract active 1. \cr
