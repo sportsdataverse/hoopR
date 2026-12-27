@@ -95,17 +95,43 @@
   links[seq_len(min(length(links), limit))]
 }
 
+# Perform requests ten at a time and return the responses in order. A request
+# that gets no answer comes back as its error. One that fails in passing (no
+# connection, 429 or a 5xx) is tried again, three times in all: httr2's parallel
+# requests do not follow req_retry(max_tries = ).
+.espn_perform_parallel <- function(reqs, max_tries = 3L) {
+  answers <- vector("list", length(reqs))
+  todo <- seq_along(reqs)
+  for (try in seq_len(max_tries)) {
+    answers[todo] <- httr2::req_perform_parallel(
+      reqs[todo], on_error = "continue", max_active = 10, progress = FALSE
+    )
+    passing <- vapply(answers[todo], function(answer) {
+      inherits(answer, "error") || httr2::resp_status(answer) %in% c(429L, 500L, 502L, 503L, 504L)
+    }, logical(1))
+    todo <- todo[passing]
+    if (length(todo) == 0L || try == max_tries) break
+    .espn_wait(try, answers[todo])
+  }
+  answers
+}
+
+# Wait before another try: about 2, then 4 seconds, or as long as ESPN asks (a minute at most).
+.espn_wait <- function(try, answers) {
+  asked <- vapply(answers, function(answer) {
+    after <- if (inherits(answer, "error")) NULL else httr2::resp_header(answer, "Retry-After")
+    suppressWarnings(as.numeric(after %||% NA_character_))
+  }, numeric(1))
+  Sys.sleep(min(60, max(stats::runif(1, 0.5, 1.5) * 2^try, asked, na.rm = TRUE)))
+}
+
 # ESPN's core API lists many things only as `$ref` links. Fetch each distinct
 # link once, ten at a time, and return the parsed answers, named by link. A link
 # that fails is NULL, and the failures are reported once, with their causes.
 .espn_fetch_refs <- function(refs, what) {
   refs <- unique(refs[!is.na(refs)])
   if (length(refs) == 0L) return(list())
-  # a request that gets no answer comes back as its error, in its place
-  answers <- httr2::req_perform_parallel(
-    lapply(sub("^http://", "https://", refs), .build_request),
-    on_error = "continue", max_active = 10, progress = FALSE
-  )
+  answers <- .espn_perform_parallel(lapply(sub("^http://", "https://", refs), .build_request))
   causes <- character(0)
   found <- lapply(answers, function(answer) {
     tryCatch(

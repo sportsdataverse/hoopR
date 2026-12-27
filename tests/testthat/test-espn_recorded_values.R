@@ -335,3 +335,33 @@ test_that("a link that fails leaves its row's details NA and says why", {
   expect_identical(x$full_name, c("Arena 1", NA, "Arena 3"))
   expect_match(paste(msgs, collapse = ""), "HTTP 404")
 })
+
+test_that("a link that fails in passing is tried again, three times in all", {
+  waits <- integer()
+  local_mocked_bindings(.espn_wait = function(try, answers) waits <<- c(waits, try))
+  asked <- list()
+  httr2::local_mocked_responses(function(req) {
+    asked[[req$url]] <<- (asked[[req$url]] %||% 0L) + 1L
+    down <- grepl("down", req$url) || (grepl("busy", req$url) && asked[[req$url]] < 3L)
+    httr2::response(if (down) 503L else 200L, url = req$url, headers = "Content-Type: application/json",
+                    body = charToRaw(sprintf('{"name": "%s"}', basename(req$url))))
+  })
+  refs <- paste0("http://espn.test/", c("fine", "busy", "down"))
+  msgs <- capture_messages(found <- .espn_fetch_refs(refs, "venue"))
+  # each answer stays with its link
+  expect_identical(.espn_ref_field(found, refs, "name"), c("fine", "busy", NA))
+  expect_identical(unlist(asked, use.names = FALSE), c(1L, 3L, 3L))
+  expect_identical(waits, 1:2)
+  expect_match(paste(msgs, collapse = ""), "HTTP 503")
+})
+
+test_that(".espn_wait() waits as long as ESPN asks, a minute at most", {
+  slept <- numeric()
+  local_mocked_bindings(Sys.sleep = function(time) slept <<- c(slept, time), .package = "base")
+  ask <- function(after) httr2::response(429L, headers = paste0("Retry-After: ", after))
+  .espn_wait(1L, list(ask("7"), simpleError("no connection")))
+  .espn_wait(1L, list(ask("7200")))
+  .espn_wait(2L, list(httr2::response(503L)))
+  expect_identical(slept[1:2], c(7, 60))
+  expect_true(slept[3] >= 2 && slept[3] <= 6)
+})

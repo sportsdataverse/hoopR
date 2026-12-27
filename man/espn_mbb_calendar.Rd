@@ -60,7 +60,7 @@ A \code{hoopR_data} tibble with one row per calendar entry.
 \strong{Get ESPN NBA Calendar}
 }
 \details{
-Retrieve the ESPN women's college basketball schedule calendar for a given
+Retrieve the ESPN men's college basketball schedule calendar for a given
 season. The underlying scoreboard response contains a \code{leagues[[1]]$calendar}
 block with season-type entries (pre-season, regular, post). Uses
 \code{getOption("hoopR.proxy")} or \code{http_proxy}/\code{https_proxy} environment

@@ -15,7 +15,7 @@ NULL
 #' @concept ESPN MBB Functions
 #' @seealso [family_espn_mbb] lists every function in this family.
 #' @details
-#' Retrieve ESPN women's college basketball news. Uses
+#' Retrieve ESPN men's college basketball news. Uses
 #' `getOption("hoopR.proxy")` or `http_proxy`/`https_proxy` environment
 #' variables for proxy configuration (per-call proxy override is not
 #' supported for ESPN wrappers).
@@ -47,7 +47,7 @@ NULL
 #' @concept ESPN MBB Functions
 #' @seealso [family_espn_mbb] lists every function in this family.
 #' @details
-#' Retrieve ESPN women's college basketball news for a specific team. Uses
+#' Retrieve ESPN men's college basketball news for a specific team. Uses
 #' `getOption("hoopR.proxy")` or `http_proxy`/`https_proxy` environment
 #' variables for proxy configuration (per-call proxy override is not
 #' supported for ESPN wrappers).
