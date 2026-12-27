@@ -78,8 +78,9 @@ full list of changes is in NEWS.md. The main additions:
 * Fixes for ESPN play-by-play, game rosters and prop bets, ESPN wrappers
   that a harmless parse warning emptied, Fox odds, the NBA CDN and G League
   feeds, Torvik, KenPom, `nba_gamerotation()` and `nba_pbp()` on-court players.
-  `update_mbb_db()` and `update_nba_db()` now stop, leaving the existing table
-  as it was, when the games index cannot be read.
+  `update_mbb_db()` and `update_nba_db()` build every published season, add
+  the seasons an existing table lacks, and leave the table as it was when the
+  schedules cannot be read.
   The wrappers that make their own request (ESPN win probability, the NBA
   and G League CDN feeds, `nba_schedule()`, `ncaa_mbb_teams()`, RotoWire,
   Torvik tournament results) report an HTTP error status instead of parsing

@@ -1096,18 +1096,19 @@ whose crews are not posted yet.
   twice. A 404 is not retried. If a file still fails, the warning names its
   URL and says the result is incomplete; the seasons that loaded are still
   returned.
-  The games-index csv files behind `update_mbb_db()` and `update_nba_db()`
-  are now read the same way.
-* `update_mbb_db(force_rebuild = TRUE)` / `update_nba_db(force_rebuild = TRUE)` no
-  longer lose seasons when the games index reads only partly. The index decides which
-  seasons are rebuilt after the table is dropped, but `data.table::fread()` can stop
-  early on a malformed row and return the rows before it with only a warning, and with
-  `options(download.file.method = "curl")` it fetched the url through curl, which ignores
-  R's `timeout` and saves an HTTP 503 error page as the csv. The index is now
-  downloaded with libcurl to a temporary file and read from there, a `fread()` warning
-  on it is an error (not retried: the file is the same on every try), and the rebuild
-  stops with an error naming the index url before anything is dropped, leaving the
-  table unchanged.
+* `update_mbb_db()` and `update_nba_db()` build from the published releases. They took their
+  seasons from two old lists of games, so a new men's college table held 2006-2010, 2022
+  and 2023 only and a new NBA table stopped at 2023. A new table now holds every published
+  season: 2003 and 2006 onward for men's college, 2002 onward for the NBA.
+* `update_mbb_db()` and `update_nba_db()` bring an existing table up to date. The check for
+  missing games read the first four digits of a game id as its season, so it never added
+  anything. Each season that lacks a published game is now downloaded again and replaced.
+  The first run on a table built before this release adds every season it lacks, more than
+  1 GB of downloads for men's college.
+* The same two functions write one season at a time, since the full men's college table (33
+  million plays, about 17 GB) does not fit in memory, and they, `load_mbb_pbp()` and
+  `load_nba_pbp()` add the columns an existing table lacks. A season's old rows go only
+  once its new ones are downloaded, and nothing is changed when a schedule cannot be read.
 * A column no row of a season's release file fills now has its documented type
   instead of the class the file stored it as. The draft-combine loaders
   (`load_nba_stats_draft_combine_*()`) returned the measures the combine retired
@@ -1134,8 +1135,8 @@ whose crews are not posted yet.
 * `update_mbb_db()` / `update_nba_db()` read the stored game ids with a plain
   DBI query: on an existing table they called `dplyr::tbl()`, which needs
   dbplyr, a package hoopR does not declare.
-* data.table must now be 1.15.0 or later (was 1.14.0): the release csv reads pass
-  the url as `fread(file =)`, which downloads urls only from 1.15.0 on.
+* data.table must now be 1.15.0 or later (was 1.14.0), the first version whose
+  `fread(file =)` downloads a url, as `csv_from_url(file = )` may be asked to.
 * Imports trimmed so `R CMD check` no longer notes too many non-default packages.
   glmnet and Matrix moved to Suggests: `nba_rapm()` now needs them installed (it says so
   with an install prompt if they are missing). stringdist moved to Suggests: the live
