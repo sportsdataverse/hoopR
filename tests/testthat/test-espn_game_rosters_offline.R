@@ -133,3 +133,56 @@ test_that("a game without a roster is empty and says why", {
   expect_message(x <- espn_mbb_game_rosters(game_id = 223550099), "404")
   expect_equal(NROW(x), 0L)
 })
+
+test_that("a link on a roster entry becomes a column, on the rows that have it", {
+  saved <- local_game_roster("nba_401910187")
+  entries <- unlist(lapply(saved_records(saved, "roster"), `[[`, "entries"), recursive = FALSE)
+  links <- vapply(entries, function(e) purrr::pluck(e, "projections", "$ref", .default = NA_character_), character(1))
+  names(links) <- vapply(entries, function(e) as.character(e$playerId), character(1))
+  expect_true(any(!is.na(links)))
+
+  x <- espn_nba_game_rosters(game_id = 401910187)
+  expect_equal(nrow(x), length(entries))
+  expect_documented_types(x, columns_of("espn_nba_game_rosters"))
+  expect_identical(x$projections_href, unname(links[as.character(x$athlete_id)]))
+})
+
+test_that("ESPN's \"Not Available\" position has no abbreviation", {
+  saved <- local_game_roster("mbb_401913533")
+  position <- athlete_values(saved, c("position", "abbreviation"))
+  unknown <- names(position)[which(position == "NA")]
+  expect_gt(length(unknown), 0L)
+
+  x <- espn_mbb_game_rosters(game_id = 401913533)
+  rows <- as.character(x$athlete_id) %in% unknown
+  expect_equal(sum(rows), length(unknown))
+  expect_true(all(is.na(x$position_abbreviation[rows])))
+  expect_identical(unique(x$position_name[rows]), "Not Available")
+  expect_identical(x$position_abbreviation[!rows], unname(position[as.character(x$athlete_id[!rows])]))
+})
+
+test_that("a game whose every profile is gone is empty and reports the 404", {
+  local_game_roster("nba_400489291", override = c("/athletes/" = 404L))
+  expect_message(x <- espn_nba_game_rosters(game_id = 400489291), "404")
+  expect_equal(NROW(x), 0L)
+})
+
+test_that("a lost connection while fetching profiles is reported, not returned as a short roster", {
+  saved <- local_game_roster("nba_400489291")
+  lost <- grep("/athletes/", names(saved), value = TRUE)[[1]]
+  local_mocked_bindings(.espn_wait = function(try, answers) NULL)
+  asked <- 0L
+  local_mocked_bindings(
+    req_perform_parallel = function(reqs, ...) {
+      lapply(reqs, function(req) {
+        if (!identical(req$url, lost)) return(httr2::req_perform(req))
+        asked <<- asked + 1L
+        simpleError("connection reset")
+      })
+    },
+    .package = "httr2"
+  )
+  expect_message(x <- espn_nba_game_rosters(game_id = 400489291), "connection reset")
+  expect_equal(asked, 3L)
+  expect_equal(NROW(x), 0L)
+})
