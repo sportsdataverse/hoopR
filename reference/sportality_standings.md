@@ -46,17 +46,17 @@ lists every function in this family.
 # \donttest{
   try(sportality_standings(ssgt_uuid = "xs07bd3fmp"))
 #> ── Basketligaen Standings from basketligaen.dk ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 05:25:15 UTC
+#> ℹ Data updated: 2026-12-28 17:57:13 UTC
 #> # A tibble: 12 × 13
 #>    team_id team_uuid  team_code team_name     rank    gp     w     l    tp `for`
 #>      <int> <chr>      <chr>     <chr>        <int> <int> <int> <int> <int> <int>
 #>  1   22255 iutrlqp3ef TFN       Team FOG Næ…     1    14    13     1    26  1370
-#>  2   22256 kgmhwo9l5d SVE       Svendborg R…     2    13    11     2    22  1228
-#>  3   22248 ktcu9aaala BAK       Bakken Bears     3    11    10     1    20  1157
-#>  4   22249 hip2m60a45 HIC       Horsens IC       4    14    10     4    20  1229
+#>  2   22256 kgmhwo9l5d SVE       Svendborg R…     2    14    12     2    24  1320
+#>  3   22248 ktcu9aaala BAK       Bakken Bears     3    12    11     1    22  1254
+#>  4   22249 hip2m60a45 HIC       Horsens IC       4    15    10     5    20  1318
 #>  5   22250 gvvuxe9ysw RAN       Randers Cim…     5    13     9     4    18  1245
 #>  6  153747 rfo82vr830 HOL       Holbæk-Sten…     6    14     6     8    12  1078
-#>  7  156486 ka7lusvmtn BCC       BC Copenhag…     7    13     6     7    12  1066
+#>  7  156486 ka7lusvmtn BCC       BC Copenhag…     7    14     6     8    12  1132
 #>  8  114932 ozojzoejir VBH       Værløse Blu…     8    14     4    10     8  1073
 #>  9  199228 nuzzapynfd GLX       Gladsaxe Ba…     9    14     3    11     6  1112
 #> 10  140898 kgejfzwwbd BMS       BMS Herlev      10    15     3    12     6  1146

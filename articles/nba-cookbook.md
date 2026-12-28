@@ -380,8 +380,8 @@ espn_nba_leaders(season = most_recent_nba_season())
 #>  5   2027           2 pointsPerGame PTS          3975       Stephen Cur… 9      
 #>  6   2027           2 pointsPerGame PTS          4433134    Scottie Bar… 28     
 #>  7   2027           2 pointsPerGame PTS          4065648    Jayson Tatum 2      
-#>  8   2027           2 pointsPerGame PTS          3032977    Giannis Ant… 14     
-#>  9   2027           2 pointsPerGame PTS          5041939    Cooper Flagg 6      
+#>  8   2027           2 pointsPerGame PTS          5041939    Cooper Flagg 6      
+#>  9   2027           2 pointsPerGame PTS          3032977    Giannis Ant… 14     
 #> 10   2027           2 pointsPerGame PTS          3136193    Devin Booker 21     
 #> # ℹ 390 more rows
 #> # ℹ 4 more variables: team_abbrev <chr>, value <dbl>, rank <int>,

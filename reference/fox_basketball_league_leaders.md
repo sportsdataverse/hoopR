@@ -53,20 +53,20 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_league_leaders("scoring"))
 #> ── Fox Sports NBA league_leaders ──────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 05:16:35 UTC
+#> ℹ Data updated: 2026-12-28 17:49:04 UTC
 #> # A tibble: 75 × 6
 #>    players v2            gp    entity_id min   mpg  
 #>    <chr>   <chr>         <chr> <chr>     <chr> <chr>
-#>  1 1       S. Bey        33    3418      NA    NA   
-#>  2 2       J. Champagnie 33    3767      NA    NA   
-#>  3 3       J. Fears      33    4153      NA    NA   
-#>  4 4       D. Queen      33    4154      NA    NA   
-#>  5 5       T. Lyles      32    2061      NA    NA   
-#>  6 6       T. Young      32    2490      NA    NA   
-#>  7 7       A. Dosunmu    32    3554      NA    NA   
-#>  8 8       B. Sensabaugh 32    3852      NA    NA   
-#>  9 9       K. Ware       32    3982      NA    NA   
-#> 10 10      S. Castle     32    3993      NA    NA   
+#>  1 1       J. Champagnie 34    3767      NA    NA   
+#>  2 2       C. Spencer    34    4043      NA    NA   
+#>  3 3       J. Wells      34    4044      NA    NA   
+#>  4 4       T. Lyles      33    2061      NA    NA   
+#>  5 5       T. Young      33    2490      NA    NA   
+#>  6 6       S. Bey        33    3418      NA    NA   
+#>  7 7       A. Dosunmu    33    3554      NA    NA   
+#>  8 8       B. Sensabaugh 33    3852      NA    NA   
+#>  9 9       K. Ware       33    3982      NA    NA   
+#> 10 10      S. Castle     33    3993      NA    NA   
 #> # ℹ 65 more rows
 # }
 ```

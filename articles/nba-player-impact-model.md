@@ -106,12 +106,12 @@ rs_2026 |>
   cor(use = "pairwise.complete.obs") |>
   round(2)
 #>                      rapm adj_rapm  spm  bpm boban_filtered_skill  war
-#> rapm                 1.00     0.91 0.43 0.42                 1.00 0.84
+#> rapm                 1.00     0.91 0.44 0.42                 1.00 0.85
 #> adj_rapm             0.91     1.00 0.52 0.46                 0.90 0.80
-#> spm                  0.43     0.52 1.00 0.85                 0.43 0.45
-#> bpm                  0.42     0.46 0.85 1.00                 0.41 0.45
-#> boban_filtered_skill 1.00     0.90 0.43 0.41                 1.00 0.83
-#> war                  0.84     0.80 0.45 0.45                 0.83 1.00
+#> spm                  0.44     0.52 1.00 0.86                 0.43 0.45
+#> bpm                  0.42     0.46 0.86 1.00                 0.42 0.45
+#> boban_filtered_skill 1.00     0.90 0.43 0.42                 1.00 0.83
+#> war                  0.85     0.80 0.45 0.45                 0.83 1.00
 ```
 
 In the 2025-26 regular season, RAPM and adj-RAPM correlate at r = 0.909
@@ -174,21 +174,21 @@ if (!is.null(spm)) {
       rec$ridge_alpha[i], ", train r(SPM, RAPM) =", round(rec$train_r_spm_vs_rapm[i], 3), "\n")
   coefs |> mutate(across(where(is.numeric), \(x) round(x, 3)))
 }
-#> 2026 fit: 582 regular-season players, ridge alpha = 100 , train r(SPM, RAPM) = 0.433
+#> 2026 fit: 582 regular-season players, ridge alpha = 100 , train r(SPM, RAPM) = 0.436
 #> # A tibble: 11 × 6
 #>    feature o_coef d_coef feature_sd o_importance d_importance
 #>    <chr>    <dbl>  <dbl>      <dbl>        <dbl>        <dbl>
-#>  1 pts      0.109  0.006      7.30         0.798        0.044
-#>  2 fga     -0.049 -0.019      4.97         0.243        0.096
-#>  3 ast      0.082  0.024      2.71         0.221        0.065
-#>  4 dreb     0.033  0.067      2.75         0.091        0.185
-#>  5 tov     -0.151 -0.057      1.29         0.194        0.073
-#>  6 blk     -0.067  0.194      0.951        0.063        0.184
-#>  7 stl      0.019  0.206      0.878        0.017        0.181
-#>  8 oreb     0.045  0.047      1.90         0.085        0.089
-#>  9 fg3m     0.012  0.075      1.57         0.019        0.118
-#> 10 pf      -0.014 -0.042      1.64         0.022        0.069
-#> 11 fta      0.004 -0.013      2.89         0.01         0.037
+#>  1 pts      0.11   0.004      7.30         0.803        0.033
+#>  2 fga     -0.049 -0.022      4.97         0.244        0.11 
+#>  3 ast      0.089  0.025      2.71         0.242        0.068
+#>  4 tov     -0.161 -0.054      1.29         0.207        0.07 
+#>  5 dreb     0.03   0.068      2.75         0.083        0.186
+#>  6 blk     -0.067  0.201      0.951        0.063        0.191
+#>  7 stl      0.02   0.215      0.878        0.017        0.189
+#>  8 oreb     0.053  0.049      1.90         0.101        0.093
+#>  9 fg3m     0.006  0.081      1.57         0.01         0.127
+#> 10 pf      -0.019 -0.044      1.64         0.032        0.072
+#> 11 fta      0.004 -0.011      2.89         0.013        0.033
 ```
 
 Scoring volume drives the offensive side and steals, blocks and
@@ -230,8 +230,8 @@ pairs |>
 #> # A tibble: 2 × 7
 #>   season     n rapm_yoy bpm_yoy boban_forward_r boban_forward_mae
 #>    <dbl> <int>    <dbl>   <dbl>           <dbl>             <dbl>
-#> 1   2024   447    0.359   0.346           0.353              1.55
-#> 2   2025   464    0.358   0.37            0.345              1.66
+#> 1   2024   447    0.367   0.346           0.36               1.56
+#> 2   2025   464    0.366   0.37            0.353              1.65
 #> # ℹ 1 more variable: carry_forward_mae <dbl>
 ```
 
@@ -281,21 +281,21 @@ rs_2026 |>
 #> # A tibble: 15 × 8
 #>    player_name          team_abbreviation    gp   min  rapm adj_rapm   bpm   war
 #>    <chr>                <chr>             <int> <dbl> <dbl>    <dbl> <dbl> <dbl>
-#>  1 Shai Gilgeous-Alexa… OKC                  68  2261  7.01     8.09 11.1  11.2 
-#>  2 Dyson Daniels        ATL                  76  2523  5.21     4.73  1.5  10.2 
-#>  3 Derrick White        BOS                  77  2623  4.97     4.97  3.39  9.58
-#>  4 Kawhi Leonard        LAC                  65  2087  6.4      6.19  5.84  9.34
-#>  5 Victor Wembanyama    SAS                  64  1867  7.01     7.69  7.88  9.33
-#>  6 Chet Holmgren        OKC                  69  1997  6.41     6.2   3.7   9.26
-#>  7 Nikola Jokić         DEN                  65  2265  5.26     7.5  14.0   9.13
-#>  8 Amen Thompson        HOU                  79  2954  3.77     3.73  3.05  9.07
-#>  9 Bam Adebayo          MIA                  73  2363  4.6      4.9   0.8   8.79
-#> 10 Julian Champagnie    SAS                  82  2267  4.46     3.67  0.73  8.13
-#> 11 Donovan Mitchell     CLE                  70  2341  4.08     4.47  4.55  7.93
-#> 12 Donte DiVincenzo     MIN                  82  2497  3.46     3.07  1.31  7.6 
-#> 13 Cade Cunningham      DET                  64  2172  4.35     4.49  6.61  7.57
-#> 14 Nickeil Alexander-W… ATL                  78  2603  2.93     2.02  0.67  7.22
-#> 15 OG Anunoby           NYK                  67  2226  3.93     3.41  1.34  7.11
+#>  1 Shai Gilgeous-Alexa… OKC                  68  2261  6.88     7.97 11.1  11.1 
+#>  2 Dyson Daniels        ATL                  76  2523  5.43     4.96  1.5  10.4 
+#>  3 Derrick White        BOS                  77  2623  5.42     5.31  3.39 10.2 
+#>  4 Amen Thompson        HOU                  79  2954  4.4      4.25  3.05 10.0 
+#>  5 Victor Wembanyama    SAS                  64  1867  7.3      7.93  7.88  9.58
+#>  6 Nikola Jokić         DEN                  65  2265  5.36     7.63 14.0   9.29
+#>  7 Kawhi Leonard        LAC                  65  2087  6.38     6.17  5.84  9.24
+#>  8 Chet Holmgren        OKC                  69  1997  6.42     6.18  3.7   9.2 
+#>  9 Bam Adebayo          MIA                  73  2363  4.74     5.02  0.8   8.96
+#> 10 Cade Cunningham      DET                  64  2172  4.59     4.65  6.61  7.84
+#> 11 Donte DiVincenzo     MIN                  82  2497  3.61     3.18  1.31  7.75
+#> 12 Julian Champagnie    SAS                  82  2267  4.08     3.35  0.73  7.62
+#> 13 Donovan Mitchell     CLE                  70  2341  3.75     4.15  4.55  7.49
+#> 14 OG Anunoby           NYK                  67  2226  4.18     3.62  1.34  7.4 
+#> 15 Scottie Barnes       TOR                  80  2681  2.77     3.14  4.2   6.95
 ```
 
 Read the leaderboard as tiers, not a strict ranking (see the uncertainty

@@ -153,7 +153,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_shot_quality(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 132 × 62
+#> # A tibble: 133 × 62
 #>    season season_type    player_id first_name last_name  player_name  jersey_num
 #>     <int> <chr>              <int> <chr>      <chr>      <chr>        <chr>     
 #>  1   2027 regular-season   1627826 Ivica      Zubac      Ivica Zubac  40        
@@ -166,7 +166,7 @@ Other NBA Stats loader functions:
 #>  8   2027 regular-season   1630567 Scottie    Barnes     Scottie Bar… 4         
 #>  9   2027 regular-season   1626164 Devin      Booker     Devin Booker 15        
 #> 10   2027 regular-season    203999 Nikola     Jokić      Nikola Jokić 15        
-#> # ℹ 122 more rows
+#> # ℹ 123 more rows
 #> # ℹ 55 more variables: position <chr>, team_id <int>, team_city <chr>,
 #> #   team_name <chr>, team_abbreviation <chr>, avg_shot_quality <dbl>,
 #> #   avg_made_shot_quality <dbl>, avg_missed_shot_quality <dbl>,

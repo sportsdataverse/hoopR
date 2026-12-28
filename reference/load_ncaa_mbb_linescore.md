@@ -157,7 +157,7 @@ Other NCAA MBB loader functions:
 # \donttest{
   try(load_ncaa_mbb_linescore(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 11,326 × 13
+#> # A tibble: 11,342 × 13
 #>    contest_id team      home_away period points final game_date venue attendance
 #>    <chr>      <chr>     <chr>     <chr>   <int> <int> <chr>     <chr>      <int>
 #>  1 6607169    Omaha     away      1          45    84 12/05/20… Robe…        496
@@ -170,14 +170,14 @@ Other NCAA MBB loader functions:
 #>  8 6607172    Lindenwo… home      2          36    67 12/12/20… Robe…        604
 #>  9 6607173    East-Wes… away      1          24    44 11/07/20… Robe…        714
 #> 10 6607173    East-Wes… away      2          20    44 11/07/20… Robe…        714
-#> # ℹ 11,316 more rows
+#> # ℹ 11,332 more rows
 #> # ℹ 4 more variables: team_ncaa_team_id <chr>, team_espn_team_id <int>,
 #> #   espn_game_id <int>, season <int>
 # }
 # \donttest{
   try(load_ncaa_mbb_team_stats(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 230,637 × 13
+#> # A tibble: 230,973 × 13
 #>    contest_id stat  period   away_team away_value home_team  home_value
 #>    <chr>      <chr> <chr>    <chr>     <chr>      <chr>      <chr>     
 #>  1 6607169    MP    total    Omaha     200:00     Lindenwood 200:00    
@@ -190,7 +190,7 @@ Other NCAA MBB loader functions:
 #>  8 6607169    FGA   1st Half Omaha     30         Lindenwood 31        
 #>  9 6607169    FGA   2nd Half Omaha     23         Lindenwood 35        
 #> 10 6607169    FG%   total    Omaha     52.83      Lindenwood 37.88     
-#> # ℹ 230,627 more rows
+#> # ℹ 230,963 more rows
 #> # ℹ 6 more variables: away_team_ncaa_team_id <chr>,
 #> #   away_team_espn_team_id <int>, home_team_ncaa_team_id <chr>,
 #> #   home_team_espn_team_id <int>, espn_game_id <int>, season <int>
@@ -198,7 +198,7 @@ Other NCAA MBB loader functions:
 # \donttest{
   try(load_ncaa_mbb_officials(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 8,128 × 5
+#> # A tibble: 8,140 × 5
 #>    contest_id role  official         espn_game_id season
 #>    <chr>      <chr> <chr>                   <int>  <int>
 #>  1 6607169    NA    Nate Gamet          401929041   2027
@@ -211,6 +211,6 @@ Other NCAA MBB loader functions:
 #>  8 6607173    NA    Bob Franklin        401929039   2027
 #>  9 6607173    NA    Shane Staggs        401929039   2027
 #> 10 6607175    NA    John Hendricks      401929043   2027
-#> # ℹ 8,118 more rows
+#> # ℹ 8,130 more rows
 # }
 ```

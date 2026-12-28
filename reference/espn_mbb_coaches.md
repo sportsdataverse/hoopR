@@ -81,7 +81,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_coaches(season = 2025)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Coaches from ESPN.com ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 05:13:30 UTC
+#> ℹ Data updated: 2026-12-28 17:46:02 UTC
 #> # A tibble: 371 × 6
 #>    coach_id first_name last_name full_name     experience team_id
 #>    <chr>    <chr>      <chr>     <chr>              <int> <chr>  
@@ -100,7 +100,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_coaches(season = 2025)
 #> ── ESPN NBA Coaches from ESPN.com ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 05:13:30 UTC
+#> ℹ Data updated: 2026-12-28 17:46:02 UTC
 #> # A tibble: 30 × 6
 #>    coach_id first_name last_name   full_name        experience team_id
 #>    <chr>    <chr>      <chr>       <chr>                 <int> <chr>  

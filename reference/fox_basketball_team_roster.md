@@ -47,7 +47,7 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_team_roster("1"))
 #> ── Fox Sports NBA roster ──────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 05:16:38 UTC
+#> ℹ Data updated: 2026-12-28 17:49:07 UTC
 #> # A tibble: 17 × 9
 #>    team_id position_group player       pos   age   ht    wt    school athlete_id
 #>    <chr>   <chr>          <chr>        <chr> <chr> <chr> <chr> <chr>  <chr>     
@@ -65,7 +65,7 @@ Saiem Gilani
 #> 12 1       FORWARD        Jayson Tatum PF    28    "6'8… 229 … Duke   2343      
 #> 13 1       FORWARD        Jordan Walsh PF    22    "6'6… 210 … Arkan… 3863      
 #> 14 1       FORWARD        Amari Willi… PF    24    "6'1… 269 … Kentu… 4171      
-#> 15 1       CENTER         Luka Garza   C     27    "6'1… 252 … Iowa   3557      
+#> 15 1       CENTER         Luka Garza   C     28    "6'1… 252 … Iowa   3557      
 #> 16 1       CENTER         Neemias Que… C     27    "7'0… 270 … Utah … 3574      
 #> 17 1       CENTER         Mitchell Ro… C     28    "7'0… 245 … Chalm… 2529      
 # }

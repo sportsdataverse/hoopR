@@ -24,7 +24,7 @@ Saiem Gilani
 # \donttest{
 try(ncaa_mbb_NET_rankings())
 #> ── NCAA MBB NET Rankings Information from NCAA.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-27 05:21:59 UTC
+#> ℹ Data updated: 2026-12-28 17:54:36 UTC
 #> # A tibble: 365 × 13
 #>     rank school  record conference road  neutral home  non_div_i previous quad_1
 #>    <int> <chr>   <chr>  <chr>      <chr> <chr>   <chr> <chr>        <int> <chr> 
@@ -33,8 +33,8 @@ try(ncaa_mbb_NET_rankings())
 #>  3     3 Vander… 13-0   SEC        3-0   0-0     10-0  0-0              3 3-0   
 #>  4     4 Texas   13-0   SEC        1-0   4-0     8-0   0-0              4 3-0   
 #>  5     5 LSU     12-0   SEC        1-0   3-0     8-0   0-0              5 3-0   
-#>  6     6 Arizona 11-2   Big 12     1-1   4-1     6-0   0-0              7 3-2   
-#>  7     7 Indiana 14-0   Big Ten    1-0   2-0     11-0  0-0              6 2-0   
+#>  6     6 Arizona 11-2   Big 12     1-1   4-1     6-0   0-0              6 3-2   
+#>  7     7 Indiana 14-0   Big Ten    1-0   2-0     11-0  0-0              7 2-0   
 #>  8     8 UCLA    12-1   Big Ten    1-0   3-1     8-0   0-0              8 2-0   
 #>  9     9 Duke    11-2   ACC        1-0   4-1     6-1   0-0              9 3-2   
 #> 10    10 Kansas  11-2   Big 12     1-1   4-1     6-0   0-0             10 3-2   

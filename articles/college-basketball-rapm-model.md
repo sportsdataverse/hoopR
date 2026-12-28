@@ -123,7 +123,7 @@ rapm |>
 #> # A tibble: 1 × 4
 #>   players median_off_poss mean_rapm_net sd_rapm_net
 #>     <int>           <dbl>         <dbl>       <dbl>
-#> 1    4972            756.        -0.084        2.86
+#> 1    4976            764.        -0.085        2.87
 ```
 
 Shrinkage is visible directly: players with few possessions sit near
@@ -163,21 +163,21 @@ rapm |>
 #> # A tibble: 15 × 6
 #>    player           team           off_poss orapm drapm rapm_net
 #>    <chr>            <chr>             <int> <dbl> <dbl>    <dbl>
-#>  1 HENRI.VEESAAR    North Carolina     1667  7.28  6.69    14.0 
-#>  2 YAXEL.LENDEBORG  Michigan           2128  9.02  4.76    13.8 
-#>  3 ROBBIE.AVILA     Saint Louis        1649  8.56  4.42    13.0 
-#>  4 JAKOBI.GILLESPIE Tennessee          2175 10.2   2.74    12.9 
-#>  5 FLORY.BIDUNGA    Kansas             1869  4.41  8.15    12.6 
-#>  6 JOSEPH.TUGLER    Houston            1417  5.42  6.03    11.4 
-#>  7 ALEX.KARABAN     UConn              2216  6.55  4.47    11.0 
-#>  8 PRYCE.SANDFORT   Nebraska           1962  7.99  3.01    11.0 
-#>  9 MILAN.MOMCILOVIC Iowa St.           1934  4.78  5.68    10.5 
-#> 10 JOSHUA.JEFFERSON Iowa St.           1854  6.34  4.11    10.4 
-#> 11 JADEN.BRADLEY    Arizona            2146  4.91  5.43    10.3 
-#> 12 THOMAS.HAUGH     Florida            2057  5.51  4.48    10   
-#> 13 ISAIAH.EVANS     Duke               1779  6.43  3.54     9.97
-#> 14 JAXON.KOHLER     Michigan St.       1621  4.83  5.04     9.87
-#> 15 CJ.COX           Purdue             1556  6.89  2.93     9.82
+#>  1 HENRI.VEESAAR    North Carolina     1667  7.24  6.76    14   
+#>  2 YAXEL.LENDEBORG  Michigan           2128  9.02  4.88    13.9 
+#>  3 ROBBIE.AVILA     Saint Louis        1649  8.52  4.27    12.8 
+#>  4 JAKOBI.GILLESPIE Tennessee          2175 10.1   2.64    12.8 
+#>  5 FLORY.BIDUNGA    Kansas             1869  4.17  8.05    12.2 
+#>  6 JOSEPH.TUGLER    Houston            1417  5.44  6.08    11.5 
+#>  7 PRYCE.SANDFORT   Nebraska           1962  7.93  3.02    11.0 
+#>  8 ALEX.KARABAN     UConn              2241  6.66  4.2     10.9 
+#>  9 MILAN.MOMCILOVIC Iowa St.           1934  4.78  5.7     10.5 
+#> 10 JAXON.KOHLER     Michigan St.       1630  5.16  5.2     10.4 
+#> 11 JOSHUA.JEFFERSON Iowa St.           1854  6.26  4.08    10.3 
+#> 12 JADEN.BRADLEY    Arizona            2146  4.88  5.36    10.2 
+#> 13 THOMAS.HAUGH     Florida            2057  5.62  4.52    10.1 
+#> 14 ISAIAH.EVANS     Duke               1779  6.41  3.58     9.99
+#> 15 JOHN.BLACKWELL   Wisconsin          1981  6.39  3.43     9.82
 ```
 
 ### Standard errors
@@ -218,8 +218,8 @@ both <- rapm |>
   filter(off_poss >= 500)
 
 c(players = nrow(both), r = round(cor(both$rapm_net, both$rapm_net_within), 3))
-#>  players        r 
-#> 3025.000    0.791
+#> players       r 
+#> 3042.00    0.79
 ```
 
 ## How well does it validate?
@@ -265,7 +265,7 @@ if (nrow(ratings) > 0) {
     spearman = round(cor(proxy$team_rapm, proxy$adj_em, method = "spearman"), 3))
 }
 #>    teams spearman 
-#>  365.000    0.984
+#>  365.000    0.985
 ```
 
 This proxy is not the model card’s gate statistic, and the reference
@@ -312,7 +312,7 @@ c(possessions = nrow(nba_poss), games = n_distinct(nba_poss$game_id))
 
 fit_time <- system.time(my_rapm <- nba_rapm(nba_poss))
 round(fit_time[["elapsed"]], 1)
-#> [1] 11.2
+#> [1] 8.8
 
 my_rapm |>
   summarise(players = n(),
@@ -322,7 +322,7 @@ my_rapm |>
 #> # A tibble: 1 × 3
 #>   players wmean_o_rapm wmean_d_rapm
 #>     <int>        <dbl>        <dbl>
-#> 1     582          0.3         0.07
+#> 1     582         0.31         0.08
 ```
 
 Two properties of this design show up immediately:
@@ -363,8 +363,8 @@ compare |>
 #> # A tibble: 2 × 3
 #>   floor              players r_with_published
 #>   <chr>                <int>            <dbl>
-#> 1 1,000+ possessions     384            0.998
-#> 2 under 1,000            198            0.998
+#> 1 1,000+ possessions     385            0.998
+#> 2 under 1,000            197            0.999
 ```
 
 ``` r
@@ -390,8 +390,8 @@ offensive possessions in
 
 The two agree closely for regulars. To control the penalty yourself,
 build the design and call
-[`glmnet::glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html)
-with your own `lambda`.
+[`glmnet::glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) with
+your own `lambda`.
 
 For a single game you can build the possession frame from live NBA Stats
 play-by-play with
