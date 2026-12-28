@@ -1168,6 +1168,10 @@ whose crews are not posted yet.
 
 ### **Documentation**
 
+* `game_spread` in `load_nba_pbp()` and `load_mbb_pbp()` is documented as the home team's
+  line, negative when the home team is favored; the help pages had the sign the wrong way
+  round. The released files of 2013 to 2026 held it without a sign until December 28, 2026,
+  and now have it. `home_team_spread` keeps the opposite sign in every season.
 * `load_nba_stats_coaches()` says when each staff list was taken: usually after the
   season, so it can hold the next season's hires. `is_assistant` is documented as the
   role code it is, with `coach_type` the column to filter on.

@@ -196,10 +196,10 @@ A \code{hoopR_data} tibble with one row per play-by-play event.
   away_team_mascot \tab character \tab Away team mascot. \cr
   away_team_abbrev \tab character \tab Away team three-letter abbreviation. \cr
   away_team_name_alt \tab character \tab Alternate away team name. \cr
-  game_spread \tab numeric \tab Game spread (signed; positive = home favored). \cr
+  game_spread \tab numeric \tab Home team's point spread (negative = home favored, e.g. -5.5). \cr
   home_favorite \tab logical \tab TRUE if the home team is the betting favorite. \cr
   game_spread_available \tab logical \tab TRUE if a point spread was available. \cr
-  home_team_spread \tab numeric \tab Home team's point spread. \cr
+  home_team_spread \tab numeric \tab Home team's expected margin from the line (positive = home favored), the negative of game_spread. \cr
   half \tab integer \tab Half of the game: 1 or 2 in regulation; overtime periods continue the count (3, 4, ...). \cr
   time \tab character \tab Time / clock value. \cr
   clock_minutes \tab integer \tab Clock minutes split out for convenience. \cr
