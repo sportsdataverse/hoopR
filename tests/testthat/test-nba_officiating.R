@@ -5,6 +5,12 @@ test_that("S3 XML 403 is no-data, Akamai HTML 403 is a fetch error", {
   expect_identical(.classify_official_403(html), "fetch_error")
 })
 
+test_that("the L2M possession id is read under either spelling", {
+  x <- jsonlite::fromJSON(file.path(fx, "l2m_json_0022600433.json"))
+  expect_false("posID" %in% names(x$l2m))
+  expect_identical(.parse_nba_l2m(x)$calls$pos_id, as.integer(x$l2m$posId))
+})
+
 test_that("L2M parser matches sdv-py golden output (calls)", {
   x <- jsonlite::fromJSON(file.path(fx, "l2m_json_0042500405.json"))
   got <- .parse_nba_l2m(x)$calls

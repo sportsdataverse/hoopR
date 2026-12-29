@@ -402,6 +402,12 @@ the sections below.
   1996-97, and `load_nba_players_from_college()` / `load_nba_college_seasons()`
   link men's college seasons to the NBA draft and NBA careers. The Python twins
   have the same names.
+* `load_nba_stats_l2m()` reads every play the NBA reviewed in a Last Two Minute
+  report, with its grade (`nba_stats_l2m`, 2018 on), and
+  `load_nba_stats_referee_assignments()` the crew announced for each game
+  (`nba_stats_referee_assignments`, 2015 on; the 12 games of April 3, 2019 are
+  missing at the source). Both take the season's START year.
+* `nba_l2m()` fills `pos_id` for 2026-27 reports, which spell that field another way.
 * Sixteen loaders for the NBA release tags that had none, with the names,
   arguments and season floors of their sportsdataverse-py twins:
   `load_nba_stats_synergy()` (`nba_stats_synergy`, 2015 on; `season_type`,

@@ -563,6 +563,89 @@ load_nba_stats_injury_report <- function(seasons = most_recent_nba_stats_season(
 }
 
 
+#' **Load hoopR NBA Last Two Minute reports**
+#' @name load_nba_stats_l2m
+NULL
+#' @title
+#' **Load the NBA's Last Two Minute reports from the data repo**
+#' @rdname load_nba_stats_l2m
+#' @description Loads the `nba_stats_l2m` release: one row per play the league
+#'   reviewed in a Last Two Minute report, with its grade in `decision` (`CC`
+#'   correct call, `CNC` correct non-call, `IC` incorrect call, `INC`
+#'   incorrect non-call), its explanation, the clock, and the players involved
+#'   with their NBA Stats ids. Regular season, playoffs and play-in; earlier
+#'   reports are PDFs and are not included. [nba_l2m()] reads one report from
+#'   the league's site.
+#' @param seasons A vector of 4-digit years -- the season's **START** year
+#'   (e.g. `2024` for the 2024-25 season). Published coverage starts at 2018
+#'   (2018-19). Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_nba_stats_l2m", unit = "reviewed play", db = TRUE)
+#' @source The `nba_stats_l2m` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_l2m>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @seealso The publishing pipeline,
+#'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
+#'   twin `sportsdataverse.nba.load_nba_stats_l2m()`.
+#' @export
+#' @family NBA Stats loader functions
+#' @examples
+#' \donttest{
+#'   try(load_nba_stats_l2m(seasons = most_recent_nba_stats_season()))
+#' }
+load_nba_stats_l2m <- function(seasons = most_recent_nba_stats_season(),
+                               ...,
+                               dbConnection = NULL, tablename = NULL) {
+  .load_release_assets("load_nba_stats_l2m", "nba_stats_l2m",
+                       list(list(stem = "l2m", stamps = list())), seasons,
+                       first = 2018, last = most_recent_nba_stats_season(),
+                       default = missing(seasons), ext = "rds",
+                       dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+
+#' **Load hoopR NBA referee assignments**
+#' @name load_nba_stats_referee_assignments
+NULL
+#' @title
+#' **Load the NBA's referee assignments from the data repo**
+#' @rdname load_nba_stats_referee_assignments
+#' @description Loads the `nba_stats_referee_assignments` release: the crew the
+#'   league announced for each game, one row per official per game. A late
+#'   change can differ from [load_nba_stats_officials()], which has the
+#'   officials of the box score; match the two by `official_id` first and then
+#'   by name. The 12 games of April 3, 2019 are missing at the source.
+#'   [nba_referee_assignments()] reads one day from the league's site.
+#' @param seasons A vector of 4-digit years -- the season's **START** year
+#'   (e.g. `2024` for the 2024-25 season). Published coverage starts at 2015
+#'   (from December 2, 2015). Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_nba_stats_referee_assignments", unit = "official per game", db = TRUE)
+#' @source The `nba_stats_referee_assignments` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_referee_assignments>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @seealso The publishing pipeline,
+#'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
+#'   twin `sportsdataverse.nba.load_nba_stats_referee_assignments()`.
+#' @export
+#' @family NBA Stats loader functions
+#' @examples
+#' \donttest{
+#'   try(load_nba_stats_referee_assignments(seasons = most_recent_nba_stats_season()))
+#' }
+load_nba_stats_referee_assignments <- function(seasons = most_recent_nba_stats_season(),
+                                               ...,
+                                               dbConnection = NULL, tablename = NULL) {
+  .load_release_assets("load_nba_stats_referee_assignments", "nba_stats_referee_assignments",
+                       list(list(stem = "referee_assignments", stamps = list())), seasons,
+                       first = 2015, last = most_recent_nba_stats_season(),
+                       default = missing(seasons), ext = "rds",
+                       dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+
 #' **Load hoopR NBA Stats metric curves**
 #' @name load_nba_stats_metric_curves
 NULL
