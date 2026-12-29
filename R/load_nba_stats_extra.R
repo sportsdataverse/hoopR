@@ -583,7 +583,7 @@ NULL
 #'   the season data into a database.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
-#' @eval .returns_rd("load_nba_stats_l2m", unit = "reviewed play")
+#' @eval .returns_rd("load_nba_stats_l2m", unit = "reviewed play", db = TRUE)
 #' @source The `nba_stats_l2m` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_l2m>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
 #' @seealso The publishing pipeline,
 #'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
@@ -624,7 +624,7 @@ NULL
 #'   the season data into a database.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
-#' @eval .returns_rd("load_nba_stats_referee_assignments", unit = "official per game")
+#' @eval .returns_rd("load_nba_stats_referee_assignments", unit = "official per game", db = TRUE)
 #' @source The `nba_stats_referee_assignments` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_referee_assignments>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
 #' @seealso The publishing pipeline,
 #'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
