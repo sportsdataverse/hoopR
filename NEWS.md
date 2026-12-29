@@ -406,6 +406,7 @@ the sections below.
   report, with its grade (`nba_stats_l2m`, 2018 on), and
   `load_nba_stats_referee_assignments()` the crew announced for each game
   (`nba_stats_referee_assignments`, 2015 on). Both take the season's START year.
+* `nba_l2m()` fills `pos_id` for 2026-27 reports, which spell that field another way.
 * Sixteen loaders for the NBA release tags that had none, with the names,
   arguments and season floors of their sportsdataverse-py twins:
   `load_nba_stats_synergy()` (`nba_stats_synergy`, 2015 on; `season_type`,

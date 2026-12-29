@@ -297,7 +297,8 @@ NULL
       comment = .chr_col(l2m, "Comment"),
       difficulty = .chr_col(l2m, "Difficulty"),
       video_event_id = .chr_col(l2m, "VideolLink"),
-      pos_id = .as_int(.chr_col(l2m, "posID")),
+      # The 2026-27 reports spell it posId, earlier ones posID.
+      pos_id = .as_int(dplyr::coalesce(.chr_col(l2m, "posID"), .chr_col(l2m, "posId"))),
       pos_start = .chr_col(l2m, "posStart"),
       pos_end = .chr_col(l2m, "posEnd"),
       pos_team_id = .as_int(.chr_col(l2m, "posTeamId"))
