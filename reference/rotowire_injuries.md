@@ -36,15 +36,15 @@ article.
 # \donttest{
   try(rotowire_injuries())
 #> ── NBA injury report from rotowire.com ────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-28 17:56:44 UTC
+#> ℹ Data updated: 2026-12-29 20:02:25 UTC
 #> # A tibble: 5 × 10
 #>   player_id player first_name last_name team  position injury status return_date
 #>   <chr>     <chr>  <chr>      <chr>     <chr> <chr>    <chr>  <chr>  <chr>      
-#> 1 5700      Paolo… Paolo      Banchero  ORL   F        Ankle  Doubt… NA         
+#> 1 5700      Paolo… Paolo      Banchero  ORL   F        Ankle  Out    NA         
 #> 2 5390      Scott… Scottie    Barnes    TOR   F        Knee   Out    NA         
-#> 3 6323      Jamis… Jamison    Battle    TOR   F        Ankle  Quest… NA         
-#> 4 3303      Bradl… Bradley    Beal      LAC   G        Knee   Out    NA         
-#> 5 6576      Joan … Joan       Beringer  MIN   C        Knee   Doubt… NA         
+#> 3 3303      Bradl… Bradley    Beal      LAC   G        Knee   Out    NA         
+#> 4 6576      Joan … Joan       Beringer  MIN   C        Knee   Out    NA         
+#> 5 4914      Goga … Goga       Bitadze   ORL   C        Pecto… Out F… NA         
 #> # ℹ 1 more variable: url <chr>
 # }
 ```

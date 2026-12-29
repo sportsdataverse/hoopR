@@ -484,6 +484,16 @@ artifacts
 
   **Load hoopR NBA official injury reports**
 
+- [`load_nba_stats_l2m()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_l2m.md)
+  :
+
+  **Load hoopR NBA Last Two Minute reports**
+
+- [`load_nba_stats_referee_assignments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_referee_assignments.md)
+  :
+
+  **Load hoopR NBA referee assignments**
+
 - [`load_nba_stats_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.md)
   [`load_nba_stats_matchups_rollup()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.md)
   :

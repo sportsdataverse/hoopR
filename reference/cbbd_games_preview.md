@@ -58,7 +58,7 @@ Other CBD Games Functions:
 ``` r
 # \donttest{
   try(cbbd_games_preview(game_id = 5881))
-#> ✖ 2026-12-28 17:45:19.340499: Invalid arguments or no game preview available!
+#> ✖ 2026-12-29 19:51:02.914213: Invalid arguments or no game preview available!
 #> ✖ Args: game_id = 5881
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> list()

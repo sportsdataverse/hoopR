@@ -89,8 +89,10 @@ Other NBA Stats loader functions:
 [`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
+[`load_nba_stats_l2m()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_l2m.md),
 [`load_nba_stats_leaguedash()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_leaguedash.md),
 [`load_nba_stats_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.md),
+[`load_nba_stats_referee_assignments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_referee_assignments.md),
 [`load_nba_stats_rolling_windows()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_rolling_windows.md),
 [`load_nba_stats_shooting()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shooting.md),
 [`load_nba_stats_shot_quality()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shot_quality.md),
@@ -104,7 +106,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_metric_curves(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 11,049 × 14
+#> # A tibble: 11,074 × 14
 #>    season entity_type entity_id entity_name team_id id_source metric  down  x_lo
 #>     <int> <chr>           <int> <chr>         <int> <chr>     <chr>  <int> <dbl>
 #>  1   2027 league             NA NA               NA nba_stats fg_pc…    NA     0
@@ -117,7 +119,7 @@ Other NBA Stats loader functions:
 #>  8   2027 league             NA NA               NA nba_stats fg_pc…    NA     7
 #>  9   2027 league             NA NA               NA nba_stats fg_pc…    NA     8
 #> 10   2027 league             NA NA               NA nba_stats fg_pc…    NA     9
-#> # ℹ 11,039 more rows
+#> # ℹ 11,064 more rows
 #> # ℹ 5 more variables: x_hi <dbl>, attempts <int>, successes <int>, rate <dbl>,
 #> #   epa_per_att <dbl>
 # }

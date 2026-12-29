@@ -167,7 +167,7 @@ Other hoopR Loader Functions:
 # \donttest{
   try(load_mbb_game_team_splits(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 5,496 × 92
+#> # A tibble: 5,504 × 92
 #>      game_id season team_id points possessions   ppp non_possession_points
 #>        <int>  <int>   <int>  <int>       <int> <dbl>                 <int>
 #>  1 401902275   2027     322     60          77 0.779                     0
@@ -180,7 +180,7 @@ Other hoopR Loader Functions:
 #>  8 401902278   2027    2086     64          71 0.901                     0
 #>  9 401902279   2027    2086     89          68 1.31                      0
 #> 10 401902279   2027    2717     64          68 0.941                     0
-#> # ℹ 5,486 more rows
+#> # ℹ 5,494 more rows
 #> # ℹ 85 more variables: avg_possession_seconds <dbl>, transition_poss <int>,
 #> #   transition_pts <int>, transition_ppp <dbl>, half_court_poss <int>,
 #> #   half_court_pts <int>, half_court_ppp <dbl>, second_chance_poss <int>,

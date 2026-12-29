@@ -138,9 +138,11 @@ Other NBA Stats loader functions:
 [`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
+[`load_nba_stats_l2m()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_l2m.md),
 [`load_nba_stats_leaguedash()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_leaguedash.md),
 [`load_nba_stats_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.md),
 [`load_nba_stats_metric_curves()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_metric_curves.md),
+[`load_nba_stats_referee_assignments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_referee_assignments.md),
 [`load_nba_stats_rolling_windows()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_rolling_windows.md),
 [`load_nba_stats_shooting()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shooting.md),
 [`load_nba_stats_synergy()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_synergy.md),
@@ -163,9 +165,9 @@ Other NBA Stats loader functions:
 #>  5   2027 regular-season    201142 Kevin      Durant     Kevin Durant 7         
 #>  6   2027 regular-season   1641705 Victor     Wembanyama Victor Wemb… 1         
 #>  7   2027 regular-season    203076 Anthony    Davis      Anthony Dav… 23        
-#>  8   2027 regular-season   1630567 Scottie    Barnes     Scottie Bar… 4         
-#>  9   2027 regular-season   1626164 Devin      Booker     Devin Booker 15        
-#> 10   2027 regular-season    203999 Nikola     Jokić      Nikola Jokić 15        
+#>  8   2027 regular-season   1626164 Devin      Booker     Devin Booker 15        
+#>  9   2027 regular-season   1630567 Scottie    Barnes     Scottie Bar… 4         
+#> 10   2027 regular-season   1630578 Alperen    Sengun     Alperen Sen… 28        
 #> # ℹ 123 more rows
 #> # ℹ 55 more variables: position <chr>, team_id <int>, team_city <chr>,
 #> #   team_name <chr>, team_abbreviation <chr>, avg_shot_quality <dbl>,

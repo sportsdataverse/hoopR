@@ -125,9 +125,11 @@ Other NBA Stats loader functions:
 [`load_nba_stats_game_report_spotlights()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_spotlights.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
+[`load_nba_stats_l2m()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_l2m.md),
 [`load_nba_stats_leaguedash()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_leaguedash.md),
 [`load_nba_stats_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.md),
 [`load_nba_stats_metric_curves()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_metric_curves.md),
+[`load_nba_stats_referee_assignments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_referee_assignments.md),
 [`load_nba_stats_rolling_windows()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_rolling_windows.md),
 [`load_nba_stats_shooting()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shooting.md),
 [`load_nba_stats_shot_quality()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shot_quality.md),
@@ -141,7 +143,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_handle_scores(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 903 × 51
+#> # A tibble: 939 × 51
 #>    season season_type    game_id    game_date  home_team_id home_team_city
 #>     <int> <chr>          <chr>      <date>            <int> <chr>         
 #>  1   2027 regular-season 0022600001 2026-10-20   1610612765 Detroit       
@@ -154,7 +156,7 @@ Other NBA Stats loader functions:
 #>  8   2027 regular-season 0022600004 2026-10-21   1610612748 Miami         
 #>  9   2027 regular-season 0022600004 2026-10-21   1610612748 Miami         
 #> 10   2027 regular-season 0022600004 2026-10-21   1610612748 Miami         
-#> # ℹ 893 more rows
+#> # ℹ 929 more rows
 #> # ℹ 45 more variables: home_team_name <chr>, home_team_abbreviation <chr>,
 #> #   away_team_id <int>, away_team_city <chr>, away_team_name <chr>,
 #> #   away_team_abbreviation <chr>, period <int>, possession <int>,

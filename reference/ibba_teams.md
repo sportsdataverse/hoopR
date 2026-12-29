@@ -50,7 +50,7 @@ lists every function in this family.
 # \donttest{
   try(ibba_teams(season = 2026))
 #> ── IBBA teams ─────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-28 17:49:27 UTC
+#> ℹ Data updated: 2026-12-29 19:55:06 UTC
 #> # A tibble: 14 × 26
 #>    team_uid team_id season team_name_he             team_short_name_he team_name
 #>       <int>   <int>  <int> <chr>                    <chr>              <chr>    

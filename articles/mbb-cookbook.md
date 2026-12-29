@@ -79,7 +79,7 @@ espn_mbb_team(team_id = team_id)                              # identity + recor
 #> # A tibble: 1 × 1
 #>   standing_summary
 #>   <chr>           
-#> 1 1st in ACC      
+#> 1 2nd in ACC      
 #> 
 #> $Coaches
 #> data frame with 0 columns and 0 rows

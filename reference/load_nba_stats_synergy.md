@@ -127,9 +127,11 @@ Other NBA Stats loader functions:
 [`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
+[`load_nba_stats_l2m()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_l2m.md),
 [`load_nba_stats_leaguedash()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_leaguedash.md),
 [`load_nba_stats_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.md),
 [`load_nba_stats_metric_curves()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_metric_curves.md),
+[`load_nba_stats_referee_assignments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_referee_assignments.md),
 [`load_nba_stats_rolling_windows()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_rolling_windows.md),
 [`load_nba_stats_shooting()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shooting.md),
 [`load_nba_stats_shot_quality()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shot_quality.md),
@@ -150,8 +152,8 @@ Other NBA Stats loader functions:
 #>  2 22026       1628983 Shai Gilge…  1.61e9 OKC               Oklahoma… Isolation
 #>  3 22026       1629029 Luka Dončić  1.61e9 LAL               Los Ange… Isolation
 #>  4 22026       1628369 Jayson Tat…  1.61e9 BOS               Boston C… Isolation
-#>  5 22026       1630578 Alperen Se…  1.61e9 HOU               Houston … Isolation
-#>  6 22026       1626164 Devin Book…  1.61e9 PHX               Phoenix … Isolation
+#>  5 22026       1626164 Devin Book…  1.61e9 PHX               Phoenix … Isolation
+#>  6 22026       1630578 Alperen Se…  1.61e9 HOU               Houston … Isolation
 #>  7 22026       1628973 Jalen Brun…  1.61e9 NYK               New York… Isolation
 #>  8 22026       1630559 Austin Rea…  1.61e9 LAL               Los Ange… Isolation
 #>  9 22026       1642843 Cooper Fla…  1.61e9 DAL               Dallas M… Isolation

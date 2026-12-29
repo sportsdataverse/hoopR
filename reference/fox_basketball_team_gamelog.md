@@ -46,20 +46,20 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_team_gamelog("1"))
 #> ── Fox Sports NBA gamelog ─────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-28 17:49:06 UTC
+#> ℹ Data updated: 2026-12-29 19:54:46 UTC
 #> # A tibble: 165 × 8
 #>    team_id season_type    category game_id game_date opponent stat         value
 #>    <chr>   <chr>          <chr>    <chr>   <chr>     <chr>    <chr>        <chr>
-#>  1 1       REGULAR SEASON scoring  106955  12/25     MIA      fgm          49   
-#>  2 1       REGULAR SEASON scoring  106955  12/25     MIA      fga          94   
-#>  3 1       REGULAR SEASON scoring  106955  12/25     MIA      fg_percent   52.1 
-#>  4 1       REGULAR SEASON scoring  106955  12/25     MIA      ftm          12   
-#>  5 1       REGULAR SEASON scoring  106955  12/25     MIA      fta          17   
-#>  6 1       REGULAR SEASON scoring  106955  12/25     MIA      ft_percent   70.6 
-#>  7 1       REGULAR SEASON scoring  106955  12/25     MIA      x3fgm        21   
-#>  8 1       REGULAR SEASON scoring  106955  12/25     MIA      x3fga        47   
-#>  9 1       REGULAR SEASON scoring  106955  12/25     MIA      x3fg_percent 44.7 
-#> 10 1       REGULAR SEASON scoring  106955  12/25     MIA      pts          131  
+#>  1 1       REGULAR SEASON scoring  106980  12/28     CLE      fgm          47   
+#>  2 1       REGULAR SEASON scoring  106980  12/28     CLE      fga          94   
+#>  3 1       REGULAR SEASON scoring  106980  12/28     CLE      fg_percent   50.0 
+#>  4 1       REGULAR SEASON scoring  106980  12/28     CLE      ftm          19   
+#>  5 1       REGULAR SEASON scoring  106980  12/28     CLE      fta          29   
+#>  6 1       REGULAR SEASON scoring  106980  12/28     CLE      ft_percent   65.5 
+#>  7 1       REGULAR SEASON scoring  106980  12/28     CLE      x3fgm        21   
+#>  8 1       REGULAR SEASON scoring  106980  12/28     CLE      x3fga        51   
+#>  9 1       REGULAR SEASON scoring  106980  12/28     CLE      x3fg_percent 41.2 
+#> 10 1       REGULAR SEASON scoring  106980  12/28     CLE      pts          134  
 #> # ℹ 155 more rows
 # }
 ```

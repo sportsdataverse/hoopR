@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-28 17:46:25 UTC
+#> ℹ Data updated: 2026-12-29 19:52:09 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Story The big… How all fo… 2026-12-… FALSE   Jeff … https:/… 41       
-#> 2  5.09e7 Prev… Loyola … Pepperdine… 2026-12-… FALSE   NA     http://… 41       
-#> 3  5.09e7 Prev… Johnson… Denver Pio… 2026-12-… FALSE   NA     http://… 41       
-#> 4  5.09e7 Prev… Worrell… Morgan Sta… 2026-12-… FALSE   NA     http://… 41       
-#> 5  5.09e7 Prev… Vanderh… Iona Gaels… 2026-12-… FALSE   NA     http://… 41       
+#> 1  5.09e7 Recap Sam Lew… — Sam Lewi… 2026-12-… FALSE   NA     http://… 41       
+#> 2  5.09e7 Media Virgini… Virginia C… 2026-12-… FALSE   NA     https:/… 41       
+#> 3  3.03e7 Etic… NCAA Br… The Longho… 2026-12-… FALSE   Joe L… https:/… 41       
+#> 4  5.09e7 Story Tiering… The ACC ha… 2026-12-… FALSE   Joe L… https:/… 41       
+#> 5  5.09e7 Prev… Seton H… Seton Hall… 2026-12-… FALSE   NA     http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-28 17:46:25 UTC
+#> ℹ Data updated: 2026-12-29 19:52:09 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.00e7 Story NBA buz… "We have t… 2026-12-… FALSE   ESPN … https:/… 46       
-#> 2  5.09e7 Story Anthony… "An Anthon… 2026-12-… FALSE   NBA I… https:/… 46       
-#> 3  5.09e7 Head… Orlando… "Orlando M… 2026-12-… FALSE   Colin… https:/… 46       
-#> 4  5.09e7 Head… Tyrese … "Tyrese Ma… 2026-12-… FALSE   Kris … https:/… 46       
-#> 5  5.09e7 Prev… Sacrame… "Philadelp… 2026-12-… FALSE   NA     http://… 46       
+#> 1  4.37e7 Story Anthony… The NBA ha… 2026-12-… FALSE   ESPN … https:/… 46       
+#> 2  5.00e7 Story NBA buz… We have th… 2026-12-… FALSE   ESPN … https:/… 46       
+#> 3  2.89e7 Story Draymon… Draymond G… 2026-12-… FALSE   ESPN … https:/… 28       
+#> 4  5.09e7 Media Shams b… Shams brea… 2026-12-… FALSE   NA     https:/… 46       
+#> 5  5.09e7 Head… Sources… The Warrio… 2026-12-… FALSE   Antho… https:/… 46       
 # }
 ```

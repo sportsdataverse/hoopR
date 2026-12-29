@@ -69,21 +69,21 @@ Saiem Gilani
 # \donttest{
 try(espn_mbb_rankings())
 #> ── ESPN MBB Rankings Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-28 17:46:38 UTC
-#> # A tibble: 81 × 38
+#> ℹ Data updated: 2026-12-29 19:52:22 UTC
+#> # A tibble: 39 × 38
 #>       id name   short_name type  headline short_headline current previous points
 #>    <int> <chr>  <chr>      <chr> <chr>    <chr>            <int>    <int>  <dbl>
-#>  1     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 8        1        1   1488
-#>  2     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 8        2        2   1439
-#>  3     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 8        3        3   1304
-#>  4     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 8        4        5   1273
-#>  5     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 8        5        4   1269
-#>  6     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 8        6        6   1164
-#>  7     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 8        7       10   1066
-#>  8     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 8        8        8   1056
-#>  9     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 8        8        7   1056
-#> 10     1 AP To… AP Poll    ap    2027 NC… 2027 : Week 8       10        9    978
-#> # ℹ 71 more rows
+#>  1     2 Coach… Coaches P… usa   2027 NC… 2027 : Week 9        1        1    794
+#>  2     2 Coach… Coaches P… usa   2027 NC… 2027 : Week 9        2        2    771
+#>  3     2 Coach… Coaches P… usa   2027 NC… 2027 : Week 9        3        3    710
+#>  4     2 Coach… Coaches P… usa   2027 NC… 2027 : Week 9        4        4    658
+#>  5     2 Coach… Coaches P… usa   2027 NC… 2027 : Week 9        5        5    634
+#>  6     2 Coach… Coaches P… usa   2027 NC… 2027 : Week 9        6        6    623
+#>  7     2 Coach… Coaches P… usa   2027 NC… 2027 : Week 9        7        7    605
+#>  8     2 Coach… Coaches P… usa   2027 NC… 2027 : Week 9        8        8    567
+#>  9     2 Coach… Coaches P… usa   2027 NC… 2027 : Week 9        9        9    563
+#> 10     2 Coach… Coaches P… usa   2027 NC… 2027 : Week 9       10       10    516
+#> # ℹ 29 more rows
 #> # ℹ 29 more variables: first_place_votes <int>, trend <chr>, date <chr>,
 #> #   last_updated <chr>, record_summary <chr>, team_id <int>, team_uid <chr>,
 #> #   team_location <chr>, team_name <chr>, team_nickname <chr>,

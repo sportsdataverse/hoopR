@@ -81,7 +81,7 @@ Other CBD Teams Functions:
 ``` r
 # \donttest{
   try(cbbd_teams_matchup(team1 = "Duke", team2 = "North Carolina"))
-#> ✖ 2026-12-28 17:45:22.598361: Invalid arguments or no team matchup data available!
+#> ✖ 2026-12-29 19:51:05.77226: Invalid arguments or no team matchup data available!
 #> ✖ Args: team1 = "Duke", team2 = "North Carolina", min_season = NULL, max_season = NULL, team1_id = NULL, team2_id = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows

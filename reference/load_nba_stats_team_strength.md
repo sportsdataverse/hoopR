@@ -151,9 +151,11 @@ Other NBA Stats loader functions:
 [`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
+[`load_nba_stats_l2m()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_l2m.md),
 [`load_nba_stats_leaguedash()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_leaguedash.md),
 [`load_nba_stats_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.md),
 [`load_nba_stats_metric_curves()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_metric_curves.md),
+[`load_nba_stats_referee_assignments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_referee_assignments.md),
 [`load_nba_stats_rolling_windows()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_rolling_windows.md),
 [`load_nba_stats_shooting()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shooting.md),
 [`load_nba_stats_shot_quality()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_shot_quality.md),
@@ -170,13 +172,13 @@ Other NBA Stats loader functions:
 #>    season    team_id games  wins losses  poss opp_poss   pts opp_pts adj_off_rtg
 #>     <int>      <int> <int> <int>  <int> <int>    <int> <int>   <int>       <dbl>
 #>  1   2027 1610612737    31    18     13  3100     3108  3516    3475        114.
-#>  2   2027 1610612738    31    23      8  3016     3011  3539    3220        116.
-#>  3   2027 1610612739    32    15     17  3163     3160  3698    3726        116.
-#>  4   2027 1610612740    33     8     25  3334     3329  3705    3909        112.
+#>  2   2027 1610612738    32    24      8  3116     3111  3673    3340        117.
+#>  3   2027 1610612739    33    15     18  3263     3260  3818    3860        116.
+#>  4   2027 1610612740    34     8     26  3430     3426  3800    4017        112.
 #>  5   2027 1610612741    31    13     18  3131     3120  3582    3681        115.
 #>  6   2027 1610612742    30    19     11  2932     2939  3433    3353        116.
-#>  7   2027 1610612743    30    18     12  2978     2988  3492    3426        116.
-#>  8   2027 1610612744    32    16     16  3151     3143  3610    3632        115.
+#>  7   2027 1610612743    31    18     13  3080     3090  3593    3539        116.
+#>  8   2027 1610612744    33    16     17  3246     3238  3717    3742        115.
 #>  9   2027 1610612745    31    22      9  2995     3003  3649    3390        119.
 #> 10   2027 1610612746    31     6     25  3074     3077  3359    3600        111.
 #> # ℹ 20 more rows

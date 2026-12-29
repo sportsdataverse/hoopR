@@ -51,7 +51,7 @@ lists every function in this family.
 # \donttest{
   try(nbl_rosetta_player_stats(org = "nbl", player_id = "7619d3ea-410d-11f0-9235-2902fc2f936f"))
 #> ── NBL Rosetta player_stats from prod.rosetta.nbl.com.au ──────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-28 17:54:30 UTC
+#> ℹ Data updated: 2026-12-29 20:00:10 UTC
 #> # A tibble: 3 × 92
 #>   org   assists_average blocks_average field_goals_attempted field_goals_made
 #>   <chr>           <dbl>          <dbl>                 <int>            <int>

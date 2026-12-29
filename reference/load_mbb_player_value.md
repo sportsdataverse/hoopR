@@ -231,7 +231,7 @@ Saiem Gilani
 # \donttest{
   try(load_nba_player_impact(seasons = most_recent_nba_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 505 × 82
+#> # A tibble: 506 × 82
 #>    player_id player_name       team_id team_abbreviation team_name  teams season
 #>        <int> <chr>               <int> <chr>             <chr>      <chr>  <int>
 #>  1      2544 LeBron James   1610612755 PHI               Philadelp… PHI     2027
@@ -244,7 +244,7 @@ Saiem Gilani
 #>  8    201939 Stephen Curry  1610612744 GSW               Golden St… GSW     2027
 #>  9    201942 DeMar DeRozan  1610612743 DEN               Denver Nu… DEN     2027
 #> 10    201950 Jrue Holiday   1610612757 POR               Portland … POR     2027
-#> # ℹ 495 more rows
+#> # ℹ 496 more rows
 #> # ℹ 75 more variables: season_type <chr>, o_rapm <dbl>, d_rapm <dbl>,
 #> #   rapm <dbl>, off_poss <int>, def_poss <int>, o_adj_rapm <dbl>,
 #> #   d_adj_rapm <dbl>, adj_rapm <dbl>, ospm <dbl>, dspm <dbl>, spm <dbl>,
@@ -255,20 +255,20 @@ Saiem Gilani
 # \donttest{
   try(load_mbb_player_value(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 10,237 × 9
+#> # A tibble: 10,239 × 9
 #>    player_id player     season team_id   min box_obpm box_dbpm box_bpm qualified
 #>    <chr>     <chr>       <int> <chr>   <dbl>    <dbl>    <dbl>   <dbl> <lgl>    
-#>  1 5176150   Jake Davis   2027 356         6     27.9    0.588    28.5 FALSE    
+#>  1 5176150   Jake Davis   2027 356         6     27.9    0.590    28.5 FALSE    
 #>  2 5351302   Ajak Nyuon   2027 9          28     24.2   -2.31     21.9 FALSE    
 #>  3 5460912   Emarquis …   2027 256        16     18.0    3.48     21.5 FALSE    
-#>  4 5459260   Nathan Ra…   2027 2459        5     21.1    0.125    21.3 FALSE    
+#>  4 5459260   Nathan Ra…   2027 2459        5     21.2    0.176    21.3 FALSE    
 #>  5 5174808   Winters G…   2027 135         9     26.1   -5.52     20.6 FALSE    
 #>  6 5247179   Marcus Po…   2027 286         5     27.3   -6.82     20.5 FALSE    
 #>  7 5311948   Kevin Ndz…   2027 2086       15     15.4    4.77     20.2 FALSE    
 #>  8 5465646   Ryan Came…   2027 289         6     20.0   -0.361    19.6 FALSE    
 #>  9 5311915   Anthony R…   2027 66          2     16.6    2.86     19.5 FALSE    
 #> 10 5210396   Moustapha…   2027 2079       11     18.6    0.543    19.1 FALSE    
-#> # ℹ 10,227 more rows
+#> # ℹ 10,229 more rows
 # }
 # \donttest{
   try(load_mbb_ratings(seasons = most_recent_mbb_season()))
@@ -276,16 +276,16 @@ Saiem Gilani
 #> # A tibble: 708 × 16
 #>    season team_id adj_o adj_d adj_em adj_tempo raw_o raw_d games  rank adj_em_z
 #>     <int> <chr>   <dbl> <dbl>  <dbl>     <dbl> <dbl> <dbl> <int> <int>    <dbl>
-#>  1   2027 356      149.  87.5   61.0      76.7  140.  95.5    12     1     2.32
+#>  1   2027 356      148.  87.5   61.0      76.7  140.  95.5    12     1     2.33
 #>  2   2027 248      130.  80.9   48.9      66.5  125.  94.4    13     2     1.99
-#>  3   2027 238      131.  83.6   47.0      70.3  130.  89.1    13     3     1.93
+#>  3   2027 238      131.  83.6   47.0      70.3  130.  89.1    13     3     1.94
 #>  4   2027 26       131.  85.6   45.0      68.6  128.  92.1    13     4     1.88
-#>  5   2027 2305     130.  86.3   43.6      72.7  122.  96.8    13     5     1.84
+#>  5   2027 2305     130.  86.3   43.7      72.7  122.  96.8    13     5     1.85
 #>  6   2027 251      130.  86.4   43.5      70.7  127.  90.8    13     6     1.84
-#>  7   2027 150      126.  83.5   43.0      70.5  119.  90.9    13     7     1.82
-#>  8   2027 12       132.  88.9   43.0      72.6  123. 102.     13     8     1.82
+#>  7   2027 150      127.  83.2   43.3      70.6  119.  90.9    13     7     1.84
+#>  8   2027 12       132.  88.9   43.0      72.6  123. 102.     13     8     1.83
 #>  9   2027 328      134.  91.6   42.4      71.6  130.  97.2    13     9     1.81
-#> 10   2027 258      129.  87.6   41.6      70.0  123.  93.3    13    10     1.78
+#> 10   2027 258      129.  87.5   41.6      70.0  123.  93.3    13    10     1.79
 #> # ℹ 698 more rows
 #> # ℹ 5 more variables: adj_o_blend <dbl>, adj_d_blend <dbl>, adj_em_blend <dbl>,
 #> #   rank_blend <int>, prior_games <dbl>

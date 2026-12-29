@@ -173,12 +173,12 @@ head(mbb_news[, c("headline", "published")])
 #> # A tibble: 6 × 2
 #>   headline                                                             published
 #>   <chr>                                                                <chr>    
-#> 1 The biggest upcoming test for all four undefeated men's basketball … 2026-12-…
-#> 2 Loyola Marymount hosts Pepperdine after Haywood's 20-point game      2026-12-…
-#> 3 Johnson leads Denver against Colorado after 27-point game            2026-12-…
-#> 4 Worrell leads Morgan State against Auburn after 27-point performance 2026-12-…
-#> 5 Vanderhorst leads Iona against Merrimack after 21-point performance  2026-12-…
-#> 6 Clayton and UMass host Akron                                         2026-12-…
+#> 1 Sam Lewis scores 22, No. 7 Virginia opens ACC play with 74-65 comeb… 2026-12-…
+#> 2 Virginia Cavaliers vs. Clemson Tigers: Game Highlights               2026-12-…
+#> 3 NCAA Bracketology: Predicting the 2027 men's March Madness field     2026-12-…
+#> 4 Tiering all 18 ACC teams by March Madness potential                  2026-12-…
+#> 5 Seton Hall puts road win streak on the line against DePaul           2026-12-…
+#> 6 Villanova hosts Wright and Fairleigh Dickinson                       2026-12-…
 
 # 2025 MBB season calendar
 mbb_cal <- espn_mbb_calendar(season = 2025)
@@ -334,11 +334,11 @@ glimpse(bio)
 #>   ..$ birth_city    : chr "New Castle"
 #>   ..$ birth_state   : chr "IN"
 #>   ..$ birth_country : chr "USA"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-28 18:02:36"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-29 20:07:55"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
 #>  $ Team    : hoopR_dt [1 × 1] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&region=us"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-28 18:02:36"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-29 20:07:55"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
 #>  $ Position: hoopR_dt [1 × 5] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
@@ -346,22 +346,22 @@ glimpse(bio)
 #>   ..$ display_name: chr "Forward"
 #>   ..$ abbreviation: chr "F"
 #>   ..$ leaf        : logi FALSE
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-28 18:02:36"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-29 20:07:55"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
 #>  $ Status  : hoopR_dt [1 × 4] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
 #>   ..$ name        : chr "Inactive"
 #>   ..$ type        : chr "inactive"
 #>   ..$ abbreviation: chr "Inactive"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-28 18:02:36"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-29 20:07:55"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
 #>  $ College : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-28 18:02:36"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-29 20:07:55"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
 #>  $ Draft   : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-28 18:02:36"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-29 20:07:55"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)
@@ -627,7 +627,7 @@ head(nba_athletes[c("athlete_id", "full_name", "position", "team_id", "status")]
 #>   <chr>      <chr>            <chr>    <chr>   <chr>     
 #> 1 4431679    Precious Achiuwa F        18      active    
 #> 2 5142620    Darius Acuff Jr. G        23      active    
-#> 3 6576       Quincy Acy       F        NA      inactive  
+#> 3 6576       Quincy Acy       F        6       inactive  
 #> 4 2991235    Steven Adams     C        10      active    
 #> 5 4066261    Bam Adebayo      C        14      active    
 #> 6 4397018    Ochai Agbaji     G        28      free-agent
