@@ -291,6 +291,8 @@ reference:
       - '`load_nba_stats_hustle_player`'
       - '`load_nba_stats_hustle_team`'
       - '`load_nba_stats_injury_report`'
+      - '`load_nba_stats_l2m`'
+      - '`load_nba_stats_referee_assignments`'
       - '`load_nba_stats_matchups`'
       - '`load_nba_stats_matchups_rollup`'
       - '`load_nba_stats_metric_curves`'

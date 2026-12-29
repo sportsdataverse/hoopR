@@ -106,6 +106,8 @@ test_that("single-file loaders read the rds asset of the right tag and year", {
   .local_release(env)
   load_nba_stats_game_matchups(2024)
   load_nba_stats_injury_report(2024)
+  load_nba_stats_l2m(2018)
+  load_nba_stats_referee_assignments(2015)
   load_nba_stats_metric_curves(1996)
   load_nba_stats_rolling_windows(2024)
   load_nba_stats_team_strength(2026)
@@ -113,6 +115,8 @@ test_that("single-file loaders read the rds asset of the right tag and year", {
   expect_identical(sub(".*/download/", "", env$urls), c(
     "nba_stats_game_matchups/game_matchups_2025.rds",
     "nba_stats_injury_report/injury_report_2025.rds",
+    "nba_stats_l2m/l2m_2019.rds",
+    "nba_stats_referee_assignments/referee_assignments_2016.rds",
     "nba_stats_metric_curves/metric_curves_1997.rds",
     "nba_stats_rolling_windows/rolling_windows_2025.rds",
     "nba_stats_team_strength/team_strength_2027.rds",
@@ -132,6 +136,8 @@ test_that("season floors match the first season each tag publishes", {
   expect_error(load_nba_stats_matchups_rollup(2016), "Published seasons: 2017-")
   expect_error(load_nba_stats_game_matchups(2016), "Published seasons: 2017-")
   expect_error(load_nba_stats_injury_report(2017), "Published seasons: 2018-")
+  expect_error(load_nba_stats_l2m(2017), "Published seasons: 2018-")
+  expect_error(load_nba_stats_referee_assignments(2014), "Published seasons: 2015-")
   expect_error(load_nba_stats_draft_combine_stats(1999), "Published seasons: 2000-")
   expect_error(load_nba_stats_metric_curves(1995), "Published seasons: 1996-")
   expect_error(load_nba_stats_rolling_windows(1995), "Published seasons: 1996-")
