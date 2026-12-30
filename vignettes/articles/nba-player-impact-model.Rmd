@@ -219,7 +219,8 @@ current |>
 
 In the test behind it, each rating predicted the points of every possession in the next
 28 days, once a week from 2014 to 2026. The error is the average squared miss per
-possession. A gap this small still counts, because one possession is mostly chance.
+possession. The gaps are small because one possession is mostly chance, but the 95% range
+of each is above zero.
 
 | Rating | Error |
 |---|---|
@@ -228,8 +229,8 @@ possession. A gap this small still counts, because one possession is mostly chan
 | Box score guess alone | 1.370099 |
 | This season's possessions and box scores only | 1.370142 |
 
-It beat the last of these in 13 of 13 seasons, by the most in the first four weeks. The
-whole test is in the
+It beat each of the other three in all 13 seasons. Its lead over the
+last row was biggest in the first four weeks. The whole test is in the
 [sportsdataverse-py write-up](https://py.sportsdataverse.org/docs/guides/models/current-player-impact).
 
 **Never use a row dated after the decision you are testing.** The settings were fitted on
