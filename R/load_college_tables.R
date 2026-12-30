@@ -50,7 +50,7 @@ NULL
 #'   the season data into a database.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
-#' @eval .returns_rd("load_mbb_adjusted_breakdowns", unit = "team-season")
+#' @eval .returns_rd("load_mbb_adjusted_breakdowns", unit = "team-season", db = TRUE)
 #' @source The `mbb_adjusted_breakdowns` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_adjusted_breakdowns>, published by <https://github.com/sportsdataverse/sportsdataverse-data>.
 #' @seealso [load_mbb_ratings()] for each team's overall offense and defense.
 #' @export
@@ -99,7 +99,7 @@ NULL
 #'   the data into a database.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
 #' @param tablename The name of the data table within the database
-#' @eval .returns_rd("load_mbb_head_coaches", unit = "coach, team and spell")
+#' @eval .returns_rd("load_mbb_head_coaches", unit = "coach, team and spell", db = TRUE)
 #' @source The `mbb_head_coaches` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_head_coaches>, published by <https://github.com/sportsdataverse/sportsdataverse-data>.
 #' @export
 #' @family MBB coach loader functions
@@ -137,7 +137,7 @@ NULL
 #'   under hoopR's own license. Credit Wikipedia and SportsDataverse, and share
 #'   anything built from the table under the same license.
 #' @inheritParams load_mbb_head_coaches
-#' @eval .returns_rd("load_mbb_assistant_coaches", unit = "coach, team and season")
+#' @eval .returns_rd("load_mbb_assistant_coaches", unit = "coach, team and season", db = TRUE)
 #' @source The `mbb_assistant_coaches` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_assistant_coaches>, published by <https://github.com/sportsdataverse/sportsdataverse-data>.
 #' @export
 #' @family MBB coach loader functions

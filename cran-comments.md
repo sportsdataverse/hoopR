@@ -71,8 +71,8 @@ full list of changes is in NEWS.md. The main additions:
 * `load_ncaa_mbb_blended_rating()`: men's college basketball players rated by season, from
   the box score and on-court results together, 2013 onward.
 * `load_mbb_adjusted_breakdowns()`, `load_mbb_head_coaches()` and `load_mbb_assistant_coaches()`:
-  men's college basketball team rates adjusted for the opponents played, and the head and
-  assistant coaches of every season. The package downloads the coach tables, which are under
+  men's college basketball team rates adjusted for the opponents played, head coaches from
+  2010 and assistant coaches from 2013 (teams with a Wikipedia season article). The package downloads the coach tables, which are under
   CC BY-SA 4.0; it does not contain them.
 * Four loaders for three new NBA releases: shooting by zone, tracked shots and
   shot defense by season, every player's plus-minus over one to five seasons,
