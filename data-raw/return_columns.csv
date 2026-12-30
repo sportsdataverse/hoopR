@@ -15389,7 +15389,7 @@
 "load_nba_stats_rosters",,"season_type","character","Portion of the season (e.g. 'Regular Season', 'Playoffs')."
 "load_nba_stats_schedule",,"game_id","character","Unique game identifier."
 "load_nba_stats_schedule",,"season","integer","Season identifier (4-digit year, END year of the season)."
-"load_nba_stats_schedule",,"season_type","character","Portion of the season (e.g. 'Regular Season', 'Playoffs')."
+"load_nba_stats_schedule",,"season_type","character","Portion of the season: 'preseason', 'regular-season', 'all-star', 'play-in', 'nba-cup' (the Cup final) or 'playoffs'."
 "load_nba_stats_schedule",,"game_date","character","Date the game was played, as an ISO 'YYYY-MM-DD' string."
 "load_nba_stats_schedule",,"matchup","character","Matchup string, home side first (e.g. 'BOS vs. NYK')."
 "load_nba_stats_schedule",,"home_team_id","integer","Unique NBA Stats team identifier for the home team."

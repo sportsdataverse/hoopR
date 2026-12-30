@@ -559,7 +559,7 @@ A \code{hoopR_data} tibble with one row per game.
   col_name \tab types \tab description \cr
   game_id \tab character \tab Unique game identifier. \cr
   season \tab integer \tab Season identifier (4-digit year, END year of the season). \cr
-  season_type \tab character \tab Portion of the season (e.g. 'Regular Season', 'Playoffs'). \cr
+  season_type \tab character \tab Portion of the season: 'preseason', 'regular-season', 'all-star', 'play-in', 'nba-cup' (the Cup final) or 'playoffs'. \cr
   game_date \tab character \tab Date the game was played, as an ISO 'YYYY-MM-DD' string. \cr
   matchup \tab character \tab Matchup string, home side first (e.g. 'BOS vs. NYK'). \cr
   home_team_id \tab integer \tab Unique NBA Stats team identifier for the home team. \cr
@@ -743,11 +743,12 @@ Stats API. One row per athlete-team-season triple. Backed by the
 \code{hoopR-nba-stats-data} pipeline that publishes csv/parquet/rds
 artifacts to the \code{nba_stats_rosters} release tag.
 
-Loads season-level NBA schedules scraped from
-\code{stats.nba.com/leaguegamefinder} (regular season + playoffs combined,
-pre-rejoined home/away). Backed by the \code{hoopR-nba-stats-data} pipeline
-that publishes csv/parquet/rds artifacts to the \code{nba_stats_schedules}
-release tag.
+Loads season-level NBA schedules, one row per game with both
+teams' scores. Regular season and playoff games come from
+\code{stats.nba.com/leaguegamelog}; preseason, All-Star, play-in and NBA Cup
+final games come from \code{scheduleleaguev2}. Backed by the
+\code{hoopR-nba-stats-data} pipeline that publishes csv/parquet/rds artifacts
+to the \code{nba_stats_schedules} release tag.
 
 Loads shot events scraped from the NBA Stats API. One row
 per shot attempt with legacy court coordinates, action/sub type,
