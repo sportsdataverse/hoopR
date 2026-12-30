@@ -799,11 +799,12 @@ load_nba_stats_rosters <- function(seasons = most_recent_nba_stats_season(),
 #' @title
 #' **Load cleaned NBA Stats API season schedules from the data repo**
 #' @rdname load_nba_stats_coaches
-#' @description Loads season-level NBA schedules scraped from
-#'   `stats.nba.com/leaguegamefinder` (regular season + playoffs combined,
-#'   pre-rejoined home/away). Backed by the `hoopR-nba-stats-data` pipeline
-#'   that publishes csv/parquet/rds artifacts to the `nba_stats_schedules`
-#'   release tag.
+#' @description Loads season-level NBA schedules, one row per game with both
+#'   teams' scores. Regular season and playoff games come from
+#'   `stats.nba.com/leaguegamelog`; preseason, All-Star, play-in and NBA Cup
+#'   final games come from `scheduleleaguev2`. Backed by the
+#'   `hoopR-nba-stats-data` pipeline that publishes csv/parquet/rds artifacts
+#'   to the `nba_stats_schedules` release tag.
 #' @param ... Additional arguments passed to an underlying function that writes
 #'   the season data into a database.
 #' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]

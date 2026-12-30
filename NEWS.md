@@ -1294,6 +1294,8 @@ whose crews are not posted yet.
   `espn_mbb_game_play()` and `espn_nba_game_play()` point at `espn_mbb_pbp()` /
   `espn_nba_pbp()` for play ids instead of `pbp()`; and `?espn_nba_season_rankings` qualifies
   the women's college pointer as `wehoop::espn_wbb_season_rankings()`.
+* `load_nba_stats_schedule()` names the right sources on its help page (`leaguegamelog` and
+  `scheduleleaguev2`, not `leaguegamefinder`) and lists the season types the files hold.
 
 ### **Tests**
 
