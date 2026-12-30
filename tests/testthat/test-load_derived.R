@@ -164,10 +164,29 @@ test_that("load_mbb_team_adjustment_ledger() writes the ledger to a database", {
 .coach_tables <- c(load_mbb_head_coaches = "mbb_head_coaches",
                    load_mbb_assistant_coaches = "mbb_assistant_coaches")
 
+# Their rows are CC BY-SA 4.0, so .Rbuildignore leaves these fixtures out of the
+# built package, and the tests that read them skip there.
+.coach_fixture <- function(tag) {
+  path <- test_path("fixtures", "derived", paste0(tag, ".rds"))
+  skip_if_not(file.exists(path), "coach fixtures are not in the built package")
+  readRDS(path)
+}
+
+test_that("the built package leaves the coach fixtures out", {
+  ignore <- test_path("..", "..", ".Rbuildignore")
+  skip_if_not(file.exists(ignore), "no .Rbuildignore outside the source tree")
+  ignore <- readLines(ignore)
+  ignore <- ignore[nzchar(ignore)]
+  for (path in paste0("tests/testthat/fixtures/derived/", .coach_tables, ".rds")) {
+    dropped <- vapply(ignore, grepl, NA, x = path, perl = TRUE, ignore.case = TRUE)
+    expect_true(any(dropped), info = path)
+  }
+})
+
 test_that("each coach table loader reads its asset, columns and types as documented", {
   for (fn in names(.coach_tables)) {
     tag <- .coach_tables[[fn]]
-    released <- readRDS(test_path("fixtures", "derived", paste0(tag, ".rds")))
+    released <- .coach_fixture(tag)
     urls <- character()
     local_mocked_bindings(rds_from_url = function(url) {
       urls <<- c(urls, url)
@@ -186,14 +205,14 @@ test_that("each coach table loader reads its asset, columns and types as documen
 })
 
 test_that("the coach tables hold what their help pages say", {
-  head <- readRDS(test_path("fixtures", "derived", "mbb_head_coaches.rds"))
+  head <- .coach_fixture("mbb_head_coaches")
   expect_identical(head$wins + head$losses, head$games)
   undated <- head$basis %in% c("co_head", "unresolved")
   expect_true(any(undated) && !all(undated))
   for (col in c("start_date", "end_date", "first_game_id", "last_game_id")) {
     expect_identical(is.na(head[[col]]), undated, info = col)
   }
-  assistants <- readRDS(test_path("fixtures", "derived", "mbb_assistant_coaches.rds"))
+  assistants <- .coach_fixture("mbb_assistant_coaches")
   expect_identical(unique(assistants$license), "CC BY-SA 4.0")
   expect_match(assistants$source_url, "^https://en\\.wikipedia\\.org/.*oldid=[0-9]+$")
 })
@@ -201,7 +220,7 @@ test_that("the coach tables hold what their help pages say", {
 test_that("a coach table that cannot be read comes back empty, with its columns typed", {
   local_mocked_bindings(rds_from_url = function(url) data.table::data.table())
   for (fn in names(.coach_tables)) {
-    released <- readRDS(test_path("fixtures", "derived", paste0(.coach_tables[[fn]], ".rds")))
+    released <- .coach_fixture(.coach_tables[[fn]])
     out <- getFromNamespace(fn, "hoopR")()
     expect_s3_class(out, "hoopR_data")
     expect_identical(lapply(out, identity), lapply(released[0, ], identity), info = fn)

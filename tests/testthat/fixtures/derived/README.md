@@ -40,3 +40,4 @@ Duke, Air Force). `mbb_head_coaches.rds` holds seven of 6,121 rows, one team sea
 (Penn 2010 `record_split`, Arkansas-Pine Bluff 2018 `unresolved`, Air Force 2026 `dated_change`, Duke 2026
 `season_only`). `mbb_assistant_coaches.rds` holds Duke 2026, the first row with a `note` and the first with a
 `coach_article`, of 15,765. The two coach tables are CC BY-SA 4.0: credit Wikipedia and SportsDataverse.
+`.Rbuildignore` keeps both out of the built package, and the tests that read them skip there.
