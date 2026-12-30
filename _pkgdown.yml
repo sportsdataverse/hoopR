@@ -132,6 +132,8 @@ navbar:
           href: articles/college-basketball-team-ratings-model.html
         - text: "College Basketball Player Value Model"
           href: articles/college-basketball-player-value-model.html
+        - text: "College Basketball Player Rating Model"
+          href: articles/college-basketball-player-rating-model.html
         - text: "College Basketball Win Probability Model"
           href: articles/college-basketball-win-probability-model.html
     news:

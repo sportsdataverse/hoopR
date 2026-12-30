@@ -311,6 +311,7 @@ Model write-ups:
 - [College basketball RAPM model](college-basketball-rapm-model.html), including fitting your own RAPM with `nba_rapm()`.
 - [College basketball team ratings model](college-basketball-team-ratings-model.html).
 - [College basketball player value model](college-basketball-player-value-model.html).
+- [College basketball player rating model](college-basketball-player-rating-model.html), box score and on-court results together.
 - [College basketball win probability model](college-basketball-win-probability-model.html).
 
 ## Where to go next

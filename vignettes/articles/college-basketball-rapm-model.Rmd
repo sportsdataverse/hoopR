@@ -262,6 +262,7 @@ The same approach works for college: `load_ncaa_mbb_possessions()` lists the ten
 
 - [NBA player impact model](nba-player-impact-model.html): RAPM with SPM priors, BPM, DARKO-style projections and WAR.
 - [College basketball player value model](college-basketball-player-value-model.html): the box-score counterpart to RAPM.
+- [College basketball player rating model](college-basketball-player-rating-model.html): the box score and on-court results in one rating.
 - [College basketball team ratings model](college-basketball-team-ratings-model.html) and [win probability model](college-basketball-win-probability-model.html).
 - [Basketball advanced metrics](basketball-advanced-metrics.html) for possessions and ratings.
 - Reference: the [NCAA engine loaders](../reference/index.html#ncaa-men-s-college-basketball-play-by-play-engine-data-loaders) and `nba_rapm()`.
