@@ -227,6 +227,23 @@ test_that("a coach table that cannot be read comes back empty, with its columns 
   }
 })
 
+test_that("a coach table goes to a database, and one that cannot be read does not", {
+  skip_if_not_installed("RSQLite")
+  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  withr::defer(DBI::dbDisconnect(con))
+  local_mocked_bindings(rds_from_url = function(url) data.table::data.table())
+  for (fn in names(.coach_tables)) {
+    expect_null(getFromNamespace(fn, "hoopR")(dbConnection = con, tablename = fn))
+    expect_false(DBI::dbExistsTable(con, fn), info = fn)
+  }
+  for (fn in names(.coach_tables)) {
+    released <- .coach_fixture(.coach_tables[[fn]])
+    local_mocked_bindings(rds_from_url = function(url) data.table::as.data.table(released))
+    expect_null(getFromNamespace(fn, "hoopR")(dbConnection = con, tablename = fn))
+    expect_identical(DBI::dbReadTable(con, fn)$coach_name, released$coach_name, info = fn)
+  }
+})
+
 test_that("the college table loaders read the release files (live)", {
   skip_on_cran()
   skip_on_ci()

@@ -249,6 +249,11 @@ the sections below.
   than 200 (204, 206) is no longer an error there.
   The CDN wrappers among them and `ncaa_mbb_teams()` now also run their body
   inside `.hoopR_with_warnings()`, so a parse warning names the function.
+* A season loader such as `load_nba_stats_matchups()` or
+  `load_nba_current_impact()` says "no data for season" only when that season's
+  file is not published. A download that failed for another reason used to be
+  reported a second time as missing data. With `dbConnection`, these loaders
+  write nothing when no file was read; they used to create an empty table.
 
 ### **Behavior changes**
 

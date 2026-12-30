@@ -45,16 +45,24 @@
 
   reader <- if (ext == "rds") rds_from_url else parquet_from_url
   jobs <- expand.grid(a = seq_along(assets), s = seasons, KEEP.OUT.ATTRS = FALSE)
+  # A 404 means the file is not published. Any other warning that leaves no rows
+  # is a failed read, which has already been reported and is not "no data".
+  failed <- NULL
   read <- function(i) {
     s <- jobs$s[i]
     a <- assets[[jobs$a[i]]]
+    warned <- FALSE
     df <- withCallingHandlers(
       reader(url_of(s, a$stem)),
       warning = function(w) {
-        if (grepl("404", conditionMessage(w), fixed = TRUE)) invokeRestart("muffleWarning")
+        if (grepl("HTTP\\s+status\\s+was\\s+'404", conditionMessage(w))) invokeRestart("muffleWarning")
+        warned <<- TRUE
       }
     )
-    if (!nrow(df)) return(NULL)
+    if (!nrow(df)) {
+      if (warned) failed <<- c(failed, s)
+      return(NULL)
+    }
     # arrow reads an all-null column as vctrs_unspecified, which rbindlist()
     # refuses to bind to the typed column of another season.
     for (k in names(df)[vapply(df, inherits, NA, "vctrs_unspecified")]) {
@@ -71,7 +79,7 @@
   chunks <- lapply(seq_len(nrow(jobs)), progressively(read, p))
 
   found <- unique(jobs$s[!vapply(chunks, is.null, NA)])
-  missing <- setdiff(seasons, found)
+  missing <- setdiff(seasons, c(found, failed))
   if (length(missing)) {
     cli::cli_warn("{.fn {fn}}: no data for season{?s} {missing}; skipped.")
   }
@@ -86,7 +94,7 @@
   doc <- doc$col_name[doc$fn == fn & is.na(doc$component)]
   data.table::setcolorder(out, intersect(doc, names(out)))
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")

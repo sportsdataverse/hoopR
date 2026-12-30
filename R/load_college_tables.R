@@ -15,7 +15,7 @@
   out <- rds_from_url(paste0(.sdv_release_base, tag, "/", tag, ".rds"))
   out <- if (nrow(out)) .ids_as_integer(.na_cols_as_documented(out, fn), id_cols) else .empty_as_documented(fn)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     return(NULL)
   }
   class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")
