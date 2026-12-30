@@ -252,8 +252,10 @@ the sections below.
 * A season loader such as `load_nba_stats_matchups()` or
   `load_nba_current_impact()` says "no data for season" only when that season's
   file is not published. A download that failed for another reason used to be
-  reported a second time as missing data. With `dbConnection`, these loaders
-  write nothing when no file was read; they used to create an empty table.
+  reported a second time as missing data. Every `load_*()` loader given a
+  `dbConnection` now writes nothing when no file was read. Some created an
+  empty table and others stopped with a database error ("`x` must be character
+  or SQL") that hid the failed download.
 
 ### **Behavior changes**
 

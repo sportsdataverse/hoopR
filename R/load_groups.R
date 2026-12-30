@@ -43,7 +43,7 @@ load_mbb_groups <- function(..., dbConnection = NULL, tablename = NULL) {
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mbb_groups/mbb_groups.parquet"
   )
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")
@@ -68,7 +68,7 @@ load_nba_groups <- function(..., dbConnection = NULL, tablename = NULL) {
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_groups/nba_groups.parquet"
   )
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")
@@ -108,7 +108,7 @@ load_mbb_group_seasons <- function(..., dbConnection = NULL, tablename = NULL) {
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mbb_groups/mbb_group_seasons.parquet"
   )
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")
@@ -133,7 +133,7 @@ load_nba_group_seasons <- function(..., dbConnection = NULL, tablename = NULL) {
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_groups/nba_group_seasons.parquet"
   )
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")
@@ -173,7 +173,7 @@ load_mbb_group_aliases <- function(..., dbConnection = NULL, tablename = NULL) {
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mbb_groups/mbb_group_aliases.parquet"
   )
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")
@@ -198,7 +198,7 @@ load_nba_group_aliases <- function(..., dbConnection = NULL, tablename = NULL) {
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_groups/nba_group_aliases.parquet"
   )
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")
@@ -263,7 +263,7 @@ load_mbb_team_group_seasons <- function(seasons = most_recent_mbb_season(),
   out <- lapply(urls, progressively(loader, p))
   out <- data.table::rbindlist(out, use.names = TRUE, fill = TRUE)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")
@@ -308,7 +308,7 @@ load_nba_team_group_seasons <- function(seasons = most_recent_nba_season(),
   out <- lapply(urls, progressively(loader, p))
   out <- data.table::rbindlist(out, use.names = TRUE, fill = TRUE)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")
@@ -355,7 +355,7 @@ load_mbb_team_aliases <- function(..., dbConnection = NULL, tablename = NULL) {
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mbb_groups/mbb_team_aliases.parquet"
   )
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")
@@ -380,7 +380,7 @@ load_nba_team_aliases <- function(..., dbConnection = NULL, tablename = NULL) {
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_groups/nba_team_aliases.parquet"
   )
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")
@@ -427,7 +427,7 @@ load_mbb_player_aliases <- function(..., dbConnection = NULL, tablename = NULL) 
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mbb_groups/mbb_player_aliases.parquet"
   )
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")
@@ -452,7 +452,7 @@ load_nba_player_aliases <- function(..., dbConnection = NULL, tablename = NULL) 
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_groups/nba_player_aliases.parquet"
   )
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")

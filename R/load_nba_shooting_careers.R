@@ -84,7 +84,7 @@ load_nba_stats_shooting <- function(seasons = most_recent_nba_stats_season(),
   on.exit(options(old), add = TRUE)
   out <- .na_cols_as_documented(rds_from_url(paste0(.sdv_release_base, path)), fn)
   if (!is.null(dbConnection) && !is.null(tablename)) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     return(NULL)
   }
   class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")
