@@ -828,6 +828,11 @@ the sections below.
 * `nba_pbp(version = "v2")` no longer errors when a player is substituted on and off at
   the same clock time; the on-court columns read the right event column (#186, #210).
 
+* `nba_player_crosswalk()` pairs eight players whose ESPN and NBA Stats names are too
+  different to match (Nene, Flip Murray, DJ Mbenga, Vassilis Spanoulis, Gustavo Ayon,
+  Viacheslav Kravtsov, Gigi Datome, Omari Spellman). They came back `unmatched`. The
+  pairs are the ones sportsdataverse-py uses.
+
 ### **College basketball (CBD, NCAA, Torvik, crosswalks)**
 
 * KenPom functions read the pages KenPom serves today. All but the defensive half of

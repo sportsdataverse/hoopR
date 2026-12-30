@@ -75,6 +75,67 @@ test_that(".bb_assemble_player_crosswalk_nba matches ESPN/Stats within team bloc
   expect_in(sort(c("fox_athlete_id", "yahoo_player_id")), sort(colnames(out)))
 })
 
+# Real rows: ESPN from the espn_nba_game_rosters release, NBA Stats from the nba_stats_rosters
+# release, each pair from one season and team (read December 30, 2026).
+name_alias_rows <- function() {
+  data.frame(
+    espn_team_id = c(7L, 5L, 6L, 10L, 3L, 8L, 8L, 9L),
+    espn_athlete_id = c("1713", "1777", "2450", "2447", "6546", "6636", "2585629", "4065836"),
+    espn_full_name = c(
+      "Nene ", "Ronald Murray", "Didier Ilunga-Mbenga", "Vasileios Spanoulis", "Gustavo Alfonso Ayon",
+      "Slava Kravtsov", "Luigi Datome", "Omari Rasulala Spellman"
+    ),
+    nba_player_id = c("2403", "2436", "2788", "2779", "202970", "203139", "203540", "1629016"),
+    nba_player_name = c(
+      "Nene", "Flip Murray", "DJ Mbenga", "Vassilis Spanoulis", "Gustavo Ayon", "Viacheslav Kravtsov",
+      "Gigi Datome", "Omari Spellman"
+    ),
+    stringsAsFactors = FALSE
+  )
+}
+
+name_alias_crosswalk <- function(rows) {
+  espn <- data.frame(
+    espn_team_id = rows$espn_team_id, team_abbreviation = "TM", espn_athlete_id = rows$espn_athlete_id,
+    espn_full_name = rows$espn_full_name, espn_jersey = NA_character_, espn_position = NA_character_,
+    espn_birth_date = NA_character_, stringsAsFactors = FALSE
+  )
+  stats <- data.frame(
+    espn_team_id = rows$espn_team_id, nba_player_id = rows$nba_player_id,
+    nba_player_name = rows$nba_player_name, nba_jersey_num = NA_character_, nba_position = NA_character_,
+    nba_birth_date = NA_character_, stringsAsFactors = FALSE
+  )
+  fox <- data.frame(
+    espn_team_id = integer(), fox_athlete_id = character(), fox_player = character(),
+    fox_jersey = character(), fox_position_group = character(), stringsAsFactors = FALSE
+  )
+  .bb_assemble_player_crosswalk_nba(espn, stats, fox, season = 2025)
+}
+
+test_that("the eight players ESPN and NBA Stats name differently are paired by id", {
+  skip_if_not_installed("stringdist")
+  rows <- name_alias_rows()
+  out <- name_alias_crosswalk(rows)
+  expect_identical(out$espn_athlete_id, rows$espn_athlete_id)
+  expect_identical(out$nba_player_id, rows$nba_player_id)
+  expect_identical(out$nba_player_name, rows$nba_player_name)
+  expect_identical(unique(out$match_method), "exact_name")
+  expect_identical(out$player_name[2], "ronald murray")
+})
+
+test_that("a name alias belongs to its ids, not to the name", {
+  skip_if_not_installed("stringdist")
+  # ESPN 1966 is LeBron James: under that id "Ronald Murray" is not Flip Murray
+  rows <- name_alias_rows()[2, ]
+  rows$espn_athlete_id <- "1966"
+  expect_identical(name_alias_crosswalk(rows)$match_method, "unmatched")
+  # another team's player is never paired
+  rows <- name_alias_rows()[2:3, ]
+  rows$nba_player_id <- rev(rows$nba_player_id)
+  rows$nba_player_name <- rev(rows$nba_player_name)
+  expect_identical(name_alias_crosswalk(rows)$match_method, c("unmatched", "unmatched"))
+})
+
 # ---------------------------------------------------------------------------
 # Live tests — call ESPN and stats.nba.com, so they need ESPN_TESTS=1 and
 # NBA_STATS_TESTS=1; always skipped on CRAN and CI.
