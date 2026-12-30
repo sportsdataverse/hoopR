@@ -70,6 +70,10 @@ full list of changes is in NEWS.md. The main additions:
   points by period, team statistics and officials of men's college basketball games.
 * `load_ncaa_mbb_blended_rating()`: men's college basketball players rated by season, from
   the box score and on-court results together, 2013 onward.
+* `load_mbb_adjusted_breakdowns()`, `load_mbb_head_coaches()` and `load_mbb_assistant_coaches()`:
+  men's college basketball team rates adjusted for the opponents played, and the head and
+  assistant coaches of every season. The package downloads the coach tables, which are under
+  CC BY-SA 4.0; it does not contain them.
 * Four loaders for three new NBA releases: shooting by zone, tracked shots and
   shot defense by season, every player's plus-minus over one to five seasons,
   and men's college seasons linked to the NBA draft and NBA careers.
@@ -135,7 +139,7 @@ full list of changes is in NEWS.md. The main additions:
   `rlang::check_installed()`, to read 64-bit integer columns).
 * The package now ships its `inst/CITATION` file, and three new datasets:
   `parameter_descriptions` (10 KB), `mbb_team_names` (6 KB) and
-  `return_columns` (288 KB, xz): the returned columns of 1,038 functions.
+  `return_columns` (291 KB, xz): the returned columns of 1,043 functions.
   The NBA and ESPN/NCAA men's college basketball help pages keep their
   column tables; the pages of the other 657 functions (647 whose tables
   moved there, and ten new wrappers) point to `return_columns` instead.
