@@ -51,3 +51,4 @@ mbb_pbp_db
 ^tests/testthat/fixtures/(acb|bleague|genius|nbl_rosetta|scb)$
 ^tests/testthat/fixtures/(?!fiba_gdap/)[^/]+/README\.md$
 ^tests/testthat/fixtures/(http|nba_stats|nba_stats_saved|kenpom|on_court)$
+^tests/testthat/fixtures/derived/mbb_(head|assistant)_coaches\.rds$

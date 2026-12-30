@@ -54,7 +54,7 @@ load_nba_player_impact <- function(seasons = most_recent_nba_season(),
   out <- lapply(urls, progressively(loader, p))
   out <- data.table::rbindlist(out, use.names = TRUE, fill = TRUE)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")
@@ -399,7 +399,7 @@ load_mbb_player_value <- function(seasons = most_recent_mbb_season(),
   out <- lapply(urls, progressively(loader, p))
   out <- data.table::rbindlist(out, use.names = TRUE, fill = TRUE)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")
@@ -458,7 +458,7 @@ load_mbb_ratings <- function(seasons = most_recent_mbb_season(),
   out <- lapply(urls, progressively(loader, p))
   out <- data.table::rbindlist(out, use.names = TRUE, fill = TRUE)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data","tbl_df","tbl","data.frame")

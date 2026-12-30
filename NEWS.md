@@ -249,6 +249,13 @@ the sections below.
   than 200 (204, 206) is no longer an error there.
   The CDN wrappers among them and `ncaa_mbb_teams()` now also run their body
   inside `.hoopR_with_warnings()`, so a parse warning names the function.
+* A season loader such as `load_nba_stats_matchups()` or
+  `load_nba_current_impact()` says "no data for season" only when that season's
+  file is not published. A download that failed for another reason used to be
+  reported a second time as missing data. Every `load_*()` loader given a
+  `dbConnection` now writes nothing when no file was read. Some created an
+  empty table and others stopped with a database error ("`x` must be character
+  or SQL") that hid the failed download.
 
 ### **Behavior changes**
 
@@ -388,6 +395,14 @@ the sections below.
   read three new releases of stats.ncaa.org men's college basketball games: points by
   period, both teams' statistics by period, and the officials who worked each game. The
   first season is 2027 (2026-27). The Python twins have the same names.
+* `load_mbb_adjusted_breakdowns()` reads the new `mbb_adjusted_breakdowns` release: shooting,
+  shooting allowed, offensive rebounds allowed and opponents' share of threes for every men's
+  Division I team, adjusted for the opponents it played, 2005 to 2026.
+* `load_mbb_head_coaches()` (2010 to 2026) and `load_mbb_assistant_coaches()` (2013 to 2026) read
+  two new releases of men's college basketball coaches: each head coach with the games of each
+  spell, and each team's assistants. Part of the first table and all of the second come from
+  Wikipedia, so both are under CC BY-SA 4.0: credit Wikipedia and SportsDataverse. The Python
+  twins have the same names.
 * `load_ncaa_mbb_blended_rating()` reads the new `ncaa_mbb_blended_rating` release: one
   rating per men's college basketball player per season, 2013 onward, in points
   per 100 possessions against an average Division I player, from the box score

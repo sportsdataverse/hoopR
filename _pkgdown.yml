@@ -328,6 +328,8 @@ reference:
       - '`load_mbb_official_seasons`'
       - '`load_mbb_game_team_splits`'
       - '`load_mbb_game_player_splits`'
+      - '`load_mbb_head_coaches`'
+      - '`load_mbb_assistant_coaches`'
       - '`update_mbb_db`'
   - subtitle: NCAA Men's College Basketball Play-by-Play Engine Data Loaders
     desc: Functions exported by hoopR to access the sportsdataverse-py `ncaa_mbb` engine's published output on sportsdataverse-data
@@ -367,6 +369,7 @@ reference:
       - '`load_mbb_player_value`'
       - '`load_mbb_ratings`'
       - '`load_mbb_team_adjustment_ledger`'
+      - '`load_mbb_adjusted_breakdowns`'
   - subtitle: Conference and Division Group Loaders
     desc: Season-by-season conference and division lineages, names, aliases, and team membership published to sportsdataverse-data
     contents:

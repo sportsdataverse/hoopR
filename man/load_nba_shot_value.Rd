@@ -70,6 +70,7 @@ shooter's skill to the shot. Matches the sportsdataverse-py
 }
 \seealso{
 Other Model Dataset loader functions:
+\code{\link[=load_mbb_adjusted_breakdowns]{load_mbb_adjusted_breakdowns()}},
 \code{\link[=load_mbb_team_adjustment_ledger]{load_mbb_team_adjustment_ledger()}},
 \code{\link[=load_nba_current_impact]{load_nba_current_impact()}},
 \code{\link{load_nba_play_context}},

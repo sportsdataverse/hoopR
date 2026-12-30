@@ -81,7 +81,7 @@ load_mbb_pbp <- function(
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
-    .db_append_pbp(dbConnection, tablename, out, ...)
+    if (nrow(out)) .db_append_pbp(dbConnection, tablename, out, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")
@@ -145,7 +145,7 @@ load_mbb_team_box <- function(
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")
@@ -201,7 +201,7 @@ load_mbb_player_box <- function(
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")
@@ -255,7 +255,7 @@ load_mbb_schedule <- function(
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")
@@ -415,7 +415,7 @@ load_mbb_rosters <- function(seasons = most_recent_mbb_season(), ...,
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")
@@ -453,7 +453,7 @@ load_mbb_player_stats <- function(seasons = most_recent_mbb_season(), ...,
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")
@@ -491,7 +491,7 @@ load_mbb_team_stats <- function(seasons = most_recent_mbb_season(), ...,
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")
@@ -529,7 +529,7 @@ load_mbb_standings <- function(seasons = most_recent_mbb_season(), ...,
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")
@@ -567,7 +567,7 @@ load_mbb_game_rosters <- function(seasons = most_recent_mbb_season(), ...,
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")
@@ -605,7 +605,7 @@ load_mbb_officials <- function(seasons = most_recent_mbb_season(), ...,
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")
@@ -659,7 +659,7 @@ load_mbb_player_core <- function(seasons = most_recent_mbb_season(), ...,
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")
@@ -708,7 +708,7 @@ load_mbb_shots <- function(seasons = most_recent_mbb_season(), ...,
   out <- lapply(urls, progressively(loader, p))
   out <- rbindlist_with_attrs(out)
   if (in_db) {
-    DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
+    if (nrow(out)) DBI::dbWriteTable(dbConnection, tablename, out, append = TRUE, ...)
     out <- NULL
   } else {
     class(out) <- c("hoopR_data", "tbl_df", "tbl", "data.frame")

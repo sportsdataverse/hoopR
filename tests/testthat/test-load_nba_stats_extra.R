@@ -159,6 +159,48 @@ test_that("an absent file inside a season is skipped; a season with no file warn
   expect_identical(unique(out$season), 2024L)
 })
 
+test_that("a failed read is reported as one, not as a season with no data", {
+  failed <- "downloaded length 14045 != reported length 20480"
+  real <- .read_release_asset
+  env <- new.env()
+  .local_release(env)
+  # The real retry helper reports the failure; only the download is mocked.
+  reader <- function(url) {
+    out <- if (grepl("_2025[.]", url)) {
+      real(url, function(url) stop(failed), tries = 1L)
+    } else {
+      data.table::data.table(x = 1L)
+    }
+    if (inherits(out, "try-error")) data.table::data.table() else out
+  }
+  local_mocked_bindings(parquet_from_url = reader, rds_from_url = reader)
+  warns <- character()
+  out <- withCallingHandlers(
+    load_nba_stats_hustle_team(c(2023, 2024), season_type = "regular-season"),
+    warning = function(w) {
+      warns <<- c(warns, conditionMessage(w))
+      invokeRestart("muffleWarning")
+    }
+  )
+  expect_identical(unique(out$season), 2024L)
+  expect_true(any(grepl("Failed to read", warns)) && any(grepl(failed, warns, fixed = TRUE)))
+  expect_false(any(grepl("no data for season", warns)))
+})
+
+test_that("nothing is written to a database when no file was read", {
+  skip_if_not_installed("RSQLite")
+  con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+  withr::defer(DBI::dbDisconnect(con))
+  env <- new.env()
+  .local_release(env, absent = "_2025[.]")
+  suppressWarnings(
+    expect_null(load_nba_stats_hustle_team(2024, dbConnection = con, tablename = "hustle"))
+  )
+  expect_false(DBI::dbExistsTable(con, "hustle"))
+  expect_null(load_nba_stats_hustle_team(2023, dbConnection = con, tablename = "hustle"))
+  expect_gt(nrow(DBI::dbReadTable(con, "hustle")), 0)
+})
+
 test_that("stamps never overwrite a column the file carries; all-null columns bind", {
   env <- new.env()
   rows <- function(url) {
