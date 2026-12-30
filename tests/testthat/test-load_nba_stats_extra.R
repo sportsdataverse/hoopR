@@ -112,6 +112,8 @@ test_that("single-file loaders read the rds asset of the right tag and year", {
   load_nba_stats_rolling_windows(2024)
   load_nba_stats_team_strength(2026)
   load_nba_current_impact(2026)
+  load_nba_stats_game_rotations(2015)
+  load_nba_stats_game_hustle(2024)
   expect_identical(sub(".*/download/", "", env$urls), c(
     "nba_stats_game_matchups/game_matchups_2025.rds",
     "nba_stats_injury_report/injury_report_2025.rds",
@@ -120,11 +122,17 @@ test_that("single-file loaders read the rds asset of the right tag and year", {
     "nba_stats_metric_curves/metric_curves_1997.rds",
     "nba_stats_rolling_windows/rolling_windows_2025.rds",
     "nba_stats_team_strength/team_strength_2027.rds",
-    "nba_current_impact/nba_current_impact_2026.rds"
+    "nba_current_impact/nba_current_impact_2026.rds",
+    "nba_stats_game_rotations/game_rotations_2016.rds",
+    "nba_stats_game_hustle/game_hustle_2025.rds"
   ))
   env$urls <- NULL
   load_nba_depthcharts(2027)
-  expect_identical(sub(".*/download/", "", env$urls), "espn_nba_depthcharts/depthcharts_2027.parquet")
+  load_nba_injuries(2027)
+  expect_identical(sub(".*/download/", "", env$urls), c(
+    "espn_nba_depthcharts/depthcharts_2027.parquet",
+    "espn_nba_injuries/injuries_2027.parquet"
+  ))
 })
 
 test_that("season floors match the first season each tag publishes", {
@@ -144,6 +152,9 @@ test_that("season floors match the first season each tag publishes", {
   expect_error(load_nba_stats_team_strength(1995), "Published seasons: 1996-")
   expect_error(load_nba_current_impact(2006), "Published seasons: 2007-")
   expect_error(load_nba_depthcharts(2026), "Published seasons: 2027")
+  expect_error(load_nba_injuries(2026), "Published seasons: 2027")
+  expect_error(load_nba_stats_game_rotations(2014), "Published seasons: 2015-")
+  expect_error(load_nba_stats_game_hustle(2014), "Published seasons: 2015-")
   expect_error(load_nba_stats_synergy(most_recent_nba_stats_season() + 1))
 })
 
@@ -270,6 +281,35 @@ test_that("load_nba_stats_team_strength() returns the released table, columns as
   doc <- doc[doc$fn == "load_nba_stats_team_strength", ]
   expect_identical(doc$col_name, names(released))
   expect_identical(doc$type, unname(vapply(released, function(x) class(x)[1], "")))
+})
+
+test_that("rotations, hustle and injuries return the released rows, columns as documented", {
+  # Three rows of each released file (fixtures/derived/README.md).
+  slice <- function(file) test_path("fixtures", "derived", file)
+  expect_released <- function(fn, out, released) {
+    expect_s3_class(out, "hoopR_data")
+    expect_identical(lapply(out, identity), lapply(released, identity), info = fn)
+    doc <- hoopR::return_columns
+    doc <- doc[doc$fn == fn, ]
+    expect_identical(names(out), doc$col_name, info = fn)
+    expect_identical(unname(vapply(out, function(x) class(x)[1], "")), doc$type, info = fn)
+  }
+  local_mocked_bindings(.release_asset_exists = function(url) TRUE)
+  for (tag in c("nba_stats_game_rotations", "nba_stats_game_hustle")) {
+    released <- readRDS(slice(paste0(tag, ".rds")))
+    local_mocked_bindings(rds_from_url = function(url) data.table::as.data.table(released))
+    fn <- paste0("load_", tag)
+    expect_released(fn, getFromNamespace(fn, "hoopR")(2025), released)
+  }
+
+  skip_if_not_installed("arrow")
+  released <- as.data.frame(arrow::read_parquet(slice("espn_nba_injuries.parquet")))
+  local_mocked_bindings(parquet_from_url = function(url) data.table::as.data.table(released))
+  out <- load_nba_injuries(2027)
+  expect_released("load_nba_injuries", out, released)
+  # a player still on the list repeats on the next snapshot date
+  expect_identical(out$athlete_id[1], out$athlete_id[2])
+  expect_false(out$as_of_date[1] == out$as_of_date[2])
 })
 
 test_that("the new loaders return published rows", {

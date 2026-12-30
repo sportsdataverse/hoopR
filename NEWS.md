@@ -391,6 +391,15 @@ the sections below.
   (transition, second-chance, points-off-turnover and shot-zone splits by
   game), and `load_nba_shot_lineups()` (every NBA shot since 1996-97 with the
   ten players on the court).
+* Six loaders for NBA releases only the Python package could read:
+  `load_nba_game_on_off()` (the team's results with each player on and off the
+  floor), `load_nba_game_stints()` (each stretch a player was on the floor) and
+  `load_nba_game_units()` (every unit of one to five teammates), all since 1996-97;
+  `load_nba_stats_game_rotations()` and `load_nba_stats_game_hustle()` (the
+  league's rotations since 2015-16 and hustle statistics since the 2016 playoffs,
+  by game); and
+  `load_nba_injuries()` (ESPN's injury list, saved daily since September 8,
+  2026). The Python twins have the same names.
 * `load_ncaa_mbb_linescore()`, `load_ncaa_mbb_team_stats()` and `load_ncaa_mbb_officials()`
   read three new releases of stats.ncaa.org men's college basketball games: points by
   period, both teams' statistics by period, and the officials who worked each game. The

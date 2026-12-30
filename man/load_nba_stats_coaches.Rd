@@ -882,10 +882,12 @@ measures, use \code{\link[=load_nba_stats_leaguedash]{load_nba_stats_leaguedash(
 Other NBA Stats loader functions:
 \code{\link{load_nba_stats_draft_combine}},
 \code{\link[=load_nba_stats_dunk_scores]{load_nba_stats_dunk_scores()}},
+\code{\link[=load_nba_stats_game_hustle]{load_nba_stats_game_hustle()}},
 \code{\link[=load_nba_stats_game_matchups]{load_nba_stats_game_matchups()}},
 \code{\link[=load_nba_stats_game_report_moments]{load_nba_stats_game_report_moments()}},
 \code{\link[=load_nba_stats_game_report_shots]{load_nba_stats_game_report_shots()}},
 \code{\link[=load_nba_stats_game_report_spotlights]{load_nba_stats_game_report_spotlights()}},
+\code{\link[=load_nba_stats_game_rotations]{load_nba_stats_game_rotations()}},
 \code{\link[=load_nba_stats_handle_scores]{load_nba_stats_handle_scores()}},
 \code{\link{load_nba_stats_hustle}},
 \code{\link[=load_nba_stats_injury_report]{load_nba_stats_injury_report()}},

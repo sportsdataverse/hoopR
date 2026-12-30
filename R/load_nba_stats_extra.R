@@ -530,6 +530,90 @@ load_nba_stats_game_matchups <- function(seasons = most_recent_nba_stats_season(
 }
 
 
+#' **Load hoopR NBA Stats game rotations**
+#' @name load_nba_stats_game_rotations
+NULL
+#' @title
+#' **Load NBA Stats API player rotations by game from the data repo**
+#' @rdname load_nba_stats_game_rotations
+#' @description Loads the `nba_stats_game_rotations` release: the
+#'   `gamerotation` stints of every game of a season, one row each time a
+#'   player came in and went out, with the points they scored and the team's
+#'   margin. Times are tenths of a second of game time since the tip. The
+#'   league's feed lacks stints in about one team game in 220:
+#'   `rotation_complete` is `FALSE` there, so filter on it before adding up
+#'   minutes.
+#' @param seasons A vector of 4-digit years -- the season's **START** year
+#'   (e.g. `2024` for the 2024-25 season; the `season` column holds the END year,
+#'   2025). Published coverage starts at 2015 (2015-16).
+#'   Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_nba_stats_game_rotations", unit = "stint of a player", db = TRUE)
+#' @source The `nba_stats_game_rotations` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_game_rotations>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @seealso The publishing pipeline,
+#'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
+#'   twin `sportsdataverse.nba.load_nba_stats_game_rotations()`.
+#' @export
+#' @family NBA Stats loader functions
+#' @examples
+#' \donttest{
+#'   try(load_nba_stats_game_rotations(seasons = most_recent_nba_stats_season()))
+#' }
+load_nba_stats_game_rotations <- function(seasons = most_recent_nba_stats_season(),
+                                          ...,
+                                          dbConnection = NULL, tablename = NULL) {
+  .load_release_assets("load_nba_stats_game_rotations", "nba_stats_game_rotations",
+                       list(list(stem = "game_rotations", stamps = list())), seasons,
+                       first = 2015, last = most_recent_nba_stats_season(),
+                       default = missing(seasons), ext = "rds",
+                       dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+
+#' **Load hoopR NBA Stats hustle box scores**
+#' @name load_nba_stats_game_hustle
+NULL
+#' @title
+#' **Load NBA Stats API hustle box scores by game from the data repo**
+#' @rdname load_nba_stats_game_hustle
+#' @description Loads the `nba_stats_game_hustle` release: the hustle box score
+#'   of every game of a season, with contested shots, deflections, charges
+#'   drawn, screen assists, loose balls and box outs. Box outs and the split of
+#'   loose balls by end start in 2017-18 and are `NA` before. Season totals are
+#'   in [load_nba_stats_hustle_player()] and [load_nba_stats_hustle_team()].
+#' @param seasons A vector of 4-digit years -- the season's **START** year
+#'   (e.g. `2024` for the 2024-25 season; the `season` column holds the END year,
+#'   2025). Published coverage starts at 2015 (2015-16, the playoffs only).
+#'   Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_nba_stats_game_hustle", unit = "player per game", db = TRUE)
+#' @source The `nba_stats_game_hustle` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_game_hustle>, published by <https://github.com/sportsdataverse/hoopR-nba-stats-data>.
+#' @seealso The publishing pipeline,
+#'   <https://github.com/sportsdataverse/hoopR-nba-stats-data>, and the Python
+#'   twin `sportsdataverse.nba.load_nba_stats_game_hustle()`.
+#' @export
+#' @family NBA Stats loader functions
+#' @examples
+#' \donttest{
+#'   try(load_nba_stats_game_hustle(seasons = most_recent_nba_stats_season()))
+#' }
+load_nba_stats_game_hustle <- function(seasons = most_recent_nba_stats_season(),
+                                       ...,
+                                       dbConnection = NULL, tablename = NULL) {
+  .load_release_assets("load_nba_stats_game_hustle", "nba_stats_game_hustle",
+                       list(list(stem = "game_hustle", stamps = list())), seasons,
+                       first = 2015, last = most_recent_nba_stats_season(),
+                       default = missing(seasons), ext = "rds",
+                       dbConnection = dbConnection, tablename = tablename, ...)
+}
+
+
 #' **Load hoopR NBA official injury reports**
 #' @name load_nba_stats_injury_report
 NULL
