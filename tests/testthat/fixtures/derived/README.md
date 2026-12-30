@@ -27,6 +27,15 @@ first three rows of the season-2026 files that `data-raw/basketball_derived/buil
 from the published releases on 2026-12-25, before the tags' first publish. Ids are whole numbers there, except the
 league's own `game_id` in the shot lineups, which is text (its leading zeros matter).
 
+## The NBA lineup, rotation, hustle and injury tables
+
+Downloaded 2026-12-30, three rows of each. `nba_game_on_off.rds` (first 3 of 30,783), `nba_game_stints.rds` (first 3
+of 129,418), `nba_game_units.rds` (the first unit of one, two and five players, of 598,852),
+`nba_stats_game_rotations.rds` (the first 2 of 95,638 and the first stint of an incomplete rotation) and
+`nba_stats_game_hustle.rds` (the first 2 of 27,071 and the first reserve) come from the season-2026 files.
+`espn_nba_injuries.parquet` holds one player on two snapshot dates and the first row without an injury detail, of the
+10,278 in the season-2027 file (Parquet only).
+
 ## The stats.ncaa.org box score tabs
 
 `ncaa_mbb_linescore.rds` (every period of the first game of 11,326 rows), `ncaa_mbb_team_stats.rds` (three rows of

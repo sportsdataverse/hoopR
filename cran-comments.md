@@ -79,6 +79,8 @@ full list of changes is in NEWS.md. The main additions:
   and men's college seasons linked to the NBA draft and NBA careers.
 * Seven loaders for tables built from the ESPN and NBA Stats releases: officials by season,
   team and player splits by game, and NBA shots with the ten players on the court.
+* Six loaders for more NBA releases: on-off results, stints, units of one to five
+  teammates, rotations and hustle statistics by game, and daily ESPN injury lists.
 * Fixes for ESPN play-by-play, game rosters and prop bets, ESPN wrappers
   that a harmless parse warning emptied, Fox odds, the NBA CDN and G League
   feeds, Torvik, KenPom, `nba_gamerotation()` and `nba_pbp()` on-court players.
@@ -253,9 +255,9 @@ These examples run only in interactive sessions (`@examplesIf interactive()`):
   roster).
 * Large downloads: the release loaders whose one-season file is 5.6 to 80 MB
   (`load_mbb_pbp()`, `load_mbb_player_box()`, `load_mbb_shots()`,
-  `load_nba_stats_pbp()`, `load_nba_stats_game_matchups()`, and the NCAA
-  MBB pbp, shots, lineups, matchup-stints, possessions and player-box
-  loaders).
+  `load_nba_stats_pbp()`, `load_nba_stats_game_matchups()`,
+  `load_nba_game_units()`, and the NCAA MBB pbp, shots, lineups,
+  matchup-stints, possessions and player-box loaders).
 * Shared pages: `?load_nba_stats_coaches` documents 18 one-season
   `load_nba_stats_*()` loaders; `load_nba_stats_coaches()` and
   `load_nba_stats_draft()` still run (1.2 s elapsed together), the other

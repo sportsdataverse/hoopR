@@ -723,3 +723,41 @@ load_nba_depthcharts <- function(seasons = most_recent_nba_season(), ...,
                        default = missing(seasons), offset = 0L,
                        dbConnection = dbConnection, tablename = tablename, ...)
 }
+
+#' **Load hoopR NBA injuries**
+#' @name load_nba_injuries
+NULL
+#' @title
+#' **Load ESPN NBA injury snapshots from the data repo**
+#' @rdname load_nba_injuries
+#' @description Loads the `espn_nba_injuries` release: daily snapshots of ESPN's
+#'   NBA injury list, one row per injured player per snapshot date
+#'   (`as_of_date`), with the status, the injury and the expected return. A
+#'   player still on the list repeats on every date, so filter to the latest
+#'   `as_of_date` for the current list. ESPN lists the present only, so nothing
+#'   before the first snapshot (September 8, 2026) can be filled in. The tag
+#'   holds the current season only (2027 = 2026-27), as parquet. The league's
+#'   own reports, from 2018-19 on, are in [load_nba_stats_injury_report()].
+#' @param seasons A vector of 4-digit season-ending years (`2027` = 2026-27),
+#'   like the other ESPN `load_nba_*()` loaders. Published coverage starts at
+#'   2027. Pass `seasons = TRUE` for every published season.
+#' @param ... Additional arguments passed to an underlying function that writes
+#'   the season data into a database.
+#' @param dbConnection A `DBIConnection` object, as returned by [DBI::dbConnect()]
+#' @param tablename The name of the data table within the database
+#' @eval .returns_rd("load_nba_injuries", unit = "injured player per snapshot date", db = TRUE)
+#' @source The `espn_nba_injuries` release: <https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_injuries>.
+#' @export
+#' @family hoopR Loader Functions
+#' @examples
+#' \donttest{
+#'   try(load_nba_injuries(seasons = most_recent_nba_season()))
+#' }
+load_nba_injuries <- function(seasons = most_recent_nba_season(), ...,
+                              dbConnection = NULL, tablename = NULL) {
+  .load_release_assets("load_nba_injuries", "espn_nba_injuries",
+                       list(list(stem = "injuries", stamps = list())), seasons,
+                       first = 2027, last = most_recent_nba_season(),
+                       default = missing(seasons), offset = 0L,
+                       dbConnection = dbConnection, tablename = tablename, ...)
+}

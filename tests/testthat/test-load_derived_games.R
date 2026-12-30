@@ -1,11 +1,15 @@
-# The basketball tables sportsdataverse-data builds itself (data-raw/basketball_derived). Every
-# fixture is the first three rows of a built season-2026 file (fixtures/derived/README.md).
+# The basketball tables sportsdataverse-data builds itself (data-raw/basketball_derived), and the
+# lineup tables hoopR-nba-stats-data builds (nba_game_*). Every fixture is three rows of a
+# season-2026 file (fixtures/derived/README.md).
 
 .games <- list(
   load_nba_official_seasons = "espn_nba_official_seasons/official_seasons_%d.rds",
   load_nba_game_team_splits = "espn_nba_game_team_splits/game_team_splits_%d.rds",
   load_nba_game_player_splits = "espn_nba_game_player_splits/game_player_splits_%d.rds",
   load_nba_shot_lineups = "nba_shot_lineups/shot_lineups_%d.rds",
+  load_nba_game_on_off = "nba_game_on_off/nba_game_on_off_%d.rds",
+  load_nba_game_stints = "nba_game_stints/nba_game_stints_%d.rds",
+  load_nba_game_units = "nba_game_units/nba_game_units_%d.rds",
   load_mbb_official_seasons = "espn_mens_college_basketball_official_seasons/official_seasons_%d.rds",
   load_mbb_game_team_splits = "espn_mens_college_basketball_game_team_splits/game_team_splits_%d.rds",
   load_mbb_game_player_splits = "espn_mens_college_basketball_game_player_splits/game_player_splits_%d.rds"
@@ -18,6 +22,9 @@
   load_nba_game_team_splits = 2007,
   load_nba_game_player_splits = 2007,
   load_nba_shot_lineups = 1997,
+  load_nba_game_on_off = 1997,
+  load_nba_game_stints = 1997,
+  load_nba_game_units = 1997,
   load_mbb_official_seasons = 2005,
   load_mbb_game_team_splits = 2011,
   load_mbb_game_player_splits = 2011
