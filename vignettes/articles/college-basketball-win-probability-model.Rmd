@@ -27,8 +27,8 @@ The official model card is [wp_enrich.md](`r card_url`) in the `hoopR-mbb-data` 
 
 As described in the model card:
 
-- **Model.** A gradient-boosted classifier (XGBoost) over the game state: score margin, seconds remaining and its square root, the pregame logit (the pregame probability on the log-odds scale) and possession. It was fit on the 2023 season.
-- **Pregame prior.** `pregame_home_prob` comes from an as-of team-rating model over the season's own results, so it reflects each team's strength going into the game.
+- **Model.** A gradient-boosted classifier (XGBoost) over the game state: score margin, the square root of the time left, the margin divided by that root, the pregame logit (the pregame probability on the log-odds scale) and possession. It was fit on the 2022, 2023 and 2025 seasons, so 2024 and 2026 are seasons it never saw.
+- **Pregame prior.** `pregame_home_prob` rates each team on the season's games before that day, with last season's rating, pulled toward the average, blended in as if it were four extra games. An early game between a strong and a weak team is no longer rated on a handful of results. ESPN's 2003 file has only 18 games, too few to rate, so they all get the same home-court number.
 - **Applied in place.** The model is applied to every published season of ESPN men's college basketball play-by-play, adding the two columns with every original column preserved. There is no separate WP file to fall out of sync with the plays, and the publish step refuses a play-by-play file without finite WP columns.
 
 Because the inputs are game state only, the model treats "down 6 with 4:00 left" the same way in every season. Whether that transfers across rule eras (the shot clock was 35 seconds before 2015-16, and the three-point line moved) is tested below.
@@ -123,7 +123,7 @@ Period 3 and beyond are overtimes, which start from a tie and are inherently unc
 
 ## Does it transfer to an older era?
 
-The model was fit on 2023. Applying it to 2012, under the 35-second shot clock and the old three-point line, tests whether game state meant the same thing then:
+Applying the model to 2012, under the 35-second shot clock and the old three-point line, tests whether game state meant the same thing then:
 
 ```{r holdout}
 old <- load_mbb_pbp(seasons = 2012) |>
@@ -143,7 +143,7 @@ if (nrow(old_wp) > 0) {
     group_by(bin) |>
     summarise(plays = n(), predicted = mean(home_win_prob), observed = mean(home_win))
   bind_rows(
-    metrics |> transmute(era = "2026 (in era)", plays = nrow(wp), brier = brier_in_game,
+    metrics |> transmute(era = "2026 (in era, not trained on)", plays = nrow(wp), brier = brier_in_game,
                          skill_vs_baseline, calibration_mae_20bin),
     tibble(
       era = "2012 (35-second shot clock)", plays = nrow(old_wp),
@@ -159,7 +159,7 @@ if (nrow(old_wp) > 0) {
 }
 ```
 
-As reported in the model card (computed on its own render), 2012 scored a Brier of 0.1242 with 42.3% skill over the baseline and a 20-bin calibration error of 0.0255, against 0.1212, 45.1% and 0.0106 in 2026: a real but small era-transfer cost.
+As reported in the model card (computed on its own render), 2012 scored a Brier of 0.1092, 49.4% better than the baseline, with a 20-bin calibration error of 0.0169, against 0.1160, 47.5% and 0.0060 in 2026. The model separates winners from losers as well in the old era, and its probabilities are a little further off.
 
 ## Drawing a win probability chart
 
@@ -211,10 +211,10 @@ The change in `home_win_prob` from one play to the next is **win probability add
 ## Limitations
 
 - **Game state only.** Foul counts, bonus situations and timeouts remaining are not inputs, so late-game estimates in fouling situations are rougher.
-- **One training season.** The model was fit on 2023; the holdout above bounds the era-transfer error rather than assuming it away.
-- **The pregame prior moves.** It is an as-of team-rating model, so early-season priors rest on few games.
+- **Three recent training seasons.** The model was fit on 2022, 2023 and 2025; the 2012 test above bounds the error from using it on older eras rather than assuming it away.
+- **The pregame prior is not a betting line.** It knows results, not injuries, transfers or lineups, and in the first weeks it leans on last season.
 - **Calibration is not causation.** A well-calibrated WP says how often teams in a state win, not what a coach should do in it.
-- **Coverage.** The model card recorded a period when seasons 2003-2023 temporarily lacked the WP columns after a republish; check `mean(!is.na(pbp$home_win_prob))` on the seasons you load.
+- **Files changed on December 28, 2026.** Seasons 2006 on were scored again with the pregame number described above. As reported in the model card, the pregame Brier score over those 98,831 games fell from 0.1858 to 0.1708. A file you downloaded earlier has the older numbers.
 
 ## Where to go next
 

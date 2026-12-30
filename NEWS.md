@@ -1179,6 +1179,11 @@ whose crews are not posted yet.
 
 ### **Documentation**
 
+* New article on the college player rating (`load_ncaa_mbb_blended_rating()`): how it works, how
+  it did on later games and what it can't do. The NBA player impact article covers the dated
+  ratings of `load_nba_current_impact()`.
+* The win probability article describes the model in the current files: fitted on 2022, 2023 and
+  2025, with a pregame number that blends in last season. It described an older fit on 2023 alone.
 * `game_spread` in `load_nba_pbp()` and `load_mbb_pbp()` is documented as the home team's
   line, negative when the home team is favored; the help pages had the sign the wrong way
   round. The released files of 2013 to 2026 held it without a sign until December 28, 2026,
