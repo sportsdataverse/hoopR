@@ -89,8 +89,12 @@ Other hoopR Loader Functions:
 [`load_mbb_pbp()`](https://hoopR.sportsdataverse.org/reference/load_mbb_pbp.md),
 [`load_mbb_rolling_windows()`](https://hoopR.sportsdataverse.org/reference/load_mbb_rolling_windows.md),
 [`load_nba_depthcharts()`](https://hoopR.sportsdataverse.org/reference/load_nba_depthcharts.md),
+[`load_nba_game_on_off()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_on_off.md),
 [`load_nba_game_player_splits()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_player_splits.md),
+[`load_nba_game_stints()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_stints.md),
 [`load_nba_game_team_splits()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_team_splits.md),
+[`load_nba_game_units()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_units.md),
+[`load_nba_injuries()`](https://hoopR.sportsdataverse.org/reference/load_nba_injuries.md),
 [`load_nba_official_seasons()`](https://hoopR.sportsdataverse.org/reference/load_nba_official_seasons.md),
 [`load_nba_pbp()`](https://hoopR.sportsdataverse.org/reference/load_nba_pbp.md),
 [`load_nba_percentiles()`](https://hoopR.sportsdataverse.org/reference/load_nba_percentiles.md),
@@ -105,16 +109,16 @@ Other hoopR Loader Functions:
 #> # A tibble: 99 × 27
 #>    pctile   pts possessions  pace off_rtg net_rtg efg_pct ts_pct fg_pct fg2_pct
 #>     <dbl> <dbl>       <dbl> <dbl>   <dbl>   <dbl>   <dbl>  <dbl>  <dbl>   <dbl>
-#>  1   0.01    44        57.5  57.5    64.4   -68.2   0.304  0.356  0.265   0.286
-#>  2   0.02    47        58.7  58.5    69.6   -60.6   0.328  0.375  0.288   0.314
-#>  3   0.03    49        59.6  59.5    73.2   -55.2   0.342  0.390  0.3     0.333
-#>  4   0.04    50        60.2  60.0    75.5   -51.7   0.352  0.397  0.308   0.343
-#>  5   0.05    52        60.6  60.4    77.1   -48.5   0.362  0.408  0.316   0.351
-#>  6   0.06    53        61.0  60.8    78.7   -45.7   0.369  0.417  0.322   0.36 
-#>  7   0.07    54        61.6  61.3    80.0   -43.1   0.377  0.423  0.328   0.368
-#>  8   0.08    55        61.8  61.6    81.4   -41.0   0.383  0.430  0.333   0.375
-#>  9   0.09    56        62.0  61.9    82.8   -38.8   0.388  0.435  0.339   0.380
-#> 10   0.1     57        62.4  62.1    83.8   -36.8   0.393  0.440  0.344   0.386
+#>  1   0.01    44        57.6  57.5    64.3   -69.3   0.304  0.354  0.265   0.289
+#>  2   0.02    47        58.7  58.5    69.4   -60.9   0.328  0.374  0.288   0.314
+#>  3   0.03    49        59.6  59.5    72.9   -55.7   0.342  0.389  0.3     0.333
+#>  4   0.04    50        60.2  60.0    75.4   -52.1   0.352  0.397  0.308   0.343
+#>  5   0.05    52        60.6  60.5    76.9   -48.8   0.362  0.408  0.316   0.351
+#>  6   0.06    53        61.0  60.8    78.4   -46.2   0.369  0.417  0.322   0.359
+#>  7   0.07    54        61.6  61.3    79.9   -43.7   0.376  0.422  0.328   0.367
+#>  8   0.08    55        61.8  61.6    81.3   -41.4   0.383  0.429  0.333   0.375
+#>  9   0.09    56        62.0  61.9    82.6   -39.2   0.388  0.435  0.339   0.379
+#> 10   0.1     57        62.4  62.1    83.6   -37.1   0.393  0.439  0.344   0.385
 #> # ℹ 89 more rows
 #> # ℹ 17 more variables: fg3_pct <dbl>, ft_pct <dbl>, fg3a_rate <dbl>,
 #> #   ft_rate <dbl>, tov_pct <dbl>, orb_pct <dbl>, drb_pct <dbl>, ast_pct <dbl>,

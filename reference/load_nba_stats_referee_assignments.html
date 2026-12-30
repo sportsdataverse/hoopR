@@ -187,10 +187,12 @@ twin <code>sportsdataverse.nba.load_nba_stats_referee_assignments()</code>.</p>
 <code><a href="load_nba_stats_coaches.html">load_nba_stats_coaches()</a></code>,
 <code><a href="load_nba_stats_draft_combine.html">load_nba_stats_draft_combine</a></code>,
 <code><a href="load_nba_stats_dunk_scores.html">load_nba_stats_dunk_scores()</a></code>,
+<code><a href="load_nba_stats_game_hustle.html">load_nba_stats_game_hustle()</a></code>,
 <code><a href="load_nba_stats_game_matchups.html">load_nba_stats_game_matchups()</a></code>,
 <code><a href="load_nba_stats_game_report_moments.html">load_nba_stats_game_report_moments()</a></code>,
 <code><a href="load_nba_stats_game_report_shots.html">load_nba_stats_game_report_shots()</a></code>,
 <code><a href="load_nba_stats_game_report_spotlights.html">load_nba_stats_game_report_spotlights()</a></code>,
+<code><a href="load_nba_stats_game_rotations.html">load_nba_stats_game_rotations()</a></code>,
 <code><a href="load_nba_stats_handle_scores.html">load_nba_stats_handle_scores()</a></code>,
 <code><a href="load_nba_stats_hustle.html">load_nba_stats_hustle</a></code>,
 <code><a href="load_nba_stats_injury_report.html">load_nba_stats_injury_report()</a></code>,
@@ -211,7 +213,7 @@ twin <code>sportsdataverse.nba.load_nba_stats_referee_assignments()</code>.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">load_nba_stats_referee_assignments</span><span class="op">(</span>seasons <span class="op">=</span> <span class="fu"><a href="most_recent_nba_stats_season.html">most_recent_nba_stats_season</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ───────────────────────────────────────────────────────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1,447 × 12</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1,474 × 12</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    season season_type_id game_id    game_date  home_team_id away_team_id</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   <span style="text-decoration: underline;">2</span>027 2              0022600001 2026-10-20   <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>765   <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>738</span>
@@ -224,7 +226,7 @@ twin <code>sportsdataverse.nba.load_nba_stats_referee_assignments()</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   <span style="text-decoration: underline;">2</span>027 2              0022600003 2026-10-20   <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>759   <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>760</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   <span style="text-decoration: underline;">2</span>027 2              0022600003 2026-10-20   <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>759   <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>760</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   <span style="text-decoration: underline;">2</span>027 2              0022600004 2026-10-21   <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>748   <span style="text-decoration: underline;">1</span>610<span style="text-decoration: underline;">612</span>750</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 1,437 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 1,464 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 6 more variables: home_team_abbr &lt;chr&gt;, away_team_abbr &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   crew_position &lt;int&gt;, official_id &lt;int&gt;, official_name &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   jersey_num &lt;chr&gt;</span></span>

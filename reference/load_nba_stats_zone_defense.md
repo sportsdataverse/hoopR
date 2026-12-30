@@ -117,10 +117,12 @@ Other NBA Stats loader functions:
 [`load_nba_stats_coaches()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_coaches.md),
 [`load_nba_stats_draft_combine`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_draft_combine.md),
 [`load_nba_stats_dunk_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_dunk_scores.md),
+[`load_nba_stats_game_hustle()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_hustle.md),
 [`load_nba_stats_game_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_matchups.md),
 [`load_nba_stats_game_report_moments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_moments.md),
 [`load_nba_stats_game_report_shots()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_shots.md),
 [`load_nba_stats_game_report_spotlights()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_spotlights.md),
+[`load_nba_stats_game_rotations()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_rotations.md),
 [`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
@@ -145,15 +147,15 @@ Other NBA Stats loader functions:
 #>    season season_type  type  team_id team_city team_name team_abbreviation    gp
 #>     <int> <chr>        <chr>   <int> <chr>     <chr>     <chr>             <int>
 #>  1   2027 regular-sea… defe…  1.61e9 Atlanta   Hawks     ATL                  31
-#>  2   2027 regular-sea… defe…  1.61e9 Boston    Celtics   BOS                  31
+#>  2   2027 regular-sea… defe…  1.61e9 Boston    Celtics   BOS                  32
 #>  3   2027 regular-sea… defe…  1.61e9 Brooklyn  Nets      BKN                  32
 #>  4   2027 regular-sea… defe…  1.61e9 Charlotte Hornets   CHA                  31
 #>  5   2027 regular-sea… defe…  1.61e9 Chicago   Bulls     CHI                  31
-#>  6   2027 regular-sea… defe…  1.61e9 Cleveland Cavaliers CLE                  32
+#>  6   2027 regular-sea… defe…  1.61e9 Cleveland Cavaliers CLE                  33
 #>  7   2027 regular-sea… defe…  1.61e9 Dallas    Mavericks DAL                  30
-#>  8   2027 regular-sea… defe…  1.61e9 Denver    Nuggets   DEN                  30
+#>  8   2027 regular-sea… defe…  1.61e9 Denver    Nuggets   DEN                  31
 #>  9   2027 regular-sea… defe…  1.61e9 Detroit   Pistons   DET                  32
-#> 10   2027 regular-sea… defe…  1.61e9 Golden S… Warriors  GSW                  32
+#> 10   2027 regular-sea… defe…  1.61e9 Golden S… Warriors  GSW                  33
 #> # ℹ 50 more rows
 #> # ℹ 40 more variables: poss <int>, poss_zone <int>, pct_poss_zone <dbl>,
 #> #   poss_zone_pts <int>, pts_per_poss_zone <dbl>, pct_fga_2pt_zone <dbl>,

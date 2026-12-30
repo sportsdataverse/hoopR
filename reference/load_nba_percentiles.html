@@ -188,8 +188,12 @@ the season data into a database.</p></dd>
 <code><a href="load_mbb_percentiles.html">load_mbb_percentiles()</a></code>,
 <code><a href="load_mbb_rolling_windows.html">load_mbb_rolling_windows()</a></code>,
 <code><a href="load_nba_depthcharts.html">load_nba_depthcharts()</a></code>,
+<code><a href="load_nba_game_on_off.html">load_nba_game_on_off()</a></code>,
 <code><a href="load_nba_game_player_splits.html">load_nba_game_player_splits()</a></code>,
+<code><a href="load_nba_game_stints.html">load_nba_game_stints()</a></code>,
 <code><a href="load_nba_game_team_splits.html">load_nba_game_team_splits()</a></code>,
+<code><a href="load_nba_game_units.html">load_nba_game_units()</a></code>,
+<code><a href="load_nba_injuries.html">load_nba_injuries()</a></code>,
 <code><a href="load_nba_official_seasons.html">load_nba_official_seasons()</a></code>,
 <code><a href="load_nba_pbp.html">load_nba_pbp()</a></code>,
 <code><a href="load_nba_shot_lineups.html">load_nba_shot_lineups()</a></code></p></div>
@@ -203,16 +207,16 @@ the season data into a database.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 99 × 27</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    pctile   pts possessions  pace off_rtg net_rtg efg_pct ts_pct fg_pct fg2_pct</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   0.01  85          91.1  91.1    84.5   -<span style="color: #BB0000;">37.9</span>   0.397  0.439  0.337   0.372</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>   0.02  88          91.6  91.6    89.4   -<span style="color: #BB0000;">33.1</span>   0.413  0.458  0.352   0.388</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>   0.03  90          92.1  92.1    91.2   -<span style="color: #BB0000;">29.4</span>   0.423  0.472  0.364   0.399</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>   0.04  91.4        92.7  92.7    92.1   -<span style="color: #BB0000;">27.4</span>   0.432  0.479  0.372   0.413</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>   0.05  93          93.5  93.5    93.2   -<span style="color: #BB0000;">25.5</span>   0.438  0.484  0.379   0.417</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>   0.06  94          93.9  93.8    94.5   -<span style="color: #BB0000;">23.4</span>   0.441  0.489  0.382   0.423</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>   0.07  95          94.1  94.1    95.4   -<span style="color: #BB0000;">22.0</span>   0.445  0.493  0.385   0.429</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   0.08  96          94.4  94.4    96.3   -<span style="color: #BB0000;">21.3</span>   0.453  0.495  0.388   0.436</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   0.09  96          94.8  94.7    96.7   -<span style="color: #BB0000;">20.5</span>   0.457  0.500  0.389   0.442</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   0.1   97          95.0  94.9    97.3   -<span style="color: #BB0000;">19.2</span>   0.459  0.503  0.393   0.445</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   0.01    85        91.1  91.1    83.7   -<span style="color: #BB0000;">38.1</span>   0.393  0.435  0.337   0.372</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>   0.02    87        91.6  91.6    89.1   -<span style="color: #BB0000;">33.2</span>   0.410  0.457  0.351   0.384</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>   0.03    90        92.1  92.1    91.1   -<span style="color: #BB0000;">29.8</span>   0.419  0.469  0.364   0.395</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>   0.04    91        92.4  92.4    92.0   -<span style="color: #BB0000;">27.4</span>   0.430  0.477  0.371   0.405</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>   0.05    93        93.5  93.4    93.2   -<span style="color: #BB0000;">25.5</span>   0.438  0.482  0.378   0.415</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>   0.06    94        93.8  93.8    94.3   -<span style="color: #BB0000;">23.5</span>   0.441  0.487  0.381   0.422</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>   0.07    95        94.1  94.1    95.4   -<span style="color: #BB0000;">22.1</span>   0.445  0.492  0.384   0.429</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   0.08    96        94.4  94.3    96.3   -<span style="color: #BB0000;">21.3</span>   0.452  0.495  0.388   0.435</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   0.09    96        94.7  94.6    96.7   -<span style="color: #BB0000;">20.5</span>   0.456  0.498  0.389   0.441</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   0.1     97        94.9  94.9    97.3   -<span style="color: #BB0000;">19.2</span>   0.459  0.502  0.393   0.444</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 89 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 17 more variables: fg3_pct &lt;dbl&gt;, ft_pct &lt;dbl&gt;, fg3a_rate &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ft_rate &lt;dbl&gt;, tov_pct &lt;dbl&gt;, orb_pct &lt;dbl&gt;, drb_pct &lt;dbl&gt;, ast_pct &lt;dbl&gt;,</span></span>

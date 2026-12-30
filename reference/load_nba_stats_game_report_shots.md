@@ -108,9 +108,11 @@ Other NBA Stats loader functions:
 [`load_nba_stats_coaches()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_coaches.md),
 [`load_nba_stats_draft_combine`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_draft_combine.md),
 [`load_nba_stats_dunk_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_dunk_scores.md),
+[`load_nba_stats_game_hustle()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_hustle.md),
 [`load_nba_stats_game_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_matchups.md),
 [`load_nba_stats_game_report_moments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_moments.md),
 [`load_nba_stats_game_report_spotlights()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_spotlights.md),
+[`load_nba_stats_game_rotations()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_rotations.md),
 [`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
@@ -132,7 +134,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_game_report_shots(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 82,646 × 37
+#> # A tibble: 86,580 × 37
 #>    game_id   season period game_clock shot_clock shot_type home_score away_score
 #>    <chr>      <int>  <int> <chr>           <dbl> <chr>          <int>      <int>
 #>  1 00126000…   2027      1 11:48            14   3pt                0          0
@@ -145,7 +147,7 @@ Other NBA Stats loader functions:
 #>  8 00126000…   2027      1 10:05            13   2pt                5          1
 #>  9 00126000…   2027      1 9:59             19   3pt                8          1
 #> 10 00126000…   2027      1 9:31              1.1 3pt                8          4
-#> # ℹ 82,636 more rows
+#> # ℹ 86,570 more rows
 #> # ℹ 29 more variables: shot_made <lgl>, featured <lgl>,
 #> #   shooter_player_id <int>, shooter_first_name <chr>, shooter_last_name <chr>,
 #> #   shooter_name_i <chr>, shooter_team_id <int>, shooter_team_city <chr>,

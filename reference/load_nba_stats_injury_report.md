@@ -81,10 +81,12 @@ Other NBA Stats loader functions:
 [`load_nba_stats_coaches()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_coaches.md),
 [`load_nba_stats_draft_combine`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_draft_combine.md),
 [`load_nba_stats_dunk_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_dunk_scores.md),
+[`load_nba_stats_game_hustle()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_hustle.md),
 [`load_nba_stats_game_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_matchups.md),
 [`load_nba_stats_game_report_moments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_moments.md),
 [`load_nba_stats_game_report_shots()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_shots.md),
 [`load_nba_stats_game_report_spotlights()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_spotlights.md),
+[`load_nba_stats_game_rotations()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_rotations.md),
 [`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_l2m()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_l2m.md),
@@ -105,7 +107,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_injury_report(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 137,322 × 17
+#> # A tibble: 139,864 × 17
 #>    season report_datetime     game_date  game_time report_matchup away_team_abbr
 #>     <int> <dttm>              <date>     <chr>     <chr>          <chr>         
 #>  1   2027 2026-10-19 00:00:00 2026-10-20 03:00 (E… BOS@DET        BOS           
@@ -118,7 +120,7 @@ Other NBA Stats loader functions:
 #>  8   2027 2026-10-19 15:45:00 2026-10-20 03:00 (E… BOS@DET        BOS           
 #>  9   2027 2026-10-19 15:45:00 2026-10-20 09:30 (E… OKC@SAS        OKC           
 #> 10   2027 2026-10-19 15:45:00 2026-10-20 09:30 (E… OKC@SAS        OKC           
-#> # ℹ 137,312 more rows
+#> # ℹ 139,854 more rows
 #> # ℹ 11 more variables: home_team_abbr <chr>, team <chr>,
 #> #   report_player_name <chr>, current_status <chr>, reason <chr>,
 #> #   category <chr>, previous_status <chr>, game_id <chr>, team_id <int>,

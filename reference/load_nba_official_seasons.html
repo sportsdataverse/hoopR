@@ -185,8 +185,12 @@ the season data into a database.</p></dd>
 <code><a href="load_mbb_percentiles.html">load_mbb_percentiles()</a></code>,
 <code><a href="load_mbb_rolling_windows.html">load_mbb_rolling_windows()</a></code>,
 <code><a href="load_nba_depthcharts.html">load_nba_depthcharts()</a></code>,
+<code><a href="load_nba_game_on_off.html">load_nba_game_on_off()</a></code>,
 <code><a href="load_nba_game_player_splits.html">load_nba_game_player_splits()</a></code>,
+<code><a href="load_nba_game_stints.html">load_nba_game_stints()</a></code>,
 <code><a href="load_nba_game_team_splits.html">load_nba_game_team_splits()</a></code>,
+<code><a href="load_nba_game_units.html">load_nba_game_units()</a></code>,
+<code><a href="load_nba_injuries.html">load_nba_injuries()</a></code>,
 <code><a href="load_nba_pbp.html">load_nba_pbp()</a></code>,
 <code><a href="load_nba_percentiles.html">load_nba_percentiles()</a></code>,
 <code><a href="load_nba_shot_lineups.html">load_nba_shot_lineups()</a></code></p></div>
@@ -200,16 +204,16 @@ the season data into a database.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 83 × 14</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    season official_id official_name    games fouls_per_game fouls_per_game_n</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Mitchell Ervin      26           43.8               26</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Nick Buchert        26           41.9               26</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Ray Acosta          26           40.7               26</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Jacyn Goble         25           46.1               25</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> James Capers        25           41.2               25</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Justin Van Duyne    25           41.0               25</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Mark Lindsay        25           43.8               25</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Brent Barnaky       24           43.5               24</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Ed Malloy           24           40.1               24</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Eric Dalen          24           45.1               24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Justin Van Duyne    26           40.9               26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Mitchell Ervin      26           43.8               26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Nick Buchert        26           41.9               26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Ray Acosta          26           40.7               26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Ed Malloy           25           40.2               25</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Eric Dalen          25           45.0               25</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> J.B. DeRosa         25           42.0               25</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Jacyn Goble         25           46.1               25</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> James Capers        25           41.2               25</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>   <span style="text-decoration: underline;">2</span>027          <span style="color: #BB0000;">NA</span> Mark Lindsay        25           43.8               25</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 73 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 8 more variables: fta_per_game &lt;dbl&gt;, fta_per_game_n &lt;int&gt;, pace &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   pace_n &lt;int&gt;, home_win_pct &lt;dbl&gt;, home_win_pct_n &lt;int&gt;,</span></span>

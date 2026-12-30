@@ -52,20 +52,20 @@ lists every function in this family.
 # \donttest{
   try(scb_games_recent())
 #> ── BBL/DBBL Recent Games from the SCB API ─────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 08:46:19 UTC
+#> ℹ Data updated: 2026-12-30 23:06:36 UTC
 #> # A tibble: 27 × 91
 #>    league season season_id game_id competition stage status bucket game_progress
 #>    <chr>   <int>     <int> <chr>   <chr>       <chr> <chr>  <chr>  <chr>        
 #>  1 bbl      2027      2026 2006812 BBL         MAIN… OFFIC… past   E            
 #>  2 bbl      2027      2026 2006816 BBL         MAIN… OFFIC… past   E            
 #>  3 bbl      2027      2026 2006815 BBL         MAIN… OFFIC… past   E            
-#>  4 bbl      2027      2026 2006811 BBL         MAIN… OFFIC… past   E            
-#>  5 bbl      2027      2026 2006813 BBL         MAIN… OFFIC… past   E            
-#>  6 bbl      2027      2026 2006819 BBL         MAIN… OFFIC… past   E            
-#>  7 bbl      2027      2026 2006818 BBL         MAIN… OFFIC… past   E            
-#>  8 bbl      2027      2026 2006817 BBL         MAIN… OFFIC… past   E            
-#>  9 bbl      2027      2026 2006955 BBL         MAIN… OFFIC… past   E            
-#> 10 bbl      2027      2026 2006956 BBL         MAIN… OFFIC… prese… E            
+#>  4 bbl      2027      2026 2006819 BBL         MAIN… OFFIC… past   E            
+#>  5 bbl      2027      2026 2006818 BBL         MAIN… OFFIC… past   E            
+#>  6 bbl      2027      2026 2006817 BBL         MAIN… OFFIC… past   E            
+#>  7 bbl      2027      2026 2006955 BBL         MAIN… OFFIC… past   E            
+#>  8 bbl      2027      2026 2006956 BBL         MAIN… OFFIC… past   E            
+#>  9 bbl      2027      2026 2006957 BBL         MAIN… OFFIC… past   E            
+#> 10 bbl      2027      2026 2006960 BBL         MAIN… OFFIC… prese… E            
 #> # ℹ 17 more rows
 #> # ℹ 82 more variables: scheduled_time <chr>, match_day <int>, is_tbd <lgl>,
 #> #   is_hidden <lgl>, home_team_id <chr>, home_season_team_id <chr>,

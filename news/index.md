@@ -601,6 +601,21 @@ in full in the sections below.
   by game), and
   [`load_nba_shot_lineups()`](https://hoopR.sportsdataverse.org/reference/load_nba_shot_lineups.md)
   (every NBA shot since 1996-97 with the ten players on the court).
+- Six loaders for NBA releases only the Python package could read:
+  [`load_nba_game_on_off()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_on_off.md)
+  (the team’s results with each player on and off the floor),
+  [`load_nba_game_stints()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_stints.md)
+  (each stretch a player was on the floor) and
+  [`load_nba_game_units()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_units.md)
+  (every unit of one to five teammates), all since 1996-97;
+  [`load_nba_stats_game_rotations()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_rotations.md)
+  and
+  [`load_nba_stats_game_hustle()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_hustle.md)
+  (the league’s rotations since 2015-16 and hustle statistics since the
+  2016 playoffs, by game); and
+  [`load_nba_injuries()`](https://hoopR.sportsdataverse.org/reference/load_nba_injuries.md)
+  (ESPN’s injury list, saved daily since September 8, 2026). The Python
+  twins have the same names.
 - [`load_ncaa_mbb_linescore()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_linescore.md),
   [`load_ncaa_mbb_team_stats()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_linescore.md)
   and

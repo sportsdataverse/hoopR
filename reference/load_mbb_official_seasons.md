@@ -79,8 +79,12 @@ Other hoopR Loader Functions:
 [`load_mbb_percentiles()`](https://hoopR.sportsdataverse.org/reference/load_mbb_percentiles.md),
 [`load_mbb_rolling_windows()`](https://hoopR.sportsdataverse.org/reference/load_mbb_rolling_windows.md),
 [`load_nba_depthcharts()`](https://hoopR.sportsdataverse.org/reference/load_nba_depthcharts.md),
+[`load_nba_game_on_off()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_on_off.md),
 [`load_nba_game_player_splits()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_player_splits.md),
+[`load_nba_game_stints()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_stints.md),
 [`load_nba_game_team_splits()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_team_splits.md),
+[`load_nba_game_units()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_units.md),
+[`load_nba_injuries()`](https://hoopR.sportsdataverse.org/reference/load_nba_injuries.md),
 [`load_nba_official_seasons()`](https://hoopR.sportsdataverse.org/reference/load_nba_official_seasons.md),
 [`load_nba_pbp()`](https://hoopR.sportsdataverse.org/reference/load_nba_pbp.md),
 [`load_nba_percentiles()`](https://hoopR.sportsdataverse.org/reference/load_nba_percentiles.md),
@@ -92,20 +96,20 @@ Other hoopR Loader Functions:
 # \donttest{
   try(load_mbb_official_seasons(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 744 × 14
+#> # A tibble: 747 × 14
 #>    season official_id official_name      games fouls_per_game fouls_per_game_n
 #>     <int>       <int> <chr>              <int>          <dbl>            <int>
-#>  1   2027          NA Kipp Kissinger        51           34.4               51
-#>  2   2027          NA Roger Ayers           47           31.5               47
-#>  3   2027          NA Tony Padilla          46           38.9               46
-#>  4   2027          NA Clarence Armstrong    45           35.3               45
-#>  5   2027          NA Doug Sirmons          45           32.5               45
-#>  6   2027          NA Marques Pettigrew     44           37.0               44
-#>  7   2027          NA Ron Groover           44           34.8               44
-#>  8   2027          NA Gregory Nixon         42           41.7               42
-#>  9   2027          NA A.J. Desai            41           34.9               41
-#> 10   2027          NA Chance Moore          41           35.4               41
-#> # ℹ 734 more rows
+#>  1   2027          NA Kipp Kissinger        52           34.3               52
+#>  2   2027          NA Roger Ayers           48           31.5               48
+#>  3   2027          NA Tony Padilla          47           38.8               47
+#>  4   2027          NA Clarence Armstrong    46           35.4               46
+#>  5   2027          NA Doug Sirmons          46           32.3               46
+#>  6   2027          NA Marques Pettigrew     45           36.7               45
+#>  7   2027          NA Ron Groover           45           34.8               45
+#>  8   2027          NA Gregory Nixon         43           41.9               43
+#>  9   2027          NA A.J. Desai            42           34.9               42
+#> 10   2027          NA Chance Moore          42           35.2               42
+#> # ℹ 737 more rows
 #> # ℹ 8 more variables: fta_per_game <dbl>, fta_per_game_n <int>, pace <dbl>,
 #> #   pace_n <int>, home_win_pct <dbl>, home_win_pct_n <int>,
 #> #   home_minus_away_fouls <dbl>, home_minus_away_fouls_n <int>

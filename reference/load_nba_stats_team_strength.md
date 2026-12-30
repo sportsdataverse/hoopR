@@ -144,10 +144,12 @@ Other NBA Stats loader functions:
 [`load_nba_stats_coaches()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_coaches.md),
 [`load_nba_stats_draft_combine`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_draft_combine.md),
 [`load_nba_stats_dunk_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_dunk_scores.md),
+[`load_nba_stats_game_hustle()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_hustle.md),
 [`load_nba_stats_game_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_matchups.md),
 [`load_nba_stats_game_report_moments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_moments.md),
 [`load_nba_stats_game_report_shots()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_shots.md),
 [`load_nba_stats_game_report_spotlights()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_spotlights.md),
+[`load_nba_stats_game_rotations()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_rotations.md),
 [`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
@@ -171,16 +173,16 @@ Other NBA Stats loader functions:
 #> # A tibble: 30 × 77
 #>    season    team_id games  wins losses  poss opp_poss   pts opp_pts adj_off_rtg
 #>     <int>      <int> <int> <int>  <int> <int>    <int> <int>   <int>       <dbl>
-#>  1   2027 1610612737    31    18     13  3100     3108  3516    3475        114.
+#>  1   2027 1610612737    32    19     13  3205     3216  3628    3586        114.
 #>  2   2027 1610612738    32    24      8  3116     3111  3673    3340        117.
 #>  3   2027 1610612739    33    15     18  3263     3260  3818    3860        116.
 #>  4   2027 1610612740    34     8     26  3430     3426  3800    4017        112.
-#>  5   2027 1610612741    31    13     18  3131     3120  3582    3681        115.
-#>  6   2027 1610612742    30    19     11  2932     2939  3433    3353        116.
+#>  5   2027 1610612741    32    13     19  3239     3225  3693    3793        114.
+#>  6   2027 1610612742    31    20     11  3026     3032  3548    3452        116.
 #>  7   2027 1610612743    31    18     13  3080     3090  3593    3539        116.
-#>  8   2027 1610612744    33    16     17  3246     3238  3717    3742        115.
-#>  9   2027 1610612745    31    22      9  2995     3003  3649    3390        119.
-#> 10   2027 1610612746    31     6     25  3074     3077  3359    3600        111.
+#>  8   2027 1610612744    33    16     17  3246     3238  3717    3742        114.
+#>  9   2027 1610612745    32    22     10  3094     3102  3762    3521        119.
+#> 10   2027 1610612746    32     6     26  3171     3174  3477    3720        111.
 #> # ℹ 20 more rows
 #> # ℹ 67 more variables: adj_def_rtg <dbl>, adj_net_rtg <dbl>, sos <dbl>,
 #> #   sov <dbl>, off_rtg <dbl>, def_rtg <dbl>, net_rtg <dbl>, pace <dbl>,

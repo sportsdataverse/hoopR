@@ -114,9 +114,11 @@ Other NBA Stats loader functions:
 [`load_nba_stats_coaches()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_coaches.md),
 [`load_nba_stats_draft_combine`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_draft_combine.md),
 [`load_nba_stats_dunk_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_dunk_scores.md),
+[`load_nba_stats_game_hustle()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_hustle.md),
 [`load_nba_stats_game_report_moments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_moments.md),
 [`load_nba_stats_game_report_shots()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_shots.md),
 [`load_nba_stats_game_report_spotlights()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_spotlights.md),
+[`load_nba_stats_game_rotations()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_rotations.md),
 [`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
@@ -139,7 +141,7 @@ Other NBA Stats loader functions:
   # Interactive only: a 5.6 MB file of about 260,000 rows per season.
   try(load_nba_stats_game_matchups(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 95,832 × 50
+#> # A tibble: 96,698 × 50
 #>    off_team_id off_team_city off_team_name off_team_tricode off_team_slug
 #>          <int> <chr>         <chr>         <chr>            <chr>        
 #>  1  1610612765 Detroit       Pistons       DET              pistons      
@@ -152,7 +154,7 @@ Other NBA Stats loader functions:
 #>  8  1610612765 Detroit       Pistons       DET              pistons      
 #>  9  1610612765 Detroit       Pistons       DET              pistons      
 #> 10  1610612765 Detroit       Pistons       DET              pistons      
-#> # ℹ 95,822 more rows
+#> # ℹ 96,688 more rows
 #> # ℹ 45 more variables: def_team_id <int>, side <chr>, off_person_id <int>,
 #> #   off_first_name <chr>, off_family_name <chr>, off_name_i <chr>,
 #> #   off_player_slug <chr>, off_position <chr>, off_comment <chr>,

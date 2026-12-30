@@ -589,8 +589,12 @@
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_best_stretches.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_current_impact.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_depthcharts.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_game_on_off.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_game_player_splits.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_game_stints.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_game_team_splits.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_game_units.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_injuries.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_official_seasons.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_pbp.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_percentiles.html</loc></url>
@@ -603,10 +607,12 @@
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_coaches.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_draft_combine.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_dunk_scores.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_hustle.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_matchups.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_moments.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_shots.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_spotlights.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_rotations.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.html</loc></url>

@@ -131,10 +131,12 @@ Other NBA Stats loader functions:
 [`load_nba_stats_coaches()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_coaches.md),
 [`load_nba_stats_draft_combine`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_draft_combine.md),
 [`load_nba_stats_dunk_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_dunk_scores.md),
+[`load_nba_stats_game_hustle()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_hustle.md),
 [`load_nba_stats_game_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_matchups.md),
 [`load_nba_stats_game_report_moments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_moments.md),
 [`load_nba_stats_game_report_shots()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_shots.md),
 [`load_nba_stats_game_report_spotlights()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_spotlights.md),
+[`load_nba_stats_game_rotations()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_rotations.md),
 [`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
@@ -158,8 +160,8 @@ Other NBA Stats loader functions:
 #> # A tibble: 133 × 62
 #>    season season_type    player_id first_name last_name  player_name  jersey_num
 #>     <int> <chr>              <int> <chr>      <chr>      <chr>        <chr>     
-#>  1   2027 regular-season   1627826 Ivica      Zubac      Ivica Zubac  40        
-#>  2   2027 regular-season   1629008 Michael    Porter Jr. Michael Por… 5         
+#>  1   2027 regular-season   1629008 Michael    Porter Jr. Michael Por… 5         
+#>  2   2027 regular-season   1627826 Ivica      Zubac      Ivica Zubac  40        
 #>  3   2027 regular-season   1629029 Luka       Dončić     Luka Dončić  77        
 #>  4   2027 regular-season   1628369 Jayson     Tatum      Jayson Tatum 0         
 #>  5   2027 regular-season    201142 Kevin      Durant     Kevin Durant 7         
@@ -167,7 +169,7 @@ Other NBA Stats loader functions:
 #>  7   2027 regular-season    203076 Anthony    Davis      Anthony Dav… 23        
 #>  8   2027 regular-season   1626164 Devin      Booker     Devin Booker 15        
 #>  9   2027 regular-season   1630567 Scottie    Barnes     Scottie Bar… 4         
-#> 10   2027 regular-season   1630578 Alperen    Sengun     Alperen Sen… 28        
+#> 10   2027 regular-season    203999 Nikola     Jokić      Nikola Jokić 15        
 #> # ℹ 123 more rows
 #> # ℹ 55 more variables: position <chr>, team_id <int>, team_city <chr>,
 #> #   team_name <chr>, team_abbreviation <chr>, avg_shot_quality <dbl>,

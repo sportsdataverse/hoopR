@@ -108,7 +108,7 @@ lebron |>
 #> # A tibble: 1 × 2
 #>   stat_type_id value
 #>   <chr>        <dbl>
-#> 1 0             26.7
+#> 1 0             26.6
 ```
 
 Margin note:
@@ -381,8 +381,8 @@ espn_nba_leaders(season = most_recent_nba_season())
 #>  6   2027           2 pointsPerGame PTS          4433134    Scottie Bar… 28     
 #>  7   2027           2 pointsPerGame PTS          5041939    Cooper Flagg 6      
 #>  8   2027           2 pointsPerGame PTS          4065648    Jayson Tatum 2      
-#>  9   2027           2 pointsPerGame PTS          3032977    Giannis Ant… 14     
-#> 10   2027           2 pointsPerGame PTS          3136193    Devin Booker 21     
+#>  9   2027           2 pointsPerGame PTS          3136193    Devin Booker 21     
+#> 10   2027           2 pointsPerGame PTS          3032977    Giannis Ant… 14     
 #> # ℹ 390 more rows
 #> # ℹ 4 more variables: team_abbrev <chr>, value <dbl>, rank <int>,
 #> #   display_value <chr>

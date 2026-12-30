@@ -386,6 +386,11 @@ Data
 
   **Load hoopR NBA depth charts**
 
+- [`load_nba_injuries()`](https://hoopR.sportsdataverse.org/reference/load_nba_injuries.md)
+  :
+
+  **Load hoopR NBA injuries**
+
 - [`load_nba_percentiles()`](https://hoopR.sportsdataverse.org/reference/load_nba_percentiles.md)
   :
 
@@ -410,6 +415,21 @@ Data
   :
 
   **Load the NBA shots with the ten players on the court**
+
+- [`load_nba_game_on_off()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_on_off.md)
+  :
+
+  **Load NBA on-off results by game**
+
+- [`load_nba_game_stints()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_stints.md)
+  :
+
+  **Load NBA player stints by game**
+
+- [`load_nba_game_units()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_units.md)
+  :
+
+  **Load NBA units of one to five teammates by game**
 
 - [`load_nba_best_stretches()`](https://hoopR.sportsdataverse.org/reference/load_nba_best_stretches.md)
   :
@@ -472,6 +492,16 @@ artifacts
   :
 
   **Load hoopR NBA Stats game matchups**
+
+- [`load_nba_stats_game_hustle()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_hustle.md)
+  :
+
+  **Load hoopR NBA Stats hustle box scores**
+
+- [`load_nba_stats_game_rotations()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_rotations.md)
+  :
+
+  **Load hoopR NBA Stats game rotations**
 
 - [`load_nba_stats_hustle_player()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md)
   [`load_nba_stats_hustle_team()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md)

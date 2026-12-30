@@ -88,7 +88,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_news(team_id = "150", limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team News (team_id=150) from ESPN.com ──────────
-#> ℹ Data updated: 2026-12-30 08:35:56 UTC
+#> ℹ Data updated: 2026-12-30 22:58:05 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
@@ -101,14 +101,14 @@ Saiem Gilani
 # \donttest{
   espn_nba_team_news(team_id = "13", limit = 5)
 #> ── ESPN NBA Team News (team_id=13) from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 08:35:56 UTC
+#> ℹ Data updated: 2026-12-30 22:58:05 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Media Houston… Houston Ro… 2026-12-… FALSE   NA     https:/… 46       
-#> 2  5.09e7 Recap Luka Do… — Luka Don… 2026-12-… FALSE   NA     http://… 46       
-#> 3  4.16e7 Story Which N… In 2024, B… 2026-12-… FALSE   Keith… https:/… NA       
-#> 4  5.09e7 Head… Victor … The Spurs'… 2026-12-… FALSE   NA     https:/… 46       
-#> 5  4.37e7 Story Anthony… The NBA ha… 2026-12-… FALSE   ESPN … https:/… 46       
+#> 1  4.47e7 Story Updated… "The Warri… 2026-12-… FALSE   Doug … https:/… 46       
+#> 2  5.09e7 Story NBA Pow… "As the du… 2026-12-… FALSE   NBA I… https:/… 46       
+#> 3  5.09e7 Story 2026-27… "Our NBA e… 2026-12-… FALSE   NBA I… https:/… 46       
+#> 4  5.09e7 Head… Luka Do… "Luka Donc… 2026-12-… FALSE   Dave … https:/… 46       
+#> 5  5.09e7 Media Houston… "Houston R… 2026-12-… FALSE   NA     https:/… 46       
 # }
 ```

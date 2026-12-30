@@ -59,7 +59,7 @@ Other CBD Games Functions:
 ``` r
 # \donttest{
   try(cbbd_games_schedule(date = "2025-03-20"))
-#> ✖ 2026-12-30 08:34:10.807522: Invalid arguments or no game schedule available!
+#> ✖ 2026-12-30 22:56:35.991447: Invalid arguments or no game schedule available!
 #> ✖ Args: date = "2025-03-20", cursor = NULL
 #> ✖ Error: api.collegebasketballdata.com requires an API key.        See ?register_cbbd for details.
 #> data frame with 0 columns and 0 rows

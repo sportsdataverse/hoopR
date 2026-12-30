@@ -112,9 +112,11 @@ Other NBA Stats loader functions:
 [`load_nba_stats_coaches()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_coaches.md),
 [`load_nba_stats_draft_combine`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_draft_combine.md),
 [`load_nba_stats_dunk_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_dunk_scores.md),
+[`load_nba_stats_game_hustle()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_hustle.md),
 [`load_nba_stats_game_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_matchups.md),
 [`load_nba_stats_game_report_moments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_moments.md),
 [`load_nba_stats_game_report_shots()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_shots.md),
+[`load_nba_stats_game_rotations()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_rotations.md),
 [`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
@@ -136,7 +138,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_game_report_spotlights(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 2,919 × 40
+#> # A tibble: 3,063 × 40
 #>    game_id    season module    side     team_id player_id player_first_name
 #>    <chr>       <int> <chr>     <chr>      <int>     <int> <chr>            
 #>  1 0012600001   2027 leverage  home  1610612748   1642066 Myron            
@@ -149,7 +151,7 @@ Other NBA Stats loader functions:
 #>  8 0012600003   2027 leverage  away  1610612751   1629008 Michael          
 #>  9 0012600003   2027 defensive home  1610612748    203952 Andrew           
 #> 10 0012600003   2027 defensive away  1610612751   1629008 Michael          
-#> # ℹ 2,909 more rows
+#> # ℹ 3,053 more rows
 #> # ℹ 33 more variables: player_last_name <chr>, player_jersey <chr>,
 #> #   player_position <chr>, summary <chr>, gravity_overall <dbl>,
 #> #   gravity_on_ball_perimeter <dbl>, gravity_off_ball_perimeter <dbl>,

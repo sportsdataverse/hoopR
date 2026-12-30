@@ -46,7 +46,7 @@ lists every function in this family.
 # \donttest{
   try(sportality_standings(ssgt_uuid = "xs07bd3fmp"))
 #> ── Basketligaen Standings from basketligaen.dk ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 08:46:41 UTC
+#> ℹ Data updated: 2026-12-30 23:06:55 UTC
 #> # A tibble: 12 × 13
 #>    team_id team_uuid  team_code team_name     rank    gp     w     l    tp `for`
 #>      <int> <chr>      <chr>     <chr>        <int> <int> <int> <int> <int> <int>
@@ -54,14 +54,14 @@ lists every function in this family.
 #>  2   22256 kgmhwo9l5d SVE       Svendborg R…     2    14    12     2    24  1320
 #>  3   22248 ktcu9aaala BAK       Bakken Bears     3    12    11     1    22  1254
 #>  4   22249 hip2m60a45 HIC       Horsens IC       4    15    10     5    20  1318
-#>  5   22250 gvvuxe9ysw RAN       Randers Cim…     5    13     9     4    18  1245
-#>  6  153747 rfo82vr830 HOL       Holbæk-Sten…     6    14     6     8    12  1078
+#>  5   22250 gvvuxe9ysw RAN       Randers Cim…     5    14    10     4    20  1339
+#>  6  153747 rfo82vr830 HOL       Holbæk-Sten…     6    15     6     9    12  1152
 #>  7  156486 ka7lusvmtn BCC       BC Copenhag…     7    14     6     8    12  1132
 #>  8  114932 ozojzoejir VBH       Værløse Blu…     8    15     4    11     8  1154
-#>  9  199228 nuzzapynfd GLX       Gladsaxe Ba…     9    14     3    11     6  1112
+#>  9  199228 nuzzapynfd GLX       Gladsaxe Ba…     9    15     4    11     8  1213
 #> 10  140898 kgejfzwwbd BMS       BMS Herlev      10    15     3    12     6  1146
 #> 11  130088 swr1d65lew BAC       Bears Acade…    11    14     3    11     6  1118
-#> 12  187013 wv1lcxg0u2 BKV       BK Vejen        12    13     3    10     6   980
+#> 12  187013 wv1lcxg0u2 BKV       BK Vejen        12    14     3    11     6  1042
 #> # ℹ 3 more variables: ga <int>, plus_minus <int>, strk <int>
 # }
 ```

@@ -53,7 +53,7 @@ lists every function in this family.
 # \donttest{
   try(fiba_gdap_competition(comp = 208182))
 #> ── FIBA gdap_competition from fiba.basketball ─────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 08:37:45 UTC
+#> ℹ Data updated: 2026-12-30 22:59:51 UTC
 #> # A tibble: 1 × 29
 #>   hosts  competition_id competition_code season official_name start end   status
 #>   <chr>           <int> <chr>             <int> <chr>         <chr> <chr> <chr> 

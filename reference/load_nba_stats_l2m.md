@@ -100,10 +100,12 @@ Other NBA Stats loader functions:
 [`load_nba_stats_coaches()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_coaches.md),
 [`load_nba_stats_draft_combine`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_draft_combine.md),
 [`load_nba_stats_dunk_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_dunk_scores.md),
+[`load_nba_stats_game_hustle()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_hustle.md),
 [`load_nba_stats_game_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_matchups.md),
 [`load_nba_stats_game_report_moments()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_moments.md),
 [`load_nba_stats_game_report_shots()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_shots.md),
 [`load_nba_stats_game_report_spotlights()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_report_spotlights.md),
+[`load_nba_stats_game_rotations()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_game_rotations.md),
 [`load_nba_stats_handle_scores()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_handle_scores.md),
 [`load_nba_stats_hustle`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_hustle.md),
 [`load_nba_stats_injury_report()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_injury_report.md),
@@ -124,7 +126,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_l2m(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 3,134 × 32
+#> # A tibble: 3,221 × 32
 #>    season season_type_id game_id    game_date  home_team_id away_team_id
 #>     <int> <chr>          <chr>      <date>            <int>        <int>
 #>  1   2027 2              0022600085 2026-10-21   1610612753   1610612737
@@ -137,7 +139,7 @@ Other NBA Stats loader functions:
 #>  8   2027 2              0022600085 2026-10-21   1610612753   1610612737
 #>  9   2027 2              0022600085 2026-10-21   1610612753   1610612737
 #> 10   2027 2              0022600085 2026-10-21   1610612753   1610612737
-#> # ℹ 3,124 more rows
+#> # ℹ 3,211 more rows
 #> # ℹ 26 more variables: home_team_abbr <chr>, away_team_abbr <chr>,
 #> #   home_score <int>, away_score <int>, play_num <int>, period <int>,
 #> #   period_name <chr>, pc_time <chr>, seconds_remaining <dbl>, call_type <chr>,

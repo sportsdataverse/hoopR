@@ -49,11 +49,12 @@ lists every function in this family.
 # \donttest{
   try(sportality_last_game_day())
 #> ── Basketligaen Last Game Day from basketligaen.dk ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 08:46:34 UTC
-#> # A tibble: 1 × 39
+#> ℹ Data updated: 2026-12-30 23:06:48 UTC
+#> # A tibble: 2 × 39
 #>   game_uuid  start_date_time  state overtime shootout ssgt_uuid home_team_status
 #>   <chr>      <chr>            <chr> <lgl>    <chr>    <chr>     <chr>           
-#> 1 bkvdn3yif3 2026-12-28T18:0… post… FALSE    NA       xs07bd3f… WIN             
+#> 1 cpqxglfj3m 2026-12-30T17:3… post… FALSE    NA       xs07bd3f… WIN             
+#> 2 t727it7i04 2026-12-30T17:3… post… FALSE    NA       xs07bd3f… WIN             
 #> # ℹ 32 more variables: home_team_uuid <chr>, home_team_owner_instance_id <chr>,
 #> #   home_team_code <chr>, home_team_names_code <chr>,
 #> #   home_team_names_short <chr>, home_team_names_long <chr>,

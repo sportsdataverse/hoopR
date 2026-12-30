@@ -91,8 +91,12 @@ Other hoopR Loader Functions:
 [`load_mbb_pbp()`](https://hoopR.sportsdataverse.org/reference/load_mbb_pbp.md),
 [`load_mbb_percentiles()`](https://hoopR.sportsdataverse.org/reference/load_mbb_percentiles.md),
 [`load_nba_depthcharts()`](https://hoopR.sportsdataverse.org/reference/load_nba_depthcharts.md),
+[`load_nba_game_on_off()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_on_off.md),
 [`load_nba_game_player_splits()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_player_splits.md),
+[`load_nba_game_stints()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_stints.md),
 [`load_nba_game_team_splits()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_team_splits.md),
+[`load_nba_game_units()`](https://hoopR.sportsdataverse.org/reference/load_nba_game_units.md),
+[`load_nba_injuries()`](https://hoopR.sportsdataverse.org/reference/load_nba_injuries.md),
 [`load_nba_official_seasons()`](https://hoopR.sportsdataverse.org/reference/load_nba_official_seasons.md),
 [`load_nba_pbp()`](https://hoopR.sportsdataverse.org/reference/load_nba_pbp.md),
 [`load_nba_percentiles()`](https://hoopR.sportsdataverse.org/reference/load_nba_percentiles.md),
@@ -104,7 +108,7 @@ Other hoopR Loader Functions:
 # \donttest{
   try(load_mbb_rolling_windows(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 19,452 × 21
+#> # A tibble: 19,534 × 21
 #>    season entity_type entity_id entity_name  team_id metric window_unit window_n
 #>     <int> <chr>           <int> <chr>          <int> <chr>  <chr>          <int>
 #>  1   2027 player        4398147 John Carter…    2166 fg3_p… fg3a              50
@@ -117,7 +121,7 @@ Other hoopR Loader Functions:
 #>  8   2027 player        4432741 Dior Johnson    2116 fg3_p… fg3a              50
 #>  9   2027 player        4433038 Liam McChes…    2363 fg3_p… fg3a              50
 #> 10   2027 player        4433257 Quincy Allen    2545 fg3_p… fg3a              50
-#> # ℹ 19,442 more rows
+#> # ℹ 19,524 more rows
 #> # ℹ 13 more variables: cur <dbl>, prev <dbl>, season_start <dbl>,
 #> #   career_baseline <dbl>, delta_prev <dbl>, delta_season <dbl>,
 #> #   delta_career <dbl>, delta_prev_rank <int>, n <int>, qualified <lgl>,

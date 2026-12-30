@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 08:35:22 UTC
+#> ℹ Data updated: 2026-12-30 22:57:33 UTC
 #> # A tibble: 5 × 8
 #>         id type  headline       description published premium link_web league_id
 #>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50917984 Recap Goodarzi hits… — Pasha Go… 2026-12-… FALSE   http://… 41       
-#> 2 50917870 Recap Sanders hits … — Kam Sand… 2026-12-… FALSE   http://… 41       
-#> 3 50917781 Recap Trent Perry’s… — Trent Pe… 2026-12-… FALSE   http://… 41       
-#> 4 50917777 Recap Nevada defeat… — Styles P… 2026-12-… FALSE   http://… 41       
-#> 5 50917627 Recap Thomas, Sensl… — A.J. Tho… 2026-12-… FALSE   http://… 41       
+#> 1 50922905 Recap Alexander put… — Kyrone A… 2026-12-… FALSE   http://… 41       
+#> 2 50922738 Recap Army wins 75-… — Jacen Ho… 2026-12-… FALSE   http://… 41       
+#> 3 50922731 Media Temple Owls v… Temple Owl… 2026-12-… FALSE   https:/… 41       
+#> 4 50922716 Media Army Black Kn… Army Black… 2026-12-… FALSE   https:/… 41       
+#> 5 50922674 Media Boston Univer… Boston Uni… 2026-12-… FALSE   https:/… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 08:35:22 UTC
+#> ℹ Data updated: 2026-12-30 22:57:33 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Head… Luka Do… "Luka Donc… 2026-12-… FALSE   Dave … https:/… 46       
-#> 2  5.09e7 Head… LeBron … "LeBron Ja… 2026-12-… FALSE   Kris … https:/… 46       
-#> 3  5.09e7 Prev… Orlando… "Orlando M… 2026-12-… FALSE   NA     http://… 46       
-#> 4  5.09e7 Prev… Milwauk… "Milwaukee… 2026-12-… FALSE   NA     http://… 46       
-#> 5  5.09e7 Prev… Houston… "Houston R… 2026-12-… FALSE   NA     http://… 46       
+#> 1  5.09e7 Head… Rockets… The Rocket… 2026-12-… FALSE   Micha… https:/… 46       
+#> 2  4.47e7 Story Updated… The Warrio… 2026-12-… FALSE   Doug … https:/… 46       
+#> 3  5.09e7 Head… 76ers r… The 76ers … 2026-12-… FALSE   Kris … https:/… 46       
+#> 4  5.00e7 Story Fantasy… Updated fa… 2026-12-… FALSE   Andre… https:/… 3090     
+#> 5  5.00e7 Story Fantasy… Updated fa… 2026-12-… FALSE   Andre… https:/… 3090     
 # }
 ```

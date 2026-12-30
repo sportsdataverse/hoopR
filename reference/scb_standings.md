@@ -60,7 +60,7 @@ lists every function in this family.
 # \donttest{
   try(scb_standings())
 #> ── BBL/DBBL Standings from the SCB API ────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 08:46:26 UTC
+#> ℹ Data updated: 2026-12-30 23:06:41 UTC
 #> # A tibble: 18 × 55
 #>    league season standing_id season_team_id team_id team_name           team_tlc
 #>    <chr>   <int> <chr>       <chr>          <chr>   <chr>               <chr>   
@@ -72,15 +72,15 @@ lists every function in this family.
 #>  6 bbl      2027 74707       413            413     ALBA BERLIN         BER     
 #>  7 bbl      2027 74713       426            426     SKYLINERS           FRS     
 #>  8 bbl      2027 74711       420            420     BMA365 Bamberg Bas… BAM     
-#>  9 bbl      2027 74714       428            428     SYNTAINICS MBC      MBC     
-#> 10 bbl      2027 74721       541            541     RASTA Vechta        VEC     
-#> 11 bbl      2027 74710       418            418     ratiopharm ulm      ULM     
-#> 12 bbl      2027 74718       485            485     NINERS Chemnitz     CHE     
+#>  9 bbl      2027 74721       541            541     RASTA Vechta        VEC     
+#> 10 bbl      2027 74714       428            428     SYNTAINICS MBC      MBC     
+#> 11 bbl      2027 74718       485            485     NINERS Chemnitz     CHE     
+#> 12 bbl      2027 74710       418            418     ratiopharm ulm      ULM     
 #> 13 bbl      2027 74723       554            554     Veolia Towers Hamb… HAM     
 #> 14 bbl      2027 74720       540            540     Fitness First Würz… WUE     
 #> 15 bbl      2027 74785       473            473     Phoenix Hagen       HAG     
-#> 16 bbl      2027 74715       430            430     EWE Baskets Oldenb… OLD     
-#> 17 bbl      2027 74717       483            483     Science City Jena   JEN     
+#> 16 bbl      2027 74717       483            483     Science City Jena   JEN     
+#> 17 bbl      2027 74715       430            430     EWE Baskets Oldenb… OLD     
 #> 18 bbl      2027 74712       422            422     Basketball Löwen B… BRA     
 #> # ℹ 48 more variables: team_name_short <chr>, has_reached_playoffs <lgl>,
 #> #   has_reached_playins <lgl>, is_relegation_certain <lgl>, season_id <int>,
