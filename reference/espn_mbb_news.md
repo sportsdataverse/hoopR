@@ -83,7 +83,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 07:51:49 UTC
+#> ℹ Data updated: 2026-12-30 08:35:22 UTC
 #> # A tibble: 5 × 8
 #>         id type  headline       description published premium link_web league_id
 #>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
@@ -96,14 +96,14 @@ Saiem Gilani
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 07:51:49 UTC
-#> # A tibble: 5 × 8
-#>         id type    headline     description published premium link_web league_id
-#>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50918047 Preview Orlando fac… Orlando Ma… 2026-12-… FALSE   http://… 46       
-#> 2 50918046 Preview Milwaukee f… Milwaukee … 2026-12-… FALSE   http://… 46       
-#> 3 50918045 Preview Houston vis… Houston Ro… 2026-12-… FALSE   http://… 46       
-#> 4 50918044 Preview Minnesota h… Denver Nug… 2026-12-… FALSE   http://… 46       
-#> 5 50918043 Preview San Antonio… San Antoni… 2026-12-… FALSE   http://… 46       
+#> ℹ Data updated: 2026-12-30 08:35:22 UTC
+#> # A tibble: 5 × 9
+#>        id type  headline description published premium byline link_web league_id
+#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
+#> 1  5.09e7 Head… Luka Do… "Luka Donc… 2026-12-… FALSE   Dave … https:/… 46       
+#> 2  5.09e7 Head… LeBron … "LeBron Ja… 2026-12-… FALSE   Kris … https:/… 46       
+#> 3  5.09e7 Prev… Orlando… "Orlando M… 2026-12-… FALSE   NA     http://… 46       
+#> 4  5.09e7 Prev… Milwauk… "Milwaukee… 2026-12-… FALSE   NA     http://… 46       
+#> 5  5.09e7 Prev… Houston… "Houston R… 2026-12-… FALSE   NA     http://… 46       
 # }
 ```

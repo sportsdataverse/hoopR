@@ -50,7 +50,7 @@ Other IBBA Segev Functions:
 # \donttest{
   try(ibba_segev_pbp(game_id = 50))
 #> ── IBBA Segev play-by-play ────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 07:54:35 UTC
+#> ℹ Data updated: 2026-12-30 08:38:23 UTC
 #> # A tibble: 768 × 30
 #>    game_id action_id parent_action_id period clock user_time_utc type    subtype
 #>      <int>     <int>            <int>  <int> <chr> <chr>         <chr>   <chr>  

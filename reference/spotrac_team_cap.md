@@ -39,7 +39,7 @@ Other Salary & Draft Functions:
 ``` r
 # \donttest{
   try(spotrac_team_cap(season = 2024))
-#> ✖ 2026-12-30 08:02:26.883877: Invalid arguments or no Spotrac cap data available for 2024!
+#> ✖ 2026-12-30 08:47:04.650593: Invalid arguments or no Spotrac cap data available for 2024!
 #> ✖ Args: season = 2024
 #> ✖ Error: Can't retrieve empty body.
 #> data frame with 0 columns and 0 rows

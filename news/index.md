@@ -2093,6 +2093,10 @@ posted yet.
   [`?espn_nba_season_rankings`](https://hoopR.sportsdataverse.org/reference/espn_mbb_season_rankings.md)
   qualifies the women’s college pointer as
   [`wehoop::espn_wbb_season_rankings()`](https://wehoop.sportsdataverse.org/reference/espn_wbb_season_rankings.html).
+- [`load_nba_stats_schedule()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_coaches.md)
+  names the right sources on its help page (`leaguegamelog` and
+  `scheduleleaguev2`, not `leaguegamefinder`) and lists the season types
+  the files hold.
 
 #### **Tests**
 

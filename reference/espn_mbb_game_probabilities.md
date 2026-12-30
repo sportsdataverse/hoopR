@@ -83,7 +83,7 @@ Saiem Gilani
 # \donttest{
   espn_mbb_game_probabilities(event_id = "401256760", limit = 50)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Event Probabilities (event_id=401256760) from ES
-#> ℹ Data updated: 2026-12-30 07:51:42 UTC
+#> ℹ Data updated: 2026-12-30 08:35:14 UTC
 #> # A tibble: 50 × 10
 #>    event_id  sequence_number play_id            period clock home_win_percentage
 #>    <chr>     <chr>           <chr>               <int> <chr>               <dbl>
@@ -104,7 +104,7 @@ Saiem Gilani
 # \donttest{
   espn_nba_game_probabilities(event_id = "401283399", limit = 50)
 #> ── ESPN NBA Event Probabilities (event_id=401283399) from ESPN.com ─────────────
-#> ℹ Data updated: 2026-12-30 07:51:42 UTC
+#> ℹ Data updated: 2026-12-30 08:35:15 UTC
 #> # A tibble: 50 × 10
 #>    event_id  sequence_number play_id     period clock home_win_percentage
 #>    <chr>     <chr>           <chr>        <int> <chr>               <dbl>

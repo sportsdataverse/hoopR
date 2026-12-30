@@ -90,11 +90,12 @@ row per athlete-team-season triple. Backed by the `hoopR-nba-stats-data`
 pipeline that publishes csv/parquet/rds artifacts to the
 `nba_stats_rosters` release tag.
 
-Loads season-level NBA schedules scraped from
-`stats.nba.com/leaguegamefinder` (regular season + playoffs combined,
-pre-rejoined home/away). Backed by the `hoopR-nba-stats-data` pipeline
-that publishes csv/parquet/rds artifacts to the `nba_stats_schedules`
-release tag.
+Loads season-level NBA schedules, one row per game with both teams'
+scores. Regular season and playoff games come from
+`stats.nba.com/leaguegamelog`; preseason, All-Star, play-in and NBA Cup
+final games come from `scheduleleaguev2`. Backed by the
+`hoopR-nba-stats-data` pipeline that publishes csv/parquet/rds artifacts
+to the `nba_stats_schedules` release tag.
 
 Loads shot events scraped from the NBA Stats API. One row per shot
 attempt with legacy court coordinates, action/sub type, distance, and
@@ -702,7 +703,7 @@ A `hoopR_data` tibble with one row per game.
 | col_name | types | description |
 | game_id | character | Unique game identifier. |
 | season | integer | Season identifier (4-digit year, END year of the season). |
-| season_type | character | Portion of the season (e.g. 'Regular Season', 'Playoffs'). |
+| season_type | character | Portion of the season: 'preseason', 'regular-season', 'all-star', 'play-in', 'nba-cup' (the Cup final) or 'playoffs'. |
 | game_date | character | Date the game was played, as an ISO 'YYYY-MM-DD' string. |
 | matchup | character | Matchup string, home side first (e.g. 'BOS vs. NYK'). |
 | home_team_id | integer | Unique NBA Stats team identifier for the home team. |

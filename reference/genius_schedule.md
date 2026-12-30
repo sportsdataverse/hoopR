@@ -132,7 +132,7 @@ Other Genius Functions:
 # \donttest{
   try(genius_schedule(org = "CEBL", comp_id = 47852))
 #> ── Genius LiveStats schedule ──────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 07:54:26 UTC
+#> ℹ Data updated: 2026-12-30 08:38:12 UTC
 #> # A tibble: 130 × 16
 #>    match_id link_match_id comp_id org   status     date_time venue_id venue_name
 #>       <int>         <int>   <int> <chr> <chr>      <chr>        <int> <chr>     
