@@ -373,6 +373,16 @@ in full in the sections below.
   [`ncaa_mbb_teams()`](https://hoopR.sportsdataverse.org/reference/ncaa_mbb_teams.md)
   now also run their body inside `.hoopR_with_warnings()`, so a parse
   warning names the function.
+- A season loader such as
+  [`load_nba_stats_matchups()`](https://hoopR.sportsdataverse.org/reference/load_nba_stats_matchups.md)
+  or
+  [`load_nba_current_impact()`](https://hoopR.sportsdataverse.org/reference/load_nba_current_impact.md)
+  says “no data for season” only when that season’s file is not
+  published. A download that failed for another reason used to be
+  reported a second time as missing data. Every `load_*()` loader given
+  a `dbConnection` now writes nothing when no file was read. Some
+  created an empty table and others stopped with a database error (“`x`
+  must be character or SQL”) that hid the failed download.
 
 #### **Behavior changes**
 
@@ -599,6 +609,19 @@ in full in the sections below.
   games: points by period, both teams’ statistics by period, and the
   officials who worked each game. The first season is 2027 (2026-27).
   The Python twins have the same names.
+- [`load_mbb_adjusted_breakdowns()`](https://hoopR.sportsdataverse.org/reference/load_mbb_adjusted_breakdowns.md)
+  reads the new `mbb_adjusted_breakdowns` release: shooting, shooting
+  allowed, offensive rebounds allowed and opponents’ share of threes for
+  every men’s Division I team, adjusted for the opponents it played,
+  2005 to 2026.
+- [`load_mbb_head_coaches()`](https://hoopR.sportsdataverse.org/reference/load_mbb_head_coaches.md)
+  (2010 to 2026) and
+  [`load_mbb_assistant_coaches()`](https://hoopR.sportsdataverse.org/reference/load_mbb_assistant_coaches.md)
+  (2013 to 2026) read two new releases of men’s college basketball
+  coaches: each head coach with the games of each spell, and each team’s
+  assistants. Part of the first table and all of the second come from
+  Wikipedia, so both are under CC BY-SA 4.0: credit Wikipedia and
+  SportsDataverse. The Python twins have the same names.
 - [`load_ncaa_mbb_blended_rating()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_blended_rating.md)
   reads the new `ncaa_mbb_blended_rating` release: one rating per men’s
   college basketball player per season, 2013 onward, in points per 100
@@ -1341,6 +1364,12 @@ in full in the sections below.
   ([\#186](https://github.com/sportsdataverse/hoopR/issues/186),
   [\#210](https://github.com/sportsdataverse/hoopR/issues/210)).
 
+- [`nba_player_crosswalk()`](https://hoopR.sportsdataverse.org/reference/nba_player_crosswalk.md)
+  pairs eight players whose ESPN and NBA Stats names are too different
+  to match (Nene, Flip Murray, DJ Mbenga, Vassilis Spanoulis, Gustavo
+  Ayon, Viacheslav Kravtsov, Gigi Datome, Omari Spellman). They came
+  back `unmatched`. The pairs are the ones sportsdataverse-py uses.
+
 #### **College basketball (CBD, NCAA, Torvik, crosswalks)**
 
 - KenPom functions read the pages KenPom serves today. All but the
@@ -1872,6 +1901,14 @@ posted yet.
 
 #### **Documentation**
 
+- New article on the college player rating
+  ([`load_ncaa_mbb_blended_rating()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_blended_rating.md)):
+  how it works, how it did on later games and what it can’t do. The NBA
+  player impact article covers the dated ratings of
+  [`load_nba_current_impact()`](https://hoopR.sportsdataverse.org/reference/load_nba_current_impact.md).
+- The win probability article describes the model in the current files:
+  fitted on 2022, 2023 and 2025, with a pregame number that blends in
+  last season. It described an older fit on 2023 alone.
 - `game_spread` in
   [`load_nba_pbp()`](https://hoopR.sportsdataverse.org/reference/load_nba_pbp.md)
   and

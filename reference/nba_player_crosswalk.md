@@ -3,7 +3,9 @@
 Build a wide, one-row-per-player-per-team crosswalk linking ESPN, NBA
 Stats, and Fox player identities. Matching is deterministic: normalized
 exact name within a team block, then Jaro-Winkler fuzzy with jersey/DOB
-tiebreakers. Yahoo columns are NA placeholders.
+tiebreakers. Eight players ESPN and NBA Stats name too differently for
+that (ESPN's "Ronald Murray" is "Flip Murray" at NBA Stats) are paired
+by id and report `exact_name`. Yahoo columns are NA placeholders.
 
 ## Usage
 

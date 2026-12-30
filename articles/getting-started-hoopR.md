@@ -82,7 +82,7 @@ library(ggplot2)
 
 ### How is hoopR organized? Function prefixes and data sources
 
-`hoopR` version 3.2.0 exports 1411 functions. That sounds like a lot,
+`hoopR` version 3.2.0 exports 1414 functions. That sounds like a lot,
 but the **prefix** of a function name tells you where its data comes
 from, so you only need to learn a dozen patterns.
 
@@ -519,6 +519,9 @@ Model write-ups:
   model](https://hoopR.sportsdataverse.org/articles/college-basketball-team-ratings-model.md).
 - [College basketball player value
   model](https://hoopR.sportsdataverse.org/articles/college-basketball-player-value-model.md).
+- [College basketball player rating
+  model](https://hoopR.sportsdataverse.org/articles/college-basketball-player-rating-model.md),
+  box score and on-court results together.
 - [College basketball win probability
   model](https://hoopR.sportsdataverse.org/articles/college-basketball-win-probability-model.md).
 

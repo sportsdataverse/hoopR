@@ -75,6 +75,7 @@
     <li><a class="dropdown-item" href="../articles/college-basketball-rapm-model.html">College Basketball RAPM Model</a></li>
     <li><a class="dropdown-item" href="../articles/college-basketball-team-ratings-model.html">College Basketball Team Ratings Model</a></li>
     <li><a class="dropdown-item" href="../articles/college-basketball-player-value-model.html">College Basketball Player Value Model</a></li>
+    <li><a class="dropdown-item" href="../articles/college-basketball-player-rating-model.html">College Basketball Player Rating Model</a></li>
     <li><a class="dropdown-item" href="../articles/college-basketball-win-probability-model.html">College Basketball Win Probability Model</a></li>
   </ul>
 </li>
@@ -516,7 +517,7 @@ starting with <code>002</code> are regular-season games.)
 <span></span>
 <span><span class="va">fit_time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="va">my_rapm</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/nba_rapm.html">nba_rapm</a></span><span class="op">(</span><span class="va">nba_poss</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">fit_time</span><span class="op">[[</span><span class="st">"elapsed"</span><span class="op">]</span><span class="op">]</span>, <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 8.6</span></span>
+<span><span class="co">#&gt; [1] 10.7</span></span>
 <span></span>
 <span><span class="va">my_rapm</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>players <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
@@ -636,6 +637,10 @@ RAPM with SPM priors, BPM, DARKO-style projections and WAR.</li>
 <a href="college-basketball-player-value-model.html">College
 basketball player value model</a>: the box-score counterpart to
 RAPM.</li>
+<li>
+<a href="college-basketball-player-rating-model.html">College
+basketball player rating model</a>: the box score and on-court results
+in one rating.</li>
 <li>
 <a href="college-basketball-team-ratings-model.html">College
 basketball team ratings model</a> and <a href="college-basketball-win-probability-model.html">win probability

@@ -108,6 +108,7 @@ that table and `NULL` is returned instead.
 ## See also
 
 Other Model Dataset loader functions:
+[`load_mbb_adjusted_breakdowns()`](https://hoopR.sportsdataverse.org/reference/load_mbb_adjusted_breakdowns.md),
 [`load_nba_current_impact()`](https://hoopR.sportsdataverse.org/reference/load_nba_current_impact.md),
 [`load_nba_play_context`](https://hoopR.sportsdataverse.org/reference/load_nba_play_context.md),
 [`load_nba_player_impact()`](https://hoopR.sportsdataverse.org/reference/load_mbb_player_value.md),
@@ -123,7 +124,7 @@ Other Model Dataset loader functions:
 # \donttest{
   try(load_mbb_team_adjustment_ledger(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 5,522 × 29
+#> # A tibble: 5,592 × 29
 #>    season   game_id date       team_id opp_team_id is_home neutral_site  poss
 #>     <int>     <int> <date>       <int>       <int> <lgl>   <lgl>        <dbl>
 #>  1   2027 401925047 2026-11-07     100        2443 FALSE   FALSE         74.9
@@ -136,7 +137,7 @@ Other Model Dataset loader functions:
 #>  8   2027 401909555 2026-11-18     103         108 FALSE   FALSE         63.4
 #>  9   2027 401909556 2026-11-22     103        2885 TRUE    FALSE         60.9
 #> 10   2027 401929282 2026-11-26     103        2116 FALSE   TRUE          66.8
-#> # ℹ 5,512 more rows
+#> # ℹ 5,582 more rows
 #> # ℹ 21 more variables: off_eff <dbl>, def_eff <dbl>, league_avg <dbl>,
 #> #   home_term <dbl>, opp_adj_o <dbl>, opp_adj_d <dbl>, opp_adj_em <dbl>,
 #> #   game_adj_o <dbl>, game_adj_d <dbl>, game_adj_em <dbl>, games <int>,

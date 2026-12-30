@@ -56,7 +56,7 @@ lists every function in this family.
 # \donttest{
   try(sportpress_schedule(season = 2026))
 #> ── BNXT League Schedule from Sportpress ───────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-29 20:03:13 UTC
+#> ℹ Data updated: 2026-12-30 08:02:22 UTC
 #> # A tibble: 347 × 19
 #>    game_id game_time           status  competition_id season phase_id phase_name
 #>      <int> <dttm>              <chr>            <int>  <int>    <int> <chr>     

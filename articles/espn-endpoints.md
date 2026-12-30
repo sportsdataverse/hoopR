@@ -173,12 +173,12 @@ head(mbb_news[, c("headline", "published")])
 #> # A tibble: 6 × 2
 #>   headline                                                             published
 #>   <chr>                                                                <chr>    
-#> 1 Sam Lewis scores 22, No. 7 Virginia opens ACC play with 74-65 comeb… 2026-12-…
-#> 2 Virginia Cavaliers vs. Clemson Tigers: Game Highlights               2026-12-…
-#> 3 NCAA Bracketology: Predicting the 2027 men's March Madness field     2026-12-…
-#> 4 Tiering all 18 ACC teams by March Madness potential                  2026-12-…
-#> 5 Seton Hall puts road win streak on the line against DePaul           2026-12-…
-#> 6 Villanova hosts Wright and Fairleigh Dickinson                       2026-12-…
+#> 1 Goodarzi hits 9 3-pointers to lead San Jose State over Lincoln (CA)… 2026-12-…
+#> 2 Sanders hits late 3 in OT as Air Force beats Utah 98-95, ends 32-ga… 2026-12-…
+#> 3 Trent Perry’s late free throw lifts No. 10 UCLA over San Diego Stat… 2026-12-…
+#> 4 Nevada defeats South Dakota State 86-64                              2026-12-…
+#> 5 Thomas, Sensley lead Loyola Marymount over Pepperdine 80-77          2026-12-…
+#> 6 Diagne scores 15, San Francisco defeats Yale 77-61                   2026-12-…
 
 # 2025 MBB season calendar
 mbb_cal <- espn_mbb_calendar(season = 2025)
@@ -334,11 +334,11 @@ glimpse(bio)
 #>   ..$ birth_city    : chr "New Castle"
 #>   ..$ birth_state   : chr "IN"
 #>   ..$ birth_country : chr "USA"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-29 20:07:55"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-30 08:07:07"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Bio from ESPN.com"
 #>  $ Team    : hoopR_dt [1 × 1] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ x_ref: chr "http://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2025/teams/150?lang=en&region=us"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-29 20:07:55"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-30 08:07:07"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Team from ESPN.com"
 #>  $ Position: hoopR_dt [1 × 5] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
@@ -346,22 +346,22 @@ glimpse(bio)
 #>   ..$ display_name: chr "Forward"
 #>   ..$ abbreviation: chr "F"
 #>   ..$ leaf        : logi FALSE
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-29 20:07:55"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-30 08:07:07"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Position from ESPN.com"
 #>  $ Status  : hoopR_dt [1 × 4] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>   ..$ id          : chr "2"
 #>   ..$ name        : chr "Inactive"
 #>   ..$ type        : chr "inactive"
 #>   ..$ abbreviation: chr "Inactive"
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-29 20:07:55"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-30 08:07:07"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Status from ESPN.com"
 #>  $ College : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-29 20:07:55"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-30 08:07:07"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete College from ESPN.com"
 #>  $ Draft   : hoopR_dt [0 × 0] (S3: hoopR_data/tbl_df/tbl/data.frame)
 #>  Named list()
-#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-29 20:07:55"
+#>   ..- attr(*, "hoopR_timestamp")= POSIXct[1:1], format: "2026-12-30 08:07:07"
 #>   ..- attr(*, "hoopR_type")= chr "ESPN MENS-COLLEGE-BASKETBALL Athlete Draft from ESPN.com"
 
 # Season overview (web-common-v3)
@@ -1042,11 +1042,11 @@ espn_mbb_coach_record(coach_id = 32116, record_type = 2)
 #> # A tibble: 5 × 12
 #>   league          coach_id record_type_id record_name record_type record_summary
 #>   <chr>           <chr>             <int> <chr>       <chr>       <chr>         
-#> 1 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
-#> 2 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
-#> 3 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
-#> 4 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
-#> 5 mens-college-b… 32116                 2 Regular Se… Regular Se… 0-0-0         
+#> 1 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
+#> 2 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
+#> 3 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
+#> 4 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
+#> 5 mens-college-b… 32116                 2 Regular Se… Regular Se… 16-15-0       
 #> # ℹ 6 more variables: record_display <chr>, stat_name <chr>, stat_abbrev <chr>,
 #> #   stat_display <chr>, value <dbl>, stat_display_value <chr>
 ```

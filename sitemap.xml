@@ -6,6 +6,7 @@
 <url><loc>https://hoopR.sportsdataverse.org/LICENSE.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/articles/basketball-advanced-metrics.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/articles/cbbd-college-basketball-data.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/articles/college-basketball-player-rating-model.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/articles/college-basketball-player-value-model.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/articles/college-basketball-rapm-model.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/articles/college-basketball-team-ratings-model.html</loc></url>
@@ -567,11 +568,14 @@
 <url><loc>https://hoopR.sportsdataverse.org/reference/lnb_competition.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/lnbm_competition.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/lnbp_competition.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/load_mbb_adjusted_breakdowns.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/load_mbb_assistant_coaches.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_mbb_game_player_splits.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_mbb_game_team_splits.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_mbb_group_aliases.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_mbb_group_seasons.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_mbb_groups.html</loc></url>
+<url><loc>https://hoopR.sportsdataverse.org/reference/load_mbb_head_coaches.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_mbb_ncaa_espn_team_crosswalk.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_mbb_official_seasons.html</loc></url>
 <url><loc>https://hoopR.sportsdataverse.org/reference/load_mbb_pbp.html</loc></url>

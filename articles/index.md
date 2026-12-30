@@ -17,6 +17,13 @@
   API (api.collegebasketballdata.com) for men’s college basketball
   games, plays, stats, ratings, recruiting and more.
 
+- [Men's College Basketball Player Rating
+  Model](https://hoopR.sportsdataverse.org/articles/college-basketball-player-rating-model.md):
+
+  One rating for every men’s college basketball player from the box
+  score and on-court results together: how it works, how it did on later
+  games, and where it falls short.
+
 - [College Basketball Player Value Model: Box Plus-Minus for NCAA Men's
   Players](https://hoopR.sportsdataverse.org/articles/college-basketball-player-value-model.md):
 

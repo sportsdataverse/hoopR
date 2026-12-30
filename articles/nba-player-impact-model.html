@@ -75,6 +75,7 @@
     <li><a class="dropdown-item" href="../articles/college-basketball-rapm-model.html">College Basketball RAPM Model</a></li>
     <li><a class="dropdown-item" href="../articles/college-basketball-team-ratings-model.html">College Basketball Team Ratings Model</a></li>
     <li><a class="dropdown-item" href="../articles/college-basketball-player-value-model.html">College Basketball Player Value Model</a></li>
+    <li><a class="dropdown-item" href="../articles/college-basketball-player-rating-model.html">College Basketball Player Rating Model</a></li>
     <li><a class="dropdown-item" href="../articles/college-basketball-win-probability-model.html">College Basketball Win Probability Model</a></li>
   </ul>
 </li>
@@ -513,6 +514,82 @@ floors, so a release whose RAPM drifted from them would be blocked.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> Scottie Barnes       TOR                  80  <span style="text-decoration: underline;">2</span>681  2.77     3.14  4.2   6.95</span></span></code></pre></div>
 <p>Read the leaderboard as tiers, not a strict ranking (see the
 uncertainty note below).</p>
+</div>
+<div class="section level2">
+<h2 id="a-rating-for-a-date">A rating for a date: <code>load_nba_current_impact()</code><a class="anchor" aria-label="anchor" href="#a-rating-for-a-date"></a>
+</h2>
+<p>A season rating looks back over the whole season. In the opening
+weeks it has almost nothing to go on, and in a test of a betting or
+lineup idea it gives away games that hadn’t been played yet.
+<code><a href="../reference/load_nba_current_impact.html">load_nba_current_impact()</a></code> is dated: once a week from
+opening night, it rates every player with a game in the past year, from
+the games before that day and none after it.</p>
+<p>It starts from the player’s box scores over the past 365 days, then
+corrects that guess with how the team did while the player was on the
+floor. The scale is points per 100 possessions, and a positive defensive
+rating is good defense.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">current</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_nba_current_impact.html">load_nba_current_impact</a></span><span class="op">(</span>seasons <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">names</span> <span class="op">&lt;-</span> <span class="va">impact</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">season</span> <span class="op">==</span> <span class="fl">2026</span>, <span class="va">season_type</span> <span class="op">==</span> <span class="st">"Regular Season"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">player_id</span>, <span class="va">player_name</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">current</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">as_of</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">as_of</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">inner_join</a></span><span class="op">(</span><span class="va">names</span>, by <span class="op">=</span> <span class="st">"player_id"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_max</a></span><span class="op">(</span><span class="va">current_impact</span>, n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">player_name</span>, <span class="va">as_of</span>, <span class="va">o_current_impact</span>, <span class="va">d_current_impact</span>, <span class="va">current_impact</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html" class="external-link">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/where.html" class="external-link">where</a></span><span class="op">(</span><span class="va">is.double</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">!</span><span class="va">as_of</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 10 × 5</span></span></span>
+<span><span class="co">#&gt;    player_name       as_of      o_current_impact d_current_impact current_impact</span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Nikola Jokić      2026-04-07             8.67             1.87          10.6 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> Shai Gilgeous-Al… 2026-04-07             7.1              2.12           9.22</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Kawhi Leonard     2026-04-07             6.12             1.95           8.07</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Victor Wembanyama 2026-04-07             2.43             5.64           8.07</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Giannis Antetoko… 2026-04-07             5.28             1.34           6.62</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Joel Embiid       2026-04-07             3.02             2.88           5.9 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Luka Dončić       2026-04-07             5.48             0.17           5.65</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Cade Cunningham   2026-04-07             4.39             1.02           5.41</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Jayson Tatum      2026-04-07             2.89             2.26           5.15</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Jimmy Butler III  2026-04-07             3.63             1.48           5.11</span></span></code></pre></div>
+<p>In the test behind it, each rating predicted the points of every
+possession in the next 28 days, once a week from 2014 to 2026. The error
+is the average squared miss per possession. The gaps are small because
+one possession is mostly chance, but the 95% range of each is above
+zero.</p>
+<table class="table">
+<thead><tr class="header">
+<th>Rating</th>
+<th>Error</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Current impact</td>
+<td>1.369589</td>
+</tr>
+<tr class="even">
+<td>This season’s possessions, with the same starting guess</td>
+<td>1.369780</td>
+</tr>
+<tr class="odd">
+<td>Box score guess alone</td>
+<td>1.370099</td>
+</tr>
+<tr class="even">
+<td>This season’s possessions and box scores only</td>
+<td>1.370142</td>
+</tr>
+</tbody>
+</table>
+<p>It beat each of the other three in all 13 seasons. Its lead over the
+last row was biggest in the first four weeks. The whole test is in the
+<a href="https://py.sportsdataverse.org/docs/guides/models/current-player-impact" class="external-link">sportsdataverse-py
+write-up</a>.</p>
+<p><strong>Never use a row dated after the decision you are
+testing.</strong> The settings were fitted on 2007 to 2013, so test an
+idea on 2014 and later.</p>
 </div>
 <div class="section level2">
 <h2 id="how-do-i-reproduce-or-extend-it">How do I reproduce or extend it?<a class="anchor" aria-label="anchor" href="#how-do-i-reproduce-or-extend-it"></a>

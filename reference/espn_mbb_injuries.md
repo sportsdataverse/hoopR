@@ -98,21 +98,21 @@ Saiem Gilani
 # \donttest{
   espn_nba_injuries()
 #> ── ESPN NBA Injury Information from ESPN.com ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-29 19:52:03 UTC
-#> # A tibble: 116 × 12
+#> ℹ Data updated: 2026-12-30 07:51:44 UTC
+#> # A tibble: 104 × 12
 #>    team_id athlete_id athlete_name  position status date  type  side  returns_at
 #>    <chr>   <chr>      <chr>         <chr>    <chr>  <chr> <chr> <chr> <chr>     
-#>  1 1       2490149    CJ McCollum   G        Out    2026… Calf  Left  2026-12-29
-#>  2 1       4712863    Mouhamed Gue… F        Out    2026… Foot  Left  2027-01-11
-#>  3 1       4397183    Aaron Wiggins G        Out    2026… Achi… Left  2027-01-07
-#>  4 1       4701230    Jalen Johnson F        Out    2026… Ankle Left  2027-01-07
-#>  5 1       4280151    Corey Kispert F        Day-T… 2026… Pers… NA    2026-12-29
-#>  6 1       4873201    Asa Newell    F        Out    2026… Toe   Left  2027-03-17
-#>  7 1       5105571    Henri Veesaar C        Out    2026… Knee  Right 2027-07-01
-#>  8 17      5279130    Nolan Traore  G        Out    2026… Hams… Right 2027-01-27
-#>  9 30      5061575    Kon Knueppel  G        Out    2026… Hams… Left  2027-01-07
-#> 10 30      4395651    Coby White    G        Out    2026… Groin Left  2027-01-07
-#> # ℹ 106 more rows
+#>  1 1       4712863    Mouhamed Gue… F        Out    2026… Foot  Left  2027-01-11
+#>  2 1       4397183    Aaron Wiggins G        Out    2026… Achi… Left  2027-01-07
+#>  3 1       4701230    Jalen Johnson F        Out    2026… Ankle Left  2027-01-07
+#>  4 1       4873201    Asa Newell    F        Out    2026… Toe   Left  2027-03-17
+#>  5 1       5105571    Henri Veesaar C        Out    2026… Knee  Right 2027-07-01
+#>  6 2       4433188    Devin Carter  G        Day-T… 2026… Wrist Right 2026-12-30
+#>  7 17      5279130    Nolan Traore  G        Out    2026… Hams… Right 2027-01-27
+#>  8 30      5061575    Kon Knueppel  G        Out    2026… Hams… Left  2027-01-07
+#>  9 30      4395651    Coby White    G        Out    2026… Groin Left  2027-01-07
+#> 10 4       4397189    Jalen Smith   F        Out    2026… Calf  Left  2027-01-04
+#> # ℹ 94 more rows
 #> # ℹ 3 more variables: short_comment <chr>, long_comment <chr>, season <int>
 # }
 ```

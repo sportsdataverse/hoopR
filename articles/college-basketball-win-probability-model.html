@@ -75,6 +75,7 @@
     <li><a class="dropdown-item" href="../articles/college-basketball-rapm-model.html">College Basketball RAPM Model</a></li>
     <li><a class="dropdown-item" href="../articles/college-basketball-team-ratings-model.html">College Basketball Team Ratings Model</a></li>
     <li><a class="dropdown-item" href="../articles/college-basketball-player-value-model.html">College Basketball Player Value Model</a></li>
+    <li><a class="dropdown-item" href="../articles/college-basketball-player-rating-model.html">College Basketball Player Rating Model</a></li>
     <li><a class="dropdown-item" href="../articles/college-basketball-win-probability-model.html">College Basketball Win Probability Model</a></li>
   </ul>
 </li>
@@ -188,13 +189,17 @@ computed in this article from the published play-by-play unless labeled
 <ul>
 <li>
 <strong>Model.</strong> A gradient-boosted classifier (XGBoost) over
-the game state: score margin, seconds remaining and its square root, the
-pregame logit (the pregame probability on the log-odds scale) and
-possession. It was fit on the 2023 season.</li>
+the game state: score margin, the square root of the time left, the
+margin divided by that root, the pregame logit (the pregame probability
+on the log-odds scale) and possession. It was fit on the 2022, 2023 and
+2025 seasons, so 2024 and 2026 are seasons it never saw.</li>
 <li>
-<strong>Pregame prior.</strong> <code>pregame_home_prob</code> comes
-from an as-of team-rating model over the season’s own results, so it
-reflects each team’s strength going into the game.</li>
+<strong>Pregame prior.</strong> <code>pregame_home_prob</code> rates
+each team on the season’s games before that day, with last season’s
+rating, pulled toward the average, blended in as if it were four extra
+games. An early game between a strong and a weak team is no longer rated
+on a handful of results. ESPN’s 2003 file has only 18 games, too few to
+rate, so they all get the same home-court number.</li>
 <li>
 <strong>Applied in place.</strong> The model is applied to every
 published season of ESPN men’s college basketball play-by-play, adding
@@ -318,9 +323,9 @@ inherently uncertain.</p>
 <div class="section level2">
 <h2 id="does-it-transfer-to-an-older-era">Does it transfer to an older era?<a class="anchor" aria-label="anchor" href="#does-it-transfer-to-an-older-era"></a>
 </h2>
-<p>The model was fit on 2023. Applying it to 2012, under the 35-second
-shot clock and the old three-point line, tests whether game state meant
-the same thing then:</p>
+<p>Applying the model to 2012, under the 35-second shot clock and the
+old three-point line, tests whether game state meant the same thing
+then:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">old</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_mbb_pbp.html">load_mbb_pbp</a></span><span class="op">(</span>seasons <span class="op">=</span> <span class="fl">2012</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">game_id</span>, <span class="va">home_win_prob</span>, <span class="va">pregame_home_prob</span><span class="op">)</span></span>
@@ -339,7 +344,7 @@ the same thing then:</p>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">bin</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>plays <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>, predicted <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">home_win_prob</span><span class="op">)</span>, observed <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">home_win</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span></span>
-<span>    <span class="va">metrics</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html" class="external-link">transmute</a></span><span class="op">(</span>era <span class="op">=</span> <span class="st">"2026 (in era)"</span>, plays <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">wp</span><span class="op">)</span>, brier <span class="op">=</span> <span class="va">brier_in_game</span>,</span>
+<span>    <span class="va">metrics</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html" class="external-link">transmute</a></span><span class="op">(</span>era <span class="op">=</span> <span class="st">"2026 (in era, not trained on)"</span>, plays <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">wp</span><span class="op">)</span>, brier <span class="op">=</span> <span class="va">brier_in_game</span>,</span>
 <span>                         <span class="va">skill_vs_baseline</span>, <span class="va">calibration_mae_20bin</span><span class="op">)</span>,</span>
 <span>    <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
 <span>      era <span class="op">=</span> <span class="st">"2012 (35-second shot clock)"</span>, plays <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">old_wp</span><span class="op">)</span>,</span>
@@ -353,16 +358,17 @@ the same thing then:</p>
 <span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"The 2012 asset does not carry the WP columns."</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="co">#&gt;                           era   plays  brier skill_vs_baseline</span></span>
-<span><span class="co">#&gt; 1               2026 (in era) 2915210 0.1159            0.4758</span></span>
-<span><span class="co">#&gt; 2 2012 (35-second shot clock) 1118161 0.1104            0.4870</span></span>
+<span><span class="co">#&gt;                             era   plays  brier skill_vs_baseline</span></span>
+<span><span class="co">#&gt; 1 2026 (in era, not trained on) 2915210 0.1159            0.4758</span></span>
+<span><span class="co">#&gt; 2   2012 (35-second shot clock) 1118161 0.1104            0.4870</span></span>
 <span><span class="co">#&gt;   calibration_mae_20bin</span></span>
 <span><span class="co">#&gt; 1                0.0061</span></span>
 <span><span class="co">#&gt; 2                0.0157</span></span></code></pre></div>
 <p>As reported in the model card (computed on its own render), 2012
-scored a Brier of 0.1242 with 42.3% skill over the baseline and a 20-bin
-calibration error of 0.0255, against 0.1212, 45.1% and 0.0106 in 2026: a
-real but small era-transfer cost.</p>
+scored a Brier of 0.1092, 49.4% better than the baseline, with a 20-bin
+calibration error of 0.0169, against 0.1160, 47.5% and 0.0060 in 2026.
+The model separates winners from losers as well in the old era, and its
+probabilities are a little further off.</p>
 </div>
 <div class="section level2">
 <h2 id="drawing-a-win-probability-chart">Drawing a win probability chart<a class="anchor" aria-label="anchor" href="#drawing-a-win-probability-chart"></a>
@@ -426,21 +432,23 @@ within a game.</p>
 timeouts remaining are not inputs, so late-game estimates in fouling
 situations are rougher.</li>
 <li>
-<strong>One training season.</strong> The model was fit on 2023; the
-holdout above bounds the era-transfer error rather than assuming it
-away.</li>
+<strong>Three recent training seasons.</strong> The model was fit on
+2022, 2023 and 2025; the 2012 test above bounds the error from using it
+on older eras rather than assuming it away.</li>
 <li>
-<strong>The pregame prior moves.</strong> It is an as-of team-rating
-model, so early-season priors rest on few games.</li>
+<strong>The pregame prior is not a betting line.</strong> It knows
+results, not injuries, transfers or lineups, and in the first weeks it
+leans on last season.</li>
 <li>
 <strong>Calibration is not causation.</strong> A well-calibrated WP
 says how often teams in a state win, not what a coach should do in
 it.</li>
 <li>
-<strong>Coverage.</strong> The model card recorded a period when
-seasons 2003-2023 temporarily lacked the WP columns after a republish;
-check <code>mean(!is.na(pbp$home_win_prob))</code> on the seasons you
-load.</li>
+<strong>Files changed on December 28, 2026.</strong> Seasons 2006 on
+were scored again with the pregame number described above. As reported
+in the model card, the pregame Brier score over those 98,831 games fell
+from 0.1858 to 0.1708. A file you downloaded earlier has the older
+numbers.</li>
 </ul>
 </div>
 <div class="section level2">

@@ -70,6 +70,7 @@ The files are Parquet, so this function needs the arrow package."><meta property
     <li><a class="dropdown-item" href="../articles/college-basketball-rapm-model.html">College Basketball RAPM Model</a></li>
     <li><a class="dropdown-item" href="../articles/college-basketball-team-ratings-model.html">College Basketball Team Ratings Model</a></li>
     <li><a class="dropdown-item" href="../articles/college-basketball-player-value-model.html">College Basketball Player Value Model</a></li>
+    <li><a class="dropdown-item" href="../articles/college-basketball-player-rating-model.html">College Basketball Player Rating Model</a></li>
     <li><a class="dropdown-item" href="../articles/college-basketball-win-probability-model.html">College Basketball Win Probability Model</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fas fa-newspaper"></span>  News</a></li>
@@ -202,6 +203,7 @@ the season data into a database.</p></dd>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other Model Dataset loader functions:
+<code><a href="load_mbb_adjusted_breakdowns.html">load_mbb_adjusted_breakdowns()</a></code>,
 <code><a href="load_mbb_team_adjustment_ledger.html">load_mbb_team_adjustment_ledger()</a></code>,
 <code><a href="load_nba_current_impact.html">load_nba_current_impact()</a></code>,
 <code><a href="load_nba_play_context.html">load_nba_play_context</a></code>,
@@ -217,7 +219,7 @@ the season data into a database.</p></dd>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span>  <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">load_nba_team_power_index</span><span class="op">(</span>seasons <span class="op">=</span> <span class="fu"><a href="most_recent_nba_season.html">most_recent_nba_season</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ───────────────────────────────────────────────────────────────── <span style="font-style: italic;">hoopR 3.2.0</span> ──</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 240 × 36</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 270 × 36</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    as_of_date league season last_updated        team_id team_uid      </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 2026-12-22 nba      <span style="text-decoration: underline;">2</span>027 2026-12-22 <span style="color: #949494;">02:57:00</span>       1 s:40~l:46~t:1 </span>
@@ -230,7 +232,7 @@ the season data into a database.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 2026-12-22 nba      <span style="text-decoration: underline;">2</span>027 2026-12-22 <span style="color: #949494;">02:57:00</span>       8 s:40~l:46~t:8 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 2026-12-22 nba      <span style="text-decoration: underline;">2</span>027 2026-12-22 <span style="color: #949494;">02:57:00</span>       9 s:40~l:46~t:9 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 2026-12-22 nba      <span style="text-decoration: underline;">2</span>027 2026-12-22 <span style="color: #949494;">02:57:00</span>      10 s:40~l:46~t:10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 230 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 260 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 30 more variables: team_abbreviation &lt;chr&gt;, team_display_name &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   team_short_display_name &lt;chr&gt;, team_nickname &lt;chr&gt;, bpi &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   bpirank &lt;dbl&gt;, bpioffense &lt;dbl&gt;, bpidefense &lt;dbl&gt;, playoffbpi &lt;dbl&gt;,</span></span>

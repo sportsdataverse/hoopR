@@ -88,27 +88,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_team_news(team_id = "150", limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Team News (team_id=150) from ESPN.com ──────────
-#> ℹ Data updated: 2026-12-29 19:52:41 UTC
+#> ℹ Data updated: 2026-12-30 07:52:19 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Prev… No. 6 D… Duke Blue … 2026-12-… FALSE   NA     http://… 41       
-#> 2  5.09e7 Story Men's P… The Wildca… 2026-12-… FALSE   Jeff … https:/… 41       
-#> 3  5.09e7 Head… Sources… Duke's new… 2026-12-… FALSE   Jeff … https:/… 41       
-#> 4  5.09e7 Head… Texas T… Texas Tech… 2026-12-… FALSE   Jeff … https:/… 41       
-#> 5  5.09e7 Recap Cayden … — Cayden B… 2026-12-… FALSE   NA     http://… 41       
+#> 1  5.06e7 Story Men's c… The update… 2026-12-… FALSE   Doug … https:/… 41       
+#> 2  3.03e7 Etic… NCAA Br… The Longho… 2026-12-… FALSE   Joe L… https:/… 41       
+#> 3  5.09e7 Story Tiering… The ACC ha… 2026-12-… FALSE   Joe L… https:/… 41       
+#> 4  5.09e7 Prev… No. 6 D… Duke Blue … 2026-12-… FALSE   NA     http://… 41       
+#> 5  5.09e7 Story Men's P… The Wildca… 2026-12-… FALSE   Jeff … https:/… 41       
 # }
 # \donttest{
   espn_nba_team_news(team_id = "13", limit = 5)
 #> ── ESPN NBA Team News (team_id=13) from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-29 19:52:41 UTC
+#> ℹ Data updated: 2026-12-30 07:52:19 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  4.37e7 Story Anthony… The NBA ha… 2026-12-… FALSE   ESPN … https:/… 46       
-#> 2  5.09e7 Story NBA MVP… Let's eval… 2026-12-… FALSE   Vince… https:/… 46       
-#> 3  5.09e7 Prev… Reaves … Houston Ro… 2026-12-… FALSE   NA     http://… 46       
-#> 4  5.09e7 Head… Austin … After the … 2026-12-… FALSE   Ben G… https:/… 46       
-#> 5  5.09e7 Recap Jamal M… — Jamal Mu… 2026-12-… FALSE   NA     http://… 46       
+#> 1  5.09e7 Media Houston… Houston Ro… 2026-12-… FALSE   NA     https:/… 46       
+#> 2  5.09e7 Recap Luka Do… — Luka Don… 2026-12-… FALSE   NA     http://… 46       
+#> 3  4.16e7 Story Which N… In 2024, B… 2026-12-… FALSE   Keith… https:/… NA       
+#> 4  5.09e7 Head… Victor … The Spurs'… 2026-12-… FALSE   NA     https:/… 46       
+#> 5  4.37e7 Story Anthony… The NBA ha… 2026-12-… FALSE   ESPN … https:/… 46       
 # }
 ```

@@ -89,7 +89,7 @@ Saiem Gilani
 ``` r
 espn_mbb_leaders(season = 2025, season_type = 2)
 #> ── ESPN MENS-COLLEGE-BASKETBALL Leaders from ESPN.com ─────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-29 19:52:07 UTC
+#> ℹ Data updated: 2026-12-30 07:51:48 UTC
 #> # A tibble: 350 × 11
 #>    season season_type category      abbreviation athlete_id athlete_name team_id
 #>     <int>       <int> <chr>         <chr>        <chr>      <chr>        <chr>  
@@ -109,7 +109,7 @@ espn_mbb_leaders(season = 2025, season_type = 2)
 # \donttest{
   espn_nba_leaders(season = 2024, season_type = 2)
 #> ── ESPN NBA Leaders from ESPN.com ─────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-29 19:52:09 UTC
+#> ℹ Data updated: 2026-12-30 07:51:49 UTC
 #> # A tibble: 400 × 11
 #>    season season_type category      abbreviation athlete_id athlete_name team_id
 #>     <int>       <int> <chr>         <chr>        <chr>      <chr>        <chr>  

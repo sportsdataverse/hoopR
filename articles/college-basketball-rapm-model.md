@@ -312,7 +312,7 @@ c(possessions = nrow(nba_poss), games = n_distinct(nba_poss$game_id))
 
 fit_time <- system.time(my_rapm <- nba_rapm(nba_poss))
 round(fit_time[["elapsed"]], 1)
-#> [1] 8.6
+#> [1] 10.7
 
 my_rapm |>
   summarise(players = n(),
@@ -438,6 +438,9 @@ into offense/defense columns.
 - [College basketball player value
   model](https://hoopR.sportsdataverse.org/articles/college-basketball-player-value-model.md):
   the box-score counterpart to RAPM.
+- [College basketball player rating
+  model](https://hoopR.sportsdataverse.org/articles/college-basketball-player-rating-model.md):
+  the box score and on-court results in one rating.
 - [College basketball team ratings
   model](https://hoopR.sportsdataverse.org/articles/college-basketball-team-ratings-model.md)
   and [win probability

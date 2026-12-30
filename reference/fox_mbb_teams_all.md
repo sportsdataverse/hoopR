@@ -47,7 +47,7 @@ Other Fox Basketball Functions:
   # A 3-call sample; the defaults walk every conference.
   try(fox_mbb_teams_all(max_calls = 3))
 #> ── Fox Sports MBB full team directory ─────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-29 19:54:47 UTC
+#> ℹ Data updated: 2026-12-30 07:54:21 UTC
 #> # A tibble: 33 × 3
 #>    fox_team_id fox_team_name              fox_section   
 #>    <chr>       <chr>                      <chr>         

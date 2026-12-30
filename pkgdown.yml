@@ -4,6 +4,7 @@ pkgdown_sha: ~
 articles:
   articles/basketball-advanced-metrics: basketball-advanced-metrics.html
   cbbd-college-basketball-data: cbbd-college-basketball-data.html
+  articles/college-basketball-player-rating-model: college-basketball-player-rating-model.html
   articles/college-basketball-player-value-model: college-basketball-player-value-model.html
   articles/college-basketball-rapm-model: college-basketball-rapm-model.html
   articles/college-basketball-team-ratings-model: college-basketball-team-ratings-model.html
@@ -18,7 +19,7 @@ articles:
   articles/nba-player-impact-model: nba-player-impact-model.html
   parameter-descriptions: parameter-descriptions.html
   return-columns: return-columns.html
-last_built: 2026-12-29T19:49Z
+last_built: 2026-12-30T07:49Z
 urls:
   reference: https://hoopR.sportsdataverse.org/reference
   article: https://hoopR.sportsdataverse.org/articles

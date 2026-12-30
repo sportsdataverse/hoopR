@@ -60,7 +60,7 @@ lists every function in this family.
 # \donttest{
   try(scb_standings())
 #> ── BBL/DBBL Standings from the SCB API ────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-29 20:02:41 UTC
+#> ℹ Data updated: 2026-12-30 08:01:51 UTC
 #> # A tibble: 18 × 55
 #>    league season standing_id season_team_id team_id team_name           team_tlc
 #>    <chr>   <int> <chr>       <chr>          <chr>   <chr>               <chr>   
@@ -80,8 +80,8 @@ lists every function in this family.
 #> 14 bbl      2027 74720       540            540     Fitness First Würz… WUE     
 #> 15 bbl      2027 74785       473            473     Phoenix Hagen       HAG     
 #> 16 bbl      2027 74715       430            430     EWE Baskets Oldenb… OLD     
-#> 17 bbl      2027 74712       422            422     Basketball Löwen B… BRA     
-#> 18 bbl      2027 74717       483            483     Science City Jena   JEN     
+#> 17 bbl      2027 74717       483            483     Science City Jena   JEN     
+#> 18 bbl      2027 74712       422            422     Basketball Löwen B… BRA     
 #> # ℹ 48 more variables: team_name_short <chr>, has_reached_playoffs <lgl>,
 #> #   has_reached_playins <lgl>, is_relegation_certain <lgl>, season_id <int>,
 #> #   competition <chr>, stage <chr>, rank <int>, streak <chr>,

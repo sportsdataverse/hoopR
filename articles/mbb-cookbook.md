@@ -79,7 +79,7 @@ espn_mbb_team(team_id = team_id)                              # identity + recor
 #> # A tibble: 1 × 1
 #>   standing_summary
 #>   <chr>           
-#> 1 2nd in ACC      
+#> 1 4th in ACC      
 #> 
 #> $Coaches
 #> data frame with 0 columns and 0 rows
@@ -488,15 +488,15 @@ espn_mbb_standings(year = season)
 #> # A tibble: 365 × 87
 #>    team_id team             conference avgpointsagainst avgpointsfor gamesbehind
 #>      <int> <chr>            <chr>                 <dbl>        <dbl>       <dbl>
-#>  1    2066 Binghamton Bear… America E…             71.8         68.8         0  
-#>  2    2349 UMass Lowell Ri… America E…             67.5         74.6         0.5
-#>  3    2803 Bryant Bulldogs  America E…             71.6         67.7         2.5
-#>  4     160 New Hampshire W… America E…             67.7         65.1         2.5
-#>  5    2378 UMBC Retrievers  America E…             73           64.5         2.5
-#>  6     311 Maine Black Bea… America E…             73.1         66           3.5
-#>  7     261 Vermont Catamou… America E…             72.3         72.4         3.5
-#>  8     399 UAlbany Great D… America E…             79.3         69.3         4.5
-#>  9    2885 NJIT Highlanders America E…             75.4         61.4         5.5
+#>  1    2066 Binghamton Bear… America E…             70.9         70.1         0  
+#>  2    2349 UMass Lowell Ri… America E…             66.6         75.2         0.5
+#>  3    2803 Bryant Bulldogs  America E…             71.8         66.6         3.5
+#>  4     160 New Hampshire W… America E…             69.5         63.6         3.5
+#>  5    2378 UMBC Retrievers  America E…             73.1         64.4         3.5
+#>  6     261 Vermont Catamou… America E…             71.1         72.8         3.5
+#>  7     311 Maine Black Bea… America E…             72.4         64.8         4.5
+#>  8    2885 NJIT Highlanders America E…             75.1         63.9         5.5
+#>  9     399 UAlbany Great D… America E…             79.4         69.6         5.5
 #> 10    2429 Charlotte 49ers  American …             67.3         78.3         0  
 #> # ℹ 355 more rows
 #> # ℹ 81 more variables: leaguewinpercent <dbl>, losses <dbl>, playoffseed <dbl>,

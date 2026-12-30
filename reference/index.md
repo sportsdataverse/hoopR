@@ -266,6 +266,16 @@ College Basketball Data
 
   **Load men's college basketball player splits by game**
 
+- [`load_mbb_head_coaches()`](https://hoopR.sportsdataverse.org/reference/load_mbb_head_coaches.md)
+  :
+
+  **Load men's college basketball head coaches**
+
+- [`load_mbb_assistant_coaches()`](https://hoopR.sportsdataverse.org/reference/load_mbb_assistant_coaches.md)
+  :
+
+  **Load men's college basketball assistant coaches**
+
 - [`update_mbb_db()`](https://hoopR.sportsdataverse.org/reference/update_mbb_db.md)
   :
 
@@ -369,6 +379,12 @@ power index, ratings, player-value) published to sportsdataverse-data
   :
 
   **Load men's college basketball game-by-game opponent adjustments**
+
+- [`load_mbb_adjusted_breakdowns()`](https://hoopR.sportsdataverse.org/reference/load_mbb_adjusted_breakdowns.md)
+  :
+
+  **Load opponent-adjusted men's college basketball shooting and
+  rebounding rates**
 
 ### Conference and Division Group Loaders
 

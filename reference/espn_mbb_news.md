@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-29 19:52:09 UTC
-#> # A tibble: 5 × 9
-#>        id type  headline description published premium byline link_web league_id
-#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Recap Sam Lew… — Sam Lewi… 2026-12-… FALSE   NA     http://… 41       
-#> 2  5.09e7 Media Virgini… Virginia C… 2026-12-… FALSE   NA     https:/… 41       
-#> 3  3.03e7 Etic… NCAA Br… The Longho… 2026-12-… FALSE   Joe L… https:/… 41       
-#> 4  5.09e7 Story Tiering… The ACC ha… 2026-12-… FALSE   Joe L… https:/… 41       
-#> 5  5.09e7 Prev… Seton H… Seton Hall… 2026-12-… FALSE   NA     http://… 41       
+#> ℹ Data updated: 2026-12-30 07:51:49 UTC
+#> # A tibble: 5 × 8
+#>         id type  headline       description published premium link_web league_id
+#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50917984 Recap Goodarzi hits… — Pasha Go… 2026-12-… FALSE   http://… 41       
+#> 2 50917870 Recap Sanders hits … — Kam Sand… 2026-12-… FALSE   http://… 41       
+#> 3 50917781 Recap Trent Perry’s… — Trent Pe… 2026-12-… FALSE   http://… 41       
+#> 4 50917777 Recap Nevada defeat… — Styles P… 2026-12-… FALSE   http://… 41       
+#> 5 50917627 Recap Thomas, Sensl… — A.J. Tho… 2026-12-… FALSE   http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-29 19:52:09 UTC
-#> # A tibble: 5 × 9
-#>        id type  headline description published premium byline link_web league_id
-#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  4.37e7 Story Anthony… The NBA ha… 2026-12-… FALSE   ESPN … https:/… 46       
-#> 2  5.00e7 Story NBA buz… We have th… 2026-12-… FALSE   ESPN … https:/… 46       
-#> 3  2.89e7 Story Draymon… Draymond G… 2026-12-… FALSE   ESPN … https:/… 28       
-#> 4  5.09e7 Media Shams b… Shams brea… 2026-12-… FALSE   NA     https:/… 46       
-#> 5  5.09e7 Head… Sources… The Warrio… 2026-12-… FALSE   Antho… https:/… 46       
+#> ℹ Data updated: 2026-12-30 07:51:49 UTC
+#> # A tibble: 5 × 8
+#>         id type    headline     description published premium link_web league_id
+#>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50918047 Preview Orlando fac… Orlando Ma… 2026-12-… FALSE   http://… 46       
+#> 2 50918046 Preview Milwaukee f… Milwaukee … 2026-12-… FALSE   http://… 46       
+#> 3 50918045 Preview Houston vis… Houston Ro… 2026-12-… FALSE   http://… 46       
+#> 4 50918044 Preview Minnesota h… Denver Nug… 2026-12-… FALSE   http://… 46       
+#> 5 50918043 Preview San Antonio… San Antoni… 2026-12-… FALSE   http://… 46       
 # }
 ```

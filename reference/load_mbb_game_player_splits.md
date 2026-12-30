@@ -114,7 +114,7 @@ Other hoopR Loader Functions:
 # \donttest{
   try(load_mbb_game_player_splits(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 86,387 × 38
+#> # A tibble: 87,511 × 38
 #>     game_id season athlete_id team_id minutes est_possessions points   fga   fgm
 #>       <int>  <int>      <int>   <int>   <dbl>           <dbl>  <int> <int> <int>
 #>  1   4.02e8   2027    4873186     322       4            7.7       0     1     0
@@ -127,7 +127,7 @@ Other hoopR Loader Functions:
 #>  8   4.02e8   2027    5323978     322      12           23.1       3     4     1
 #>  9   4.02e8   2027    5323980     322      28           53.9       7    12     3
 #> 10   4.02e8   2027    5323981     322      19           36.6      14    10     6
-#> # ℹ 86,377 more rows
+#> # ℹ 87,501 more rows
 #> # ℹ 29 more variables: assisted_fgm <int>, assisted_share <dbl>, rim_fga <int>,
 #> #   rim_fgm <int>, rim_assisted_fgm <int>, rim_assisted_share <dbl>,
 #> #   fg3a <int>, fg3m <int>, fg3_assisted_fgm <int>, fg3_assisted_share <dbl>,

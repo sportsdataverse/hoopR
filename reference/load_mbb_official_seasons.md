@@ -92,20 +92,20 @@ Other hoopR Loader Functions:
 # \donttest{
   try(load_mbb_official_seasons(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 743 × 14
+#> # A tibble: 744 × 14
 #>    season official_id official_name      games fouls_per_game fouls_per_game_n
 #>     <int>       <int> <chr>              <int>          <dbl>            <int>
-#>  1   2027          NA Kipp Kissinger        50           34.4               50
+#>  1   2027          NA Kipp Kissinger        51           34.4               51
 #>  2   2027          NA Roger Ayers           47           31.5               47
-#>  3   2027          NA Tony Padilla          45           39.1               45
-#>  4   2027          NA Clarence Armstrong    44           35.5               44
-#>  5   2027          NA Doug Sirmons          44           32.8               44
-#>  6   2027          NA Ron Groover           44           34.8               44
-#>  7   2027          NA Marques Pettigrew     43           37.4               43
+#>  3   2027          NA Tony Padilla          46           38.9               46
+#>  4   2027          NA Clarence Armstrong    45           35.3               45
+#>  5   2027          NA Doug Sirmons          45           32.5               45
+#>  6   2027          NA Marques Pettigrew     44           37.0               44
+#>  7   2027          NA Ron Groover           44           34.8               44
 #>  8   2027          NA Gregory Nixon         42           41.7               42
 #>  9   2027          NA A.J. Desai            41           34.9               41
 #> 10   2027          NA Chance Moore          41           35.4               41
-#> # ℹ 733 more rows
+#> # ℹ 734 more rows
 #> # ℹ 8 more variables: fta_per_game <dbl>, fta_per_game_n <int>, pace <dbl>,
 #> #   pace_n <int>, home_win_pct <dbl>, home_win_pct_n <int>,
 #> #   home_minus_away_fouls <dbl>, home_minus_away_fouls_n <int>
