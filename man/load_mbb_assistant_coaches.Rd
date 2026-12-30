@@ -50,7 +50,7 @@ links to the exact revision each row was read from.
 }
 \section{License and credit}{
 
-The table comes from \href{https://en.wikipedia.org/}{Wikipedia} and is shared
+The table comes from \href{https://en.wikipedia.org/wiki/Main_Page}{Wikipedia} and is shared
 under \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}, not
 under hoopR's own license. Credit Wikipedia and SportsDataverse, and share
 anything built from the table under the same license.

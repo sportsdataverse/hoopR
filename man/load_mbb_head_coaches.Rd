@@ -57,7 +57,7 @@ more games than the team played.
 The table is shared under
 \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}, not under
 hoopR's own license. Some change dates, interims and names come from
-\href{https://en.wikipedia.org/}{Wikipedia}, whose text has that license. Credit
+\href{https://en.wikipedia.org/wiki/Main_Page}{Wikipedia}, whose text has that license. Credit
 Wikipedia and SportsDataverse, and share anything built from the table under
 the same license.
 }

@@ -92,7 +92,7 @@ NULL
 #'   The table is shared under
 #'   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), not under
 #'   hoopR's own license. Some change dates, interims and names come from
-#'   [Wikipedia](https://en.wikipedia.org/), whose text has that license. Credit
+#'   [Wikipedia](https://en.wikipedia.org/wiki/Main_Page), whose text has that license. Credit
 #'   Wikipedia and SportsDataverse, and share anything built from the table under
 #'   the same license.
 #' @param ... Additional arguments passed to an underlying function that writes
@@ -132,7 +132,7 @@ NULL
 #'   links to the exact revision each row was read from.
 #'
 #' @section License and credit:
-#'   The table comes from [Wikipedia](https://en.wikipedia.org/) and is shared
+#'   The table comes from [Wikipedia](https://en.wikipedia.org/wiki/Main_Page) and is shared
 #'   under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), not
 #'   under hoopR's own license. Credit Wikipedia and SportsDataverse, and share
 #'   anything built from the table under the same license.
