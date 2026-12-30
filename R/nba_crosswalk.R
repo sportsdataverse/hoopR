@@ -218,18 +218,41 @@ nba_schedule_crosswalk <- function(season = most_recent_nba_season()) {
     make_hoopR_data("NBA schedule crosswalk (ESPN / NBA Stats)", Sys.time())
 }
 
+# NBA players ESPN and NBA Stats name so differently that no name match pairs them.
+# ESPN athlete id -> NBA Stats player id and one name key both sides take. Matching by
+# id leaves a namesake alone and survives a spelling that changes by season. The pair
+# still has to be on the same team. Same table as sportsdataverse-py.
+.nba_name_aliases <- data.frame(
+  espn_athlete_id = c("1713", "1777", "2447", "2450", "6546", "6636", "2585629", "4065836"),
+  nba_player_id = c("2403", "2436", "2779", "2788", "202970", "203139", "203540", "1629016"),
+  name_key = c(
+    "nene hilario", "flip murray", "vassilis spanoulis", "dj mbenga",
+    "gustavo ayon", "viacheslav kravtsov", "gigi datome", "omari spellman"
+  ),
+  stringsAsFactors = FALSE
+)
+
+# The normalized name, or the shared key for a player in `.nba_name_aliases`.
+.nba_name_key <- function(name, id, alias_ids) {
+  alias <- .nba_name_aliases$name_key[match(as.character(id), alias_ids)]
+  ifelse(is.na(alias), .bb_normalize_name(name), alias)
+}
+
 #' @keywords internal
 #' @importFrom dplyr transmute mutate left_join select
 .bb_assemble_player_crosswalk_nba <- function(espn, stats, fox, season, min_confidence = 0.92) {
   espn2 <- dplyr::mutate(espn, .block = as.character(.data$espn_team_id),
                          .name_key = .bb_normalize_name(.data$espn_full_name))
   l <- dplyr::transmute(espn2, .block = .data$.block, .id = .data$espn_athlete_id,
-                        .name_key = .data$.name_key, .jersey = as.character(.data$espn_jersey),
+                        .name_key = .nba_name_key(.data$espn_full_name, .data$espn_athlete_id,
+                                                  .nba_name_aliases$espn_athlete_id),
+                        .jersey = as.character(.data$espn_jersey),
                         .dob = as.character(.data$espn_birth_date))
   if (nrow(stats)) {
     r <- dplyr::transmute(stats, .block = as.character(.data$espn_team_id),
                           .id = as.character(.data$nba_player_id),
-                          .name_key = .bb_normalize_name(.data$nba_player_name),
+                          .name_key = .nba_name_key(.data$nba_player_name, .data$nba_player_id,
+                                                    .nba_name_aliases$nba_player_id),
                           .jersey = as.character(.data$nba_jersey_num),
                           .dob = as.character(.data$nba_birth_date))
     m_stats <- .bb_fuzzy_match(l, r, min_confidence = min_confidence)
@@ -309,6 +332,8 @@ NULL
 #' Build a wide, one-row-per-player-per-team crosswalk linking ESPN, NBA Stats,
 #' and Fox player identities. Matching is deterministic: normalized exact name
 #' within a team block, then Jaro-Winkler fuzzy with jersey/DOB tiebreakers.
+#' Eight players ESPN and NBA Stats name too differently for that (ESPN's "Ronald Murray"
+#' is "Flip Murray" at NBA Stats) are paired by id and report `exact_name`.
 #' Yahoo columns are NA placeholders.
 #' @param season NBA season per hoopR convention (default `most_recent_nba_season()`).
 #' @param min_confidence Jaro-Winkler similarity floor for fuzzy matches (default 0.92).
