@@ -294,8 +294,11 @@ test_that("an alias checks comp is an edition of its family (the wrong-edition r
   expect_equal(sum(fiba_bcl_schedule_calls == "getGdapCompetitionById"), 1L) # cached per session
   nofam <- fiba_comp_wc()
   nofam$competitionMarketingName <- NULL
-  fiba_net(list(getGdapCompetitionById = nofam))
-  expect_error(fiba_wc_teams(comp = 208182), "no competition family", class = "hoopR_asset_fetch")
+  log <- fiba_net(list(getGdapCompetitionById = nofam))
+  for (i in 1:2) { # the miss is cached: the second call gives the same clear refusal, without asking GDAP again
+    expect_error(fiba_wc_teams(comp = 208182), "no competition family", class = "hoopR_asset_fetch")
+  }
+  expect_length(gdap_calls(log), 1L)
 })
 
 test_that("an alias season picks the family's one edition of that season", {

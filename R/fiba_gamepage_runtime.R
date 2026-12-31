@@ -143,7 +143,9 @@
 #' @noRd
 .fiba_competition_family <- function(comp, call = rlang::caller_env()) {
   key <- paste0("family_", comp)
-  if (!is.null(.fiba_cache[[key]])) return(.fiba_cache[[key]])
+  hit <- .fiba_cache[[key]]
+  # A competition GDAP names no family for is cached as NA: every call answers NULL for it, not just the first.
+  if (!is.null(hit)) return(if (identical(hit, NA)) NULL else hit)
   body <- .fiba_gdap("getGdapCompetitionById", list(gdapCompetitionId = comp), call = call)
   name <- .fiba_dig(body, c("competitionMarketingName", "marketingName"))
   fam <- .fiba_dig(body, c("competitionMarketingName", "competitionMarketingNameId"))
