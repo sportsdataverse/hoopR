@@ -98,8 +98,8 @@ Saiem Gilani
 # \donttest{
   espn_nba_injuries()
 #> ── ESPN NBA Injury Information from ESPN.com ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:28 UTC
-#> # A tibble: 117 × 12
+#> ℹ Data updated: 2026-12-31 13:41:03 UTC
+#> # A tibble: 114 × 12
 #>    team_id athlete_id athlete_name  position status date  type  side  returns_at
 #>    <chr>   <chr>      <chr>         <chr>    <chr>  <chr> <chr> <chr> <chr>     
 #>  1 1       4712863    Mouhamed Gue… F        Out    2026… Foot  Left  2027-01-11
@@ -107,12 +107,12 @@ Saiem Gilani
 #>  3 1       4701230    Jalen Johnson F        Out    2026… Ankle Left  2027-01-07
 #>  4 1       4873201    Asa Newell    F        Out    2026… Toe   Left  2027-03-17
 #>  5 1       5105571    Henri Veesaar C        Out    2026… Knee  Right 2027-07-01
-#>  6 2       4433188    Devin Carter  G        Out    2026… Wrist Right 2027-01-01
+#>  6 2       4433188    Devin Carter  G        Day-T… 2026… Wrist Right 2027-01-01
 #>  7 17      5279130    Nolan Traore  G        Out    2026… Hams… Right 2027-01-27
 #>  8 30      5061575    Kon Knueppel  G        Out    2026… Hams… Left  2027-01-07
 #>  9 30      4395651    Coby White    G        Out    2026… Groin Left  2027-01-07
-#> 10 4       4066650    Zach Collins  F        Day-T… 2026… Illn… NA    2026-12-30
-#> # ℹ 107 more rows
+#> 10 4       4397189    Jalen Smith   F        Out    2026… Calf  Left  2027-01-04
+#> # ℹ 104 more rows
 #> # ℹ 3 more variables: short_comment <chr>, long_comment <chr>, season <int>
 # }
 ```

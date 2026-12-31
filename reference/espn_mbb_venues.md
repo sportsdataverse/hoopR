@@ -80,7 +80,7 @@ Saiem Gilani
 ``` r
 espn_mbb_venues()
 #> ── ESPN MENS-COLLEGE-BASKETBALL Venues from ESPN.com ──────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:58:18 UTC
+#> ℹ Data updated: 2026-12-31 13:42:03 UTC
 #> # A tibble: 1,004 × 9
 #>    venue_id name      full_name address_city address_state capacity indoor grass
 #>    <chr>    <chr>     <chr>     <chr>        <chr>            <int> <lgl>  <lgl>
@@ -98,7 +98,7 @@ espn_mbb_venues()
 #> # ℹ 1 more variable: images_url <chr>
 espn_nba_venues()
 #> ── ESPN NBA Venues from ESPN.com ──────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:58:21 UTC
+#> ℹ Data updated: 2026-12-31 13:42:07 UTC
 #> # A tibble: 648 × 9
 #>    venue_id name      full_name address_city address_state capacity indoor grass
 #>    <chr>    <chr>     <chr>     <chr>        <chr>            <int> <lgl>  <lgl>

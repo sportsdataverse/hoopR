@@ -1205,7 +1205,7 @@ Saiem Gilani
 try(espn_mbb_game_all(game_id = 401479672))
 #> $Plays
 #> ── ESPN MBB Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:16 UTC
+#> ℹ Data updated: 2026-12-31 13:40:47 UTC
 #> # A tibble: 360 × 69
 #>    id           play_id sequence_number text  away_score home_score scoring_play
 #>    <chr>        <chr>   <chr>           <chr>      <int>      <int> <lgl>       
@@ -1229,7 +1229,7 @@ try(espn_mbb_game_all(game_id = 401479672))
 #> 
 #> $Team
 #> ── ESPN MBB Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:16 UTC
+#> ℹ Data updated: 2026-12-31 13:40:47 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1245,7 +1245,7 @@ try(espn_mbb_game_all(game_id = 401479672))
 #> 
 #> $Player
 #> ── ESPN MBB Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:16 UTC
+#> ℹ Data updated: 2026-12-31 13:40:48 UTC
 #> # A tibble: 30 × 54
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1272,7 +1272,7 @@ try(espn_mbb_game_all(game_id = 401479672))
 # Same summary request as espn_mbb_game_all() above.
 try(espn_mbb_pbp(game_id = 401479672))
 #> ── ESPN MBB Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:18 UTC
+#> ℹ Data updated: 2026-12-31 13:40:49 UTC
 #> # A tibble: 360 × 69
 #>    id           play_id sequence_number text  away_score home_score scoring_play
 #>    <chr>        <chr>   <chr>           <chr>      <int>      <int> <lgl>       
@@ -1298,7 +1298,7 @@ try(espn_mbb_pbp(game_id = 401479672))
 # Same summary request as espn_mbb_game_all() above.
 try(espn_mbb_team_box(game_id = 401479672))
 #> ── ESPN MBB Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:18 UTC
+#> ℹ Data updated: 2026-12-31 13:40:49 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1316,7 +1316,7 @@ try(espn_mbb_team_box(game_id = 401479672))
 # Same summary request as espn_mbb_game_all() above.
 try(espn_mbb_player_box(game_id = 401479672))
 #> ── ESPN MBB Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:18 UTC
+#> ℹ Data updated: 2026-12-31 13:40:50 UTC
 #> # A tibble: 30 × 54
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1342,7 +1342,7 @@ try(espn_mbb_player_box(game_id = 401479672))
 # One request per athlete on both rosters.
 try(espn_mbb_game_rosters(game_id = 401256760))
 #> ── ESPN MBB Game Roster Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:19 UTC
+#> ℹ Data updated: 2026-12-31 13:40:51 UTC
 #> # A tibble: 34 × 151
 #>    athlete_id athlete_uid  athlete_guid athlete_type    sdr first_name last_name
 #>         <int> <chr>        <chr>        <chr>         <int> <chr>      <chr>    
@@ -1368,7 +1368,7 @@ try(espn_mbb_game_rosters(game_id = 401256760))
 try(espn_mbb_betting(game_id = 401256760))
 #> $pickcenter
 #> ── ESPN MBB Pickcenter Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:19 UTC
+#> ℹ Data updated: 2026-12-31 13:40:51 UTC
 #> # A tibble: 3 × 66
 #>   details  over_under spread over_odds under_odds provider_id provider_name
 #> * <chr>         <dbl>  <dbl>     <dbl>      <dbl>       <int> <chr>        
@@ -1385,7 +1385,7 @@ try(espn_mbb_betting(game_id = 401256760))
 #> 
 #> $againstTheSpread
 #> ── ESPN MBB Against the Spread Information from ESPN.com ──────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:19 UTC
+#> ℹ Data updated: 2026-12-31 13:40:51 UTC
 #> # A tibble: 2 × 9
 #>      id uid        display_name abbreviation logo  logos records game_id team_id
 #> * <int> <chr>      <chr>        <chr>        <chr> <lis> <list>    <int>   <int>
@@ -1400,7 +1400,7 @@ try(espn_mbb_betting(game_id = 401256760))
 try(espn_nba_game_all(game_id = 401283399))
 #> $Plays
 #> ── ESPN NBA Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:20 UTC
+#> ℹ Data updated: 2026-12-31 13:40:52 UTC
 #> # A tibble: 472 × 75
 #>    id          play_id  sequence_number text  away_score home_score scoring_play
 #>    <chr>       <chr>    <chr>           <chr>      <int>      <int> <lgl>       
@@ -1424,7 +1424,7 @@ try(espn_nba_game_all(game_id = 401283399))
 #> 
 #> $Team
 #> ── ESPN NBA Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:20 UTC
+#> ℹ Data updated: 2026-12-31 13:40:52 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1440,7 +1440,7 @@ try(espn_nba_game_all(game_id = 401283399))
 #> 
 #> $Player
 #> ── ESPN NBA Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:20 UTC
+#> ℹ Data updated: 2026-12-31 13:40:53 UTC
 #> # A tibble: 24 × 57
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1468,7 +1468,7 @@ try(espn_nba_game_all(game_id = 401283399))
 # The same summary request espn_nba_game_all() makes.
 try(espn_nba_pbp(game_id = 401071880))
 #> ── ESPN NBA Play-by-Play Information from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:21 UTC
+#> ℹ Data updated: 2026-12-31 13:40:54 UTC
 #> # A tibble: 475 × 75
 #>    id          play_id  sequence_number text  away_score home_score scoring_play
 #>    <chr>       <chr>    <chr>           <chr>      <int>      <int> <lgl>       
@@ -1494,7 +1494,7 @@ try(espn_nba_pbp(game_id = 401071880))
 # The same summary request espn_nba_game_all() makes.
 try(espn_nba_team_box(game_id = 401071880))
 #> ── ESPN NBA Team Box Information from ESPN.com ────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:21 UTC
+#> ℹ Data updated: 2026-12-31 13:40:54 UTC
 #> # A tibble: 2 × 57
 #>     game_id season season_type game_date  game_date_time      team_id team_uid  
 #>       <int>  <int>       <int> <date>     <dttm>                <int> <chr>     
@@ -1512,7 +1512,7 @@ try(espn_nba_team_box(game_id = 401071880))
 # The same summary request espn_nba_game_all() makes.
 try(espn_nba_player_box(game_id = 401071880))
 #> ── ESPN NBA Player Box Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:22 UTC
+#> ℹ Data updated: 2026-12-31 13:40:55 UTC
 #> # A tibble: 26 × 57
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
@@ -1538,7 +1538,7 @@ try(espn_nba_player_box(game_id = 401071880))
 # One request per athlete on both rosters.
 try(espn_nba_game_rosters(game_id = 401283399))
 #> ── ESPN NBA Game Roster Information from ESPN.com ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:22 UTC
+#> ℹ Data updated: 2026-12-31 13:40:56 UTC
 #> # A tibble: 24 × 175
 #>    athlete_id athlete_uid  athlete_guid athlete_type    sdr first_name last_name
 #>         <int> <chr>        <chr>        <chr>         <int> <chr>      <chr>    
@@ -1564,7 +1564,7 @@ try(espn_nba_game_rosters(game_id = 401283399))
 try(espn_nba_betting(game_id = 401283399))
 #> $pickcenter
 #> ── ESPN NBA Pickcenter Information from ESPN.com ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:23 UTC
+#> ℹ Data updated: 2026-12-31 13:40:56 UTC
 #> # A tibble: 3 × 66
 #>   details over_under spread over_odds under_odds provider_id provider_name
 #> * <chr>        <int>  <int>     <dbl>      <dbl>       <int> <chr>        
@@ -1581,7 +1581,7 @@ try(espn_nba_betting(game_id = 401283399))
 #> 
 #> $againstTheSpread
 #> ── ESPN NBA Against the Spread Information from ESPN.com ──────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:23 UTC
+#> ℹ Data updated: 2026-12-31 13:40:56 UTC
 #> # A tibble: 2 × 9
 #>      id uid        display_name abbreviation logo  logos records game_id team_id
 #> * <int> <chr>      <chr>        <chr>        <chr> <lis> <list>    <int>   <int>

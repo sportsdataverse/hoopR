@@ -83,20 +83,20 @@ Saiem Gilani
 # \donttest{
   try(load_nba_best_stretches())
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 28,648 × 16
+#> # A tibble: 28,682 × 16
 #>    n_seasons first_season last_season decade player_id player_name        rating
 #>        <int>        <int>       <int>  <int>     <int> <chr>               <dbl>
-#>  1         1         2016        2016   2010    203110 Draymond Green       7.56
-#>  2         1         2005        2005   2000      1495 Tim Duncan           7.14
-#>  3         1         2009        2009   2000      1885 Lamar Odom           7.08
-#>  4         1         2025        2025   2020   1628983 Shai Gilgeous-Ale…   7.02
-#>  5         1         2017        2017   2010    201939 Stephen Curry        6.83
-#>  6         1         2025        2025   2020    203507 Giannis Antetokou…   6.67
-#>  7         1         2003        2003   2000       708 Kevin Garnett        6.64
-#>  8         1         2009        2009   2000      2544 LeBron James         6.63
-#>  9         1         2003        2003   2000      1717 Dirk Nowitzki        6.62
-#> 10         1         2026        2026   2020   1628983 Shai Gilgeous-Ale…   6.58
-#> # ℹ 28,638 more rows
+#>  1         1         2016        2016   2010    203110 Draymond Green       7.91
+#>  2         1         2005        2005   2000      1495 Tim Duncan           7.26
+#>  3         1         2025        2025   2020   1628983 Shai Gilgeous-Ale…   7.12
+#>  4         1         2009        2009   2000      1885 Lamar Odom           6.99
+#>  5         1         2026        2026   2020   1641705 Victor Wembanyama    6.86
+#>  6         1         2017        2017   2010    201939 Stephen Curry        6.64
+#>  7         1         2011        2011   2010      1717 Dirk Nowitzki        6.56
+#>  8         1         2003        2003   2000       708 Kevin Garnett        6.48
+#>  9         1         2009        2009   2000      2544 LeBron James         6.47
+#> 10         1         1998        1998   1990       406 Shaquille O'Neal     6.44
+#> # ℹ 28,672 more rows
 #> # ℹ 9 more variables: o_rating <dbl>, d_rating <dbl>, rating_se <dbl>,
 #> #   off_poss <int>, def_poss <int>, min_season_poss <int>, rating_rank <int>,
 #> #   window_rank <int>, player_best <lgl>

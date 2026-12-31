@@ -86,7 +86,7 @@ Saiem Gilani
 # \donttest{
   try(load_mbb_player_aliases())
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 264,075 × 12
+#> # A tibble: 270,061 × 12
 #>    league athlete_id athlete_id_source source source_player_id team_id
 #>    <chr>  <chr>      <chr>             <chr>  <chr>            <chr>  
 #>  1 mbb    10021      espn              kenpom 117              2542   
@@ -99,7 +99,7 @@ Saiem Gilani
 #>  8 mbb    1056       espn              kenpom 451              2197   
 #>  9 mbb    1060       espn              kenpom 796              2050   
 #> 10 mbb    1076       espn              kenpom 392              249    
-#> # ℹ 264,065 more rows
+#> # ℹ 270,051 more rows
 #> # ℹ 6 more variables: source_team_id <chr>, valid_from <int>, valid_to <int>,
 #> #   match_method <chr>, match_confidence <dbl>, evidence <chr>
 # }

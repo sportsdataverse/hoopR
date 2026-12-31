@@ -67,7 +67,7 @@ espn_mbb_team(team_id = team_id)                              # identity + recor
 #> # A tibble: 1 × 4
 #>   description    stats         summary type 
 #>   <chr>          <list>        <chr>   <chr>
-#> 1 Overall Record <df [30 × 2]> 11-2    total
+#> 1 Overall Record <df [30 × 2]> 12-2    total
 #> 
 #> $NextEvent
 #> # A tibble: 1 × 4
@@ -79,7 +79,7 @@ espn_mbb_team(team_id = team_id)                              # identity + recor
 #> # A tibble: 1 × 1
 #>   standing_summary
 #>   <chr>           
-#> 1 6th in ACC      
+#> 1 1st in ACC      
 #> 
 #> $Coaches
 #> data frame with 0 columns and 0 rows

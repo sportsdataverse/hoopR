@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:33 UTC
+#> ℹ Data updated: 2026-12-31 13:41:09 UTC
 #> # A tibble: 5 × 8
-#>         id type  headline       description published premium link_web league_id
-#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50922905 Recap Alexander put… — Kyrone A… 2026-12-… FALSE   http://… 41       
-#> 2 50922738 Recap Army wins 75-… — Jacen Ho… 2026-12-… FALSE   http://… 41       
-#> 3 50922731 Media Temple Owls v… Temple Owl… 2026-12-… FALSE   https:/… 41       
-#> 4 50922716 Media Army Black Kn… Army Black… 2026-12-… FALSE   https:/… 41       
-#> 5 50922674 Media Boston Univer… Boston Uni… 2026-12-… FALSE   https:/… 41       
+#>         id type    headline     description published premium link_web league_id
+#>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50928112 Preview UNC Ashevil… UNC Ashevi… 2026-12-… FALSE   http://… 41       
+#> 2 50928111 Preview Smiley, Bel… UIC Flames… 2026-12-… FALSE   http://… 41       
+#> 3 50928110 Preview Saint Peter… Saint Pete… 2026-12-… FALSE   http://… 41       
+#> 4 50928107 Preview Siena hosts… Iona Gaels… 2026-12-… FALSE   http://… 41       
+#> 5 50928106 Preview Gardner-Web… Gardner-We… 2026-12-… FALSE   http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-30 22:57:33 UTC
+#> ℹ Data updated: 2026-12-31 13:41:09 UTC
 #> # A tibble: 5 × 9
 #>        id type  headline description published premium byline link_web league_id
 #>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.09e7 Head… Rockets… The Rocket… 2026-12-… FALSE   Micha… https:/… 46       
-#> 2  4.47e7 Story Updated… The Warrio… 2026-12-… FALSE   Doug … https:/… 46       
-#> 3  5.09e7 Head… 76ers r… The 76ers … 2026-12-… FALSE   Kris … https:/… 46       
-#> 4  5.00e7 Story Fantasy… Updated fa… 2026-12-… FALSE   Andre… https:/… 3090     
-#> 5  5.00e7 Story Fantasy… Updated fa… 2026-12-… FALSE   Andre… https:/… 3090     
+#> 1  5.08e7 Story The big… As the cal… 2026-12-… FALSE   Zach … https:/… 46       
+#> 2  5.09e7 Story Nigeria… There have… 2026-12-… FALSE   Colin… https:/… 600      
+#> 3  5.09e7 Head… Sixers'… Jaylen Bro… 2026-12-… FALSE   Kris … https:/… 46       
+#> 4  5.09e7 Prev… Boston … Boston Cel… 2026-12-… FALSE   NA     http://… 46       
+#> 5  5.09e7 Prev… New Orl… Los Angele… 2026-12-… FALSE   NA     http://… 46       
 # }
 ```
