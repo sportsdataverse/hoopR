@@ -124,6 +124,17 @@ test_that("the page URL is built from GDAP, the RSC header is sent and GDAP is r
   expect_equal(sum(log$gdap == "getGdapCompetitionById"), 1L)
 })
 
+test_that("a competition with no marketing name is refused the same way on every call", {
+  nofam <- jsonlite::read_json(gp_fx("fiba_gdap", "competition_wc2023.json"))
+  nofam$competitionMarketingName <- NULL
+  log <- gp_net(gdap = list(getGdapCompetitionById = nofam))
+  for (i in 1:2) {
+    expect_error(fiba_gamepage_pbp(game_id = 100720, comp = 208182), "no marketing name", class = "hoopR_asset_fetch")
+  }
+  expect_equal(sum(log$gdap == "getGdapCompetitionById"), 1L)
+  expect_length(log$pages, 0L)
+})
+
 test_that("history slugs follow the documented rule", {
   expect_identical(.fiba_slugify("FIBA Basketball World Cup"), "fiba-basketball-world-cup")
   expect_identical(.fiba_slugify("FIBA Men\u2019s European Club Competitions \u2013 Tier 1"),
