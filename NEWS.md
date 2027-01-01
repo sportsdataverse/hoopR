@@ -403,7 +403,8 @@ the sections below.
 * Four loaders for the NBA G League since 2009-10: `load_nbagl_stats_schedule()`,
   `load_nbagl_stats_pbp()`, `load_nbagl_stats_possessions()` and
   `load_nbagl_stats_lineups()` (the ten players on the floor for every play). Every
-  game was checked against its box score before the season was published.
+  game was checked against its box score; 2012-13 and 2014-15 fell short and aren't
+  published.
 * `load_ncaa_mbb_linescore()`, `load_ncaa_mbb_team_stats()` and `load_ncaa_mbb_officials()`
   read three new releases of stats.ncaa.org men's college basketball games: points by
   period, both teams' statistics by period, and the officials who worked each game. The

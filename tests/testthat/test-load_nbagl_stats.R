@@ -32,12 +32,14 @@ test_that("each loader reads the END year's asset with its columns and types", {
   }
 })
 
-test_that("seasons before 2009-10 are refused without a download", {
+test_that("seasons before 2009-10 and the two unpublished ones are refused without a download", {
   local_mocked_bindings(
     rds_from_url = function(url) stop("no download expected"),
     .release_asset_exists = function(url) TRUE
   )
   for (fn in names(.nbagl)) {
     expect_error(getFromNamespace(fn, "hoopR")(2008), "Published seasons: 2009", info = fn)
+    expect_error(getFromNamespace(fn, "hoopR")(2012), "You requested: 2012", info = fn)
+    expect_error(getFromNamespace(fn, "hoopR")(2014), "You requested: 2014", info = fn)
   }
 })
