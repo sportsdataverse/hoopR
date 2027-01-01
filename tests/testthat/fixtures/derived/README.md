@@ -36,6 +36,12 @@ of 129,418), `nba_game_units.rds` (the first unit of one, two and five players, 
 `espn_nba_injuries.parquet` holds one player on two snapshot dates and the first row without an injury detail, of the
 10,278 in the season-2027 file (Parquet only).
 
+## The NBA G League tables
+
+`nbagl_stats_schedules.rds`, `nbagl_stats_pbp.rds`, `nbagl_stats_possessions.rds` and `nbagl_stats_lineups.rds` hold
+the first three rows of the released season-2026 files (791, 393,171, 160,422 and 393,171 rows), downloaded 2027-01-01,
+the day they were first published.
+
 ## The stats.ncaa.org box score tabs
 
 `ncaa_mbb_linescore.rds` (every period of the first game of 11,326 rows), `ncaa_mbb_team_stats.rds` (three rows of

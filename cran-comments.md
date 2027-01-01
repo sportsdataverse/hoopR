@@ -81,6 +81,7 @@ full list of changes is in NEWS.md. The main additions:
   team and player splits by game, and NBA shots with the ten players on the court.
 * Six loaders for more NBA releases: on-off results, stints, units of one to five
   teammates, rotations and hustle statistics by game, and daily ESPN injury lists.
+* Four loaders for the NBA G League: schedules, play-by-play, possessions and lineups.
 * Fixes for ESPN play-by-play, game rosters and prop bets, ESPN wrappers
   that a harmless parse warning emptied, Fox odds, the NBA CDN and G League
   feeds, Torvik, KenPom, `nba_gamerotation()` and `nba_pbp()` on-court players.
@@ -256,7 +257,7 @@ These examples run only in interactive sessions (`@examplesIf interactive()`):
 * Large downloads: the release loaders whose one-season file is 5.6 to 80 MB
   (`load_mbb_pbp()`, `load_mbb_player_box()`, `load_mbb_shots()`,
   `load_nba_stats_pbp()`, `load_nba_stats_game_matchups()`,
-  `load_nba_game_units()`, and the NCAA MBB pbp, shots, lineups,
+  `load_nba_game_units()`, `load_nbagl_stats_pbp()`, and the NCAA MBB pbp, shots, lineups,
   matchup-stints, possessions and player-box loaders).
 * Shared pages: `?load_nba_stats_coaches` documents 18 one-season
   `load_nba_stats_*()` loaders; `load_nba_stats_coaches()` and

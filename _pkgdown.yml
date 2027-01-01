@@ -316,6 +316,10 @@ reference:
       - '`load_nba_stats_game_report_shots`'
       - '`load_nba_stats_game_report_spotlights`'
       - '`update_nba_stats_db`'
+  - subtitle: NBA G League Data Loaders
+    desc: Functions exported by hoopR to access the NBA G League tables of hoopR-nba-stats-data
+    contents:
+      - starts_with("load_nbagl_")
   - subtitle: Men's College Basketball Data Functions
     desc: Functions exported by hoopR to access the hoopR-data repository's Men's College Basketball Data
     contents:
