@@ -96,20 +96,20 @@ Other hoopR Loader Functions:
 # \donttest{
   try(load_mbb_official_seasons(seasons = most_recent_mbb_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 747 × 14
+#> # A tibble: 750 × 14
 #>    season official_id official_name      games fouls_per_game fouls_per_game_n
 #>     <int>       <int> <chr>              <int>          <dbl>            <int>
-#>  1   2027          NA Kipp Kissinger        52           34.3               52
-#>  2   2027          NA Roger Ayers           48           31.5               48
-#>  3   2027          NA Tony Padilla          47           38.8               47
-#>  4   2027          NA Clarence Armstrong    46           35.4               46
-#>  5   2027          NA Doug Sirmons          46           32.3               46
-#>  6   2027          NA Marques Pettigrew     45           36.7               45
-#>  7   2027          NA Ron Groover           45           34.8               45
-#>  8   2027          NA Gregory Nixon         43           41.9               43
-#>  9   2027          NA A.J. Desai            42           34.9               42
-#> 10   2027          NA Chance Moore          42           35.2               42
-#> # ℹ 737 more rows
+#>  1   2027          NA Kipp Kissinger        54           34.3               54
+#>  2   2027          NA Roger Ayers           50           31.6               50
+#>  3   2027          NA Tony Padilla          49           38.9               49
+#>  4   2027          NA Doug Sirmons          48           32.4               48
+#>  5   2027          NA Clarence Armstrong    47           35.3               47
+#>  6   2027          NA Ron Groover           47           34.9               47
+#>  7   2027          NA Marques Pettigrew     46           37.0               46
+#>  8   2027          NA A.J. Desai            44           35.0               44
+#>  9   2027          NA Gregory Nixon         44           42.0               44
+#> 10   2027          NA Chance Moore          43           35.3               43
+#> # ℹ 740 more rows
 #> # ℹ 8 more variables: fta_per_game <dbl>, fta_per_game_n <int>, pace <dbl>,
 #> #   pace_n <int>, home_win_pct <dbl>, home_win_pct_n <int>,
 #> #   home_minus_away_fouls <dbl>, home_minus_away_fouls_n <int>

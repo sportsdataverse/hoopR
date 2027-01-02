@@ -111,7 +111,7 @@ Other hoopR Loader Functions:
 # \donttest{
   try(load_nba_injuries(seasons = most_recent_nba_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 10,392 × 27
+#> # A tibble: 10,518 × 27
 #>    as_of_date league season team_id team_display_name    injury_id athlete_id
 #>    <date>     <chr>   <int>   <int> <chr>                    <int>      <int>
 #>  1 2026-09-08 nba      2027       1 Atlanta Hawks           532101    4431941
@@ -124,7 +124,7 @@ Other hoopR Loader Functions:
 #>  8 2026-09-08 nba      2027       4 Chicago Bulls           532043    4848625
 #>  9 2026-09-08 nba      2027       4 Chicago Bulls           531013    4871145
 #> 10 2026-09-08 nba      2027       6 Dallas Mavericks        532222       6442
-#> # ℹ 10,382 more rows
+#> # ℹ 10,508 more rows
 #> # ℹ 20 more variables: athlete_display_name <chr>, athlete_short_name <chr>,
 #> #   athlete_position <chr>, athlete_position_name <chr>, status <chr>,
 #> #   injury_date <chr>, type_id <int>, type_name <chr>, type_abbreviation <chr>,

@@ -107,7 +107,7 @@ Other MBB Crosswalk Functions:
 # \donttest{
   try(load_mbb_ncaa_espn_team_crosswalk())
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 6,371 × 14
+#> # A tibble: 6,379 × 14
 #>    season  ncaa_team_id ncaa_org_id ncaa_team      ncaa_conference conference_id
 #>    <chr>          <int>       <int> <chr>          <chr>           <chr>        
 #>  1 2009-10        51431       26172 A&M-Corpus Ch… Southland       mbb:southland
@@ -120,7 +120,7 @@ Other MBB Crosswalk Functions:
 #>  8 2009-10        51095          23 American       Patriot         mbb:patriot  
 #>  9 2009-10        51096          27 App State      SoCon           mbb:socon    
 #> 10 2009-10        51098          29 Arizona        Pac-12          mbb:pac-12   
-#> # ℹ 6,361 more rows
+#> # ℹ 6,369 more rows
 #> # ℹ 8 more variables: espn_team_id <int>, espn_display_name <chr>,
 #> #   espn_location <chr>, espn_mascot <chr>, espn_abbreviation <chr>,
 #> #   espn_conference_name <chr>, espn_conference_id <int>, match_method <chr>
@@ -142,7 +142,7 @@ Other MBB Crosswalk Functions:
 #> # ℹ 361 more rows
   try(load_mbb_ncaa_espn_school_seasons())
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 12,706 × 5
+#> # A tibble: 12,723 × 5
 #>    ncaa_org_id sport season  ncaa_team_id espn_team_id
 #>          <int> <chr> <chr>          <int>        <int>
 #>  1           2 mbb   2013-14       102423         2000
@@ -155,6 +155,6 @@ Other MBB Crosswalk Functions:
 #>  8           2 mbb   2020-21       505571         2000
 #>  9           2 mbb   2021-22       527486         2000
 #> 10           2 mbb   2022-23       541987         2000
-#> # ℹ 12,696 more rows
+#> # ℹ 12,713 more rows
 # }
 ```

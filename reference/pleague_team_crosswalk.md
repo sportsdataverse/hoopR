@@ -33,7 +33,7 @@ lists every function in this family.
 # \donttest{
   pleague_team_crosswalk()
 #> ── P. LEAGUE+ Team Crosswalk ──────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 13:52:50 UTC
+#> ℹ Data updated: 2027-01-02 05:22:18 UTC
 #> # A tibble: 8 × 2
 #>   team_id team_uuid                           
 #>     <int> <chr>                               

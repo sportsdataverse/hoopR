@@ -595,6 +595,31 @@ artifacts
 
   **Build/update hoopR NBA Stats database**
 
+### NBA G League Data Loaders
+
+Functions exported by hoopR to access the NBA G League tables of
+hoopR-nba-stats-data
+
+- [`load_nbagl_stats_lineups()`](https://hoopR.sportsdataverse.org/reference/load_nbagl_stats_lineups.md)
+  :
+
+  **Load NBA G League lineups by play**
+
+- [`load_nbagl_stats_pbp()`](https://hoopR.sportsdataverse.org/reference/load_nbagl_stats_pbp.md)
+  :
+
+  **Load NBA G League play-by-play**
+
+- [`load_nbagl_stats_possessions()`](https://hoopR.sportsdataverse.org/reference/load_nbagl_stats_possessions.md)
+  :
+
+  **Load NBA G League possessions**
+
+- [`load_nbagl_stats_schedule()`](https://hoopR.sportsdataverse.org/reference/load_nbagl_stats_schedule.md)
+  :
+
+  **Load NBA G League schedules**
+
 ### Men’s College Basketball Data Functions
 
 Functions exported by hoopR to access the hoopR-data repository’s Men’s

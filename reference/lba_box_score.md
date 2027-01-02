@@ -47,7 +47,7 @@ lists every function in this family.
 # \donttest{
   try(lba_box_score(game_id = 25602))
 #> ── LBA Box Score from legabasket.it ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 13:44:51 UTC
+#> ℹ Data updated: 2027-01-02 05:15:42 UTC
 #> # A tibble: 24 × 39
 #>    game_id season side  team_id player_id player_num player_surname player_name
 #>      <int>  <int> <chr>   <int>     <int>      <int> <chr>          <chr>      

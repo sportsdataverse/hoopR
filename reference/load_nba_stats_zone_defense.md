@@ -146,16 +146,16 @@ Other NBA Stats loader functions:
 #> # A tibble: 60 × 48
 #>    season season_type  type  team_id team_city team_name team_abbreviation    gp
 #>     <int> <chr>        <chr>   <int> <chr>     <chr>     <chr>             <int>
-#>  1   2027 regular-sea… defe…  1.61e9 Atlanta   Hawks     ATL                  31
-#>  2   2027 regular-sea… defe…  1.61e9 Boston    Celtics   BOS                  32
-#>  3   2027 regular-sea… defe…  1.61e9 Brooklyn  Nets      BKN                  32
-#>  4   2027 regular-sea… defe…  1.61e9 Charlotte Hornets   CHA                  31
-#>  5   2027 regular-sea… defe…  1.61e9 Chicago   Bulls     CHI                  31
-#>  6   2027 regular-sea… defe…  1.61e9 Cleveland Cavaliers CLE                  33
-#>  7   2027 regular-sea… defe…  1.61e9 Dallas    Mavericks DAL                  30
-#>  8   2027 regular-sea… defe…  1.61e9 Denver    Nuggets   DEN                  31
-#>  9   2027 regular-sea… defe…  1.61e9 Detroit   Pistons   DET                  32
-#> 10   2027 regular-sea… defe…  1.61e9 Golden S… Warriors  GSW                  33
+#>  1   2027 regular-sea… defe…  1.61e9 Atlanta   Hawks     ATL                  33
+#>  2   2027 regular-sea… defe…  1.61e9 Boston    Celtics   BOS                  33
+#>  3   2027 regular-sea… defe…  1.61e9 Brooklyn  Nets      BKN                  34
+#>  4   2027 regular-sea… defe…  1.61e9 Charlotte Hornets   CHA                  33
+#>  5   2027 regular-sea… defe…  1.61e9 Chicago   Bulls     CHI                  33
+#>  6   2027 regular-sea… defe…  1.61e9 Cleveland Cavaliers CLE                  34
+#>  7   2027 regular-sea… defe…  1.61e9 Dallas    Mavericks DAL                  31
+#>  8   2027 regular-sea… defe…  1.61e9 Denver    Nuggets   DEN                  32
+#>  9   2027 regular-sea… defe…  1.61e9 Detroit   Pistons   DET                  33
+#> 10   2027 regular-sea… defe…  1.61e9 Golden S… Warriors  GSW                  34
 #> # ℹ 50 more rows
 #> # ℹ 40 more variables: poss <int>, poss_zone <int>, pct_poss_zone <dbl>,
 #> #   poss_zone_pts <int>, pts_per_poss_zone <dbl>, pct_fga_2pt_zone <dbl>,

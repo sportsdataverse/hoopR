@@ -157,12 +157,12 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_shot_quality(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 133 × 62
+#> # A tibble: 130 × 62
 #>    season season_type    player_id first_name last_name  player_name  jersey_num
 #>     <int> <chr>              <int> <chr>      <chr>      <chr>        <chr>     
 #>  1   2027 regular-season   1629008 Michael    Porter Jr. Michael Por… 5         
-#>  2   2027 regular-season   1627826 Ivica      Zubac      Ivica Zubac  40        
-#>  3   2027 regular-season   1629029 Luka       Dončić     Luka Dončić  77        
+#>  2   2027 regular-season   1629029 Luka       Dončić     Luka Dončić  77        
+#>  3   2027 regular-season   1627826 Ivica      Zubac      Ivica Zubac  40        
 #>  4   2027 regular-season   1628369 Jayson     Tatum      Jayson Tatum 0         
 #>  5   2027 regular-season    201142 Kevin      Durant     Kevin Durant 7         
 #>  6   2027 regular-season   1641705 Victor     Wembanyama Victor Wemb… 1         
@@ -170,7 +170,7 @@ Other NBA Stats loader functions:
 #>  8   2027 regular-season   1626164 Devin      Booker     Devin Booker 15        
 #>  9   2027 regular-season   1630567 Scottie    Barnes     Scottie Bar… 4         
 #> 10   2027 regular-season    203999 Nikola     Jokić      Nikola Jokić 15        
-#> # ℹ 123 more rows
+#> # ℹ 120 more rows
 #> # ℹ 55 more variables: position <chr>, team_id <int>, team_city <chr>,
 #> #   team_name <chr>, team_abbreviation <chr>, avg_shot_quality <dbl>,
 #> #   avg_made_shot_quality <dbl>, avg_missed_shot_quality <dbl>,

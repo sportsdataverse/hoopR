@@ -98,21 +98,21 @@ Saiem Gilani
 # \donttest{
   espn_nba_injuries()
 #> ── ESPN NBA Injury Information from ESPN.com ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 13:41:03 UTC
-#> # A tibble: 114 × 12
+#> ℹ Data updated: 2027-01-02 05:12:14 UTC
+#> # A tibble: 132 × 12
 #>    team_id athlete_id athlete_name  position status date  type  side  returns_at
 #>    <chr>   <chr>      <chr>         <chr>    <chr>  <chr> <chr> <chr> <chr>     
-#>  1 1       4712863    Mouhamed Gue… F        Out    2026… Foot  Left  2027-01-11
-#>  2 1       4397183    Aaron Wiggins G        Out    2026… Achi… Left  2027-01-07
-#>  3 1       4701230    Jalen Johnson F        Out    2026… Ankle Left  2027-01-07
-#>  4 1       4873201    Asa Newell    F        Out    2026… Toe   Left  2027-03-17
-#>  5 1       5105571    Henri Veesaar C        Out    2026… Knee  Right 2027-07-01
-#>  6 2       4433188    Devin Carter  G        Day-T… 2026… Wrist Right 2027-01-01
-#>  7 17      5279130    Nolan Traore  G        Out    2026… Hams… Right 2027-01-27
-#>  8 30      5061575    Kon Knueppel  G        Out    2026… Hams… Left  2027-01-07
-#>  9 30      4395651    Coby White    G        Out    2026… Groin Left  2027-01-07
-#> 10 4       4397189    Jalen Smith   F        Out    2026… Calf  Left  2027-01-04
-#> # ℹ 104 more rows
+#>  1 1       3146557    Jock Landale  C        Out    2027… Knee  Left  2027-01-04
+#>  2 1       4712863    Mouhamed Gue… F        Out    2026… Foot  Left  2027-01-11
+#>  3 1       4397183    Aaron Wiggins G        Out    2026… Achi… Left  2027-01-07
+#>  4 1       4701230    Jalen Johnson F        Out    2026… Ankle Left  2027-01-07
+#>  5 1       4873201    Asa Newell    F        Out    2026… Toe   Left  2027-03-17
+#>  6 1       5105571    Henri Veesaar C        Out    2026… Knee  Right 2027-07-01
+#>  7 2       4251       Paul George   F        Day-T… 2027… Arm   Left  2027-01-01
+#>  8 2       4433188    Devin Carter  G        Out    2027… Wrist Right 2027-01-02
+#>  9 2       4351852    Mitchell Rob… C        Out    2027… Rest  NA    2027-01-02
+#> 10 2       4065648    Jayson Tatum  F        Out    2027… Rest  NA    2027-01-02
+#> # ℹ 122 more rows
 #> # ℹ 3 more variables: short_comment <chr>, long_comment <chr>, season <int>
 # }
 ```

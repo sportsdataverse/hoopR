@@ -88,7 +88,7 @@ Saiem Gilani
 # \donttest{
   try(load_mbb_team_aliases())
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 2,990 × 12
+#> # A tibble: 2,992 × 12
 #>    league team_id team_id_source source    source_id  id_kind name_kind value   
 #>    <chr>  <chr>   <chr>          <chr>     <chr>      <chr>   <chr>     <chr>   
 #>  1 mbb    103     espn           fox       53         team    name      Boston …
@@ -101,7 +101,7 @@ Saiem Gilani
 #>  8 mbb    103     espn           yahoo     ncaab.t.58 team    name      Boston …
 #>  9 mbb    104     espn           fox       1          team    name      Boston …
 #> 10 mbb    104     espn           kenpom    NA         team    name      Boston …
-#> # ℹ 2,980 more rows
+#> # ℹ 2,982 more rows
 #> # ℹ 4 more variables: valid_from <int>, valid_to <int>, match_method <chr>,
 #> #   evidence <chr>
 # }

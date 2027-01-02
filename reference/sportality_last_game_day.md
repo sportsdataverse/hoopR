@@ -49,7 +49,7 @@ lists every function in this family.
 # \donttest{
   try(sportality_last_game_day())
 #> ── Basketligaen Last Game Day from basketligaen.dk ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 13:53:17 UTC
+#> ℹ Data updated: 2027-01-02 05:22:41 UTC
 #> # A tibble: 2 × 39
 #>   game_uuid  start_date_time  state overtime shootout ssgt_uuid home_team_status
 #>   <chr>      <chr>            <chr> <lgl>    <chr>    <chr>     <chr>           

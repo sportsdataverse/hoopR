@@ -67,7 +67,7 @@ lists every function in this family.
     euroleague_game_header(game_code = 1, season_code = "E2025")
   })
 #> ── EuroLeague game header from live.euroleague.net ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 13:42:23 UTC
+#> ℹ Data updated: 2027-01-02 05:13:25 UTC
 #> # A tibble: 1 × 44
 #>   live  round date    hour  stadium capacity team_a team_b code_team_a tv_code_a
 #>   <lgl> <int> <chr>   <chr> <chr>   <chr>    <chr>  <chr>  <chr>       <chr>    

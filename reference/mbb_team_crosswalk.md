@@ -136,7 +136,7 @@ Other MBB Crosswalk Functions:
 # \donttest{
   # Builds from ESPN, Torvik and one Fox request per conference (about 30).
   try(mbb_team_crosswalk(season = 2025))
-#> ✖ 2026-12-31 13:47:53.503825: Invalid arguments or no T-Rank ratings available for 2025!
+#> ✖ 2027-01-02 05:18:21.780654: Invalid arguments or no T-Rank ratings available for 2025!
 #> ✖ Args: year = 2025L
 #> ✖ Error: HTTP 403 Forbidden from https://barttorvik.com/2025_team_results.csv
 #> Error in .bb_source_error(sprintf("Torvik %d: no team rows (%d rows, columns %s); a blocked or empty response must not ship as NA bart_* columns",  : 

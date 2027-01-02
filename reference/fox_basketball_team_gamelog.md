@@ -46,20 +46,20 @@ Saiem Gilani
 # \donttest{
   try(fox_nba_team_gamelog("1"))
 #> ── Fox Sports NBA gamelog ─────────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 13:44:00 UTC
+#> ℹ Data updated: 2027-01-02 05:14:55 UTC
 #> # A tibble: 165 × 8
 #>    team_id season_type    category game_id game_date opponent stat         value
 #>    <chr>   <chr>          <chr>    <chr>   <chr>     <chr>    <chr>        <chr>
-#>  1 1       REGULAR SEASON scoring  106994  12/30     @CHI     fgm          39   
-#>  2 1       REGULAR SEASON scoring  106994  12/30     @CHI     fga          90   
-#>  3 1       REGULAR SEASON scoring  106994  12/30     @CHI     fg_percent   43.3 
-#>  4 1       REGULAR SEASON scoring  106994  12/30     @CHI     ftm          19   
-#>  5 1       REGULAR SEASON scoring  106994  12/30     @CHI     fta          24   
-#>  6 1       REGULAR SEASON scoring  106994  12/30     @CHI     ft_percent   79.2 
-#>  7 1       REGULAR SEASON scoring  106994  12/30     @CHI     x3fgm        18   
-#>  8 1       REGULAR SEASON scoring  106994  12/30     @CHI     x3fga        49   
-#>  9 1       REGULAR SEASON scoring  106994  12/30     @CHI     x3fg_percent 36.7 
-#> 10 1       REGULAR SEASON scoring  106994  12/30     @CHI     pts          115  
+#>  1 1       REGULAR SEASON scoring  107012  1/1       @UTA     fgm          42   
+#>  2 1       REGULAR SEASON scoring  107012  1/1       @UTA     fga          87   
+#>  3 1       REGULAR SEASON scoring  107012  1/1       @UTA     fg_percent   48.3 
+#>  4 1       REGULAR SEASON scoring  107012  1/1       @UTA     ftm          21   
+#>  5 1       REGULAR SEASON scoring  107012  1/1       @UTA     fta          24   
+#>  6 1       REGULAR SEASON scoring  107012  1/1       @UTA     ft_percent   87.5 
+#>  7 1       REGULAR SEASON scoring  107012  1/1       @UTA     x3fgm        16   
+#>  8 1       REGULAR SEASON scoring  107012  1/1       @UTA     x3fga        48   
+#>  9 1       REGULAR SEASON scoring  107012  1/1       @UTA     x3fg_percent 33.3 
+#> 10 1       REGULAR SEASON scoring  107012  1/1       @UTA     pts          121  
 #> # ℹ 155 more rows
 # }
 ```

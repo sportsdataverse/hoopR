@@ -89,36 +89,27 @@ Saiem Gilani
   # LeBron James - athlete id 1966
   espn_nba_player_contracts(athlete_id = 1966)
 #> ── ESPN NBA Athlete Contracts Index ───────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 13:42:10 UTC
-#> # A tibble: 20 × 4
+#> ℹ Data updated: 2027-01-02 05:13:12 UTC
+#> # A tibble: 21 × 4
 #>    athlete_id season ref                                                  league
 #>    <chr>       <int> <chr>                                                <chr> 
-#>  1 1966         2026 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#>  2 1966         2025 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#>  3 1966         2024 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#>  4 1966         2023 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#>  5 1966         2022 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#>  6 1966         2021 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#>  7 1966         2020 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#>  8 1966         2019 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#>  9 1966         2017 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#> 10 1966         2016 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#> 11 1966         2015 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#> 12 1966         2014 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#> 13 1966         2013 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#> 14 1966         2012 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#> 15 1966         2011 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#> 16 1966         2010 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#> 17 1966         2009 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#> 18 1966         2008 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#> 19 1966         2007 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
-#> 20 1966         2006 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
+#>  1 1966         2027 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
+#>  2 1966         2026 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
+#>  3 1966         2025 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
+#>  4 1966         2024 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
+#>  5 1966         2023 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
+#>  6 1966         2022 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
+#>  7 1966         2021 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
+#>  8 1966         2020 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
+#>  9 1966         2019 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
+#> 10 1966         2017 http://sports.core.api.espn.com/v2/sports/basketbal… nba   
+#> # ℹ 11 more rows
 # }
 # \donttest{
   # LeBron James 2025 contract
   espn_nba_player_contract(athlete_id = 1966, season = 2025)
 #> ── ESPN NBA Athlete Contract from ESPN.com ────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 13:42:10 UTC
+#> ℹ Data updated: 2027-01-02 05:13:12 UTC
 #> # A tibble: 1 × 23
 #>   athlete_id season bird_status   salary salary_remaining years_remaining
 #>   <chr>       <int>       <int>    <int>            <int>           <int>

@@ -616,6 +616,14 @@ in full in the sections below.
   [`load_nba_injuries()`](https://hoopR.sportsdataverse.org/reference/load_nba_injuries.md)
   (ESPN’s injury list, saved daily since September 8, 2026). The Python
   twins have the same names.
+- Four loaders for the NBA G League since 2009-10:
+  [`load_nbagl_stats_schedule()`](https://hoopR.sportsdataverse.org/reference/load_nbagl_stats_schedule.md),
+  [`load_nbagl_stats_pbp()`](https://hoopR.sportsdataverse.org/reference/load_nbagl_stats_pbp.md),
+  [`load_nbagl_stats_possessions()`](https://hoopR.sportsdataverse.org/reference/load_nbagl_stats_possessions.md)
+  and
+  [`load_nbagl_stats_lineups()`](https://hoopR.sportsdataverse.org/reference/load_nbagl_stats_lineups.md)
+  (the ten players on the floor for every play). Every season was
+  checked against its box scores.
 - [`load_ncaa_mbb_linescore()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_linescore.md),
   [`load_ncaa_mbb_team_stats()`](https://hoopR.sportsdataverse.org/reference/load_ncaa_mbb_linescore.md)
   and

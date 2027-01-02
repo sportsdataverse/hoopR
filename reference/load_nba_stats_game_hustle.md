@@ -122,7 +122,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_game_hustle(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 10,189 × 27
+#> # A tibble: 10,489 × 27
 #>    game_id       team_id team_abbreviation team_city player_id player_name      
 #>    <chr>           <int> <chr>             <chr>         <int> <chr>            
 #>  1 0022600001 1610612738 BOS               Boston      1628369 Jayson Tatum     
@@ -135,7 +135,7 @@ Other NBA Stats loader functions:
 #>  8 0022600001 1610612738 BOS               Boston      1630202 Payton Pritchard 
 #>  9 0022600001 1610612738 BOS               Boston      1631248 Baylor Scheierman
 #> 10 0022600001 1610612738 BOS               Boston      1630568 Luka Garza       
-#> # ℹ 10,179 more rows
+#> # ℹ 10,479 more rows
 #> # ℹ 21 more variables: start_position <chr>, comment <chr>, minutes <chr>,
 #> #   pts <int>, contested_shots <int>, contested_shots_2_pt <int>,
 #> #   contested_shots_3_pt <int>, deflections <int>, charges_drawn <int>,

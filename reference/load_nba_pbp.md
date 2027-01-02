@@ -640,20 +640,20 @@ Other hoopR Loader Functions:
 # \donttest{
 load_nba_pbp(seasons = most_recent_nba_season())
 #> ── ESPN NBA pbp from hoopR data repository ────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 245,040 × 171
+#> # A tibble: 249,317 × 171
 #>    game_play_number id          play_id  sequence_number type_id type_text text 
 #>               <int> <chr>       <chr>              <int>   <int> <chr>     <chr>
-#>  1                1 4019102204  4019102…               4     615 Jumpball  DeAn…
-#>  2                2 4019102207  4019102…               7      92 Jump Shot Dunc…
-#>  3                3 4019102208  4019102…               8     155 Defensiv… Jale…
-#>  4                4 4019102209  4019102…               9     109 Running … Ausa…
-#>  5                5 40191022010 4019102…              10     110 Driving … Jale…
-#>  6                6 40191022011 4019102…              11     155 Defensiv… Ausa…
-#>  7                7 40191022012 4019102…              12      92 Jump Shot Dunc…
-#>  8                8 40191022013 4019102…              13     155 Defensiv… Jale…
-#>  9                9 40191022015 4019102…              15     141 Cutting … Jale…
-#> 10               10 40191022016 4019102…              16     156 Offensiv… Bryc…
-#> # ℹ 245,030 more rows
+#>  1                1 4019102264  4019102…               4     615 Jumpball  Vict…
+#>  2                2 4019102267  4019102…               7      95 Layup Sh… Vict…
+#>  3                3 4019102268  4019102…               8     155 Defensiv… Denn…
+#>  4                4 4019102269  4019102…               9     109 Running … Mous…
+#>  5                5 40191022611 4019102…              11     131 Pullup J… Vict…
+#>  6                6 40191022612 4019102…              12      87 Out of B… Bran…
+#>  7                7 40191022614 4019102…              14     131 Pullup J… Vict…
+#>  8                8 40191022615 4019102…              15     155 Defensiv… Bran…
+#>  9                9 40191022616 4019102…              16     131 Pullup J… Denn…
+#> 10               10 40191022617 4019102…              17      92 Jump Shot Devi…
+#> # ℹ 249,307 more rows
 #> # ℹ 164 more variables: away_score <int>, home_score <int>,
 #> #   period_number <int>, period_display_value <chr>, clock_display_value <chr>,
 #> #   scoring_play <lgl>, score_value <int>, team_id <int>, athlete_id_1 <int>,
@@ -664,21 +664,21 @@ load_nba_pbp(seasons = most_recent_nba_season())
 # \donttest{
 load_nba_team_box(seasons = most_recent_nba_season())
 #> ── ESPN NBA team_box from hoopR data repository ───────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 12:25:26 UTC
-#> # A tibble: 994 × 88
+#> ℹ Data updated: 2027-01-01 12:25:00 UTC
+#> # A tibble: 1,012 × 88
 #>      game_id season season_type game_date  game_date_time      team_id team_uid 
 #>        <int>  <int>       <int> <date>     <dttm>                <int> <chr>    
-#>  1 401910220   2027           2 2026-12-30 2026-12-30 19:00:00       3 s:40~l:4…
-#>  2 401910220   2027           2 2026-12-30 2026-12-30 19:00:00       8 s:40~l:4…
-#>  3 401910221   2027           2 2026-12-30 2026-12-30 19:30:00      27 s:40~l:4…
-#>  4 401910221   2027           2 2026-12-30 2026-12-30 19:30:00      28 s:40~l:4…
-#>  5 401910222   2027           2 2026-12-30 2026-12-30 20:00:00       2 s:40~l:4…
-#>  6 401910222   2027           2 2026-12-30 2026-12-30 20:00:00       4 s:40~l:4…
-#>  7 401910223   2027           2 2026-12-30 2026-12-30 21:00:00      20 s:40~l:4…
-#>  8 401910223   2027           2 2026-12-30 2026-12-30 21:00:00      21 s:40~l:4…
-#>  9 401910224   2027           2 2026-12-30 2026-12-30 21:00:00      18 s:40~l:4…
-#> 10 401910224   2027           2 2026-12-30 2026-12-30 21:00:00      26 s:40~l:4…
-#> # ℹ 984 more rows
+#>  1 401910226   2027           2 2026-12-31 2026-12-31 13:00:00      24 s:40~l:4…
+#>  2 401910226   2027           2 2026-12-31 2026-12-31 13:00:00      30 s:40~l:4…
+#>  3 401910227   2027           2 2026-12-31 2026-12-31 15:00:00      15 s:40~l:4…
+#>  4 401910227   2027           2 2026-12-31 2026-12-31 15:00:00       1 s:40~l:4…
+#>  5 401910228   2027           2 2026-12-31 2026-12-31 15:00:00      12 s:40~l:4…
+#>  6 401910228   2027           2 2026-12-31 2026-12-31 15:00:00       5 s:40~l:4…
+#>  7 401910229   2027           2 2026-12-31 2026-12-31 15:00:00      19 s:40~l:4…
+#>  8 401910229   2027           2 2026-12-31 2026-12-31 15:00:00      11 s:40~l:4…
+#>  9 401910230   2027           2 2026-12-31 2026-12-31 16:00:00       7 s:40~l:4…
+#> 10 401910230   2027           2 2026-12-31 2026-12-31 16:00:00      16 s:40~l:4…
+#> # ℹ 1,002 more rows
 #> # ℹ 81 more variables: team_slug <chr>, team_location <chr>, team_name <chr>,
 #> #   team_abbreviation <chr>, team_display_name <chr>,
 #> #   team_short_display_name <chr>, team_color <chr>,
@@ -689,21 +689,21 @@ load_nba_team_box(seasons = most_recent_nba_season())
 # \donttest{
 load_nba_player_box(seasons = most_recent_nba_season())
 #> ── ESPN NBA player_box from hoopR data repository ─────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 12:25:53 UTC
-#> # A tibble: 12,976 × 68
+#> ℹ Data updated: 2027-01-01 12:25:24 UTC
+#> # A tibble: 13,206 × 68
 #>      game_id season season_type game_date  game_date_time      athlete_id
 #>        <int>  <int>       <int> <date>     <dttm>                   <int>
-#>  1 401910220   2027           2 2026-12-30 2026-12-30 19:00:00    4395628
-#>  2 401910220   2027           2 2026-12-30 2026-12-30 19:00:00       3442
-#>  3 401910220   2027           2 2026-12-30 2026-12-30 19:00:00    4437244
-#>  4 401910220   2027           2 2026-12-30 2026-12-30 19:00:00    4576086
-#>  5 401910220   2027           2 2026-12-30 2026-12-30 19:00:00    5144091
-#>  6 401910220   2027           2 2026-12-30 2026-12-30 19:00:00    4277813
-#>  7 401910220   2027           2 2026-12-30 2026-12-30 19:00:00    4431675
-#>  8 401910220   2027           2 2026-12-30 2026-12-30 19:00:00    4997538
-#>  9 401910220   2027           2 2026-12-30 2026-12-30 19:00:00    4869780
-#> 10 401910220   2027           2 2026-12-30 2026-12-30 19:00:00    5061589
-#> # ℹ 12,966 more rows
+#>  1 401910226   2027           2 2026-12-31 2026-12-31 13:00:00    4592479
+#>  2 401910226   2027           2 2026-12-31 2026-12-31 13:00:00    5104157
+#>  3 401910226   2027           2 2026-12-31 2026-12-31 13:00:00    4395630
+#>  4 401910226   2027           2 2026-12-31 2026-12-31 13:00:00    4845367
+#>  5 401910226   2027           2 2026-12-31 2026-12-31 13:00:00    5037871
+#>  6 401910226   2027           2 2026-12-31 2026-12-31 13:00:00       6440
+#>  7 401910226   2027           2 2026-12-31 2026-12-31 13:00:00    5061568
+#>  8 401910226   2027           2 2026-12-31 2026-12-31 13:00:00    3064560
+#>  9 401910226   2027           2 2026-12-31 2026-12-31 13:00:00    5105809
+#> 10 401910226   2027           2 2026-12-31 2026-12-31 13:00:00    5107968
+#> # ℹ 13,196 more rows
 #> # ℹ 62 more variables: athlete_display_name <chr>, team_id <int>,
 #> #   team_name <chr>, team_location <chr>, team_short_display_name <chr>,
 #> #   minutes <dbl>, field_goals_made <int>, field_goals_attempted <int>,
@@ -714,7 +714,7 @@ load_nba_player_box(seasons = most_recent_nba_season())
 # \donttest{
 load_nba_schedule(seasons = most_recent_nba_season())
 #> ── ESPN NBA schedules from hoopR data repository ──────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 12:26:49 UTC
+#> ℹ Data updated: 2027-01-01 12:25:58 UTC
 #> # A tibble: 1,231 × 79
 #>         id uid   date  attendance time_valid neutral_site play_by_play_available
 #>      <int> <chr> <chr>      <dbl> <lgl>      <lgl>        <lgl>                 
@@ -739,21 +739,21 @@ load_nba_schedule(seasons = most_recent_nba_season())
 # \donttest{
 load_nba_shots(seasons = most_recent_nba_season())
 #> ── ESPN NBA shots from hoopR data repository ──────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 12:34:49 UTC
-#> # A tibble: 111,132 × 20
+#> ℹ Data updated: 2027-01-01 12:26:43 UTC
+#> # A tibble: 113,132 × 20
 #>      game_id season period_number clock_display_value team_id athlete_id_1
 #>        <int>  <int>         <int> <chr>                 <int>        <int>
-#>  1 401910220   2027             1 11:36                     3      4437244
-#>  2 401910220   2027             1 11:27                     8      4684742
-#>  3 401910220   2027             1 11:10                     3      4437244
-#>  4 401910220   2027             1 10:58                     8      3157465
-#>  5 401910220   2027             1 10:42                     3      4437244
-#>  6 401910220   2027             1 10:20                     3         3442
-#>  7 401910220   2027             1 10:20                     3         3442
-#>  8 401910220   2027             1 10:01                     8      3157465
-#>  9 401910220   2027             1 9:42                      3      4576086
-#> 10 401910220   2027             1 9:36                      3      4437244
-#> # ℹ 111,122 more rows
+#>  1 401910226   2027             1 11:37                    24      5104157
+#>  2 401910226   2027             1 11:30                    30      4433249
+#>  3 401910226   2027             1 11:16                    24      5104157
+#>  4 401910226   2027             1 10:38                    24      5104157
+#>  5 401910226   2027             1 10:15                    30      3032979
+#>  6 401910226   2027             1 10:02                    24      4395630
+#>  7 401910226   2027             1 9:48                     30      4396971
+#>  8 401910226   2027             1 9:32                     24      5104157
+#>  9 401910226   2027             1 9:09                     30      3135045
+#> 10 401910226   2027             1 8:54                     24      5104157
+#> # ℹ 113,122 more rows
 #> # ℹ 14 more variables: athlete_id_2 <int>, type_id <int>, type_text <chr>,
 #> #   scoring_play <lgl>, score_value <int>, coordinate_x <dbl>,
 #> #   coordinate_y <dbl>, coordinate_x_raw <dbl>, coordinate_y_raw <dbl>,

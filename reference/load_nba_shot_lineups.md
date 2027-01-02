@@ -104,7 +104,7 @@ Other hoopR Loader Functions:
 # \donttest{
   try(load_nba_shot_lineups(seasons = most_recent_nba_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 85,776 × 23
+#> # A tibble: 88,346 × 23
 #>    season game_id period clock_seconds team_id opp_team_id shooter_id shot_value
 #>     <int> <chr>    <int>         <dbl>   <int>       <int>      <int>      <int>
 #>  1   2027 002260…      1           692  1.61e9  1610612738    1628381          3
@@ -117,7 +117,7 @@ Other hoopR Loader Functions:
 #>  8   2027 002260…      1           581  1.61e9  1610612765     202331          3
 #>  9   2027 002260…      1           565  1.61e9  1610612738    1629130          3
 #> 10   2027 002260…      1           532  1.61e9  1610612738    1631105          2
-#> # ℹ 85,766 more rows
+#> # ℹ 88,336 more rows
 #> # ℹ 15 more variables: made <lgl>, x_legacy <int>, y_legacy <int>,
 #> #   off_player_1 <int>, off_player_2 <int>, off_player_3 <int>,
 #> #   off_player_4 <int>, off_player_5 <int>, def_player_1 <int>,

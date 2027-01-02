@@ -109,7 +109,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_game_rotations(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 38,073 × 16
+#> # A tibble: 39,200 × 16
 #>    game_id       team_id team_city team_name person_id player_first player_last
 #>    <chr>           <int> <chr>     <chr>         <int> <chr>        <chr>      
 #>  1 0022600001 1610612738 Boston    Celtics      202331 Paul         George     
@@ -122,7 +122,7 @@ Other NBA Stats loader functions:
 #>  8 0022600001 1610612738 Boston    Celtics     1628401 Derrick      White      
 #>  9 0022600001 1610612738 Boston    Celtics     1628401 Derrick      White      
 #> 10 0022600001 1610612738 Boston    Celtics     1628401 Derrick      White      
-#> # ℹ 38,063 more rows
+#> # ℹ 39,190 more rows
 #> # ℹ 9 more variables: in_time_real <int>, out_time_real <int>,
 #> #   player_pts <int>, pt_diff <int>, usg_pct <dbl>, season <int>,
 #> #   season_type_id <chr>, side <chr>, rotation_complete <lgl>

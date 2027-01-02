@@ -45,7 +45,7 @@ lists every function in this family.
 # \donttest{
   try(sportality_sites(ssgt_uuid = "xs07bd3fmp"))
 #> ── Basketligaen Sites (Clubs) of an ssgt from basketligaen.dk ─── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 13:53:24 UTC
+#> ℹ Data updated: 2027-01-02 05:22:47 UTC
 #> # A tibble: 12 × 5
 #>    id       instance_id public_url                                name     icon 
 #>    <chr>    <chr>       <chr>                                     <chr>    <chr>

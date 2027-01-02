@@ -83,27 +83,27 @@ Saiem Gilani
 # \donttest{
   espn_mbb_news(limit = 5)
 #> ── ESPN MENS-COLLEGE-BASKETBALL News from ESPN.com ────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 13:41:09 UTC
+#> ℹ Data updated: 2027-01-02 05:12:20 UTC
 #> # A tibble: 5 × 8
-#>         id type    headline     description published premium link_web league_id
-#>      <int> <chr>   <chr>        <chr>       <chr>     <lgl>   <chr>    <chr>    
-#> 1 50928112 Preview UNC Ashevil… UNC Ashevi… 2026-12-… FALSE   http://… 41       
-#> 2 50928111 Preview Smiley, Bel… UIC Flames… 2026-12-… FALSE   http://… 41       
-#> 3 50928110 Preview Saint Peter… Saint Pete… 2026-12-… FALSE   http://… 41       
-#> 4 50928107 Preview Siena hosts… Iona Gaels… 2026-12-… FALSE   http://… 41       
-#> 5 50928106 Preview Gardner-Web… Gardner-We… 2026-12-… FALSE   http://… 41       
+#>         id type  headline       description published premium link_web league_id
+#>      <int> <chr> <chr>          <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50942418 Recap Wucherpfennig… — Declan W… 2027-01-… FALSE   http://… 41       
+#> 2 50942340 Media Fairfield Sta… Fairfield … 2027-01-… FALSE   https:/… 41       
+#> 3 50941891 Recap Domon scores … — Roman Do… 2027-01-… FALSE   http://… 41       
+#> 4 50941889 Recap Ruffolo's 33 … — Anthony … 2027-01-… FALSE   http://… 41       
+#> 5 50941887 Recap Neugebauer sc… — Vincent … 2027-01-… FALSE   http://… 41       
 # }
 # \donttest{
   espn_nba_news(limit = 5)
 #> ── ESPN NBA News from ESPN.com ────────────────────────────────── hoopR 3.2.0 ──
-#> ℹ Data updated: 2026-12-31 13:41:09 UTC
-#> # A tibble: 5 × 9
-#>        id type  headline description published premium byline link_web league_id
-#>     <int> <chr> <chr>    <chr>       <chr>     <lgl>   <chr>  <chr>    <chr>    
-#> 1  5.08e7 Story The big… As the cal… 2026-12-… FALSE   Zach … https:/… 46       
-#> 2  5.09e7 Story Nigeria… There have… 2026-12-… FALSE   Colin… https:/… 600      
-#> 3  5.09e7 Head… Sixers'… Jaylen Bro… 2026-12-… FALSE   Kris … https:/… 46       
-#> 4  5.09e7 Prev… Boston … Boston Cel… 2026-12-… FALSE   NA     http://… 46       
-#> 5  5.09e7 Prev… New Orl… Los Angele… 2026-12-… FALSE   NA     http://… 46       
+#> ℹ Data updated: 2027-01-02 05:12:20 UTC
+#> # A tibble: 5 × 8
+#>         id type        headline description published premium link_web league_id
+#>      <int> <chr>       <chr>    <chr>       <chr>     <lgl>   <chr>    <chr>    
+#> 1 50942945 Media       Boston … Boston Cel… 2027-01-… FALSE   https:/… 46       
+#> 2 50942817 HeadlineNe… 76ers' … LeBron Jam… 2027-01-… FALSE   https:/… 46       
+#> 3 50942813 Recap       Maveric… — Santi Al… 2027-01-… FALSE   http://… 46       
+#> 4 50942802 Media       Dallas … Dallas Mav… 2027-01-… FALSE   https:/… 46       
+#> 5 50942732 Recap       Brown s… — Jaylen B… 2027-01-… FALSE   http://… 46       
 # }
 ```

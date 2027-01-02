@@ -107,7 +107,7 @@ Other NBA Stats loader functions:
 # \donttest{
   try(load_nba_stats_referee_assignments(seasons = most_recent_nba_stats_season()))
 #> ───────────────────────────────────────────────────────────────── hoopR 3.2.0 ──
-#> # A tibble: 1,474 × 12
+#> # A tibble: 1,519 × 12
 #>    season season_type_id game_id    game_date  home_team_id away_team_id
 #>     <int> <chr>          <chr>      <date>            <int>        <int>
 #>  1   2027 2              0022600001 2026-10-20   1610612765   1610612738
@@ -120,7 +120,7 @@ Other NBA Stats loader functions:
 #>  8   2027 2              0022600003 2026-10-20   1610612759   1610612760
 #>  9   2027 2              0022600003 2026-10-20   1610612759   1610612760
 #> 10   2027 2              0022600004 2026-10-21   1610612748   1610612750
-#> # ℹ 1,464 more rows
+#> # ℹ 1,509 more rows
 #> # ℹ 6 more variables: home_team_abbr <chr>, away_team_abbr <chr>,
 #> #   crew_position <int>, official_id <int>, official_name <chr>,
 #> #   jersey_num <chr>

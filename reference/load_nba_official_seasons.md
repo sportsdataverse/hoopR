@@ -97,16 +97,16 @@ Other hoopR Loader Functions:
 #> # A tibble: 83 × 14
 #>    season official_id official_name    games fouls_per_game fouls_per_game_n
 #>     <int>       <int> <chr>            <int>          <dbl>            <int>
-#>  1   2027          NA Justin Van Duyne    26           40.9               26
-#>  2   2027          NA Mitchell Ervin      26           43.8               26
-#>  3   2027          NA Nick Buchert        26           41.9               26
-#>  4   2027          NA Ray Acosta          26           40.7               26
-#>  5   2027          NA Ed Malloy           25           40.2               25
-#>  6   2027          NA Eric Dalen          25           45.0               25
-#>  7   2027          NA J.B. DeRosa         25           42.0               25
-#>  8   2027          NA Jacyn Goble         25           46.1               25
-#>  9   2027          NA James Capers        25           41.2               25
-#> 10   2027          NA Mark Lindsay        25           43.8               25
+#>  1   2027          NA Mitchell Ervin      28           43.7               28
+#>  2   2027          NA Justin Van Duyne    27           41.0               27
+#>  3   2027          NA Nick Buchert        27           42.3               27
+#>  4   2027          NA Ray Acosta          27           40.7               27
+#>  5   2027          NA Eric Dalen          26           44.9               26
+#>  6   2027          NA J.B. DeRosa         26           42.2               26
+#>  7   2027          NA Jacyn Goble         26           46.1               26
+#>  8   2027          NA James Capers        26           41.3               26
+#>  9   2027          NA Bill Kennedy        25           43.9               25
+#> 10   2027          NA Brian Forte         25           41.5               25
 #> # ℹ 73 more rows
 #> # ℹ 8 more variables: fta_per_game <dbl>, fta_per_game_n <int>, pace <dbl>,
 #> #   pace_n <int>, home_win_pct <dbl>, home_win_pct_n <int>,
