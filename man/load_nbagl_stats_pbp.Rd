@@ -17,9 +17,7 @@ load_nbagl_stats_pbp(
 \arguments{
 \item{seasons}{A vector of 4-digit years -- the season's \strong{START} year
 (e.g. \code{2024} for the 2024-25 season; the \code{season} column holds the END year,
-2025). Published coverage starts at 2009 (2009-10); 2012-13 and 2014-15
-aren't published, because their players' time on the floor doesn't match the box
-scores often enough.
+2025). Published coverage starts at 2009 (2009-10).
 Pass \code{seasons = TRUE} for every published season.}
 
 \item{...}{Additional arguments passed to an underlying function that writes
